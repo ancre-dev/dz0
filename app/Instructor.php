@@ -7,4 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Instructor extends Model
 {
     protected $fillable = ['name', 'email'];
+
+    public function jumps()
+	{
+	    return $this->hasMany('Jump');
+	}
 }

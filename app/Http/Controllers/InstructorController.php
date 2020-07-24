@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Instructor;
 use Illuminate\Http\Request;
 
 class InstructorController extends Controller
@@ -13,7 +14,7 @@ class InstructorController extends Controller
      */
     public function index()
     {
-        //
+        return Instructor::all();
     }
 
     /**
@@ -24,7 +25,7 @@ class InstructorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return Instructor::create($request->all());
     }
 
     /**

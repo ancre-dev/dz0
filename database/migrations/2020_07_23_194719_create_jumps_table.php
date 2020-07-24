@@ -27,6 +27,7 @@ class CreateJumpsTable extends Migration
             $table->foreignId('agent_id')->nullable()->constrained();
             $table->String('paymentMethod');
             $table->String('transport')->nullable();
+            $table->String('creationAgent')->nullable();
             $table->tinyInteger('transportStatus')->default('1');
             $table->timestamps();
         });
