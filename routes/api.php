@@ -17,3 +17,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::apiResource('/agents', 'AgentController');
+Route::apiResource('/instructors', 'InstructorController');
+Route::apiResource('/jumpTypes', 'JumpTypeController');
+Route::apiResource('/customers', 'CustomerController');
+Route::apiResource('/jumps', 'JumpController');
