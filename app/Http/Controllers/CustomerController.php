@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Customer;
 use Illuminate\Http\Request;
+use mikehaertl\pdftk\Pdf; 
 
 class CustomerController extends Controller
 {
@@ -27,6 +28,7 @@ class CustomerController extends Controller
     {
             dd($request);
         //return Customer::create($request->all());
+
     }
 
     /**
@@ -41,6 +43,34 @@ class CustomerController extends Controller
 
         return $customer;
     }
+
+
+        public function fill() 
+    {
+
+    
+            // Get data
+            $pdf = new Pdf('digital_waiver2019.pdf');
+
+            return ($pdf->fillForm([
+                'Full Name'=>'sanjay',
+                'Photo Identification Number (License/Passport)' => 'G14626555',
+                'Sex/Gender' => "Female"
+
+            ])
+                ->needAppearances()
+                ->send('dfilled.pdf'));
+
+            // Check for errors
+            // if (!$pdf->send('my.pdf')) {
+
+            //     $error = $pdf->getError();
+            //     var_dump($error);
+            //     echo "hola";
+            // }
+
+    }
+
 
     /**
      * Update the specified resource in storage.

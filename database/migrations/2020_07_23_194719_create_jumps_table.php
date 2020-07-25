@@ -21,9 +21,9 @@ class CreateJumpsTable extends Migration
             $table->dateTime('startTime');
             $table->integer('price');
             $table->integer('bookingNumber');
-            $table->foreignId('jumpType_id')->constrained('jump_types');
+            $table->foreignId('jumpType_id')->nullable()->constrained('jump_types');
             $table->foreignId('customer_id')->constrained();
-            $table->foreignId('instructor_id')->constrained();
+            $table->foreignId('instructor_id')->nullable()->constrained();
             $table->foreignId('agent_id')->nullable()->constrained();
             $table->String('paymentMethod');
             $table->String('transport')->nullable();
