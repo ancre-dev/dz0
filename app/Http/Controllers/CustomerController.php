@@ -52,22 +52,29 @@ class CustomerController extends Controller
             // Get data
             $pdf = new Pdf('digital_waiver2019.pdf');
 
-            return ($pdf->fillForm([
+            // return ($pdf->fillForm([
+            //     'Full Name'=>'sanjay',
+            //     'Photo Identification Number (License/Passport)' => 'G14626555',
+            //     'Sex/Gender' => "Female"
+
+            // ])
+            //     ->needAppearances()
+            //     ->send('dfilled.pdf'));
+
+            //Check for errors
+            if (!$pdf->fillForm([
                 'Full Name'=>'sanjay',
                 'Photo Identification Number (License/Passport)' => 'G14626555',
                 'Sex/Gender' => "Female"
 
             ])
                 ->needAppearances()
-                ->send('dfilled.pdf'));
+                ->send('dfilled.pdf')) {
 
-            // Check for errors
-            // if (!$pdf->send('my.pdf')) {
-
-            //     $error = $pdf->getError();
-            //     var_dump($error);
-            //     echo "hola";
-            // }
+                $error = $pdf->getError();
+                var_dump($error);
+                echo "Error";
+            }
 
     }
 
