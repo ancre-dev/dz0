@@ -19,7 +19,7 @@ class CreateCustomersTable extends Migration
             $table->string('emailAddress');
             $table->string('phoneNumbers');
             $table->string('streetAddress');
-            $table->string('dateOfBirth');
+            $table->date('dateOfBirth');
             $table->float('weight');
             $table->string('typeOfID');
             $table->timestamps();

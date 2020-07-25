@@ -20,8 +20,14 @@ class Jump extends Model
 		return $this->belongsTo('App\Instructor','instructor_id');
 	}
 
+
+	public function customer()
+	{
+		return $this->belongsTo('App\Customer','customer_id');
+	}
+
 	
-	public function jump_type()
+	public function jumpType()
 	{
 		return $this->belongsTo('App\JumpType','jumpType_id');
 }
