@@ -14,7 +14,7 @@ class JumpController extends Controller
      */
     public function index()
     {
-        //
+        return Jump::all();
     }
 
     /**

@@ -28,10 +28,15 @@ class CustomerController extends Controller
     public function store(Request $request)
     {
 
-        $customer = Customer::create(['emailAddress' =>$request->customer['emailAddress']]);
+        $item = $request->item;
+        //$customer = Customer::create(['emailAddress' => $request->customer['emailAddress']]);
+
+        $newc = ['emailAddress' => $item['customer']['emailAddress']];
+
+        $customer = Customer::create($newc);
         
         $jump = new Jump;
-        $jump->startTime = date("Y-m-d H:i:s", strtotime($request->startTime));
+        $jump->startTime = date("Y-m-d H:i:s", strtotime($request->item['startTime']));
         return $customer->jumps()->save($jump);
 
     }
