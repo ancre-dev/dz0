@@ -25,8 +25,8 @@ class JumpController extends Controller
      */
     public function store(Request $request)
     {
-        //return Jump::create($request->all());
-        return $request;
+        
+        return Jump::create($request->all());
     }
 
     /**

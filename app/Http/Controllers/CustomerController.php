@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Customer;
+use App\Jump;
 use Illuminate\Http\Request;
 use mikehaertl\pdftk\Pdf; 
 
@@ -26,8 +27,12 @@ class CustomerController extends Controller
      */
     public function store(Request $request)
     {
-            dd($request);
-        //return Customer::create($request->all());
+
+        $customer = Customer::create(['emailAddress' =>$request->customer['emailAddress']]);
+        
+        $jump = new Jump;
+        $jump->startTime = date("Y-m-d H:i:s", strtotime($request->startTime));
+        return $customer->jumps()->save($jump);
 
     }
 
@@ -40,7 +45,7 @@ class CustomerController extends Controller
     public function show($id)
     {
         $customer = Customer::find($id);
-
+        
         return $customer;
     }
 

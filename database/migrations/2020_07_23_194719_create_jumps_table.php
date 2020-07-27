@@ -16,19 +16,22 @@ class CreateJumpsTable extends Migration
         Schema::create('jumps', function (Blueprint $table) {
             $table->id();
             $table->tinyInteger('status')->default('1');
-            $table->float('overweight')->nullable();
-            $table->float('discount')->nullable();
+            // $table->float('overweight')->nullable();
+            // $table->float('discount')->nullable();
             $table->dateTime('startTime');
-            $table->integer('price');
-            $table->integer('bookingNumber');
-            $table->foreignId('jumpType_id')->nullable()->constrained('jump_types');
-            $table->foreignId('customer_id')->constrained();
-            $table->foreignId('instructor_id')->nullable()->constrained();
-            $table->foreignId('agent_id')->nullable()->constrained();
-            $table->String('paymentMethod');
-            $table->String('transport')->nullable();
-            $table->String('creationAgent')->nullable();
-            $table->tinyInteger('transportStatus')->default('1');
+            //$table->dateTime('productId');
+            //$table->dateTime('productName');
+
+            //$table->string('price');
+            //$table->integer('bookingNumber');
+            // $table->foreignId('jumpType_id')->nullable()->constrained('jump_types');
+             $table->foreignId('customer_id')->constrained();
+            // $table->foreignId('instructor_id')->nullable()->constrained();
+            // $table->foreignId('agent_id')->nullable()->constrained();
+            // $table->String('paymentMethod');
+            // $table->String('transport')->nullable();
+            // $table->String('creationAgent')->nullable();
+            // $table->tinyInteger('transportStatus')->default('1');
             $table->timestamps();
         });
     }
