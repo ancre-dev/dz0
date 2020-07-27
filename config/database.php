@@ -46,10 +46,10 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
-            'host' => env('DB_HOST', 'db4free.net'),
+            'host' => env('DB_HOST', 'webmagictulum.com'),
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'dzmgmt'),
-            'username' => env('DB_USERNAME', 'dzmgmt'),
+            'database' => env('DB_DATABASE', 'webmagic_dz0'),
+            'username' => env('DB_USERNAME', 'webmagic_dz0'),
             'password' => env('DB_PASSWORD', 'Vxc2R12AJGUtmvf6'),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
