@@ -42,18 +42,15 @@ return [
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
         ],
-            //heroku config:add DATABASE_URL=mysql://webmagic_dz0:Vxc2R12AJGUtmvf6@webmagictulum.com:3306/webmagic_dz0
-
-
 
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
-            'host' => env('DB_HOST', 'webmagictulum.com'),
+            'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'webmagic_dz0'),
-            'username' => env('DB_USERNAME', 'webmagic_dz0'),
-            'password' => env('DB_PASSWORD', 'Vxc2R12AJGUtmvf6'),
+            'database' => env('DB_DATABASE', 'forge'),
+            'username' => env('DB_USERNAME', 'forge'),
+            'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
