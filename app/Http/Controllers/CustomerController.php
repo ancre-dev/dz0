@@ -5,7 +5,11 @@ namespace App\Http\Controllers;
 use App\Customer;
 use App\Jump;
 use Illuminate\Http\Request;
-use mikehaertl\pdftk\Pdf; 
+//use mikehaertl\pdftk\Pdf; 
+
+
+use Illuminate\Support\Facades\Log;
+
 
 class CustomerController extends Controller
 {
@@ -29,7 +33,8 @@ class CustomerController extends Controller
     {
 
         $item = $request->item;
-        //$customer = Customer::create(['emailAddress' => $request->customer['emailAddress']]);
+        Log::channel('slack')->info($request);
+        $customer = Customer::create(['emailAddress' => $request->customer['emailAddress']]);
 
         $newc = ['emailAddress' => $item['customer']['emailAddress']];
 
@@ -38,6 +43,7 @@ class CustomerController extends Controller
         $jump = new Jump;
         $jump->startTime = date("Y-m-d H:i:s", strtotime($request->item['startTime']));
         return $customer->jumps()->save($jump);
+
 
     }
 
@@ -55,38 +61,38 @@ class CustomerController extends Controller
     }
 
 
-        public function fill() 
-    {
+    //     public function fill() 
+    // {
 
     
-            // Get data
-            $pdf = new Pdf('digital_waiver2019.pdf');
+    //         // Get data
+    //         $pdf = new Pdf('digital_waiver2019.pdf');
 
-            // return ($pdf->fillForm([
-            //     'Full Name'=>'sanjay',
-            //     'Photo Identification Number (License/Passport)' => 'G14626555',
-            //     'Sex/Gender' => "Female"
+    //         // return ($pdf->fillForm([
+    //         //     'Full Name'=>'sanjay',
+    //         //     'Photo Identification Number (License/Passport)' => 'G14626555',
+    //         //     'Sex/Gender' => "Female"
 
-            // ])
-            //     ->needAppearances()
-            //     ->send('dfilled.pdf'));
+    //         // ])
+    //         //     ->needAppearances()
+    //         //     ->send('dfilled.pdf'));
 
-            //Check for errors
-            if (!$pdf->fillForm([
-                'Full Name'=>'sanjay',
-                'Photo Identification Number (License/Passport)' => 'G14626555',
-                'Sex/Gender' => "Female"
+    //         //Check for errors
+    //         if (!$pdf->fillForm([
+    //             'Full Name'=>'sanjay',
+    //             'Photo Identification Number (License/Passport)' => 'G14626555',
+    //             'Sex/Gender' => "Female"
 
-            ])
-                ->needAppearances()
-                ->send('dfilled.pdf')) {
+    //         ])
+    //             ->needAppearances()
+    //             ->send('dfilled.pdf')) {
 
-                $error = $pdf->getError();
-                var_dump($error);
-                echo "Error";
-            }
+    //             $error = $pdf->getError();
+    //             var_dump($error);
+    //             echo "Error";
+    //         }
 
-    }
+    // }
 
 
     /**

@@ -42,6 +42,9 @@ return [
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
         ],
+            //heroku config:add DATABASE_URL=mysql://webmagic_dz0:Vxc2R12AJGUtmvf6@webmagictulum.com:3306/webmagic_dz0
+
+
 
         'mysql' => [
             'driver' => 'mysql',
