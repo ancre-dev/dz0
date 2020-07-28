@@ -46,7 +46,7 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
-            'host' => env('DB_HOST', 'localhost'),
+            'host' => env('DB_HOST', 'webmagictulum.com'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'webmagic_dz0'),
             'username' => env('DB_USERNAME', 'webmagic_dz0'),
