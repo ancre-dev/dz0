@@ -47,7 +47,7 @@ return [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
             'host' => env('DB_HOST', '184.171.252.146'),
-            'port' => env('DB_PORT', '3306'),
+            'port' => env('DB_PORT', '2082'),
             'database' => env('DB_DATABASE', 'webmagic_dz0'),
             'username' => env('DB_USERNAME', 'webmagic_dz0'),
             'password' => env('DB_PASSWORD', 'Vxc2R12AJGUtmvf6'),
