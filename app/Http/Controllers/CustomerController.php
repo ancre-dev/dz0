@@ -32,13 +32,50 @@ class CustomerController extends Controller
     public function store(Request $request)
     {
 
-        $item = $request->item;
-        Log::channel('slack')->info($request);
-        $customer = Customer::create(['emailAddress' => $request->customer['emailAddress']]);
 
-        $newc = ['emailAddress' => $item['customer']['emailAddress']];
 
-        $customer = Customer::create($newc);
+        //$item = $request->item;
+
+//dd(gettype($request));
+        //$customer = new Customer();
+        $customer = Customer::create();
+        
+
+        $item = (object)$request->item['customer'];
+
+        
+        $customer->fullName = $item->firstName . " ".$item->lastName;
+        $customer->emailAddress = $item->emailAddress;
+        $customer->phoneNumber = $item->phoneNumbers[0]['number'];
+        $customer->gender = $item->gender;
+
+        if (property_exists($item, 'dateOfBirth'))
+        $customer->dateOfBirth = date("Y-m-d", strtotime($item->dateOfBirth));
+
+        $address = array("address1","city","countryCode","state","postcode");
+
+        foreach ( $address as $k ) {
+
+            if ( array_key_exists($k, $item->streetAddress) ) {
+
+                $customer->$k = $item->streetAddress[$k];
+
+            }
+
+
+        }
+
+      //  $data = $item->only($customer->getFillable());
+       // $customer->save();
+
+
+        //$newc = ['emailAddress' => $item['customer']['emailAddress']];
+
+        //$newc = $item['customer']; dd($item);
+        // dd($request->item['customer']);
+         //$customer = Customer::create();
+
+dd($customer);
         
         $jump = new Jump;
         $jump->startTime = date("Y-m-d H:i:s", strtotime($request->item['startTime']));
