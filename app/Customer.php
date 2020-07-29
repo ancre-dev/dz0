@@ -6,8 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Customer extends Model
 {
-    //protected $fillable = ['name', 'emailAddress', 'phoneNumber', 'streetAddress', 'dateOfBirth', 'weight', 'typeOfID'];
-    protected $fillable = ['emailAddress'];
+    protected $fillable = ['fullName', 'emailAddress', 'phoneNumber', 'gender', 'dateOfBirth','address1', "city","countryCode","state","postcode", 'weight', 'typeOfID'];
+
+    
+    
+
+
+    public function getFillable()
+		{
+		    return $this->fillable;
+		}
+
 
 
 	public function jumps()

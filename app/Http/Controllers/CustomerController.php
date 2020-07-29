@@ -32,50 +32,37 @@ class CustomerController extends Controller
     public function store(Request $request)
     {
 
-
-
-        //$item = $request->item;
-
-//dd(gettype($request));
-        //$customer = new Customer();
-        $customer = Customer::create();
+        $item = $request->item['customer'];
         
+        //$customer = Customer::create(['emailAddress' => $request->customer['emailAddress']]);
 
-        $item = (object)$request->item['customer'];
+        //$newc = ['emailAddress' => $item['customer']['emailAddress']];
 
-        
-        $customer->fullName = $item->firstName . " ".$item->lastName;
-        $customer->emailAddress = $item->emailAddress;
-        $customer->phoneNumber = $item->phoneNumbers[0]['number'];
-        $customer->gender = $item->gender;
+        $newc = array();
 
-        if (property_exists($item, 'dateOfBirth'))
-        $customer->dateOfBirth = date("Y-m-d", strtotime($item->dateOfBirth));
+
+        $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
+        $newc['emailAddress'] = $item['emailAddress'];
+        $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
+        $newc['gender'] = $item['gender'];
+
+        if ( array_key_exists("dateOfBirth", $item) ) 
+            $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
+
 
         $address = array("address1","city","countryCode","state","postcode");
 
         foreach ( $address as $k ) {
 
-            if ( array_key_exists($k, $item->streetAddress) ) {
+            if ( array_key_exists($k, $item['streetAddress']) ) {
 
-                $customer->$k = $item->streetAddress[$k];
+                $newc[$k] = $item['streetAddress'][$k];
 
             }
-
-
         }
 
-      //  $data = $item->only($customer->getFillable());
-       // $customer->save();
 
-
-        //$newc = ['emailAddress' => $item['customer']['emailAddress']];
-
-        //$newc = $item['customer']; dd($item);
-        // dd($request->item['customer']);
-         //$customer = Customer::create();
-
-dd($customer);
+        $customer = Customer::create($newc);
         
         $jump = new Jump;
         $jump->startTime = date("Y-m-d H:i:s", strtotime($request->item['startTime']));

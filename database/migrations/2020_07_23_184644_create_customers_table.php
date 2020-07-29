@@ -15,25 +15,25 @@ class CreateCustomersTable extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-            //  $table->string('fullname');
-            //  $table->string('IDnumber')->nullable();
-            // $table->date('dateOfBirth')->nullable();
-            // $table->date('gender')->nullable();
-            // $table->string('weight')->nullable();
-            // $table->string('height')->nullable();
-
-            // $table->string('streetAddress')->nullable();
-            // $table->string('city')->nullable();
-            // $table->string('state')->nullable();
-            // $table->string('zicode')->nullable();
-            // $table->string('country')->nullable();
-            // $table->string('phoneNumber')->nullable();
+            // $table->string('firstName');
+            // $table->string('lastName');
+            $table->string('fullName');
             $table->string('emailAddress');
-            // $table->string('previousJumps');
-            // $table->string('uspaNum');
+              $table->string('IDnumber')->nullable();
+             $table->date('dateOfBirth')->nullable();
+             $table->string('gender')->nullable();
+             $table->string('weight')->nullable();
+             $table->string('height')->nullable();
+
+             $table->string('address1')->nullable();
+             $table->string('city')->nullable();
+             $table->string('state')->nullable();
+             $table->string('postcode')->nullable();
+            $table->string('countryCode');
+            $table->string('phoneNumber')->nullable();
             
-            
-            
+            $table->string('previousJumps')->nullable();
+            $table->string('uspaNum')->nullable();
 
             $table->timestamps();
         });
