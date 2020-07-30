@@ -118,8 +118,10 @@ class CustomerController extends Controller
     {   
 
             $c = Customer::find($id);
-
     
+            $filename = str_replace(" ","_",$c->fullName) . str_replace(" ","_",$c->created_at) . ".pdf";
+
+
             // Get data
             $pdf = new Pdf('digital_waiver2019.pdf');
 
@@ -144,7 +146,7 @@ class CustomerController extends Controller
 
             ])
                 ->needAppearances()
-                ->send('vecino.pdf')) {
+                ->send($filename)) {
 
                 $error = $pdf->getError();
                 var_dump($error);
