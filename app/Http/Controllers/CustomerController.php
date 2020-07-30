@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Customer;
 use App\Jump;
 use Illuminate\Http\Request;
-//use mikehaertl\pdftk\Pdf; 
+//use mikehaertl\pdftk\Pdf;  It works but its commented out because I could not add the package to heroku
 
 
 use Illuminate\Support\Facades\Log;
@@ -25,21 +25,23 @@ class CustomerController extends Controller
 
     /**
      * Store a newly created resource in storage.
+
+     From bookeo
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
+     *
+     * The client uses bookeo.com as their booking system
+     * This is the endpoint that their webhook calls whenever there is a new booking
+     * https://www.bookeo.com/api/webhooks/
+     *
      */
     public function store(Request $request)
     {
 
+
         $item = $request->item['customer'];
-        
-        //$customer = Customer::create(['emailAddress' => $request->customer['emailAddress']]);
-
-        //$newc = ['emailAddress' => $item['customer']['emailAddress']];
-
         $newc = array();
-
 
         $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
         $newc['emailAddress'] = $item['emailAddress'];
@@ -64,8 +66,25 @@ class CustomerController extends Controller
 
         $customer = Customer::create($newc);
         
-        $jump = new Jump;
-        $jump->startTime = date("Y-m-d H:i:s", strtotime($request->item['startTime']));
+        
+
+        $booking = $request->item;
+
+         $jump = new Jump;
+         $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
+
+        $jump->price = $booking['price']['totalGross']['amount'];
+
+        $bookeo_fields = ['productId', 'productName', 'bookingNumber','paymentMethod', 'transport', 'creationAgent'];
+
+        foreach ( $bookeo_fields as $b ) {
+
+         if (array_key_exists($b, $booking))
+           $jump->$b = $booking[$b];
+
+        }
+
+
         return $customer->jumps()->save($jump);
 
 
@@ -85,38 +104,38 @@ class CustomerController extends Controller
     }
 
 
-    //     public function fill() 
-    // {
+    /**
+     * Generates Digital Waiver to be signed by hardware 
+     * See  routes/web.php Id like to keep that download file functionality along with the api and the vue front end
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+
+
+        public function fill() 
+    {
 
     
-    //         // Get data
-    //         $pdf = new Pdf('digital_waiver2019.pdf');
+            // Get data
+            $pdf = new Pdf('digital_waiver2019.pdf');
 
-    //         // return ($pdf->fillForm([
-    //         //     'Full Name'=>'sanjay',
-    //         //     'Photo Identification Number (License/Passport)' => 'G14626555',
-    //         //     'Sex/Gender' => "Female"
+            
+            if (!$pdf->fillForm([
+                'Full Name'=>'sanjay',
+                'Photo Identification Number (License/Passport)' => 'G14626555',
+                'Sex/Gender' => "Female"
 
-    //         // ])
-    //         //     ->needAppearances()
-    //         //     ->send('dfilled.pdf'));
+            ])
+                ->needAppearances()
+                ->send('dfilled.pdf')) {
 
-    //         //Check for errors
-    //         if (!$pdf->fillForm([
-    //             'Full Name'=>'sanjay',
-    //             'Photo Identification Number (License/Passport)' => 'G14626555',
-    //             'Sex/Gender' => "Female"
+                $error = $pdf->getError();
+                var_dump($error);
+                echo "Error";
+            }
 
-    //         ])
-    //             ->needAppearances()
-    //             ->send('dfilled.pdf')) {
-
-    //             $error = $pdf->getError();
-    //             var_dump($error);
-    //             echo "Error";
-    //         }
-
-    // }
+    }
 
 
     /**
