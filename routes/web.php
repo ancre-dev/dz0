@@ -17,4 +17,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/fillwaiver','CustomerController@fill');
+Route::get('/fillwaiver/{customer}','CustomerController@fill');

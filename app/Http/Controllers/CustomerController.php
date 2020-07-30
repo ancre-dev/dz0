@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Customer;
 use App\Jump;
 use Illuminate\Http\Request;
-//use mikehaertl\pdftk\Pdf;  It works but its commented out because I could not add the package to heroku
+use mikehaertl\pdftk\Pdf;  //It works but its commented out because I could not add the package to heroku
 
 
 use Illuminate\Support\Facades\Log;
@@ -65,8 +65,7 @@ class CustomerController extends Controller
 
 
         $customer = Customer::create($newc);
-        
-        
+
 
         $booking = $request->item;
 
@@ -98,6 +97,8 @@ class CustomerController extends Controller
      */
     public function show($id)
     {
+
+
         $customer = Customer::find($id);
         
         return $customer;
@@ -113,8 +114,10 @@ class CustomerController extends Controller
      */
 
 
-        public function fill() 
-    {
+        public function fill($id) 
+    {   
+
+            $c = Customer::find($id);
 
     
             // Get data
@@ -122,13 +125,26 @@ class CustomerController extends Controller
 
             
             if (!$pdf->fillForm([
-                'Full Name'=>'sanjay',
-                'Photo Identification Number (License/Passport)' => 'G14626555',
-                'Sex/Gender' => "Female"
+                'Full Name'=> $c->fullName,
+                'Photo Identification Number (License/Passport)' => $c->IDnumber,
+                'State/Country of License/Passport' => $c->country,
+                'Birth Date' => $c->dateOfBirth,
+                'Sex/Gender' => $c->gender,
+                'Weight' => $c->weight,
+                'Height' => $c->height,
+                'Street' => $c->address1,
+                'City' => $c->city,
+                'State' => $c->state,
+                'Zipcode' => $c->postalcode,
+                'Country' => $c->country,
+                'Phone Number' => $c->phoneNumber,
+                'Email Address' => $c->emailAddress,
+                'Number of Previous Jumps' => $c->previousJumps,
+                'USPA Number' => $c->uspaNum,
 
             ])
                 ->needAppearances()
-                ->send('dfilled.pdf')) {
+                ->send('vecino.pdf')) {
 
                 $error = $pdf->getError();
                 var_dump($error);
