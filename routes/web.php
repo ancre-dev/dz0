@@ -18,3 +18,7 @@ Route::get('/', function () {
 });
 
 Route::get('/fillwaiver/{customer}','CustomerController@fill');
+
+Auth::routes();
+
+Route::get('/home', 'HomeController@index')->name('home');
