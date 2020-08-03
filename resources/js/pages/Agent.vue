@@ -1,10 +1,10 @@
 <template>
     <v-main class="pa-2" fluid>
-        <h1>Vendors</h1>
+        <h1>Agents</h1>
         <v-row>
             <v-dialog v-model="dialog" persistent max-width="600px">
                 <template v-slot:activator="{ on }">
-                    <v-btn color="primary" dark v-on="on">Add new Vendor</v-btn>
+                    <v-btn color="primary" dark v-on="on">Add new Agent</v-btn>
                 </template>
                 <v-card color="lighten-1">
                     <v-toolbar>
@@ -30,7 +30,7 @@
                     <v-card-actions>
                         <v-spacer></v-spacer>
                         <v-btn color="blue darken-1" text @click="dialog = false">Cancel</v-btn>
-                        <v-btn color="blue darken-1" text @click="createAgent()" disabled>Create Agent</v-btn>
+                        <v-btn color="blue darken-1" type="submit" @click="createAgent" :disabled="!valid">Create Agent</v-btn>
                     </v-card-actions>
                 </v-card>
             </v-dialog>
@@ -59,6 +59,7 @@
                 dialog: false,
                 editedIndex: -1,
                 valid: true,
+                lazy: true,
                 isEditing: null,
                 agent_data: {
                     'name': '',
@@ -66,7 +67,6 @@
                 },
                 nameRules: [
                     v => !!v || 'Name is required',
-                    v => (v && v.length <= 10) || 'Name must be less than 10 characters',
                 ],
                 emailRules: [
                     v => !!v || 'E-mail is required',
@@ -97,9 +97,6 @@
         methods: {
 
             createAgent() {
-
-
-                //console.info(this.agent_data);
             
             axios.post('/api/agents', this.agent_data)
                 .then( response => {
@@ -111,7 +108,7 @@
                 .catch( err => {
                     console.log( err )
                 })
-        },
+        }
         }
     }
 </script>

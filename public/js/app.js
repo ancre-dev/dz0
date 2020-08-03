@@ -2151,6 +2151,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       dialog: false,
       editedIndex: -1,
       valid: true,
+      lazy: true,
       isEditing: null,
       agent_data: {
         'name': '',
@@ -2158,8 +2159,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       },
       nameRules: [function (v) {
         return !!v || 'Name is required';
-      }, function (v) {
-        return v && v.length <= 10 || 'Name must be less than 10 characters';
       }],
       emailRules: [function (v) {
         return !!v || 'E-mail is required';
@@ -2184,7 +2183,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     createAgent: function createAgent() {
       var _this = this;
 
-      //console.info(this.agent_data);
       axios.post('/api/agents', this.agent_data).then(function (response) {
         _this.dialog = false;
 
@@ -38722,7 +38720,7 @@ var render = function() {
     "v-main",
     { staticClass: "pa-2", attrs: { fluid: "" } },
     [
-      _c("h1", [_vm._v("Vendors")]),
+      _c("h1", [_vm._v("Agents")]),
       _vm._v(" "),
       _c(
         "v-row",
@@ -38740,7 +38738,7 @@ var render = function() {
                       _c(
                         "v-btn",
                         _vm._g({ attrs: { color: "primary", dark: "" } }, on),
-                        [_vm._v("Add new Vendor")]
+                        [_vm._v("Add new Agent")]
                       )
                     ]
                   }
@@ -38884,14 +38882,10 @@ var render = function() {
                         {
                           attrs: {
                             color: "blue darken-1",
-                            text: "",
-                            disabled: ""
+                            type: "submit",
+                            disabled: !_vm.valid
                           },
-                          on: {
-                            click: function($event) {
-                              return _vm.createAgent()
-                            }
-                          }
+                          on: { click: _vm.createAgent }
                         },
                         [_vm._v("Create Agent")]
                       )
