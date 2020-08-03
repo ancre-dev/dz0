@@ -2,7 +2,7 @@
     <v-main class="pa-2" fluid>
         <h1>Agents</h1>
         <v-row>
-            <v-dialog v-model="dialog" persistent max-width="600px">
+            <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                 <template v-slot:activator="{ on }">
                     <v-btn color="primary" dark v-on="on">Add new Agent</v-btn>
                 </template>
@@ -90,6 +90,8 @@
 
         watch: {
             dialog (val) {
+
+                console.log(val)
               //  val || this.close()
             },
         },
@@ -102,6 +104,7 @@
                 .then( response => {
                     
                     this.dialog = false;
+                    this.$refs.form.reset();
                     this.agents.push(this.agent_data);
                     
                 })

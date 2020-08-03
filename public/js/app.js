@@ -2176,7 +2176,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    dialog: function dialog(val) {//  val || this.close()
+    dialog: function dialog(val) {
+      console.log(val); //  val || this.close()
     }
   },
   methods: {
@@ -2185,6 +2186,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       axios.post('/api/agents', this.agent_data).then(function (response) {
         _this.dialog = false;
+
+        _this.$refs.form.reset();
 
         _this.agents.push(_this.agent_data);
       })["catch"](function (err) {
@@ -38729,6 +38732,20 @@ var render = function() {
             "v-dialog",
             {
               attrs: { persistent: "", "max-width": "600px" },
+              on: {
+                keydown: function($event) {
+                  if (
+                    !$event.type.indexOf("key") &&
+                    _vm._k($event.keyCode, "esc", 27, $event.key, [
+                      "Esc",
+                      "Escape"
+                    ])
+                  ) {
+                    return null
+                  }
+                  _vm.dialog = false
+                }
+              },
               scopedSlots: _vm._u([
                 {
                   key: "activator",
