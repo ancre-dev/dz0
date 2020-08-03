@@ -39,7 +39,7 @@
         <v-data-table
             :headers="headers"
             :items="agents"
-            :items-per-page="5"
+            :items-per-page="10"
             class="elevation-1"></v-data-table>
     </v-main>
 </template>
@@ -90,8 +90,7 @@
 
         watch: {
             dialog (val) {
-
-                console.log(val)
+                console.log(val);
               //  val || this.close()
             },
         },
@@ -102,10 +101,15 @@
             
             axios.post('/api/agents', this.agent_data)
                 .then( response => {
+
+                     var new_row = {
+                    'name': response.data.name,
+                    'email': response.data.email
+                    }
                     
                     this.dialog = false;
+                    this.agents.push(new_row);
                     this.$refs.form.reset();
-                    this.agents.push(this.agent_data);
                     
                 })
                 .catch( err => {
