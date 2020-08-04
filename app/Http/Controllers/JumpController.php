@@ -15,7 +15,6 @@ class JumpController extends Controller
      */
     public function index()
     {
-
         $customers = DB::table('customers')->select('jumps.id','startTime','productName','fullName')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->whereDate('startTime', '>=', date('Y-m-d'))

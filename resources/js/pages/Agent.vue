@@ -90,7 +90,7 @@
 
         watch: {
             dialog (val) {
-                console.log(val);
+                
               //  val || this.close()
             },
         },

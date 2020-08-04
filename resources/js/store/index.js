@@ -9,7 +9,8 @@ export default new Vuex.Store({
     state: {
         agents: [],
         instructors: [],
-        customers: []
+        customers: [],
+        jumps: []
     },
 
     mutations: {

@@ -2042,6 +2042,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -2177,8 +2178,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    dialog: function dialog(val) {
-      console.log(val); //  val || this.close()
+    dialog: function dialog(val) {//  val || this.close()
     }
   },
   methods: {
@@ -2297,6 +2297,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2319,15 +2335,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'fullName'
-      } // { text: '', align: 'start', sortable: true, value: 'id', },
-      ]
+      }, {
+        text: '',
+        value: 'actions',
+        sortable: false
+      }]
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchData');
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])),
-  methods: {}
+  methods: {
+    show: function show() {
+      alert(item);
+    }
+  }
 });
 
 /***/ }),
@@ -39313,7 +39336,45 @@ var render = function() {
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
-        attrs: { headers: _vm.headers, items: _vm.jumps, "items-per-page": 10 }
+        attrs: { headers: _vm.headers, items: _vm.jumps, "items-per-page": 10 },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "ma-2",
+                    attrs: { small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.show(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { left: "" } }, [
+                      _vm._v("mdi-cancel")
+                    ]),
+                    _vm._v(" Cancel\n        ")
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "ma-2 success",
+                    attrs: { small: "", to: "/reception" }
+                  },
+                  [_vm._v("\n      Check-in\n  ")]
+                )
+              ]
+            }
+          }
+        ])
       })
     ],
     1
@@ -100398,7 +100459,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
   state: {
     agents: [],
     instructors: [],
-    customers: []
+    customers: [],
+    jumps: []
   },
   mutations: {
     SET_AGENTS: function SET_AGENTS(state, agents) {
