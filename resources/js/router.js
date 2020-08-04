@@ -4,10 +4,11 @@ import VueRouter from 'vue-router'
 //Views
 import NotFound from './components/NotFound'
 
-//import Customer from './pages/Customer'
+import Customer from './pages/Customer'
 //import Reception from './pages/Reception'
 import Agent from './pages/Agent'
-//import Instructor from './pages/Instructor'
+import Home from './pages/Home'
+import Instructor from './pages/Instructor'
 //import Reports from './pages/Reports'
 
 Vue.use(VueRouter)
@@ -16,23 +17,22 @@ export default new VueRouter({
     mode: 'history',
     routes: [
         
-        // { 
-        //     path: '/customer', 
-        //     component: Customer,
-        // },
-        // { 
-        //     path: '/reception', 
-        //     name: 'reception',
-        //     component: Reception,
-        // },
         { 
-            path: '/home', 
+            path: '/customers', 
+            component: Customer,
+        },
+        { 
+            path: '/agents', 
             component: Agent,
         },
-        // { 
-        //     path: '/instructor', 
-        //     component: Instructor,
-        // },
+        { 
+            path: '/home', 
+            component: Home,
+        },
+        { 
+            path: '/instructors', 
+            component: Instructor,
+        },
         // { 
         //     path: '/reports', 
         //     component: Reports,

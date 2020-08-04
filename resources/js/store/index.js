@@ -9,6 +9,7 @@ export default new Vuex.Store({
     state: {
         agents: [],
         instructors: [],
+        customers: []
     },
 
     mutations: {
@@ -18,6 +19,14 @@ export default new Vuex.Store({
         SET_INTRUCTORS (state, instructors) {
             state.instructors = instructors
         },
+
+        SET_CUSTOMERS (state, customers) {
+            state.customers = customers
+        },
+
+        SET_JUMPS (state, jumps) {
+            state.jumps = jumps
+        },
     },
 
     actions: {
@@ -26,9 +35,18 @@ export default new Vuex.Store({
             const agents = response.data
             commit('SET_AGENTS', agents)
 
-            // const respInstructors = await axios.get(`/api/instructors`)
-            // const instructors = respInstructors.data.data
-            // commit('SET_INTRUCTORS', instructors)
+            const respInstructors = await axios.get(`/api/instructors`)
+            const instructors = respInstructors.data
+            commit('SET_INTRUCTORS', instructors)
+
+
+            const rCustomers = await axios.get(`/api/customers`)
+            const customers = rCustomers.data
+            commit('SET_CUSTOMERS', customers)
+
+            const rJumps = await axios.get(`/api/jumps`)
+            const jumps = rJumps.data
+            commit('SET_JUMPS', jumps)
         }
     },
 

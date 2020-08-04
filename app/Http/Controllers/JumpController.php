@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jump;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class JumpController extends Controller
 {
@@ -14,7 +15,14 @@ class JumpController extends Controller
      */
     public function index()
     {
-        return Jump::all();
+
+        $customers = DB::table('customers')->select('jumps.id','startTime','productName','fullName')
+            ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+            ->whereDate('startTime', '>=', date('Y-m-d'))
+            ->get(); 
+        //return Jump::all();
+
+        return $customers;
     }
 
     /**
