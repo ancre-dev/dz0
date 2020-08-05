@@ -8,6 +8,8 @@ class Jump extends Model
 {
 	protected $fillable = ['status', 'overweight', 'discount', 'startTime', 'productId', 'productName', 'price', 'bookingNumber', 'customer_id', 'instructor_id', 'agent_id', 'paymentMethod', 'transport', 'creationAgent', 'transportStatus'];
 
+	protected $cast = ['instructor_id' => 'integer'];
+
 
    public function agent()
 	{
@@ -23,7 +25,7 @@ class Jump extends Model
 
 	public function customer()
 	{
-		return $this->belongsTo('App\Customer');
+		return $this->belongsTo('App\Customer','customer_id');
 	}
 
 }

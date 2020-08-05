@@ -145,8 +145,6 @@ import { mapState } from 'vuex'
 
         methods: {
 
-
-
             cancelJump(item) { console.log(item); },
 
             checkIn(item) { 
@@ -168,11 +166,46 @@ import { mapState } from 'vuex'
             save() {
 
                 if (this.editedIndex > -1) {
-                  Object.assign(this.jumps[this.editedIndex], this.editedItem)
+
+                    axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            Object.assign(this.jumps[this.editedIndex], this.editedItem)
+
+                            console.info(this.editedIndex);
+                            console.info(this.jumps);
+
+                            this.close();
+                             
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+                  
                 } else {
-                  this.jumps.push(this.editedItem)
+
+
+                    axios.post('/api/jumps', this.editedItem)
+                    .then( response => {
+
+                        this.jumps.push(this.editedItem)
+
+                        this.close();
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+
+
+
+
+                  
                 }
-                this.close()
+
+                
 
             }
 
@@ -181,7 +214,3 @@ import { mapState } from 'vuex'
         }
     }
 </script>
-
-<style>
-
-</style>

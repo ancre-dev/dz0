@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Jump;
+use App\Customer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -56,7 +57,18 @@ class JumpController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+
+
+        $jump = Jump::find($id);
+
+        $jump->instructor_id = $request->instructor_id;
+        $jump->customer->fullName = $request->fullName;
+
+        $jump->push();
+        
+        return $jump;
+
+        
     }
 
     /**
