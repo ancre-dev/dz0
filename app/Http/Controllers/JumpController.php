@@ -61,6 +61,8 @@ class JumpController extends Controller
 
         $jump = Jump::find($id);
 
+        //dd($request);
+
         $jump->instructor_id = $request->instructor_id;
         $jump->customer->fullName = $request->fullName;
 

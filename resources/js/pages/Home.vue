@@ -15,7 +15,7 @@
                   
                 <v-row>
                     <v-col cols="12" md="6">
-                    
+                    <label><strong>Booking No.:</strong> {{ editedItem.bookingNumber }}</label>
                         <v-text-field 
                         v-model="editedItem.fullName"
                         label="Name"
@@ -24,20 +24,22 @@
                     </v-col>
             
                     <v-col cols="12" md="6">
-                      <v-select
-                          v-model="editedItem.selectInstructor"
+                        <label><strong>Type: </strong> {{ editedItem.productName }}</label>
+     
+                        <v-select
+                          v-model="editedItem.instructor_id"
                           :items="instructors"
                           ref="instructor"
                           label="Assigned Instructor"
                           item-text="name"
                           item-value="id"
+                          :value="editedItem.instructor_id"
                           
-                          :hint="`${selectInstructor.name}, ${selectInstructor.id}`"
+                          
                           persistent-hint
                           dense
                           outlined
                           hide-details
-                          return-object
                           required
                         ></v-select>
                   
@@ -108,11 +110,12 @@ import { mapState } from 'vuex'
                 //Placeholder :
                 editedItem: {
                     fullName: '',
-                    selectInstructor: 0,
+                    instructor_id: 0,
                   },
 
                 //Customer
                 fullName : '',
+                instructor_id : null,
 
                 //Jump
                 selectInstructor: { 
@@ -151,7 +154,6 @@ import { mapState } from 'vuex'
 
                 this.editedIndex = this.jumps.indexOf(item);
                 this.editedItem = Object.assign({}, item)
-                 
                 this.dialog = true
             },
 
@@ -167,16 +169,12 @@ import { mapState } from 'vuex'
 
                 if (this.editedIndex > -1) {
 
+                    
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
                             Object.assign(this.jumps[this.editedIndex], this.editedItem)
-
-                            console.info(this.editedIndex);
-                            console.info(this.jumps);
-
                             this.close();
-                             
                             
                         })
                         .catch( err => {

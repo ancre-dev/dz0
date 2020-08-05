@@ -2368,6 +2368,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2402,10 +2404,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       //Placeholder :
       editedItem: {
         fullName: '',
-        selectInstructor: 0
+        instructor_id: 0
       },
       //Customer
       fullName: '',
+      instructor_id: null,
       //Jump
       selectInstructor: {
         name: '',
@@ -2450,8 +2453,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (this.editedIndex > -1) {
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           Object.assign(_this2.jumps[_this2.editedIndex], _this2.editedItem);
-          console.info(_this2.editedIndex);
-          console.info(_this2.jumps);
 
           _this2.close();
         })["catch"](function (err) {
@@ -39972,6 +39973,13 @@ var render = function() {
                             "v-col",
                             { attrs: { cols: "12", md: "6" } },
                             [
+                              _c("label", [
+                                _c("strong", [_vm._v("Booking No.:")]),
+                                _vm._v(
+                                  " " + _vm._s(_vm.editedItem.bookingNumber)
+                                )
+                              ]),
+                              _vm._v(" "),
                               _c("v-text-field", {
                                 attrs: { label: "Name", required: "" },
                                 model: {
@@ -39990,6 +39998,11 @@ var render = function() {
                             "v-col",
                             { attrs: { cols: "12", md: "6" } },
                             [
+                              _c("label", [
+                                _c("strong", [_vm._v("Type: ")]),
+                                _vm._v(" " + _vm._s(_vm.editedItem.productName))
+                              ]),
+                              _vm._v(" "),
                               _c("v-select", {
                                 ref: "instructor",
                                 attrs: {
@@ -39997,27 +40010,23 @@ var render = function() {
                                   label: "Assigned Instructor",
                                   "item-text": "name",
                                   "item-value": "id",
-                                  hint:
-                                    _vm.selectInstructor.name +
-                                    ", " +
-                                    _vm.selectInstructor.id,
+                                  value: _vm.editedItem.instructor_id,
                                   "persistent-hint": "",
                                   dense: "",
                                   outlined: "",
                                   "hide-details": "",
-                                  "return-object": "",
                                   required: ""
                                 },
                                 model: {
-                                  value: _vm.editedItem.selectInstructor,
+                                  value: _vm.editedItem.instructor_id,
                                   callback: function($$v) {
                                     _vm.$set(
                                       _vm.editedItem,
-                                      "selectInstructor",
+                                      "instructor_id",
                                       $$v
                                     )
                                   },
-                                  expression: "editedItem.selectInstructor"
+                                  expression: "editedItem.instructor_id"
                                 }
                               })
                             ],
