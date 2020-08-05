@@ -4,6 +4,7 @@
 /storage/*.key
 /vendor
 /config/database.php
+resources/js/pages/Reception.vue
 .env
 .env.backup
 .phpunit.result.cache

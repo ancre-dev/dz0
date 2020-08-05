@@ -11,7 +11,7 @@
                             <v-list-item-title>Home</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
-                        
+
                         <v-list-item to="/agents" link>
                             <v-list-item-action>
                                 
@@ -20,16 +20,16 @@
                                 Agents
                             </v-list-item-content>
                         </v-list-item>
-                        <!-- <v-list-item link>
+                         <v-list-item to="/reception" link>
                             <v-list-item-action>
-                                <v-icon>mdi-map-marker</v-icon>
+                                
                             </v-list-item-action>
                             <v-list-item-content>
-                                <v-list-item-title>Locations</v-list-item-title>
+                                <v-list-item-title>Reception</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
         
-                         <v-list-item to="/gear-set-tracking" link>
+                        <!-- <v-list-item to="/gear-set-tracking" link>
                             <v-list-item-action>
                                 <v-icon>mdi-home</v-icon>
                             </v-list-item-action>
