@@ -2533,8 +2533,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2566,6 +2564,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       //Form:
       valid: true,
       editedIndex: -1,
+      saved: false,
       //Placeholder :
       editedItem: {
         fullName: '',
@@ -2632,11 +2631,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var p = parseFloat(this.editedItem.price),
           ow = parseFloat(this.overweight),
           d = parseFloat(this.editedItem.discount);
-      console.log("p: ", p);
-      console.log("ow: ", ow);
-      console.log("d: ", d);
-      console.log(this.editedItem);
       return p + ow - d;
+    },
+    waiver: function waiver() {
+      return '/fillwaiver/' + this.editedItem.id;
     }
   }),
   watch: {
@@ -2660,6 +2658,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.$nextTick(function () {
         _this.editedItem = Object.assign({}, _this.defaultItem);
         _this.editedIndex = -1;
+        _this.saved = false;
       });
     },
     save: function save() {
@@ -2670,8 +2669,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           Object.assign(_this2.jumps[_this2.editedIndex], _this2.editedItem);
-
-          _this2.close();
+          _this2.saved = true; //this.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -7723,7 +7721,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nhr { margin: 1em 0 1em 0\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\nh3 { text-align: right;\n}\n ", ""]);
+exports.push([module.i, "\nhr { margin: 1em 0 1em 0\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\n ", ""]);
 
 // exports
 
@@ -41372,7 +41370,8 @@ var render = function() {
                                     "v-btn",
                                     {
                                       attrs: {
-                                        disabled: "",
+                                        href: _vm.waiver,
+                                        disabled: !_vm.saved,
                                         color: "green darken-3"
                                       }
                                     },
@@ -41383,11 +41382,27 @@ var render = function() {
                                     ]
                                   ),
                                   _vm._v(" "),
+                                  _c(
+                                    "v-btn",
+                                    {
+                                      attrs: { disabled: !_vm.saved },
+                                      on: { click: _vm.close }
+                                    },
+                                    [
+                                      _c("v-icon", { attrs: { left: "" } }, [
+                                        _vm._v("mdi-close")
+                                      ]),
+                                      _vm._v("Close\n                  ")
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
                                   _c("v-spacer"),
                                   _vm._v(" "),
                                   _c(
                                     "v-btn",
                                     {
+                                      class: { hidden: _vm.saved },
                                       attrs: {
                                         color: "blue darken-1",
                                         text: ""
@@ -41400,8 +41415,10 @@ var render = function() {
                                   _c(
                                     "v-btn",
                                     {
+                                      class: { hidden: _vm.saved },
                                       attrs: {
                                         color: "blue darken-1",
+                                        disabled: !_vm.valid,
                                         text: "",
                                         type: "Submit"
                                       }

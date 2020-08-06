@@ -207,14 +207,17 @@
                         
                   
                   <v-card-actions>
-                    <v-btn disabled
+                    <v-btn v-bind:href="waiver" :disabled="!saved"
                     color="green darken-3"
                   >
                     Get Waiver
-                  </v-btn> 
+                  </v-btn>
+                  <v-btn @click="close" :disabled="!saved">
+                    <v-icon left>mdi-close</v-icon>Close
+                  </v-btn>
                   <v-spacer></v-spacer>
-                  <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                  <v-btn color="blue darken-1" text type="Submit">Save</v-btn>
+                  <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
+                  <v-btn :class="{ hidden: saved }" color="blue darken-1" :disabled="!valid" text type="Submit">Save</v-btn>
                 </v-card-actions>
                     </v-col>
 
@@ -233,8 +236,6 @@
         :items-per-page="10"
         class="elevation-1"
       >
-
-    
         <template v-slot:item.actions="{ item }">
 
             <v-btn small class="ma-2 success" @click="checkIn(item)">
@@ -244,9 +245,6 @@
               <v-icon left>mdi-cancel</v-icon> Cancel
             </v-btn>
         </template>
-         
-
-        
     </v-data-table>
 </v-main>
 
@@ -271,6 +269,7 @@ import { mapState } from 'vuex'
                 //Form:
                 valid : true,
                 editedIndex: -1,
+                saved: false,
 
                 //Placeholder :
                 editedItem: {
@@ -370,19 +369,13 @@ import { mapState } from 'vuex'
                 ow = parseFloat(this.overweight),
                 d = parseFloat(this.editedItem.discount);
 
-
-                console.log("p: ", p);
-                console.log("ow: ", ow);
-
-                console.log("d: ", d);
-
-                console.log(this.editedItem);
-
-
                 return (( p + ow ) - d)
+            },
+            waiver () {
 
+                return '/fillwaiver/' + this.editedItem.id;
 
-              }
+            }
         },
 
         watch: {
@@ -407,6 +400,7 @@ import { mapState } from 'vuex'
                 this.$nextTick(() => {
                   this.editedItem = Object.assign({}, this.defaultItem)
                   this.editedIndex = -1
+                  this.saved = false;
                 })
               },
 
@@ -421,7 +415,8 @@ import { mapState } from 'vuex'
                         .then( response => {
 
                             Object.assign(this.jumps[this.editedIndex], this.editedItem)
-                            this.close();
+                        this.saved = true;
+                            //this.close();
                             
                         })
                         .catch( err => {
@@ -468,4 +463,7 @@ import { mapState } from 'vuex'
 }
 
 h3 { text-align: right; }
+
+.hidden { display: none; }
  </style>
+}
