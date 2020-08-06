@@ -61,10 +61,17 @@ class JumpController extends Controller
 
         $jump = Jump::find($id);
 
-        //dd($request);
 
         $jump->instructor_id = $request->instructor_id;
+        $jump->agent_id = $request->agent_id;
+        $jump->status = 2; //completed
+        $jump->overweight = $request->overweight;
+
+
+
         $jump->customer->fullName = $request->fullName;
+        $jump->customer->weight = $request->weight;
+        $jump->customer->height = $request->height;
 
         $jump->push();
         
