@@ -137,20 +137,23 @@ class CustomerController extends Controller
             // Get data
             $pdf = new Pdf('digital_waiver2019.pdf');
 
+
+            $dob=date_create($c->dateOfBirth);
+
             
             if (!$pdf->fillForm([
                 'Full Name'=> $c->fullName,
                 'Photo Identification Number (License/Passport)' => $c->IDnumber,
-                'State/Country of License/Passport' => $c->country,
-                'Birth Date' => $c->dateOfBirth,
+                'State/Country of License/Passport' => $c->state ."/". $c->countryCode,
+                'Birth Date' => date_format($dob,"m/d/Y"),
                 'Sex/Gender' => $c->gender,
                 'Weight' => $c->weight,
                 'Height' => $c->height,
                 'Street' => $c->address1,
                 'City' => $c->city,
                 'State' => $c->state,
-                'Zipcode' => $c->postalcode,
-                'Country' => $c->country,
+                'Zipcode' => $c->postcode,
+                'Country' => $c->countryCode,
                 'Phone Number' => $c->phoneNumber,
                 'Email Address' => $c->emailAddress,
                 'Number of Previous Jumps' => $c->previousJumps,
@@ -161,7 +164,7 @@ class CustomerController extends Controller
                 ->send($filename)) {
 
                 $error = $pdf->getError();
-                var_dump($error);
+                
                 echo "Error";
             }
 

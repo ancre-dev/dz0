@@ -66,12 +66,27 @@ class JumpController extends Controller
         $jump->agent_id = $request->agent_id;
         $jump->status = 2; //completed
         $jump->overweight = $request->overweight;
-
+        $jump->discount = $request->discount;
+        $jump->price = $request->price;
+        $jump->paymentMethod = $request->paymentMethod;
+        $jump->transport = $request->transport;
 
 
         $jump->customer->fullName = $request->fullName;
+        $jump->customer->emailAddress = $request->emailAddress;
         $jump->customer->weight = $request->weight;
         $jump->customer->height = $request->height;
+        $jump->customer->IDnumber = $request->IDnumber;
+        $jump->customer->dateOfBirth = $request->dateOfBirth;
+        $jump->customer->gender = $request->gender;
+        $jump->customer->address1 = $request->address1;
+        $jump->customer->city = $request->city;
+        $jump->customer->state = $request->state;
+        $jump->customer->postcode = $request->postcode;
+        $jump->customer->countryCode = $request->countryCode;
+        $jump->customer->phoneNumber = $request->phoneNumber;
+        $jump->customer->previousJumps = $request->previousJumps;
+        $jump->customer->uspaNum = $request->uspaNum;
 
         $jump->push();
         

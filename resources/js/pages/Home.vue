@@ -5,9 +5,10 @@
 
         <v-dialog v-model="dialog">
             <v-card>
-                <v-card-title>
+                <!-- <v-card-title>
                   <span class="headline">{{ formTitle }}</span>
-                </v-card-title>
+                  
+                </v-card-title> -->
             
                 <v-form @submit.prevent="save"
                 v-model="valid">
@@ -15,85 +16,212 @@
                   
                 <v-row>
                     <v-col cols="12" md="6">
-                    <label><strong>Booking No.:</strong> {{ editedItem.bookingNumber }}</label>
-                        <v-text-field 
+                    <label><strong>{{ formTitle }} Booking No.:</strong> {{ editedItem.bookingNumber }}</label>
+
+                          <v-row>
+                              <v-col cols="12" md="6">
+                                <v-text-field 
                         v-model="editedItem.fullName"
-                        label="Name"
+                        label="Full Name"
                         required
                         ></v-text-field>
+                                  <v-text-field
+                                    v-model="editedItem.dateOfBirth" type="date"
+                                    label="DOB"
+                                    required
+                                  ></v-text-field>
 
-                        <v-row>
-                            <v-col cols="12" md="6">
-                                <v-text-field type="number"
-                                v-model="editedItem.weight"
-                                label="Weight"
-                                ></v-text-field>
-                            </v-col>
-                            <v-row>
-                                <v-col>
-                                    <v-text-field type="number"
-                                    v-model="editedItem.height"
+                                  <v-text-field type="number"
+                                    v-model="editedItem.weight"
                                     label="Weight"
                                     ></v-text-field>
-                                </v-col>
-                            </v-row>
-                        </v-row>
+                              </v-col>
 
+                               <v-col cols="12" md="6">
+                                 <v-text-field
+                            v-model="editedItem.IDnumber"
+                            label="Photo Identification #"
+                            required
+                          ></v-text-field>
+                                   <v-radio-group v-model="editedItem.gender">
+                                      <v-radio
+                                        label="Male"
+                                        value="Male"
+                                      ></v-radio>
+                                      <v-radio float-right
+                                        label="Female"
+                                        value="Female"
+                                      ></v-radio>
+                                   
+                                    </v-radio-group>
+
+                                    <v-text-field type="number"
+                                    v-model="editedItem.height"
+                                    label="Height"
+                                    ></v-text-field>
+                               </v-col>
+                          </v-row>
+
+                            <v-text-field
+                            v-model="editedItem.address1"
+                            label="Address"
+                            required
+                          ></v-text-field>
+                        <v-row>
+                            <v-col cols="12" md="6">
+                                <v-text-field
+                                v-model="editedItem.city"
+                                label="City"
+                                required
+                              ></v-text-field>
+                              <v-text-field
+                                v-model="editedItem.postcode"
+                                label="Zip Code"
+                                required
+                              ></v-text-field>
+                              <v-text-field
+                                v-model="editedItem.phoneNumber"
+                                label="Phone Number"
+                                required
+                              ></v-text-field>
+                              <v-text-field number
+                                v-model="editedItem.uspaNum"
+                                label="USPA Number"
+                                required
+                              ></v-text-field>
+                              
+                            </v-col>
+                            
+                            <v-col cols="12" md="6">
+                                <v-text-field
+                                v-model="editedItem.state"
+                                label="State"
+                                required
+                              ></v-text-field>
+                              <v-text-field
+                                v-model="editedItem.countryCode"
+                                label="Country"
+                                required
+                              ></v-text-field>
+
+                                <v-text-field
+                                v-model="editedItem.emailAddress"
+                                :rules="emailRules"
+                                label="E-mail"
+                                required
+                              ></v-text-field>
+                              <v-text-field number
+                                v-model="editedItem.previousJumps"
+                                label="Number of previous Jumps"
+                                required
+                              ></v-text-field>
+                            </v-col>
+                            
+                        </v-row>
                     </v-col>
             
                     <v-col cols="12" md="6">
-                        <label><strong>Type: </strong> {{ editedItem.productName }}</label>
+                        <h3><strong>Type: </strong> {{ editedItem.productName }}</h3>
      
-                        <v-select
-                          v-model="editedItem.instructor_id"
-                          :items="instructors"
-                          ref="instructor"
-                          label="Assigned Instructor"
-                          item-text="name"
-                          item-value="id"
-                          :value="editedItem.instructor_id"
-                          persistent-hint
-                          dense
-                          outlined
-                          hide-details
-                          required
-                        ></v-select>
+                        <v-row>
+                            <v-col>
+                               
+                                
+                                <label for="paymentMethod">Payment Method</label>
+                                <v-radio-group v-model="editedItem.paymentMethod">
+                                      <v-radio
+                                        label="CC"
+                                        value="CC"
+                                      ></v-radio>
+                                      <v-radio float-right
+                                        label="Cash"
+                                        value="Cash"
+                                      ></v-radio>
+                                   
+                                    </v-radio-group>
+
+                                <label for="Transport">Transport</label>
+                                Should I add the transport status?
+                                <v-radio-group v-model="editedItem.transport">
+                                      <v-radio
+                                        label="Bus"
+                                        value="Bus"
+                                      ></v-radio>
+                                      <v-radio float-right
+                                        label="Airplane"
+                                        value="Airplane"
+                                      ></v-radio>
+                                   
+                                    </v-radio-group>
+                                 <v-select
+                                  v-model="editedItem.instructor_id"
+                                  :items="instructors"
+                                  ref="instructor"
+                                  label="Assigned Instructor"
+                                  item-text="name"
+                                  item-value="id"
+                                  :value="editedItem.instructor_id"
+                                  persistent-hint
+                                  dense
+                                  outlined
+                                  hide-details
+                                  required
+                                ></v-select>
+                                
+                                <hr />
+                                
+                                <v-select
+                                  v-model="editedItem.agent_id"
+                                  :items="agents"
+                                  ref="agent"
+                                  label="Agent"
+                                  item-text="name"
+                                  item-value="id"
+                                  :value="editedItem.agent_id"
+                                  persistent-hint
+                                  dense
+                                  outlined
+                                  hide-details
+                                ></v-select>
+                                <hr />
+                            </v-col>
+
+                            <v-col>
+                                <v-text-field ref="price" readonly type="number" v-model="editedItem.price"
+                                                 label="Price"
+                                    ></v-text-field>
+                                
+                                    <v-text-field type="number" readonly
+                                    v-model="overweight"
+                                    label="Overweight Surcharge"
+                                    ></v-text-field>
+                                
+                                    <v-text-field ref="discount" type="number" v-model="editedItem.discount"
+                                                 label="Discount"
+                                    ></v-text-field>
+                                    <strong>{{total}}</strong>
+                            </v-col>
+
+                        </v-row>
+
                         
-                        <hr />
-
-                        <v-select
-                          v-model="editedItem.agent_id"
-                          :items="agents"
-                          ref="agent"
-                          label="Agent"
-                          item-text="name"
-                          item-value="id"
-                          :value="editedItem.agent_id"
-                          persistent-hint
-                          dense
-                          outlined
-                          hide-details
-                        ></v-select>
-
-                        <v-text-field type="number"
-                        v-model="overweight"
-                        label="Overweight Surcharge"
-                        ></v-text-field>
                   
-                    </v-col>
-                </v-row>
-                </v-card-text>
-            
-                <v-card-actions>
+                  <v-card-actions>
                     <v-btn disabled
-                color="green darken-3"
-              >
-                Get Waiver
-              </v-btn> 
+                    color="green darken-3"
+                  >
+                    Get Waiver
+                  </v-btn> 
                   <v-spacer></v-spacer>
                   <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
                   <v-btn color="blue darken-1" text type="Submit">Save</v-btn>
                 </v-card-actions>
+                    </v-col>
+
+                </v-row>
+                </v-card-text>
+            
+                
                 </v-form>
             </v-card>
         </v-dialog>
@@ -147,25 +275,62 @@ import { mapState } from 'vuex'
                 //Placeholder :
                 editedItem: {
                     fullName: '',
+                    dateOfBirth:'',
+                    gender:'',
                     weight: 0,
                     height: 0,
 
+                    address1:'',
+                    city:'',
+                    postcode:'',
+                    phoneNumber:'',
+                    state:'',
+                    countryCode:'',
+                    emailAddress:'',
+                    previousJumps: null,
+                    uspaNum: null,
+
+                    overweight: 0,
                     instructor_id: 0,
                     agent_id: 0,
-                    overweight: 0,
+                    discount: 0,
+                    price: 0,
+                    paymentMethod: '',
+                    transport: '',
 
                   },
 
-                //Customer
-                fullName : '',
-                weight: 0,
-                height: 0,
+
+                  fullName: '',
+                    
+                    dateOfBirth:'',
+                    gender:'',
+                    weight: 0,
+                    height: 0,
+                    address1:'',
+                    city:'',
+                    postcode:'',
+                    phoneNumber:'',
+                    state:'',
+                    countryCode:'',
+                    emailAddress:'',
+                    previousJumps: null,
+                    uspaNum: null,
+
+                    instructor_id: 0,
+                    agent_id: 0,
+                    
+                    discount: 0,
+                    price: 0,
+                    paymentMethod: '',
+                    transport: '',
+
+                    emailRules: [
+                        v => !!v || 'E-mail is required',
+                        v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
+                      ],
 
 
-                //Jump
-                instructor_id : null,
-                agent_id: 0,
-                
             }
         },
 
@@ -199,6 +364,25 @@ import { mapState } from 'vuex'
                   return 0;
                 
             },
+            total () {
+
+                var p = parseFloat(this.editedItem.price),
+                ow = parseFloat(this.overweight),
+                d = parseFloat(this.editedItem.discount);
+
+
+                console.log("p: ", p);
+                console.log("ow: ", ow);
+
+                console.log("d: ", d);
+
+                console.log(this.editedItem);
+
+
+                return (( p + ow ) - d)
+
+
+              }
         },
 
         watch: {
@@ -232,7 +416,7 @@ import { mapState } from 'vuex'
 
 
                     this.editedItem.overweight = this.overweight;//Im not sure how to do this correctly
-                    
+
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
@@ -275,4 +459,13 @@ import { mapState } from 'vuex'
         }
     }
 </script>
-<style>hr { margin: 1em 0 1em 0  } </style>
+<style>hr { margin: 1em 0 1em 0  }
+.v-input--radio-group--column .v-input--radio-group__input {
+    flex-direction: row;
+    justify-content: space-around;
+
+    label { margin:0; }
+}
+
+h3 { text-align: right; }
+ </style>

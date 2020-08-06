@@ -17,7 +17,7 @@ class CreateJumpsTable extends Migration
             $table->id();
             $table->tinyInteger('status')->default('1');
             $table->float('overweight')->nullable();
-            $table->float('discount')->nullable();
+            $table->float('discount')->default(0);
             $table->dateTime('startTime');
             $table->String('productId');
             $table->String('productName');

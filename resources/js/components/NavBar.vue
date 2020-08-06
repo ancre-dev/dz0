@@ -20,7 +20,7 @@
                                 Agents
                             </v-list-item-content>
                         </v-list-item>
-                         <v-list-item to="/reception" link>
+                        <!-- <v-list-item to="/reception" link>
                             <v-list-item-action>
                                 
                             </v-list-item-action>
@@ -29,7 +29,7 @@
                             </v-list-item-content>
                         </v-list-item>
         
-                        <!-- <v-list-item to="/gear-set-tracking" link>
+                         <v-list-item to="/gear-set-tracking" link>
                             <v-list-item-action>
                                 <v-icon>mdi-home</v-icon>
                             </v-list-item-action>
