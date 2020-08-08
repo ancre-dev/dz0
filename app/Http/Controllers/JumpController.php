@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jump;
 use App\Customer;
+use App\Agent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -19,6 +20,7 @@ class JumpController extends Controller
         $customers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->whereDate('startTime', '>=', date('Y-m-d'))
+            ->orderBy('startTime','ASC')
             ->get(); 
         //return Jump::all();
 
@@ -71,7 +73,6 @@ class JumpController extends Controller
         $jump->paymentMethod = $request->paymentMethod;
         $jump->transport = $request->transport;
 
-
         $jump->customer->fullName = $request->fullName;
         $jump->customer->emailAddress = $request->emailAddress;
         $jump->customer->weight = $request->weight;
@@ -104,5 +105,32 @@ class JumpController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+
+    public function totals() {
+
+        // SELECT WEEK(startTime) AS weekNum, a.id agentID, a.name, productName, count(j.id) as total FROM `jumps` j LEFT JOIN agents as a ON a.id = j.agent_id GROUP BY a.id, WEEK(startTime), productId ORDER BY startTime, a.name
+
+
+        $totals = DB::table('agents')->select(
+        DB::raw('WEEK(startTime) AS weekNum'),
+         DB::raw('agents.id agentID'),
+         DB::raw('agents.name agentName'),
+         'productName',
+        DB::raw('count(jumps.id) as total'),
+
+
+     )
+            ->leftJoin('jumps', 'agent_id', '=', 'agents.id')
+            ->whereDate('startTime', '>=', date('Y-m-d'))
+            ->groupBy('agents.id',
+                DB::raw('WEEK(startTime)'),
+                'productId')
+            ->orderBy('startTime','ASC','agents.name')
+            ->get(); 
+        
+
+        return $totals;
     }
 }

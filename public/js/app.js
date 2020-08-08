@@ -2634,7 +2634,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return p + ow - d;
     },
     waiver: function waiver() {
-      return '/fillwaiver/' + this.editedItem.id;
+      return '/fillwaiver/' + this.editedItem.customer_id;
     }
   }),
   watch: {
@@ -41415,11 +41415,9 @@ var render = function() {
                                   _c(
                                     "v-btn",
                                     {
-                                      class: { hidden: _vm.saved },
                                       attrs: {
                                         color: "blue darken-1",
                                         disabled: !_vm.valid,
-                                        text: "",
                                         type: "Submit"
                                       }
                                     },

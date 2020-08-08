@@ -217,7 +217,7 @@
                   </v-btn>
                   <v-spacer></v-spacer>
                   <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
-                  <v-btn :class="{ hidden: saved }" color="blue darken-1" :disabled="!valid" text type="Submit">Save</v-btn>
+                  <v-btn color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
                 </v-card-actions>
                     </v-col>
 
@@ -373,7 +373,7 @@ import { mapState } from 'vuex'
             },
             waiver () {
 
-                return '/fillwaiver/' + this.editedItem.id;
+                return '/fillwaiver/' + this.editedItem.customer_id;
 
             }
         },
@@ -438,18 +438,10 @@ import { mapState } from 'vuex'
                     .catch( err => {
                         console.log( err )
                     })
-
-
-
-
                   
                 }
 
-                
-
             }
-
-
             
         }
     }

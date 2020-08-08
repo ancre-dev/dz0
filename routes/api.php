@@ -18,6 +18,7 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+Route::get('jumps/totals', 'JumpController@totals');
 Route::apiResource('/agents', 'AgentController');
 Route::apiResource('/instructors', 'InstructorController');
 Route::apiResource('/jumpTypes', 'JumpTypeController');
