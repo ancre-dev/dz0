@@ -2043,6 +2043,22 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -3275,6 +3291,71 @@ __webpack_require__.r(__webpack_exports__);
       });
     }
   }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Totals.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/Totals.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {};
+  },
+  mounted: function mounted() {
+    this.$store.dispatch('fetchData');
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['totals'])), {}, {
+    headers: function headers() {
+      var s = new Set();
+      var f;
+      this.totals.forEach(function (item) {
+        for (f in item) {
+          s.add(f);
+        }
+      });
+      return Array.from(s).map(function (a) {
+        return {
+          text: a.toUpperCase(),
+          value: a
+        };
+      });
+    }
+  }),
+  watch: {
+    dialog: function dialog(val) {//  val || this.close()
+    }
+  },
+  methods: {}
 });
 
 /***/ }),
@@ -40418,6 +40499,33 @@ var render = function() {
                   ])
                 ],
                 1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item-content",
+                [
+                  _c("v-list-item-title", { staticClass: "title" }, [
+                    _vm._v(
+                      "\n                            Reports\n                          "
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item",
+                    { attrs: { to: "/totals", link: "" } },
+                    [
+                      _c("v-list-item-action"),
+                      _vm._v(" "),
+                      _c("v-list-item-content", [
+                        _vm._v(
+                          "\n                                Totals\n                            "
+                        )
+                      ])
+                    ],
+                    1
+                  )
+                ],
+                1
               )
             ],
             1
@@ -42119,6 +42227,42 @@ var render = function() {
         ],
         1
       )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Totals.vue?vue&type=template&id=73bb70f8&":
+/*!****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/Totals.vue?vue&type=template&id=73bb70f8& ***!
+  \****************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-main",
+    { staticClass: "pa-2", attrs: { fluid: "" } },
+    [
+      _c("h1", [_vm._v("Weekly Totals")]),
+      _vm._v("\n\n    Only completed jumps are added to the report\n\n\n    "),
+      _c("v-data-table", {
+        staticClass: "elevation-1",
+        attrs: { headers: _vm.headers, items: _vm.totals, "items-per-page": 10 }
+      })
     ],
     1
   )
@@ -102976,6 +103120,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/pages/Totals.vue":
+/*!***************************************!*\
+  !*** ./resources/js/pages/Totals.vue ***!
+  \***************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Totals_vue_vue_type_template_id_73bb70f8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Totals.vue?vue&type=template&id=73bb70f8& */ "./resources/js/pages/Totals.vue?vue&type=template&id=73bb70f8&");
+/* harmony import */ var _Totals_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Totals.vue?vue&type=script&lang=js& */ "./resources/js/pages/Totals.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Totals_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Totals_vue_vue_type_template_id_73bb70f8___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Totals_vue_vue_type_template_id_73bb70f8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/pages/Totals.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/pages/Totals.vue?vue&type=script&lang=js&":
+/*!****************************************************************!*\
+  !*** ./resources/js/pages/Totals.vue?vue&type=script&lang=js& ***!
+  \****************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Totals_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Totals.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Totals.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Totals_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/pages/Totals.vue?vue&type=template&id=73bb70f8&":
+/*!**********************************************************************!*\
+  !*** ./resources/js/pages/Totals.vue?vue&type=template&id=73bb70f8& ***!
+  \**********************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Totals_vue_vue_type_template_id_73bb70f8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Totals.vue?vue&type=template&id=73bb70f8& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Totals.vue?vue&type=template&id=73bb70f8&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Totals_vue_vue_type_template_id_73bb70f8___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Totals_vue_vue_type_template_id_73bb70f8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/router.js":
 /*!********************************!*\
   !*** ./resources/js/router.js ***!
@@ -102994,6 +103207,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pages_Agent__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./pages/Agent */ "./resources/js/pages/Agent.vue");
 /* harmony import */ var _pages_Home__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pages/Home */ "./resources/js/pages/Home.vue");
 /* harmony import */ var _pages_Instructor__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./pages/Instructor */ "./resources/js/pages/Instructor.vue");
+/* harmony import */ var _pages_Totals__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./pages/Totals */ "./resources/js/pages/Totals.vue");
 
  //Views
 
@@ -103002,7 +103216,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
- //import Reports from './pages/Reports'
+
 
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]);
 /* harmony default export */ __webpack_exports__["default"] = (new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
@@ -103015,13 +103229,16 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     component: _pages_Agent__WEBPACK_IMPORTED_MODULE_5__["default"]
   }, {
     path: '/home',
-    component: _pages_Home__WEBPACK_IMPORTED_MODULE_6__["default"]
+    component: _pages_Totals__WEBPACK_IMPORTED_MODULE_8__["default"]
   }, {
     path: '/instructors',
     component: _pages_Instructor__WEBPACK_IMPORTED_MODULE_7__["default"]
   }, {
     path: '/reception',
     component: _pages_Reception__WEBPACK_IMPORTED_MODULE_4__["default"]
+  }, {
+    path: '/totals',
+    component: _pages_Totals__WEBPACK_IMPORTED_MODULE_8__["default"]
   }]
 }));
 
@@ -103056,7 +103273,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     agents: [],
     instructors: [],
     customers: [],
-    jumps: []
+    jumps: [],
+    totals: []
   },
   mutations: {
     SET_AGENTS: function SET_AGENTS(state, agents) {
@@ -103070,12 +103288,15 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     SET_JUMPS: function SET_JUMPS(state, jumps) {
       state.jumps = jumps;
+    },
+    SET_TOTALS: function SET_TOTALS(state, totals) {
+      state.totals = totals;
     }
   },
   actions: {
     fetchData: function fetchData(_ref) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var commit, response, agents, respInstructors, instructors, rCustomers, customers, rJumps, jumps;
+        var commit, response, agents, respInstructors, instructors, rCustomers, customers, rJumps, jumps, rTotals, totals;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
@@ -103109,8 +103330,15 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 rJumps = _context.sent;
                 jumps = rJumps.data;
                 commit('SET_JUMPS', jumps);
+                _context.next = 23;
+                return axios.get("/api/jumps/totals");
 
-              case 21:
+              case 23:
+                rTotals = _context.sent;
+                totals = rTotals.data;
+                commit('SET_TOTALS', totals);
+
+              case 26:
               case "end":
                 return _context.stop();
             }

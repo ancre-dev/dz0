@@ -19,51 +19,18 @@
     export default {
         data() {
             return {
-                // headers: [
-                //     { text: '', value: 'data-table-expand' },
-                //     { text: 'Name', align: 'start', sortable: true, value: 'name', },
-                //     { text: 'Email', align: 'start', sortable: true, value: 'email', },
-                // ],
 
-                items: [{
-          id: 1,
-          item: 'apple',
-          taste: 'good',
-          item2: 'papaya',
-          taste2: 'bad'
-        }, {
-          id: 2,
-          item: 'melon',
-          taste: 'bad'
-        },
-        {
-          id: 3,
-          item: 'orange',
-          taste: 'good',
-          item2: 'banana',
-          taste2: 'bad',
-          item3: 'grape',
-          taste3: 'good'
-        }
-      ]
-    
-                
-                
-                
              
             }
         },
 
         mounted () {
             this.$store.dispatch('fetchData')
-
-
         },
 
 
         computed: {
             ...mapState(['totals']),
-            ...mapState(['agents']),
 
 
             headers() {
@@ -78,13 +45,19 @@
               });
 
               return Array.from(s).map(a => {
+
+                
+
                 return {
+
                   text: a.toUpperCase(),
                   value: a
                 }
               });
-
+                
             }
+
+
 
         },
 
@@ -97,10 +70,7 @@
         
         methods: {
 
-
-
-
-
+        
         }
     }
 </script>

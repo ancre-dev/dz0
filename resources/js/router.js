@@ -9,7 +9,7 @@ import Reception from './pages/Reception'
 import Agent from './pages/Agent'
 import Home from './pages/Home'
 import Instructor from './pages/Instructor'
-//import Reports from './pages/Reports'
+import Totals from './pages/Totals'
 
 Vue.use(VueRouter)
 
@@ -19,8 +19,9 @@ export default new VueRouter({
         
         { path: '/customers', component: Customer },
         { path: '/agents', component: Agent },
-        { path: '/home', component: Home },
+        { path: '/home', component: Totals },
         { path: '/instructors', component: Instructor },
         { path: '/reception', component: Reception },
+        { path: '/totals', component: Totals },
     ]
 })

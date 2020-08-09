@@ -10,7 +10,8 @@ export default new Vuex.Store({
         agents: [],
         instructors: [],
         customers: [],
-        jumps: []
+        jumps: [],
+        totals:[]
     },
 
     mutations: {
@@ -27,6 +28,10 @@ export default new Vuex.Store({
 
         SET_JUMPS (state, jumps) {
             state.jumps = jumps
+        },
+
+        SET_TOTALS (state, totals) {
+            state.totals = totals
         },
     },
 
@@ -48,6 +53,10 @@ export default new Vuex.Store({
             const rJumps = await axios.get(`/api/jumps`)
             const jumps = rJumps.data
             commit('SET_JUMPS', jumps)
+
+            const rTotals = await axios.get(`/api/jumps/totals`)
+            const totals = rTotals.data
+            commit('SET_TOTALS', totals)
         }
     },
 
