@@ -9,6 +9,7 @@ use App\Customer;
 use App\Agent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 
 class JumpController extends Controller
 {
@@ -19,11 +20,20 @@ class JumpController extends Controller
      */
     public function index()
     {
+        
+
         $customers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->whereDate('startTime', '>=', date('Y-m-d'))
             ->orderBy('startTime','ASC')
             ->get(); 
+
+            $customers = collect($customers)->map(function ($c) {
+            $c->startTime = date("d M Y", strtotime($c->startTime));
+
+            return $c;
+        });
+
         //return Jump::all();
 
         return $customers;
@@ -109,21 +119,25 @@ class JumpController extends Controller
         //
     }
 
+    public function canceled() {
+
+    }
+
 
     public function totals() {
         //agents
         //  "SELECT WEEK(startTime) AS weekNum, a.id agentID, a.name, productName, count(j.id) as total FROM jumps j LEFT JOIN agents as a ON a.id = j.agent_id WHERE status = 2 GROUP BY a.id, WEEK(startTime), productId ORDER BY startTime, a.name";
 
-        $query = 'SELECT WEEK(startTime) AS week, SUM( IF(productId = "41556Y6CJRH1735A07AC58_MFAPYKWW", 1, 0) ) as "Naked", SUM( IF(productId = "41556Y6CJRH1735A07AC58_PNUXUNMH", 1, 0) ) as "Canyon", SUM( IF(productId = "41556Y6CJRH1735A07AC58_XTLJMYUJ", 1, 0) ) as "Extreme" FROM `jumps` j WHERE status = 2 GROUP BY WEEK(startTime) ORDER BY startTime';
+        $query = 'SELECT WEEK(startTime) AS week, SUM( IF(productId = "41556Y6CJRH1735A07AC58_MFAPYKWW", 1, 0) ) as "Naked", SUM( IF(productId = "41556Y6CJRH1735A07AC58_PNUXUNMH", 1, 0) ) as "Canyon", SUM( IF(productId = "41556Y6CJRH1735A07AC58_XTLJMYUJ", 1, 0) ) as "Extreme" FROM `jumps` j  WHERE status = 2 GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
 
          $totals = DB::select( DB::raw($query));
 
 
          foreach ($totals as $t ) {
              
-             $range = $this->getStartAndEndDate($t->week, 2020);
+             $w = $t->week + 1;
+             $range = $this->getStartAndEndDate($w, 2020);
              $t->week = $range['week_start'] . " - " . $range['week_end'];
-
 
          }
         
