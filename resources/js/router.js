@@ -19,7 +19,7 @@ export default new VueRouter({
         
         { path: '/customers', component: Customer },
         { path: '/agents', component: Agent },
-        { path: '/home', component: Totals },
+        { path: '/home', component: Home },
         { path: '/instructors', component: Instructor },
         { path: '/reception', component: Reception },
         { path: '/totals', component: Totals },

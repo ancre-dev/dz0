@@ -103229,7 +103229,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     component: _pages_Agent__WEBPACK_IMPORTED_MODULE_5__["default"]
   }, {
     path: '/home',
-    component: _pages_Totals__WEBPACK_IMPORTED_MODULE_8__["default"]
+    component: _pages_Home__WEBPACK_IMPORTED_MODULE_6__["default"]
   }, {
     path: '/instructors',
     component: _pages_Instructor__WEBPACK_IMPORTED_MODULE_7__["default"]

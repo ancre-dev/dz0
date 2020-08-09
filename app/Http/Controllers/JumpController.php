@@ -119,23 +119,6 @@ class JumpController extends Controller
          $totals = DB::select( DB::raw($query));
 
 
-     //    $totals = DB::table('agents')->select(
-     //    DB::raw('WEEK(startTime) AS weekNum'),
-     //     DB::raw('agents.id agentID'),
-     //     DB::raw('agents.name agentName'),
-     //     'productName',
-     //    DB::raw('count(jumps.id) as total'),
-
-
-     // )
-     //        ->leftJoin('jumps', 'agent_id', '=', 'agents.id')
-     //        ->where('status', '=', 2)
-     //        ->groupBy('agents.id',
-     //            DB::raw('WEEK(startTime)'),
-     //            'productId')
-     //        ->orderByRaw(DB::raw('WEEK(startTime) ASC'), 'agentID ASC')
-     //        ->get(); 
-
          foreach ($totals as $t ) {
              
              $range = $this->getStartAndEndDate($t->week, 2020);
