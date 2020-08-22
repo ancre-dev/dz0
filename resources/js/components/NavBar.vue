@@ -66,6 +66,39 @@
                                 Totals
                             </v-list-item-content>
                         </v-list-item>
+                        <v-list-item to="/canceled" link>
+                            <v-list-item-action>
+                              
+                            </v-list-item-action>
+                            <v-list-item-content>
+                                Lost Jumps
+                            </v-list-item-content>
+                        </v-list-item>
+                        <v-list-item>
+                            <v-list-item-action>
+                              
+                            </v-list-item-action>
+                            <v-list-item-content>
+                                Jumps by Instructor
+                            </v-list-item-content>
+                        </v-list-item>
+                        <v-list-item>
+                            <v-list-item-action>
+                              
+                            </v-list-item-action>
+                            <v-list-item-content>
+                                Jumps by Agent
+                            </v-list-item-content>
+                        </v-list-item>
+                        <v-list-item>
+                              <v-list-item-action>
+                              <v-icon>mdi-magnify</v-icon>    
+                            </v-list-item-action>
+                            <v-list-item-content>
+                                Search
+                            </v-list-item-content>
+                        </v-list-item>
+
 
 
                         </v-list-item-content>

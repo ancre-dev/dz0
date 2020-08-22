@@ -10,6 +10,7 @@ import Agent from './pages/Agent'
 import Home from './pages/Home'
 import Instructor from './pages/Instructor'
 import Totals from './pages/Totals'
+import Canceled from './pages/Canceled'
 
 Vue.use(VueRouter)
 
@@ -23,5 +24,6 @@ export default new VueRouter({
         { path: '/instructors', component: Instructor },
         { path: '/reception', component: Reception },
         { path: '/totals', component: Totals },
+        { path: '/canceled', component: Canceled },
     ]
 })

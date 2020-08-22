@@ -5,11 +5,6 @@
 
         <v-dialog v-model="dialog">
             <v-card>
-                <!-- <v-card-title>
-                  <span class="headline">{{ formTitle }}</span>
-                  
-                </v-card-title> -->
-            
                 <v-form @submit.prevent="save"
                 v-model="valid">
                 <v-card-text>
@@ -249,6 +244,18 @@
 </v-main>
 
 </template>
+<style>hr { margin: 1em 0 1em 0  }
+.v-input--radio-group--column .v-input--radio-group__input {
+    flex-direction: row;
+    justify-content: space-around;
+
+    label { margin:0; }
+}
+
+h3 { text-align: right; }
+
+.hidden { display: none; }
+ </style>
 
 <script>
 import { mapState } from 'vuex'
@@ -446,16 +453,3 @@ import { mapState } from 'vuex'
         }
     }
 </script>
-<style>hr { margin: 1em 0 1em 0  }
-.v-input--radio-group--column .v-input--radio-group__input {
-    flex-direction: row;
-    justify-content: space-around;
-
-    label { margin:0; }
-}
-
-h3 { text-align: right; }
-
-.hidden { display: none; }
- </style>
-}

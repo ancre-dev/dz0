@@ -28,10 +28,8 @@ class JumpController extends Controller
             ->orderBy('startTime','ASC')
             ->get(); 
 
-            $customers = collect($customers)->map(function ($c) {
+            collect($customers)->map(function ($c) {
             $c->startTime = date("d M Y", strtotime($c->startTime));
-
-            return $c;
         });
 
         //return Jump::all();
@@ -119,9 +117,58 @@ class JumpController extends Controller
         //
     }
 
-    public function canceled() {
+    /**
+     * Find jumps
+     *
+     * @param  array  $request
+     * @return $jumps
+     */
+    public function search(Request $request) {
+
+
+
+          $jumps = DB::table('jumps')
+        //      ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+
+              ->where('status',$request->status)
+              ->orderBy('startTime','ASC')
+              ->get(); 
+
+            collect($jumps)->map(function ($c) {
+            $c->startTime = date("d M Y", strtotime($c->startTime));
+        });
+
+
+        return $jumps;
+
 
     }
+
+
+    public function canceled() {
+
+
+
+          $jumps = DB::table('jumps')->select(DB::raw('count(id) as jumps, startTime'))
+        //      ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+
+              ->where('status',3)
+              ->groupBy('startTime')
+              ->orderBy('startTime','ASC')
+              ->get(); 
+
+            collect($jumps)->map(function ($c) {
+            $c->startTime = date("d M Y", strtotime($c->startTime));
+        });
+
+
+        return $jumps;
+
+
+    }
+
+
+
 
 
     public function totals() {

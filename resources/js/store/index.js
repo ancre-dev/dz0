@@ -11,7 +11,8 @@ export default new Vuex.Store({
         instructors: [],
         customers: [],
         jumps: [],
-        totals:[]
+        totals:[],
+        canceled:[],
     },
 
     mutations: {
@@ -32,6 +33,10 @@ export default new Vuex.Store({
 
         SET_TOTALS (state, totals) {
             state.totals = totals
+        },
+
+        SET_CANCELED (state, canceled) {
+            state.canceled = canceled
         },
     },
 
@@ -57,6 +62,10 @@ export default new Vuex.Store({
             const rTotals = await axios.get(`/api/jumps/totals`)
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
+
+            const rCanceled = await axios.get(`/api/jumps/canceled`)
+            const canceled = rCanceled.data
+            commit('SET_CANCELED', canceled)
         }
     },
 
