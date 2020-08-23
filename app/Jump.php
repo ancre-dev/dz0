@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Jump extends Model
 {
-	protected $fillable = ['status', 'overweight', 'discount', 'startTime', 'productId', 'productName', 'price', 'bookingNumber', 'customer_id', 'instructor_id', 'agent_id', 'paymentMethod', 'transport', 'creationAgent', 'transportStatus'];
+	protected $fillable = ['status', 'overweight', 'discount', 'startTime', 'productId', 'productName', 'price', 'bookingNumber', 'customer_id', 'instructor_id', 'agent_id', 'addon_id', 'tips', 'paymentMethod', 'transport', 'creationAgent', 'transportStatus'];
 
 	protected $cast = ['instructor_id' => 'integer'];
 
@@ -26,6 +26,17 @@ class Jump extends Model
 	public function customer()
 	{
 		return $this->belongsTo('App\Customer','customer_id');
+	}
+
+	public function addon()
+	{
+		return $this->belongsTo('App\Addon','addon_id');
+	}
+
+
+	public function merch()
+	{
+		return $this->belongsTo('App\Merch','merch_id');
 	}
 
 }

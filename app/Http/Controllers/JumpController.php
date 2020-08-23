@@ -76,10 +76,12 @@ class JumpController extends Controller
 
         $jump->instructor_id = $request->instructor_id;
         $jump->agent_id = $request->agent_id;
-        $jump->status = 2; //completed
+        $jump->addon_id = $request->addon_id;
+        $jump->status = 2; //checked-in
         $jump->overweight = $request->overweight;
         $jump->discount = $request->discount;
         $jump->price = $request->price;
+        $jump->tips = $request->tips;
         $jump->paymentMethod = $request->paymentMethod;
         $jump->transport = $request->transport;
 

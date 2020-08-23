@@ -135,19 +135,31 @@
                                    
                                     </v-radio-group>
 
-                                <label for="Transport">Transport</label>
-                                Should I add the transport status?
-                                <v-radio-group v-model="editedItem.transport">
-                                      <v-radio
-                                        label="Bus"
-                                        value="Bus"
-                                      ></v-radio>
-                                      <v-radio float-right
-                                        label="Airplane"
-                                        value="Airplane"
-                                      ></v-radio>
-                                   
-                                    </v-radio-group>
+                                
+                                
+                                  <v-select v-model="editedItem.transport"
+                                  :items="['Bus','Airplane','Self Drive']"
+                                  required
+                                  dense
+                                  label="Transport"
+                                  >
+                                  </v-select>
+
+                                  <v-select
+                                  v-model="editedItem.agent_id"
+                                  :items="agents"
+                                  ref="agent"
+                                  label="Agent"
+                                  item-text="name"
+                                  item-value="id"
+                                  :value="editedItem.agent_id"
+                                  persistent-hint
+                                  dense
+                                  outlined
+                                  hide-details
+                                ></v-select>
+                                <hr />
+
                                  <v-select
                                   v-model="editedItem.instructor_id"
                                   :items="instructors"
@@ -165,19 +177,23 @@
                                 
                                 <hr />
                                 
-                                <v-select
-                                  v-model="editedItem.agent_id"
-                                  :items="agents"
-                                  ref="agent"
-                                  label="Agent"
+                                
+
+                                 <v-select
+                                  v-model="addon"
+                                  :items="addons"
+                                  ref="addon_id"
+                                  label="Addon"
                                   item-text="name"
                                   item-value="id"
-                                  :value="editedItem.agent_id"
+                                  :value="editedItem.addon_id"
                                   persistent-hint
+                                  return-object
                                   dense
                                   outlined
                                   hide-details
                                 ></v-select>
+
                                 <hr />
                             </v-col>
 
@@ -191,8 +207,17 @@
                                     label="Overweight Surcharge"
                                     ></v-text-field>
                                 
-                                    <v-text-field ref="discount" type="number" v-model="editedItem.discount"
+                                    <v-text-field class="discount" ref="discount" type="number" v-model="editedItem.discount"
                                                  label="Discount"
+                                    ></v-text-field>
+
+                                    <v-text-field ref="tips" type="number" v-model="editedItem.tips"
+                                                 label="Tips"
+                                    ></v-text-field>
+                                    <v-text-field type="number" readonly
+                                    v-model="addon_price"
+                                    label="Addon Price"
+                                    
                                     ></v-text-field>
                                     <strong>{{total}}</strong>
                             </v-col>
@@ -255,7 +280,9 @@
 h3 { text-align: right; }
 
 .hidden { display: none; }
+
  </style>
+}
 
 <script>
 import { mapState } from 'vuex'
@@ -303,6 +330,8 @@ import { mapState } from 'vuex'
                     price: 0,
                     paymentMethod: '',
                     transport: '',
+                    tips: 0,
+                    addon_id : 0,
 
                   },
 
@@ -325,16 +354,21 @@ import { mapState } from 'vuex'
 
                     instructor_id: 0,
                     agent_id: 0,
+                    addon_id : 0,
+                    addon: null,
                     
                     discount: 0,
                     price: 0,
                     paymentMethod: '',
                     transport: '',
+                    tips: 0,
 
                     emailRules: [
                         v => !!v || 'E-mail is required',
                         v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
                       ],
+                    addon_price : 0,
+                    
 
 
             }
@@ -349,6 +383,7 @@ import { mapState } from 'vuex'
             ...mapState(['jumps']),
             ...mapState(['instructors']),
             ...mapState(['agents']),
+            ...mapState(['addons']),
 
             formTitle () {
             return this.editedIndex === -1 ? 'New Jump' : 'Check-in'
@@ -370,13 +405,14 @@ import { mapState } from 'vuex'
                   return 0;
                 
             },
+
+            
+
             total () {
 
-                var p = parseFloat(this.editedItem.price),
-                ow = parseFloat(this.overweight),
-                d = parseFloat(this.editedItem.discount);
+                var p = parseFloat(this.editedItem.price);
 
-                return (( p + ow ) - d)
+                return (( p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price ) - parseFloat(this.editedItem.discount))
             },
             waiver () {
 
@@ -388,7 +424,14 @@ import { mapState } from 'vuex'
         watch: {
           dialog (val) {
             val || this.close()
-            }
+            },
+          addon (val) {
+           this.addon_price = val.price;
+           this.editedItem.addon_id = val.id;
+          },
+
+
+
         },
 
         methods: {
@@ -399,6 +442,9 @@ import { mapState } from 'vuex'
 
                 this.editedIndex = this.jumps.indexOf(item);
                 this.editedItem = Object.assign({}, item)
+
+
+                console.log( this.editedItem);
                 this.dialog = true
             },
 
@@ -415,8 +461,8 @@ import { mapState } from 'vuex'
 
                 if (this.editedIndex > -1) {
 
-
-                    this.editedItem.overweight = this.overweight;//Im not sure how to do this correctly
+                    //Im not sure how to do this correctly
+                    this.editedItem.overweight = this.overweight;
 
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
@@ -448,7 +494,8 @@ import { mapState } from 'vuex'
                   
                 }
 
-            }
+            },
+
             
         }
     }

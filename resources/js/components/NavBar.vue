@@ -1,4 +1,4 @@
-<template>
+    <template>
 	<div>
         <v-navigation-drawer v-model="drawer" app>
                     <v-list dense>
@@ -17,7 +17,7 @@
                                 
                             </v-list-item-action>
                             <v-list-item-content>
-                                Agents
+                                Sales Agents
                             </v-list-item-content>
                         </v-list-item>
                         <!-- <v-list-item to="/reception" link>
@@ -51,6 +51,14 @@
                             </v-list-item-action>
                             <v-list-item-content>
                                 Customers
+                            </v-list-item-content>
+                        </v-list-item>
+                        <v-list-item to="/addons" link>
+                            <v-list-item-action>
+                              
+                            </v-list-item-action>
+                            <v-list-item-content>
+                                Addons
                             </v-list-item-content>
                         </v-list-item>
 

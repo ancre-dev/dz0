@@ -28,6 +28,7 @@ class CreateInstructorsTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('jumps');
         Schema::dropIfExists('instructors');
     }
 }
