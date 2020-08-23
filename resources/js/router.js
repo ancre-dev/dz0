@@ -12,6 +12,7 @@ import Instructor from './pages/Instructor'
 import Totals from './pages/Totals'
 import Canceled from './pages/Canceled'
 import Addons from './pages/Addons'
+import Merch from './pages/Merch'
 
 Vue.use(VueRouter)
 
@@ -27,5 +28,6 @@ export default new VueRouter({
         { path: '/totals', component: Totals },
         { path: '/canceled', component: Canceled },
         { path: '/addons', component: Addons },
+        { path: '/merch', component: Merch },
     ]
 })

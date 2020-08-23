@@ -255,6 +255,7 @@
         :items="jumps"
         :items-per-page="10"
         class="elevation-1"
+        :loading="loaded"
       >
         <template v-slot:item.actions="{ item }">
 
@@ -304,6 +305,7 @@ import { mapState } from 'vuex'
                 valid : true,
                 editedIndex: -1,
                 saved: false,
+                loaded : false,
 
                 //Placeholder :
                 editedItem: {
@@ -376,6 +378,7 @@ import { mapState } from 'vuex'
 
         mounted () {
             this.$store.dispatch('fetchData')
+            
         },
         
         computed : {
@@ -444,7 +447,6 @@ import { mapState } from 'vuex'
                 this.editedItem = Object.assign({}, item)
 
 
-                console.log( this.editedItem);
                 this.dialog = true
             },
 

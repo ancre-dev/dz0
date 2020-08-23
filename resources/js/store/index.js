@@ -13,7 +13,8 @@ export default new Vuex.Store({
         jumps: [],
         totals:[],
         canceled:[],
-        addons: []
+        addons: [],
+        merch: []
     },
 
     mutations: {
@@ -42,6 +43,10 @@ export default new Vuex.Store({
 
         SET_ADDONS (state, addons) {
             state.addons = addons
+        },
+
+        SET_MERCH (state, merch) {
+            state.merch = merch
         },
     },
 
@@ -75,6 +80,10 @@ export default new Vuex.Store({
             const rAddons = await axios.get(`/api/addons`)
             const addons = rAddons.data
             commit('SET_ADDONS', addons)
+
+            const rMerch = await axios.get(`/api/merch`)
+            const merch = rMerch.data
+            commit('SET_MERCH', merch)
         }
     },
 

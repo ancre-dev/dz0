@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Merch;
 use Illuminate\Http\Request;
 
 class MerchController extends Controller
@@ -13,7 +14,7 @@ class MerchController extends Controller
      */
     public function index()
     {
-        //
+        return Merch::all();
     }
 
     /**
@@ -24,7 +25,7 @@ class MerchController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return Merch::create($request->all());
     }
 
     /**
@@ -47,7 +48,10 @@ class MerchController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $merch = Merch::find($id);
+        $merch->update($request->all());
+
+        return $merch;
     }
 
     /**

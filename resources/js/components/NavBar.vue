@@ -62,6 +62,15 @@
                             </v-list-item-content>
                         </v-list-item>
 
+                        <v-list-item to="/merch" link>
+                            <v-list-item-action>
+                              
+                            </v-list-item-action>
+                            <v-list-item-content>
+                                Merch Stock
+                            </v-list-item-content>
+                        </v-list-item>
+
                         <v-list-item-content>
                           <v-list-item-title class="title">
                             Reports

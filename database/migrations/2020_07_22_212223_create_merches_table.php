@@ -17,8 +17,9 @@ class CreateMerchesTable extends Migration
             $table->id();
             $table->String('name');
             $table->float('price')->default(0);
-            $table->String('m_l');
-            $table->String('colour');
+            $table->String('m_l')->nullable();
+            $table->String('colour')->nullable();
+            $table->String('size')->nullable();
             $table->integer('qty')->default(0);
             $table->timestamps();
         });
