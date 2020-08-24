@@ -79,11 +79,11 @@
                                 label="Phone Number"
                                 required
                               ></v-text-field>
-                              <v-text-field number
+                              <!-- <v-text-field number
                                 v-model="editedItem.uspaNum"
                                 label="USPA Number"
                                 required
-                              ></v-text-field>
+                              ></v-text-field> -->
                               
                             </v-col>
                             
@@ -105,11 +105,11 @@
                                 label="E-mail"
                                 required
                               ></v-text-field>
-                              <v-text-field number
+                              <!-- <v-text-field number
                                 v-model="editedItem.previousJumps"
                                 label="Number of previous Jumps"
                                 required
-                              ></v-text-field>
+                              ></v-text-field> -->
                             </v-col>
                             
                         </v-row>
@@ -176,9 +176,6 @@
                                 ></v-select>
                                 
                                 <hr />
-                                
-                                
-
                                  <v-select
                                   v-model="addon"
                                   :items="addons"
@@ -193,8 +190,25 @@
                                   outlined
                                   hide-details
                                 ></v-select>
-
                                 <hr />
+
+                                <v-select
+                                  v-model="merch_item"
+                                  :items="merch"
+                                  ref="merch_id"
+                                  label="Merch"
+
+                                  :item-text="merch_item => merch_item.name + ' | '+ merch_item.m_l +' | '+ merch_item.colour + ' | '+ merch_item.size"
+                                  :item-value="merch_item => merch_item.id"
+                                  :value="editedItem.merch_id"
+                                  persistent-hint
+                                  return-object
+                                  dense
+                                  outlined
+                                  hide-details
+                                ></v-select>
+                                <hr />
+
                             </v-col>
 
                             <v-col>
@@ -217,7 +231,10 @@
                                     <v-text-field type="number" readonly
                                     v-model="addon_price"
                                     label="Addon Price"
-                                    
+                                    ></v-text-field>
+                                    <v-text-field type="number" readonly
+                                    v-model="merch_price"
+                                    label="Merch Price"
                                     ></v-text-field>
                                     <strong>{{total}}</strong>
                             </v-col>
@@ -323,7 +340,7 @@ import { mapState } from 'vuex'
                     countryCode:'',
                     emailAddress:'',
                     previousJumps: null,
-                    uspaNum: null,
+                    
 
                     overweight: 0,
                     instructor_id: 0,
@@ -334,6 +351,7 @@ import { mapState } from 'vuex'
                     transport: '',
                     tips: 0,
                     addon_id : 0,
+                    merch_id : 0
 
                   },
 
@@ -352,12 +370,22 @@ import { mapState } from 'vuex'
                     countryCode:'',
                     emailAddress:'',
                     previousJumps: null,
-                    uspaNum: null,
+                    
 
                     instructor_id: 0,
                     agent_id: 0,
                     addon_id : 0,
+                    merch_id : 0,
                     addon: null,
+                    merch_item: {
+                      id : 0,
+                      name : '',
+                      price: 0,
+                      m_l : '',
+                      colour : '',
+                      size : '',
+
+                    },
                     
                     discount: 0,
                     price: 0,
@@ -370,6 +398,8 @@ import { mapState } from 'vuex'
                         v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
                       ],
                     addon_price : 0,
+                    merch_price : 0,
+
                     
 
 
@@ -387,6 +417,7 @@ import { mapState } from 'vuex'
             ...mapState(['instructors']),
             ...mapState(['agents']),
             ...mapState(['addons']),
+            ...mapState(['merch']),
 
             formTitle () {
             return this.editedIndex === -1 ? 'New Jump' : 'Check-in'
@@ -433,7 +464,10 @@ import { mapState } from 'vuex'
            this.editedItem.addon_id = val.id;
           },
 
-
+          merch_item (val) {
+            this.merch_price = val.price;
+           this.editedItem.merch_id = val.id;
+          }
 
         },
 
@@ -497,7 +531,6 @@ import { mapState } from 'vuex'
                 }
 
             },
-
             
         }
     }

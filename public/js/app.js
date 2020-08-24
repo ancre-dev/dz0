@@ -2830,6 +2830,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2878,7 +2895,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         countryCode: '',
         emailAddress: '',
         previousJumps: null,
-        uspaNum: null,
         overweight: 0,
         instructor_id: 0,
         agent_id: 0,
@@ -2887,7 +2903,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         paymentMethod: '',
         transport: '',
         tips: 0,
-        addon_id: 0
+        addon_id: 0,
+        merch_id: 0
       },
       fullName: '',
       dateOfBirth: '',
@@ -2902,11 +2919,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       countryCode: '',
       emailAddress: '',
       previousJumps: null,
-      uspaNum: null,
       instructor_id: 0,
       agent_id: 0,
       addon_id: 0,
+      merch_id: 0,
       addon: null,
+      merch_item: {
+        id: 0,
+        name: '',
+        price: 0,
+        m_l: '',
+        colour: '',
+        size: ''
+      },
       discount: 0,
       price: 0,
       paymentMethod: '',
@@ -2917,13 +2942,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }, function (v) {
         return /.+@.+\..+/.test(v) || 'E-mail must be valid';
       }],
-      addon_price: 0
+      addon_price: 0,
+      merch_price: 0
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchData');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), {}, {
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Jump' : 'Check-in';
     },
@@ -2946,6 +2972,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     addon: function addon(val) {
       this.addon_price = val.price;
       this.editedItem.addon_id = val.id;
+    },
+    merch_item: function merch_item(val) {
+      this.merch_price = val.price;
+      this.editedItem.merch_id = val.id;
     }
   },
   methods: {
@@ -42060,25 +42090,6 @@ var render = function() {
                                           },
                                           expression: "editedItem.phoneNumber"
                                         }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          number: "",
-                                          label: "USPA Number",
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.uspaNum,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "uspaNum",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.uspaNum"
-                                        }
                                       })
                                     ],
                                     1
@@ -42137,25 +42148,6 @@ var render = function() {
                                             )
                                           },
                                           expression: "editedItem.emailAddress"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          number: "",
-                                          label: "Number of previous Jumps",
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.previousJumps,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "previousJumps",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.previousJumps"
                                         }
                                       })
                                     ],
@@ -42325,6 +42317,43 @@ var render = function() {
                                         }
                                       }),
                                       _vm._v(" "),
+                                      _c("hr"),
+                                      _vm._v(" "),
+                                      _c("v-select", {
+                                        ref: "merch_id",
+                                        attrs: {
+                                          items: _vm.merch,
+                                          label: "Merch",
+                                          "item-text": function(merch_item) {
+                                            return (
+                                              merch_item.name +
+                                              " | " +
+                                              merch_item.m_l +
+                                              " | " +
+                                              merch_item.colour +
+                                              " | " +
+                                              merch_item.size
+                                            )
+                                          },
+                                          "item-value": function(merch_item) {
+                                            return merch_item.id
+                                          },
+                                          value: _vm.editedItem.merch_id,
+                                          "persistent-hint": "",
+                                          "return-object": "",
+                                          dense: "",
+                                          outlined: "",
+                                          "hide-details": ""
+                                        },
+                                        model: {
+                                          value: _vm.merch_item,
+                                          callback: function($$v) {
+                                            _vm.merch_item = $$v
+                                          },
+                                          expression: "merch_item"
+                                        }
+                                      }),
+                                      _vm._v(" "),
                                       _c("hr")
                                     ],
                                     1
@@ -42419,6 +42448,21 @@ var render = function() {
                                             _vm.addon_price = $$v
                                           },
                                           expression: "addon_price"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          type: "number",
+                                          readonly: "",
+                                          label: "Merch Price"
+                                        },
+                                        model: {
+                                          value: _vm.merch_price,
+                                          callback: function($$v) {
+                                            _vm.merch_price = $$v
+                                          },
+                                          expression: "merch_price"
                                         }
                                       }),
                                       _vm._v(" "),

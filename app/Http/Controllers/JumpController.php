@@ -77,6 +77,7 @@ class JumpController extends Controller
         $jump->instructor_id = $request->instructor_id;
         $jump->agent_id = $request->agent_id;
         $jump->addon_id = $request->addon_id;
+        $jump->merch_id = $request->merch_id;
         $jump->status = 2; //checked-in
         $jump->overweight = $request->overweight;
         $jump->discount = $request->discount;
@@ -98,8 +99,8 @@ class JumpController extends Controller
         $jump->customer->postcode = $request->postcode;
         $jump->customer->countryCode = $request->countryCode;
         $jump->customer->phoneNumber = $request->phoneNumber;
-        $jump->customer->previousJumps = $request->previousJumps;
-        $jump->customer->uspaNum = $request->uspaNum;
+        // $jump->customer->previousJumps = $request->previousJumps;
+        // $jump->customer->uspaNum = $request->uspaNum;
 
         $jump->push();
         
