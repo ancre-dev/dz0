@@ -21,7 +21,7 @@
                                         <v-text-field label="Name" v-model="agent_data.name" :rules="nameRules" required></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="Email" v-model="agent_data.email" :rules="emailRules" required></v-text-field>
+                                        <v-text-field label="Email" v-model="agent_data.email"></v-text-field>
                                     </v-col>
                                 </v-form>
                             </v-row>
@@ -63,7 +63,7 @@
                 isEditing: null,
                 agent_data: {
                     'name': '',
-                    'email': ''
+                    //'email': ''
                 },
                 nameRules: [
                     v => !!v || 'Name is required',

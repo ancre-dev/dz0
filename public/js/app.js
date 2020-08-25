@@ -2354,8 +2354,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       lazy: true,
       isEditing: null,
       agent_data: {
-        'name': '',
-        'email': ''
+        'name': '' //'email': ''
+
       },
       nameRules: [function (v) {
         return !!v || 'Name is required';
@@ -2847,6 +2847,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2904,7 +2908,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         transport: '',
         tips: 0,
         addon_id: 0,
-        merch_id: 0
+        merch_id: 0,
+        notes: ''
       },
       fullName: '',
       dateOfBirth: '',
@@ -41632,11 +41637,7 @@ var render = function() {
                                     { attrs: { cols: "12", md: "12" } },
                                     [
                                       _c("v-text-field", {
-                                        attrs: {
-                                          label: "Email",
-                                          rules: _vm.emailRules,
-                                          required: ""
-                                        },
+                                        attrs: { label: "Email" },
                                         model: {
                                           value: _vm.agent_data.email,
                                           callback: function($$v) {
@@ -42473,6 +42474,17 @@ var render = function() {
                                 ],
                                 1
                               ),
+                              _vm._v(" "),
+                              _c("v-text-field", {
+                                attrs: { label: "Notes" },
+                                model: {
+                                  value: _vm.editedItem.notes,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.editedItem, "notes", $$v)
+                                  },
+                                  expression: "editedItem.notes"
+                                }
+                              }),
                               _vm._v(" "),
                               _c(
                                 "v-card-actions",

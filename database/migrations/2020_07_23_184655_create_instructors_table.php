@@ -16,7 +16,8 @@ class CreateInstructorsTable extends Migration
         Schema::create('instructors', function (Blueprint $table) {
             $table->id();
             $table->String('name');
-            $table->String('email');
+            $table->String('email')->nullable();
+            $table->String('weight')->default(0);
             $table->timestamps();
         });
     }

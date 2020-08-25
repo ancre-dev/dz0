@@ -16,7 +16,7 @@ class CreateAgentsTable extends Migration
         Schema::create('agents', function (Blueprint $table) {
             $table->id();
             $table->String('name');
-            $table->String('email');
+            $table->String('email')->nullable();
             $table->timestamps();
         });
     }

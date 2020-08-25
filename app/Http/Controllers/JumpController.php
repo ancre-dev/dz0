@@ -85,6 +85,7 @@ class JumpController extends Controller
         $jump->tips = $request->tips;
         $jump->paymentMethod = $request->paymentMethod;
         $jump->transport = $request->transport;
+        $jump->notes = $request->notes;
 
         $jump->customer->fullName = $request->fullName;
         $jump->customer->emailAddress = $request->emailAddress;
@@ -155,7 +156,7 @@ class JumpController extends Controller
           $jumps = DB::table('jumps')->select(DB::raw('count(id) as jumps, startTime'))
         //      ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
 
-              ->where('status',3)
+              ->where('status',0)
               ->groupBy('startTime')
               ->orderBy('startTime','ASC')
               ->get(); 

@@ -239,9 +239,13 @@
                                     <strong>{{total}}</strong>
                             </v-col>
 
+  
                         </v-row>
 
-                        
+                        <v-text-field 
+                                    v-model="editedItem.notes"
+                                    label="Notes"
+                                    ></v-text-field>
                   
                   <v-card-actions>
                     <v-btn v-bind:href="waiver" :disabled="!saved"
@@ -351,7 +355,8 @@ import { mapState } from 'vuex'
                     transport: '',
                     tips: 0,
                     addon_id : 0,
-                    merch_id : 0
+                    merch_id : 0,
+                    notes : ''
 
                   },
 
@@ -399,9 +404,6 @@ import { mapState } from 'vuex'
                       ],
                     addon_price : 0,
                     merch_price : 0,
-
-                    
-
 
             }
         },
