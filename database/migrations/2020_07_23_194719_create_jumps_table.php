@@ -15,7 +15,7 @@ class CreateJumpsTable extends Migration
     {
         Schema::create('jumps', function (Blueprint $table) {
             $table->id();
-            $table->tinyInteger('status')->default('1');
+            $table->tinyInteger('status')->default(1);
             $table->float('overweight')->nullable();
             $table->float('discount')->default(0);
             $table->integer('tips')->default(0);

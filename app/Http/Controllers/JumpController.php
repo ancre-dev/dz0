@@ -25,6 +25,7 @@ class JumpController extends Controller
         $customers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->whereDate('startTime', '>=', date('Y-m-d'))
+            ->where('status', '=', 1)
             ->orderBy('startTime','ASC')
             ->get(); 
 
@@ -149,6 +150,14 @@ class JumpController extends Controller
 
     }
 
+    public function cancel($id) { 
+
+        $jump = Jump::find($id);
+        $jump->status = 0;
+        $jump->push();
+        return $jump;
+    }
+
 
     public function canceled() {
 
@@ -168,8 +177,6 @@ class JumpController extends Controller
 
 
         return $jumps;
-
-
     }
 
 

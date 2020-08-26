@@ -482,7 +482,27 @@ import { mapState } from 'vuex'
 
         methods: {
 
-            cancelJump(item) { console.log(item); },
+            cancelJump(item) { 
+
+
+              const index = this.jumps.indexOf(item)
+
+
+              confirm('Are you sure you want to cancel this jump?') && 
+              axios.put('/api/jumps/cancel/º' + item.id)
+                        .then( response => {
+
+                        this.jumps.splice(index, 1)
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+
+        
+
+            },
 
             checkIn(item) { 
 

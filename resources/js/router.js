@@ -13,6 +13,7 @@ import Totals from './pages/Totals'
 import Canceled from './pages/Canceled'
 import Addons from './pages/Addons'
 import Merch from './pages/Merch'
+import Pilots from './pages/Pilot'
 
 Vue.use(VueRouter)
 

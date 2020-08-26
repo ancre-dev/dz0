@@ -22,7 +22,7 @@ class CreateCustomersTable extends Migration
               $table->string('IDnumber')->nullable();
              $table->date('dateOfBirth')->nullable();
              $table->string('gender')->nullable();
-             $table->string('weight')->nullable();
+             $table->float('weight')->nullable();
              $table->string('height')->nullable();
 
              $table->string('address1')->nullable();
