@@ -18,10 +18,10 @@
                             <v-row>
                                 <v-form ref="form" v-model="valid" class="row">
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="Name" v-model="pilot_data.name" :rules="nameRules" required></v-text-field>
+                                        <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="Weight" v-model="pilot_data.weight" :rules="weightRules" required type="number"
+                                        <v-text-field label="Weight" v-model="editedItem.weight" :rules="weightRules" required type="number"
                                         ></v-text-field>
                                     </v-col>
                                 </v-form>
@@ -30,7 +30,7 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="blue darken-1" text @click="dialog = false">Cancel</v-btn>
+                        <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
                         <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Create Pilot</v-btn>
                     </v-card-actions>
                 </v-card>
@@ -62,7 +62,7 @@
                 valid: true,
                 lazy: true,
                 isEditing: null,
-                pilot_data: {
+                editedItem: {
                     'name': '',
                     'weight': ''
                 },
@@ -96,25 +96,59 @@
         
         methods: {
 
-            createPilot() {
-            
-            axios.post('/api/pilots', this.pilot_data)
-                .then( response => {
+            edit(item) { 
 
-                    var new_row = {
-                    'name': response.data.name,
-                    'weight': response.data.weight
-                    }
+                this.editedIndex = this.pilots.indexOf(item);
+                this.editedItem = Object.assign({}, item)
 
-                    this.dialog = false;
-                    this.pilots.push(new_row);
-                    this.$refs.form.reset();
-                    
+                this.dialog = true
+            },
+
+            close () {
+                this.dialog = false
+                this.$nextTick(() => {
+                  this.editedItem = Object.assign({}, this.defaultItem)
+                  this.editedIndex = -1
+                  
                 })
-                .catch( err => {
-                    console.log( err )
-                })
-        }
-        }
+              },
+
+
+              save () {
+
+                if (this.editedIndex > -1) {
+
+
+                    axios.put('/api/pilots/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            Object.assign(this.pilots[this.editedIndex], this.editedItem)
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+                  
+                } else {
+
+
+                    axios.post('/api/pilots', this.editedItem)
+                    .then( response => {
+
+                        this.pilots.push(this.editedItem)
+
+                        this.close();
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+                  
+                }
+
+              }
+          }
     }
 </script>

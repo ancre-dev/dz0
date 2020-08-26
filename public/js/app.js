@@ -3496,7 +3496,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       valid: true,
       lazy: true,
       isEditing: null,
-      pilot_data: {
+      editedItem: {
         'name': '',
         'weight': ''
       },
@@ -3521,22 +3521,40 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
-    createPilot: function createPilot() {
+    edit: function edit(item) {
+      this.editedIndex = this.pilots.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    close: function close() {
       var _this = this;
 
-      axios.post('/api/pilots', this.pilot_data).then(function (response) {
-        var new_row = {
-          'name': response.data.name,
-          'weight': response.data.weight
-        };
-        _this.dialog = false;
-
-        _this.pilots.push(new_row);
-
-        _this.$refs.form.reset();
-      })["catch"](function (err) {
-        console.log(err);
+      this.dialog = false;
+      this.$nextTick(function () {
+        _this.editedItem = Object.assign({}, _this.defaultItem);
+        _this.editedIndex = -1;
       });
+    },
+    save: function save() {
+      var _this2 = this;
+
+      if (this.editedIndex > -1) {
+        axios.put('/api/pilots/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.pilots[_this2.editedIndex], _this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        axios.post('/api/pilots', this.editedItem).then(function (response) {
+          _this2.pilots.push(_this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
     }
   }
 });
@@ -43369,11 +43387,7 @@ var render = function() {
                         "v-btn",
                         {
                           attrs: { color: "blue darken-1", text: "" },
-                          on: {
-                            click: function($event) {
-                              _vm.dialog = false
-                            }
-                          }
+                          on: { click: _vm.close }
                         },
                         [_vm._v("Cancel")]
                       ),
@@ -43565,15 +43579,15 @@ var render = function() {
                                           required: ""
                                         },
                                         model: {
-                                          value: _vm.pilot_data.name,
+                                          value: _vm.editedItem.name,
                                           callback: function($$v) {
                                             _vm.$set(
-                                              _vm.pilot_data,
+                                              _vm.editedItem,
                                               "name",
                                               $$v
                                             )
                                           },
-                                          expression: "pilot_data.name"
+                                          expression: "editedItem.name"
                                         }
                                       })
                                     ],
@@ -43592,15 +43606,15 @@ var render = function() {
                                           type: "number"
                                         },
                                         model: {
-                                          value: _vm.pilot_data.weight,
+                                          value: _vm.editedItem.weight,
                                           callback: function($$v) {
                                             _vm.$set(
-                                              _vm.pilot_data,
+                                              _vm.editedItem,
                                               "weight",
                                               $$v
                                             )
                                           },
-                                          expression: "pilot_data.weight"
+                                          expression: "editedItem.weight"
                                         }
                                       })
                                     ],
@@ -43628,11 +43642,7 @@ var render = function() {
                         "v-btn",
                         {
                           attrs: { color: "blue darken-1", text: "" },
-                          on: {
-                            click: function($event) {
-                              _vm.dialog = false
-                            }
-                          }
+                          on: { click: _vm.close }
                         },
                         [_vm._v("Cancel")]
                       ),
@@ -105376,6 +105386,9 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
   }, {
     path: '/merch',
     component: _pages_Merch__WEBPACK_IMPORTED_MODULE_11__["default"]
+  }, {
+    path: '/pilots',
+    component: _pages_Pilot__WEBPACK_IMPORTED_MODULE_12__["default"]
   }]
 }));
 
@@ -105414,7 +105427,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     totals: [],
     canceled: [],
     addons: [],
-    merch: []
+    merch: [],
+    pilots: []
   },
   mutations: {
     SET_AGENTS: function SET_AGENTS(state, agents) {
@@ -105440,12 +105454,15 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     SET_MERCH: function SET_MERCH(state, merch) {
       state.merch = merch;
+    },
+    SET_PILOT: function SET_PILOT(state, pilots) {
+      state.pilots = pilots;
     }
   },
   actions: {
     fetchData: function fetchData(_ref) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var commit, response, agents, respInstructors, instructors, rCustomers, customers, rJumps, jumps, rTotals, totals, rCanceled, canceled, rAddons, addons, rMerch, merch;
+        var commit, response, agents, respInstructors, instructors, rCustomers, customers, rJumps, jumps, rTotals, totals, rCanceled, canceled, rAddons, addons, rMerch, merch, rPilot, pilots;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
@@ -105507,8 +105524,15 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 rMerch = _context.sent;
                 merch = rMerch.data;
                 commit('SET_MERCH', merch);
+                _context.next = 43;
+                return axios.get("/api/pilots");
 
-              case 41:
+              case 43:
+                rPilot = _context.sent;
+                pilots = rPilot.data;
+                commit('SET_PILOT', pilots);
+
+              case 46:
               case "end":
                 return _context.stop();
             }

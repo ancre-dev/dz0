@@ -14,7 +14,8 @@ export default new Vuex.Store({
         totals:[],
         canceled:[],
         addons: [],
-        merch: []
+        merch: [],
+        pilots: []
     },
 
     mutations: {
@@ -47,6 +48,10 @@ export default new Vuex.Store({
 
         SET_MERCH (state, merch) {
             state.merch = merch
+        },
+
+        SET_PILOT (state, pilots) {
+            state.pilots = pilots
         },
     },
 
@@ -84,6 +89,10 @@ export default new Vuex.Store({
             const rMerch = await axios.get(`/api/merch`)
             const merch = rMerch.data
             commit('SET_MERCH', merch)
+
+            const rPilot = await axios.get(`/api/pilots`)
+            const pilots = rPilot.data
+            commit('SET_PILOT', pilots)
         }
     },
 

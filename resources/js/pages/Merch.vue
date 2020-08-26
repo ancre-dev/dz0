@@ -58,7 +58,7 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="blue darken-1" text @click="dialog = false">Cancel</v-btn>
+                        <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
                         <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
                     </v-card-actions>
                 </v-card>

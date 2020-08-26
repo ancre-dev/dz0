@@ -31,3 +31,4 @@ Route::apiResource('/instructors', 'InstructorController');
 Route::apiResource('/jumpTypes', 'JumpTypeController');
 Route::apiResource('/customers', 'CustomerController');
 Route::apiResource('/jumps', 'JumpController');
+Route::apiResource('/pilots', 'PilotController');

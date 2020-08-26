@@ -32,9 +32,6 @@ class JumpController extends Controller
             collect($customers)->map(function ($c) {
             $c->startTime = date("d M Y h:i A", strtotime($c->startTime));
         });
-
-        //return Jump::all();
-
         return $customers;
     }
 
