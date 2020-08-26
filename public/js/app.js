@@ -3091,6 +3091,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3104,10 +3105,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'name'
       }, {
-        text: 'Email',
+        text: 'Weight',
         align: 'start',
         sortable: true,
-        value: 'email'
+        value: 'weight'
       }],
       dialog: false,
       editedIndex: -1,
@@ -3116,15 +3117,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       isEditing: null,
       instructor_data: {
         'name': '',
-        'email': ''
+        'weight': ''
       },
       nameRules: [function (v) {
         return !!v || 'Name is required';
       }],
-      emailRules: [function (v) {
+      weightRules: [function (v) {
         return !!v || 'E-mail is required';
-      }, function (v) {
-        return /.+@.+\..+/.test(v) || 'E-mail must be valid';
       }]
     };
   },
@@ -3147,7 +3146,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.post('/api/instructors', this.instructor_data).then(function (response) {
         var new_row = {
           'name': response.data.name,
-          'email': response.data.email
+          'weight': response.data.weight
         };
         _this.dialog = false;
 
@@ -42777,20 +42776,21 @@ var render = function() {
                                     [
                                       _c("v-text-field", {
                                         attrs: {
-                                          label: "Email",
-                                          rules: _vm.emailRules,
-                                          required: ""
+                                          label: "Weight",
+                                          rules: _vm.weightRules,
+                                          required: "",
+                                          type: "number"
                                         },
                                         model: {
-                                          value: _vm.instructor_data.email,
+                                          value: _vm.instructor_data.weight,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.instructor_data,
-                                              "email",
+                                              "weight",
                                               $$v
                                             )
                                           },
-                                          expression: "instructor_data.email"
+                                          expression: "instructor_data.weight"
                                         }
                                       })
                                     ],

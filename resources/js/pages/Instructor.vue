@@ -21,7 +21,8 @@
                                         <v-text-field label="Name" v-model="instructor_data.name" :rules="nameRules" required></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="Email" v-model="instructor_data.email" :rules="emailRules" required></v-text-field>
+                                        <v-text-field label="Weight" v-model="instructor_data.weight" :rules="weightRules" required type="number"
+                                        ></v-text-field>
                                     </v-col>
                                 </v-form>
                             </v-row>
@@ -53,7 +54,7 @@
                 headers: [
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
-                    { text: 'Email', align: 'start', sortable: true, value: 'email', },
+                    { text: 'Weight', align: 'start', sortable: true, value: 'weight', },
                 ],
 
                 dialog: false,
@@ -63,14 +64,13 @@
                 isEditing: null,
                 instructor_data: {
                     'name': '',
-                    'email': ''
+                    'weight': ''
                 },
                 nameRules: [
                     v => !!v || 'Name is required',
                 ],
-                emailRules: [
+                weightRules: [
                     v => !!v || 'E-mail is required',
-                    v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
                 ],
             }
         },
@@ -103,7 +103,7 @@
 
                     var new_row = {
                     'name': response.data.name,
-                    'email': response.data.email
+                    'weight': response.data.weight
                     }
 
                     this.dialog = false;

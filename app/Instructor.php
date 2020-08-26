@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Instructor extends Model
 {
-    protected $fillable = ['name', 'email'];
+    protected $fillable = ['name', 'weight'];
 
     public function jumps()
 	{
