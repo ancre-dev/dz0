@@ -29,7 +29,7 @@ class JumpController extends Controller
             ->get(); 
 
             collect($customers)->map(function ($c) {
-            $c->startTime = date("d M Y", strtotime($c->startTime));
+            $c->startTime = date("d M Y h:i A", strtotime($c->startTime));
         });
 
         //return Jump::all();
@@ -86,6 +86,7 @@ class JumpController extends Controller
         $jump->paymentMethod = $request->paymentMethod;
         $jump->transport = $request->transport;
         $jump->notes = $request->notes;
+        $jump->code = $request->code;
 
         $jump->customer->fullName = $request->fullName;
         $jump->customer->emailAddress = $request->emailAddress;

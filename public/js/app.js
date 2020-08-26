@@ -2851,6 +2851,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2868,7 +2874,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: 'Type',
         align: 'start',
         sortable: true,
-        value: 'productName'
+        value: 'code'
       }, {
         text: 'Customer',
         align: 'start',
@@ -2909,7 +2915,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         tips: 0,
         addon_id: 0,
         merch_id: 0,
-        notes: ''
+        notes: '',
+        code: ''
       },
       fullName: '',
       dateOfBirth: '',
@@ -42164,17 +42171,20 @@ var render = function() {
                             "v-col",
                             { attrs: { cols: "12", md: "6" } },
                             [
-                              _c("h3", [
-                                _c("strong", [_vm._v("Type: ")]),
-                                _vm._v(" " + _vm._s(_vm.editedItem.productName))
-                              ]),
-                              _vm._v(" "),
                               _c(
                                 "v-row",
                                 [
                                   _c(
                                     "v-col",
                                     [
+                                      _c("p", [
+                                        _vm._v(
+                                          " bookeo: " +
+                                            _vm._s(_vm.editedItem.productName) +
+                                            " "
+                                        )
+                                      ]),
+                                      _vm._v(" "),
                                       _c(
                                         "label",
                                         { attrs: { for: "paymentMethod" } },
@@ -42362,6 +42372,37 @@ var render = function() {
                                   _c(
                                     "v-col",
                                     [
+                                      _c("v-select", {
+                                        attrs: {
+                                          items: [
+                                            "NS",
+                                            "CExp",
+                                            "EExp",
+                                            "LS",
+                                            "Comp",
+                                            "PPNS",
+                                            "PPCExp",
+                                            "PPEExp",
+                                            "GVNS",
+                                            "GVCExp",
+                                            "GVEExp"
+                                          ],
+                                          required: "",
+                                          label: "Package Code"
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.code,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "code",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.code"
+                                        }
+                                      }),
+                                      _vm._v(" "),
                                       _c("v-text-field", {
                                         ref: "price",
                                         attrs: {

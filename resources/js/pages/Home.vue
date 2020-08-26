@@ -116,11 +116,10 @@
                     </v-col>
             
                     <v-col cols="12" md="6">
-                        <h3><strong>Type: </strong> {{ editedItem.productName }}</h3>
      
                         <v-row>
                             <v-col>
-                               
+                              <p> bookeo: {{ editedItem.productName }} </p>
                                 
                                 <label for="paymentMethod">Payment Method</label>
                                 <v-radio-group v-model="editedItem.paymentMethod">
@@ -212,6 +211,13 @@
                             </v-col>
 
                             <v-col>
+                               <v-select v-model="editedItem.code"
+                                  :items="['NS','CExp','EExp','LS','Comp','PPNS','PPCExp','PPEExp','GVNS','GVCExp','GVEExp']"
+                                  required
+                                  label="Package Code"
+                                  >
+                                  </v-select>
+
                                 <v-text-field ref="price" readonly type="number" v-model="editedItem.price"
                                                  label="Price"
                                     ></v-text-field>
@@ -317,7 +323,7 @@ import { mapState } from 'vuex'
                 headers: [
                     { text: '', value: 'data-table-expand' },
                     { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
-                    { text: 'Type', align: 'start', sortable: true, value: 'productName', },
+                    { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
                     { text: '', value: 'actions', sortable: false },
                 ],
@@ -356,7 +362,8 @@ import { mapState } from 'vuex'
                     tips: 0,
                     addon_id : 0,
                     merch_id : 0,
-                    notes : ''
+                    notes : '',
+                    code :''
 
                   },
 

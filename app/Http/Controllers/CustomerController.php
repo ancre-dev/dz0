@@ -84,6 +84,24 @@ class CustomerController extends Controller
         }
 
 
+        switch ($booking['productId']) {
+
+            case '41556Y6CJRH1735A07AC58_MFAPYKWW': //naked
+                $jump->code = 'NS';
+                break;
+                
+            case '41556Y6CJRH1735A07AC58_PNUXUNMH': //canyon
+                $jump->code = 'CExp';
+                break;
+            case '41556Y6CJRH1735A07AC58_XTLJMYUJ': //extreme
+                $jump->code = 'EExp';
+                break;
+            default:
+                $jump->code = '';
+                break;
+        }
+
+
         return $customer->jumps()->save($jump);
 
 

@@ -22,6 +22,7 @@ class CreateJumpsTable extends Migration
             $table->dateTime('startTime');
             $table->String('productId');
             $table->String('productName');
+            $table->String('code');
 
             $table->string('price');
             $table->String('bookingNumber');
