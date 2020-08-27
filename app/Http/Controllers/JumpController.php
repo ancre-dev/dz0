@@ -18,9 +18,27 @@ class JumpController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($status)
     {
         
+
+
+        if ( $status == 'checked-in' ) {
+
+           $customers = DB::table('customers')
+           ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
+            ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+            ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
+            ->whereDate('startTime', '>=', date('Y-m-d'))
+            ->where('status', '=', 2)
+            ->orderBy('startTime','ASC')
+            ->get();
+
+            collect($customers)->map(function ($c) {
+                $c->startTime = date("h:i A", strtotime($c->startTime));
+            });
+    
+        } else {
 
         $customers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
@@ -29,9 +47,13 @@ class JumpController extends Controller
             ->orderBy('startTime','ASC')
             ->get(); 
 
-            collect($customers)->map(function ($c) {
+        collect($customers)->map(function ($c) {
             $c->startTime = date("d M Y h:i A", strtotime($c->startTime));
         });
+
+        }
+ 
+
         return $customers;
     }
 

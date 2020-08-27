@@ -34,7 +34,7 @@ import { mapState } from 'vuex'
         },
 
         mounted () {
-            this.$store.dispatch('fetchData')
+            this.$store.dispatch('fetchReportsData')
         },
         
         computed : {

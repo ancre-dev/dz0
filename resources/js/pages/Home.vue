@@ -29,6 +29,7 @@
                                   <v-text-field type="number"
                                     v-model="editedItem.weight"
                                     label="Weight"
+                                    :rules="weightRules"
                                     ></v-text-field>
                               </v-col>
 
@@ -171,7 +172,7 @@
                                   dense
                                   outlined
                                   hide-details
-                                  required
+                                  :rules="instructorRules"
                                 ></v-select>
                                 
                                 <hr />
@@ -259,8 +260,8 @@
                   >
                     Get Waiver
                   </v-btn>
-                  <v-btn @click="close" :disabled="!saved">
-                    <v-icon left>mdi-close</v-icon>Close
+                  <v-btn @click="finish" :disabled="!saved">
+                    <v-icon left>mdi-close</v-icon>Finish
                   </v-btn>
                   <v-spacer></v-spacer>
                   <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
@@ -409,6 +410,12 @@ import { mapState } from 'vuex'
                         v => !!v || 'E-mail is required',
                         v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
                       ],
+                    weightRules: [
+                        v => !!v || 'Weight is required',
+                      ],
+                    instructorRules: [
+                        v => !!v || 'An Instructor must be selected',
+                      ],
                     addon_price : 0,
                     merch_price : 0,
 
@@ -489,7 +496,7 @@ import { mapState } from 'vuex'
 
 
               confirm('Are you sure you want to cancel this jump?') && 
-              axios.put('/api/jumps/cancel/º' + item.id)
+              axios.put('/api/jumps/cancel/' + item.id)
                         .then( response => {
 
                         this.jumps.splice(index, 1)
@@ -499,9 +506,12 @@ import { mapState } from 'vuex'
                             console.log( err )
                         })
 
+            },
 
-        
+            finish(item) {
 
+              this.jumps.splice(this.editedIndex, 1)
+              this.close();
             },
 
             checkIn(item) { 
@@ -516,9 +526,12 @@ import { mapState } from 'vuex'
             close () {
                 this.dialog = false
                 this.$nextTick(() => {
+
                   this.editedItem = Object.assign({}, this.defaultItem)
+
                   this.editedIndex = -1
                   this.saved = false;
+
                 })
               },
 
@@ -550,7 +563,7 @@ import { mapState } from 'vuex'
 
                         this.jumps.push(this.editedItem)
 
-                        this.close();
+                        //this.close();
                         
                     })
                     .catch( err => {

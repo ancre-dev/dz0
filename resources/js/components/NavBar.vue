@@ -71,20 +71,28 @@
                             </v-list-item-content>
                         </v-list-item>
                         
-                        <!-- <v-list-item to="/Manifest" link>
+                        <v-list-item to="/Manifest" link>
                             <v-list-item-action>
                               <v-icon>mdi-airplane-takeoff</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
                             <v-list-item-title>Manifest</v-list-item-title>
                             </v-list-item-content>
-                        </v-list-item> -->
+                        </v-list-item>
                         <v-list-item to="/pilots" link>
                             <v-list-item-action>
                               
                             </v-list-item-action>
                             <v-list-item-content>
                                 Pilots
+                            </v-list-item-content>
+                        </v-list-item>
+                        <v-list-item to="/aircrafts" link>
+                            <v-list-item-action>
+                              
+                            </v-list-item-action>
+                            <v-list-item-content>
+                                Aircrafts
                             </v-list-item-content>
                         </v-list-item>
 

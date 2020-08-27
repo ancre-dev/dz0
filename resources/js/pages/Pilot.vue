@@ -31,7 +31,7 @@
                     <v-card-actions>
                         <v-spacer></v-spacer>
                         <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                        <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Create Pilot</v-btn>
+                        <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
                     </v-card-actions>
                 </v-card>
             </v-dialog>
@@ -70,13 +70,13 @@
                     v => !!v || 'Name is required',
                 ],
                 weightRules: [
-                    v => !!v || 'E-mail is required',
+                    v => !!v || 'Weight is required',
                 ],
             }
         },
 
         mounted () {
-            this.$store.dispatch('fetchData')
+            this.$store.dispatch('fetchManifestData')
         },
 
 

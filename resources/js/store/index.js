@@ -15,7 +15,9 @@ export default new Vuex.Store({
         canceled:[],
         addons: [],
         merch: [],
-        pilots: []
+        pilots: [],
+        plains: [],
+        checkedin: []
     },
 
     mutations: {
@@ -53,6 +55,14 @@ export default new Vuex.Store({
         SET_PILOT (state, pilots) {
             state.pilots = pilots
         },
+
+        SET_PLAIN (state, plains) {
+            state.plains = plains
+        },
+
+        SET_CHECKEDIN (state, checkedin) {
+            state.checkedin = checkedin
+        },
     },
 
     actions: {
@@ -70,7 +80,7 @@ export default new Vuex.Store({
             const customers = rCustomers.data
             commit('SET_CUSTOMERS', customers)
 
-            const rJumps = await axios.get(`/api/jumps`)
+            const rJumps = await axios.get(`/api/jumps/booked`)
             const jumps = rJumps.data
             commit('SET_JUMPS', jumps)
 
@@ -93,6 +103,14 @@ export default new Vuex.Store({
             const rPilot = await axios.get(`/api/pilots`)
             const pilots = rPilot.data
             commit('SET_PILOT', pilots)
+
+            const rPlain = await axios.get(`/api/plains`)
+            const plains = rPlain.data
+            commit('SET_PLAIN', plains)
+
+            const rcheckedIn = await axios.get(`/api/jumps/checked-in`)
+            const checkedin = rcheckedIn.data
+            commit('SET_CHECKEDIN', checkedin)
         }
     },
 

@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Customer;
 use App\Jump;
+use App\Load;
 use Illuminate\Http\Request;
-use mikehaertl\pdftk\Pdf;  //It works but its commented out because I could not add the package to heroku
+use mikehaertl\pdftk\Pdf;  
 
 
 use Illuminate\Support\Facades\Log;
@@ -70,6 +71,10 @@ class CustomerController extends Controller
         $booking = $request->item;
 
          $jump = new Jump;
+
+
+
+
          $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
 
         $jump->price = $booking['price']['totalGross']['amount'];

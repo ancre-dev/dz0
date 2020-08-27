@@ -6,9 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Jump extends Model
 {
-	protected $fillable = ['status', 'overweight', 'discount', 'startTime', 'productId', 'productName', 'code', 'price', 'bookingNumber', 'customer_id', 'instructor_id', 'agent_id', 'addon_id', 'tips', 'paymentMethod', 'transport','notes', 'creationAgent', 'transportStatus'];
+	protected $fillable = ['status', 'overweight', 'discount', 'startTime', 'productId', 'productName', 'code', 'price', 'bookingNumber', 'customer_id', 'instructor_id', 'agent_id', 'addon_id', 'load_id', 'tips', 'paymentMethod', 'transport','notes', 'creationAgent', 'transportStatus'];
 
 	protected $cast = ['instructor_id' => 'integer'];
+
 
 
    public function agent()
@@ -38,5 +39,12 @@ class Jump extends Model
 	{
 		return $this->belongsTo('App\Merch','merch_id');
 	}
+
+
+	public function flight() {
+		return $this->belongsTo('App\Load','flight_id');
+	}
+
+	
 
 }

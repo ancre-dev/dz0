@@ -14,6 +14,8 @@ import Canceled from './pages/Canceled'
 import Addons from './pages/Addons'
 import Merch from './pages/Merch'
 import Pilot from './pages/Pilot'
+import Plain from './pages/Plain'
+import Manifest from './pages/Manifest'
 
 Vue.use(VueRouter)
 
@@ -31,5 +33,7 @@ export default new VueRouter({
         { path: '/addons', component: Addons },
         { path: '/merch', component: Merch },
         { path: '/pilots', component: Pilot },
+        { path: '/aircrafts', component: Plain },
+        { path: '/manifest', component: Manifest },
     ]
 })

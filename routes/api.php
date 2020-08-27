@@ -22,6 +22,7 @@ Route::get('jumps/totals', 'JumpController@totals');
 Route::post('jumps/search', 'JumpController@search');
 Route::get('jumps/canceled', 'JumpController@canceled');
 Route::put('jumps/cancel/{id}', 'JumpController@cancel');
+Route::get('jumps/{status}', 'JumpController@index');
 
 
 Route::apiResource('/agents', 'AgentController');
@@ -32,3 +33,5 @@ Route::apiResource('/jumpTypes', 'JumpTypeController');
 Route::apiResource('/customers', 'CustomerController');
 Route::apiResource('/jumps', 'JumpController');
 Route::apiResource('/pilots', 'PilotController');
+Route::apiResource('/plains', 'PlainController');
+Route::apiResource('/loads', 'LoadController');

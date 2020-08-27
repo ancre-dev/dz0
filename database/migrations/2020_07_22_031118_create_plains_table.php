@@ -16,6 +16,7 @@ class CreatePlainsTable extends Migration
         Schema::create('plains', function (Blueprint $table) {
             $table->id();
             $table->String('name');
+            $table->integer('spots')->default(3);
             $table->timestamps();
         });
     }

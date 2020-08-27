@@ -70,7 +70,7 @@
                     v => !!v || 'Name is required',
                 ],
                 weightRules: [
-                    v => !!v || 'E-mail is required',
+                    v => !!v || 'Weight is required',
                 ],
             }
         },
