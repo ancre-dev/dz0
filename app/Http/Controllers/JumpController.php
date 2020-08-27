@@ -218,7 +218,6 @@ class JumpController extends Controller
              $t->week = $range['week_start'] . " - " . $range['week_end'];
 
          }
-        
 
         return $totals;
     }

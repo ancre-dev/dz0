@@ -34,4 +34,4 @@ Route::apiResource('/customers', 'CustomerController');
 Route::apiResource('/jumps', 'JumpController');
 Route::apiResource('/pilots', 'PilotController');
 Route::apiResource('/plains', 'PlainController');
-Route::apiResource('/loads', 'LoadController');
+Route::apiResource('/flights', 'FlightController');

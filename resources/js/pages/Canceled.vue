@@ -50,7 +50,6 @@ import { mapState } from 'vuex'
         methods: {
 
             
-            
         }
     }
 </script>

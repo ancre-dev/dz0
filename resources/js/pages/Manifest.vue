@@ -1,9 +1,67 @@
 <template>
   <v-container class="grey lighten-5">
+
+    <v-row>
+      <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
+                  <template v-slot:activator="{ on }">
+                      <v-btn class="float-right" color="primary" dark v-on="on">Add new Load</v-btn>
+                  </template>
+                  <v-card color="lighten-1">
+                      
+                              
+                      <v-card-text>
+                          <v-container>
+                              <v-row>
+                                  <v-form ref="form" v-model="valid" class="row">
+
+                                      <v-select
+                                  v-model="newItem.plain_id"
+                                  :items="plains"
+                                  ref="plain"
+                                  label="Aircraft"
+                                  item-text="name"
+                                  item-value="id"
+                                  :value="newItem.plain_id"
+                                  persistent-hint
+                                  dense
+                                  outlined
+                                  hide-details
+                                  :rules="plainRules"
+                                ></v-select>
+                                      
+                                          <v-select
+                                            v-model="newItem.pilot_id"
+                                            :items="pilots"
+                                            ref="pilot"
+                                            label="Pilot"
+                                            item-text="name"
+                                            item-value="id"
+                                            :value="newItem.pilot_id"
+                                            persistent-hint
+                                            dense
+                                            outlined
+                                            hide-details
+                                            :rules="pilotRules"
+                                  ></v-select>
+                                  <v-text-field label="Notes" v-model="newItem.notes"></v-text-field>
+                                      
+                                  </v-form>
+                              </v-row>
+                          </v-container>
+                      </v-card-text>
+                      <v-card-actions>
+                          <v-spacer></v-spacer>
+                          <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
+                          <v-btn color="blue darken-1" type="smallmit" @click="create" :disabled="!valid">Save</v-btn>
+                      </v-card-actions>
+                  </v-card>
+              </v-dialog>
+    </v-row>
+
     <v-row>
       <v-col
-        cols="12"
-        md="4"
+        cols="6"
+        md="3"
       >
         <v-card
           class="pa-2"
@@ -12,18 +70,22 @@
         >
          
         
-      <v-list-item-group v-model="checkedin" multiple>
-          <template v-for="(item, i) in checkedin">
-               
 
+
+
+      <v-list-item-group v-model="seltest" multiple>
+          <template v-for="(item, i) in checkedin">
                 <v-list-item
                   
                   :key="`item-${i}`"
                   :value="item.id"
                   active-class="deep-purple--text text--accent-4"
                 >
-                  [ {{item.code}} ] {{item.fullName }} ({{ item.customerW }}) - 
-                  {{ item.instructorName }} ({{item.instructorW}})
+                  <div>
+                    <em>[ {{item.code}} ]</em>
+                    <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
+                    <span class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small></span>
+                  </div>
           </v-list-item>
           </template>
         </v-list-item-group>
@@ -32,15 +94,55 @@
         </v-card>
       </v-col>
       <v-col
-        cols="6"
-        md="8"
+        cols="12"
+        md="9"
       >
         <v-card
           class="pa-2"
           outlined
           tile
         >
-          .col-6 .col-md-4
+          
+        <v-row>
+          <v-col
+            
+            cols="6"
+            md="4"
+          >
+            <v-card
+              class="pa-2"
+              outlined
+              tile
+            >
+
+            <v-form @submit.prevent="save"
+                >
+              <v-text-field type="time"
+              v-model="editedItem.booked_time"
+              label="Booked Time"
+              dense
+              required
+              ></v-text-field>
+              <v-text-field type="time"
+              v-model="editedItem.departed_time"
+              label="Depart Time"
+              dense
+              required
+              ></v-text-field>
+              <v-text-field type="time"
+              v-model="editedItem.land_time"
+              label="Land Time"
+              dense
+              required
+              ></v-text-field>
+            </v-form>
+              
+
+            </v-card>
+          </v-col>
+        </v-row>
+
+
         </v-card>
       </v-col>
     </v-row>
@@ -49,6 +151,22 @@
 
   </v-container>
 </template>
+
+<style>.v-card .v-list-item div {
+  list-style: none; text-align: left; padding-left: 0; width: 100% } 
+
+.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%; }
+ .v-list-item span { display: block; }
+   span.instructorName { text-indent: 3em; font-style: italic;  }
+
+   .checkedin .v-list-item { padding: 0 }
+
+@media (min-width: 1200px) {
+.container {
+    max-width: 1400px;
+}
+}
+</style>
 <script>
 import { mapState } from 'vuex'
 
@@ -56,7 +174,39 @@ import { mapState } from 'vuex'
         data() {
             return {
 
+              dialog: false,
+              //Form:
+                valid : true,
+                editedIndex: -1,
 
+                pilotRules:[
+                        v => !!v || 'A Pilot must be selected',
+                      ],
+                plainRules:[
+                        v => !!v || 'An Aircraft must be selected',
+                      ],
+
+                newItem: {
+                  booked_time : '',
+                  plain_id : 0,
+                  pilot_id : 0,
+                  notes : '',
+                },
+
+                editedItem: {
+                  booked_time : '',
+                  plain_id : 0,
+                  pilot_id : 0,
+
+                  departed_time : '',
+                  land_time : '',
+                  total_weight : 0,
+                  canopies : 0,
+                  notes : '',
+                  
+                },
+
+                seltest : null
                 
         }
       },
@@ -68,16 +218,47 @@ import { mapState } from 'vuex'
         computed : {
 
             ...mapState(['checkedin']),
+            ...mapState(['pilots']),
+            ...mapState(['plains']),
            
         },
 
         watch: {
+
+          seltest
          
         },
 
         methods: {
 
-            
+          create() {
+
+            axios.post('/api/flights', this.newItem)
+                    .then( response => {
+
+                        this.flights.push(this.newItem)
+
+                        //this.close();
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+                
+            },
+
+            close () {
+                this.dialog = false
+                // this.$nextTick(() => {
+
+                //   this.editedItem = Object.assign({}, this.defaultItem)
+
+                //   this.editedIndex = -1
+                  
+
+                // })
+              },
+
             
         }
     }

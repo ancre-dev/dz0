@@ -17,7 +17,8 @@ export default new Vuex.Store({
         merch: [],
         pilots: [],
         plains: [],
-        checkedin: []
+        checkedin: [],
+        flights: []
     },
 
     mutations: {
@@ -63,6 +64,10 @@ export default new Vuex.Store({
         SET_CHECKEDIN (state, checkedin) {
             state.checkedin = checkedin
         },
+
+        SET_FLIGHTS (state, flights) {
+            state.flights = flights
+        },
     },
 
     actions: {
@@ -84,13 +89,6 @@ export default new Vuex.Store({
             const jumps = rJumps.data
             commit('SET_JUMPS', jumps)
 
-            const rTotals = await axios.get(`/api/jumps/totals`)
-            const totals = rTotals.data
-            commit('SET_TOTALS', totals)
-
-            const rCanceled = await axios.get(`/api/jumps/canceled`)
-            const canceled = rCanceled.data
-            commit('SET_CANCELED', canceled)
 
             const rAddons = await axios.get(`/api/addons`)
             const addons = rAddons.data
@@ -99,6 +97,11 @@ export default new Vuex.Store({
             const rMerch = await axios.get(`/api/merch`)
             const merch = rMerch.data
             commit('SET_MERCH', merch)
+
+        },
+
+        async fetchManifestData ({ commit }) {
+
 
             const rPilot = await axios.get(`/api/pilots`)
             const pilots = rPilot.data
@@ -111,7 +114,28 @@ export default new Vuex.Store({
             const rcheckedIn = await axios.get(`/api/jumps/checked-in`)
             const checkedin = rcheckedIn.data
             commit('SET_CHECKEDIN', checkedin)
+
+            const rflights = await axios.get(`/api/flights`)
+            const flights = rflights.data
+            commit('SET_FLIGHTS', flights)
+
+        },
+
+        async fetchReportsData ({ commit }) {
+
+
+            const rTotals = await axios.get(`/api/jumps/totals`)
+            const totals = rTotals.data
+            commit('SET_TOTALS', totals)
+
+            const rCanceled = await axios.get(`/api/jumps/canceled`)
+            const canceled = rCanceled.data
+            commit('SET_CANCELED', canceled)
+
         }
+
+
+
     },
 
     modules: {
