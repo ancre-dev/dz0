@@ -57,6 +57,21 @@ class JumpController extends Controller
         return $customers;
     }
 
+     /**
+     * Assign jumps to a flight.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function assign(Request $request)
+    {
+        
+        $selectedJumps = (array) $request;
+        
+        return gettype($selectedJumps);
+        //return Jump::create($request->all());
+    }
+
     /**
      * Store a newly created resource in storage.
      *

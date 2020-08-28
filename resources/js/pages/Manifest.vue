@@ -70,7 +70,7 @@
         >
          
         
-      <v-list-item-group v-model="seltest" multiple>
+      <v-list-item-group v-model="selectedJumps" multiple>
           <template v-for="(item, i) in checkedin">
                 <v-list-item
                   
@@ -100,10 +100,7 @@
           tile
         >
           
-        
-
-
-          <v-item-group>
+          <v-item-group v-model="activeLoad">
             <v-row>
              
                 <v-col v-for="(flight, i) in flights"
@@ -123,27 +120,36 @@
                    @click="toggle"
                 >
 
-                <v-form @submit.prevent="save"
-                    >
-                    <legend>LOAD {{flight.number}}</legend>
-                  <v-text-field type="time"
-                  v-model="flight.booked_time"
-                  label="Booked Time"
-                  dense
-                  required
-                  ></v-text-field>
-                  <v-text-field type="time"
-                  v-model="flight.departed_time"
-                  label="Depart Time"
-                  dense
-                  required
-                  ></v-text-field>
-                  <v-text-field type="time"
-                  v-model="flight.land_time"
-                  label="Land Time"
-                  dense
-                  required
-                  ></v-text-field>
+                <h3>LOAD {{flight.number}}</h3>
+                    
+                    <v-row>
+
+                        <v-col cols="12" md="6" class="load_info">
+                          <span>Status: <strong>{{flight.status}}</strong></span>
+                                                
+                          <span>Booked time:<time>{{flight.booked_time}}</time></span>
+                                                
+                          <span>Plain: {{flight.plainName}}</span>
+                        </v-col>
+                      
+                      
+                        <v-col cols="12" md="6">
+                          <span>Depart time:<time>{{flight.departed_time}}</time></span>
+                                                
+                          <span>Pilot: {{flight.pilotName}} ({{flight.pilotWeight}})</span>
+                          
+                          <span>Flight time:<time>{{flight.land_time}}</time></span>
+                        </v-col>
+                      
+                    </v-row>
+
+                  <v-row>
+                    <v-col>
+                      
+
+                      <span>Notes: {{flight.land_time}}</span>
+                    </v-col>
+                  </v-row>
 
                   <v-row>
                     <v-col cols="12"
@@ -165,7 +171,7 @@
                   ></v-text-field>
                 </v-col>
                   </v-row>
-                </v-form>
+                
                   
 
                 </v-card>
@@ -175,16 +181,11 @@
           
           </v-item-group>
 
-        
-
-
         </v-card>
       </v-col>
     </v-row>
-
-    
-
   </v-container>
+
 </template>
 
 <style>.v-card .v-list-item div {
@@ -201,6 +202,14 @@
     max-width: 1400px;
 }
 }
+
+.load_info {
+  text-align: left;
+  
+  
+}
+
+.load_info li { width: 50%; float: left; }
 </style>
 <script>
 import { mapState } from 'vuex'
@@ -243,7 +252,8 @@ import { mapState } from 'vuex'
                   
                 },
 
-                seltest : null
+                selectedJumps : null,
+                activeLoad : null
                 
         }
       },
@@ -263,7 +273,30 @@ import { mapState } from 'vuex'
 
         watch: {
 
-          
+          selectedJumps(val) {
+
+            //console.log(val)
+
+          },
+
+
+          activeLoad(val) {
+
+
+            if ( this.selectedJumps.length > 0) {
+
+              axios.post('/api/jumps/assign', this.selectedJumps)
+                    .then( response => {
+
+                        console.log(response.data)
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+            }
+            
+          }
          
         },
 
@@ -278,12 +311,8 @@ import { mapState } from 'vuex'
             axios.post('/api/flights', this.newItem)
                     .then( response => {
 
-
-                      console.log(response.data);
-
                         this.flights.push(response.data)
 
-                        //
                         this.close();
                         
                     })

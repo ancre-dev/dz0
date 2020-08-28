@@ -3431,6 +3431,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3463,24 +3472,34 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         canopies: 0,
         notes: ''
       },
-      seltest: null
+      selectedJumps: null,
+      activeLoad: null
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])),
-  watch: {},
+  watch: {
+    selectedJumps: function selectedJumps(val) {//console.log(val)
+    },
+    activeLoad: function activeLoad(val) {
+      if (this.selectedJumps.length > 0) {
+        axios.post('/api/jumps/assign', this.selectedJumps).then(function (response) {
+          console.log(response.data);
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
+    }
+  },
   methods: {
     create: function create() {
       var _this = this;
 
       this.newItem.number = Object.keys(this.flights).length + 1;
       axios.post('/api/flights', this.newItem).then(function (response) {
-        console.log(response.data);
-
-        _this.flights.push(response.data); //
-
+        _this.flights.push(response.data);
 
         _this.close();
       })["catch"](function (err) {
@@ -9019,7 +9038,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info li { width: 50%; float: left;\n}\n", ""]);
 
 // exports
 
@@ -43864,11 +43883,11 @@ var render = function() {
                     {
                       attrs: { multiple: "" },
                       model: {
-                        value: _vm.seltest,
+                        value: _vm.selectedJumps,
                         callback: function($$v) {
-                          _vm.seltest = $$v
+                          _vm.selectedJumps = $$v
                         },
-                        expression: "seltest"
+                        expression: "selectedJumps"
                       }
                     },
                     [
@@ -43928,6 +43947,15 @@ var render = function() {
                 [
                   _c(
                     "v-item-group",
+                    {
+                      model: {
+                        value: _vm.activeLoad,
+                        callback: function($$v) {
+                          _vm.activeLoad = $$v
+                        },
+                        expression: "activeLoad"
+                      }
+                    },
                     [
                       _c(
                         "v-row",
@@ -43968,163 +43996,197 @@ var render = function() {
                                               on: { click: toggle }
                                             },
                                             [
+                                              _c("h3", [
+                                                _vm._v(
+                                                  "LOAD " +
+                                                    _vm._s(flight.number)
+                                                )
+                                              ]),
+                                              _vm._v(" "),
                                               _c(
-                                                "v-form",
-                                                {
-                                                  on: {
-                                                    submit: function($event) {
-                                                      $event.preventDefault()
-                                                      return _vm.save($event)
-                                                    }
-                                                  }
-                                                },
+                                                "v-row",
                                                 [
-                                                  _c("legend", [
-                                                    _vm._v(
-                                                      "LOAD " +
-                                                        _vm._s(flight.number)
-                                                    )
-                                                  ]),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      type: "time",
-                                                      label: "Booked Time",
-                                                      dense: "",
-                                                      required: ""
+                                                  _c(
+                                                    "v-col",
+                                                    {
+                                                      staticClass: "load_info",
+                                                      attrs: {
+                                                        cols: "12",
+                                                        md: "6"
+                                                      }
                                                     },
-                                                    model: {
-                                                      value: flight.booked_time,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          flight,
-                                                          "booked_time",
-                                                          $$v
+                                                    [
+                                                      _c("span", [
+                                                        _vm._v("Status: "),
+                                                        _c("strong", [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              flight.status
+                                                            )
+                                                          )
+                                                        ])
+                                                      ]),
+                                                      _vm._v(" "),
+                                                      _c("span", [
+                                                        _vm._v("Booked time:"),
+                                                        _c("time", [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              flight.booked_time
+                                                            )
+                                                          )
+                                                        ])
+                                                      ]),
+                                                      _vm._v(" "),
+                                                      _c("span", [
+                                                        _vm._v(
+                                                          "Plain: " +
+                                                            _vm._s(
+                                                              flight.plainName
+                                                            )
                                                         )
-                                                      },
-                                                      expression:
-                                                        "flight.booked_time"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      type: "time",
-                                                      label: "Depart Time",
-                                                      dense: "",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        flight.departed_time,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          flight,
-                                                          "departed_time",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "flight.departed_time"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      type: "time",
-                                                      label: "Land Time",
-                                                      dense: "",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value: flight.land_time,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          flight,
-                                                          "land_time",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "flight.land_time"
-                                                    }
-                                                  }),
+                                                      ])
+                                                    ]
+                                                  ),
                                                   _vm._v(" "),
                                                   _c(
-                                                    "v-row",
+                                                    "v-col",
+                                                    {
+                                                      attrs: {
+                                                        cols: "12",
+                                                        md: "6"
+                                                      }
+                                                    },
                                                     [
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            md: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-text-field", {
-                                                            attrs: {
-                                                              type: "number",
-                                                              label:
-                                                                "Total Weight",
-                                                              dense: "",
-                                                              required: ""
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                flight.total_weight,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  flight,
-                                                                  "total_weight",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "flight.total_weight"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
+                                                      _c("span", [
+                                                        _vm._v("Depart time:"),
+                                                        _c("time", [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              flight.departed_time
+                                                            )
+                                                          )
+                                                        ])
+                                                      ]),
                                                       _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            md: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-text-field", {
-                                                            attrs: {
-                                                              type: "number",
-                                                              label: "Canopies",
-                                                              dense: "",
-                                                              required: ""
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                flight.canopies,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  flight,
-                                                                  "canopies",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "flight.canopies"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
+                                                      _c("span", [
+                                                        _vm._v(
+                                                          "Pilot: " +
+                                                            _vm._s(
+                                                              flight.pilotName
+                                                            ) +
+                                                            " (" +
+                                                            _vm._s(
+                                                              flight.pilotWeight
+                                                            ) +
+                                                            ")"
+                                                        )
+                                                      ]),
+                                                      _vm._v(" "),
+                                                      _c("span", [
+                                                        _vm._v("Flight time:"),
+                                                        _c("time", [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              flight.land_time
+                                                            )
+                                                          )
+                                                        ])
+                                                      ])
+                                                    ]
+                                                  )
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-row",
+                                                [
+                                                  _c("v-col", [
+                                                    _c("span", [
+                                                      _vm._v(
+                                                        "Notes: " +
+                                                          _vm._s(
+                                                            flight.land_time
+                                                          )
                                                       )
+                                                    ])
+                                                  ])
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-row",
+                                                [
+                                                  _c(
+                                                    "v-col",
+                                                    {
+                                                      attrs: {
+                                                        cols: "12",
+                                                        md: "6"
+                                                      }
+                                                    },
+                                                    [
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          type: "number",
+                                                          label: "Total Weight",
+                                                          dense: "",
+                                                          required: ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            flight.total_weight,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              flight,
+                                                              "total_weight",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "flight.total_weight"
+                                                        }
+                                                      })
+                                                    ],
+                                                    1
+                                                  ),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "v-col",
+                                                    {
+                                                      attrs: {
+                                                        cols: "12",
+                                                        md: "6"
+                                                      }
+                                                    },
+                                                    [
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          type: "number",
+                                                          label: "Canopies",
+                                                          dense: "",
+                                                          required: ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            flight.canopies,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              flight,
+                                                              "canopies",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "flight.canopies"
+                                                        }
+                                                      })
                                                     ],
                                                     1
                                                   )
