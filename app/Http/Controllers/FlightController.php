@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Pilot;
 use App\Flight;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class FlightController extends Controller
 {
@@ -14,7 +16,17 @@ class FlightController extends Controller
      */
     public function index()
     {
-        return Flight::all();
+        $flights = DB::table('flights')
+        ->select(DB::raw('flights.id as flightId, 
+            number, status, booked_time, departed_time, land_time, total_weight, canopies, notes, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as plainName, plains.spots'))
+        ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
+        ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
+        ->whereDate('flights.created_at', '=', date('Y-m-d'))
+            ->orderBy('number','ASC')
+            ->get();
+
+         //return Flight::all();
+        return $flights;
     }
 
     /**
@@ -26,6 +38,7 @@ class FlightController extends Controller
     public function store(Request $request)
     {
            return Flight::create($request->all());
+
     }
 
     /**

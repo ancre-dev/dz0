@@ -4,7 +4,7 @@
     <v-row>
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                   <template v-slot:activator="{ on }">
-                      <v-btn class="float-right" color="primary" dark v-on="on">Add new Load</v-btn>
+                      <v-btn class="float-right" color="primary" dark v-on="on">Add Load</v-btn>
                   </template>
                   <v-card color="lighten-1">
                       
@@ -70,9 +70,6 @@
         >
          
         
-
-
-
       <v-list-item-group v-model="seltest" multiple>
           <template v-for="(item, i) in checkedin">
                 <v-list-item
@@ -103,44 +100,82 @@
           tile
         >
           
-        <v-row>
-          <v-col
-            
-            cols="6"
-            md="4"
-          >
-            <v-card
-              class="pa-2"
-              outlined
-              tile
-            >
+        
 
-            <v-form @submit.prevent="save"
+
+          <v-item-group>
+            <v-row>
+             
+                <v-col v-for="(flight, i) in flights"
+                :key="`flight-${i}`"
+                  :value="flight.id"
+                  active-class="deep-purple--text text--accent-4"
+                
+                cols="6"
+                md="4"
+              >
+
+              <v-item v-slot:default="{ active, toggle }">
+                <v-card :color="active ? 'deep-purple lighten-4' : ''"
+                  class="pa-2"
+                  outlined
+                  tile
+                   @click="toggle"
                 >
-              <v-text-field type="time"
-              v-model="editedItem.booked_time"
-              label="Booked Time"
-              dense
-              required
-              ></v-text-field>
-              <v-text-field type="time"
-              v-model="editedItem.departed_time"
-              label="Depart Time"
-              dense
-              required
-              ></v-text-field>
-              <v-text-field type="time"
-              v-model="editedItem.land_time"
-              label="Land Time"
-              dense
-              required
-              ></v-text-field>
-            </v-form>
-              
 
-            </v-card>
-          </v-col>
-        </v-row>
+                <v-form @submit.prevent="save"
+                    >
+                    <legend>LOAD {{flight.number}}</legend>
+                  <v-text-field type="time"
+                  v-model="flight.booked_time"
+                  label="Booked Time"
+                  dense
+                  required
+                  ></v-text-field>
+                  <v-text-field type="time"
+                  v-model="flight.departed_time"
+                  label="Depart Time"
+                  dense
+                  required
+                  ></v-text-field>
+                  <v-text-field type="time"
+                  v-model="flight.land_time"
+                  label="Land Time"
+                  dense
+                  required
+                  ></v-text-field>
+
+                  <v-row>
+                    <v-col cols="12"
+                md="6">
+                  <v-text-field type="number"
+                  v-model="flight.total_weight"
+                  label="Total Weight"
+                  dense
+                  required
+                  ></v-text-field>
+                </v-col>
+                <v-col cols="12"
+                md="6">
+                  <v-text-field type="number"
+                  v-model="flight.canopies"
+                  label="Canopies"
+                  dense
+                  required
+                  ></v-text-field>
+                </v-col>
+                  </v-row>
+                </v-form>
+                  
+
+                </v-card>
+              </v-item>
+              </v-col>
+        </v-row>    
+          
+          </v-item-group>
+
+        
 
 
         </v-card>
@@ -187,6 +222,7 @@ import { mapState } from 'vuex'
                       ],
 
                 newItem: {
+                  number: 0,
                   booked_time : '',
                   plain_id : 0,
                   pilot_id : 0,
@@ -194,6 +230,7 @@ import { mapState } from 'vuex'
                 },
 
                 editedItem: {
+                  number : 0,
                   booked_time : '',
                   plain_id : 0,
                   pilot_id : 0,
@@ -220,12 +257,13 @@ import { mapState } from 'vuex'
             ...mapState(['checkedin']),
             ...mapState(['pilots']),
             ...mapState(['plains']),
+            ...mapState(['flights']),
            
         },
 
         watch: {
 
-          seltest
+          
          
         },
 
@@ -233,12 +271,20 @@ import { mapState } from 'vuex'
 
           create() {
 
+
+               this.newItem.number = Object.keys(this.flights).length + 1;
+
+
             axios.post('/api/flights', this.newItem)
                     .then( response => {
 
-                        this.flights.push(this.newItem)
 
-                        //this.close();
+                      console.log(response.data);
+
+                        this.flights.push(response.data)
+
+                        //
+                        this.close();
                         
                     })
                     .catch( err => {
