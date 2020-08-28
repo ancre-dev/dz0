@@ -3440,6 +3440,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -9038,7 +9049,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info li { width: 50%; float: left;\n}\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 85%;\n    /*position: absolute;*/\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked:\"\n}\n.depart:before { content: \"Depart:\"\n}\n.land:before { content: \"Land:\"\n}\n.selectedJumps {\n    position: fixed;\n    width: 19%;\n}\n.float-right { float: right;\n}\n\n", ""]);
 
 // exports
 
@@ -43876,7 +43887,10 @@ var render = function() {
             [
               _c(
                 "v-card",
-                { staticClass: "pa-2", attrs: { outlined: "", tile: "" } },
+                {
+                  staticClass: "pa-2 selectedJumps",
+                  attrs: { outlined: "", tile: "" }
+                },
                 [
                   _c(
                     "v-list-item-group",
@@ -44016,36 +44030,57 @@ var render = function() {
                                                       }
                                                     },
                                                     [
-                                                      _c("span", [
-                                                        _vm._v("Status: "),
-                                                        _c("strong", [
+                                                      _c(
+                                                        "strong",
+                                                        {
+                                                          staticClass: "status"
+                                                        },
+                                                        [
                                                           _vm._v(
                                                             _vm._s(
                                                               flight.status
                                                             )
                                                           )
-                                                        ])
-                                                      ]),
+                                                        ]
+                                                      ),
                                                       _vm._v(" "),
-                                                      _c("span", [
-                                                        _vm._v("Booked time:"),
-                                                        _c("time", [
+                                                      _c(
+                                                        "span",
+                                                        {
+                                                          staticClass:
+                                                            "aircraft"
+                                                        },
+                                                        [
                                                           _vm._v(
-                                                            _vm._s(
-                                                              flight.booked_time
-                                                            )
-                                                          )
-                                                        ])
-                                                      ]),
-                                                      _vm._v(" "),
-                                                      _c("span", [
-                                                        _vm._v(
-                                                          "Plain: " +
                                                             _vm._s(
                                                               flight.plainName
                                                             )
-                                                        )
-                                                      ])
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "span",
+                                                        {
+                                                          staticClass: "pilot"
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              flight.pilotName
+                                                            ) + " "
+                                                          ),
+                                                          _c("small", [
+                                                            _vm._v(
+                                                              "(" +
+                                                                _vm._s(
+                                                                  flight.pilotWeight
+                                                                ) +
+                                                                ")"
+                                                            )
+                                                          ])
+                                                        ]
+                                                      )
                                                     ]
                                                   ),
                                                   _vm._v(" "),
@@ -44058,41 +44093,45 @@ var render = function() {
                                                       }
                                                     },
                                                     [
-                                                      _c("span", [
-                                                        _vm._v("Depart time:"),
-                                                        _c("time", [
+                                                      _c(
+                                                        "time",
+                                                        {
+                                                          staticClass: "booked"
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              flight.booked_time
+                                                            )
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "time",
+                                                        {
+                                                          staticClass: "depart"
+                                                        },
+                                                        [
                                                           _vm._v(
                                                             _vm._s(
                                                               flight.departed_time
                                                             )
                                                           )
-                                                        ])
-                                                      ]),
+                                                        ]
+                                                      ),
                                                       _vm._v(" "),
-                                                      _c("span", [
-                                                        _vm._v(
-                                                          "Pilot: " +
-                                                            _vm._s(
-                                                              flight.pilotName
-                                                            ) +
-                                                            " (" +
-                                                            _vm._s(
-                                                              flight.pilotWeight
-                                                            ) +
-                                                            ")"
-                                                        )
-                                                      ]),
-                                                      _vm._v(" "),
-                                                      _c("span", [
-                                                        _vm._v("Flight time:"),
-                                                        _c("time", [
+                                                      _c(
+                                                        "time",
+                                                        { staticClass: "land" },
+                                                        [
                                                           _vm._v(
                                                             _vm._s(
                                                               flight.land_time
                                                             )
                                                           )
-                                                        ])
-                                                      ])
+                                                        ]
+                                                      )
                                                     ]
                                                   )
                                                 ],
@@ -44106,9 +44145,7 @@ var render = function() {
                                                     _c("span", [
                                                       _vm._v(
                                                         "Notes: " +
-                                                          _vm._s(
-                                                            flight.land_time
-                                                          )
+                                                          _vm._s(flight.notes)
                                                       )
                                                     ])
                                                   ])

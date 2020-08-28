@@ -64,7 +64,7 @@
         md="3"
       >
         <v-card
-          class="pa-2"
+          class="pa-2 selectedJumps"
           outlined
           tile
         >
@@ -125,29 +125,23 @@
                     <v-row>
 
                         <v-col cols="12" md="6" class="load_info">
-                          <span>Status: <strong>{{flight.status}}</strong></span>
-                                                
-                          <span>Booked time:<time>{{flight.booked_time}}</time></span>
-                                                
-                          <span>Plain: {{flight.plainName}}</span>
+                          <strong class="status">{{flight.status}}</strong>
+                          <span class="aircraft">{{flight.plainName}}</span>
+                          <span class="pilot">{{flight.pilotName}} <small>({{flight.pilotWeight}})</small></span>
                         </v-col>
-                      
-                      
                         <v-col cols="12" md="6">
-                          <span>Depart time:<time>{{flight.departed_time}}</time></span>
-                                                
-                          <span>Pilot: {{flight.pilotName}} ({{flight.pilotWeight}})</span>
-                          
-                          <span>Flight time:<time>{{flight.land_time}}</time></span>
+                          <time class="booked">{{flight.booked_time}}</time>
+                          <time class="depart">{{flight.departed_time}}</time>
+                          <time class="land">{{flight.land_time}}</time>
                         </v-col>
                       
                     </v-row>
 
                   <v-row>
                     <v-col>
-                      
 
-                      <span>Notes: {{flight.land_time}}</span>
+
+                      <span>Notes: {{flight.notes}}</span>
                     </v-col>
                   </v-row>
 
@@ -205,11 +199,28 @@
 
 .load_info {
   text-align: left;
-  
-  
+}
+.load_info span, .load_info time { display: block; text-align: left; }
+
+time { display: block; text-align: left; }
+
+.load_info span:before, time:before {
+    font-size: 85%;
+    /*position: absolute;*/
+    top: -5px;
+}
+.load_info li { width: 50%; float: left; }
+
+.booked:before { content: "Booked:" }
+.depart:before { content: "Depart:" }
+.land:before { content: "Land:" }
+.selectedJumps {
+    position: fixed;
+    width: 19%;
 }
 
-.load_info li { width: 50%; float: left; }
+.float-right { float: right; }
+
 </style>
 <script>
 import { mapState } from 'vuex'
