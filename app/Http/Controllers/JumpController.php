@@ -176,7 +176,8 @@ class JumpController extends Controller
 
             collect($jumps)->map(function ($c) {
             $c->startTime = date("d M Y", strtotime($c->startTime));
-        });
+            });
+
 
 
         return $jumps;

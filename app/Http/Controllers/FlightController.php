@@ -6,6 +6,7 @@ use App\Pilot;
 use App\Flight;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Arr;
 
 class FlightController extends Controller
 {
@@ -16,24 +17,89 @@ class FlightController extends Controller
      */
     public function index()
     {
-        // $flights = DB::table('flights')
-        // ->select(DB::raw("flights.id as flightId, 
-        //     number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as plainName, plains.spots,
-        //     GROUP_CONCAT(CONCAT('{jumpId:"', jumps.id, '", code:"',code,'"}')) assignedJumps"))
-        // ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
-        // ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
-        // ->leftJoin('jumps', 'jumps.flight_id', '=', 'flights.id')
-        // ->whereDate('flights.created_at', '=', date('Y-m-d'))
-        //     ->groupBy('flights.id')
-        //     ->orderBy('number','ASC')
-        //     ->get();
+        $flights = DB::table('flights')
+        ->select(DB::raw("flights.id as flightId, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, 
 
-        $query = "SELECT flights.id as flightId, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, GROUP_CONCAT(CONCAT('{jumpId:\"', jumps.id, '\", code:\"',code,'\"}')) assignedJumps FROM `flights` LEFT JOIN jumps on jumps.flight_id = flights.id GROUP BY flights.id";
+GROUP_CONCAT(CONCAT('{jumpId:\"', jumps.id, '\", code:\"',code,'\"}')) assignedJumps"))
+        ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
+        ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
+        ->leftJoin('jumps', 'jumps.flight_id', '=', 'flights.id')
+        ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+        ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
+        
+            ->groupBy('flights.id')
+            ->get();
 
-        $flights = DB::select( DB::raw($query));
+
+// list($k, $v) = explode(':', "jumpId:1");
+// $resultS[ $k ] = $v;
+
+//var_dump($resultS);
+
+            
+
+            
+
+foreach ($flights as $f ) {
+
+    if($f->assignedJumps) { 
+
+        var_dump("this dumps is the same value on response: below");
+        var_dump($f->assignedJumps);
+        
+     }
+    # code...
+}
+
+            //collect($flights)->map(function ($c) {
+
+
+
+            // if( $c->assignedJumps ) { 
+
+
+            //     $c->assignedJumps = str_replace('\\', '', $c->assignedJumps);
+
+
+            //     $jump = explode("|", $c->assignedJumps);
+
+            //     array_pop($jump);
+
+            //      $jump_attr = array_map(function($val) {
+            //         return explode(',', $val);
+            //     }, $jump);
+                
+            //     $jump_attr = Arr::flatten($jump_attr);
+
+                
+
+
+            //     $attrs = array_map(function($val) {
+
+            //         //var_dump($val);
+
+            // $a = explode(':', $val);
+
+
+            // return $a;
+
+            //         //return $result[ $k ] = $v;
+            //     }, $jump_attr);
+
+
+            //      var_dump($attrs);
+
+            // }
+             
+
+            
+            // });
+
+
+   
 
          //return Flight::all();
-        return $flights;
+        return  $flights;
     }
 
     /**
