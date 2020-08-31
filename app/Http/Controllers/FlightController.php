@@ -22,25 +22,16 @@ class FlightController extends Controller
         ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
         ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
             ->get();
+            
 
-         //return Flight::all();
-
-            //$array = json_decode($json, true);
         collect($flights)->map(function ($c) {
 
-
-
-        if ($c->assigned_jumps ) {
-            //$clean = stripslashes($c->assigned_jumps); var_dump($clean);
-                $c->assigned_jumps = json_decode($c->assigned_jumps, true);
-                //var_dump( $c->assigned_jumps );
-
-        }
+            if ($c->assigned_jumps ) {
+                    $c->assigned_jumps = json_decode($c->assigned_jumps, true);
+            }   
                 
-                
-            });
+        });
 
-//var_dump(json_last_error());
         return $flights;
         
     }

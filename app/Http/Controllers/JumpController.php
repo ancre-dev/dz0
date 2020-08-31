@@ -69,7 +69,7 @@ class JumpController extends Controller
 
          $affected = DB::table('jumps')
                     ->whereIn('id', $request->all())
-              ->update(['status' => 2, 'flight_id' => $id]);
+              ->update(['status' => 3, 'flight_id' => $id]);
 
         $jumps = DB::table('jumps')
            ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))

@@ -129,12 +129,27 @@
                           <span class="aircraft">{{flight.aircraft}}</span>
                           <span class="pilot">{{flight.pilotName}} <small>({{flight.pilotWeight}})</small></span>
                         </v-col>
+
                         <v-col cols="12" md="6">
                           <time class="booked">{{flight.booked_time}}</time>
                           <time class="depart">{{flight.departed_time}}</time>
                           <time class="land">{{flight.land_time}}</time>
                         </v-col>
-                      
+                       <v-col>
+                           <v-chip-group
+                            column
+                            active-class="primary--text"
+                                                   >
+                            <v-chip close @click:close="remove_jump" v-for="assigned_jump in flight.assigned_jumps" :key="assigned_jump.jumpId">
+                              <span>  <strong>{{assigned_jump.code}}</strong>
+                                {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
+                                  {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
+                              
+                              </span>
+                           
+                            </v-chip>
+                            </v-chip-group>
+                         </v-col>
                     </v-row>
 
                   <v-row>
@@ -205,7 +220,7 @@
 time { display: block; text-align: left; }
 
 .load_info span:before, time:before {
-    font-size: 85%;
+    font-size: 83%;
     /*position: absolute;*/
     top: -5px;
 }
@@ -220,6 +235,8 @@ time { display: block; text-align: left; }
 }
 
 .float-right { float: right; }
+
+.v-chip.v-size--default { height: inherit; }
 
 </style>
 <script>
@@ -247,6 +264,7 @@ import { mapState } from 'vuex'
                   plain_id : 0,
                   pilot_id : 0,
                   notes : '',
+                  assigned_jumps : []
                 },
 
                 editedItem: {
@@ -260,12 +278,14 @@ import { mapState } from 'vuex'
                   total_weight : 0,
                   canopies : 0,
                   notes : '',
+                  assigned_jumps : []
                   
                 },
 
                 selectedJumps : [],
                 activeLoad : null,
-                selectedIds : { ids : []}
+                selectedIds : { ids : []},
+                chips : []
                 
         }
       },
@@ -285,22 +305,15 @@ import { mapState } from 'vuex'
 
         watch: {
 
-          selectedJumps(val) {
-
-            
-
-          },
+         
 
 
           activeLoad(val) {
 
 
-            //const 
-
-
             if ( this.selectedJumps.length > 0) {
 
-              //this.selectedIds.ids = this.selectedJumps;
+
               var ids = [];
 
               for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
@@ -313,10 +326,6 @@ import { mapState } from 'vuex'
 
               axios.post('/api/jumps/assign/' + this.flights[val].id, ids)
                     .then( response => {
-
-                      console.log("response")
-
-                        console.log(response.data)
                         
                     })
                     .catch( err => {
@@ -360,6 +369,12 @@ import { mapState } from 'vuex'
                   
 
                 // })
+              },
+
+
+              remove_jump (item) {
+                this.chips.splice(this.chips.indexOf(item), 1)
+                this.chips = [...this.chips]
               },
 
             

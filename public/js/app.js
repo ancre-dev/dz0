@@ -3221,12 +3221,41 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -3470,7 +3499,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         booked_time: '',
         plain_id: 0,
         pilot_id: 0,
-        notes: ''
+        notes: '',
+        assigned_jumps: []
       },
       editedItem: {
         number: 0,
@@ -3481,13 +3511,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         land_time: '',
         total_weight: 0,
         canopies: 0,
-        notes: ''
+        notes: '',
+        assigned_jumps: []
       },
       selectedJumps: [],
       activeLoad: null,
       selectedIds: {
         ids: []
-      }
+      },
+      chips: []
     };
   },
   mounted: function mounted() {
@@ -3495,21 +3527,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])),
   watch: {
-    selectedJumps: function selectedJumps(val) {},
     activeLoad: function activeLoad(val) {
-      //const 
       if (this.selectedJumps.length > 0) {
-        //this.selectedIds.ids = this.selectedJumps;
         var ids = [];
 
         for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
           ids.push(this.checkedin[i].jumpId);
         }
 
-        axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {
-          console.log("response");
-          console.log(response.data);
-        })["catch"](function (err) {
+        axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {})["catch"](function (err) {
           console.log(err);
         });
       }
@@ -3533,6 +3559,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       //   this.editedItem = Object.assign({}, this.defaultItem)
       //   this.editedIndex = -1
       // })
+    },
+    remove_jump: function remove_jump(item) {
+      this.chips.splice(this.chips.indexOf(item), 1);
+      this.chips = _toConsumableArray(this.chips);
     }
   }
 });
@@ -9063,7 +9093,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 85%;\n    /*position: absolute;*/\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked:\"\n}\n.depart:before { content: \"Depart:\"\n}\n.land:before { content: \"Land:\"\n}\n.selectedJumps {\n    position: fixed;\n    width: 19%;\n}\n.float-right { float: right;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    /*position: absolute;*/\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked:\"\n}\n.depart:before { content: \"Depart:\"\n}\n.land:before { content: \"Land:\"\n}\n.selectedJumps {\n    position: fixed;\n    width: 19%;\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n\n", ""]);
 
 // exports
 
@@ -44147,6 +44177,86 @@ var render = function() {
                                                         ]
                                                       )
                                                     ]
+                                                  ),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "v-col",
+                                                    [
+                                                      _c(
+                                                        "v-chip-group",
+                                                        {
+                                                          attrs: {
+                                                            column: "",
+                                                            "active-class":
+                                                              "primary--text"
+                                                          }
+                                                        },
+                                                        _vm._l(
+                                                          flight.assigned_jumps,
+                                                          function(
+                                                            assigned_jump
+                                                          ) {
+                                                            return _c(
+                                                              "v-chip",
+                                                              {
+                                                                key:
+                                                                  assigned_jump.jumpId,
+                                                                attrs: {
+                                                                  close: ""
+                                                                },
+                                                                on: {
+                                                                  "click:close":
+                                                                    _vm.remove_jump
+                                                                }
+                                                              },
+                                                              [
+                                                                _c("span", [
+                                                                  _c("strong", [
+                                                                    _vm._v(
+                                                                      _vm._s(
+                                                                        assigned_jump.code
+                                                                      )
+                                                                    )
+                                                                  ]),
+                                                                  _vm._v(
+                                                                    "\n                              " +
+                                                                      _vm._s(
+                                                                        assigned_jump.fullName
+                                                                      ) +
+                                                                      " "
+                                                                  ),
+                                                                  _c("small", [
+                                                                    _vm._v(
+                                                                      _vm._s(
+                                                                        assigned_jump.customerW
+                                                                      )
+                                                                    )
+                                                                  ]),
+                                                                  _vm._v(" "),
+                                                                  _c("br"),
+                                                                  _vm._v(
+                                                                    "\n                                " +
+                                                                      _vm._s(
+                                                                        assigned_jump.instructorName
+                                                                      ) +
+                                                                      " "
+                                                                  ),
+                                                                  _c("small", [
+                                                                    _vm._v(
+                                                                      _vm._s(
+                                                                        assigned_jump.instructorW
+                                                                      )
+                                                                    )
+                                                                  ])
+                                                                ])
+                                                              ]
+                                                            )
+                                                          }
+                                                        ),
+                                                        1
+                                                      )
+                                                    ],
+                                                    1
                                                   )
                                                 ],
                                                 1
