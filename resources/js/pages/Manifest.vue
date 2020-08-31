@@ -314,18 +314,22 @@ import { mapState } from 'vuex'
             if ( this.selectedJumps.length > 0) {
 
 
-              var ids = [];
+                var ids = [];
 
-              for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
-
-
-                    ids.push(this.checkedin[i].jumpId);
-              }
+                for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+                      ids.push(this.checkedin[i].jumpId);
+                }
 
 
 
               axios.post('/api/jumps/assign/' + this.flights[val].id, ids)
                     .then( response => {
+
+                      for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+                            this.checkedin.splice(i, 1)
+
+                            this.flights[val].assigned_jumps = response.data
+                      }
                         
                     })
                     .catch( err => {

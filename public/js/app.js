@@ -3528,6 +3528,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])),
   watch: {
     activeLoad: function activeLoad(val) {
+      var _this = this;
+
       if (this.selectedJumps.length > 0) {
         var ids = [];
 
@@ -3535,7 +3537,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           ids.push(this.checkedin[i].jumpId);
         }
 
-        axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {})["catch"](function (err) {
+        axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {
+          for (var i = _this.selectedJumps.length - 1; i >= 0; i--) {
+            _this.checkedin.splice(i, 1);
+
+            _this.flights[val].assigned_jumps = response.data;
+          }
+        })["catch"](function (err) {
           console.log(err);
         });
       }
@@ -3543,13 +3551,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: {
     create: function create() {
-      var _this = this;
+      var _this2 = this;
 
       this.newItem.number = Object.keys(this.flights).length + 1;
       axios.post('/api/flights', this.newItem).then(function (response) {
-        _this.flights.push(response.data);
+        _this2.flights.push(response.data);
 
-        _this.close();
+        _this2.close();
       })["catch"](function (err) {
         console.log(err);
       });
