@@ -7,6 +7,7 @@ use DateTime;
 use App\Jump;
 use App\Customer;
 use App\Agent;
+use App\Flight;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
@@ -63,13 +64,28 @@ class JumpController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function assign(Request $request)
+    function assign(Request $request, $id)
     {
+
+         $affected = DB::table('jumps')
+                    ->whereIn('id', $request->all())
+              ->update(['status' => 2, 'flight_id' => $id]);
+
+        $jumps = DB::table('jumps')
+           ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+            ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
+            
+            ->whereIn('jumps.id', $request->all())
+            ->orderBy('startTime','ASC')
+            ->get()->toJson();
+
+
+        $f = DB::table('flights')
+                    ->where('id', '=', $id)
+        ->update(['assigned_jumps' => $jumps]);
         
-        $selectedJumps = (array) $request;
-        
-        return gettype($selectedJumps);
-        //return Jump::create($request->all());
+         return $jumps;
     }
 
     /**
@@ -112,7 +128,7 @@ class JumpController extends Controller
         $jump->instructor_id = $request->instructor_id;
         $jump->agent_id = $request->agent_id;
         $jump->addon_id = $request->addon_id;
-        $jump->merch_id = $request->merch_id;
+        $jump->flight_id = $request->flight_id;
         $jump->status = 2; //checked-in
         $jump->overweight = $request->overweight;
         $jump->discount = $request->discount;
@@ -179,9 +195,7 @@ class JumpController extends Controller
             });
 
 
-
         return $jumps;
-
 
     }
 
@@ -213,8 +227,6 @@ class JumpController extends Controller
 
         return $jumps;
     }
-
-
 
 
 

@@ -3483,8 +3483,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         canopies: 0,
         notes: ''
       },
-      selectedJumps: null,
-      activeLoad: null
+      selectedJumps: [],
+      activeLoad: null,
+      selectedIds: {
+        ids: []
+      }
     };
   },
   mounted: function mounted() {
@@ -3492,11 +3495,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])),
   watch: {
-    selectedJumps: function selectedJumps(val) {//console.log(val)
-    },
+    selectedJumps: function selectedJumps(val) {},
     activeLoad: function activeLoad(val) {
+      //const 
       if (this.selectedJumps.length > 0) {
-        axios.post('/api/jumps/assign', this.selectedJumps).then(function (response) {
+        //this.selectedIds.ids = this.selectedJumps;
+        var ids = [];
+
+        for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+          ids.push(this.checkedin[i].jumpId);
+        }
+
+        axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {
+          console.log("response");
           console.log(response.data);
         })["catch"](function (err) {
           console.log(err);
@@ -3688,7 +3699,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }],
       priceRules: [function (v) {
         return !!v || 'Price is required';
-      }]
+      }],
+      selectedJumps: {
+        selectedJumps: []
+      }
     };
   },
   mounted: function mounted() {
@@ -44053,7 +44067,7 @@ var render = function() {
                                                         [
                                                           _vm._v(
                                                             _vm._s(
-                                                              flight.plainName
+                                                              flight.aircraft
                                                             )
                                                           )
                                                         ]
@@ -106894,7 +106908,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pages_Merch__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./pages/Merch */ "./resources/js/pages/Merch.vue");
 /* harmony import */ var _pages_Pilot__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./pages/Pilot */ "./resources/js/pages/Pilot.vue");
 /* harmony import */ var _pages_Plain__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./pages/Plain */ "./resources/js/pages/Plain.vue");
-/* harmony import */ var _pages_Manifest__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./pages/Manifest */ "./resources/js/pages/Manifest.vue");
+/* harmony import */ var _pages_Manifest__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./pages/Manifest */ "./resources/js/pages/Manifest.vue");
 
  //Views
 
@@ -106949,7 +106963,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     component: _pages_Plain__WEBPACK_IMPORTED_MODULE_13__["default"]
   }, {
     path: '/manifest',
-    component: _pages_Manifest__WEBPACK_IMPORTED_MODULE_15__["default"]
+    component: _pages_Manifest__WEBPACK_IMPORTED_MODULE_14__["default"]
   }]
 }));
 

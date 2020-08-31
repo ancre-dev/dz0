@@ -126,7 +126,7 @@
 
                         <v-col cols="12" md="6" class="load_info">
                           <strong class="status">{{flight.status}}</strong>
-                          <span class="aircraft">{{flight.plainName}}</span>
+                          <span class="aircraft">{{flight.aircraft}}</span>
                           <span class="pilot">{{flight.pilotName}} <small>({{flight.pilotWeight}})</small></span>
                         </v-col>
                         <v-col cols="12" md="6">
@@ -263,8 +263,9 @@ import { mapState } from 'vuex'
                   
                 },
 
-                selectedJumps : null,
-                activeLoad : null
+                selectedJumps : [],
+                activeLoad : null,
+                selectedIds : { ids : []}
                 
         }
       },
@@ -286,7 +287,7 @@ import { mapState } from 'vuex'
 
           selectedJumps(val) {
 
-            //console.log(val)
+            
 
           },
 
@@ -294,10 +295,26 @@ import { mapState } from 'vuex'
           activeLoad(val) {
 
 
+            //const 
+
+
             if ( this.selectedJumps.length > 0) {
 
-              axios.post('/api/jumps/assign', this.selectedJumps)
+              //this.selectedIds.ids = this.selectedJumps;
+              var ids = [];
+
+              for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+
+
+                    ids.push(this.checkedin[i].jumpId);
+              }
+
+
+
+              axios.post('/api/jumps/assign/' + this.flights[val].id, ids)
                     .then( response => {
+
+                      console.log("response")
 
                         console.log(response.data)
                         

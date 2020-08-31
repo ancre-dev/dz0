@@ -18,88 +18,31 @@ class FlightController extends Controller
     public function index()
     {
         $flights = DB::table('flights')
-        ->select(DB::raw("flights.id as flightId, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, 
-
-GROUP_CONCAT(CONCAT('{jumpId:\"', jumps.id, '\", code:\"',code,'\"}')) assignedJumps"))
+        ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
         ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
         ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
-        ->leftJoin('jumps', 'jumps.flight_id', '=', 'flights.id')
-        ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-        ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
-        
-            ->groupBy('flights.id')
             ->get();
 
-
-// list($k, $v) = explode(':', "jumpId:1");
-// $resultS[ $k ] = $v;
-
-//var_dump($resultS);
-
-            
-
-            
-
-foreach ($flights as $f ) {
-
-    if($f->assignedJumps) { 
-
-        var_dump("this dumps is the same value on response: below");
-        var_dump($f->assignedJumps);
-        
-     }
-    # code...
-}
-
-            //collect($flights)->map(function ($c) {
-
-
-
-            // if( $c->assignedJumps ) { 
-
-
-            //     $c->assignedJumps = str_replace('\\', '', $c->assignedJumps);
-
-
-            //     $jump = explode("|", $c->assignedJumps);
-
-            //     array_pop($jump);
-
-            //      $jump_attr = array_map(function($val) {
-            //         return explode(',', $val);
-            //     }, $jump);
-                
-            //     $jump_attr = Arr::flatten($jump_attr);
-
-                
-
-
-            //     $attrs = array_map(function($val) {
-
-            //         //var_dump($val);
-
-            // $a = explode(':', $val);
-
-
-            // return $a;
-
-            //         //return $result[ $k ] = $v;
-            //     }, $jump_attr);
-
-
-            //      var_dump($attrs);
-
-            // }
-             
-
-            
-            // });
-
-
-   
-
          //return Flight::all();
-        return  $flights;
+
+            //$array = json_decode($json, true);
+        collect($flights)->map(function ($c) {
+
+
+
+        if ($c->assigned_jumps ) {
+            //$clean = stripslashes($c->assigned_jumps); var_dump($clean);
+                $c->assigned_jumps = json_decode($c->assigned_jumps, true);
+                //var_dump( $c->assigned_jumps );
+
+        }
+                
+                
+            });
+
+//var_dump(json_last_error());
+        return $flights;
+        
     }
 
     /**

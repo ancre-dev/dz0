@@ -118,6 +118,10 @@
                 priceRules: [
                     v => !!v || 'Price is required',
                 ],
+
+                selectedJumps : {
+                    selectedJumps : []
+                }
             }
         },
 
