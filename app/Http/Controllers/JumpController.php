@@ -85,10 +85,7 @@ class JumpController extends Controller
                     ->where('id', '=', $request->jumpId)
               ->update(['status' => 2, 'flight_id' => NULL]);
 
-        
-        
         return $this->getJson($id);
-        //return $request->all();
     }
 
 
@@ -261,7 +258,7 @@ class JumpController extends Controller
         //agents
         //  "SELECT WEEK(startTime) AS weekNum, a.id agentID, a.name, productName, count(j.id) as total FROM jumps j LEFT JOIN agents as a ON a.id = j.agent_id WHERE status = 2 GROUP BY a.id, WEEK(startTime), productId ORDER BY startTime, a.name";
 
-        $query = 'SELECT WEEK(startTime) AS week, SUM( IF(productId = "41556Y6CJRH1735A07AC58_MFAPYKWW", 1, 0) ) as "Naked", SUM( IF(productId = "41556Y6CJRH1735A07AC58_PNUXUNMH", 1, 0) ) as "Canyon", SUM( IF(productId = "41556Y6CJRH1735A07AC58_XTLJMYUJ", 1, 0) ) as "Extreme" FROM `jumps` j  WHERE status = 2 GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
+        $query = 'SELECT WEEK(startTime) AS week, SUM( IF(productId = "41556Y6CJRH1735A07AC58_MFAPYKWW", 1, 0) ) as "Naked", SUM( IF(productId = "41556Y6CJRH1735A07AC58_PNUXUNMH", 1, 0) ) as "Canyon", SUM( IF(productId = "41556Y6CJRH1735A07AC58_XTLJMYUJ", 1, 0) ) as "Extreme" FROM `jumps` j  WHERE status = 3 GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
 
          $totals = DB::select( DB::raw($query));
 

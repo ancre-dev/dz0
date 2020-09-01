@@ -3513,28 +3513,32 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
-    this.$store.dispatch('reloadCheckedin');
+    this.$store.dispatch('reloadManifest');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])),
   watch: {
+    selectedJumps: function selectedJumps(val) {
+      console.log("selJ: ", val);
+    },
     activeLoad: function activeLoad(val) {
       var _this = this;
 
       console.log('activeLoad: ', val);
 
-      if (this.selectedJumps.length > 0) {
+      if (this.selectedJumps.length > 0 && val !== null) {
         var ids = [];
 
         for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
-          ids.push(this.checkedin[i].jumpId);
+          ids.push(this.checkedin[this.selectedJumps[i]].jumpId);
         }
 
         axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {
           for (var i = _this.selectedJumps.length - 1; i >= 0; i--) {
-            _this.checkedin.splice(i, 1);
+            _this.checkedin.splice(_this.selectedJumps[i], 1);
 
             _this.flights[val].assigned_jumps = response.data;
             _this.selectedJumps = [];
+            _this.activeLoad = null;
           }
         })["catch"](function (err) {
           console.log(err);
@@ -3564,24 +3568,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       //   this.editedIndex = -1
       // })
     },
-    remove_jump: function remove_jump(flightId, jumpId, jumpIndex, activeLoad) {
+    remove_jump: function remove_jump(flightId, jumpId, activeLoad) {
       var _this3 = this;
 
-      console.log("F ID: ", flightId);
-      console.log(jumpId);
-      console.log("index activeLoad: ", activeLoad);
       axios.post('/api/jumps/unassign/' + flightId, {
         "jumpId": jumpId
       }).then(function (response) {
-        // this.checkedin.splice(i, 1)
-        //this.selectedJumps.push(jumpIndex)
-        _this3.$store.dispatch('reloadCheckedin');
+        _this3.$store.dispatch('reloadManifest');
 
         _this3.flights[activeLoad].assigned_jumps = response.data;
+        console.log(_this3.flights.map(function (flight) {
+          return flight.id;
+        }).indexOf(flightId));
+        _this3.selectedJumps = _this3.flights.map(function (flight) {
+          return flight.id;
+        }).indexOf(flightId);
       })["catch"](function (err) {
         console.log(err);
-      }); // this.chips.splice(this.chips.indexOf(item), 1)
-      // this.chips = [...this.chips]
+      });
     }
   }
 });
@@ -44206,17 +44210,6 @@ var render = function() {
                                                             column: "",
                                                             "active-class":
                                                               "primary--text"
-                                                          },
-                                                          model: {
-                                                            value:
-                                                              _vm.flight_indexes,
-                                                            callback: function(
-                                                              $$v
-                                                            ) {
-                                                              _vm.flight_indexes = $$v
-                                                            },
-                                                            expression:
-                                                              "flight_indexes"
                                                           }
                                                         },
                                                         _vm._l(
@@ -44240,7 +44233,6 @@ var render = function() {
                                                                     return _vm.remove_jump(
                                                                       flight.id,
                                                                       assigned_jump.jumpId,
-                                                                      j,
                                                                       f
                                                                     )
                                                                   }
@@ -107255,7 +107247,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     fetchManifestData: function fetchManifestData(_ref2) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var commit, rPilot, pilots, rPlain, plains, rflights, flights;
+        var commit, rPilot, pilots, rPlain, plains;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
@@ -107275,15 +107267,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 rPlain = _context2.sent;
                 plains = rPlain.data;
                 commit('SET_PLAIN', plains);
-                _context2.next = 13;
-                return axios.get("/api/flights");
 
-              case 13:
-                rflights = _context2.sent;
-                flights = rflights.data;
-                commit('SET_FLIGHTS', flights);
-
-              case 16:
+              case 11:
               case "end":
                 return _context2.stop();
             }
@@ -107291,23 +107276,30 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee2);
       }))();
     },
-    reloadCheckedin: function reloadCheckedin(_ref3) {
+    reloadManifest: function reloadManifest(_ref3) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var commit, rcheckedIn, checkedin;
+        var commit, rflights, flights, rcheckedIn, checkedin;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
                 commit = _ref3.commit;
                 _context3.next = 3;
-                return axios.get("/api/jumps/checked-in");
+                return axios.get("/api/flights");
 
               case 3:
+                rflights = _context3.sent;
+                flights = rflights.data;
+                commit('SET_FLIGHTS', flights);
+                _context3.next = 8;
+                return axios.get("/api/jumps/checked-in");
+
+              case 8:
                 rcheckedIn = _context3.sent;
                 checkedin = rcheckedIn.data;
                 commit('SET_CHECKEDIN', checkedin);
 
-              case 6:
+              case 11:
               case "end":
                 return _context3.stop();
             }

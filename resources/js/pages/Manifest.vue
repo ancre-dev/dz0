@@ -136,13 +136,13 @@
                           <time class="land">{{flight.land_time}}</time>
                         </v-col>
                        <v-col>
-                           <v-chip-group v-model="flight_indexes"
+                           <v-chip-group 
                             column
                             active-class="primary--text"
                                                    >
                             <v-chip close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
 
-                            @click:close="remove_jump(flight.id, assigned_jump.jumpId, j, f)"
+                            @click:close="remove_jump(flight.id, assigned_jump.jumpId, f)"
                             >
                               <span>  <strong>{{assigned_jump.code}}</strong>
                                 {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
@@ -295,7 +295,7 @@ import { mapState } from 'vuex'
 
         mounted () {
             this.$store.dispatch('fetchManifestData')
-            this.$store.dispatch('reloadCheckedin')
+            this.$store.dispatch('reloadManifest')
             
         },
         
@@ -310,18 +310,26 @@ import { mapState } from 'vuex'
 
         watch: {
 
+          selectedJumps(val) {
+
+            console.log("selJ: ", val)
+
+          },
+
           activeLoad(val) {
 
             console.log('activeLoad: ', val)
 
 
-            if ( this.selectedJumps.length > 0) {
+            if ( this.selectedJumps.length > 0 && val !== null) {
 
 
                 var ids = [];
 
                 for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
-                      ids.push(this.checkedin[i].jumpId);
+
+
+                      ids.push(this.checkedin[this.selectedJumps[i]].jumpId);
                 }
 
 
@@ -331,10 +339,12 @@ import { mapState } from 'vuex'
 
                       for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
 
-                            this.checkedin.splice(i, 1)
+                            this.checkedin.splice(this.selectedJumps[i], 1)
                             this.flights[val].assigned_jumps = response.data
 
                             this.selectedJumps = []
+
+                            this.activeLoad = null
                             
                       }
                         
@@ -387,27 +397,20 @@ import { mapState } from 'vuex'
               },
 
 
-              remove_jump(flightId, jumpId, jumpIndex, activeLoad) {
-
-
-                
-                console.log("F ID: ",flightId);
-                console.log(jumpId);
-                console.log("index activeLoad: ",activeLoad);
-
+              remove_jump(flightId, jumpId, activeLoad) {
 
                 axios.post('/api/jumps/unassign/' + flightId, {"jumpId": jumpId})
                     .then( response => {
 
 
-                            // this.checkedin.splice(i, 1)
-                            //this.selectedJumps.push(jumpIndex)
-                            this.$store.dispatch('reloadCheckedin')
-
+                            this.$store.dispatch('reloadManifest')
                             this.flights[activeLoad].assigned_jumps = response.data
 
-                            
-                            
+
+                            console.log(this.flights.map(function (flight) { return flight.id; }).indexOf(flightId))
+
+                            this.selectedJumps = this.flights.map(function (flight) { return flight.id; }).indexOf(flightId);
+
                       
                         
                     })
@@ -415,8 +418,6 @@ import { mapState } from 'vuex'
                         console.log( err )
                     })
 
-                // this.chips.splice(this.chips.indexOf(item), 1)
-                // this.chips = [...this.chips]
               }
 
               
