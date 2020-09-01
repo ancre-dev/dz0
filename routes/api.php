@@ -24,6 +24,7 @@ Route::get('jumps/canceled', 'JumpController@canceled');
 Route::put('jumps/cancel/{id}', 'JumpController@cancel');
 Route::get('jumps/{status}', 'JumpController@index');//booked or checked in
 Route::post('jumps/assign/{id}', 'JumpController@assign');
+Route::post('jumps/unassign/{id}', 'JumpController@unassign');
 
 
 Route::apiResource('/agents', 'AgentController');

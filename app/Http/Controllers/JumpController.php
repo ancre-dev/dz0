@@ -71,12 +71,38 @@ class JumpController extends Controller
                     ->whereIn('id', $request->all())
               ->update(['status' => 3, 'flight_id' => $id]);
 
+        
+        
+         return $this->getJson($id);
+    }
+
+
+
+    function unassign(Request $request, $id)
+    {
+
+         $affected = DB::table('jumps')
+                    ->where('id', '=', $request->jumpId)
+              ->update(['status' => 2, 'flight_id' => NULL]);
+
+        
+        
+        return $this->getJson($id);
+        //return $request->all();
+    }
+
+
+
+
+
+    private function getJson($id) {
+
         $jumps = DB::table('jumps')
-           ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
+           ->select(DB::raw('jumps.id as jumpId, flight_id as flightId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
             
-            ->whereIn('jumps.id', $request->all())
+            ->where('jumps.flight_id', $id)
             ->orderBy('startTime','ASC')
             ->get()->toJson();
 
@@ -86,6 +112,7 @@ class JumpController extends Controller
         ->update(['assigned_jumps' => $jumps]);
         
          return $jumps;
+
     }
 
     /**

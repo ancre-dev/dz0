@@ -79,7 +79,7 @@
                   active-class="deep-purple--text text--accent-4"
                 >
                   <div>
-                    <em>[ {{item.code}} ]</em>
+                    <em>{{item.code}}</em>
                     <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
                     <span class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small></span>
                   </div>
@@ -103,8 +103,8 @@
           <v-item-group v-model="activeLoad">
             <v-row>
              
-                <v-col v-for="(flight, i) in flights"
-                :key="`flight-${i}`"
+                <v-col v-for="(flight, f) in flights"
+                :key="`flight-${f}`"
                   :value="flight.id"
                   active-class="deep-purple--text text--accent-4"
                 
@@ -136,11 +136,14 @@
                           <time class="land">{{flight.land_time}}</time>
                         </v-col>
                        <v-col>
-                           <v-chip-group
+                           <v-chip-group v-model="flight_indexes"
                             column
                             active-class="primary--text"
                                                    >
-                            <v-chip close @click:close="remove_jump" v-for="assigned_jump in flight.assigned_jumps" :key="assigned_jump.jumpId">
+                            <v-chip close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
+
+                            @click:close="remove_jump(flight.id, assigned_jump.jumpId, j, f)"
+                            >
                               <span>  <strong>{{assigned_jump.code}}</strong>
                                 {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
                                   {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
@@ -156,7 +159,7 @@
                     <v-col>
 
 
-                      <span>Notes: {{flight.notes}}</span>
+                      <p>Notes: {{flight.notes}}</p>
                     </v-col>
                   </v-row>
 
@@ -284,7 +287,7 @@ import { mapState } from 'vuex'
 
                 selectedJumps : [],
                 activeLoad : null,
-                selectedIds : { ids : []},
+                flight_indexes : null,
                 chips : []
                 
         }
@@ -292,6 +295,8 @@ import { mapState } from 'vuex'
 
         mounted () {
             this.$store.dispatch('fetchManifestData')
+            this.$store.dispatch('reloadCheckedin')
+            
         },
         
         computed : {
@@ -305,10 +310,9 @@ import { mapState } from 'vuex'
 
         watch: {
 
-         
-
-
           activeLoad(val) {
+
+            console.log('activeLoad: ', val)
 
 
             if ( this.selectedJumps.length > 0) {
@@ -326,9 +330,12 @@ import { mapState } from 'vuex'
                     .then( response => {
 
                       for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
-                            this.checkedin.splice(i, 1)
 
+                            this.checkedin.splice(i, 1)
                             this.flights[val].assigned_jumps = response.data
+
+                            this.selectedJumps = []
+                            
                       }
                         
                     })
@@ -337,6 +344,10 @@ import { mapState } from 'vuex'
                     })
             }
             
+          },
+
+          flight_indexes(val) {
+            console.log("v-chip-group", val)
           }
          
         },
@@ -376,11 +387,39 @@ import { mapState } from 'vuex'
               },
 
 
-              remove_jump (item) {
-                this.chips.splice(this.chips.indexOf(item), 1)
-                this.chips = [...this.chips]
-              },
+              remove_jump(flightId, jumpId, jumpIndex, activeLoad) {
 
+
+                
+                console.log("F ID: ",flightId);
+                console.log(jumpId);
+                console.log("index activeLoad: ",activeLoad);
+
+
+                axios.post('/api/jumps/unassign/' + flightId, {"jumpId": jumpId})
+                    .then( response => {
+
+
+                            // this.checkedin.splice(i, 1)
+                            //this.selectedJumps.push(jumpIndex)
+                            this.$store.dispatch('reloadCheckedin')
+
+                            this.flights[activeLoad].assigned_jumps = response.data
+
+                            
+                            
+                      
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+
+                // this.chips.splice(this.chips.indexOf(item), 1)
+                // this.chips = [...this.chips]
+              }
+
+              
             
         }
     }

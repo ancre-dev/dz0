@@ -3221,24 +3221,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
-
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-
-function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
-
-function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
-
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
-
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
 //
 //
 //
@@ -3516,19 +3507,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       },
       selectedJumps: [],
       activeLoad: null,
-      selectedIds: {
-        ids: []
-      },
+      flight_indexes: null,
       chips: []
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
+    this.$store.dispatch('reloadCheckedin');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])),
   watch: {
     activeLoad: function activeLoad(val) {
       var _this = this;
+
+      console.log('activeLoad: ', val);
 
       if (this.selectedJumps.length > 0) {
         var ids = [];
@@ -3542,11 +3534,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
             _this.checkedin.splice(i, 1);
 
             _this.flights[val].assigned_jumps = response.data;
+            _this.selectedJumps = [];
           }
         })["catch"](function (err) {
           console.log(err);
         });
       }
+    },
+    flight_indexes: function flight_indexes(val) {
+      console.log("v-chip-group", val);
     }
   },
   methods: {
@@ -3568,9 +3564,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       //   this.editedIndex = -1
       // })
     },
-    remove_jump: function remove_jump(item) {
-      this.chips.splice(this.chips.indexOf(item), 1);
-      this.chips = _toConsumableArray(this.chips);
+    remove_jump: function remove_jump(flightId, jumpId, jumpIndex, activeLoad) {
+      var _this3 = this;
+
+      console.log("F ID: ", flightId);
+      console.log(jumpId);
+      console.log("index activeLoad: ", activeLoad);
+      axios.post('/api/jumps/unassign/' + flightId, {
+        "jumpId": jumpId
+      }).then(function (response) {
+        // this.checkedin.splice(i, 1)
+        //this.selectedJumps.push(jumpIndex)
+        _this3.$store.dispatch('reloadCheckedin');
+
+        _this3.flights[activeLoad].assigned_jumps = response.data;
+      })["catch"](function (err) {
+        console.log(err);
+      }); // this.chips.splice(this.chips.indexOf(item), 1)
+      // this.chips = [...this.chips]
     }
   }
 });
@@ -43971,9 +43982,7 @@ var render = function() {
                             },
                             [
                               _c("div", [
-                                _c("em", [
-                                  _vm._v("[ " + _vm._s(item.code) + " ]")
-                                ]),
+                                _c("em", [_vm._v(_vm._s(item.code))]),
                                 _vm._v(" "),
                                 _c("span", [
                                   _vm._v(" " + _vm._s(item.fullName) + " "),
@@ -44025,11 +44034,11 @@ var render = function() {
                     [
                       _c(
                         "v-row",
-                        _vm._l(_vm.flights, function(flight, i) {
+                        _vm._l(_vm.flights, function(flight, f) {
                           return _c(
                             "v-col",
                             {
-                              key: "flight-" + i,
+                              key: "flight-" + f,
                               attrs: {
                                 value: flight.id,
                                 "active-class":
@@ -44197,12 +44206,24 @@ var render = function() {
                                                             column: "",
                                                             "active-class":
                                                               "primary--text"
+                                                          },
+                                                          model: {
+                                                            value:
+                                                              _vm.flight_indexes,
+                                                            callback: function(
+                                                              $$v
+                                                            ) {
+                                                              _vm.flight_indexes = $$v
+                                                            },
+                                                            expression:
+                                                              "flight_indexes"
                                                           }
                                                         },
                                                         _vm._l(
                                                           flight.assigned_jumps,
                                                           function(
-                                                            assigned_jump
+                                                            assigned_jump,
+                                                            j
                                                           ) {
                                                             return _c(
                                                               "v-chip",
@@ -44213,8 +44234,16 @@ var render = function() {
                                                                   close: ""
                                                                 },
                                                                 on: {
-                                                                  "click:close":
-                                                                    _vm.remove_jump
+                                                                  "click:close": function(
+                                                                    $event
+                                                                  ) {
+                                                                    return _vm.remove_jump(
+                                                                      flight.id,
+                                                                      assigned_jump.jumpId,
+                                                                      j,
+                                                                      f
+                                                                    )
+                                                                  }
                                                                 }
                                                               },
                                                               [
@@ -44274,7 +44303,7 @@ var render = function() {
                                                 "v-row",
                                                 [
                                                   _c("v-col", [
-                                                    _c("span", [
+                                                    _c("p", [
                                                       _vm._v(
                                                         "Notes: " +
                                                           _vm._s(flight.notes)
@@ -107226,7 +107255,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     fetchManifestData: function fetchManifestData(_ref2) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var commit, rPilot, pilots, rPlain, plains, rcheckedIn, checkedin, rflights, flights;
+        var commit, rPilot, pilots, rPlain, plains, rflights, flights;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
@@ -107247,21 +107276,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 plains = rPlain.data;
                 commit('SET_PLAIN', plains);
                 _context2.next = 13;
-                return axios.get("/api/jumps/checked-in");
-
-              case 13:
-                rcheckedIn = _context2.sent;
-                checkedin = rcheckedIn.data;
-                commit('SET_CHECKEDIN', checkedin);
-                _context2.next = 18;
                 return axios.get("/api/flights");
 
-              case 18:
+              case 13:
                 rflights = _context2.sent;
                 flights = rflights.data;
                 commit('SET_FLIGHTS', flights);
 
-              case 21:
+              case 16:
               case "end":
                 return _context2.stop();
             }
@@ -107269,35 +107291,59 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee2);
       }))();
     },
-    fetchReportsData: function fetchReportsData(_ref3) {
+    reloadCheckedin: function reloadCheckedin(_ref3) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var commit, rTotals, totals, rCanceled, canceled;
+        var commit, rcheckedIn, checkedin;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
                 commit = _ref3.commit;
                 _context3.next = 3;
-                return axios.get("/api/jumps/totals");
+                return axios.get("/api/jumps/checked-in");
 
               case 3:
-                rTotals = _context3.sent;
-                totals = rTotals.data;
-                commit('SET_TOTALS', totals);
-                _context3.next = 8;
-                return axios.get("/api/jumps/canceled");
+                rcheckedIn = _context3.sent;
+                checkedin = rcheckedIn.data;
+                commit('SET_CHECKEDIN', checkedin);
 
-              case 8:
-                rCanceled = _context3.sent;
-                canceled = rCanceled.data;
-                commit('SET_CANCELED', canceled);
-
-              case 11:
+              case 6:
               case "end":
                 return _context3.stop();
             }
           }
         }, _callee3);
+      }))();
+    },
+    fetchReportsData: function fetchReportsData(_ref4) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
+        var commit, rTotals, totals, rCanceled, canceled;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
+          while (1) {
+            switch (_context4.prev = _context4.next) {
+              case 0:
+                commit = _ref4.commit;
+                _context4.next = 3;
+                return axios.get("/api/jumps/totals");
+
+              case 3:
+                rTotals = _context4.sent;
+                totals = rTotals.data;
+                commit('SET_TOTALS', totals);
+                _context4.next = 8;
+                return axios.get("/api/jumps/canceled");
+
+              case 8:
+                rCanceled = _context4.sent;
+                canceled = rCanceled.data;
+                commit('SET_CANCELED', canceled);
+
+              case 11:
+              case "end":
+                return _context4.stop();
+            }
+          }
+        }, _callee4);
       }))();
     }
   },
