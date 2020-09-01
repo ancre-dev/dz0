@@ -3575,15 +3575,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.post('/api/jumps/unassign/' + flightId, {
         "jumpId": jumpId
       }).then(function (response) {
-        _this3.$store.dispatch('reloadManifest');
+        _this3.$store.dispatch('reloadManifest').then(function () {
+          var index = _this3.checkedin.map(function (jump) {
+            return jump.jumpId;
+          }).indexOf(jumpId);
 
-        _this3.flights[activeLoad].assigned_jumps = response.data;
-        console.log(_this3.flights.map(function (flight) {
-          return flight.id;
-        }).indexOf(flightId));
-        _this3.selectedJumps = _this3.flights.map(function (flight) {
-          return flight.id;
-        }).indexOf(flightId);
+          _this3.selectedJumps.push(index); // this.selectedJumps.push(this.checkedin.map(function (jump) { return jump.jumpId; }).indexOf(jumpId))
+
+        }); //this.flights[activeLoad].assigned_jumps = response.data
+
       })["catch"](function (err) {
         console.log(err);
       });

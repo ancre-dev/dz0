@@ -404,13 +404,22 @@ import { mapState } from 'vuex'
                     .then( response => {
 
 
-                            this.$store.dispatch('reloadManifest')
-                            this.flights[activeLoad].assigned_jumps = response.data
+                            this.$store.dispatch('reloadManifest').then(() => {
 
 
-                            console.log(this.flights.map(function (flight) { return flight.id; }).indexOf(flightId))
+                              const index = this.checkedin.map(function (jump) { return jump.jumpId; }).indexOf(jumpId)
 
-                            this.selectedJumps = this.flights.map(function (flight) { return flight.id; }).indexOf(flightId);
+                              this.selectedJumps.push(index);
+
+
+                       // this.selectedJumps.push(this.checkedin.map(function (jump) { return jump.jumpId; }).indexOf(jumpId))
+
+                                
+                              });
+                            //this.flights[activeLoad].assigned_jumps = response.data
+
+
+                            
 
                       
                         
