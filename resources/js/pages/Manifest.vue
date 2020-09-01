@@ -339,8 +339,9 @@ import { mapState } from 'vuex'
 
                       for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
 
-                            this.checkedin.splice(this.selectedJumps[i], 1)
-                            this.flights[val].assigned_jumps = response.data
+                            //this.checkedin.splice(this.selectedJumps[i], 1)
+                            //this.flights[val].assigned_jumps = response.data
+                            this.$store.dispatch('reloadManifest')
 
                             this.selectedJumps = []
 

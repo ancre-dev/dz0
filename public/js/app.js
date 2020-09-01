@@ -3534,9 +3534,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {
           for (var i = _this.selectedJumps.length - 1; i >= 0; i--) {
-            _this.checkedin.splice(_this.selectedJumps[i], 1);
+            //this.checkedin.splice(this.selectedJumps[i], 1)
+            //this.flights[val].assigned_jumps = response.data
+            _this.$store.dispatch('reloadManifest');
 
-            _this.flights[val].assigned_jumps = response.data;
             _this.selectedJumps = [];
             _this.activeLoad = null;
           }
