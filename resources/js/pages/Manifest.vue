@@ -14,36 +14,70 @@
                               <v-row>
                                   <v-form ref="form" v-model="valid" class="row">
 
-                                      <v-select
-                                  v-model="newItem.plain_id"
-                                  :items="plains"
-                                  ref="plain"
-                                  label="Aircraft"
-                                  item-text="name"
-                                  item-value="id"
-                                  :value="newItem.plain_id"
-                                  persistent-hint
-                                  dense
-                                  outlined
-                                  hide-details
-                                  :rules="plainRules"
-                                ></v-select>
-                                      
-                                          <v-select
-                                            v-model="newItem.pilot_id"
-                                            :items="pilots"
-                                            ref="pilot"
-                                            label="Pilot"
-                                            item-text="name"
+
+                                    <v-col  cols="12" md="6">
+                                        <v-select
+                                            v-model="editedItem.status"
+                                            :items="status"
+                                            ref="status"
+                                            label="Status"
+                                            item-text="text"
                                             item-value="id"
-                                            :value="newItem.pilot_id"
+                                            :value="editedItem.status"
                                             persistent-hint
-                                            dense
+                                            
                                             outlined
                                             hide-details
-                                            :rules="pilotRules"
-                                  ></v-select>
-                                  <v-text-field label="Notes" v-model="newItem.notes"></v-text-field>
+                                          ></v-select>
+                                        <hr />
+                                          <v-select
+                                          v-model="editedItem.plain_id"
+                                          :items="plains"
+                                          ref="plain"
+                                          label="Aircraft"
+                                          item-text="name"
+                                          item-value="id"
+                                          :value="editedItem.plain_id"
+                                          persistent-hint
+                                          
+                                          outlined
+                                          hide-details
+                                          :rules="plainRules"
+                                        ></v-select>
+                                          <hr />
+                                              <v-select
+                                                v-model="editedItem.pilot_id"
+                                                :items="pilots"
+                                                ref="pilot"
+                                                label="Pilot"
+                                                item-text="name"
+                                                item-value="id"
+                                                :value="editedItem.pilot_id"
+                                                persistent-hint
+                                                
+                                                outlined
+                                                hide-details
+                                                :rules="pilotRules"
+                                        ></v-select>
+                                      
+                                    </v-col>
+
+
+
+                                      <v-col  cols="12" md="6">
+
+                                        <v-text-field dense label="Booked" v-model="editedItem.booked_time"  type="time" required></v-text-field>
+                                        <v-text-field dense label="Depart" v-model="editedItem.departed_time"  type="time" required></v-text-field>
+                                        <v-text-field dense label="Land" v-model="editedItem.land_time"  type="time" required></v-text-field>
+
+                                        <v-text-field dense label="Canopies" v-model="editedItem.canopies"  type="number" required></v-text-field>
+
+                                        
+                                      </v-col>
+
+
+
+                                  <v-text-field label="Notes" v-model="editedItem.notes"></v-text-field>
                                       
                                   </v-form>
                               </v-row>
@@ -52,7 +86,7 @@
                       <v-card-actions>
                           <v-spacer></v-spacer>
                           <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                          <v-btn color="blue darken-1" type="smallmit" @click="create" :disabled="!valid">Save</v-btn>
+                          <v-btn color="blue darken-1" type="smallmit" @click="save" :disabled="!valid">Save</v-btn>
                       </v-card-actions>
                   </v-card>
               </v-dialog>
@@ -115,25 +149,55 @@
               <v-item v-slot:default="{ active, toggle }">
                 <v-card :color="active ? 'deep-purple lighten-4' : ''"
                   class="pa-2"
-                  outlined
+                  
                   tile
                    @click="toggle"
                 >
-
-                <h3>LOAD {{flight.number}}</h3>
-                    
+                
+                <v-row>
+                  
+                    <v-col>
+                      <h4>LOAD {{flight.number}} <v-btn depressed small @click="edit(flight)">
+                        <v-icon center>mdi-pencil</v-icon> 
+                      </v-btn> </h4>
+                    </v-col>
+                        
+                  
+                </v-row>
                     <v-row>
-
                         <v-col cols="12" md="6" class="load_info">
-                          <strong class="status">{{flight.status}}</strong>
+                      <v-chip label v-if="flight.status == -1" color="indigo darken-4" text-color="#FFFFFF">
+                        Cancelled DZ/Weather
+                      </v-chip>
+
+                      <v-chip label v-if="flight.status == 0" color="indigo darken-4" text-color="#FFFFFF">
+                        Cancelled Airport
+                      </v-chip>
+                      <v-chip label v-if="flight.status == 2" color="green" text-color="#FFFFFF">
+                        READY
+                      </v-chip>
+                      <v-chip label v-if="flight.status == 3" color="blue lighten-1">
+                        In Progress
+                      </v-chip>
+                      <v-chip label v-if="flight.status == 4" color="green lighten-5" text-color="teal">
+                        Landed
+                      </v-chip>
+                      <v-chip label v-if="flight.status == 5" color="#FFFFFF" text-color="red">
+                        OFF Landing
+                      </v-chip>
+                      <v-chip label v-if="flight.status == 6" color="#FFFFFF" text-color="red">
+                        Aborted
+                      </v-chip>
+
+
                           <span class="aircraft">{{flight.aircraft}}</span>
-                          <span class="pilot">{{flight.pilotName}} <small>({{flight.pilotWeight}})</small></span>
+                          <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
                         </v-col>
 
                         <v-col cols="12" md="6">
-                          <time class="booked">{{flight.booked_time}}</time>
-                          <time class="depart">{{flight.departed_time}}</time>
-                          <time class="land">{{flight.land_time}}</time>
+                          <time class="booked">{{flight.booked_time ? flight.booked_time : ' --:--' }}</time>
+                          <time class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
+                          <time class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
                         </v-col>
                        <v-col>
                            <v-chip-group 
@@ -159,28 +223,27 @@
                     <v-col>
 
 
-                      <p>Notes: {{flight.notes}}</p>
+                      <p><strong>Notes:</strong> {{flight.notes}}</p>
                     </v-col>
                   </v-row>
 
                   <v-row>
                     <v-col cols="12"
                 md="6">
-                  <v-text-field type="number"
-                  v-model="flight.total_weight"
-                  label="Total Weight"
-                  dense
-                  required
-                  ></v-text-field>
+                Total Weight <br />
+
+                 {{ 
+
+                  flight.assigned_jumps ?
+
+
+                  sum(flight.assigned_jumps,'instructorW') + sum(flight.assigned_jumps,'customerW') + flight.pilotWeight : flight.pilotWeight
+                }}
+
                 </v-col>
                 <v-col cols="12"
-                md="6">
-                  <v-text-field type="number"
-                  v-model="flight.canopies"
-                  label="Canopies"
-                  dense
-                  required
-                  ></v-text-field>
+                md="6"> Canopies <br />
+                  {{flight.canopies}}
                 </v-col>
                   </v-row>
                 
@@ -209,6 +272,9 @@
 
    .checkedin .v-list-item { padding: 0 }
 
+
+.container.container--fluid { padding-left:  0; padding-right: 0 }
+
 @media (min-width: 1200px) {
 .container {
     max-width: 1400px;
@@ -224,14 +290,13 @@ time { display: block; text-align: left; }
 
 .load_info span:before, time:before {
     font-size: 83%;
-    /*position: absolute;*/
     top: -5px;
 }
 .load_info li { width: 50%; float: left; }
 
-.booked:before { content: "Booked:" }
-.depart:before { content: "Depart:" }
-.land:before { content: "Land:" }
+.booked:before { content: "Booked: " }
+.depart:before { content: "Depart: " }
+.land:before { content: "Land: " }
 .selectedJumps {
     position: fixed;
     width: 19%;
@@ -240,6 +305,12 @@ time { display: block; text-align: left; }
 .float-right { float: right; }
 
 .v-chip.v-size--default { height: inherit; }
+
+.v-card p { text-align: left; }
+
+h4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px; }
+
+h4 { text-align: right; }
 
 </style>
 <script>
@@ -261,20 +332,14 @@ import { mapState } from 'vuex'
                         v => !!v || 'An Aircraft must be selected',
                       ],
 
-                newItem: {
-                  number: 0,
-                  booked_time : '',
-                  plain_id : 0,
-                  pilot_id : 0,
-                  notes : '',
-                  assigned_jumps : []
-                },
-
+                
+                editedIndex: -1,
                 editedItem: {
                   number : 0,
                   booked_time : '',
                   plain_id : 0,
                   pilot_id : 0,
+                  status : 1,
 
                   departed_time : '',
                   land_time : '',
@@ -286,10 +351,18 @@ import { mapState } from 'vuex'
                 },
 
                 selectedJumps : [],
-                activeLoad : null,
-                flight_indexes : null,
-                chips : []
-                
+                activeLoad : null, 
+
+                status : [
+                { id : -1, text: "Cancelled DZ/Weather", color : "indigo darken-4"},
+                { id : 0, text: "Cancelled Airport", color : "indigo darken-4" },
+                { id : 1, text: "New ", color : "" },
+                { id : 2, text: "READY", color : "green"},
+                { id : 3, text: "In Progress", color : "blue lighten-1" },
+                { id : 4, text: "Landed", color : "green lighten-5"},
+                { id : 5, text: "OFF Landing", color : "#FFFFFF", textcolor: "red"},
+                { id : 6, text: "Aborted", color : "red lighten-5"},
+                ]               
         }
       },
 
@@ -305,20 +378,27 @@ import { mapState } from 'vuex'
             ...mapState(['pilots']),
             ...mapState(['plains']),
             ...mapState(['flights']),
+
+
+            formTitle () {
+                return this.editedIndex === -1 ? 'New Merch' : 'Edit Merch Item'
+            },
+
            
         },
 
         watch: {
 
-          selectedJumps(val) {
+          dialog (val) {
+            val || this.close()
+            },
 
-            console.log("selJ: ", val)
+          // selectedJumps(val) {
 
-          },
+
+          // },
 
           activeLoad(val) {
-
-            console.log('activeLoad: ', val)
 
 
             if ( this.selectedJumps.length > 0 && val !== null) {
@@ -339,8 +419,6 @@ import { mapState } from 'vuex'
 
                       for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
 
-                            //this.checkedin.splice(this.selectedJumps[i], 1)
-                            //this.flights[val].assigned_jumps = response.data
                             this.$store.dispatch('reloadManifest')
 
                             this.selectedJumps = []
@@ -355,47 +433,86 @@ import { mapState } from 'vuex'
                     })
             }
             
-          },
-
-          flight_indexes(val) {
-            console.log("v-chip-group", val)
           }
+
          
         },
 
         methods: {
 
-          create() {
+          getStatus(val) {
+
+            const index = this.status.map(function (s) { return s.id; }).indexOf(val);
+            return this.status[index]
+
+          },
+
+          sum (items, prop){
+                  return items.reduce( function(a, b){
+                      return a + b[prop];
+                  }, 0);
+              },
 
 
-               this.newItem.number = Object.keys(this.flights).length + 1;
+          edit(item) {
+
+            this.editedIndex = this.flights.indexOf(item);
+                this.editedItem = Object.assign({}, item)
+
+                this.dialog = true
+
+          },
 
 
-            axios.post('/api/flights', this.newItem)
+          save() {
+
+            if (this.editedIndex > -1) {
+
+
+                    axios.put('/api/flights/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            this.$store.dispatch('reloadFlights').then(() => {
+                              this.close()
+                            });
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+                  
+                } else {
+
+                    this.editedItem.number = Object.keys(this.flights).length + 1
+
+                    axios.post('/api/flights', this.editedItem)
                     .then( response => {
 
-                        this.flights.push(response.data)
-
-                        this.close();
+                        this.$store.dispatch('reloadFlights').then(() => {
+                              this.close()
+                            });
                         
                     })
                     .catch( err => {
                         console.log( err )
                     })
-                
-            },
+                  
+                }
+
+          },
 
             close () {
                 this.dialog = false
-                // this.$nextTick(() => {
+                this.$nextTick(() => {
 
-                //   this.editedItem = Object.assign({}, this.defaultItem)
+                  this.editedItem = Object.assign({}, this.defaultItem)
+                  this.editedIndex = -1
 
-                //   this.editedIndex = -1
-                  
-
-                // })
+                })
               },
+
+
 
 
               remove_jump(flightId, jumpId, activeLoad) {
@@ -410,15 +527,7 @@ import { mapState } from 'vuex'
                               const index = this.checkedin.map(function (jump) { return jump.jumpId; }).indexOf(jumpId)
 
                               this.selectedJumps.push(index);
-
-
-                       // this.selectedJumps.push(this.checkedin.map(function (jump) { return jump.jumpId; }).indexOf(jumpId))
-
-                                
                               });
-                            //this.flights[activeLoad].assigned_jumps = response.data
-
-
                             
 
                       
@@ -429,8 +538,6 @@ import { mapState } from 'vuex'
                     })
 
               }
-
-              
             
         }
     }

@@ -18,11 +18,11 @@ class FlightController extends Controller
     public function index()
     {
         $flights = DB::table('flights')
-        ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
+        ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, pilot_id, plain_id, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
         ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
         ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
             ->get();
-            
+
 
         collect($flights)->map(function ($c) {
 
@@ -44,8 +44,7 @@ class FlightController extends Controller
      */
     public function store(Request $request)
     {
-           return Flight::create($request->all());
-
+            return Flight::create($request->all());
     }
 
     /**

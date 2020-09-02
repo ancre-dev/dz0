@@ -128,6 +128,15 @@ export default new Vuex.Store({
 
         },
 
+        async reloadFlights ({ commit }) {
+
+            const rflights = await axios.get(`/api/flights`)
+            const flights = rflights.data
+            commit('SET_FLIGHTS', flights)
+
+        },
+
+
         async fetchReportsData ({ commit }) {
 
 
