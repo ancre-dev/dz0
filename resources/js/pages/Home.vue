@@ -80,11 +80,6 @@
                                 label="Phone Number"
                                 required
                               ></v-text-field>
-                              <!-- <v-text-field number
-                                v-model="editedItem.uspaNum"
-                                label="USPA Number"
-                                required
-                              ></v-text-field> -->
                               
                             </v-col>
                             
@@ -187,7 +182,7 @@
                                   persistent-hint
                                   return-object
                                   dense
-                                  outlined
+                                  multiple
                                   hide-details
                                 ></v-select>
                                 <hr />
@@ -430,10 +425,19 @@ import { mapState } from 'vuex'
         computed : {
 
             ...mapState(['jumps']),
-            ...mapState(['instructors']),
-            ...mapState(['agents']),
             ...mapState(['addons']),
             ...mapState(['merch']),
+
+            instructors() {  
+              this.$store.state.instructors.unshift([])
+
+              return this.$store.state.instructors;
+            },
+
+            agents() {  
+              this.$store.state.agents.unshift([])
+              return this.$store.state.agents;
+            },
 
             formTitle () {
             return this.editedIndex === -1 ? 'New Jump' : 'Check-in'
@@ -462,7 +466,7 @@ import { mapState } from 'vuex'
 
                 var p = parseFloat(this.editedItem.price);
 
-                return (( p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price ) - parseFloat(this.editedItem.discount))
+                return (( p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price + this.merch_price ) - parseFloat(this.editedItem.discount))
             },
             waiver () {
 

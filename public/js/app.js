@@ -2878,11 +2878,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2993,7 +2988,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('fetchData');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), {}, {
+    instructors: function instructors() {
+      this.$store.state.instructors.unshift([]);
+      return this.$store.state.instructors;
+    },
+    agents: function agents() {
+      this.$store.state.agents.unshift([]);
+      return this.$store.state.agents;
+    },
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Jump' : 'Check-in';
     },
@@ -3003,7 +3006,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     total: function total() {
       var p = parseFloat(this.editedItem.price);
-      return p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price - parseFloat(this.editedItem.discount);
+      return p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price + this.merch_price - parseFloat(this.editedItem.discount);
     },
     waiver: function waiver() {
       return '/fillwaiver/' + this.editedItem.customer_id;
@@ -3227,6 +3230,8 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
 //
 //
 //
@@ -9237,7 +9242,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked: \"\n}\n.depart:before { content: \"Depart: \"\n}\n.land:before { content: \"Land: \"\n}\n.selectedJumps {\n    position: fixed;\n    width: 19%;\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked: \"\n}\n.depart:before { content: \"Depart: \"\n}\n.land:before { content: \"Land: \"\n}\n.selectedJumps {\n    position: fixed;\n    width: 19%;\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n\n", ""]);
 
 // exports
 
@@ -43263,7 +43268,7 @@ var render = function() {
                                           "persistent-hint": "",
                                           "return-object": "",
                                           dense: "",
-                                          outlined: "",
+                                          multiple: "",
                                           "hide-details": ""
                                         },
                                         model: {
@@ -44479,7 +44484,7 @@ var render = function() {
                                                                 color:
                                                                   "green lighten-5",
                                                                 "text-color":
-                                                                  "teal"
+                                                                  "light-green darken-4"
                                                               }
                                                             },
                                                             [
@@ -44498,6 +44503,7 @@ var render = function() {
                                                                 label: "",
                                                                 color:
                                                                   "#FFFFFF",
+                                                                outlined: "",
                                                                 "text-color":
                                                                   "red"
                                                               }
@@ -44518,6 +44524,7 @@ var render = function() {
                                                                 label: "",
                                                                 color:
                                                                   "#FFFFFF",
+                                                                outlined: "",
                                                                 "text-color":
                                                                   "red"
                                                               }

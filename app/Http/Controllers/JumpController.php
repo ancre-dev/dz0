@@ -208,8 +208,6 @@ class JumpController extends Controller
 
 
           $jumps = DB::table('jumps')
-        //      ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
-
               ->where('status',$request->status)
               ->orderBy('startTime','ASC')
               ->get(); 
@@ -237,8 +235,6 @@ class JumpController extends Controller
 
 
           $jumps = DB::table('jumps')->select(DB::raw('count(id) as jumps, startTime'))
-        //      ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
-
               ->where('status',0)
               ->groupBy('startTime')
               ->orderBy('startTime','ASC')

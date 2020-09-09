@@ -179,13 +179,13 @@
                       <v-chip label v-if="flight.status == 3" color="blue lighten-1">
                         In Progress
                       </v-chip>
-                      <v-chip label v-if="flight.status == 4" color="green lighten-5" text-color="teal">
+                      <v-chip label v-if="flight.status == 4" color="green lighten-5" text-color="light-green darken-4">
                         Landed
                       </v-chip>
-                      <v-chip label v-if="flight.status == 5" color="#FFFFFF" text-color="red">
+                      <v-chip label v-if="flight.status == 5" color="#FFFFFF" outlined text-color="red">
                         OFF Landing
                       </v-chip>
-                      <v-chip label v-if="flight.status == 6" color="#FFFFFF" text-color="red">
+                      <v-chip label v-if="flight.status == 6" color="#FFFFFF" outlined text-color="red">
                         Aborted
                       </v-chip>
 
@@ -285,6 +285,8 @@
   text-align: left;
 }
 .load_info span, .load_info time { display: block; text-align: left; }
+
+.load_info .v-chip__content { font-weight: bold }
 
 time { display: block; text-align: left; }
 
