@@ -159,7 +159,7 @@
                                   label="Agent"
                                   item-text="name"
                                   item-value="id"
-                                  :value="editedItem.agent_id"
+                                  :value="editedItem.agent_id || null"
                                   persistent-hint
                                   dense
                                   outlined
@@ -174,7 +174,7 @@
                                   label="Assigned Instructor"
                                   item-text="name"
                                   item-value="id"
-                                  :value="editedItem.instructor_id"
+                                  :value="editedItem.instructor_id || null"
                                   persistent-hint
                                   dense
                                   outlined
@@ -189,11 +189,11 @@
                                   label="Addon"
                                   item-text="name"
                                   item-value="id"
-                                  :value="editedItem.addon_id"
+                                  :value="editedItem.addon_id || null"
                                   persistent-hint
                                   return-object
                                   dense
-                                  multiple
+                                  
                                   hide-details
                                 ></v-select>
                                 <hr />
@@ -203,10 +203,10 @@
                                   :items="merch"
                                   ref="merch_id"
                                   label="Merch"
-                                  multiple
+                                  
                                   :item-text="merch_item => merch_item.name + ' | '+ merch_item.m_l +' | '+ merch_item.colour + ' | '+ merch_item.size"
                                   :item-value="merch_item => merch_item.id"
-                                  :value="editedItem.merch_id"
+                                  :value="editedItem.merch_id || null"
                                   persistent-hint
                                   return-object
                                   dense
@@ -363,15 +363,15 @@ import { mapState } from 'vuex'
                     
 
                     overweight: 0,
-                    instructor_id: 0,
-                    agent_id: 0,
+                    instructor_id: null,
+                    agent_id: null,
                     discount: 0,
                     price: 0,
                     paymentMethod: '',
                     transport: '',
                     tips: 0,
-                    addon_id : 0,
-                    merch_id : 0,
+                    addon_id : null,
+                    merch_id : null,
                     notes : '',
                     code :''
 
@@ -391,14 +391,11 @@ import { mapState } from 'vuex'
                     state:'',
                     countryCode:'',
                     emailAddress:'',
-                    previousJumps: null,
-                    
-
-                    instructor_id: 0,
-                    agent_id: 0,
-                    addon_id : 0,
-                    merch_id : 0,
-                    addon: null,
+                    // instructor_id: null,
+                    // agent_id: 0,
+                    // addon_id : 0,
+                    // merch_id : 0,
+                     addon: null,
                     merch_item: {
                       id : 0,
                       name : '',
@@ -563,13 +560,13 @@ import { mapState } from 'vuex'
           },
 
           valid (valid) {
-            // console.log("watching valid model :", val)
+            
 
             if (!valid) 
               {
                 this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
-                                this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
-                              }
+                this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+              }
           }
 
 
@@ -598,8 +595,6 @@ import { mapState } from 'vuex'
             },
 
             finish(item) {
-
-              this.jumps.splice(this.editedIndex, 1)
               this.close();
             },
 
@@ -637,6 +632,7 @@ import { mapState } from 'vuex'
 
                             Object.assign(this.jumps[this.editedIndex], this.editedItem)
                         this.saved = true;
+                        this.jumps.splice(this.editedIndex, 1)
                             //this.close();
                             
                         })
@@ -647,13 +643,8 @@ import { mapState } from 'vuex'
                   
                 } else {
 
-
-                  // console.info(this.editedItem.discount);
-                  // console.info(this.editedItem.tips);
-
-
-                  // this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
-                  // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+                  this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
+                  this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
 
                     axios.post('/api/jumps', this.editedItem)

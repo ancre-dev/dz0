@@ -169,7 +169,7 @@ class JumpController extends Controller
         $jump->agent_id = $request->agent_id;
         $jump->addon_id = $request->addon_id;
         $jump->flight_id = $request->flight_id;
-        //$jump->status = 2; //checked-in
+        $jump->status = 2; //checked-in
         $jump->overweight = $request->overweight;
         $jump->discount = $request->discount;
         $jump->price = $request->price;

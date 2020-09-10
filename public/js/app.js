@@ -2944,15 +2944,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         emailAddress: '',
         startTime: '',
         overweight: 0,
-        instructor_id: 0,
-        agent_id: 0,
+        instructor_id: null,
+        agent_id: null,
         discount: 0,
         price: 0,
         paymentMethod: '',
         transport: '',
         tips: 0,
-        addon_id: 0,
-        merch_id: 0,
+        addon_id: null,
+        merch_id: null,
         notes: '',
         code: ''
       },
@@ -2968,11 +2968,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       state: '',
       countryCode: '',
       emailAddress: '',
-      previousJumps: null,
-      instructor_id: 0,
-      agent_id: 0,
-      addon_id: 0,
-      merch_id: 0,
+      // instructor_id: null,
+      // agent_id: 0,
+      // addon_id : 0,
+      // merch_id : 0,
       addon: null,
       merch_item: {
         id: 0,
@@ -3080,7 +3079,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.waiver = '/fillwaiver/' + this.editedItem.customer_id;
     },
     valid: function valid(_valid) {
-      // console.log("watching valid model :", val)
       if (!_valid) {
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
@@ -3099,7 +3097,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     finish: function finish(item) {
-      this.jumps.splice(this.editedIndex, 1);
       this.close();
     },
     checkIn: function checkIn(item) {
@@ -3126,15 +3123,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.price = this.price;
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           Object.assign(_this3.jumps[_this3.editedIndex], _this3.editedItem);
-          _this3.saved = true; //this.close();
+          _this3.saved = true;
+
+          _this3.jumps.splice(_this3.editedIndex, 1); //this.close();
+
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
-        // console.info(this.editedItem.discount);
-        // console.info(this.editedItem.tips);
-        // this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
-        // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+        this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
+        this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
           _this3.editedItem.customer_id = response.data.customer_id;
 
@@ -43322,7 +43320,8 @@ var render = function() {
                                           label: "Agent",
                                           "item-text": "name",
                                           "item-value": "id",
-                                          value: _vm.editedItem.agent_id,
+                                          value:
+                                            _vm.editedItem.agent_id || null,
                                           "persistent-hint": "",
                                           dense: "",
                                           outlined: "",
@@ -43350,7 +43349,9 @@ var render = function() {
                                           label: "Assigned Instructor",
                                           "item-text": "name",
                                           "item-value": "id",
-                                          value: _vm.editedItem.instructor_id,
+                                          value:
+                                            _vm.editedItem.instructor_id ||
+                                            null,
                                           "persistent-hint": "",
                                           dense: "",
                                           outlined: "",
@@ -43378,11 +43379,11 @@ var render = function() {
                                           label: "Addon",
                                           "item-text": "name",
                                           "item-value": "id",
-                                          value: _vm.editedItem.addon_id,
+                                          value:
+                                            _vm.editedItem.addon_id || null,
                                           "persistent-hint": "",
                                           "return-object": "",
                                           dense: "",
-                                          multiple: "",
                                           "hide-details": ""
                                         },
                                         model: {
@@ -43401,7 +43402,6 @@ var render = function() {
                                         attrs: {
                                           items: _vm.merch,
                                           label: "Merch",
-                                          multiple: "",
                                           "item-text": function(merch_item) {
                                             return (
                                               merch_item.name +
@@ -43416,7 +43416,8 @@ var render = function() {
                                           "item-value": function(merch_item) {
                                             return merch_item.id
                                           },
-                                          value: _vm.editedItem.merch_id,
+                                          value:
+                                            _vm.editedItem.merch_id || null,
                                           "persistent-hint": "",
                                           "return-object": "",
                                           dense: "",
