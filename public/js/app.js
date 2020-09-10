@@ -2998,6 +2998,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       codeRules: [function (v) {
         return !!v || 'Pleae select a code';
       }],
+      startTimeRules: [function (v) {
+        return !!v || 'Pleae enter a date and time of jump';
+      }],
       addon_price: 0,
       merch_price: 0
     };
@@ -3007,11 +3010,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), {}, {
     instructors: function instructors() {
-      this.$store.state.instructors.unshift([]);
+      this.$store.state.instructors.unshift({
+        id: null,
+        name: "-- --",
+        email: null
+      });
       return this.$store.state.instructors;
     },
     agents: function agents() {
-      this.$store.state.agents.unshift([]);
+      this.$store.state.agents.unshift({
+        id: null,
+        name: "-- --",
+        email: null
+      });
       return this.$store.state.agents;
     },
     formTitle: function formTitle() {
@@ -3021,7 +3032,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (this.editedIndex === -1) {
         switch (this.editedItem.code) {
           case "NS":
-            return this.editedItem.price = 209;
+            return this.editedItem.price = 299;
             break;
 
           case "CExp":
@@ -3115,11 +3126,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         axios.post('/api/jumps', this.editedItem).then(function (response) {
           _this3.editedItem.customer_id = response.data.customer_id;
-          console.log(response.data);
-          console.log(_this3.editedItem.customer_id);
 
-          _this3.jumps.push(_this3.editedItem); //this.editedItem = Object.assign({}, response.data)
-
+          _this3.jumps.push(_this3.editedItem);
 
           _this3.saved = true; //this.close();
         })["catch"](function (err) {
@@ -43219,7 +43227,7 @@ var render = function() {
                                             attrs: {
                                               type: "datetime-local",
                                               label: "Date and Time",
-                                              required: ""
+                                              rules: _vm.startTimeRules
                                             },
                                             model: {
                                               value: _vm.editedItem.startTime,
@@ -43363,6 +43371,7 @@ var render = function() {
                                           "persistent-hint": "",
                                           "return-object": "",
                                           dense: "",
+                                          multiple: "",
                                           "hide-details": ""
                                         },
                                         model: {
@@ -43381,6 +43390,7 @@ var render = function() {
                                         attrs: {
                                           items: _vm.merch,
                                           label: "Merch",
+                                          multiple: "",
                                           "item-text": function(merch_item) {
                                             return (
                                               merch_item.name +
@@ -43576,7 +43586,7 @@ var render = function() {
                                     "v-btn",
                                     {
                                       attrs: {
-                                        href: { waiver: _vm.waiver },
+                                        href: _vm.waiver,
                                         disabled: !_vm.saved,
                                         color: "green darken-3"
                                       }

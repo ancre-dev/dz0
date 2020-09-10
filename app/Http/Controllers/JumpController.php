@@ -49,7 +49,6 @@ class JumpController extends Controller
             ->get(); 
 
         collect($customers)->map(function ($c) {
-            $c->formated = date("d M Y h:i A", strtotime($c->startTime));
             $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
         });
 

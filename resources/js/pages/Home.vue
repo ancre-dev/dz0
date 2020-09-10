@@ -125,7 +125,7 @@
                                <v-text-field v-else type="datetime-local"
                                 v-model="editedItem.startTime"
                                 label="Date and Time"
-                                required
+                                :rules="startTimeRules"
                               ></v-text-field> 
 
                                 
@@ -193,7 +193,7 @@
                                   persistent-hint
                                   return-object
                                   dense
-                                  
+                                  multiple
                                   hide-details
                                 ></v-select>
                                 <hr />
@@ -203,7 +203,7 @@
                                   :items="merch"
                                   ref="merch_id"
                                   label="Merch"
-
+                                  multiple
                                   :item-text="merch_item => merch_item.name + ' | '+ merch_item.m_l +' | '+ merch_item.colour + ' | '+ merch_item.size"
                                   :item-value="merch_item => merch_item.id"
                                   :value="editedItem.merch_id"
@@ -261,7 +261,7 @@
                                     ></v-text-field>
                   
                   <v-card-actions>
-                    <v-btn :href="{ waiver }" :disabled="!saved"
+                    <v-btn :href="waiver" :disabled="!saved"
                     color="green darken-3"
                   >
                     Get Waiver
@@ -425,6 +425,10 @@ import { mapState } from 'vuex'
                     codeRules: [
                         v => !!v || 'Pleae select a code',
                       ],
+                    startTimeRules : [
+
+                    v => !!v || 'Pleae enter a date and time of jump',
+                    ],
                     addon_price : 0,
                     merch_price : 0,
 
@@ -443,12 +447,12 @@ import { mapState } from 'vuex'
             ...mapState(['merch']),
 
             instructors() {  
-              this.$store.state.instructors.unshift([])
+              this.$store.state.instructors.unshift({id: null, name: "-- --", email: null})
               return this.$store.state.instructors;
             },
 
             agents() {  
-              this.$store.state.agents.unshift([])
+              this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
               return this.$store.state.agents;
             },
 
@@ -465,7 +469,7 @@ import { mapState } from 'vuex'
 
                       case  "NS" :
 
-                     return this.editedItem.price = 209;
+                     return this.editedItem.price = 299;
 
                       break;
 
@@ -640,11 +644,7 @@ import { mapState } from 'vuex'
                             this.editedItem.customer_id = response.data.customer_id;
 
 
-                            console.log(response.data);
-                            console.log(this.editedItem.customer_id);
-
                         this.jumps.push(this.editedItem)
-                        //this.editedItem = Object.assign({}, response.data)
                         this.saved = true;
                         //this.close();
                         
