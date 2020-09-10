@@ -49,7 +49,8 @@ class JumpController extends Controller
             ->get(); 
 
         collect($customers)->map(function ($c) {
-            $c->startTime = date("d M Y h:i A", strtotime($c->startTime));
+            $c->formated = date("d M Y h:i A", strtotime($c->startTime));
+            $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
         });
 
         }
@@ -120,8 +121,24 @@ class JumpController extends Controller
      */
     public function store(Request $request)
     {
+
+        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id", "merch_id", "notes","startTime"];
+
+
+        $customer = Customer::create($request->all());
+
+        $jump = new Jump;
+
+
+         foreach ( $jump_fields as $j ) {
+
+         
+           $jump->$j = $request->$j;
+       }
+
+
+        return $customer->jumps()->save($jump);
         
-        return Jump::create($request->all());
     }
 
     /**
@@ -153,7 +170,7 @@ class JumpController extends Controller
         $jump->agent_id = $request->agent_id;
         $jump->addon_id = $request->addon_id;
         $jump->flight_id = $request->flight_id;
-        $jump->status = 2; //checked-in
+        //$jump->status = 2; //checked-in
         $jump->overweight = $request->overweight;
         $jump->discount = $request->discount;
         $jump->price = $request->price;
@@ -162,6 +179,7 @@ class JumpController extends Controller
         $jump->transport = $request->transport;
         $jump->notes = $request->notes;
         $jump->code = $request->code;
+        $jump->startTime = $request->startTime;
 
         $jump->customer->fullName = $request->fullName;
         $jump->customer->emailAddress = $request->emailAddress;
@@ -176,7 +194,7 @@ class JumpController extends Controller
         $jump->customer->postcode = $request->postcode;
         $jump->customer->countryCode = $request->countryCode;
         $jump->customer->phoneNumber = $request->phoneNumber;
-        // $jump->customer->previousJumps = $request->previousJumps;
+         
         // $jump->customer->uspaNum = $request->uspaNum;
 
         $jump->push();

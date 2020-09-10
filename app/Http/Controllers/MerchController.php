@@ -25,6 +25,9 @@ class MerchController extends Controller
      */
     public function store(Request $request)
     {
+
+        
+
         return Merch::create($request->all());
     }
 

@@ -4,6 +4,9 @@
         <h1>Upcoming Jumps</h1>
 
         <v-dialog v-model="dialog">
+          <template v-slot:activator="{ on }">
+                    <v-btn color="primary" dark v-on="on">Add a Jump</v-btn>
+                </template>
             <v-card>
                 <v-form @submit.prevent="save"
                 v-model="valid">
@@ -11,7 +14,7 @@
                   
                 <v-row>
                     <v-col cols="12" md="6">
-                    <label><strong>{{ formTitle }} Booking No.:</strong> {{ editedItem.bookingNumber }}</label>
+                    <label><strong>{{ formTitle }} </strong> {{ editedItem.startTime }}</label>
 
                           <v-row>
                               <v-col cols="12" md="6">
@@ -101,11 +104,7 @@
                                 label="E-mail"
                                 required
                               ></v-text-field>
-                              <!-- <v-text-field number
-                                v-model="editedItem.previousJumps"
-                                label="Number of previous Jumps"
-                                required
-                              ></v-text-field> -->
+                              
                             </v-col>
                             
                         </v-row>
@@ -115,7 +114,20 @@
      
                         <v-row>
                             <v-col>
-                              <p> bookeo: {{ editedItem.productName }} </p>
+
+
+
+                              <p v-if="editedItem.bookingNumber">
+                               
+                               <strong>Bookeo:</strong> {{ editedItem.productName }}<br />
+                               <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </p>
+
+                               <v-text-field v-else type="datetime-local"
+                                v-model="editedItem.startTime"
+                                label="Date and Time"
+                                required
+                              ></v-text-field> 
+
                                 
                                 <label for="paymentMethod">Payment Method</label>
                                 <v-radio-group v-model="editedItem.paymentMethod">
@@ -167,7 +179,6 @@
                                   dense
                                   outlined
                                   hide-details
-                                  :rules="instructorRules"
                                 ></v-select>
                                 
                                 <hr />
@@ -182,7 +193,7 @@
                                   persistent-hint
                                   return-object
                                   dense
-                                  multiple
+                                  
                                   hide-details
                                 ></v-select>
                                 <hr />
@@ -209,12 +220,12 @@
                             <v-col>
                                <v-select v-model="editedItem.code"
                                   :items="['NS','CExp','EExp','LS','Comp','PPNS','PPCExp','PPEExp','GVNS','GVCExp','GVEExp']"
-                                  required
+                                  :rules="codeRules"
                                   label="Package Code"
                                   >
                                   </v-select>
 
-                                <v-text-field ref="price" readonly type="number" v-model="editedItem.price"
+                                <v-text-field ref="price" readonly type="number" v-model="price"
                                                  label="Price"
                                     ></v-text-field>
                                 
@@ -250,7 +261,7 @@
                                     ></v-text-field>
                   
                   <v-card-actions>
-                    <v-btn v-bind:href="waiver" :disabled="!saved"
+                    <v-btn :href="{ waiver }" :disabled="!saved"
                     color="green darken-3"
                   >
                     Get Waiver
@@ -321,6 +332,7 @@ import { mapState } from 'vuex'
                     { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
                     { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
+                    { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
                     { text: '', value: 'actions', sortable: false },
                 ],
 
@@ -329,6 +341,7 @@ import { mapState } from 'vuex'
                 editedIndex: -1,
                 saved: false,
                 loaded : false,
+                waiver : '/fillwaiver/',
 
                 //Placeholder :
                 editedItem: {
@@ -345,7 +358,8 @@ import { mapState } from 'vuex'
                     state:'',
                     countryCode:'',
                     emailAddress:'',
-                    previousJumps: null,
+                    
+                    startTime: '',
                     
 
                     overweight: 0,
@@ -396,7 +410,7 @@ import { mapState } from 'vuex'
                     },
                     
                     discount: 0,
-                    price: 0,
+                    // price: 0,
                     paymentMethod: '',
                     transport: '',
                     tips: 0,
@@ -408,8 +422,8 @@ import { mapState } from 'vuex'
                     weightRules: [
                         v => !!v || 'Weight is required',
                       ],
-                    instructorRules: [
-                        v => !!v || 'An Instructor must be selected',
+                    codeRules: [
+                        v => !!v || 'Pleae select a code',
                       ],
                     addon_price : 0,
                     merch_price : 0,
@@ -430,7 +444,6 @@ import { mapState } from 'vuex'
 
             instructors() {  
               this.$store.state.instructors.unshift([])
-
               return this.$store.state.instructors;
             },
 
@@ -441,6 +454,60 @@ import { mapState } from 'vuex'
 
             formTitle () {
             return this.editedIndex === -1 ? 'New Jump' : 'Check-in'
+            },
+
+            price() {
+
+
+              if(this.editedIndex === -1) {
+
+                  switch(this.editedItem.code) {
+
+                      case  "NS" :
+
+                     return this.editedItem.price = 209;
+
+                      break;
+
+                      case  "CExp" :
+
+                     return this.editedItem.price = 439;
+
+                      break;
+
+                      case  "EExp" :
+
+                     return this.editedItem.price = 479;
+
+                      break;
+
+
+                      case  "LS" :
+
+                     return this.editedItem.price = 209;
+
+                      break;
+
+                      default :
+
+                      return this.editedItem.price = 0;
+
+                      break;
+
+
+                  }
+
+              } else {
+
+                return this.editedItem.price
+
+              }
+
+
+              
+
+              
+
             },
 
             overweight () {
@@ -467,12 +534,8 @@ import { mapState } from 'vuex'
                 var p = parseFloat(this.editedItem.price);
 
                 return (( p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price + this.merch_price ) - parseFloat(this.editedItem.discount))
-            },
-            waiver () {
-
-                return '/fillwaiver/' + this.editedItem.customer_id;
-
             }
+
         },
 
         watch: {
@@ -487,7 +550,15 @@ import { mapState } from 'vuex'
           merch_item (val) {
             this.merch_price = val.price;
            this.editedItem.merch_id = val.id;
+          },
+
+          saved (val) {
+
+            this.waiver = '/fillwaiver/' + this.editedItem.customer_id;
+
           }
+
+
 
         },
 
@@ -545,6 +616,7 @@ import { mapState } from 'vuex'
 
                     //Im not sure how to do this correctly
                     this.editedItem.overweight = this.overweight;
+                    this.editedItem.price = this.price;
 
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
@@ -565,8 +637,15 @@ import { mapState } from 'vuex'
                     axios.post('/api/jumps', this.editedItem)
                     .then( response => {
 
-                        this.jumps.push(this.editedItem)
+                            this.editedItem.customer_id = response.data.customer_id;
 
+
+                            console.log(response.data);
+                            console.log(this.editedItem.customer_id);
+
+                        this.jumps.push(this.editedItem)
+                        //this.editedItem = Object.assign({}, response.data)
+                        this.saved = true;
                         //this.close();
                         
                     })

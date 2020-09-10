@@ -2878,6 +2878,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2902,6 +2913,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'fullName'
       }, {
+        text: 'Notes',
+        align: 'start',
+        sortable: true,
+        value: 'notes'
+      }, {
         text: '',
         value: 'actions',
         sortable: false
@@ -2911,6 +2927,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       editedIndex: -1,
       saved: false,
       loaded: false,
+      waiver: '/fillwaiver/',
       //Placeholder :
       editedItem: {
         fullName: '',
@@ -2925,7 +2942,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         state: '',
         countryCode: '',
         emailAddress: '',
-        previousJumps: null,
+        startTime: '',
         overweight: 0,
         instructor_id: 0,
         agent_id: 0,
@@ -2966,7 +2983,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         size: ''
       },
       discount: 0,
-      price: 0,
+      // price: 0,
       paymentMethod: '',
       transport: '',
       tips: 0,
@@ -2978,8 +2995,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       weightRules: [function (v) {
         return !!v || 'Weight is required';
       }],
-      instructorRules: [function (v) {
-        return !!v || 'An Instructor must be selected';
+      codeRules: [function (v) {
+        return !!v || 'Pleae select a code';
       }],
       addon_price: 0,
       merch_price: 0
@@ -3000,6 +3017,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Jump' : 'Check-in';
     },
+    price: function price() {
+      if (this.editedIndex === -1) {
+        switch (this.editedItem.code) {
+          case "NS":
+            return this.editedItem.price = 209;
+            break;
+
+          case "CExp":
+            return this.editedItem.price = 439;
+            break;
+
+          case "EExp":
+            return this.editedItem.price = 479;
+            break;
+
+          case "LS":
+            return this.editedItem.price = 209;
+            break;
+
+          default:
+            return this.editedItem.price = 0;
+            break;
+        }
+      } else {
+        return this.editedItem.price;
+      }
+    },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
       if (w >= 210 && w <= 230) return 35;else if (w > 230) return 60;else return 0;
@@ -3007,9 +3051,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     total: function total() {
       var p = parseFloat(this.editedItem.price);
       return p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price + this.merch_price - parseFloat(this.editedItem.discount);
-    },
-    waiver: function waiver() {
-      return '/fillwaiver/' + this.editedItem.customer_id;
     }
   }),
   watch: {
@@ -3023,6 +3064,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     merch_item: function merch_item(val) {
       this.merch_price = val.price;
       this.editedItem.merch_id = val.id;
+    },
+    saved: function saved(val) {
+      this.waiver = '/fillwaiver/' + this.editedItem.customer_id;
     }
   },
   methods: {
@@ -3061,6 +3105,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (this.editedIndex > -1) {
         //Im not sure how to do this correctly
         this.editedItem.overweight = this.overweight;
+        this.editedItem.price = this.price;
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           Object.assign(_this3.jumps[_this3.editedIndex], _this3.editedItem);
           _this3.saved = true; //this.close();
@@ -3069,8 +3114,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       } else {
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          _this3.jumps.push(_this3.editedItem); //this.close();
+          _this3.editedItem.customer_id = response.data.customer_id;
+          console.log(response.data);
+          console.log(_this3.editedItem.customer_id);
 
+          _this3.jumps.push(_this3.editedItem); //this.editedItem = Object.assign({}, response.data)
+
+
+          _this3.saved = true; //this.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -42786,6 +42837,21 @@ var render = function() {
       _c(
         "v-dialog",
         {
+          scopedSlots: _vm._u([
+            {
+              key: "activator",
+              fn: function(ref) {
+                var on = ref.on
+                return [
+                  _c(
+                    "v-btn",
+                    _vm._g({ attrs: { color: "primary", dark: "" } }, on),
+                    [_vm._v("Add a Jump")]
+                  )
+                ]
+              }
+            }
+          ]),
           model: {
             value: _vm.dialog,
             callback: function($$v) {
@@ -42795,6 +42861,7 @@ var render = function() {
           }
         },
         [
+          _vm._v(" "),
           _c(
             "v-card",
             [
@@ -42828,13 +42895,9 @@ var render = function() {
                             [
                               _c("label", [
                                 _c("strong", [
-                                  _vm._v(
-                                    _vm._s(_vm.formTitle) + " Booking No.:"
-                                  )
+                                  _vm._v(_vm._s(_vm.formTitle) + " ")
                                 ]),
-                                _vm._v(
-                                  " " + _vm._s(_vm.editedItem.bookingNumber)
-                                )
+                                _vm._v(" " + _vm._s(_vm.editedItem.startTime))
                               ]),
                               _vm._v(" "),
                               _c(
@@ -43130,13 +43193,46 @@ var render = function() {
                                   _c(
                                     "v-col",
                                     [
-                                      _c("p", [
-                                        _vm._v(
-                                          " bookeo: " +
-                                            _vm._s(_vm.editedItem.productName) +
-                                            " "
-                                        )
-                                      ]),
+                                      _vm.editedItem.bookingNumber
+                                        ? _c("p", [
+                                            _c("strong", [_vm._v("Bookeo:")]),
+                                            _vm._v(
+                                              " " +
+                                                _vm._s(
+                                                  _vm.editedItem.productName
+                                                )
+                                            ),
+                                            _c("br"),
+                                            _vm._v(" "),
+                                            _c("strong", [
+                                              _vm._v("Booking No.:")
+                                            ]),
+                                            _vm._v(
+                                              " " +
+                                                _vm._s(
+                                                  _vm.editedItem.bookingNumber
+                                                ) +
+                                                " "
+                                            )
+                                          ])
+                                        : _c("v-text-field", {
+                                            attrs: {
+                                              type: "datetime-local",
+                                              label: "Date and Time",
+                                              required: ""
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.startTime,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "startTime",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.startTime"
+                                            }
+                                          }),
                                       _vm._v(" "),
                                       _c(
                                         "label",
@@ -43239,8 +43335,7 @@ var render = function() {
                                           "persistent-hint": "",
                                           dense: "",
                                           outlined: "",
-                                          "hide-details": "",
-                                          rules: _vm.instructorRules
+                                          "hide-details": ""
                                         },
                                         model: {
                                           value: _vm.editedItem.instructor_id,
@@ -43268,7 +43363,6 @@ var render = function() {
                                           "persistent-hint": "",
                                           "return-object": "",
                                           dense: "",
-                                          multiple: "",
                                           "hide-details": ""
                                         },
                                         model: {
@@ -43340,7 +43434,7 @@ var render = function() {
                                             "GVCExp",
                                             "GVEExp"
                                           ],
-                                          required: "",
+                                          rules: _vm.codeRules,
                                           label: "Package Code"
                                         },
                                         model: {
@@ -43364,15 +43458,11 @@ var render = function() {
                                           label: "Price"
                                         },
                                         model: {
-                                          value: _vm.editedItem.price,
+                                          value: _vm.price,
                                           callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "price",
-                                              $$v
-                                            )
+                                            _vm.price = $$v
                                           },
-                                          expression: "editedItem.price"
+                                          expression: "price"
                                         }
                                       }),
                                       _vm._v(" "),
@@ -43486,7 +43576,7 @@ var render = function() {
                                     "v-btn",
                                     {
                                       attrs: {
-                                        href: _vm.waiver,
+                                        href: { waiver: _vm.waiver },
                                         disabled: !_vm.saved,
                                         color: "green darken-3"
                                       }
