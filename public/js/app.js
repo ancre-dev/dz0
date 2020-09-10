@@ -3085,7 +3085,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.merch_id = val.id;
     },
     saved: function saved(val) {
-      this.waiver = '/fillwaiver/' + this.editedItem.customer_id;
+      this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
+    },
+    pdf: function pdf(format) {
+      this.waiver = '/fillwaiver/' + format + '/' + this.editedItem.customer_id;
     },
     valid: function valid(_valid) {
       if (!_valid) {
