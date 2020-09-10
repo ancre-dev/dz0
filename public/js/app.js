@@ -2889,6 +2889,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2968,10 +2980,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       state: '',
       countryCode: '',
       emailAddress: '',
-      // instructor_id: null,
-      // agent_id: 0,
-      // addon_id : 0,
-      // merch_id : 0,
       addon: null,
       merch_item: {
         id: 0,
@@ -2986,6 +2994,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       paymentMethod: '',
       transport: '',
       tips: 0,
+      pdf: 'single',
       emailRules: [function (v) {
         return !!v || 'E-mail is required';
       }, function (v) {
@@ -3125,8 +3134,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           Object.assign(_this3.jumps[_this3.editedIndex], _this3.editedItem);
           _this3.saved = true;
 
-          _this3.jumps.splice(_this3.editedIndex, 1); //this.close();
-
+          _this3.jumps.splice(_this3.editedIndex, 1);
         })["catch"](function (err) {
           console.log(err);
         });
@@ -3138,7 +3146,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
           _this3.jumps.push(_this3.editedItem);
 
-          _this3.saved = true; //this.close();
+          _this3.saved = true;
         })["catch"](function (err) {
           console.log(err);
         });
@@ -9310,7 +9318,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked: \"\n}\n.depart:before { content: \"Depart: \"\n}\n.land:before { content: \"Land: \"\n}\n.selectedJumps {\n    position: fixed;\n    width: 19%;\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { text-indent: 3em; font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked: \"\n}\n.depart:before { content: \"Depart: \"\n}\n.land:before { content: \"Land: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n\n", ""]);
 
 // exports
 
@@ -43595,6 +43603,37 @@ var render = function() {
                               _c(
                                 "v-card-actions",
                                 [
+                                  _c(
+                                    "v-radio-group",
+                                    {
+                                      attrs: { disabled: !_vm.saved },
+                                      model: {
+                                        value: _vm.pdf,
+                                        callback: function($$v) {
+                                          _vm.pdf = $$v
+                                        },
+                                        expression: "pdf"
+                                      }
+                                    },
+                                    [
+                                      _c("v-radio", {
+                                        attrs: {
+                                          label: "1 Page",
+                                          value: "single"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-radio", {
+                                        attrs: {
+                                          "float-right": "",
+                                          label: "Multiple Pages",
+                                          value: "multi"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
                                   _c(
                                     "v-btn",
                                     {
