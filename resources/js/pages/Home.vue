@@ -234,7 +234,7 @@
                                     label="Overweight Surcharge"
                                     ></v-text-field>
                                 
-                                    <v-text-field class="discount" ref="discount" type="number" v-model="editedItem.discount"
+                                    <v-text-field class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
                                                  label="Discount"
                                     ></v-text-field>
 
@@ -560,6 +560,16 @@ import { mapState } from 'vuex'
 
             this.waiver = '/fillwaiver/' + this.editedItem.customer_id;
 
+          },
+
+          valid (valid) {
+            // console.log("watching valid model :", val)
+
+            if (!valid) 
+              {
+                this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
+                                this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+                              }
           }
 
 
@@ -636,6 +646,14 @@ import { mapState } from 'vuex'
 
                   
                 } else {
+
+
+                  // console.info(this.editedItem.discount);
+                  // console.info(this.editedItem.tips);
+
+
+                  // this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
+                  // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
 
                     axios.post('/api/jumps', this.editedItem)

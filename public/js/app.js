@@ -3078,6 +3078,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     saved: function saved(val) {
       this.waiver = '/fillwaiver/' + this.editedItem.customer_id;
+    },
+    valid: function valid(_valid) {
+      // console.log("watching valid model :", val)
+      if (!_valid) {
+        this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
+        this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+      }
     }
   },
   methods: {
@@ -3124,6 +3131,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       } else {
+        // console.info(this.editedItem.discount);
+        // console.info(this.editedItem.tips);
+        // this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
+        // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
           _this3.editedItem.customer_id = response.data.customer_id;
 
@@ -43496,6 +43507,7 @@ var render = function() {
                                         staticClass: "discount",
                                         attrs: {
                                           type: "number",
+                                          value: "0",
                                           label: "Discount"
                                         },
                                         model: {
