@@ -220,17 +220,24 @@ class JumpController extends Controller
      */
     public function search(Request $request) {
 
-
+    
+        
     $dto = new \DateTime();
       $default['end'] = $dto->format('Y-m-d 23:59:00');
       $dto->modify('-6 days');
       $default['start'] = $dto->format('Y-m-d');
 
+    $from = $default['start'];
+    $to = $default['end'];
 
-    $from = $request->start ? date($request->start) : $default['start'];
-    $to = $request->end ? date($request->end) : $default['end'];
 
+     if($request->filter) {
 
+        $range = json_decode($request->filter);
+        $from = date($range->start);
+        $to = date($range->end . " 23:59:00");
+
+     }
           $jumps = DB::table('jumps')
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")

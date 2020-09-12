@@ -6,11 +6,7 @@
                        v-model="valid">
 
             <v-card-actions class="inline-form">
-              <v-text-field
-                 v-model="name"
-                 append-icon="mdi-magnify"
-                 label="Type a customers name"
-               ></v-text-field>
+
               <v-text-field
                  v-model="filter.start"
                  type="date"
@@ -24,6 +20,11 @@
                  required
                ></v-text-field>
                      <v-btn color="blue darken-1" type="submit" @click="search" :disabled="!valid">Select Dates</v-btn>
+              <v-text-field
+                 v-model="name"
+                 append-icon="mdi-magnify"
+                 label="Type a customers name"
+               ></v-text-field>
             </v-card-actions>
            </v-form>
     
@@ -93,6 +94,7 @@
 
       search() {
 
+        this.$store.dispatch('fetchResults', this.filter)
 
       }
     }

@@ -156,12 +156,27 @@ export default new Vuex.Store({
         },
 
 
-        async fetchResults ({commit}) {
+        async fetchResults ({commit}, filter) {
 
-            const r = await axios.get(`/api/jumps/search`)
 
-            const results = r.data
-            commit('SET_RESULTS', results)
+            let params = {
+                filter
+            };
+            
+            axios.get(`/api/jumps/search`, {params})
+                .then(res => {
+                    
+                    commit('SET_RESULTS', res.data)
+                        console.log('request sent successfully')
+
+                }).catch(err => {
+                console.log(err)
+            })
+
+            // const r = await axios.get(`/api/jumps/search`)
+
+            // const results = r.data
+            // commit('SET_RESULTS', results)
 
         }
 

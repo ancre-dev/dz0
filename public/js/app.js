@@ -4847,6 +4847,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -4893,7 +4894,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])),
   methods: {
-    search: function search() {}
+    search: function search() {
+      this.$store.dispatch('fetchResults', this.filter);
+    }
   }
 });
 
@@ -46410,20 +46413,6 @@ var render = function() {
             { staticClass: "inline-form" },
             [
               _c("v-text-field", {
-                attrs: {
-                  "append-icon": "mdi-magnify",
-                  label: "Type a customers name"
-                },
-                model: {
-                  value: _vm.name,
-                  callback: function($$v) {
-                    _vm.name = $$v
-                  },
-                  expression: "name"
-                }
-              }),
-              _vm._v(" "),
-              _c("v-text-field", {
                 attrs: { type: "date", label: "From", required: "" },
                 model: {
                   value: _vm.filter.start,
@@ -46456,7 +46445,21 @@ var render = function() {
                   on: { click: _vm.search }
                 },
                 [_vm._v("Select Dates")]
-              )
+              ),
+              _vm._v(" "),
+              _c("v-text-field", {
+                attrs: {
+                  "append-icon": "mdi-magnify",
+                  label: "Type a customers name"
+                },
+                model: {
+                  value: _vm.name,
+                  callback: function($$v) {
+                    _vm.name = $$v
+                  },
+                  expression: "name"
+                }
+              })
             ],
             1
           )
@@ -108348,23 +108351,29 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee5);
       }))();
     },
-    fetchResults: function fetchResults(_ref6) {
+    fetchResults: function fetchResults(_ref6, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-        var commit, r, results;
+        var commit, params;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
           while (1) {
             switch (_context6.prev = _context6.next) {
               case 0:
                 commit = _ref6.commit;
-                _context6.next = 3;
-                return axios.get("/api/jumps/search");
+                params = {
+                  filter: filter
+                };
+                axios.get("/api/jumps/search", {
+                  params: params
+                }).then(function (res) {
+                  commit('SET_RESULTS', res.data);
+                  console.log('request sent successfully');
+                })["catch"](function (err) {
+                  console.log(err);
+                }); // const r = await axios.get(`/api/jumps/search`)
+                // const results = r.data
+                // commit('SET_RESULTS', results)
 
               case 3:
-                r = _context6.sent;
-                results = r.data;
-                commit('SET_RESULTS', results);
-
-              case 6:
               case "end":
                 return _context6.stop();
             }
