@@ -193,8 +193,6 @@ class JumpController extends Controller
         $jump->customer->postcode = $request->postcode;
         $jump->customer->countryCode = $request->countryCode;
         $jump->customer->phoneNumber = $request->phoneNumber;
-         
-        // $jump->customer->uspaNum = $request->uspaNum;
 
         $jump->push();
         
