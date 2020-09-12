@@ -256,11 +256,22 @@
                         </v-row>
 
                         <v-text-field 
-                                    v-model="editedItem.notes"
-                                    label="Notes"
-                                    ></v-text-field>
-                  
+                            v-model="editedItem.notes"
+                            label="Notes"
+                        ></v-text-field>
                   <v-card-actions>
+
+                    <v-radio-group v-model="pdf" :disabled="!saved">
+                                      <v-radio
+                                        label="1 Page"
+                                        value="single"
+                                      ></v-radio>
+                                      <v-radio float-right
+                                        label="Multiple Pages"
+                                        value="multi"
+                                      ></v-radio>
+                                    </v-radio-group>
+                    
                     <v-btn :href="waiver" :disabled="!saved"
                     color="green darken-3"
                   >
@@ -269,6 +280,7 @@
                   <v-btn @click="finish" :disabled="!saved">
                     <v-icon left>mdi-close</v-icon>Finish
                   </v-btn>
+
                   <v-spacer></v-spacer>
                   <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
                   <v-btn color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
@@ -391,10 +403,7 @@ import { mapState } from 'vuex'
                     state:'',
                     countryCode:'',
                     emailAddress:'',
-                    // instructor_id: null,
-                    // agent_id: 0,
-                    // addon_id : 0,
-                    // merch_id : 0,
+                    
                      addon: null,
                     merch_item: {
                       id : 0,
@@ -411,6 +420,8 @@ import { mapState } from 'vuex'
                     paymentMethod: '',
                     transport: '',
                     tips: 0,
+
+                    pdf: 'single',
 
                     emailRules: [
                         v => !!v || 'E-mail is required',
@@ -555,8 +566,13 @@ import { mapState } from 'vuex'
 
           saved (val) {
 
-            this.waiver = '/fillwaiver/' + this.editedItem.customer_id;
+            this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
 
+          },
+
+
+          pdf (format) {
+            this.waiver = '/fillwaiver/' + format + '/' + this.editedItem.customer_id;
           },
 
           valid (valid) {
@@ -633,7 +649,7 @@ import { mapState } from 'vuex'
                             Object.assign(this.jumps[this.editedIndex], this.editedItem)
                         this.saved = true;
                         this.jumps.splice(this.editedIndex, 1)
-                            //this.close();
+
                             
                         })
                         .catch( err => {
@@ -655,7 +671,6 @@ import { mapState } from 'vuex'
 
                         this.jumps.push(this.editedItem)
                         this.saved = true;
-                        //this.close();
                         
                     })
                     .catch( err => {

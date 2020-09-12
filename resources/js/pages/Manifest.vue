@@ -299,10 +299,10 @@ time { display: block; text-align: left; }
 .booked:before { content: "Booked: " }
 .depart:before { content: "Depart: " }
 .land:before { content: "Land: " }
-.selectedJumps {
+/*.selectedJumps {
     position: fixed;
     width: 19%;
-}
+}*/
 
 .float-right { float: right; }
 

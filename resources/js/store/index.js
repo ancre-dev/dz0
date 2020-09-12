@@ -18,7 +18,8 @@ export default new Vuex.Store({
         pilots: [],
         plains: [],
         checkedin: [],
-        flights: []
+        flights: [],
+        results: [],
     },
 
     mutations: {
@@ -67,6 +68,10 @@ export default new Vuex.Store({
 
         SET_FLIGHTS (state, flights) {
             state.flights = flights
+        },
+
+        SET_RESULTS (state, results) {
+            state.results = results
         },
     },
 
@@ -147,6 +152,16 @@ export default new Vuex.Store({
             const rCanceled = await axios.get(`/api/jumps/canceled`)
             const canceled = rCanceled.data
             commit('SET_CANCELED', canceled)
+
+        },
+
+
+        async fetchResults ({commit}) {
+
+            const r = await axios.get(`/api/jumps/search`)
+
+            const results = r.data
+            commit('SET_RESULTS', results)
 
         }
 

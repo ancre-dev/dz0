@@ -16,6 +16,7 @@ import Merch from './pages/Merch'
 import Pilot from './pages/Pilot'
 import Plain from './pages/Plain'
 import Manifest from './pages/Manifest'
+import Results from './pages/Results'
 
 Vue.use(VueRouter)
 
@@ -35,5 +36,6 @@ export default new VueRouter({
         { path: '/pilots', component: Pilot },
         { path: '/aircrafts', component: Plain },
         { path: '/manifest', component: Manifest },
+        { path: '/results', component: Results },
     ]
 })

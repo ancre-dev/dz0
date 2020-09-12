@@ -149,7 +149,7 @@ class CustomerController extends Controller
      */
 
 
-        public function fill($id) 
+        public function fill($pdf,$id) 
     {   
 
             $c = Customer::find($id);
@@ -158,7 +158,7 @@ class CustomerController extends Controller
 
 
             // Get data
-            $pdf = new Pdf('digital_waiver2019.pdf');
+            $pdf = new Pdf($pdf . ".pdf");
 
 
             $dob=date_create($c->dateOfBirth);

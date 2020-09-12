@@ -223,10 +223,20 @@ class JumpController extends Controller
     public function search(Request $request) {
 
 
+    $dto = new \DateTime();
+      $default['end'] = $dto->format('Y-m-d 23:59:00');
+      $dto->modify('-6 days');
+      $default['start'] = $dto->format('Y-m-d');
+
+
+    $from = $request->start ? date($request->start) : $default['start'];
+    $to = $request->end ? date($request->end) : $default['end'];
+
 
           $jumps = DB::table('jumps')
-              ->where('status',$request->status)
-              ->orderBy('startTime','ASC')
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+            ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")
+              ->orderBy('startTime','DESC')
               ->get(); 
 
             collect($jumps)->map(function ($c) {
@@ -235,7 +245,6 @@ class JumpController extends Controller
 
 
         return $jumps;
-
     }
 
     public function cancel($id) { 

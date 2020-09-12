@@ -17,7 +17,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/fillwaiver/{customer}','CustomerController@fill');
+Route::get('/fillwaiver/{pdf}/{customer}','CustomerController@fill');
 
 Auth::routes();
 
