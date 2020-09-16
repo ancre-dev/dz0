@@ -19,12 +19,12 @@ class JumpController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($status)
+    public function index($filter)
     {
         
 
 
-        if ( $status == 'checked-in' ) {
+        if ( $filter == 'checked-in' ) {
 
            $customers = DB::table('customers')
            ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
@@ -39,7 +39,50 @@ class JumpController extends Controller
                 $c->startTime = date("h:i A", strtotime($c->startTime));
             });
     
-        } else {
+        }  else if ($filter == 'instructors') {
+
+             $jumps = DB::table('jumps')
+             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
+              ->whereRaw("jumps.status = 2 && jumps.instructor_id is not null")
+              ->orderBy('startTime','ASC')
+              ->get(); 
+
+            
+
+        
+
+        $customers = $jumps->groupBy(function($item){
+            return $item->name;
+        });
+
+
+        $headers = collect($customers)->map(function ($item, $key)  {
+            
+            if ($key) { return ["header" => $key, $sliced->all()]; }
+
+            
+        });
+
+        collect($headers)->map(function ($item, $key)  {
+
+
+            $grouped = $jumps->partition(function ($j) {
+    return $j < 3;
+});
+
+            return $item;
+
+
+        });
+
+        $headers =  (array) $headers;
+        $customers = array_values($headers);
+        
+            
+
+
+        }
+        else {
 
         $customers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
@@ -263,8 +306,6 @@ class JumpController extends Controller
 
     public function canceled() {
 
-
-
           $jumps = DB::table('jumps')->select(DB::raw('count(id) as jumps, startTime'))
               ->where('status',0)
               ->groupBy('startTime')
@@ -275,6 +316,19 @@ class JumpController extends Controller
             $c->startTime = date("d M Y", strtotime($c->startTime));
         });
 
+
+        return $jumps;
+    }
+
+
+    public function reports($by) {
+
+        $jumps = DB::table('jumps')
+              ->where('status',2)
+              ->orderBy('startTime','ASC')
+              ->toSql(); dd($jumps);
+
+        //$jumps = $jumps->groupBy('instructor_id');
 
         return $jumps;
     }

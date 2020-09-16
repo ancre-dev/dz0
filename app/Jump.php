@@ -37,7 +37,7 @@ class Jump extends Model
 
 	public function merch()
 	{
-		return $this->belongsTo('App\Merch','merch_id');
+		return $this->belongsToMany('App\Merch');
 	}
 
 

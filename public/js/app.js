@@ -43593,11 +43593,10 @@ var render = function() {
                                             return (
                                               merch_item.name +
                                               " | " +
-                                              merch_item.m_l +
+                                              (merch_item.m_l || "") +
                                               " | " +
-                                              merch_item.colour +
-                                              " | " +
-                                              merch_item.size
+                                              (merch_item.colour || "") +
+                                              (" | " + merch_item.size || false)
                                             )
                                           },
                                           "item-value": function(merch_item) {

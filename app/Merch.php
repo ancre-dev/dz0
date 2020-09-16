@@ -11,6 +11,6 @@ class Merch extends Model
 
     public function jumps()
 	{
-	    return $this->hasMany('Jump');
+	    return $this->belongsToMany('AppJump');
 	}
 }

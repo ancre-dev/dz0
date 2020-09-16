@@ -14,7 +14,24 @@ class MerchController extends Controller
      */
     public function index()
     {
-        return Merch::all();
+        $merch = Merch::all();
+
+        $bycat = $merch->groupBy(function($item){
+            return $item->category;
+        });
+
+
+        $all = array();
+        $i = 0;
+        foreach ($bycat as $c => $items) {
+
+                if ($i !== 0 ) { array_push($all, ['divider' => true]); }
+                 array_push($all, ['header' => $c]);
+                 $all = array_merge($all, $items->all());
+                $i++;
+        }
+
+        return $all;
     }
 
     /**

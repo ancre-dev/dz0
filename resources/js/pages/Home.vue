@@ -204,7 +204,7 @@
                                   ref="merch_id"
                                   label="Merch"
                                   
-                                  :item-text="merch_item => merch_item.name + ' | '+ merch_item.m_l +' | '+ merch_item.colour + ' | '+ merch_item.size"
+                                  :item-text="merch_item => merch_item.name + ' | '+ (merch_item.m_l || '') +' | '+ (merch_item.colour || '') +  (( ' | '+ merch_item.size) || '')"
                                   :item-value="merch_item => merch_item.id"
                                   :value="editedItem.merch_id || null"
                                   persistent-hint

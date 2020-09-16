@@ -21,6 +21,7 @@ class CreateMerchesTable extends Migration
             $table->String('colour')->nullable();
             $table->String('size')->nullable();
             $table->integer('qty')->default(0);
+            $table->String('category')->default('merch');
             $table->timestamps();
         });
     }
