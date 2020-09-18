@@ -2899,6 +2899,63 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2938,6 +2995,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       saved: false,
       loaded: false,
       waiver: '/fillwaiver/',
+      billItems: [],
       //Placeholder :
       editedItem: {
         fullName: '',
@@ -3007,7 +3065,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       startTimeRules: [function (v) {
         return !!v || 'Pleae enter a date and time of jump';
       }],
-      addon_price: 0,
+      // addon_price : 0,
       merch_price: 0
     };
   },
@@ -3015,14 +3073,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchData');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), {}, {
-    instructors: function instructors() {
-      this.$store.state.instructors.unshift({
-        id: null,
-        name: "-- --",
-        email: null
-      });
-      return this.$store.state.instructors;
-    },
+    // instructors() {  
+    //   this.$store.state.instructors.unshift({id: null, name: "-- --", email: null})
+    //   return this.$store.state.instructors;
+    // },
     agents: function agents() {
       this.$store.state.agents.unshift({
         id: null,
@@ -3152,6 +3206,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       }
+    },
+    removeBillItem: function removeBillItem() {
+      var index = this.billItems.indexOf(item.name);
+      if (index >= 0) this.billItems.splice(index, 1);
     }
   }
 });
@@ -43529,97 +43587,179 @@ var render = function() {
                                       _vm._v(" "),
                                       _c("hr"),
                                       _vm._v(" "),
-                                      _c("v-select", {
-                                        ref: "instructor",
-                                        attrs: {
-                                          items: _vm.instructors,
-                                          label: "Assigned Instructor",
-                                          "item-text": "name",
-                                          "item-value": "id",
-                                          value:
-                                            _vm.editedItem.instructor_id ||
-                                            null,
-                                          "persistent-hint": "",
-                                          dense: "",
-                                          outlined: "",
-                                          "hide-details": ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.instructor_id,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "instructor_id",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.instructor_id"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("hr"),
-                                      _vm._v(" "),
-                                      _c("v-select", {
-                                        ref: "addon_id",
-                                        attrs: {
-                                          items: _vm.addons,
-                                          label: "Addon",
-                                          "item-text": "name",
-                                          "item-value": "id",
-                                          value:
-                                            _vm.editedItem.addon_id || null,
-                                          "persistent-hint": "",
-                                          "return-object": "",
-                                          dense: "",
-                                          "hide-details": ""
-                                        },
-                                        model: {
-                                          value: _vm.addon,
-                                          callback: function($$v) {
-                                            _vm.addon = $$v
-                                          },
-                                          expression: "addon"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("hr"),
-                                      _vm._v(" "),
-                                      _c("v-select", {
-                                        ref: "merch_id",
+                                      _c("v-autocomplete", {
                                         attrs: {
                                           items: _vm.merch,
-                                          label: "Merch",
-                                          "item-text": function(merch_item) {
-                                            return (
-                                              merch_item.name +
-                                              " | " +
-                                              (merch_item.m_l || "") +
-                                              " | " +
-                                              (merch_item.colour || "") +
-                                              (" | " + merch_item.size || false)
-                                            )
-                                          },
-                                          "item-value": function(merch_item) {
-                                            return merch_item.id
-                                          },
-                                          value:
-                                            _vm.editedItem.merch_id || null,
-                                          "persistent-hint": "",
-                                          "return-object": "",
-                                          dense: "",
-                                          outlined: "",
-                                          "hide-details": ""
+                                          filled: "",
+                                          label: "Merch and Addons",
+                                          "item-text": "name",
+                                          "item-value": "id",
+                                          multiple: ""
                                         },
-                                        model: {
-                                          value: _vm.merch_item,
-                                          callback: function($$v) {
-                                            _vm.merch_item = $$v
+                                        scopedSlots: _vm._u([
+                                          {
+                                            key: "selection",
+                                            fn: function(data) {
+                                              return [
+                                                data.item.category === "addons"
+                                                  ? [
+                                                      _c(
+                                                        "v-chip",
+                                                        _vm._b(
+                                                          {
+                                                            attrs: {
+                                                              "input-value":
+                                                                data.selected,
+                                                              close: ""
+                                                            },
+                                                            on: {
+                                                              click:
+                                                                data.select,
+                                                              "click:close": function(
+                                                                $event
+                                                              ) {
+                                                                return _vm.removeBillItem(
+                                                                  data.item
+                                                                )
+                                                              }
+                                                            }
+                                                          },
+                                                          "v-chip",
+                                                          data.attrs,
+                                                          false
+                                                        ),
+                                                        [
+                                                          _vm._v(
+                                                            "\n                    \n                    " +
+                                                              _vm._s(
+                                                                data.item.name
+                                                              ) +
+                                                              " $" +
+                                                              _vm._s(
+                                                                data.item.price
+                                                              ) +
+                                                              "\n                  "
+                                                          )
+                                                        ]
+                                                      )
+                                                    ]
+                                                  : [
+                                                      _c(
+                                                        "v-chip",
+                                                        _vm._b(
+                                                          {
+                                                            attrs: {
+                                                              "input-value":
+                                                                data.selected,
+                                                              close: ""
+                                                            },
+                                                            on: {
+                                                              click:
+                                                                data.select,
+                                                              "click:close": function(
+                                                                $event
+                                                              ) {
+                                                                return _vm.removeBillItem(
+                                                                  data.item
+                                                                )
+                                                              }
+                                                            }
+                                                          },
+                                                          "v-chip",
+                                                          data.attrs,
+                                                          false
+                                                        ),
+                                                        [
+                                                          _vm._v(
+                                                            "\n                      \n                      " +
+                                                              _vm._s(
+                                                                data.item.name
+                                                              ) +
+                                                              " | " +
+                                                              _vm._s(
+                                                                data.item.m_l
+                                                              ) +
+                                                              " | " +
+                                                              _vm._s(
+                                                                data.item.colour
+                                                              ) +
+                                                              " | " +
+                                                              _vm._s(
+                                                                data.item.size
+                                                              ) +
+                                                              " $ " +
+                                                              _vm._s(
+                                                                data.item.price
+                                                              ) +
+                                                              "\n                    "
+                                                          )
+                                                        ]
+                                                      )
+                                                    ]
+                                              ]
+                                            }
                                           },
-                                          expression: "merch_item"
+                                          {
+                                            key: "item",
+                                            fn: function(data) {
+                                              return [
+                                                data.item.category === "addons"
+                                                  ? [
+                                                      _c(
+                                                        "v-list-item-content",
+                                                        {
+                                                          domProps: {
+                                                            textContent: _vm._s(
+                                                              data.item.name +
+                                                                " $" +
+                                                                data.item.price
+                                                            )
+                                                          }
+                                                        }
+                                                      )
+                                                    ]
+                                                  : [
+                                                      _c(
+                                                        "v-list-item-content",
+                                                        [
+                                                          _vm._v(
+                                                            "\n                    " +
+                                                              _vm._s(
+                                                                data.item.name
+                                                              ) +
+                                                              " | " +
+                                                              _vm._s(
+                                                                data.item.m_l
+                                                              ) +
+                                                              " | " +
+                                                              _vm._s(
+                                                                data.item.colour
+                                                              ) +
+                                                              " | " +
+                                                              _vm._s(
+                                                                data.item.size
+                                                              ) +
+                                                              " $ " +
+                                                              _vm._s(
+                                                                data.item.price
+                                                              ) +
+                                                              "\n\n\n                  "
+                                                          )
+                                                        ]
+                                                      )
+                                                    ]
+                                              ]
+                                            }
+                                          }
+                                        ]),
+                                        model: {
+                                          value: _vm.billItems,
+                                          callback: function($$v) {
+                                            _vm.billItems = $$v
+                                          },
+                                          expression: "billItems"
                                         }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("hr")
+                                      })
                                     ],
                                     1
                                   ),
@@ -43733,22 +43873,7 @@ var render = function() {
                                         attrs: {
                                           type: "number",
                                           readonly: "",
-                                          label: "Addon Price"
-                                        },
-                                        model: {
-                                          value: _vm.addon_price,
-                                          callback: function($$v) {
-                                            _vm.addon_price = $$v
-                                          },
-                                          expression: "addon_price"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          type: "number",
-                                          readonly: "",
-                                          label: "Merch Price"
+                                          label: "Merch & Addon Price"
                                         },
                                         model: {
                                           value: _vm.merch_price,
@@ -107400,7 +107525,7 @@ __webpack_require__.r(__webpack_exports__);
 /*!********************************************************************!*\
   !*** ./resources/js/pages/Home.vue?vue&type=template&id=b3c5cf30& ***!
   \********************************************************************/
-/*! exports provided: render, staticRenderFns */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

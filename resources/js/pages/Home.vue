@@ -167,7 +167,7 @@
                                 ></v-select>
                                 <hr />
 
-                                 <v-select
+                                <!--  <v-select
                                   v-model="editedItem.instructor_id"
                                   :items="instructors"
                                   ref="instructor"
@@ -196,15 +196,15 @@
                                   
                                   hide-details
                                 ></v-select>
-                                <hr />
+                                <hr /> -->
 
-                                <v-select
+                                <!-- <v-select
                                   v-model="merch_item"
                                   :items="merch"
                                   ref="merch_id"
                                   label="Merch"
                                   
-                                  :item-text="merch_item => merch_item.name + ' | '+ (merch_item.m_l || '') +' | '+ (merch_item.colour || '') +  (( ' | '+ merch_item.size) || '')"
+                                  :item-text="merch_item => merch_item.name + ' | '+ (merch_item.m_l || '') +' | '+ (merch_item.colour || '') + ' | '+ (merch_item.size || '')"
                                   :item-value="merch_item => merch_item.id"
                                   :value="editedItem.merch_id || null"
                                   persistent-hint
@@ -212,8 +212,65 @@
                                   dense
                                   outlined
                                   hide-details
-                                ></v-select>
-                                <hr />
+                                ></v-select> -->
+                                <v-autocomplete
+              v-model="billItems"
+              
+              :items="merch"
+              filled
+              
+              
+              label="Merch and Addons"
+              item-text="name"
+              item-value="id"
+
+              multiple
+            >
+              <template v-slot:selection="data">
+                <template v-if="data.item.category === 'addons'">
+                  <v-chip 
+                    v-bind="data.attrs"
+                    :input-value="data.selected"
+                    close
+                    @click="data.select"
+                    @click:close="removeBillItem(data.item)"
+                  >
+                    
+                    {{ data.item.name }} ${{data.item.price}}
+                  </v-chip>
+                </template>
+
+                <template v-else>
+                  <v-chip 
+                      v-bind="data.attrs"
+                      :input-value="data.selected"
+                      close
+                      @click="data.select"
+                      @click:close="removeBillItem(data.item)"
+                    >
+                      
+                      {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
+                    </v-chip>
+                </template>
+
+
+              </template>
+              <template v-slot:item="data">
+                <template v-if="data.item.category === 'addons'">
+                  <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
+                </template>
+                <template v-else>
+                  
+                  <v-list-item-content>
+                    <!-- <v-list-item-title v-html="data.item.name"></v-list-item-title> -->
+                    <!-- <v-list-item-subtitle v-html="'$' + data.item.price"></v-list-item-subtitle> -->
+                    {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
+
+
+                  </v-list-item-content>
+                </template>
+              </template>
+            </v-autocomplete>
 
                             </v-col>
 
@@ -241,13 +298,13 @@
                                     <v-text-field ref="tips" type="number" v-model="editedItem.tips"
                                                  label="Tips"
                                     ></v-text-field>
-                                    <v-text-field type="number" readonly
+                                    <!-- <v-text-field type="number" readonly
                                     v-model="addon_price"
                                     label="Addon Price"
-                                    ></v-text-field>
+                                    ></v-text-field> -->
                                     <v-text-field type="number" readonly
                                     v-model="merch_price"
-                                    label="Merch Price"
+                                    label="Merch & Addon Price"
                                     ></v-text-field>
                                     <strong>{{total}}</strong>
                             </v-col>
@@ -354,6 +411,7 @@ import { mapState } from 'vuex'
                 saved: false,
                 loaded : false,
                 waiver : '/fillwaiver/',
+                billItems : [],
 
                 //Placeholder :
                 editedItem: {
@@ -437,8 +495,9 @@ import { mapState } from 'vuex'
 
                     v => !!v || 'Pleae enter a date and time of jump',
                     ],
-                    addon_price : 0,
+                    // addon_price : 0,
                     merch_price : 0,
+
 
             }
         },
@@ -454,10 +513,10 @@ import { mapState } from 'vuex'
             ...mapState(['addons']),
             ...mapState(['merch']),
 
-            instructors() {  
-              this.$store.state.instructors.unshift({id: null, name: "-- --", email: null})
-              return this.$store.state.instructors;
-            },
+            // instructors() {  
+            //   this.$store.state.instructors.unshift({id: null, name: "-- --", email: null})
+            //   return this.$store.state.instructors;
+            // },
 
             agents() {  
               this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
@@ -680,6 +739,11 @@ import { mapState } from 'vuex'
                 }
 
             },
+
+            removeBillItem(){
+                const index = this.billItems.indexOf(item.name)
+                        if (index >= 0) this.billItems.splice(index, 1)
+            }
             
         }
     }
