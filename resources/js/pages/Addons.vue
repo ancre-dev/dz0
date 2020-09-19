@@ -63,7 +63,8 @@
                 isEditing: null,
                 addon_data: {
                     'name': '',
-                    'price': ''
+                    'price': '',
+                    'category' : 'addons'
                 },
                 nameRules: [
                     v => !!v || 'Name is required',
@@ -75,7 +76,7 @@
         },
 
         mounted () {
-            this.$store.dispatch('fetchData')
+            this.$store.dispatch('fetchAddons')
         },
 
 
@@ -90,20 +91,32 @@
         watch: {
             dialog (val) {
                 
-              //  val || this.close()
+                val || this.close()
             },
         },
         
         methods: {
 
+            close () {
+                this.dialog = false
+                this.$nextTick(() => {
+                  this.editedItem = Object.assign({}, this.defaultItem)
+                  this.editedIndex = -1
+                  
+                })
+              },
+
             createAddon() {
+
+                console.log(this.addon_data);
             
-            axios.post('/api/addons', this.addon_data)
+            axios.post('/api/merch', this.addon_data)
                 .then( response => {
 
                      var new_row = {
                     'name': response.data.name,
-                    'price': response.data.price
+                    'price': response.data.price,
+                    
                     }
                     
                     this.dialog = false;

@@ -67,8 +67,8 @@ class JumpController extends Controller
 
 
             $grouped = $jumps->partition(function ($j) {
-    return $j < 3;
-});
+                return $j < 3;
+            });
 
             return $item;
 
@@ -179,7 +179,15 @@ class JumpController extends Controller
        }
 
 
-        return $customer->jumps()->save($jump);
+        
+        $customer->jumps()->save($jump);
+
+
+        // $merch = Category::find([1, 2]);
+        // $customer->merch()->attach($merch);
+
+
+        return $customer;
         
     }
 

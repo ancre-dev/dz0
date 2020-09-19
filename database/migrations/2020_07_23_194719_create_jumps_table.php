@@ -26,14 +26,12 @@ class CreateJumpsTable extends Migration
 
             $table->string('price');
             $table->String('bookingNumber');
-            $table->foreignId('addon_id')->nullable()->constrained();
-             $table->foreignId('merch_id')->nullable()->constrained();
+            // $table->foreignId('addon_id')->nullable()->constrained();
+            //  $table->foreignId('merch_id')->nullable()->constrained();
              $table->foreignId('flight_id')->nullable()->constrained();
              $table->foreignId('customer_id')->constrained();
              $table->foreignId('instructor_id')->nullable()->constrained();
              $table->foreignId('agent_id')->nullable()->constrained();
-             
-
              $table->String('paymentMethod')->nullable();
              $table->String('transport')->nullable();
              $table->String('creationAgent')->nullable();

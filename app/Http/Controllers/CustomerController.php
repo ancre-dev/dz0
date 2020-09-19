@@ -107,6 +107,11 @@ class CustomerController extends Controller
         }
 
 
+        // $customer->jumps()->save($jump);
+
+        //  $category = Category::find([3, 4]);
+        // $product->categories()->attach($category);
+
         return $customer->jumps()->save($jump);
 
 

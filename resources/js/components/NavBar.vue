@@ -45,14 +45,14 @@
                                 Instructors
                             </v-list-item-content>
                         </v-list-item>
-                        <v-list-item to="/customers" link>
+                       <!--  <v-list-item to="/customers" link>
                             <v-list-item-action>
                               
                             </v-list-item-action>
                             <v-list-item-content>
                                 Customers
                             </v-list-item-content>
-                        </v-list-item>
+                        </v-list-item> -->
                         <v-list-item to="/addons" link>
                             <v-list-item-action>
                               

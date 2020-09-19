@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Merch extends Model
 {
     //
-    protected $fillable = ['name', 'price','m_l','colour','size','qty'];
+    protected $fillable = ['name', 'price','m_l','colour','size','qty','category'];
 
-    public function jumps()
-	{
-	    return $this->belongsToMany('AppJump');
-	}
+     public function customers()
+    {
+        return $this->belongsToMany('App\Customer','bills');
+    }
 }

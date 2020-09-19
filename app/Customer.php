@@ -24,4 +24,9 @@ class Customer extends Model
 	    return $this->hasMany('App\Jump');
 	}
 
+	public function merch()
+    {
+        return $this->belongsToMany('App\Merch','bills');
+    }
+
 }

@@ -30,9 +30,9 @@ export default new Vuex.Store({
             state.instructors = instructors
         },
 
-        SET_CUSTOMERS (state, customers) {
-            state.customers = customers
-        },
+        // SET_CUSTOMERS (state, customers) {
+        //     state.customers = customers
+        // },
 
         SET_JUMPS (state, jumps) {
             state.jumps = jumps
@@ -86,27 +86,39 @@ export default new Vuex.Store({
             commit('SET_INTRUCTORS', instructors)
 
 
-            const rCustomers = await axios.get(`/api/customers`)
-            const customers = rCustomers.data
-            commit('SET_CUSTOMERS', customers)
+            // const rCustomers = await axios.get(`/api/customers`)
+            // const customers = rCustomers.data
+            // commit('SET_CUSTOMERS', customers)
 
             const rJumps = await axios.get(`/api/jumps/booked`)
             const jumps = rJumps.data
             commit('SET_JUMPS', jumps)
 
 
-            const rAddons = await axios.get(`/api/addons`)
+            const rMerch = await axios.get(`/api/merch/all`)
+            const merch = rMerch.data
+            commit('SET_MERCH', merch)
+
+        },
+
+        async fetchAddons ({commit}) {
+
+            const rAddons = await axios.get(`/api/merch/addons`)
             const addons = rAddons.data
             commit('SET_ADDONS', addons)
 
-            const rMerch = await axios.get(`/api/merch`)
+
+        },
+
+        async fetchMerch ({commit}) {
+
+            const rMerch = await axios.get(`/api/merch/merch`)
             const merch = rMerch.data
             commit('SET_MERCH', merch)
 
         },
 
         async fetchManifestData ({ commit }) {
-
 
             const rPilot = await axios.get(`/api/pilots`)
             const pilots = rPilot.data
@@ -115,10 +127,6 @@ export default new Vuex.Store({
             const rPlain = await axios.get(`/api/plains`)
             const plains = rPlain.data
             commit('SET_PLAIN', plains)
-
-
-            
-
         },
 
         async reloadManifest ({ commit }) {
@@ -173,10 +181,6 @@ export default new Vuex.Store({
                 console.log(err)
             })
 
-            // const r = await axios.get(`/api/jumps/search`)
-
-            // const results = r.data
-            // commit('SET_RESULTS', results)
 
         }
 

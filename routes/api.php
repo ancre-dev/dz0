@@ -25,11 +25,13 @@ Route::put('jumps/cancel/{id}', 'JumpController@cancel');
 Route::get('jumps/{status}', 'JumpController@index');//booked or checked in
 Route::post('jumps/assign/{id}', 'JumpController@assign');
 Route::post('jumps/unassign/{id}', 'JumpController@unassign');
+Route::get('/merch/{by}', 'MerchController@index');
 
 
 Route::apiResource('/agents', 'AgentController');
 Route::apiResource('/addons', 'AddonController');
-Route::apiResource('/merch', 'MerchController');
+Route::apiResource('/merch/', 'MerchController');
+
 Route::apiResource('/instructors', 'InstructorController');
 Route::apiResource('/jumpTypes', 'JumpTypeController');
 Route::apiResource('/customers', 'CustomerController');
