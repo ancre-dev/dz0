@@ -8,6 +8,7 @@ use App\Jump;
 use App\Customer;
 use App\Agent;
 use App\Flight;
+use App\Merch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
@@ -183,7 +184,7 @@ class JumpController extends Controller
         $customer->jumps()->save($jump);
 
 
-        // $merch = Category::find([1, 2]);
+        // $merch = Merch::find();
         // $customer->merch()->attach($merch);
 
 
@@ -212,13 +213,14 @@ class JumpController extends Controller
     public function update(Request $request, $id)
     {
 
+        //dd($request->billItems); return $request->billItems; die();
 
         $jump = Jump::find($id);
 
 
         $jump->instructor_id = $request->instructor_id;
         $jump->agent_id = $request->agent_id;
-        $jump->addon_id = $request->addon_id;
+        // $jump->addon_id = $request->addon_id;
         $jump->flight_id = $request->flight_id;
         $jump->status = 2; //checked-in
         $jump->overweight = $request->overweight;
@@ -246,6 +248,20 @@ class JumpController extends Controller
         $jump->customer->phoneNumber = $request->phoneNumber;
 
         $jump->push();
+
+        if ( !empty($request->billItems) ) {
+
+        //     $category = Category::find([3, 4]);
+        // $product->categories()->attach($category);
+
+            $customer = Customer::find($request->customer_id);
+            
+            $merch = Merch::find($request->billItems);
+            $customer->merch()->attach($merch);
+
+        }
+
+
         
         return $jump;
 

@@ -167,54 +167,8 @@
                                 ></v-select>
                                 <hr />
 
-                                <!--  <v-select
-                                  v-model="editedItem.instructor_id"
-                                  :items="instructors"
-                                  ref="instructor"
-                                  label="Assigned Instructor"
-                                  item-text="name"
-                                  item-value="id"
-                                  :value="editedItem.instructor_id || null"
-                                  persistent-hint
-                                  dense
-                                  outlined
-                                  hide-details
-                                ></v-select>
-                                
-                                <hr />
-                                 <v-select
-                                  v-model="addon"
-                                  :items="addons"
-                                  ref="addon_id"
-                                  label="Addon"
-                                  item-text="name"
-                                  item-value="id"
-                                  :value="editedItem.addon_id || null"
-                                  persistent-hint
-                                  return-object
-                                  dense
-                                  
-                                  hide-details
-                                ></v-select>
-                                <hr /> -->
-
-                                <!-- <v-select
-                                  v-model="merch_item"
-                                  :items="merch"
-                                  ref="merch_id"
-                                  label="Merch"
-                                  
-                                  :item-text="merch_item => merch_item.name + ' | '+ (merch_item.m_l || '') +' | '+ (merch_item.colour || '') + ' | '+ (merch_item.size || '')"
-                                  :item-value="merch_item => merch_item.id"
-                                  :value="editedItem.merch_id || null"
-                                  persistent-hint
-                                  return-object
-                                  dense
-                                  outlined
-                                  hide-details
-                                ></v-select> -->
                                 <v-autocomplete
-              v-model="billItems"
+              v-model="editedItem.billItems"
               
               :items="merch"
               filled
@@ -234,6 +188,8 @@
                     close
                     @click="data.select"
                     @click:close="removeBillItem(data.item)"
+                    outlined
+                    label
                   >
                     
                     {{ data.item.name }} ${{data.item.price}}
@@ -247,6 +203,8 @@
                       close
                       @click="data.select"
                       @click:close="removeBillItem(data.item)"
+                      outlined
+                    label
                     >
                       
                       {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
@@ -265,8 +223,6 @@
                     <!-- <v-list-item-title v-html="data.item.name"></v-list-item-title> -->
                     <!-- <v-list-item-subtitle v-html="'$' + data.item.price"></v-list-item-subtitle> -->
                     {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
-
-
                   </v-list-item-content>
                 </template>
               </template>
@@ -411,7 +367,7 @@ import { mapState } from 'vuex'
                 saved: false,
                 loaded : false,
                 waiver : '/fillwaiver/',
-                billItems : [],
+                
 
                 //Placeholder :
                 editedItem: {
@@ -430,6 +386,7 @@ import { mapState } from 'vuex'
                     emailAddress:'',
                     
                     startTime: '',
+                    billItems : [],
                     
 
                     overweight: 0,
@@ -740,9 +697,10 @@ import { mapState } from 'vuex'
 
             },
 
-            removeBillItem(){
-                const index = this.billItems.indexOf(item.name)
-                        if (index >= 0) this.billItems.splice(index, 1)
+            removeBillItem(item){
+                const index = this.editedItem.billItems.indexOf(item.id)
+
+                        if (index >= 0) this.editedItem.billItems.splice(index, 1)
             }
             
         }

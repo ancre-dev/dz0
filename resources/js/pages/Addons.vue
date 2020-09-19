@@ -107,8 +107,6 @@
               },
 
             createAddon() {
-
-                console.log(this.addon_data);
             
             axios.post('/api/merch', this.addon_data)
                 .then( response => {

@@ -2283,7 +2283,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     createAddon: function createAddon() {
       var _this2 = this;
 
-      console.log(this.addon_data);
       axios.post('/api/merch', this.addon_data).then(function (response) {
         var new_row = {
           'name': response.data.name,
@@ -2924,50 +2923,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3007,7 +2962,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       saved: false,
       loaded: false,
       waiver: '/fillwaiver/',
-      billItems: [],
       //Placeholder :
       editedItem: {
         fullName: '',
@@ -3023,6 +2977,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         countryCode: '',
         emailAddress: '',
         startTime: '',
+        billItems: [],
         overweight: 0,
         instructor_id: null,
         agent_id: null,
@@ -3219,9 +3174,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       }
     },
-    removeBillItem: function removeBillItem() {
-      var index = this.billItems.indexOf(item.name);
-      if (index >= 0) this.billItems.splice(index, 1);
+    removeBillItem: function removeBillItem(item) {
+      var index = this.editedItem.billItems.indexOf(item.id);
+      if (index >= 0) this.editedItem.billItems.splice(index, 1);
     }
   }
 });
@@ -43604,7 +43559,9 @@ var render = function() {
                                                             attrs: {
                                                               "input-value":
                                                                 data.selected,
-                                                              close: ""
+                                                              close: "",
+                                                              outlined: "",
+                                                              label: ""
                                                             },
                                                             on: {
                                                               click:
@@ -43645,7 +43602,9 @@ var render = function() {
                                                             attrs: {
                                                               "input-value":
                                                                 data.selected,
-                                                              close: ""
+                                                              close: "",
+                                                              outlined: "",
+                                                              label: ""
                                                             },
                                                             on: {
                                                               click:
@@ -43737,7 +43696,7 @@ var render = function() {
                                                               _vm._s(
                                                                 data.item.price
                                                               ) +
-                                                              "\n\n\n                  "
+                                                              "\n                  "
                                                           )
                                                         ]
                                                       )
@@ -43747,11 +43706,15 @@ var render = function() {
                                           }
                                         ]),
                                         model: {
-                                          value: _vm.billItems,
+                                          value: _vm.editedItem.billItems,
                                           callback: function($$v) {
-                                            _vm.billItems = $$v
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "billItems",
+                                              $$v
+                                            )
                                           },
-                                          expression: "billItems"
+                                          expression: "editedItem.billItems"
                                         }
                                       })
                                     ],
