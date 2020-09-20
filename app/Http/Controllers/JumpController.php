@@ -48,40 +48,6 @@ class JumpController extends Controller
               ->orderBy('startTime','ASC')
               ->get(); 
 
-            
-
-        
-
-        $customers = $jumps->groupBy(function($item){
-            return $item->name;
-        });
-
-
-        $headers = collect($customers)->map(function ($item, $key)  {
-            
-            if ($key) { return ["header" => $key, $sliced->all()]; }
-
-            
-        });
-
-        collect($headers)->map(function ($item, $key)  {
-
-
-            $grouped = $jumps->partition(function ($j) {
-                return $j < 3;
-            });
-
-            return $item;
-
-
-        });
-
-        $headers =  (array) $headers;
-        $customers = array_values($headers);
-        
-            
-
-
         }
         else {
 
@@ -165,7 +131,7 @@ class JumpController extends Controller
     public function store(Request $request)
     {
 
-        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id", "merch_id", "notes","startTime"];
+        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id", "notes","startTime"];
 
 
         $customer = Customer::create($request->all());
@@ -184,8 +150,12 @@ class JumpController extends Controller
         $customer->jumps()->save($jump);
 
 
-        // $merch = Merch::find();
-        // $customer->merch()->attach($merch);
+        if ( !empty($request->billItems) ) {
+            
+            $merch = Merch::find($request->billItems);
+            $customer->merch()->attach($merch);
+
+        }
 
 
         return $customer;
@@ -251,9 +221,6 @@ class JumpController extends Controller
 
         if ( !empty($request->billItems) ) {
 
-        //     $category = Category::find([3, 4]);
-        // $product->categories()->attach($category);
-
             $customer = Customer::find($request->customer_id);
             
             $merch = Merch::find($request->billItems);
@@ -289,27 +256,43 @@ class JumpController extends Controller
 
     
         
-    $dto = new \DateTime();
-      $default['end'] = $dto->format('Y-m-d 23:59:00');
-      $dto->modify('-6 days');
-      $default['start'] = $dto->format('Y-m-d');
+    // $dto = new \DateTime();
+    //   $default['end'] = $dto->format('Y-m-d 23:59:00');
+    //   $dto->modify('-6 days');
+    //   $default['start'] = $dto->format('Y-m-d');
 
-    $from = $default['start'];
-    $to = $default['end'];
+    // $from = $default['start'];
+    // $to = $default['end'];
 
 
      if($request->filter) {
+
 
         $range = json_decode($request->filter);
         $from = date($range->start);
         $to = date($range->end . " 23:59:00");
 
-     }
+
           $jumps = DB::table('jumps')
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")
               ->orderBy('startTime','DESC')
               ->get(); 
+
+         } else {
+
+        //$users = User::whereRaw('YEAR(created_at) == ? AND MONTH(created_at) == ?', [date('Y'),date('m')])->get();
+
+            $currentMonth = date('m');
+
+          $jumps = DB::table('jumps')
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+            //->whereRaw('MONTH(startTime) = ?',[$currentMonth])
+            ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+              ->orderBy('fullName','DESC')
+              ->get();   
+
+         }
 
             collect($jumps)->map(function ($c) {
             $c->startTime = date("d M Y", strtotime($c->startTime));

@@ -35,13 +35,13 @@
              :items-per-page="30"
              :search="name"
            >
-             <template v-slot:item.actions="{ item }">
+             <!-- <template v-slot:item.actions="{ item }">
      
                  <v-btn small class="ma-2" @click="edit(item)">
                    <v-icon left>mdi-pencil</v-icon> Edit
                  </v-btn>
      
-             </template>
+             </template> -->
            </v-data-table>
    </v-main>
 </template>
@@ -71,7 +71,7 @@
                     { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
                     { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
-                    { text: '', value: 'actions', sortable: false },
+                    // { text: '', value: 'actions', sortable: false },
                 ],
       name: '',
       filter : {

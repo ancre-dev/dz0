@@ -1,12 +1,25 @@
 <template>
     
-<v-main class="pa-2" fluid>
-        <h1>Upcoming Jumps</h1>
+<v-main class="pa-2">
+
+
+    <v-app-bar
+      color="white"
+      elevate-on-scroll
+      scroll-target="#scrolling-techniques-7"
+    >
+
+      <v-toolbar-title>Upcoming Jumps</v-toolbar-title>
+
+      <v-spacer></v-spacer>
+
+      <Search @edit-checkedIn="checkIn"/>
+
+      <v-btn color="primary" dark @click.stop="dialog = true">Add Jump</v-btn>
+    </v-app-bar>
 
         <v-dialog v-model="dialog">
-          <template v-slot:activator="{ on }">
-                    <v-btn color="primary" dark v-on="on">Add a Jump</v-btn>
-                </template>
+
             <v-card>
                 <v-form @submit.prevent="save"
                 v-model="valid">
@@ -346,8 +359,12 @@ h3 { text-align: right; }
 
 <script>
 import { mapState } from 'vuex'
+import Search from '../components/Search.vue'
 
   export default {
+    components: { 
+         Search
+     },
         data() {
             return {
                 dialog: false,
@@ -531,11 +548,6 @@ import { mapState } from 'vuex'
 
               }
 
-
-              
-
-              
-
             },
 
             overweight () {
@@ -570,10 +582,7 @@ import { mapState } from 'vuex'
           dialog (val) {
             val || this.close()
             },
-          addon (val) {
-           this.addon_price = val.price;
-           this.editedItem.addon_id = val.id;
-          },
+          
 
           merch_item (val) {
             this.merch_price = val.price;
