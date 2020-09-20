@@ -58,6 +58,7 @@ class JumpController extends Controller
             ->orderBy('startTime','ASC')
             ->get(); 
 
+
         collect($customers)->map(function ($c) {
             $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
         });
@@ -283,14 +284,22 @@ class JumpController extends Controller
 
         //$users = User::whereRaw('YEAR(created_at) == ? AND MONTH(created_at) == ?', [date('Y'),date('m')])->get();
 
+
             $currentMonth = date('m');
 
-          $jumps = DB::table('jumps')
-            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-            //->whereRaw('MONTH(startTime) = ?',[$currentMonth])
+          // $jumps = DB::table('customers')
+          //   ->leftJoin('jumps', 'jumps.customer_id', '=', 'customers.id')
+          //   ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+          //     ->orderBy('fullName','DESC')
+          //     ->get();
+
+
+            $jumps = Jump::with('customer.merch')
             ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
-              ->orderBy('fullName','DESC')
-              ->get();   
+            ->get();
+
+
+
 
          }
 

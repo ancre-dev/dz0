@@ -1,12 +1,5 @@
 <template>
   <div>
-    <!-- <v-btn
-        color="blue"
-        dark
-        @click="sheet = !sheet"
-      >
-        Search
-      </v-btn> -->
 <v-btn icon @click="sheet = !sheet">
         <v-icon>mdi-magnify</v-icon>
       </v-btn>
@@ -88,11 +81,6 @@
     },
 
     watch: {
-
-      selectedResult (val) {
-        //console.log("ENWATCH", val)
-      },
-
 
       search (val) {
         // Items have already been loaded

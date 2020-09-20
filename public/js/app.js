@@ -2226,13 +2226,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2257,8 +2250,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])),
   watch: {
-    selectedResult: function selectedResult(val) {//console.log("ENWATCH", val)
-    },
     search: function search(val) {
       // Items have already been loaded
       if (this.results.length > 0) return; // Items have already been requested

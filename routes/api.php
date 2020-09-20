@@ -26,6 +26,7 @@ Route::get('jumps/{status}', 'JumpController@index');//booked or checked in
 Route::post('jumps/assign/{id}', 'JumpController@assign');
 Route::post('jumps/unassign/{id}', 'JumpController@unassign');
 Route::get('/merch/{by}', 'MerchController@index');
+Route::get('customers/search', 'CustomerController@search');
 
 
 Route::apiResource('/agents', 'AgentController');

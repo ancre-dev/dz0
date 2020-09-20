@@ -7,6 +7,8 @@ use App\Jump;
 use App\Load;
 use Illuminate\Http\Request;
 use mikehaertl\pdftk\Pdf;  
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 
 
 use Illuminate\Support\Facades\Log;
@@ -107,15 +109,68 @@ class CustomerController extends Controller
         }
 
 
-        // $customer->jumps()->save($jump);
-
-        //  $category = Category::find([3, 4]);
-        // $product->categories()->attach($category);
 
         return $customer->jumps()->save($jump);
 
 
     }
+
+    /**
+     * Find jumps
+     *
+     * @param  array  $request
+     * @return $jumps
+     */
+    public function search(Request $request) {
+
+     if($request->filter) {
+
+
+        $range = json_decode($request->filter);
+        $from = date($range->start);
+        $to = date($range->end . " 23:59:00");
+
+
+          $customers = DB::table('jumps')
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+            ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")
+              ->orderBy('startTime','DESC')
+              ->get(); 
+
+         } else {
+
+            $currentMonth = date('m');
+
+          $customers = DB::table('customers')
+            ->leftJoin('jumps', 'jumps.customer_id', '=', 'customers.id')
+            ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+              ->orderBy('fullName','DESC')
+              ->get();
+
+              
+          // $customers = Customer::with('merch' => function($query) {
+
+          // } ) 
+
+
+   
+
+         }
+
+
+
+
+            collect($customers)->map(function ($c) {
+
+            $c->startTime = date("d M Y", strtotime($c->startTime));
+            });
+
+
+        return $customers;
+    }
+
+
+
 
     /**
      * Display the specified resource.
@@ -128,8 +183,10 @@ class CustomerController extends Controller
 
 
         $customer = Customer::find($id);
+
+        //var_dump($customer->merch);
         
-        return $customer;
+        return $customer->merch;
     }
 
  /**
