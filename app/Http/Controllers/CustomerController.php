@@ -141,23 +141,13 @@ class CustomerController extends Controller
 
             $currentMonth = date('m');
 
-          $customers = DB::table('customers')
-            ->leftJoin('jumps', 'jumps.customer_id', '=', 'customers.id')
+          $customers = DB::table('jumps')
+            //->leftJoin('jumps', 'jumps.customer_id', '=', 'customers.id')
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
               ->orderBy('fullName','DESC')
               ->get();
-
-              
-          // $customers = Customer::with('merch' => function($query) {
-
-          // } ) 
-
-
-   
-
          }
-
-
 
 
             collect($customers)->map(function ($c) {
@@ -188,6 +178,26 @@ class CustomerController extends Controller
         
         return $customer->merch;
     }
+
+
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function getmerch($id)
+    {
+
+
+        $customer = Customer::find($id);
+
+        
+        
+        return $customer->merch;
+    }
+
 
  /**
      * Update the specified resource in storage.

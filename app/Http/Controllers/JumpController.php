@@ -51,8 +51,8 @@ class JumpController extends Controller
         }
         else {
 
-        $customers = DB::table('customers')
-            ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+        $customers = DB::table('jumps')
+            ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
             ->whereDate('startTime', '>=', date('Y-m-d'))
             ->where('status', '=', 1)
             ->orderBy('startTime','ASC')
@@ -184,8 +184,6 @@ class JumpController extends Controller
     public function update(Request $request, $id)
     {
 
-        //dd($request->billItems); return $request->billItems; die();
-
         $jump = Jump::find($id);
 
 
@@ -287,24 +285,27 @@ class JumpController extends Controller
 
             $currentMonth = date('m');
 
-          // $jumps = DB::table('customers')
-          //   ->leftJoin('jumps', 'jumps.customer_id', '=', 'customers.id')
-          //   ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
-          //     ->orderBy('fullName','DESC')
-          //     ->get();
-
-
-            $jumps = Jump::with('customer.merch')
+          $jumps = DB::table('jumps')
+            ->select(DB::raw('*, GROUP_CONCAT(bills.merch_id) as billItems'))
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+            ->leftJoin('bills','bills.customer_id', '=','customers.id')
             ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
-            ->get();
+            ->groupBy('bills.customer_id')
+              ->orderBy('fullName','DESC')
+              ->get();
 
+
+            // $jumps = Jump::with('customer')
+            // ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+            // ->get();
 
 
 
          }
 
-            collect($jumps)->map(function ($c) {
-            $c->startTime = date("d M Y", strtotime($c->startTime));
+
+            collect($jumps)->map(function ($j) {
+                $j->billItems = array_map('intval', explode(",", $j->billItems) );
             });
 
 

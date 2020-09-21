@@ -2236,19 +2236,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       sheet: false
     };
   },
-  computed: _objectSpread({
-    fields: function fields() {
-      var _this = this;
-
-      if (!this.selectedResult) return [];
-      return Object.keys(this.selectedResult).map(function (key) {
-        return {
-          key: key,
-          value: _this.selectedResult[key] || 'n/a'
-        };
-      });
-    }
-  }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])),
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])),
   watch: {
     search: function search(val) {
       // Items have already been loaded
@@ -2691,11 +2679,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
 //
 //
 //
@@ -43337,13 +43320,7 @@ var render = function() {
     [
       _c(
         "v-app-bar",
-        {
-          attrs: {
-            color: "white",
-            "elevate-on-scroll": "",
-            "scroll-target": "#scrolling-techniques-7"
-          }
-        },
+        { attrs: { color: "white", "elevate-on-scroll": "" } },
         [
           _c("v-toolbar-title", [_vm._v("Upcoming Jumps")]),
           _vm._v(" "),
@@ -43846,7 +43823,6 @@ var render = function() {
                                       _c("v-autocomplete", {
                                         attrs: {
                                           items: _vm.merch,
-                                          filled: "",
                                           label: "Merch and Addons",
                                           "item-text": "name",
                                           "item-value": "id",

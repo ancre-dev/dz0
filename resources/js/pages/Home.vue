@@ -6,7 +6,6 @@
     <v-app-bar
       color="white"
       elevate-on-scroll
-      scroll-target="#scrolling-techniques-7"
     >
 
       <v-toolbar-title>Upcoming Jumps</v-toolbar-title>
@@ -182,11 +181,7 @@
 
                                 <v-autocomplete
               v-model="editedItem.billItems"
-              
               :items="merch"
-              filled
-              
-              
               label="Merch and Addons"
               item-text="name"
               item-value="id"
