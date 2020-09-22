@@ -141,7 +141,6 @@ class JumpController extends Controller
 
 
          foreach ( $jump_fields as $j ) {
-
          
            $jump->$j = $request->$j;
        }
@@ -187,49 +186,81 @@ class JumpController extends Controller
         $jump = Jump::find($id);
 
 
-        $jump->instructor_id = $request->instructor_id;
-        $jump->agent_id = $request->agent_id;
-        // $jump->addon_id = $request->addon_id;
-        $jump->flight_id = $request->flight_id;
-        $jump->status = 2; //checked-in
-        $jump->overweight = $request->overweight;
-        $jump->discount = $request->discount;
-        $jump->price = $request->price;
-        $jump->tips = $request->tips;
-        $jump->paymentMethod = $request->paymentMethod;
-        $jump->transport = $request->transport;
-        $jump->notes = $request->notes;
-        $jump->code = $request->code;
-        $jump->startTime = $request->startTime;
+        //var_dump($request->all());
+//        dd($request->all());
 
-        $jump->customer->fullName = $request->fullName;
-        $jump->customer->emailAddress = $request->emailAddress;
-        $jump->customer->weight = $request->weight;
-        $jump->customer->height = $request->height;
-        $jump->customer->IDnumber = $request->IDnumber;
-        $jump->customer->dateOfBirth = $request->dateOfBirth;
-        $jump->customer->gender = $request->gender;
-        $jump->customer->address1 = $request->address1;
-        $jump->customer->city = $request->city;
-        $jump->customer->state = $request->state;
-        $jump->customer->postcode = $request->postcode;
-        $jump->customer->countryCode = $request->countryCode;
-        $jump->customer->phoneNumber = $request->phoneNumber;
+        $customer = Customer::find($request->customer_id);
 
-        $jump->push();
 
-        if ( !empty($request->billItems) ) {
 
-            $customer = Customer::find($request->customer_id);
+        foreach ($jump->getFillable() as $field) {
+
+            //echo '"'. $field . '", ';
             
-            $merch = Merch::find($request->billItems);
-            $customer->merch()->attach($merch);
+            var_dump($jump->customer->$field);
+            $jump->customer->$field = $request->$field;
 
+            
         }
+
+        // foreach ($jump->getFillable() as $field) {
+
+        //     //$request->$field
+
+        //     //$jump->$field = $request->$field;
+            
+        // }
+
+        
+        
+
+dd($jump);
+        // $jump->instructor_id = $request->instructor_id;
+        // $jump->agent_id = $request->agent_id;
+        // $jump->flight_id = $request->flight_id;
+
+        // if( $jump->status == 1) {
+        //     $jump->status = 2; //checked-in
+        // }
+        
+        // $jump->overweight = $request->overweight;
+        // $jump->discount = $request->discount;
+        // $jump->price = $request->price;
+        // $jump->tips = $request->tips;
+        // $jump->paymentMethod = $request->paymentMethod;
+        // $jump->transport = $request->transport;
+        // $jump->notes = $request->notes;
+        // $jump->code = $request->code;
+        // $jump->startTime = $request->startTime;
+
+        // $jump->customer->fullName = $request->fullName;
+        // $jump->customer->emailAddress = $request->emailAddress;
+        // $jump->customer->weight = $request->weight;
+        // $jump->customer->height = $request->height;
+        // $jump->customer->IDnumber = $request->IDnumber;
+        // $jump->customer->dateOfBirth = $request->dateOfBirth;
+        // $jump->customer->gender = $request->gender;
+        // $jump->customer->address1 = $request->address1;
+        // $jump->customer->city = $request->city;
+        // $jump->customer->state = $request->state;
+        // $jump->customer->postcode = $request->postcode;
+        // $jump->customer->countryCode = $request->countryCode;
+        // $jump->customer->phoneNumber = $request->phoneNumber;
+
+        // $jump->push();
+
+        // if ( !empty($request->billItems) ) {
+
+        //     $customer = Customer::find($request->customer_id);
+            
+        //     $merch = Merch::find($request->billItems);
+        //     $customer->merch()->attach($merch);
+
+        // }
 
 
         
-        return $jump;
+        // return $jump;
 
         
     }
@@ -253,16 +284,6 @@ class JumpController extends Controller
      */
     public function search(Request $request) {
 
-    
-        
-    // $dto = new \DateTime();
-    //   $default['end'] = $dto->format('Y-m-d 23:59:00');
-    //   $dto->modify('-6 days');
-    //   $default['start'] = $dto->format('Y-m-d');
-
-    // $from = $default['start'];
-    // $to = $default['end'];
-
 
      if($request->filter) {
 
@@ -283,10 +304,17 @@ class JumpController extends Controller
         //$users = User::whereRaw('YEAR(created_at) == ? AND MONTH(created_at) == ?', [date('Y'),date('m')])->get();
 
 
+            $fields = 'status, overweight, discount, startTime, productId, productName, code, 
+price, bookingNumber, jumps.customer_id, instructor_id, agent_id, flight_id, tips, 
+paymentMethod, transport, notes, creationAgent, transportStatus, fullName, 
+emailAddress, phoneNumber, gender, dateOfBirth, address1, city, countryCode, 
+state, postcode, weight,height';
+
+
             $currentMonth = date('m');
 
           $jumps = DB::table('jumps')
-            ->select(DB::raw('*, GROUP_CONCAT(bills.merch_id) as billItems'))
+            ->select(DB::raw($fields .', jumps.id as id, GROUP_CONCAT(bills.merch_id) as billItems'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('bills','bills.customer_id', '=','customers.id')
             ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
@@ -298,8 +326,6 @@ class JumpController extends Controller
             // $jumps = Jump::with('customer')
             // ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
             // ->get();
-
-
 
          }
 

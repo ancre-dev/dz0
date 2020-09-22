@@ -409,7 +409,7 @@ import Search from '../components/Search.vue'
                     paymentMethod: '',
                     transport: '',
                     tips: 0,
-                    addon_id : null,
+                    // addon_id : null,
                     merch_id : null,
                     notes : '',
                     code :''
@@ -482,10 +482,6 @@ import Search from '../components/Search.vue'
             ...mapState(['addons']),
             ...mapState(['merch']),
 
-            // instructors() {  
-            //   this.$store.state.instructors.unshift({id: null, name: "-- --", email: null})
-            //   return this.$store.state.instructors;
-            // },
 
             agents() {  
               this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
@@ -493,7 +489,15 @@ import Search from '../components/Search.vue'
             },
 
             formTitle () {
-            return this.editedIndex === -1 ? 'New Jump' : 'Check-in'
+
+              if(this.editedItem.id) {
+
+                if( this.editedItem.status === 1 ) 
+                  { return 'Check-in'; } 
+                else { return 'Edit'; }
+
+              } else { return 'New Jump'; }
+
             },
 
             price() {
@@ -643,6 +647,9 @@ import Search from '../components/Search.vue'
                 this.dialog = true
             },
 
+
+            
+
             close () {
                 this.dialog = false
                 this.$nextTick(() => {
@@ -657,7 +664,10 @@ import Search from '../components/Search.vue'
 
             save() {
 
-                if (this.editedIndex > -1) {
+
+
+                  if( this.formTitle !=='New Jump' ) {
+
 
                     //Im not sure how to do this correctly
                     this.editedItem.overweight = this.overweight;
@@ -666,8 +676,10 @@ import Search from '../components/Search.vue'
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.jumps[this.editedIndex], this.editedItem)
+                            //Object.assign(this.jumps[this.editedIndex], this.editedItem)
                         this.saved = true;
+
+                        if(this.editedIndex)
                         this.jumps.splice(this.editedIndex, 1)
 
                             
@@ -683,19 +695,19 @@ import Search from '../components/Search.vue'
                   this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
 
-                    axios.post('/api/jumps', this.editedItem)
-                    .then( response => {
+                     axios.post('/api/jumps', this.editedItem)
+                     .then( response => {
 
-                            this.editedItem.customer_id = response.data.customer_id;
+                        this.editedItem.customer_id = response.data.customer_id;
 
 
                         this.jumps.push(this.editedItem)
                         this.saved = true;
                         
-                    })
-                    .catch( err => {
-                        console.log( err )
-                    })
+                     })
+                     .catch( err => {
+                         console.log( err )
+                     })
                   
                 }
 

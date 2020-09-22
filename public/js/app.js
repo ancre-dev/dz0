@@ -3100,7 +3100,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         paymentMethod: '',
         transport: '',
         tips: 0,
-        addon_id: null,
+        // addon_id : null,
         merch_id: null,
         notes: '',
         code: ''
@@ -3154,10 +3154,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchData');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), {}, {
-    // instructors() {  
-    //   this.$store.state.instructors.unshift({id: null, name: "-- --", email: null})
-    //   return this.$store.state.instructors;
-    // },
     agents: function agents() {
       this.$store.state.agents.unshift({
         id: null,
@@ -3167,7 +3163,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.$store.state.agents;
     },
     formTitle: function formTitle() {
-      return this.editedIndex === -1 ? 'New Jump' : 'Check-in';
+      if (this.editedItem.id) {
+        if (this.editedItem.status === 1) {
+          return 'Check-in';
+        } else {
+          return 'Edit';
+        }
+      } else {
+        return 'New Jump';
+      }
     },
     price: function price() {
       if (this.editedIndex === -1) {
@@ -3258,15 +3262,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this3 = this;
 
-      if (this.editedIndex > -1) {
+      if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
         this.editedItem.overweight = this.overweight;
         this.editedItem.price = this.price;
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this3.jumps[_this3.editedIndex], _this3.editedItem);
+          //Object.assign(this.jumps[this.editedIndex], this.editedItem)
           _this3.saved = true;
-
-          _this3.jumps.splice(_this3.editedIndex, 1);
+          if (_this3.editedIndex) _this3.jumps.splice(_this3.editedIndex, 1);
         })["catch"](function (err) {
           console.log(err);
         });
