@@ -185,7 +185,7 @@
               label="Merch and Addons"
               item-text="name"
               item-value="id"
-
+              :class="{ hidden : formTitle == 'New Jump' }"
               multiple
             >
               <template v-slot:selection="data">
@@ -262,13 +262,10 @@
                                     <v-text-field ref="tips" type="number" v-model="editedItem.tips"
                                                  label="Tips"
                                     ></v-text-field>
-                                    <!-- <v-text-field type="number" readonly
-                                    v-model="addon_price"
-                                    label="Addon Price"
-                                    ></v-text-field> -->
                                     <v-text-field type="number" readonly
                                     v-model="merch_price"
-                                    label="Merch & Addon Price"
+                                    label="Merch & Addons"
+                                    :class="{ hidden : formTitle == 'New Jump' }"
                                     ></v-text-field>
                                     <strong>{{total}}</strong>
                             </v-col>
@@ -304,7 +301,7 @@
 
                   <v-spacer></v-spacer>
                   <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
-                  <v-btn color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
+                  <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
                 </v-card-actions>
                     </v-col>
 
@@ -572,7 +569,7 @@ import Search from '../components/Search.vue'
 
                 var p = parseFloat(this.editedItem.price);
 
-                return (( p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.addon_price + this.merch_price ) - parseFloat(this.editedItem.discount))
+                return (( p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips)  + this.merch_price ) - parseFloat(this.editedItem.discount)) || 0
             }
 
         },

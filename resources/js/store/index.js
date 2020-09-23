@@ -81,10 +81,6 @@ export default new Vuex.Store({
             const agents = response.data
             commit('SET_AGENTS', agents)
 
-            const respInstructors = await axios.get(`/api/instructors`)
-            const instructors = respInstructors.data
-            commit('SET_INTRUCTORS', instructors)
-
 
             // const rCustomers = await axios.get(`/api/customers`)
             // const customers = rCustomers.data
@@ -98,6 +94,15 @@ export default new Vuex.Store({
             const rMerch = await axios.get(`/api/merch/all`)
             const merch = rMerch.data
             commit('SET_MERCH', merch)
+
+        },
+        async fetchInstructors({commit}) {
+
+            const respInstructors = await axios.get(`/api/instructors`)
+            const instructors = respInstructors.data
+            commit('SET_INTRUCTORS', instructors)
+
+
 
         },
 

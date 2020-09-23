@@ -64,17 +64,6 @@
 
     computed: {
 
-      // fields () {
-      //   if (!this.selectedResult) return []
-
-      //   return Object.keys(this.selectedResult).map(key => {
-
-      //     return {
-      //       key,
-      //       value: this.selectedResult[key] || 'n/a',
-      //     }
-      //   })
-      // },
 
       ...mapState(['results'])
 

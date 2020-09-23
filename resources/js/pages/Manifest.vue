@@ -2,6 +2,23 @@
   <v-container class="grey lighten-5">
 
     <v-row>
+      <v-dialog color="white" v-model="selectInstructors" @keydown.esc="selectInstructors = false" persistent max-width="600px">
+        <v-autocomplete
+        v-model="selectedInstructor"
+            :items="instructors"
+            hide-no-data
+            hide-selected
+            item-text="name"
+            item-value="id"
+            placeholder="Type instructors name"
+            return-object
+            color="white"
+        >
+        
+      </v-autocomplete>
+
+        
+      </v-dialog>
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                   <template v-slot:activator="{ on }">
                       <v-btn class="float-right" color="primary" dark v-on="on">Add Load</v-btn>
@@ -323,6 +340,7 @@ import { mapState } from 'vuex'
             return {
 
               dialog: false,
+              selectInstructors: false,
               //Form:
                 valid : true,
                 editedIndex: -1,
@@ -354,6 +372,7 @@ import { mapState } from 'vuex'
 
                 selectedJumps : [],
                 activeLoad : null, 
+                selectedInstructor : null,
 
                 status : [
                 { id : -1, text: "Cancelled DZ/Weather", color : "indigo darken-4"},
@@ -380,6 +399,7 @@ import { mapState } from 'vuex'
             ...mapState(['pilots']),
             ...mapState(['plains']),
             ...mapState(['flights']),
+            ...mapState(['instructors']),
 
 
             formTitle () {
@@ -395,15 +415,20 @@ import { mapState } from 'vuex'
             val || this.close()
             },
 
-          // selectedJumps(val) {
+          selectInstructors(val) {
 
-
-          // },
+            if(val) {
+              this.$store.dispatch('fetchInstructors')
+            }
+          },
 
           activeLoad(val) {
 
 
             if ( this.selectedJumps.length > 0 && val !== null) {
+
+
+              this.selectInstructors = true;
 
 
                 var ids = [];
