@@ -186,35 +186,45 @@ class JumpController extends Controller
         $jump = Jump::find($id);
 
 
-        //var_dump($request->all());
-//        dd($request->all());
-
         $customer = Customer::find($request->customer_id);
+        // $merch = $customer->merch->modelKeys();
 
+        //var_dump($customer->merch());
 
+       // $customer->merch()->sync($request->billItems);
+        //$customer->merch()->attach();
+
+        foreach ($customer->getFillable() as $field) {
+            
+            $jump->customer->$field = $request->$field;
+        }
 
         foreach ($jump->getFillable() as $field) {
 
-            //echo '"'. $field . '", ';
-            
-            var_dump($jump->customer->$field);
-            $jump->customer->$field = $request->$field;
+            $jump->$field = $request->$field;
 
+            // // var_dump($field);
+            // // var_dump($jump->$field);
+
+            // if( $field == "status" && $jump->$field == 1 ) {
+            //          $jump->status = 2; //checked-in
+            // }
+
+            if($field == "status"){ echo $field; var_dump($jump->$field);}
             
         }
-
-        // foreach ($jump->getFillable() as $field) {
-
-        //     //$request->$field
-
-        //     //$jump->$field = $request->$field;
             
-        // }
+var_dump("status",$jump->status);
+        if( $jump->status == 1) {
 
-        
-        
+            $jump->status = 2; //checked-in
+            $customer->merch()->attach($request->billItems);
 
-dd($jump);
+            var_dump("dentro status",$jump->status);
+        } else {
+            $customer->merch()->sync($request->billItems);
+        }
+        
         // $jump->instructor_id = $request->instructor_id;
         // $jump->agent_id = $request->agent_id;
         // $jump->flight_id = $request->flight_id;
@@ -247,22 +257,8 @@ dd($jump);
         // $jump->customer->countryCode = $request->countryCode;
         // $jump->customer->phoneNumber = $request->phoneNumber;
 
-        // $jump->push();
-
-        // if ( !empty($request->billItems) ) {
-
-        //     $customer = Customer::find($request->customer_id);
-            
-        //     $merch = Merch::find($request->billItems);
-        //     $customer->merch()->attach($merch);
-
-        // }
-
-
-        
-        // return $jump;
-
-        
+         $jump->push();
+         return $jump;
     }
 
     /**

@@ -2226,6 +2226,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3269,7 +3270,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           //Object.assign(this.jumps[this.editedIndex], this.editedItem)
           _this3.saved = true;
-          if (_this3.editedIndex) _this3.jumps.splice(_this3.editedIndex, 1);
+          _this3.formTitle === 'Check-in';
+
+          _this3.jumps.splice(_this3.editedIndex, 1);
         })["catch"](function (err) {
           console.log(err);
         });
@@ -3286,6 +3289,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       }
+
+      this.$store.dispatch('fetchResults');
     },
     removeBillItem: function removeBillItem(item) {
       var index = this.editedItem.billItems.indexOf(item.id);
@@ -42697,7 +42702,7 @@ var render = function() {
                                 "v-btn",
                                 {
                                   staticClass: "ma-2",
-                                  attrs: { small: "" },
+                                  attrs: { color: "primary" },
                                   on: {
                                     click: function($event) {
                                       return _vm.edit(_vm.selectedResult)
@@ -42735,7 +42740,11 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { disabled: !_vm.selectedResult, color: "grey" },
+                      attrs: {
+                        disabled: !_vm.selectedResult,
+                        color: "grey",
+                        small: ""
+                      },
                       on: { click: _vm.clear }
                     },
                     [

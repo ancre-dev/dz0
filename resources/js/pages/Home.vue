@@ -664,8 +664,6 @@ import Search from '../components/Search.vue'
 
             save() {
 
-
-
                   if( this.formTitle !=='New Jump' ) {
 
 
@@ -679,7 +677,7 @@ import Search from '../components/Search.vue'
                             //Object.assign(this.jumps[this.editedIndex], this.editedItem)
                         this.saved = true;
 
-                        if(this.editedIndex)
+                        this.formTitle ==='Check-in'
                         this.jumps.splice(this.editedIndex, 1)
 
                             
@@ -710,6 +708,8 @@ import Search from '../components/Search.vue'
                      })
                   
                 }
+
+                this.$store.dispatch('fetchResults')
 
             },
 

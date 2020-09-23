@@ -29,7 +29,7 @@
           <v-expand-transition>
           <v-card-text v-if="selectedResult" class="lighten-3">
                 
-                <v-btn small class="ma-2" @click="edit(selectedResult)">
+                <v-btn color="primary" class="ma-2" @click="edit(selectedResult)">
                        <v-icon left>mdi-pencil</v-icon> Edit
                      </v-btn><strong>{{selectedResult.code}}</strong> {{selectedResult.startTime}} {{selectedResult.fullName}}
           </v-card-text>
@@ -39,6 +39,7 @@
             :disabled="!selectedResult"
             color="grey"
             @click="clear"
+            small
           >
             Clear
             <v-icon right>mdi-close-circle</v-icon>
