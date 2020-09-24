@@ -1,24 +1,7 @@
 <template>
   <v-container class="grey lighten-5">
 
-    <v-row>
-      <v-dialog color="white" v-model="selectInstructors" @keydown.esc="selectInstructors = false" persistent max-width="600px">
-        <v-autocomplete
-        v-model="selectedInstructor"
-            :items="instructors"
-            hide-no-data
-            hide-selected
-            item-text="name"
-            item-value="id"
-            placeholder="Type instructors name"
-            return-object
-            color="white"
-        >
-        
-      </v-autocomplete>
-
-        
-      </v-dialog>
+    <v-row>      
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                   <template v-slot:activator="{ on }">
                       <v-btn class="float-right" color="primary" dark v-on="on">Add Load</v-btn>
@@ -110,6 +93,25 @@
     </v-row>
 
     <v-row>
+      <v-dialog color="white" v-model="selectInstructors" @keydown.esc="selectInstructors = false" persistent max-width="600px">
+        <v-card>
+          <v-autocomplete
+          v-model="selectedInstructor"
+              :items="instructors"
+              hide-no-data
+              hide-selected
+              item-text="name"
+              item-value="id"
+              placeholder="Type instructors name"
+              return-object
+              color="white"
+          >
+          
+                </v-autocomplete>
+        </v-card>
+
+        
+      </v-dialog>
       <v-col
         cols="6"
         md="3"
@@ -121,7 +123,7 @@
         >
          
         
-      <v-list-item-group v-model="selectedJumps" multiple>
+      <v-list-item-group v-model="selectedJumps">
           <template v-for="(item, i) in checkedin">
                 <v-list-item
                   
@@ -422,37 +424,46 @@ import { mapState } from 'vuex'
             }
           },
 
+          selectedJumps (val){
+
+            console.log(val);
+
+          },
+
           activeLoad(val) {
 
 
-            if ( this.selectedJumps.length > 0 && val !== null) {
+console.log(this.selectedJumps);
 
 
-              this.selectInstructors = true;
+
+            //if ( this.selectedJumps.length > 0 && val !== null) {
+              if ( typeof this.selectedJumps !== 'undefined' && val !== null) {
 
 
                 var ids = [];
 
-                for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+                //for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
 
 
-                      ids.push(this.checkedin[this.selectedJumps[i]].jumpId);
-                }
+                      ids.push(this.checkedin[this.selectedJumps]);
+                //}
 
 
 
               axios.post('/api/jumps/assign/' + this.flights[val].id, ids)
                     .then( response => {
 
-                      for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+                      // for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
 
-                            this.$store.dispatch('reloadManifest')
+                             this.$store.dispatch('reloadManifest')
 
-                            this.selectedJumps = []
+                            this.selectedJumps = null
 
                             this.activeLoad = null
+                            this.selectInstructors = true;
                             
-                      }
+                      // }
                         
                     })
                     .catch( err => {
@@ -475,9 +486,9 @@ import { mapState } from 'vuex'
           },
 
           sum (items, prop){
-                  return items.reduce( function(a, b){
-                      return a + b[prop];
-                  }, 0);
+
+              this.$root.sum(items, prop)
+
               },
 
 

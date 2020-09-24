@@ -13,14 +13,14 @@
             :items="results"
             :loading="isLoading"
             :search-input.sync="search"
-            color="white"
             hide-no-data
             hide-selected
             item-text="fullName"
             item-value="id"
-            placeholder="Start typing to Search"
+            placeholder="Start typing to Search or press ESC to close"
             prepend-icon="mdi-database-search"
             return-object
+            autofocus
           ></v-autocomplete>
         </v-card-text>
         <!-- <v-divider></v-divider> -->

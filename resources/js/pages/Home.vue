@@ -12,9 +12,8 @@
 
       <v-spacer></v-spacer>
 
-      <Search @edit-checkedIn="checkIn"/>
-
       <v-btn color="primary" dark @click.stop="dialog = true">Add Jump</v-btn>
+      <Search @edit-checkedIn="checkIn"/>
     </v-app-bar>
 
         <v-dialog v-model="dialog">
@@ -263,7 +262,7 @@
                                                  label="Tips"
                                     ></v-text-field>
                                     <v-text-field type="number" readonly
-                                    v-model="merch_price"
+                                    v-model="merch_total"
                                     label="Merch & Addons"
                                     :class="{ hidden : formTitle == 'New Jump' }"
                                     ></v-text-field>
@@ -407,37 +406,40 @@ import Search from '../components/Search.vue'
                     transport: '',
                     tips: 0,
                     // addon_id : null,
-                    merch_id : null,
+                    //merch_id : null,
                     notes : '',
                     code :''
 
                   },
 
 
-                  fullName: '',
+                  // fullName: '',
                     
-                    dateOfBirth:'',
-                    gender:'',
-                    weight: 0,
-                    height: 0,
-                    address1:'',
-                    city:'',
-                    postcode:'',
-                    phoneNumber:'',
-                    state:'',
-                    countryCode:'',
-                    emailAddress:'',
+                  //   dateOfBirth:'',
+                  //   gender:'',
+                  //   weight: 0,
+                  //   height: 0,
+                  //   address1:'',
+                  //   city:'',
+                  //   postcode:'',
+                  //   phoneNumber:'',
+                  //   state:'',
+                  //   countryCode:'',
+                  //   emailAddress:'',
                     
                      addon: null,
-                    merch_item: {
-                      id : 0,
-                      name : '',
-                      price: 0,
-                      m_l : '',
-                      colour : '',
-                      size : '',
+                    // merch_item: {
+                    //   id : 0,
+                    //   name : '',
+                    //   price: 0,
+                    //   m_l : '',
+                    //   colour : '',
+                    //   size : '',
 
-                    },
+                    // },
+
+                    //bill : null,
+                    selectedMerch :[],
                     
                     discount: 0,
                     // price: 0,
@@ -462,13 +464,14 @@ import Search from '../components/Search.vue'
                     v => !!v || 'Pleae enter a date and time of jump',
                     ],
                     // addon_price : 0,
-                    merch_price : 0,
+                    //merch_price : 0,
 
 
             }
         },
 
         mounted () {
+
             this.$store.dispatch('fetchData')
             
         },
@@ -563,27 +566,44 @@ import Search from '../components/Search.vue'
                 
             },
 
-            
+            merch_total (){
+
+              this.selectedMerch = []
+
+              if (this.editedItem.billItems && this.editedItem.billItems.length > 0) {
+
+                for (var i = this.editedItem.billItems.length - 1; i >= 0; i--) {
+
+                  const selMerchObject = this.merch.find(x => x.id === this.editedItem.billItems[i]);
+                  this.selectedMerch.push( selMerchObject )
+
+                } 
+
+                return this.$root.sum(this.selectedMerch,'price') 
+
+              } else {
+
+                  return 0;
+                
+            }
+
+            },
 
             total () {
 
                 var p = parseFloat(this.editedItem.price);
 
-                return (( p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips)  + this.merch_price ) - parseFloat(this.editedItem.discount)) || 0
+                return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) - (parseFloat(this.editedItem.discount)) || 0) || 0
             }
 
         },
 
         watch: {
+
           dialog (val) {
             val || this.close()
             },
-          
-
-          merch_item (val) {
-            this.merch_price = val.price;
-           this.editedItem.merch_id = val.id;
-          },
+  
 
           saved (val) {
 
@@ -636,6 +656,7 @@ import Search from '../components/Search.vue'
             },
 
             checkIn(item) { 
+
 
                 this.editedIndex = this.jumps.indexOf(item);
                 this.editedItem = Object.assign({}, item)

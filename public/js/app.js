@@ -3030,7 +3030,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3099,31 +3098,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         transport: '',
         tips: 0,
         // addon_id : null,
-        merch_id: null,
+        //merch_id : null,
         notes: '',
         code: ''
       },
-      fullName: '',
-      dateOfBirth: '',
-      gender: '',
-      weight: 0,
-      height: 0,
-      address1: '',
-      city: '',
-      postcode: '',
-      phoneNumber: '',
-      state: '',
-      countryCode: '',
-      emailAddress: '',
+      // fullName: '',
+      //   dateOfBirth:'',
+      //   gender:'',
+      //   weight: 0,
+      //   height: 0,
+      //   address1:'',
+      //   city:'',
+      //   postcode:'',
+      //   phoneNumber:'',
+      //   state:'',
+      //   countryCode:'',
+      //   emailAddress:'',
       addon: null,
-      merch_item: {
-        id: 0,
-        name: '',
-        price: 0,
-        m_l: '',
-        colour: '',
-        size: ''
-      },
+      // merch_item: {
+      //   id : 0,
+      //   name : '',
+      //   price: 0,
+      //   m_l : '',
+      //   colour : '',
+      //   size : '',
+      // },
+      //bill : null,
+      selectedMerch: [],
       discount: 0,
       // price: 0,
       paymentMethod: '',
@@ -3143,9 +3144,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }],
       startTimeRules: [function (v) {
         return !!v || 'Pleae enter a date and time of jump';
-      }],
-      // addon_price : 0,
-      merch_price: 0
+      }] // addon_price : 0,
+      //merch_price : 0,
+
     };
   },
   mounted: function mounted() {
@@ -3202,18 +3203,32 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var w = parseFloat(this.editedItem.weight);
       if (w >= 210 && w <= 230) return 35;else if (w > 230) return 60;else return 0;
     },
+    merch_total: function merch_total() {
+      var _this = this;
+
+      this.selectedMerch = [];
+
+      if (this.editedItem.billItems && this.editedItem.billItems.length > 0) {
+        for (var i = this.editedItem.billItems.length - 1; i >= 0; i--) {
+          var selMerchObject = this.merch.find(function (x) {
+            return x.id === _this.editedItem.billItems[i];
+          });
+          this.selectedMerch.push(selMerchObject);
+        }
+
+        return this.$root.sum(this.selectedMerch, 'price');
+      } else {
+        return 0;
+      }
+    },
     total: function total() {
       var p = parseFloat(this.editedItem.price);
-      return p + parseFloat(this.overweight) + parseFloat(this.editedItem.tips) + this.merch_price - parseFloat(this.editedItem.discount) || 0;
+      return p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0) + this.merch_total - parseFloat(this.editedItem.discount) || 0 || 0;
     }
   }),
   watch: {
     dialog: function dialog(val) {
       val || this.close();
-    },
-    merch_item: function merch_item(val) {
-      this.merch_price = val.price;
-      this.editedItem.merch_id = val.id;
     },
     saved: function saved(val) {
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
@@ -3230,11 +3245,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: {
     cancelJump: function cancelJump(item) {
-      var _this = this;
+      var _this2 = this;
 
       var index = this.jumps.indexOf(item);
       confirm('Are you sure you want to cancel this jump?') && axios.put('/api/jumps/cancel/' + item.id).then(function (response) {
-        _this.jumps.splice(index, 1);
+        _this2.jumps.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -3248,17 +3263,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.dialog = true;
     },
     close: function close() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this2.editedItem = Object.assign({}, _this2.defaultItem);
-        _this2.editedIndex = -1;
-        _this2.saved = false;
+        _this3.editedItem = Object.assign({}, _this3.defaultItem);
+        _this3.editedIndex = -1;
+        _this3.saved = false;
       });
     },
     save: function save() {
-      var _this3 = this;
+      var _this4 = this;
 
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
@@ -3266,10 +3281,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.price = this.price;
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           //Object.assign(this.jumps[this.editedIndex], this.editedItem)
-          _this3.saved = true;
-          _this3.formTitle === 'Check-in';
+          _this4.saved = true;
+          _this4.formTitle === 'Check-in';
 
-          _this3.jumps.splice(_this3.editedIndex, 1);
+          _this4.jumps.splice(_this4.editedIndex, 1);
         })["catch"](function (err) {
           console.log(err);
         });
@@ -3277,11 +3292,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          _this3.editedItem.customer_id = response.data.customer_id;
+          _this4.editedItem.customer_id = response.data.customer_id;
 
-          _this3.jumps.push(_this3.editedItem);
+          _this4.jumps.push(_this4.editedItem);
 
-          _this3.saved = true;
+          _this4.saved = true;
         })["catch"](function (err) {
           console.log(err);
         });
@@ -3781,6 +3796,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3863,24 +3880,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.$store.dispatch('fetchInstructors');
       }
     },
+    selectedJumps: function selectedJumps(val) {
+      console.log(val);
+    },
     activeLoad: function activeLoad(val) {
       var _this = this;
 
-      if (this.selectedJumps.length > 0 && val !== null) {
-        this.selectInstructors = true;
-        var ids = [];
+      console.log(this.selectedJumps); //if ( this.selectedJumps.length > 0 && val !== null) {
 
-        for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
-          ids.push(this.checkedin[this.selectedJumps[i]].jumpId);
-        }
+      if (typeof this.selectedJumps !== 'undefined' && val !== null) {
+        var ids = []; //for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+
+        ids.push(this.checkedin[this.selectedJumps]); //}
 
         axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {
-          for (var i = _this.selectedJumps.length - 1; i >= 0; i--) {
-            _this.$store.dispatch('reloadManifest');
+          // for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+          _this.$store.dispatch('reloadManifest');
 
-            _this.selectedJumps = [];
-            _this.activeLoad = null;
-          }
+          _this.selectedJumps = null;
+          _this.activeLoad = null;
+          _this.selectInstructors = true; // }
         })["catch"](function (err) {
           console.log(err);
         });
@@ -3895,9 +3914,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.status[index];
     },
     sum: function sum(items, prop) {
-      return items.reduce(function (a, b) {
-        return a + b[prop];
-      }, 0);
+      this.$root.sum(items, prop);
     },
     edit: function edit(item) {
       this.editedIndex = this.flights.indexOf(item);
@@ -42677,14 +42694,15 @@ var render = function() {
                       items: _vm.results,
                       loading: _vm.isLoading,
                       "search-input": _vm.search,
-                      color: "white",
                       "hide-no-data": "",
                       "hide-selected": "",
                       "item-text": "fullName",
                       "item-value": "id",
-                      placeholder: "Start typing to Search",
+                      placeholder:
+                        "Start typing to Search or press ESC to close",
                       "prepend-icon": "mdi-database-search",
-                      "return-object": ""
+                      "return-object": "",
+                      autofocus: ""
                     },
                     on: {
                       "update:searchInput": function($event) {
@@ -43357,8 +43375,6 @@ var render = function() {
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
-          _c("Search", { on: { "edit-checkedIn": _vm.checkIn } }),
-          _vm._v(" "),
           _c(
             "v-btn",
             {
@@ -43371,7 +43387,9 @@ var render = function() {
               }
             },
             [_vm._v("Add Jump")]
-          )
+          ),
+          _vm._v(" "),
+          _c("Search", { on: { "edit-checkedIn": _vm.checkIn } })
         ],
         1
       ),
@@ -44153,11 +44171,11 @@ var render = function() {
                                           label: "Merch & Addons"
                                         },
                                         model: {
-                                          value: _vm.merch_price,
+                                          value: _vm.merch_total,
                                           callback: function($$v) {
-                                            _vm.merch_price = $$v
+                                            _vm.merch_total = $$v
                                           },
-                                          expression: "merch_price"
+                                          expression: "merch_total"
                                         }
                                       }),
                                       _vm._v(" "),
@@ -44623,56 +44641,6 @@ var render = function() {
           _c(
             "v-dialog",
             {
-              attrs: { color: "white", persistent: "", "max-width": "600px" },
-              on: {
-                keydown: function($event) {
-                  if (
-                    !$event.type.indexOf("key") &&
-                    _vm._k($event.keyCode, "esc", 27, $event.key, [
-                      "Esc",
-                      "Escape"
-                    ])
-                  ) {
-                    return null
-                  }
-                  _vm.selectInstructors = false
-                }
-              },
-              model: {
-                value: _vm.selectInstructors,
-                callback: function($$v) {
-                  _vm.selectInstructors = $$v
-                },
-                expression: "selectInstructors"
-              }
-            },
-            [
-              _c("v-autocomplete", {
-                attrs: {
-                  items: _vm.instructors,
-                  "hide-no-data": "",
-                  "hide-selected": "",
-                  "item-text": "name",
-                  "item-value": "id",
-                  placeholder: "Type instructors name",
-                  "return-object": "",
-                  color: "white"
-                },
-                model: {
-                  value: _vm.selectedInstructor,
-                  callback: function($$v) {
-                    _vm.selectedInstructor = $$v
-                  },
-                  expression: "selectedInstructor"
-                }
-              })
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-dialog",
-            {
               attrs: { persistent: "", "max-width": "600px" },
               on: {
                 keydown: function($event) {
@@ -44987,6 +44955,62 @@ var render = function() {
         "v-row",
         [
           _c(
+            "v-dialog",
+            {
+              attrs: { color: "white", persistent: "", "max-width": "600px" },
+              on: {
+                keydown: function($event) {
+                  if (
+                    !$event.type.indexOf("key") &&
+                    _vm._k($event.keyCode, "esc", 27, $event.key, [
+                      "Esc",
+                      "Escape"
+                    ])
+                  ) {
+                    return null
+                  }
+                  _vm.selectInstructors = false
+                }
+              },
+              model: {
+                value: _vm.selectInstructors,
+                callback: function($$v) {
+                  _vm.selectInstructors = $$v
+                },
+                expression: "selectInstructors"
+              }
+            },
+            [
+              _c(
+                "v-card",
+                [
+                  _c("v-autocomplete", {
+                    attrs: {
+                      items: _vm.instructors,
+                      "hide-no-data": "",
+                      "hide-selected": "",
+                      "item-text": "name",
+                      "item-value": "id",
+                      placeholder: "Type instructors name",
+                      "return-object": "",
+                      color: "white"
+                    },
+                    model: {
+                      value: _vm.selectedInstructor,
+                      callback: function($$v) {
+                        _vm.selectedInstructor = $$v
+                      },
+                      expression: "selectedInstructor"
+                    }
+                  })
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
             "v-col",
             { attrs: { cols: "6", md: "3" } },
             [
@@ -45000,7 +45024,6 @@ var render = function() {
                   _c(
                     "v-list-item-group",
                     {
-                      attrs: { multiple: "" },
                       model: {
                         value: _vm.selectedJumps,
                         callback: function($$v) {
@@ -107200,7 +107223,14 @@ var app = new vue__WEBPACK_IMPORTED_MODULE_0___default.a({
     App: _components_App__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   router: _router__WEBPACK_IMPORTED_MODULE_1__["default"],
-  store: _store__WEBPACK_IMPORTED_MODULE_2__["default"]
+  store: _store__WEBPACK_IMPORTED_MODULE_2__["default"],
+  methods: {
+    sum: function sum(items, prop) {
+      return items.reduce(function (a, b) {
+        return a + b[prop];
+      }, 0);
+    }
+  }
 });
 
 /***/ }),

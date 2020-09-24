@@ -101,9 +101,6 @@ export default new Vuex.Store({
             const respInstructors = await axios.get(`/api/instructors`)
             const instructors = respInstructors.data
             commit('SET_INTRUCTORS', instructors)
-
-
-
         },
 
         async fetchAddons ({commit}) {

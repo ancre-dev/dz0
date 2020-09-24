@@ -18,5 +18,12 @@ const app = new Vue({
         App
     },
     router,
-    store
+    store,
+    methods : {
+                  sum (items, prop){
+                  return items.reduce( function(a, b){
+                      return a + b[prop];
+                  }, 0);
+              },
+    }
 });
