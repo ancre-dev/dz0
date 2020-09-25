@@ -86,7 +86,7 @@
                       <v-card-actions>
                           <v-spacer></v-spacer>
                           <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                          <v-btn color="blue"  @click="save" :disabled="!valid">Save</v-btn>
+                          <v-btn color="blue darken-1" type="smallmit" @click="save" :disabled="!valid">Save</v-btn>
                       </v-card-actions>
                   </v-card>
               </v-dialog>
@@ -108,11 +108,6 @@
           >
           
                 </v-autocomplete>
-                <v-card-actions>
-                          <v-spacer></v-spacer>
-                          <v-btn @click="selectInstructors = false">Cancel</v-btn>
-                          <v-btn color="blue darken-1"  @click="add_jump" :disabled="!valid">Confirm</v-btn>
-                      </v-card-actions>
         </v-card>
 
         
@@ -139,7 +134,7 @@
                   <div>
                     <em>{{item.code}}</em>
                     <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
-<!--                     <span class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small></span> -->
+                    <span class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small></span>
                   </div>
           </v-list-item>
           </template>
@@ -171,12 +166,6 @@
               >
 
               <v-item v-slot:default="{ active, toggle }">
-                <!-- <v-card :color="active ? 'deep-purple lighten-4' : ''"
-                  class="pa-2"
-                  
-                  tile
-                   @click="toggle"
-                > -->
                 <v-card :color="active ? 'deep-purple lighten-4' : ''"
                   class="pa-2"
                   
@@ -437,21 +426,50 @@ import { mapState } from 'vuex'
 
           selectedJumps (val){
 
-            //console.log(val);
+            console.log(val);
 
           },
 
           activeLoad(val) {
 
-//console.log(this.selectedJumps);
 
+console.log(this.selectedJumps);
+
+
+
+            //if ( this.selectedJumps.length > 0 && val !== null) {
               if ( typeof this.selectedJumps !== 'undefined' && val !== null) {
 
-                this.selectInstructors = true;
+
+                var ids = [];
+
+                //for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
 
 
-                
-              }
+                      ids.push(this.checkedin[this.selectedJumps]);
+                //}
+
+
+
+              axios.post('/api/jumps/assign/' + this.flights[val].id, ids)
+                    .then( response => {
+
+                      // for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+
+                             this.$store.dispatch('reloadManifest')
+
+                            this.selectedJumps = null
+
+                            this.activeLoad = null
+                            this.selectInstructors = true;
+                            
+                      // }
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+            }
             
           }
 
@@ -459,7 +477,6 @@ import { mapState } from 'vuex'
         },
 
         methods: {
-
 
           getStatus(val) {
 
@@ -469,10 +486,10 @@ import { mapState } from 'vuex'
           },
 
           sum (items, prop){
-                return items.reduce( function(a, b){
-                    return a + b[prop];
-            }, 0);
-          },
+
+              this.$root.sum(items, prop)
+
+              },
 
 
           edit(item) {
@@ -533,29 +550,7 @@ import { mapState } from 'vuex'
                 })
               },
 
-          add_jump() {
 
-
-            var ids = [];
-                ids.push(this.checkedin[this.selectedJumps]);
-
-                axios.post('/api/jumps/assign/' + this.flights[val].id, ids)
-                      .then( response => {
-
-                               this.$store.dispatch('reloadManifest')
-
-                              this.selectedJumps = null
-
-                              this.activeLoad = null
-                              
-                              
-                          
-                      })
-                      .catch( err => {
-                          console.log( err )
-                      })
-
-          },
 
 
               remove_jump(flightId, jumpId, activeLoad) {
@@ -569,10 +564,11 @@ import { mapState } from 'vuex'
 
                               const index = this.checkedin.map(function (jump) { return jump.jumpId; }).indexOf(jumpId)
 
-                              //this.selectedJumps.push(index);
-                              this.selectedJumps = index;
+                              this.selectedJumps.push(index);
                               });
                             
+
+                      
                         
                     })
                     .catch( err => {

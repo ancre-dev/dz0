@@ -186,6 +186,7 @@
               item-value="id"
               :class="{ hidden : formTitle == 'New Jump' }"
               multiple
+              hide-selected
             >
               <template v-slot:selection="data">
                 <template v-if="data.item.category === 'addons'">
@@ -579,7 +580,7 @@ import Search from '../components/Search.vue'
 
                 } 
 
-                return this.$root.sum(this.selectedMerch,'price') 
+                return this.selectedMerch.length > 0 ? this.$root.sum(this.selectedMerch,'price') : 0 
 
               } else {
 
