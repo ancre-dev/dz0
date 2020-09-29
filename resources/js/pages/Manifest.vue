@@ -93,18 +93,18 @@
     </v-row>
 
     <v-row>
-      <v-dialog color="white" v-model="selectInstructors" @keydown.esc="selectInstructors = false" persistent max-width="600px">
+      <v-dialog color="white" v-model="selectInstructorBox" @keydown.esc="selectInstructorBox = false" persistent max-width="600px">
         <v-card>
           <v-autocomplete
           v-model="selectedInstructor"
               :items="instructors"
-              hide-no-data
-              hide-selected
               item-text="name"
               item-value="id"
               placeholder="Type instructors name"
               return-object
               color="white"
+              hide-selected
+              hide-no-data
           >
           
                 </v-autocomplete>
@@ -241,7 +241,6 @@
                   <v-row>
                     <v-col>
 
-
                       <p><strong>Notes:</strong> {{flight.notes}}</p>
                     </v-col>
                   </v-row>
@@ -342,7 +341,7 @@ import { mapState } from 'vuex'
             return {
 
               dialog: false,
-              selectInstructors: false,
+              selectInstructorBox: false,
               //Form:
                 valid : true,
                 editedIndex: -1,
@@ -404,9 +403,14 @@ import { mapState } from 'vuex'
             ...mapState(['instructors']),
 
 
-            formTitle () {
-                return this.editedIndex === -1 ? 'New Merch' : 'Edit Merch Item'
-            },
+            filteredInstructors() {
+              return this.instructors.filter((el) => { return !this.selectedInstructor.includes(el.id) })
+            }
+
+
+            // formTitle () {
+            //     return this.editedIndex === -1 ? 'New Load' : 'Edit Load'
+            // },
 
            
         },
@@ -417,41 +421,43 @@ import { mapState } from 'vuex'
             val || this.close()
             },
 
-          selectInstructors(val) {
+          selectInstructorBox(val) {
 
-            if(val) {
-              this.$store.dispatch('fetchInstructors')
-            }
+
+            console.log(this.filteredInstructors);
+
+            // if(val) {
+            //   this.$store.dispatch('fetchInstructors')
+            // }
           },
 
-          selectedJumps (val){
 
-            console.log(val);
+          // selectedInstructor(val) { autocomplete model
 
-          },
+          //   console.log("selectedInstructor", val);
+
+          // },
+
 
           activeLoad(val) {
-
-
-console.log(this.selectedJumps);
-
-
 
             //if ( this.selectedJumps.length > 0 && val !== null) {
               if ( typeof this.selectedJumps !== 'undefined' && val !== null) {
 
 
-                var ids = [];
 
-                //for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+                   var assignedJumps = this.flights[val].assigned_jumps;
 
-
-                      ids.push(this.checkedin[this.selectedJumps]);
-                //}
-
+                  //if (assignedJumps.length > 0 )
+                      var jumpIds = [];
+                      jumpIds.push(this.checkedin[this.selectedJumps]);
 
 
-              axios.post('/api/jumps/assign/' + this.flights[val].id, ids)
+
+
+
+
+              axios.post('/api/jumps/assign/' + this.flights[val].id, jumpIds)
                     .then( response => {
 
                       // for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
@@ -461,7 +467,11 @@ console.log(this.selectedJumps);
                             this.selectedJumps = null
 
                             this.activeLoad = null
-                            this.selectInstructors = true;
+
+                            
+                           this.selectInstructorBox = true;
+
+                            
                             
                       // }
                         
@@ -478,7 +488,7 @@ console.log(this.selectedJumps);
 
         methods: {
 
-          getStatus(val) {
+          getStatus(val) {//para poner el color
 
             const index = this.status.map(function (s) { return s.id; }).indexOf(val);
             return this.status[index]
@@ -487,9 +497,20 @@ console.log(this.selectedJumps);
 
           sum (items, prop){
 
-              this.$root.sum(items, prop)
+                return items.reduce( function(a, b){
+                      return a + b[prop];
+                  }, 0);
 
               },
+
+          getflightInstructors(jumps){
+
+            return jumps.reduce( function(a, b){
+                      return a.instructorId + "," + b.instructorId;
+                  });
+
+
+          },
 
 
           edit(item) {
@@ -498,7 +519,7 @@ console.log(this.selectedJumps);
                 this.editedItem = Object.assign({}, item)
 
                 this.dialog = true
-
+          this.selectInstructorBox = false
           },
 
 
@@ -564,7 +585,7 @@ console.log(this.selectedJumps);
 
                               const index = this.checkedin.map(function (jump) { return jump.jumpId; }).indexOf(jumpId)
 
-                              this.selectedJumps.push(index);
+                              this.selectedJumps = index;
                               });
                             
 
