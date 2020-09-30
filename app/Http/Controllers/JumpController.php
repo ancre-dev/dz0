@@ -210,12 +210,7 @@ class JumpController extends Controller
 
 
         $customer = Customer::find($request->customer_id);
-        // $merch = $customer->merch->modelKeys();
-
-        //var_dump($customer->merch());
-
-       // $customer->merch()->sync($request->billItems);
-        //$customer->merch()->attach();
+        
 
         foreach ($customer->getFillable() as $field) {
             
@@ -226,12 +221,7 @@ class JumpController extends Controller
 
             $jump->$field = $request->$field;
 
-            // // var_dump($field);
-            // // var_dump($jump->$field);
-
-            // if( $field == "status" && $jump->$field == 1 ) {
-            //          $jump->status = 2; //checked-in
-            // }
+            
 
             if($field == "status"){ echo $field; var_dump($jump->$field);}
             
@@ -248,38 +238,6 @@ class JumpController extends Controller
             $customer->merch()->sync($request->billItems);
         }
         
-        // $jump->instructor_id = $request->instructor_id;
-        // $jump->agent_id = $request->agent_id;
-        // $jump->flight_id = $request->flight_id;
-
-        // if( $jump->status == 1) {
-        //     $jump->status = 2; //checked-in
-        // }
-        
-        // $jump->overweight = $request->overweight;
-        // $jump->discount = $request->discount;
-        // $jump->price = $request->price;
-        // $jump->tips = $request->tips;
-        // $jump->paymentMethod = $request->paymentMethod;
-        // $jump->transport = $request->transport;
-        // $jump->notes = $request->notes;
-        // $jump->code = $request->code;
-        // $jump->startTime = $request->startTime;
-
-        // $jump->customer->fullName = $request->fullName;
-        // $jump->customer->emailAddress = $request->emailAddress;
-        // $jump->customer->weight = $request->weight;
-        // $jump->customer->height = $request->height;
-        // $jump->customer->IDnumber = $request->IDnumber;
-        // $jump->customer->dateOfBirth = $request->dateOfBirth;
-        // $jump->customer->gender = $request->gender;
-        // $jump->customer->address1 = $request->address1;
-        // $jump->customer->city = $request->city;
-        // $jump->customer->state = $request->state;
-        // $jump->customer->postcode = $request->postcode;
-        // $jump->customer->countryCode = $request->countryCode;
-        // $jump->customer->phoneNumber = $request->phoneNumber;
-
          $jump->push();
          return $jump;
     }

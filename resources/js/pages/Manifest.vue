@@ -495,10 +495,6 @@ import { mapState } from 'vuex'
 
                   this.jump = this.checkedin[this.selectedJumps]
 
-
-                  console.log();
-                  
-
                   var assignedJumps =  this.flights[val].assigned_jumps
 
 

@@ -3924,7 +3924,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     activeLoad: function activeLoad(val) {
       if (typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null && val !== null && typeof val !== 'undefined') {
         this.jump = this.checkedin[this.selectedJumps];
-        console.log();
         var assignedJumps = this.flights[val].assigned_jumps;
 
         if (this.jump.instructorName === null) {
