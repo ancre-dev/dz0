@@ -97,7 +97,7 @@
         <v-card>
           <v-form @submit.prevent="assignInstructor">
             <div>
-                      <em>{{jump.code}}</em>
+                      <strong>{{jump.code}}</strong>
                       <span> {{jump.fullName }} <small>({{jump.customerW}})</small></span>
                     </div>
             
@@ -119,13 +119,13 @@
           </v-form>
 
         </v-card>
-
-        
       </v-dialog>
       <v-col
         cols="6"
         md="3"
       >
+
+
         <v-card
           class="pa-2 selectedJumps"
           outlined
@@ -152,6 +152,24 @@
 
 
         </v-card>
+
+              <v-snackbar
+                v-model="snackbar"
+              >
+                {{ jump.instructorName }} is already in that Load
+
+                <template v-slot:action="{ attrs }">
+                  <v-btn
+                    color="orange"
+                    text
+                    v-bind="attrs"
+                    @click="snackbar = false"
+                  >
+                    Close
+                  </v-btn>
+                </template>
+              </v-snackbar>
+
       </v-col>
       <v-col
         cols="12"
@@ -396,6 +414,8 @@ import { mapState } from 'vuex'
                   flightId : null
                 },
 
+                snackbar : false,
+
                 status : [
                 { id : -1, text: "Cancelled DZ/Weather", color : "indigo darken-4"},
                 { id : 0, text: "Cancelled Airport", color : "indigo darken-4" },
@@ -445,24 +465,20 @@ import { mapState } from 'vuex'
             },
 
 
-            // selectedJumps (val) {
-
-            //   if (val !== null) this.jump = this.checkedin[val]
-            // },
-
-
           activeLoad(val) {
 
-              if ( typeof this.selectedJumps !== 'undefined' && val !== null) {
+              if ( typeof this.selectedJumps !== 'undefined' && val !== null && typeof val !== 'undefined') {
 
                   this.jump = this.checkedin[this.selectedJumps]
-                  this.jump.flightId = this.flights[val].id
+                  
+
+                  var assignedJumps =  this.flights[val].assigned_jumps
+
 
                   if (this.jump.instructorName === null) {
-              
-                      this.selectInstructorBox = true
 
-                       var assignedJumps = this.flights[val].assigned_jumps;
+                      this.jump.flightId =  this.flights[val].id 
+                      this.selectInstructorBox = true
 
                       if (assignedJumps.length > 0 ) {
                         this.flightInstructorsIDs = []
@@ -472,8 +488,20 @@ import { mapState } from 'vuex'
 
                     } else {
 
+                      //If the Instructor is Already on the Load..
+                      if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
 
-                      this.assignJumps(this.flights[val].id)
+                          this.snackbar = true;
+
+                      } else {
+
+
+                        this.assignJumps(this.flights[val].id)
+
+                      }
+
+
+                      
                       
                     }
 

@@ -3787,6 +3787,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3825,7 +3843,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       instructorW: '',
       selectedInstructor: null,
       flightId: null
-    }), _defineProperty(_ref, "status", [{
+    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "status", [{
       id: -1,
       text: "Cancelled DZ/Weather",
       color: "indigo darken-4"
@@ -3881,24 +3899,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     dialog: function dialog(val) {
       val || this.close();
     },
-    // selectedJumps (val) {
-    //   if (val !== null) this.jump = this.checkedin[val]
-    // },
     activeLoad: function activeLoad(val) {
-      if (typeof this.selectedJumps !== 'undefined' && val !== null) {
+      if (typeof this.selectedJumps !== 'undefined' && val !== null && typeof val !== 'undefined') {
         this.jump = this.checkedin[this.selectedJumps];
-        this.jump.flightId = this.flights[val].id;
+        var assignedJumps = this.flights[val].assigned_jumps;
 
         if (this.jump.instructorName === null) {
+          this.jump.flightId = this.flights[val].id;
           this.selectInstructorBox = true;
-          var assignedJumps = this.flights[val].assigned_jumps;
 
           if (assignedJumps.length > 0) {
             this.flightInstructorsIDs = [];
             this.flightInstructorsIDs = this.getflightInstructors(assignedJumps);
           }
         } else {
-          this.assignJumps(this.flights[val].id);
+          //If the Instructor is Already on the Load..
+          if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
+            this.snackbar = true;
+          } else {
+            this.assignJumps(this.flights[val].id);
+          }
         }
       }
     }
@@ -45043,7 +45063,7 @@ var render = function() {
                     },
                     [
                       _c("div", [
-                        _c("em", [_vm._v(_vm._s(_vm.jump.code))]),
+                        _c("strong", [_vm._v(_vm._s(_vm.jump.code))]),
                         _vm._v(" "),
                         _c("span", [
                           _vm._v(" " + _vm._s(_vm.jump.fullName) + " "),
@@ -45180,6 +45200,57 @@ var render = function() {
                   )
                 ],
                 1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-snackbar",
+                {
+                  scopedSlots: _vm._u([
+                    {
+                      key: "action",
+                      fn: function(ref) {
+                        var attrs = ref.attrs
+                        return [
+                          _c(
+                            "v-btn",
+                            _vm._b(
+                              {
+                                attrs: { color: "orange", text: "" },
+                                on: {
+                                  click: function($event) {
+                                    _vm.snackbar = false
+                                  }
+                                }
+                              },
+                              "v-btn",
+                              attrs,
+                              false
+                            ),
+                            [
+                              _vm._v(
+                                "\n                  Close\n                "
+                              )
+                            ]
+                          )
+                        ]
+                      }
+                    }
+                  ]),
+                  model: {
+                    value: _vm.snackbar,
+                    callback: function($$v) {
+                      _vm.snackbar = $$v
+                    },
+                    expression: "snackbar"
+                  }
+                },
+                [
+                  _vm._v(
+                    "\n              " +
+                      _vm._s(_vm.jump.instructorName) +
+                      " is already in that Load\n\n              "
+                  )
+                ]
               )
             ],
             1
