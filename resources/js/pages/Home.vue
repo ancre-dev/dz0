@@ -106,7 +106,7 @@
                               <v-text-field
                                 v-model="editedItem.countryCode"
                                 label="Country"
-                                required
+                                :rules="countryCodeRules"
                               ></v-text-field>
 
                                 <v-text-field
@@ -407,44 +407,17 @@ import Search from '../components/Search.vue'
                     paymentMethod: '',
                     transport: '',
                     tips: 0,
-                    // addon_id : null,
-                    //merch_id : null,
                     notes : '',
                     code :''
 
                   },
-
-
-                  // fullName: '',
-                    
-                  //   dateOfBirth:'',
-                  //   gender:'',
-                  //   weight: 0,
-                  //   height: 0,
-                  //   address1:'',
-                  //   city:'',
-                  //   postcode:'',
-                  //   phoneNumber:'',
-                  //   state:'',
-                  //   countryCode:'',
-                  //   emailAddress:'',
                     
                      addon: null,
-                    // merch_item: {
-                    //   id : 0,
-                    //   name : '',
-                    //   price: 0,
-                    //   m_l : '',
-                    //   colour : '',
-                    //   size : '',
-
-                    // },
-
-                    //bill : null,
+                    
                     selectedMerch :[],
                     
                     discount: 0,
-                    // price: 0,
+
                     paymentMethod: '',
                     transport: '',
                     tips: 0,
@@ -465,8 +438,11 @@ import Search from '../components/Search.vue'
 
                     v => !!v || 'Pleae enter a date and time of jump',
                     ],
-                    // addon_price : 0,
-                    //merch_price : 0,
+
+                    countryCodeRules : [
+                    v => !!v || 'Pleae select a Country Code',
+                    ]
+                    
 
 
             }
@@ -574,10 +550,16 @@ import Search from '../components/Search.vue'
 
               if (this.editedItem.billItems && this.editedItem.billItems.length > 0) {
 
+
                 for (var i = this.editedItem.billItems.length - 1; i >= 0; i--) {
 
-                  const selMerchObject = this.merch.find(x => x.id === this.editedItem.billItems[i]);
-                  this.selectedMerch.push( selMerchObject )
+
+
+
+                  const selMerchObject = this.merch.find(x => x.id === this.editedItem.billItems[i])
+
+                  if (typeof selMerchObject !== 'undefined')
+                    this.selectedMerch.push( selMerchObject )
 
                 } 
 

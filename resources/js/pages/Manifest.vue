@@ -86,7 +86,7 @@
                       <v-card-actions>
                           <v-spacer></v-spacer>
                           <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                          <v-btn color="blue darken-1" type="smallmit" @click="save" :disabled="!valid">Save</v-btn>
+                          <v-btn color="blue darken-1" type="Submit" @click="save" :disabled="!valid">Save</v-btn>
                       </v-card-actions>
                   </v-card>
               </v-dialog>
@@ -383,7 +383,6 @@ import { mapState } from 'vuex'
 
                 selectedJumps : [],
                 activeLoad : null, 
-                //selectedInstructor : null,
                 flightInstructorsIDs : [],
 
                 jump : {

@@ -3100,36 +3100,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         paymentMethod: '',
         transport: '',
         tips: 0,
-        // addon_id : null,
-        //merch_id : null,
         notes: '',
         code: ''
       },
-      // fullName: '',
-      //   dateOfBirth:'',
-      //   gender:'',
-      //   weight: 0,
-      //   height: 0,
-      //   address1:'',
-      //   city:'',
-      //   postcode:'',
-      //   phoneNumber:'',
-      //   state:'',
-      //   countryCode:'',
-      //   emailAddress:'',
       addon: null,
-      // merch_item: {
-      //   id : 0,
-      //   name : '',
-      //   price: 0,
-      //   m_l : '',
-      //   colour : '',
-      //   size : '',
-      // },
-      //bill : null,
       selectedMerch: [],
       discount: 0,
-      // price: 0,
       paymentMethod: '',
       transport: '',
       tips: 0,
@@ -3147,9 +3123,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }],
       startTimeRules: [function (v) {
         return !!v || 'Pleae enter a date and time of jump';
-      }] // addon_price : 0,
-      //merch_price : 0,
-
+      }],
+      countryCodeRules: [function (v) {
+        return !!v || 'Pleae select a Country Code';
+      }]
     };
   },
   mounted: function mounted() {
@@ -3216,7 +3193,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           var selMerchObject = this.merch.find(function (x) {
             return x.id === _this.editedItem.billItems[i];
           });
-          this.selectedMerch.push(selMerchObject);
+          if (typeof selMerchObject !== 'undefined') this.selectedMerch.push(selMerchObject);
         }
 
         return this.selectedMerch.length > 0 ? this.$root.sum(this.selectedMerch, 'price') : 0;
@@ -43752,7 +43729,7 @@ var render = function() {
                                       _c("v-text-field", {
                                         attrs: {
                                           label: "Country",
-                                          required: ""
+                                          rules: _vm.countryCodeRules
                                         },
                                         model: {
                                           value: _vm.editedItem.countryCode,
@@ -45001,7 +44978,7 @@ var render = function() {
                         {
                           attrs: {
                             color: "blue darken-1",
-                            type: "smallmit",
+                            type: "Submit",
                             disabled: !_vm.valid
                           },
                           on: { click: _vm.save }
