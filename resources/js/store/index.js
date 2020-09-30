@@ -145,6 +145,16 @@ export default new Vuex.Store({
 
         },
 
+
+        async reloadCheckedIn ({ commit }) {
+
+            const rcheckedIn = await axios.get(`/api/jumps/checked-in`)
+            const checkedin = rcheckedIn.data
+            commit('SET_CHECKEDIN', checkedin)
+
+        },
+
+
         async reloadFlights ({ commit }) {
 
             const rflights = await axios.get(`/api/flights`)

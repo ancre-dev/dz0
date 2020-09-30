@@ -3031,8 +3031,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3805,6 +3803,30 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3900,8 +3922,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       val || this.close();
     },
     activeLoad: function activeLoad(val) {
-      if (typeof this.selectedJumps !== 'undefined' && val !== null && typeof val !== 'undefined') {
+      if (typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null && val !== null && typeof val !== 'undefined') {
         this.jump = this.checkedin[this.selectedJumps];
+        console.log();
         var assignedJumps = this.flights[val].assigned_jumps;
 
         if (this.jump.instructorName === null) {
@@ -3944,9 +3967,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     assignInstructor: function assignInstructor() {
       var _this2 = this;
 
-      console.log("assignInstructor: ", this.jump);
       axios.post('/api/jumps/assignInstructor/' + this.jump.jumpId, this.jump).then(function (response) {
-        console.log(response.data);
         _this2.selectInstructorBox = false;
 
         _this2.$store.dispatch('reloadManifest');
@@ -3965,16 +3986,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this3.jump = Object.assign({}, _this3.defaultItem);
       });
     },
-    assignJumps: function assignJumps(fligthId) {
+    removeInstructor: function removeInstructor(jump) {
       var _this4 = this;
+
+      confirm('Remove Tandemed Instructor?') && axios.post('/api/jumps/removeInstructor/' + jump.jumpId).then(function (response) {
+        _this4.$store.dispatch('reloadCheckedIn');
+
+        _this4.activeLoad = null;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    assignJumps: function assignJumps(fligthId) {
+      var _this5 = this;
 
       var jumpIds = [];
       jumpIds.push(this.checkedin[this.selectedJumps]);
       axios.post('/api/jumps/assign/' + fligthId, jumpIds).then(function (response) {
-        _this4.$store.dispatch('reloadManifest');
+        _this5.$store.dispatch('reloadManifest');
 
-        _this4.selectedJumps = null;
-        _this4.activeLoad = null;
+        _this5.selectedJumps = null;
+        _this5.activeLoad = null;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -3986,12 +4018,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.selectInstructorBox = false;
     },
     save: function save() {
-      var _this5 = this;
+      var _this6 = this;
 
       if (this.editedIndex > -1) {
         axios.put('/api/flights/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this5.$store.dispatch('reloadFlights').then(function () {
-            _this5.close();
+          _this6.$store.dispatch('reloadFlights').then(function () {
+            _this6.close();
           });
         })["catch"](function (err) {
           console.log(err);
@@ -3999,8 +4031,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         this.editedItem.number = Object.keys(this.flights).length + 1;
         axios.post('/api/flights', this.editedItem).then(function (response) {
-          _this5.$store.dispatch('reloadFlights').then(function () {
-            _this5.close();
+          _this6.$store.dispatch('reloadFlights').then(function () {
+            _this6.close();
           });
         })["catch"](function (err) {
           console.log(err);
@@ -4008,26 +4040,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     close: function close() {
-      var _this6 = this;
+      var _this7 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this6.editedItem = Object.assign({}, _this6.defaultItem);
-        _this6.editedIndex = -1;
+        _this7.editedItem = Object.assign({}, _this7.defaultItem);
+        _this7.editedIndex = -1;
       });
     },
     remove_jump: function remove_jump(flightId, jumpId, activeLoad) {
-      var _this7 = this;
+      var _this8 = this;
 
       axios.post('/api/jumps/unassign/' + flightId, {
         "jumpId": jumpId
       }).then(function (response) {
-        _this7.$store.dispatch('reloadManifest').then(function () {
-          var index = _this7.checkedin.map(function (jump) {
+        _this8.$store.dispatch('reloadManifest').then(function () {
+          var index = _this8.checkedin.map(function (jump) {
             return jump.jumpId;
           }).indexOf(jumpId);
 
-          _this7.selectedJumps = index;
+          _this8.selectedJumps = index;
         });
       })["catch"](function (err) {
         console.log(err);
@@ -44700,7 +44732,7 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "v-container",
-    { staticClass: "grey lighten-5" },
+    {},
     [
       _c(
         "v-row",
@@ -45062,33 +45094,37 @@ var render = function() {
                       }
                     },
                     [
-                      _c("div", [
-                        _c("strong", [_vm._v(_vm._s(_vm.jump.code))]),
-                        _vm._v(" "),
-                        _c("span", [
-                          _vm._v(" " + _vm._s(_vm.jump.fullName) + " "),
-                          _c("small", [
-                            _vm._v("(" + _vm._s(_vm.jump.customerW) + ")")
-                          ])
-                        ])
-                      ]),
-                      _vm._v(" "),
-                      _c("v-autocomplete", {
-                        attrs: {
-                          items: _vm.filteredInstructors,
-                          "item-text": "name",
-                          "item-value": "id",
-                          placeholder: "Type instructors name",
-                          "hide-no-data": ""
-                        },
-                        model: {
-                          value: _vm.jump.selectedInstructor,
-                          callback: function($$v) {
-                            _vm.$set(_vm.jump, "selectedInstructor", $$v)
-                          },
-                          expression: "jump.selectedInstructor"
-                        }
-                      }),
+                      _c(
+                        "v-card-text",
+                        [
+                          _c("strong", [_vm._v(_vm._s(_vm.jump.code))]),
+                          _vm._v(" "),
+                          _c("span", [
+                            _vm._v(" " + _vm._s(_vm.jump.fullName) + " "),
+                            _c("small", [
+                              _vm._v("(" + _vm._s(_vm.jump.customerW) + ")")
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("v-autocomplete", {
+                            attrs: {
+                              items: _vm.filteredInstructors,
+                              "item-text": "name",
+                              "item-value": "id",
+                              placeholder: "Type instructors name",
+                              "hide-no-data": ""
+                            },
+                            model: {
+                              value: _vm.jump.selectedInstructor,
+                              callback: function($$v) {
+                                _vm.$set(_vm.jump, "selectedInstructor", $$v)
+                              },
+                              expression: "jump.selectedInstructor"
+                            }
+                          })
+                        ],
+                        1
+                      ),
                       _vm._v(" "),
                       _c(
                         "v-card-actions",
@@ -45186,8 +45222,29 @@ var render = function() {
                                           _vm._v(
                                             "(" + _vm._s(item.instructorW) + ")"
                                           )
-                                        ])
-                                      ]
+                                        ]),
+                                        _vm._v(" "),
+                                        _c(
+                                          "v-btn",
+                                          {
+                                            attrs: {
+                                              small: "",
+                                              icon: "",
+                                              depressed: ""
+                                            },
+                                            on: {
+                                              click: function($event) {
+                                                return _vm.removeInstructor(
+                                                  item
+                                                )
+                                              }
+                                            }
+                                          },
+                                          [_c("v-icon", [_vm._v("mdi-close")])],
+                                          1
+                                        )
+                                      ],
+                                      1
                                     )
                                   : _vm._e()
                               ])
@@ -45228,7 +45285,7 @@ var render = function() {
                             ),
                             [
                               _vm._v(
-                                "\n                  Close\n                "
+                                "\n                    Close\n                  "
                               )
                             ]
                           )
@@ -45246,9 +45303,9 @@ var render = function() {
                 },
                 [
                   _vm._v(
-                    "\n              " +
+                    "\n                " +
                       _vm._s(_vm.jump.instructorName) +
-                      " is already in that Load\n\n              "
+                      " is already in that Load\n\n                "
                   )
                 ]
               )
@@ -45397,7 +45454,7 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "\n                      Cancelled DZ/Weather\n                    "
+                                                                "\n                        Cancelled DZ/Weather\n                      "
                                                               )
                                                             ]
                                                           )
@@ -45417,7 +45474,7 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "\n                      Cancelled Airport\n                    "
+                                                                "\n                        Cancelled Airport\n                      "
                                                               )
                                                             ]
                                                           )
@@ -45436,7 +45493,7 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "\n                      READY\n                    "
+                                                                "\n                        READY\n                      "
                                                               )
                                                             ]
                                                           )
@@ -45454,7 +45511,7 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "\n                      In Progress\n                    "
+                                                                "\n                        In Progress\n                      "
                                                               )
                                                             ]
                                                           )
@@ -45474,7 +45531,7 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "\n                      Landed\n                    "
+                                                                "\n                        Landed\n                      "
                                                               )
                                                             ]
                                                           )
@@ -45495,7 +45552,7 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "\n                      OFF Landing\n                    "
+                                                                "\n                        OFF Landing\n                      "
                                                               )
                                                             ]
                                                           )
@@ -45516,7 +45573,7 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "\n                      Aborted\n                    "
+                                                                "\n                        Aborted\n                      "
                                                               )
                                                             ]
                                                           )
@@ -45666,7 +45723,7 @@ var render = function() {
                                                                     )
                                                                   ]),
                                                                   _vm._v(
-                                                                    "\n                              " +
+                                                                    "\n                                " +
                                                                       _vm._s(
                                                                         assigned_jump.fullName
                                                                       ) +
@@ -45682,7 +45739,7 @@ var render = function() {
                                                                   _vm._v(" "),
                                                                   _c("br"),
                                                                   _vm._v(
-                                                                    "\n                                " +
+                                                                    "\n                                  " +
                                                                       _vm._s(
                                                                         assigned_jump.instructorName
                                                                       ) +
@@ -45740,11 +45797,11 @@ var render = function() {
                                                     },
                                                     [
                                                       _vm._v(
-                                                        "\n              Total Weight "
+                                                        "\n                Total Weight "
                                                       ),
                                                       _c("br"),
                                                       _vm._v(
-                                                        "\n\n               " +
+                                                        "\n\n                 " +
                                                           _vm._s(
                                                             flight.assigned_jumps
                                                               ? _vm.sum(
@@ -45758,7 +45815,7 @@ var render = function() {
                                                                   flight.pilotWeight
                                                               : flight.pilotWeight
                                                           ) +
-                                                          "\n\n              "
+                                                          "\n\n                "
                                                       )
                                                     ]
                                                   ),
@@ -45775,11 +45832,11 @@ var render = function() {
                                                       _vm._v(" Canopies "),
                                                       _c("br"),
                                                       _vm._v(
-                                                        "\n                " +
+                                                        "\n                  " +
                                                           _vm._s(
                                                             flight.canopies
                                                           ) +
-                                                          "\n              "
+                                                          "\n                "
                                                       )
                                                     ]
                                                   )
@@ -109051,21 +109108,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee6);
       }))();
     },
-    reloadFlights: function reloadFlights(_ref7) {
+    reloadCheckedIn: function reloadCheckedIn(_ref7) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-        var commit, rflights, flights;
+        var commit, rcheckedIn, checkedin;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
                 commit = _ref7.commit;
                 _context7.next = 3;
-                return axios.get("/api/flights");
+                return axios.get("/api/jumps/checked-in");
 
               case 3:
-                rflights = _context7.sent;
-                flights = rflights.data;
-                commit('SET_FLIGHTS', flights);
+                rcheckedIn = _context7.sent;
+                checkedin = rcheckedIn.data;
+                commit('SET_CHECKEDIN', checkedin);
 
               case 6:
               case "end":
@@ -109075,30 +109132,23 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee7);
       }))();
     },
-    fetchReportsData: function fetchReportsData(_ref8) {
+    reloadFlights: function reloadFlights(_ref8) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
-        var commit, rTotals, totals, rCanceled, canceled;
+        var commit, rflights, flights;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
           while (1) {
             switch (_context8.prev = _context8.next) {
               case 0:
                 commit = _ref8.commit;
                 _context8.next = 3;
-                return axios.get("/api/jumps/totals");
+                return axios.get("/api/flights");
 
               case 3:
-                rTotals = _context8.sent;
-                totals = rTotals.data;
-                commit('SET_TOTALS', totals);
-                _context8.next = 8;
-                return axios.get("/api/jumps/canceled");
+                rflights = _context8.sent;
+                flights = rflights.data;
+                commit('SET_FLIGHTS', flights);
 
-              case 8:
-                rCanceled = _context8.sent;
-                canceled = rCanceled.data;
-                commit('SET_CANCELED', canceled);
-
-              case 11:
+              case 6:
               case "end":
                 return _context8.stop();
             }
@@ -109106,14 +109156,45 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee8);
       }))();
     },
-    fetchResults: function fetchResults(_ref9, filter) {
+    fetchReportsData: function fetchReportsData(_ref9) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
-        var commit, params;
+        var commit, rTotals, totals, rCanceled, canceled;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
           while (1) {
             switch (_context9.prev = _context9.next) {
               case 0:
                 commit = _ref9.commit;
+                _context9.next = 3;
+                return axios.get("/api/jumps/totals");
+
+              case 3:
+                rTotals = _context9.sent;
+                totals = rTotals.data;
+                commit('SET_TOTALS', totals);
+                _context9.next = 8;
+                return axios.get("/api/jumps/canceled");
+
+              case 8:
+                rCanceled = _context9.sent;
+                canceled = rCanceled.data;
+                commit('SET_CANCELED', canceled);
+
+              case 11:
+              case "end":
+                return _context9.stop();
+            }
+          }
+        }, _callee9);
+      }))();
+    },
+    fetchResults: function fetchResults(_ref10, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
+          while (1) {
+            switch (_context10.prev = _context10.next) {
+              case 0:
+                commit = _ref10.commit;
                 params = {
                   filter: filter
                 };
@@ -109127,10 +109208,10 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 
               case 3:
               case "end":
-                return _context9.stop();
+                return _context10.stop();
             }
           }
-        }, _callee9);
+        }, _callee10);
       }))();
     }
   },

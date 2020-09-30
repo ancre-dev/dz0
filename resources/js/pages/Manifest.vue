@@ -1,6 +1,13 @@
 <template>
-  <v-container class="grey lighten-5">
-
+  <v-container class="">
+<!-- <v-app-bar
+      color="white"
+      elevate-on-scroll
+    >
+      <v-btn color="primary" dark @click.stop="dialog = true">Add Load</v-btn>
+      <v-spacer></v-spacer>
+    <v-btn color="orange" dark @click.stop="dialog = true">Change Instructor</v-btn>
+    </v-app-bar> -->
     <v-row>      
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                   <template v-slot:activator="{ on }">
@@ -95,27 +102,31 @@
     <v-row>
       <v-dialog color="white" v-model="selectInstructorBox" @keydown.esc="selectInstructorBox = false" persistent max-width="600px">
         <v-card>
+
           <v-form @submit.prevent="assignInstructor">
-            <div>
-                      <strong>{{jump.code}}</strong>
-                      <span> {{jump.fullName }} <small>({{jump.customerW}})</small></span>
-                    </div>
-            
-            <v-autocomplete
-            v-model="jump.selectedInstructor"
-                :items="filteredInstructors"
-                item-text="name"
-                item-value="id"
-                placeholder="Type instructors name"
-                hide-no-data
-            >
-            
-                  </v-autocomplete>
+
+
+                      <v-card-text>
+                        <strong>{{jump.code}}</strong>
+                        <span> {{jump.fullName }} <small>({{jump.customerW}})</small></span>
+                                  
+                                    <v-autocomplete
+                                    v-model="jump.selectedInstructor"
+                                        :items="filteredInstructors"
+                                        item-text="name"
+                                        item-value="id"
+                                        placeholder="Type instructors name"
+                                        hide-no-data
+                                    >
+                                    
+                                          </v-autocomplete>
+                      </v-card-text>
                   <v-card-actions>
                           <v-spacer></v-spacer>
                           <v-btn color="blue darken-1" text @click="closeInstBox">Cancel</v-btn>
                           <v-btn color="blue darken-1" type="Submit"  :disabled="!valid">Save</v-btn>
                       </v-card-actions>
+
           </v-form>
 
         </v-card>
@@ -144,7 +155,20 @@
                   <div>
                     <em>{{item.code}}</em>
                     <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
-                    <span v-if="item.instructorName !== null" class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small></span>
+
+                    <span v-if="item.instructorName !== null" class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small>
+
+                      <v-btn 
+                                  @click="removeInstructor(item)"
+                                  small
+                                  icon
+                                  depressed
+                                >
+                                  
+                                  <v-icon>mdi-close</v-icon>
+                                </v-btn>
+
+                    </span>
                   </div>
           </v-list-item>
           </template>
@@ -467,9 +491,12 @@ import { mapState } from 'vuex'
 
           activeLoad(val) {
 
-              if ( typeof this.selectedJumps !== 'undefined' && val !== null && typeof val !== 'undefined') {
+              if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null && val !== null && typeof val !== 'undefined') {
 
                   this.jump = this.checkedin[this.selectedJumps]
+
+
+                  console.log();
                   
 
                   var assignedJumps =  this.flights[val].assigned_jumps
@@ -542,12 +569,8 @@ import { mapState } from 'vuex'
 
           assignInstructor() {
 
-            console.log("assignInstructor: ",this.jump)
-
               axios.post('/api/jumps/assignInstructor/' + this.jump.jumpId, this.jump)
                     .then( response => {
-
-                      console.log(response.data)
 
                       this.selectInstructorBox = false
                       this.$store.dispatch('reloadManifest')
@@ -571,6 +594,23 @@ import { mapState } from 'vuex'
                   
 
                 })
+
+          },
+
+          removeInstructor(jump){
+
+            confirm('Remove Tandemed Instructor?') &&
+            axios.post('/api/jumps/removeInstructor/' + jump.jumpId)
+                    .then( response => {
+
+
+                             this.$store.dispatch('reloadCheckedIn')
+                            this.activeLoad = null
+
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
 
           },
 

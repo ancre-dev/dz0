@@ -117,6 +117,14 @@ class JumpController extends Controller
     }
 
 
+    function removeInstructor($id)
+    {
+
+         return DB::table('jumps')
+                    ->where('id', $id)
+              ->update(['instructor_id' => NULL]);
+
+    }
 
     private function getJson($id) {
 

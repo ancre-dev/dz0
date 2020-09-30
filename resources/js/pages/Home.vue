@@ -1,8 +1,6 @@
 <template>
     
 <v-main class="pa-2">
-
-
     <v-app-bar
       color="white"
       elevate-on-scroll
