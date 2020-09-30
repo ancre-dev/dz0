@@ -17,6 +17,15 @@ class InstructorController extends Controller
         return Instructor::all();
     }
 
+
+    public function select($request)
+    {
+
+        //SomeModel::select(..)->whereNotIn('book_price', [100,200])->get();
+        return Instructor::all()->whereNotIn('id', $request->all())->get();
+
+    }
+
     /**
      * Store a newly created resource in storage.
      *
@@ -27,6 +36,7 @@ class InstructorController extends Controller
     {
         return Instructor::create($request->all());
     }
+
 
     /**
      * Display the specified resource.

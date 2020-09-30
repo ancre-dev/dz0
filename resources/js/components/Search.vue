@@ -15,6 +15,7 @@
             :search-input.sync="search"
             hide-no-data
             hide-selected
+            hide-no-data
             item-text="fullName"
             item-value="id"
             placeholder="Start typing to Search or press ESC to close"

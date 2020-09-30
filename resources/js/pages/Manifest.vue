@@ -95,19 +95,29 @@
     <v-row>
       <v-dialog color="white" v-model="selectInstructorBox" @keydown.esc="selectInstructorBox = false" persistent max-width="600px">
         <v-card>
-          <v-autocomplete
-          v-model="selectedInstructor"
-              :items="instructors"
-              item-text="name"
-              item-value="id"
-              placeholder="Type instructors name"
-              return-object
-              color="white"
-              hide-selected
-              hide-no-data
-          >
-          
-                </v-autocomplete>
+          <v-form @submit.prevent="assignInstructor">
+            <div>
+                      <em>{{jump.code}}</em>
+                      <span> {{jump.fullName }} <small>({{jump.customerW}})</small></span>
+                    </div>
+            
+            <v-autocomplete
+            v-model="jump.selectedInstructor"
+                :items="filteredInstructors"
+                item-text="name"
+                item-value="id"
+                placeholder="Type instructors name"
+                hide-no-data
+            >
+            
+                  </v-autocomplete>
+                  <v-card-actions>
+                          <v-spacer></v-spacer>
+                          <v-btn color="blue darken-1" text @click="closeInstBox">Cancel</v-btn>
+                          <v-btn color="blue darken-1" type="Submit"  :disabled="!valid">Save</v-btn>
+                      </v-card-actions>
+          </v-form>
+
         </v-card>
 
         
@@ -134,7 +144,7 @@
                   <div>
                     <em>{{item.code}}</em>
                     <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
-                    <span class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small></span>
+                    <span v-if="item.instructorName !== null" class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small></span>
                   </div>
           </v-list-item>
           </template>
@@ -373,7 +383,19 @@ import { mapState } from 'vuex'
 
                 selectedJumps : [],
                 activeLoad : null, 
-                selectedInstructor : null,
+                //selectedInstructor : null,
+                flightInstructorsIDs : [],
+
+                jump : {
+                  jumpId : 0,
+                  code : '',
+                  fullName : '',
+                  customerW : 0,
+                  instructorName : '',
+                  instructorW : '',
+                  selectedInstructor: null,
+                  flightId : null
+                },
 
                 status : [
                 { id : -1, text: "Cancelled DZ/Weather", color : "indigo darken-4"},
@@ -391,6 +413,8 @@ import { mapState } from 'vuex'
         mounted () {
             this.$store.dispatch('fetchManifestData')
             this.$store.dispatch('reloadManifest')
+            this.$store.dispatch('fetchInstructors')
+
             
         },
         
@@ -404,7 +428,7 @@ import { mapState } from 'vuex'
 
 
             filteredInstructors() {
-              return this.instructors.filter((el) => { return !this.selectedInstructor.includes(el.id) })
+              return this.instructors.filter((el) => { return !this.flightInstructorsIDs.includes(el.id) })
             }
 
 
@@ -421,64 +445,42 @@ import { mapState } from 'vuex'
             val || this.close()
             },
 
-          selectInstructorBox(val) {
 
+            // selectedJumps (val) {
 
-            console.log(this.filteredInstructors);
-
-            // if(val) {
-            //   this.$store.dispatch('fetchInstructors')
-            // }
-          },
-
-
-          // selectedInstructor(val) { autocomplete model
-
-          //   console.log("selectedInstructor", val);
-
-          // },
+            //   if (val !== null) this.jump = this.checkedin[val]
+            // },
 
 
           activeLoad(val) {
 
-            //if ( this.selectedJumps.length > 0 && val !== null) {
               if ( typeof this.selectedJumps !== 'undefined' && val !== null) {
 
+                  this.jump = this.checkedin[this.selectedJumps]
+                  this.jump.flightId = this.flights[val].id
+
+                  if (this.jump.instructorName === null) {
+              
+                      this.selectInstructorBox = true
+
+                       var assignedJumps = this.flights[val].assigned_jumps;
+
+                      if (assignedJumps.length > 0 ) {
+                        this.flightInstructorsIDs = []
+                        this.flightInstructorsIDs = this.getflightInstructors(assignedJumps)
+                      }
 
 
-                   var assignedJumps = this.flights[val].assigned_jumps;
-
-                  //if (assignedJumps.length > 0 )
-                      var jumpIds = [];
-                      jumpIds.push(this.checkedin[this.selectedJumps]);
+                    } else {
 
 
+                      this.assignJumps(this.flights[val].id)
+                      
+                    }
+
+                    
 
 
-
-
-              axios.post('/api/jumps/assign/' + this.flights[val].id, jumpIds)
-                    .then( response => {
-
-                      // for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
-
-                             this.$store.dispatch('reloadManifest')
-
-                            this.selectedJumps = null
-
-                            this.activeLoad = null
-
-                            
-                           this.selectInstructorBox = true;
-
-                            
-                            
-                      // }
-                        
-                    })
-                    .catch( err => {
-                        console.log( err )
-                    })
             }
             
           }
@@ -505,10 +507,66 @@ import { mapState } from 'vuex'
 
           getflightInstructors(jumps){
 
-            return jumps.reduce( function(a, b){
-                      return a.instructorId + "," + b.instructorId;
-                  });
+            return jumps.map( function (j) {
+              return j.instructorId
+            })
 
+          },
+
+          assignInstructor() {
+
+            console.log("assignInstructor: ",this.jump)
+
+              axios.post('/api/jumps/assignInstructor/' + this.jump.jumpId, this.jump)
+                    .then( response => {
+
+                      console.log(response.data)
+
+                      this.selectInstructorBox = false
+                      this.$store.dispatch('reloadManifest')
+                            this.selectedJumps = null
+                            this.activeLoad = null
+
+                    }).catch( err => {
+                        console.log( err )
+                    })
+
+
+          },
+
+          closeInstBox() {
+
+
+            this.selectInstructorBox = false
+                this.$nextTick(() => {
+
+                  this.jump = Object.assign({}, this.defaultItem)
+                  
+
+                })
+
+          },
+
+
+          assignJumps(fligthId) {
+
+                  var jumpIds = [];
+                  jumpIds.push(this.checkedin[this.selectedJumps]);
+
+
+
+              axios.post('/api/jumps/assign/' + fligthId, jumpIds)
+                    .then( response => {
+
+
+                             this.$store.dispatch('reloadManifest')
+                            this.selectedJumps = null
+                            this.activeLoad = null
+
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
 
           },
 
@@ -519,7 +577,7 @@ import { mapState } from 'vuex'
                 this.editedItem = Object.assign({}, item)
 
                 this.dialog = true
-          this.selectInstructorBox = false
+                this.selectInstructorBox = false
           },
 
 

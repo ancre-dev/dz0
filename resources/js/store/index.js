@@ -20,6 +20,8 @@ export default new Vuex.Store({
         checkedin: [],
         flights: [],
         results: [],
+
+        
     },
 
     mutations: {
@@ -177,7 +179,7 @@ export default new Vuex.Store({
                 .then(res => {
                     
                     commit('SET_RESULTS', res.data)
-                        console.log('request sent successfully')
+                        //console.log('request sent successfully')
 
                 }).catch(err => {
                 console.log(err)

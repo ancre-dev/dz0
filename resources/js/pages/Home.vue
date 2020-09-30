@@ -187,6 +187,7 @@
               :class="{ hidden : formTitle == 'New Jump' }"
               multiple
               hide-selected
+              hide-no-data
             >
               <template v-slot:selection="data">
                 <template v-if="data.item.category === 'addons'">

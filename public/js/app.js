@@ -2227,6 +2227,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3030,6 +3031,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3216,7 +3219,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           this.selectedMerch.push(selMerchObject);
         }
 
-        return this.$root.sum(this.selectedMerch, 'price');
+        return this.selectedMerch.length > 0 ? this.$root.sum(this.selectedMerch, 'price') : 0;
       } else {
         return 0;
       }
@@ -3798,6 +3801,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3805,7 +3817,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
     return _ref = {
       dialog: false,
-      selectInstructors: false,
+      selectInstructorBox: false,
       //Form:
       valid: true,
       editedIndex: -1,
@@ -3827,7 +3839,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       canopies: 0,
       notes: '',
       assigned_jumps: []
-    }), _defineProperty(_ref, "selectedJumps", []), _defineProperty(_ref, "activeLoad", null), _defineProperty(_ref, "selectedInstructor", null), _defineProperty(_ref, "status", [{
+    }), _defineProperty(_ref, "selectedJumps", []), _defineProperty(_ref, "activeLoad", null), _defineProperty(_ref, "flightInstructorsIDs", []), _defineProperty(_ref, "jump", {
+      jumpId: 0,
+      code: '',
+      fullName: '',
+      customerW: 0,
+      instructorName: '',
+      instructorW: '',
+      selectedInstructor: null,
+      flightId: null
+    }), _defineProperty(_ref, "status", [{
       id: -1,
       text: "Cancelled DZ/Weather",
       color: "indigo darken-4"
@@ -3865,69 +3886,115 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
     this.$store.dispatch('reloadManifest');
+    this.$store.dispatch('fetchInstructors');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
-    formTitle: function formTitle() {
-      return this.editedIndex === -1 ? 'New Merch' : 'Edit Merch Item';
-    }
+    filteredInstructors: function filteredInstructors() {
+      var _this = this;
+
+      return this.instructors.filter(function (el) {
+        return !_this.flightInstructorsIDs.includes(el.id);
+      });
+    } // formTitle () {
+    //     return this.editedIndex === -1 ? 'New Load' : 'Edit Load'
+    // },
+
   }),
   watch: {
     dialog: function dialog(val) {
       val || this.close();
     },
-    selectInstructors: function selectInstructors(val) {
-      if (val) {
-        this.$store.dispatch('fetchInstructors');
-      }
-    },
-    selectedJumps: function selectedJumps(val) {
-      console.log(val);
-    },
+    // selectedJumps (val) {
+    //   if (val !== null) this.jump = this.checkedin[val]
+    // },
     activeLoad: function activeLoad(val) {
-      var _this = this;
-
-      console.log(this.selectedJumps); //if ( this.selectedJumps.length > 0 && val !== null) {
-
       if (typeof this.selectedJumps !== 'undefined' && val !== null) {
-        var ids = []; //for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
+        this.jump = this.checkedin[this.selectedJumps];
+        this.jump.flightId = this.flights[val].id;
 
-        ids.push(this.checkedin[this.selectedJumps]); //}
+        if (this.jump.instructorName === null) {
+          this.selectInstructorBox = true;
+          var assignedJumps = this.flights[val].assigned_jumps;
 
-        axios.post('/api/jumps/assign/' + this.flights[val].id, ids).then(function (response) {
-          // for (var i = this.selectedJumps.length - 1; i >= 0; i--) {
-          _this.$store.dispatch('reloadManifest');
-
-          _this.selectedJumps = null;
-          _this.activeLoad = null;
-          _this.selectInstructors = true; // }
-        })["catch"](function (err) {
-          console.log(err);
-        });
+          if (assignedJumps.length > 0) {
+            this.flightInstructorsIDs = [];
+            this.flightInstructorsIDs = this.getflightInstructors(assignedJumps);
+          }
+        } else {
+          this.assignJumps(this.flights[val].id);
+        }
       }
     }
   },
   methods: {
     getStatus: function getStatus(val) {
+      //para poner el color
       var index = this.status.map(function (s) {
         return s.id;
       }).indexOf(val);
       return this.status[index];
     },
     sum: function sum(items, prop) {
-      this.$root.sum(items, prop);
+      return items.reduce(function (a, b) {
+        return a + b[prop];
+      }, 0);
+    },
+    getflightInstructors: function getflightInstructors(jumps) {
+      return jumps.map(function (j) {
+        return j.instructorId;
+      });
+    },
+    assignInstructor: function assignInstructor() {
+      var _this2 = this;
+
+      console.log("assignInstructor: ", this.jump);
+      axios.post('/api/jumps/assignInstructor/' + this.jump.jumpId, this.jump).then(function (response) {
+        console.log(response.data);
+        _this2.selectInstructorBox = false;
+
+        _this2.$store.dispatch('reloadManifest');
+
+        _this2.selectedJumps = null;
+        _this2.activeLoad = null;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    closeInstBox: function closeInstBox() {
+      var _this3 = this;
+
+      this.selectInstructorBox = false;
+      this.$nextTick(function () {
+        _this3.jump = Object.assign({}, _this3.defaultItem);
+      });
+    },
+    assignJumps: function assignJumps(fligthId) {
+      var _this4 = this;
+
+      var jumpIds = [];
+      jumpIds.push(this.checkedin[this.selectedJumps]);
+      axios.post('/api/jumps/assign/' + fligthId, jumpIds).then(function (response) {
+        _this4.$store.dispatch('reloadManifest');
+
+        _this4.selectedJumps = null;
+        _this4.activeLoad = null;
+      })["catch"](function (err) {
+        console.log(err);
+      });
     },
     edit: function edit(item) {
       this.editedIndex = this.flights.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
+      this.selectInstructorBox = false;
     },
     save: function save() {
-      var _this2 = this;
+      var _this5 = this;
 
       if (this.editedIndex > -1) {
         axios.put('/api/flights/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this2.$store.dispatch('reloadFlights').then(function () {
-            _this2.close();
+          _this5.$store.dispatch('reloadFlights').then(function () {
+            _this5.close();
           });
         })["catch"](function (err) {
           console.log(err);
@@ -3935,8 +4002,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         this.editedItem.number = Object.keys(this.flights).length + 1;
         axios.post('/api/flights', this.editedItem).then(function (response) {
-          _this2.$store.dispatch('reloadFlights').then(function () {
-            _this2.close();
+          _this5.$store.dispatch('reloadFlights').then(function () {
+            _this5.close();
           });
         })["catch"](function (err) {
           console.log(err);
@@ -3944,26 +4011,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     close: function close() {
-      var _this3 = this;
+      var _this6 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this3.editedItem = Object.assign({}, _this3.defaultItem);
-        _this3.editedIndex = -1;
+        _this6.editedItem = Object.assign({}, _this6.defaultItem);
+        _this6.editedIndex = -1;
       });
     },
     remove_jump: function remove_jump(flightId, jumpId, activeLoad) {
-      var _this4 = this;
+      var _this7 = this;
 
       axios.post('/api/jumps/unassign/' + flightId, {
         "jumpId": jumpId
       }).then(function (response) {
-        _this4.$store.dispatch('reloadManifest').then(function () {
-          var index = _this4.checkedin.map(function (jump) {
+        _this7.$store.dispatch('reloadManifest').then(function () {
+          var index = _this7.checkedin.map(function (jump) {
             return jump.jumpId;
           }).indexOf(jumpId);
 
-          _this4.selectedJumps.push(index);
+          _this7.selectedJumps = index;
         });
       })["catch"](function (err) {
         console.log(err);
@@ -42696,6 +42763,7 @@ var render = function() {
                       "search-input": _vm.search,
                       "hide-no-data": "",
                       "hide-selected": "",
+                      "hide-no-data": "",
                       "item-text": "fullName",
                       "item-value": "id",
                       placeholder:
@@ -43878,7 +43946,9 @@ var render = function() {
                                           label: "Merch and Addons",
                                           "item-text": "name",
                                           "item-value": "id",
-                                          multiple: ""
+                                          multiple: "",
+                                          "hide-selected": "",
+                                          "hide-no-data": ""
                                         },
                                         scopedSlots: _vm._u([
                                           {
@@ -44969,40 +45039,91 @@ var render = function() {
                   ) {
                     return null
                   }
-                  _vm.selectInstructors = false
+                  _vm.selectInstructorBox = false
                 }
               },
               model: {
-                value: _vm.selectInstructors,
+                value: _vm.selectInstructorBox,
                 callback: function($$v) {
-                  _vm.selectInstructors = $$v
+                  _vm.selectInstructorBox = $$v
                 },
-                expression: "selectInstructors"
+                expression: "selectInstructorBox"
               }
             },
             [
               _c(
                 "v-card",
                 [
-                  _c("v-autocomplete", {
-                    attrs: {
-                      items: _vm.instructors,
-                      "hide-no-data": "",
-                      "hide-selected": "",
-                      "item-text": "name",
-                      "item-value": "id",
-                      placeholder: "Type instructors name",
-                      "return-object": "",
-                      color: "white"
+                  _c(
+                    "v-form",
+                    {
+                      on: {
+                        submit: function($event) {
+                          $event.preventDefault()
+                          return _vm.assignInstructor($event)
+                        }
+                      }
                     },
-                    model: {
-                      value: _vm.selectedInstructor,
-                      callback: function($$v) {
-                        _vm.selectedInstructor = $$v
-                      },
-                      expression: "selectedInstructor"
-                    }
-                  })
+                    [
+                      _c("div", [
+                        _c("em", [_vm._v(_vm._s(_vm.jump.code))]),
+                        _vm._v(" "),
+                        _c("span", [
+                          _vm._v(" " + _vm._s(_vm.jump.fullName) + " "),
+                          _c("small", [
+                            _vm._v("(" + _vm._s(_vm.jump.customerW) + ")")
+                          ])
+                        ])
+                      ]),
+                      _vm._v(" "),
+                      _c("v-autocomplete", {
+                        attrs: {
+                          items: _vm.filteredInstructors,
+                          "item-text": "name",
+                          "item-value": "id",
+                          placeholder: "Type instructors name",
+                          "hide-no-data": ""
+                        },
+                        model: {
+                          value: _vm.jump.selectedInstructor,
+                          callback: function($$v) {
+                            _vm.$set(_vm.jump, "selectedInstructor", $$v)
+                          },
+                          expression: "jump.selectedInstructor"
+                        }
+                      }),
+                      _vm._v(" "),
+                      _c(
+                        "v-card-actions",
+                        [
+                          _c("v-spacer"),
+                          _vm._v(" "),
+                          _c(
+                            "v-btn",
+                            {
+                              attrs: { color: "blue darken-1", text: "" },
+                              on: { click: _vm.closeInstBox }
+                            },
+                            [_vm._v("Cancel")]
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-btn",
+                            {
+                              attrs: {
+                                color: "blue darken-1",
+                                type: "Submit",
+                                disabled: !_vm.valid
+                              }
+                            },
+                            [_vm._v("Save")]
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
                 ],
                 1
               )
@@ -45056,12 +45177,22 @@ var render = function() {
                                   ])
                                 ]),
                                 _vm._v(" "),
-                                _c("span", { staticClass: "instructorName" }, [
-                                  _vm._v(_vm._s(item.instructorName) + " "),
-                                  _c("small", [
-                                    _vm._v("(" + _vm._s(item.instructorW) + ")")
-                                  ])
-                                ])
+                                item.instructorName !== null
+                                  ? _c(
+                                      "span",
+                                      { staticClass: "instructorName" },
+                                      [
+                                        _vm._v(
+                                          _vm._s(item.instructorName) + " "
+                                        ),
+                                        _c("small", [
+                                          _vm._v(
+                                            "(" + _vm._s(item.instructorW) + ")"
+                                          )
+                                        ])
+                                      ]
+                                    )
+                                  : _vm._e()
                               ])
                             ]
                           )
@@ -108941,8 +109072,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 axios.get("/api/jumps/search", {
                   params: params
                 }).then(function (res) {
-                  commit('SET_RESULTS', res.data);
-                  console.log('request sent successfully');
+                  commit('SET_RESULTS', res.data); //console.log('request sent successfully')
                 })["catch"](function (err) {
                   console.log(err);
                 });

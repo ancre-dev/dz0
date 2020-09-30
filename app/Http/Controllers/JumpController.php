@@ -26,7 +26,7 @@ class JumpController extends Controller
 
 
         if ( $filter == 'checked-in' ) {
-
+    //, instructors.name as instructorName, instructors.weight as instructorW
            $customers = DB::table('customers')
            ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
@@ -101,12 +101,28 @@ class JumpController extends Controller
 
 
 
+    /**
+     * Assign Instructor to a Jump.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    function assignInstructor(Request $request, $id)
+    {
+
+         $jump = DB::table('jumps')
+                    ->where('id',$id)
+              ->update(['status' => 3, 'flight_id' => $request->flightId,'instructor_id' => $request->selectedInstructor]);
+
+         return $this->getJson($request->flightId);
+    }
+
 
 
     private function getJson($id) {
 
         $jumps = DB::table('jumps')
-           ->select(DB::raw('jumps.id as jumpId, flight_id as flightId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
+           ->select(DB::raw('jumps.id as jumpId, flight_id as flightId, instructor_id as instructorId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
             
@@ -214,13 +230,13 @@ class JumpController extends Controller
             
         }
             
-var_dump("status",$jump->status);
+
         if( $jump->status == 1) {
 
             $jump->status = 2; //checked-in
             $customer->merch()->attach($request->billItems);
 
-            var_dump("dentro status",$jump->status);
+            
         } else {
             $customer->merch()->sync($request->billItems);
         }
