@@ -1946,26 +1946,11 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     NavBar: _NavBar_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
-  //props: ['source', 'user'],
   props: ['source'],
   data: function data() {
     return {};
   },
-  created: function created() {//window.token = this.user.api_token
-    //console.log( this.user )
-    // axios.interceptors.request.use( (config) => {
-    //     //console.log(config)
-    //     if( config.method === "get" ) {
-    //         config.url = `${config.url}?api_token=${this.user.api_token}`
-    //     } else {
-    //         config.data = {
-    //             ...config.data,
-    //             api_token: this.user.api_token
-    //         }
-    //     }
-    //     return config
-    // })
-  }
+  created: function created() {}
 });
 
 /***/ }),
@@ -108158,7 +108143,7 @@ __webpack_require__.r(__webpack_exports__);
 /*!********************************************************************!*\
   !*** ./resources/js/pages/Home.vue?vue&type=template&id=b3c5cf30& ***!
   \********************************************************************/
-/*! no static exports found */
+/*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
