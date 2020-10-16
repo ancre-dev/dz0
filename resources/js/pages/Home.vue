@@ -552,8 +552,6 @@ import Search from '../components/Search.vue'
                 for (var i = this.editedItem.billItems.length - 1; i >= 0; i--) {
 
 
-
-
                   const selMerchObject = this.merch.find(x => x.id === this.editedItem.billItems[i])
 
                   if (typeof selMerchObject !== 'undefined')

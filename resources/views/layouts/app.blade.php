@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Drop Zone MGMT</title>
+    <title>IS THIS WORKING?</title>
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
