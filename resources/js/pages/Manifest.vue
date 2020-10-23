@@ -493,43 +493,43 @@ import { mapState } from 'vuex'
 
               if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null && val !== null && typeof val !== 'undefined') {
 
-                  this.jump = this.checkedin[this.selectedJumps]
-
-                  var assignedJumps =  this.flights[val].assigned_jumps
+                  if ( this.selectedJumps.length > 0 ) {
 
 
-                  if (this.jump.instructorName === null) {
 
-                      this.jump.flightId =  this.flights[val].id 
-                      this.selectInstructorBox = true
-
-                      if (assignedJumps.length > 0 ) {
-                        this.flightInstructorsIDs = []
-                        this.flightInstructorsIDs = this.getflightInstructors(assignedJumps)
-                      }
+                        this.jump = this.checkedin[this.selectedJumps]
+                        var assignedJumps =  this.flights[val].assigned_jumps
 
 
-                    } else {
+                        if (this.jump !== 'undefined' && this.jump.instructorName === null) {
 
-                      //If the Instructor is Already on the Load..
-                      if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
+                            this.jump.flightId =  this.flights[val].id 
+                            this.selectInstructorBox = true
 
-                          this.snackbar = true;
-
-                      } else {
-
-
-                        this.assignJumps(this.flights[val].id)
-
-                      }
+                            if (assignedJumps.length > 0 ) {
+                              this.flightInstructorsIDs = []
+                              this.flightInstructorsIDs = this.getflightInstructors(assignedJumps)
+                            }
 
 
-                      
+                          } else {
+
+                            //If the Instructor is Already on the Load..
+                            if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
+
+                                this.snackbar = true;
+
+                            } else {
+
+                              this.assignJumps(this.flights[val].id)
+
+                            }
+
+                          }
+
                       
                     }
-
                     
-
 
             }
             

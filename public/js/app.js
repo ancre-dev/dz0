@@ -3922,23 +3922,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     activeLoad: function activeLoad(val) {
       if (typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null && val !== null && typeof val !== 'undefined') {
-        this.jump = this.checkedin[this.selectedJumps];
-        var assignedJumps = this.flights[val].assigned_jumps;
+        if (this.selectedJumps.length > 0) {
+          this.jump = this.checkedin[this.selectedJumps];
+          var assignedJumps = this.flights[val].assigned_jumps;
 
-        if (this.jump.instructorName === null) {
-          this.jump.flightId = this.flights[val].id;
-          this.selectInstructorBox = true;
+          if (this.jump !== 'undefined' && this.jump.instructorName === null) {
+            this.jump.flightId = this.flights[val].id;
+            this.selectInstructorBox = true;
 
-          if (assignedJumps.length > 0) {
-            this.flightInstructorsIDs = [];
-            this.flightInstructorsIDs = this.getflightInstructors(assignedJumps);
-          }
-        } else {
-          //If the Instructor is Already on the Load..
-          if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
-            this.snackbar = true;
+            if (assignedJumps.length > 0) {
+              this.flightInstructorsIDs = [];
+              this.flightInstructorsIDs = this.getflightInstructors(assignedJumps);
+            }
           } else {
-            this.assignJumps(this.flights[val].id);
+            //If the Instructor is Already on the Load..
+            if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
+              this.snackbar = true;
+            } else {
+              this.assignJumps(this.flights[val].id);
+            }
           }
         }
       }
