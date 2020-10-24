@@ -1,13 +1,5 @@
 <template>
   <v-container class="">
-<!-- <v-app-bar
-      color="white"
-      elevate-on-scroll
-    >
-      <v-btn color="primary" dark @click.stop="dialog = true">Add Load</v-btn>
-      <v-spacer></v-spacer>
-    <v-btn color="orange" dark @click.stop="dialog = true">Change Instructor</v-btn>
-    </v-app-bar> -->
     <v-row>      
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                   <template v-slot:activator="{ on }">
@@ -270,10 +262,11 @@
                           <time class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
                           <time class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
                         </v-col>
-                       <v-col>
+                       <v-col @click="dropJump(flight)">
                            <v-chip-group 
                             column
                             active-class="primary--text"
+                            
                                                    >
                             <v-chip close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
 
@@ -374,6 +367,20 @@ time { display: block; text-align: left; }
     width: 19%;
 }*/
 
+.v-slide-group__content { border: 1px dotted #FFFFFF }
+
+.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;    }
+
+.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jump first, then click Here to add to this load"; color: #ccc; text-indent: 1em; }
+
+.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF }
+
+
+
+
+
+
+
 .float-right { float: right; }
 
 .v-chip.v-size--default { height: inherit; }
@@ -423,8 +430,9 @@ import { mapState } from 'vuex'
                   
                 },
 
-                selectedJumps : [],
+                selectedJumps : null,
                 activeLoad : null, 
+                //selectedFlight : null,
                 flightInstructorsIDs : [],
 
                 jump : {
@@ -488,57 +496,61 @@ import { mapState } from 'vuex'
             val || this.close()
             },
 
-
-          activeLoad(val) {
-
-              if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null && val !== null && typeof val !== 'undefined') {
-
-                  if ( this.selectedJumps.length > 0 ) {
-
-
-
-                        this.jump = this.checkedin[this.selectedJumps]
-                        var assignedJumps =  this.flights[val].assigned_jumps
-
-
-                        if (this.jump !== 'undefined' && this.jump.instructorName === null) {
-
-                            this.jump.flightId =  this.flights[val].id 
-                            this.selectInstructorBox = true
-
-                            if (assignedJumps.length > 0 ) {
-                              this.flightInstructorsIDs = []
-                              this.flightInstructorsIDs = this.getflightInstructors(assignedJumps)
-                            }
-
-
-                          } else {
-
-                            //If the Instructor is Already on the Load..
-                            if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
-
-                                this.snackbar = true;
-
-                            } else {
-
-                              this.assignJumps(this.flights[val].id)
-
-                            }
-
-                          }
-
-                      
-                    }
-                    
-
-            }
-            
-          }
-
          
         },
 
+
+
         methods: {
+
+          dropJump(flight) {
+             
+
+            if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null ) {
+              //console.log("this.selectedJumps", this.selectedJumps)
+
+
+              this.jump = this.checkedin[this.selectedJumps]
+              var assignedJumps =  flight.assigned_jumps !== null ? flight.assigned_jumps : []
+
+
+            if (this.jump !== 'undefined') {
+
+                if ( this.jump.instructorName === null ) {
+
+                      this.jump.flightId =  flight.id 
+                      this.selectInstructorBox = true
+
+                      if (assignedJumps.length > 0 ) {
+                        this.flightInstructorsIDs = []
+                        this.flightInstructorsIDs = this.getflightInstructors(assignedJumps)
+                      }
+
+
+                    } else {
+
+                      //If the Instructor is Already on the Load..
+                      if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
+
+                          this.snackbar = true;
+
+                      } else {
+
+
+                        this.assignJumps(flight.id)
+
+                      }
+               }
+
+            }
+
+              
+
+
+            }
+
+          },
+
 
           getStatus(val) {//para poner el color
 
