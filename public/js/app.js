@@ -2665,7 +2665,8 @@ __webpack_require__.r(__webpack_exports__);
           title: 'Products',
           path: 'Products'
         }]
-      }]
+      }],
+      state: "12zyw34"
     };
   }
 });
@@ -25458,7 +25459,8 @@ var render = function() {
                                   attrs: {
                                     small: "",
                                     href:
-                                      "https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all",
+                                      "https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all&state=" +
+                                      _vm.state,
                                     color: "green"
                                   }
                                 },
@@ -25466,7 +25468,7 @@ var render = function() {
                                   _c("v-icon", { attrs: { left: "" } }, [
                                     _vm._v("mdi-pipe")
                                   ]),
-                                  _vm._v("Connect\n                ")
+                                  _vm._v("Connect \n                ")
                                 ],
                                 1
                               )

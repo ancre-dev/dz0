@@ -35,10 +35,10 @@
 
             </v-list-item>
             <v-list-item>
-            <v-btn small v-if="menu.header == 'Bookeo'" href="https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all" 
+            <v-btn small v-if="menu.header == 'Bookeo'" :href="'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all&state=' + state" 
                             color="green"
                           >
-        <v-icon left>mdi-pipe</v-icon>Connect
+        <v-icon left>mdi-pipe</v-icon>Connect 
                   </v-btn>
           </v-list-item>
           </v-list>
@@ -89,7 +89,9 @@
               { title: 'Products',  path : 'Products' },
               ]
             }
-        ]
+        ],
+
+        state : "12zyw34"
 
       }
     },

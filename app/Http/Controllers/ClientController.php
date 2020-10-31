@@ -44,14 +44,15 @@ class ClientController extends Controller
        
         $url = "https://". request()->getHost() ."/api/customers/" . $client->id;
 
-        //var_dump($url);
+
          $webhook = "https://api.bookeo.com/v2/webhooks?apiKey=".$client->apiKey."&secretKey=hlt3UwWunnmldaFQcbbX5E34DY7eygml";
 
 
             $response = Http::post($webhook, [
                 "url" => $url,
                 "domain" => "bookings",
-                "type" => "created"
+                "type" => "created",
+                //"state" => $request->state
             ]);
 
             if ( $response->successful() ) {
@@ -61,7 +62,7 @@ class ClientController extends Controller
             }
 
 
-            //return $response;
+
 
 
     
