@@ -371,12 +371,9 @@ time { display: block; text-align: left; }
 
 .v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;    }
 
-.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jump first, then click Here to add to this load"; color: #ccc; text-indent: 1em; }
+.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jump first, then click Here to add it to this load"; color: #ccc; text-indent: 1em; }
 
 .deep-purple .v-slide-group__content:empty:before { color: #FFFFFF }
-
-
-
 
 
 

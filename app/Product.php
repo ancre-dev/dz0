@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App;
 
 use GoldSpecDigital\LaravelEloquentUUID\Database\Eloquent\Model;
 

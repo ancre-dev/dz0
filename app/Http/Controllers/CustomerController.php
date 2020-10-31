@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Customer;
 use App\Jump;
 use App\Load;
+use App\Client;
 use Illuminate\Http\Request;
 use mikehaertl\pdftk\Pdf;  
 use Illuminate\Support\Facades\DB;
@@ -39,78 +40,88 @@ class CustomerController extends Controller
      * https://www.bookeo.com/api/webhooks/
      *
      */
-    public function store(Request $request)
+    public function store(Request $request, $uuid)
     {
 
 
-        $item = $request->item['customer'];
-        $newc = array();
-
-        $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
-        $newc['emailAddress'] = $item['emailAddress'];
-        $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
-        $newc['gender'] = $item['gender'];
-
-        if ( array_key_exists("dateOfBirth", $item) ) 
-            $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
 
 
-        $address = array("address1","city","countryCode","state","postcode");
+        $client = Client::find($uuid);
+        
 
-        foreach ( $address as $k ) {
+        if (!$client) {
+            return response('Ivalid URL', 403);
+        } {
 
-            if ( array_key_exists($k, $item['streetAddress']) ) {
+            $item = $request->item['customer'];
+            $newc = array();
 
-                $newc[$k] = $item['streetAddress'][$k];
+            $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
+            $newc['emailAddress'] = $item['emailAddress'];
+            $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
+            $newc['gender'] = $item['gender'];
+
+            if ( array_key_exists("dateOfBirth", $item) ) 
+                $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
+
+
+            $address = array("address1","city","countryCode","state","postcode");
+
+            foreach ( $address as $k ) {
+
+                if ( array_key_exists($k, $item['streetAddress']) ) {
+
+                    $newc[$k] = $item['streetAddress'][$k];
+
+                }
+            }
+
+
+            $customer = Customer::create($newc);
+
+
+            $booking = $request->item;
+
+             $jump = new Jump;
+
+
+
+
+             $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
+
+            $jump->price = $booking['price']['totalGross']['amount'];
+
+            $bookeo_fields = ['productId', 'productName', 'bookingNumber','paymentMethod', 'transport', 'creationAgent'];
+
+            foreach ( $bookeo_fields as $b ) {
+
+             if (array_key_exists($b, $booking))
+               $jump->$b = $booking[$b];
 
             }
+
+
+            switch ($booking['productId']) {
+
+                case '41556Y6CJRH1735A07AC58_MFAPYKWW': //naked
+                    $jump->code = 'NS';
+                    break;
+                    
+                case '41556Y6CJRH1735A07AC58_PNUXUNMH': //canyon
+                    $jump->code = 'CExp';
+                    break;
+                case '41556Y6CJRH1735A07AC58_XTLJMYUJ': //extreme
+                    $jump->code = 'EExp';
+                    break;
+                default:
+                    $jump->code = '';
+                    break;
+            }
+
+
+
+            return $customer->jumps()->save($jump);
         }
-
-
-        $customer = Customer::create($newc);
-
-
-        $booking = $request->item;
-
-         $jump = new Jump;
-
-
-
-
-         $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
-
-        $jump->price = $booking['price']['totalGross']['amount'];
-
-        $bookeo_fields = ['productId', 'productName', 'bookingNumber','paymentMethod', 'transport', 'creationAgent'];
-
-        foreach ( $bookeo_fields as $b ) {
-
-         if (array_key_exists($b, $booking))
-           $jump->$b = $booking[$b];
-
-        }
-
-
-        switch ($booking['productId']) {
-
-            case '41556Y6CJRH1735A07AC58_MFAPYKWW': //naked
-                $jump->code = 'NS';
-                break;
-                
-            case '41556Y6CJRH1735A07AC58_PNUXUNMH': //canyon
-                $jump->code = 'CExp';
-                break;
-            case '41556Y6CJRH1735A07AC58_XTLJMYUJ': //extreme
-                $jump->code = 'EExp';
-                break;
-            default:
-                $jump->code = '';
-                break;
-        }
-
-
-
-        return $customer->jumps()->save($jump);
 
 
     }

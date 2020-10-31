@@ -1,13 +1,12 @@
 <?php
 
-namespace App\Models;
+namespace App;
 
-//use Illuminate\Database\Eloquent\Model;
 use GoldSpecDigital\LaravelEloquentUUID\Database\Eloquent\Model;
 
 class Client extends Model
 {
-    protected $fillable = ['company','uuid','apiKey'];
+      protected $fillable = ['company','apiKey','user_id'];
 
      public function products()
 	{

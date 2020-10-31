@@ -32,15 +32,24 @@
               <v-list-item-content>
                 <v-list-item-title>{{ item.title }}</v-list-item-title>
               </v-list-item-content>
+
             </v-list-item>
+            <v-list-item>
+            <v-btn small v-if="menu.header == 'Bookeo'" href="https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all" 
+                            color="green"
+                          >
+        <v-icon left>mdi-pipe</v-icon>Connect
+                  </v-btn>
+          </v-list-item>
           </v-list>
+          
         </v-navigation-drawer>
      </v-card>
     </v-col>
   </v-card>
 </template>
 
-<style> div.dashboard { display: flex } </style>
+<style> div.dashboard { display: flex; flex-wrap: wrap; } </style>
 
 <script>
   export default {
@@ -51,7 +60,6 @@
            { 
             header : "Settings", 
             items : [
-              { title: 'Products',  },
               // { path: '/customers', title: 'Customers' },
               { path: '/agents', title: 'Agents' },
               { path: '/addons', title: 'Addons' },
@@ -73,8 +81,15 @@
               { path: '/canceled', title: 'Canceled' },
               { path: '/results', title: 'Search' },
             ]
-          }
-        ],
+          },
+          { 
+            header : "Bookeo", 
+            items : [
+              // { title: 'Connect', path :'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all' },
+              { title: 'Products',  path : 'Products' },
+              ]
+            }
+        ]
 
       }
     },

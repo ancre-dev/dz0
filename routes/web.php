@@ -14,10 +14,12 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('app');
+    return view('welcome');
 });
 
 Route::get('/fillwaiver/{pdf}/{customer}','CustomerController@fill');
+
+Route::get('/bookeointegration','ClientController@store');
 
 Auth::routes();
 

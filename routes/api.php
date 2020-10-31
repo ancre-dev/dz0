@@ -29,6 +29,8 @@ Route::post('jumps/unassign/{id}', 'JumpController@unassign');
 Route::post('jumps/assignInstructor/{id}', 'JumpController@assignInstructor');
 Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor');
 
+Route::post('customers/{uuid}', 'CustomerController@store');
+
 Route::get('/merch/{by}', 'MerchController@index');
 Route::get('customers/search', 'CustomerController@search');
 Route::get('customers/getmerch/{id}', 'CustomerController@getmerh');
@@ -46,3 +48,5 @@ Route::apiResource('/jumps', 'JumpController');
 Route::apiResource('/pilots', 'PilotController');
 Route::apiResource('/plains', 'PlainController');
 Route::apiResource('/flights', 'FlightController');
+Route::apiResource('/clients', 'ClientController');
+Route::apiResource('/products', 'ProductController');
