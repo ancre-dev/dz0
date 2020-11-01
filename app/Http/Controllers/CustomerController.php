@@ -50,12 +50,10 @@ class CustomerController extends Controller
         
 
         if (!$client) {
-            return response('Ivalid URL', 403);
+            return response('Invalid URL', 403);
         } {
 
-
-            $booking = $request->item;
-
+            $booking = $request->item !== null ? $request->item : $request->all();
             
             $newc = array();
 
@@ -94,11 +92,8 @@ class CustomerController extends Controller
 
             
 
-
             $customer = Customer::create($newc);
-
-
-             $jump = new Jump;
+            $jump = new Jump;
 
 
 
