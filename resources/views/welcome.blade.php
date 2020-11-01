@@ -85,17 +85,8 @@
 
             <div class="content">
 
-
-
-
-                @if ( $message ) 
-                
-                    {{$message}}
-
-                @endif
                     
-                    
-                <div class="title m-b-md">Drop Zone MGMT</div>
+                <h1 class="title m-b-md">Drop Zone MGMT</h1>
 
             </div>
         </div>
