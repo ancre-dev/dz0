@@ -42,7 +42,7 @@ class ClientController extends Controller
         ]);
 
        
-        $url = "https://". request()->getHost() ."/api/tours/customers/" . $client->id;
+        $url = "https://". request()->getHost() ."/api/customers/" . $client->id;
 
 
          $webhook = "https://api.bookeo.com/v2/webhooks?apiKey=".$client->apiKey."&secretKey=hlt3UwWunnmldaFQcbbX5E34DY7eygml";
