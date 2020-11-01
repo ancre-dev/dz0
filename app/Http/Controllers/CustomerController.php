@@ -53,34 +53,50 @@ class CustomerController extends Controller
             return response('Ivalid URL', 403);
         } {
 
-            $item = $request->item['customer'];
+
+            $booking = $request->item;
+
+            
             $newc = array();
 
-            $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
-            $newc['emailAddress'] = $item['emailAddress'];
-            $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
-            $newc['gender'] = $item['gender'];
-
-            if ( array_key_exists("dateOfBirth", $item) ) 
-                $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
+            if( array_key_exists('customer', $booking) ) {
 
 
-            $address = array("address1","city","countryCode","state","postcode");
+                $item = $booking['customer'];
 
-            foreach ( $address as $k ) {
 
-                if ( array_key_exists($k, $item['streetAddress']) ) {
+                $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
+                $newc['emailAddress'] = $item['emailAddress'];
+                $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
+                $newc['gender'] = $item['gender'];
 
-                    $newc[$k] = $item['streetAddress'][$k];
+                if ( array_key_exists("dateOfBirth", $item) ) 
+                    $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
 
+
+                $address = array("address1","city","countryCode","state","postcode");
+
+                foreach ( $address as $k ) {
+
+                    if ( array_key_exists($k, $item['streetAddress']) ) {
+
+                        $newc[$k] = $item['streetAddress'][$k];
+
+                    }
                 }
+
+
+            } else {
+
+                $newc['fullName'] = $booking["title"];
+
             }
+
+            
 
 
             $customer = Customer::create($newc);
 
-
-            $booking = $request->item;
 
              $jump = new Jump;
 
