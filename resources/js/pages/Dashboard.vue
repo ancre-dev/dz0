@@ -35,7 +35,7 @@
 
             </v-list-item>
             <v-list-item>
-            <v-btn small v-if="menu.header == 'Bookeo'" :href="'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all&state=' + state" 
+            <v-btn small v-if="menu.header == 'Bookeo'" :href="'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=' + state" 
                             color="green"
                           >
         <v-icon left>mdi-pipe</v-icon>Connect 

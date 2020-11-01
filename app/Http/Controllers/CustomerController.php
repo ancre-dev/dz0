@@ -40,7 +40,7 @@ class CustomerController extends Controller
      * https://www.bookeo.com/api/webhooks/
      *
      */
-    public function store(Request $request, $uuid)
+    public function store(Request $request, $tours,$uuid)
     {
 
 
@@ -58,6 +58,7 @@ class CustomerController extends Controller
 
             $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
             $newc['emailAddress'] = $item['emailAddress'];
+
             $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
             $newc['gender'] = $item['gender'];
 

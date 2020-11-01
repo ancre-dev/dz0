@@ -25459,7 +25459,7 @@ var render = function() {
                                   attrs: {
                                     small: "",
                                     href:
-                                      "https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all&state=" +
+                                      "https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=" +
                                       _vm.state,
                                     color: "green"
                                   }

@@ -81,34 +81,18 @@
             @endif
 
             <div class="content">
-                <?php
-//                     function getStartAndEndDate($week, $year) {
-//   $dto = new DateTime();
-//   $dto->setISODate($year, $week);
-//   $ret['week_start'] = $dto->format('Y-m-d');
-//   $dto->modify('+6 days');
-//   $ret['week_end'] = $dto->format('Y-m-d');
-//   return $ret;
-// }
+                
 
-// $week_array = getStartAndEndDate(31,2020);
-// print_r($week_array);
-                    ?>
-                <div class="title m-b-md">
+               <!--  @if ($request->has('success')) 
+                    @if()
 
-                    Drop Zone MGMT
-                </div>
 
-                <!-- <div class="links">
-                    <a href="https://laravel.com/docs">Docs</a>
-                    <a href="https://laracasts.com">Laracasts</a>
-                    <a href="https://laravel-news.com">News</a>
-                    <a href="https://blog.laravel.com">Blog</a>
-                    <a href="https://nova.laravel.com">Nova</a>
-                    <a href="https://forge.laravel.com">Forge</a>
-                    <a href="https://vapor.laravel.com">Vapor</a>
-                    <a href="https://github.com/laravel/laravel">GitHub</a>
-                </div> -->
+
+                @endif -->
+                    
+                    
+                <div class="title m-b-md">Drop Zone MGMT</div>
+
             </div>
         </div>
     </body>
