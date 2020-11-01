@@ -40,7 +40,7 @@ class CustomerController extends Controller
      * https://www.bookeo.com/api/webhooks/
      *
      */
-    public function store(Request $request, $tours,$uuid)
+    public function store(Request $request,$uuid)
     {
 
 

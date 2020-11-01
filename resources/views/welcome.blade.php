@@ -62,6 +62,9 @@
             .m-b-md {
                 margin-bottom: 30px;
             }
+
+            .text-danger { color: red }
+            .text-success {color: green }
         </style>
     </head>
     <body>
@@ -81,14 +84,15 @@
             @endif
 
             <div class="content">
+
+
+
+
+                @if ( $message ) 
                 
+                    {{$message}}
 
-               <!--  @if ($request->has('success')) 
-                    @if()
-
-
-
-                @endif -->
+                @endif
                     
                     
                 <div class="title m-b-md">Drop Zone MGMT</div>

@@ -56,7 +56,13 @@ class ClientController extends Controller
 
             if ( $response->successful() ) {
 
+
+                return view('welcome', ['message' => "successful connection.Click on the home link" ]);
+
             } else {
+
+
+                return view('welcome', ['message' => "There was an error with your connection please contact support" ]);
 
             }
 
@@ -67,7 +73,7 @@ class ClientController extends Controller
     
             } else {
 
-                    return view('error', ['success' => $request->success ]);
+                    return view('message', ['message' => "successful connection. Click on the home lin" ]);
             }
     
         //return Merch::create($request->all());

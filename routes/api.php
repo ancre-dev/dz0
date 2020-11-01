@@ -29,7 +29,7 @@ Route::post('jumps/unassign/{id}', 'JumpController@unassign');
 Route::post('jumps/assignInstructor/{id}', 'JumpController@assignInstructor');
 Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor');
 
-Route::post('customers/{type}/{uuid}', 'CustomerController@store');
+Route::post('customers/{uuid}', 'CustomerController@store');
 
 Route::get('/merch/{by}', 'MerchController@index');
 Route::get('customers/search', 'CustomerController@search');
