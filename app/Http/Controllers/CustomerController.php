@@ -8,6 +8,7 @@ use App\Load;
 use App\Client;
 use Illuminate\Http\Request;
 use mikehaertl\pdftk\Pdf;  
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
 
@@ -24,7 +25,8 @@ class CustomerController extends Controller
      */
     public function index()
     {
-           return Customer::all();
+
+           return Customer::id();
     }
 
     /**
@@ -43,9 +45,6 @@ class CustomerController extends Controller
     public function store(Request $request, $uuid)
     {
 
-
-
-
         $client = Client::find($uuid);
         
 
@@ -56,6 +55,8 @@ class CustomerController extends Controller
             $booking = $request->item !== null ? $request->item : $request->all();
             
             $newc = array();
+            $newc['client_id'] = $uuid;
+
 
             if( array_key_exists('customer', $booking) ) {
 
@@ -96,7 +97,7 @@ class CustomerController extends Controller
             $jump = new Jump;
 
 
-
+            $newc->client_id = $uuid;
 
              $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
 

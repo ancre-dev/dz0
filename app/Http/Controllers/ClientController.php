@@ -30,22 +30,53 @@ class ClientController extends Controller
      */
     public function store(Request $request)
     {
-        
+    
+        return Client::create($request->all());
+    }
 
-        
-    if( $request->success === "true") {
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
 
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    //public function update(Request $request, $uuid)
+    public function update(Request $request)
+
+
+    {
+
+        if( $request->success === "true") {
+
+        $uuid = Auth::user()->client_id;
+
+
+        $client = Client::find($uuid);
+        $client->update(['apiKey' => $request->apiKey]);
          
-        $client = Client::create(
-            ['user_id' => Auth::id(),
-            'apiKey' => $request->apiKey
-        ]);
+        // $client = Client::find(
+        //     ['user_id' => Auth::id(),
+        //     'apiKey' => $request->apiKey
+        // ]);
 
        
         $url = "https://". request()->getHost() ."/api/customers/" . $client->id;
 
 
-         $webhook = "https://api.bookeo.com/v2/webhooks?apiKey=".$client->apiKey."&secretKey=hlt3UwWunnmldaFQcbbX5E34DY7eygml";
+
+         $webhook = "https://api.bookeo.com/v2/webhooks?apiKey=".$request->apiKey."&secretKey=hlt3UwWunnmldaFQcbbX5E34DY7eygml";
 
 
             $response = Http::post($webhook, [
@@ -75,31 +106,6 @@ class ClientController extends Controller
 
                     return view('bookeo', ['message' => "successful connection. Permissions Granted. One more step to go" ]);
             }
-    
-        //return Merch::create($request->all());
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
     }
 
     /**

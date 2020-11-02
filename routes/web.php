@@ -19,7 +19,7 @@ Route::get('/', function () {
 
 Route::get('/fillwaiver/{pdf}/{customer}','CustomerController@fill');
 
-Route::get('/bookeointegration','ClientController@store');
+Route::get('/bookeointegration','ClientController@update');
 
 Auth::routes();
 

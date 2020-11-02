@@ -19,7 +19,6 @@ class CreateClientsTable extends Migration
             $table->uuid('id')->primary();
             $table->string('company');
             $table->string('apiKey');
-            $table->foreignId('user_id')->nullable()->constrained();
             $table->timestamps();
         });
     }

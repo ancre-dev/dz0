@@ -32,6 +32,8 @@ class CreateCustomersTable extends Migration
             $table->string('countryCode');
             $table->string('phoneNumber')->nullable();
             
+            $table->uuid('client_id');
+            $table->foreign('client_id')->references('id')->on('clients')->nullable();
             // $table->string('previousJumps')->nullable();
             // $table->string('uspaNum')->nullable();
 
