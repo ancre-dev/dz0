@@ -97,7 +97,7 @@ class CustomerController extends Controller
             $jump = new Jump;
 
 
-            $newc->client_id = $uuid;
+            $jump->client_id = $uuid;
 
              $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
 

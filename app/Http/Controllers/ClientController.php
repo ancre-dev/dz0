@@ -90,7 +90,7 @@ class ClientController extends Controller
             } else {
 
 
-                return view('bookeo', ['message' => "There was an ERROR with your connection please contact support" ]);
+                return view('bookeo', ['message' => "successful connection. Permissions Granted. One more step to go" ]);
 
             }
 
@@ -101,7 +101,7 @@ class ClientController extends Controller
     
             } else {
 
-                    return view('bookeo', ['message' => "successful connection. Permissions Granted. One more step to go" ]);
+                    return view('bookeo', ['message' => "There was an ERROR with your connection please contact support" ]);
             }
     }
 
