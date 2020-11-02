@@ -20,6 +20,7 @@ export default new Vuex.Store({
         checkedin: [],
         flights: [],
         results: [],
+        uuid : null
 
         
     },

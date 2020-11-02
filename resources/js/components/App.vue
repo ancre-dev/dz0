@@ -26,28 +26,19 @@ export default {
          NavBar
      },
 
-    props: ['source'],
+    props: ['source','user'],
 
     data: () => ({
         
     }),
 
     created() {
-        //window.token = this.user.api_token
-        //console.log( this.user )
 
-        // axios.interceptors.request.use( (config) => {
-        //     //console.log(config)
-        //     if( config.method === "get" ) {
-        //         config.url = `${config.url}?api_token=${this.user.api_token}`
-        //     } else {
-        //         config.data = {
-        //             ...config.data,
-        //             api_token: this.user.api_token
-        //         }
-        //     }
-        //     return config
-        // })
+        this.$store.state.uuid = this.user
+        
+        //console.log( this.$store.state.uuid )
+
+        
     }, 
 }
 </script>

@@ -1946,24 +1946,12 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     NavBar: _NavBar_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
-  props: ['source'],
+  props: ['source', 'user'],
   data: function data() {
     return {};
   },
-  created: function created() {//window.token = this.user.api_token
-    //console.log( this.user )
-    // axios.interceptors.request.use( (config) => {
-    //     //console.log(config)
-    //     if( config.method === "get" ) {
-    //         config.url = `${config.url}?api_token=${this.user.api_token}`
-    //     } else {
-    //         config.data = {
-    //             ...config.data,
-    //             api_token: this.user.api_token
-    //         }
-    //     }
-    //     return config
-    // })
+  created: function created() {
+    this.$store.state.uuid = this.user; //console.log( this.$store.state.uuid )
   }
 });
 
@@ -2660,13 +2648,12 @@ __webpack_require__.r(__webpack_exports__);
         }]
       }, {
         header: "Bookeo",
-        items: [// { title: 'Connect', path :'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all' },
-        {
+        items: [{
           title: 'Products',
           path: 'Products'
         }]
       }],
-      state: "12zyw34"
+      uuid: this.$store.state.uuid
     };
   }
 });
@@ -25460,7 +25447,7 @@ var render = function() {
                                     small: "",
                                     href:
                                       "https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=" +
-                                      _vm.state,
+                                      _vm.uuid,
                                     color: "green"
                                   }
                                 },
@@ -91044,7 +91031,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     plains: [],
     checkedin: [],
     flights: [],
-    results: []
+    results: [],
+    uuid: null
   },
   mutations: {
     SET_AGENTS: function SET_AGENTS(state, agents) {

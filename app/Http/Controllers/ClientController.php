@@ -60,21 +60,18 @@ class ClientController extends Controller
 
         if( $request->success === "true") {
 
-        $uuid = Auth::user()->client_id;
+         $uuid = $request->state;
 
-
+//var_dump($request->state); die();
         $client = Client::find($uuid);
         $client->update(['apiKey' => $request->apiKey]);
          
-        // $client = Client::find(
-        //     ['user_id' => Auth::id(),
-        //     'apiKey' => $request->apiKey
-        // ]);
+        //var_dump($client); die();
 
        
-        $url = "https://". request()->getHost() ."/api/customers/" . $client->id;
+        $url = "https://". request()->getHost() ."/api/customers/" . $uuid;
 
-
+        //var_dump($url); die();
 
          $webhook = "https://api.bookeo.com/v2/webhooks?apiKey=".$request->apiKey."&secretKey=hlt3UwWunnmldaFQcbbX5E34DY7eygml";
 
@@ -88,7 +85,7 @@ class ClientController extends Controller
             if ( $response->successful() ) {
 
 
-                return view('bookeo', ['message' => "successful connection.Click on the home link" ]);
+                return view('bookeo', ['message' => "successful connection.Click on the Home link" ]);
 
             } else {
 
