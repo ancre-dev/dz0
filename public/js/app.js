@@ -3265,9 +3265,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+        this.editedItem.customer_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          _this4.editedItem.customer_id = response.data.customer_id;
-
+          //this.editedItem.customer_id = response.data.customer_id;
           _this4.jumps.push(_this4.editedItem);
 
           _this4.saved = true;
