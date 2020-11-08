@@ -11,6 +11,7 @@ use App\Flight;
 use App\Merch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Collection;
 
 class JumpController extends Controller
@@ -26,6 +27,7 @@ class JumpController extends Controller
 
 
         if ( $filter == 'checked-in' ) {
+
            $customers = DB::table('customers')
            ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW, instructor_id as instructorId'))
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
@@ -50,12 +52,18 @@ class JumpController extends Controller
         }
         else {
 
+
+            //var_dump(Auth::user()); die();
+
         $customers = DB::table('jumps')
             ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
-            ->whereDate('startTime', '>=', date('Y-m-d'))
+            ->whereDate('startTime', '=', date('Y-m-d'))
             ->where('status', '=', 1)
+            //->
             ->orderBy('startTime','ASC')
-            ->get(); 
+            ->get();
+
+            //var_dump($customers); die();
 
 
         collect($customers)->map(function ($c) {

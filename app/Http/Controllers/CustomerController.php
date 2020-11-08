@@ -91,7 +91,9 @@ class CustomerController extends Controller
 
             }
 
-            
+            //var_dump($newc); die();
+
+            //TIME ZONE
 
             $customer = Customer::create($newc);
             $jump = new Jump;
@@ -99,7 +101,12 @@ class CustomerController extends Controller
 
             $jump->client_id = $uuid;
 
+
+            date_default_timezone_set('America/Phoenix');
              $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
+
+
+             //var_dump($jump->startTime); die();
 
             $jump->price = $booking['price']['totalGross']['amount'];
 
@@ -119,7 +126,7 @@ class CustomerController extends Controller
                     $jump->code = 'NS';
                     break;
                     
-                case '41556Y6CJRH1735A07AC58_PNUXUNMH': //canyon
+                case '3152UN6RAE175621EA534': //canyon
                     $jump->code = 'CExp';
                     break;
                 case '41556Y6CJRH1735A07AC58_XTLJMYUJ': //extreme
