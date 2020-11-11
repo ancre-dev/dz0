@@ -10,6 +10,6 @@ class Client extends Model
 
      public function products()
 	{
-	    return $this->hasMany('Product');
+	    return $this->hasMany('App\Product');
 	}
 }

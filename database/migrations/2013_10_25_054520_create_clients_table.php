@@ -18,6 +18,7 @@ class CreateClientsTable extends Migration
         
             $table->uuid('id')->primary();
             $table->string('company');
+            $table->string('timezone');
             $table->string('apiKey');
             $table->timestamps();
         });

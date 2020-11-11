@@ -35,6 +35,7 @@ Route::get('/merch/{by}', 'MerchController@index');
 Route::get('customers/search', 'CustomerController@search');
 Route::get('customers/getmerch/{id}', 'CustomerController@getmerh');
 Route::get('instructors/select', 'InstructorController@select');
+Route::post('products/import/{uuid}', 'ProductController@import');
 
 
 Route::apiResource('/agents', 'AgentController');

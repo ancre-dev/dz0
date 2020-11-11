@@ -20,12 +20,17 @@ export default new Vuex.Store({
         checkedin: [],
         flights: [],
         results: [],
+        products: [],
         uuid : null
 
         
     },
 
     mutations: {
+        SET_PRODUCTS (state, products) {
+            state.products = products
+        },
+
         SET_AGENTS (state, agents) {
             state.agents = agents
         },
@@ -79,6 +84,12 @@ export default new Vuex.Store({
     },
 
     actions: {
+        async fetchProducts ({ commit }) {
+            const response = await axios.get(`/api/products`)
+            const products = response.data
+            commit('SET_PRODUCTS', products)
+        },
+
         async fetchData ({ commit }) {
             const response = await axios.get(`/api/agents`)
             const agents = response.data

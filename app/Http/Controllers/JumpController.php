@@ -24,7 +24,7 @@ class JumpController extends Controller
     public function index($filter)
     {
         
-
+        date_default_timezone_set('America/Phoenix');
 
         if ( $filter == 'checked-in' ) {
 
@@ -32,7 +32,7 @@ class JumpController extends Controller
            ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW, instructor_id as instructorId'))
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
-            ->whereDate('startTime', '>=', date('Y-m-d'))
+            ->whereDate('startTime', '=', date('Y-m-d'))
             ->where('status', '=', 2)
             ->orderBy('startTime','ASC')
             ->get();

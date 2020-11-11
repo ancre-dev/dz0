@@ -18,6 +18,7 @@ import Plain from './pages/Plain'
 import Manifest from './pages/Manifest'
 import Results from './pages/Results'
 import Dashboard from './pages/Dashboard'
+import Product from './pages/Product'
 
 Vue.use(VueRouter)
 
@@ -39,5 +40,6 @@ export default new VueRouter({
         { path: '/manifest', component: Manifest },
         { path: '/results', component: Results },
         { path: '/dashboard', component: Dashboard },
+        { path: '/products', component: Product },
     ]
 })

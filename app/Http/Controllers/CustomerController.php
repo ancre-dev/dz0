@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Customer;
+use App\Product;
 use App\Jump;
 use App\Load;
 use App\Client;
@@ -46,7 +47,8 @@ class CustomerController extends Controller
     {
 
         $client = Client::find($uuid);
-        
+            
+ 
 
         if (!$client) {
             return response('Invalid URL', 403);
@@ -91,22 +93,18 @@ class CustomerController extends Controller
 
             }
 
-            //var_dump($newc); die();
-
-            //TIME ZONE
-
+//var_dump($newc); die();
+            
             $customer = Customer::create($newc);
             $jump = new Jump;
 
 
             $jump->client_id = $uuid;
-
+//var_dump($jump); die();
 
             date_default_timezone_set('America/Phoenix');
              $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
 
-
-             //var_dump($jump->startTime); die();
 
             $jump->price = $booking['price']['totalGross']['amount'];
 
@@ -119,23 +117,10 @@ class CustomerController extends Controller
 
             }
 
+            $products = $this->getProducts();
+            $jump->code = $products[$booking['productId']];
 
-            switch ($booking['productId']) {
 
-                case '41556Y6CJRH1735A07AC58_MFAPYKWW': //naked
-                    $jump->code = 'NS';
-                    break;
-                    
-                case '3152UN6RAE175621EA534': //canyon
-                    $jump->code = 'CExp';
-                    break;
-                case '41556Y6CJRH1735A07AC58_XTLJMYUJ': //extreme
-                    $jump->code = 'EExp';
-                    break;
-                default:
-                    $jump->code = '';
-                    break;
-            }
 
 
 
@@ -307,5 +292,24 @@ class CustomerController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+
+    private function getProducts() {
+
+        $products = Product::all();
+
+        $p = [];
+
+
+            $products = $products->all();
+
+            foreach ($products as $val) {
+
+                $p[$val->productId] = $val->code;
+                
+            }
+
+        return $p;
     }
 }

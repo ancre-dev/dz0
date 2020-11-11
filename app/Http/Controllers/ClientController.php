@@ -62,11 +62,11 @@ class ClientController extends Controller
 
          $uuid = $request->state;
 
-//var_dump($request->state); die();
+
         $client = Client::find($uuid);
         $client->update(['apiKey' => $request->apiKey]);
          
-        //var_dump($client); die();
+
 
        
         $url = "https://". request()->getHost() ."/api/customers/" . $uuid;

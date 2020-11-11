@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Product;
+use App\Client;
+
 use Illuminate\Http\Request;
+
 
 class ProductController extends Controller
 {
@@ -13,7 +17,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
+        return Product::all();
     }
 
     /**
@@ -25,6 +29,48 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         //
+    }
+
+    /**
+     * Batch import from bookeo.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function import(Request $request, $uuid)
+    {
+
+
+         $bookeo_products = [];
+         $f = ['name','description','productId','productCode','price'];
+
+
+
+         foreach ($request->data as $p) {
+
+            foreach ($f as $key) {
+
+
+                if($key == 'price') {
+
+                    $p[$key] = $p['defaultRates'][0]['price']['amount'];
+
+
+                } else { $p[$key] = $p[$key]; }
+
+                
+            }
+
+           // $p['client_id'] = $uuid;
+            $bookeo_products[] = $p;
+
+             
+         }
+
+         $client = Client::find($uuid);
+
+
+        return $client->products()->createMany($bookeo_products);
     }
 
     /**
@@ -47,7 +93,10 @@ class ProductController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $product = Product::find($id);
+        $product->update($request->all());
+
+        return $product;
     }
 
     /**
