@@ -239,8 +239,11 @@
 
                             <v-col>
                                <v-select v-model="editedItem.code"
-                                  :items="['NS','CExp','EExp','LS','Comp','PPNS','PPCExp','PPEExp','GVNS','GVCExp','GVEExp']"
-                                  :rules="codeRules"
+                                  :items="products"
+                                    :rules="codeRules"
+                                    item-text="code"
+                                            item-value="code"
+                                    :value="editedItem.code"
                                   label="Package Code"
                                   >
                                   </v-select>
@@ -457,6 +460,7 @@ import Search from '../components/Search.vue'
             ...mapState(['jumps']),
             ...mapState(['addons']),
             ...mapState(['merch']),
+            ...mapState(['products']),
 
 
             agents() {  
@@ -480,42 +484,13 @@ import Search from '../components/Search.vue'
 
 
               if(this.editedIndex === -1) {
+                
 
-                  switch(this.editedItem.code) {
-
-                      case  "NS" :
-
-                     return this.editedItem.price = 299;
-
-                      break;
-
-                      case  "CExp" :
-
-                     return this.editedItem.price = 439;
-
-                      break;
-
-                      case  "EExp" :
-
-                     return this.editedItem.price = 479;
-
-                      break;
+                const selProdObject = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null;
 
 
-                      case  "LS" :
-
-                     return this.editedItem.price = 209;
-
-                      break;
-
-                      default :
-
-                      return this.editedItem.price = 0;
-
-                      break;
-
-
-                  }
+                return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0;
+                  
 
               } else {
 
@@ -695,7 +670,6 @@ import Search from '../components/Search.vue'
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
 
-                        //this.editedItem.customer_id = response.data.customer_id;
 
 
                         this.jumps.push(this.editedItem)

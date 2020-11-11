@@ -1951,6 +1951,7 @@ __webpack_require__.r(__webpack_exports__);
     return {};
   },
   created: function created() {
+    this.$store.dispatch('fetchProducts');
     this.$store.state.uuid = this.user; //console.log( this.$store.state.uuid )
   }
 });
@@ -3027,6 +3028,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3126,7 +3130,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('fetchData');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), {}, {
     agents: function agents() {
       this.$store.state.agents.unshift({
         id: null,
@@ -3147,28 +3151,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     price: function price() {
+      var _this = this;
+
       if (this.editedIndex === -1) {
-        switch (this.editedItem.code) {
-          case "NS":
-            return this.editedItem.price = 299;
-            break;
-
-          case "CExp":
-            return this.editedItem.price = 439;
-            break;
-
-          case "EExp":
-            return this.editedItem.price = 479;
-            break;
-
-          case "LS":
-            return this.editedItem.price = 209;
-            break;
-
-          default:
-            return this.editedItem.price = 0;
-            break;
-        }
+        var selProdObject = this.editedItem.code ? this.products.find(function (x) {
+          return x.code === _this.editedItem.code;
+        }) : null;
+        return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0;
       } else {
         return this.editedItem.price;
       }
@@ -3178,14 +3167,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (w >= 210 && w <= 230) return 35;else if (w > 230) return 60;else return 0;
     },
     merch_total: function merch_total() {
-      var _this = this;
+      var _this2 = this;
 
       this.selectedMerch = [];
 
       if (this.editedItem.billItems && this.editedItem.billItems.length > 0) {
         for (var i = this.editedItem.billItems.length - 1; i >= 0; i--) {
           var selMerchObject = this.merch.find(function (x) {
-            return x.id === _this.editedItem.billItems[i];
+            return x.id === _this2.editedItem.billItems[i];
           });
           if (typeof selMerchObject !== 'undefined') this.selectedMerch.push(selMerchObject);
         }
@@ -3219,11 +3208,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: {
     cancelJump: function cancelJump(item) {
-      var _this2 = this;
+      var _this3 = this;
 
       var index = this.jumps.indexOf(item);
       confirm('Are you sure you want to cancel this jump?') && axios.put('/api/jumps/cancel/' + item.id).then(function (response) {
-        _this2.jumps.splice(index, 1);
+        _this3.jumps.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -3237,17 +3226,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.dialog = true;
     },
     close: function close() {
-      var _this3 = this;
+      var _this4 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this3.editedItem = Object.assign({}, _this3.defaultItem);
-        _this3.editedIndex = -1;
-        _this3.saved = false;
+        _this4.editedItem = Object.assign({}, _this4.defaultItem);
+        _this4.editedIndex = -1;
+        _this4.saved = false;
       });
     },
     save: function save() {
-      var _this4 = this;
+      var _this5 = this;
 
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
@@ -3255,10 +3244,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.price = this.price;
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           //Object.assign(this.jumps[this.editedIndex], this.editedItem)
-          _this4.saved = true;
-          _this4.formTitle === 'Check-in';
+          _this5.saved = true;
+          _this5.formTitle === 'Check-in';
 
-          _this4.jumps.splice(_this4.editedIndex, 1);
+          _this5.jumps.splice(_this5.editedIndex, 1);
         })["catch"](function (err) {
           console.log(err);
         });
@@ -3267,10 +3256,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
         this.editedItem.customer_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          //this.editedItem.customer_id = response.data.customer_id;
-          _this4.jumps.push(_this4.editedItem);
+          _this5.jumps.push(_this5.editedItem);
 
-          _this4.saved = true;
+          _this5.saved = true;
         })["catch"](function (err) {
           console.log(err);
         });
@@ -4715,9 +4703,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }]
     };
   },
-  mounted: function mounted() {
-    this.$store.dispatch('fetchProducts');
-  },
+  // mounted () {
+  //     this.$store.dispatch('fetchProducts')
+  // },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), {}, {
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Product' : 'Edit Product';
@@ -26378,20 +26366,11 @@ var render = function() {
                                     [
                                       _c("v-select", {
                                         attrs: {
-                                          items: [
-                                            "NS",
-                                            "CExp",
-                                            "EExp",
-                                            "LS",
-                                            "Comp",
-                                            "PPNS",
-                                            "PPCExp",
-                                            "PPEExp",
-                                            "GVNS",
-                                            "GVCExp",
-                                            "GVEExp"
-                                          ],
+                                          items: _vm.products,
                                           rules: _vm.codeRules,
+                                          "item-text": "code",
+                                          "item-value": "code",
+                                          value: _vm.editedItem.code,
                                           label: "Package Code"
                                         },
                                         model: {

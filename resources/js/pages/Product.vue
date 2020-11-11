@@ -94,9 +94,9 @@
             }
         },
 
-        mounted () {
-            this.$store.dispatch('fetchProducts')
-        },
+        // mounted () {
+        //     this.$store.dispatch('fetchProducts')
+        // },
 
 
         computed: {

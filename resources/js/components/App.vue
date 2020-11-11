@@ -33,7 +33,7 @@ export default {
     }),
 
     created() {
-
+        this.$store.dispatch('fetchProducts')
         this.$store.state.uuid = this.user
         
         //console.log( this.$store.state.uuid )
