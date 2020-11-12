@@ -3374,7 +3374,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchData');
+    this.$store.dispatch('fetchInstructors');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
     formTitle: function formTitle() {

@@ -76,7 +76,7 @@
         },
 
         mounted () {
-            this.$store.dispatch('fetchData')
+            this.$store.dispatch('fetchInstructors')
         },
 
 
