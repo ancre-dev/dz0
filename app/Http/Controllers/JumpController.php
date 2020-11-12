@@ -61,9 +61,7 @@ class JumpController extends Controller
             ->where('status', '=', 1)
             //->
             ->orderBy('startTime','ASC')
-            ->get();
-
-            //var_dump($customers); die();
+            ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
 
 
         collect($customers)->map(function ($c) {
@@ -219,16 +217,27 @@ class JumpController extends Controller
 
         $customer = Customer::find($request->customer_id);
         
+        
 
         foreach ($customer->getFillable() as $field) {
-            
-            $jump->customer->$field = $request->$field;
+
+
+            if (array_key_exists($field, $request->all())) {
+
+                
+
+                if ($request->$field !== NULL) { 
+                    $jump->customer->$field = $request->$field;
+
+                }
+
+               // 
+            }
         }
 
         foreach ($jump->getFillable() as $field) {
 
-            $jump->$field = $request->$field;
-
+            if ($field != "client_id") $jump->$field = $request->$field;
             
 
             if($field == "status"){ echo $field; var_dump($jump->$field);}

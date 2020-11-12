@@ -120,10 +120,6 @@ class CustomerController extends Controller
             $products = $this->getProducts();
             $jump->code = $products[$booking['productId']];
 
-
-
-
-
             return $customer->jumps()->save($jump);
         }
 
