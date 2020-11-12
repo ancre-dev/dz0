@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use DateTime;
 use App\Pilot;
 use App\Flight;
 use Illuminate\Http\Request;
@@ -17,13 +17,16 @@ class FlightController extends Controller
      */
     public function index()
     {
+        date_default_timezone_set('America/Phoenix');
+
         $flights = DB::table('flights')
         ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, pilot_id, plain_id, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
         ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
         ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
+        ->whereDate('flights.created_at', '=', date('Y-m-d'))
             ->get();
 
-
+  
         collect($flights)->map(function ($c) {
 
             if ($c->assigned_jumps ) {
@@ -44,6 +47,7 @@ class FlightController extends Controller
      */
     public function store(Request $request)
     {
+            date_default_timezone_set('America/Phoenix');
             return Flight::create($request->all());
     }
 

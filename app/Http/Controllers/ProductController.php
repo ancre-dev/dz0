@@ -44,7 +44,7 @@ class ProductController extends Controller
          $bookeo_products = [];
          $f = ['name','description','productId','productCode','price'];
 
-
+        if ($request->data ) {
 
          foreach ($request->data as $p) {
 
@@ -61,16 +61,25 @@ class ProductController extends Controller
                 
             }
 
-           // $p['client_id'] = $uuid;
+           
             $bookeo_products[] = $p;
 
              
          }
 
-         $client = Client::find($uuid);
+            $client = Client::find($uuid);
+
+            if (!$client) {
+                return response('Invalid URL', 403);
+            } else {
+                return $client->products()->createMany($bookeo_products);
+            }
 
 
-        return $client->products()->createMany($bookeo_products);
+
+        } else {
+            return response('Empty Body Not Allowed', 403);
+        }
     }
 
     /**

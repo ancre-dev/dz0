@@ -665,7 +665,8 @@ import Search from '../components/Search.vue'
                   this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
                   this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
-                  this.editedItem.customer_id = this.$store.state.uuid
+                  this.editedItem.client_id = this.$store.state.uuid
+
 
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
