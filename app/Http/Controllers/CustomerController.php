@@ -30,6 +30,8 @@ class CustomerController extends Controller
            return Customer::id();
     }
 
+
+
     /**
      * Store a newly created resource in storage.
 
@@ -93,14 +95,92 @@ class CustomerController extends Controller
 
             }
 
-//var_dump($newc); die();
+            return $this->savetodb($newc, $b, $uuid);
             
-            $customer = Customer::create($newc);
+            // $customer = Customer::create($newc);
+            // $jump = new Jump;
+
+
+            // $jump->client_id = $uuid;
+
+
+            // date_default_timezone_set('America/Phoenix');
+            //  $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
+
+
+            // $jump->price = $booking['price']['totalGross']['amount'];
+
+            // $bookeo_fields = ['productId', 'productName', 'bookingNumber','paymentMethod', 'transport', 'creationAgent'];
+
+            // foreach ( $bookeo_fields as $b ) {
+
+            //  if (array_key_exists($b, $booking))
+            //    $jump->$b = $booking[$b];
+
+            // }
+
+            // $products = $this->getProducts();
+            // $jump->code = $products[$booking['productId']];
+
+            // return $customer->jumps()->save($jump);
+        }
+
+
+    }
+
+
+    /**
+     * Batch import from bookeo.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function import(Request $request, $uuid)
+    {
+        
+        $client = Client::find($uuid);
+
+            if (!$client) {
+                return response('Invalid URL', 403);
+            } else {
+                
+
+                    if ($request->data ) {
+
+
+                        $bookeo_customers = [];
+                        $newc = ['client_id' => $uuid];
+                        $bookings = $request->data;
+                        
+
+
+                        foreach ($bookings as $b) {
+
+                            $newc['fullName'] = $b['title'];
+                            $bookeo_customers[] = $this->savetodb($newc, $b, $uuid);
+                        }
+
+                        return $bookeo_customers;
+
+
+                    } else {
+                        return response('Empty Body Not Allowed', 403);
+                    }
+
+                
+            }
+    }
+
+
+
+    private function savetodb($newcustomer, $booking, $uuid) {
+
+            $customer = Customer::create($newcustomer);
             $jump = new Jump;
 
 
             $jump->client_id = $uuid;
-//var_dump($jump); die();
+
 
             date_default_timezone_set('America/Phoenix');
              $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
@@ -121,10 +201,9 @@ class CustomerController extends Controller
             $jump->code = $products[$booking['productId']];
 
             return $customer->jumps()->save($jump);
-        }
-
 
     }
+
 
     /**
      * Find jumps

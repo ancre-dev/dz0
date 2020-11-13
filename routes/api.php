@@ -34,8 +34,10 @@ Route::post('customers/{uuid}', 'CustomerController@store');
 Route::get('/merch/{by}', 'MerchController@index');
 Route::get('customers/search', 'CustomerController@search');
 Route::get('customers/getmerch/{id}', 'CustomerController@getmerh');
+Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::get('instructors/select', 'InstructorController@select');
 Route::post('products/import/{uuid}', 'ProductController@import');
+Route::post('customers/import/{uuid}', 'CustomerController@import');
 
 
 Route::apiResource('/agents', 'AgentController');

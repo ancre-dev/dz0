@@ -39,47 +39,44 @@ class ProductController extends Controller
      */
     public function import(Request $request, $uuid)
     {
-
-
-         $bookeo_products = [];
-         $f = ['name','description','productId','productCode','price'];
-
-        if ($request->data ) {
-
-         foreach ($request->data as $p) {
-
-            foreach ($f as $key) {
-
-
-                if($key == 'price') {
-
-                    $p[$key] = $p['defaultRates'][0]['price']['amount'];
-
-
-                } else { $p[$key] = $p[$key]; }
-
-                
-            }
-
-           
-            $bookeo_products[] = $p;
-
-             
-         }
-
-            $client = Client::find($uuid);
+        
+        $client = Client::find($uuid);
 
             if (!$client) {
                 return response('Invalid URL', 403);
             } else {
-                return $client->products()->createMany($bookeo_products);
+                
+
+                    if ($request->data ) {
+
+
+                        $bookeo_products = [];
+                        $f = ['name','description','productId','productCode','price'];
+
+                        foreach ($request->data as $p) {
+
+                            foreach ($f as $key) {
+
+                                if($key == 'price') {
+
+                                    $p[$key] = $p['defaultRates'][0]['price']['amount'];
+
+                                } else { $p[$key] = $p[$key]; }
+                                
+                            }
+                           
+                            $bookeo_products[] = $p;
+                         }
+
+                        return $client->products()->createMany($bookeo_products);
+
+
+                    } else {
+                        return response('Empty Body Not Allowed', 403);
+                    }
+
+                
             }
-
-
-
-        } else {
-            return response('Empty Body Not Allowed', 403);
-        }
     }
 
     /**
