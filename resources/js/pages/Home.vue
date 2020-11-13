@@ -36,6 +36,7 @@
                                     v-model="editedItem.dateOfBirth" type="date"
                                     label="DOB"
                                     required
+                                    :max="min_dob"
                                   ></v-text-field>
 
                                   <v-text-field type="number"
@@ -422,6 +423,7 @@ import Search from '../components/Search.vue'
                     paymentMethod: '',
                     transport: '',
                     tips: 0,
+                    
 
                     pdf: 'single',
 
@@ -452,6 +454,12 @@ import Search from '../components/Search.vue'
         mounted () {
 
             this.$store.dispatch('fetchData')
+
+      //        var d = new Date();
+
+      // d.setFullYear(d.getFullYear() - 18) 
+          
+             
             
         },
         
@@ -461,6 +469,25 @@ import Search from '../components/Search.vue'
             ...mapState(['addons']),
             ...mapState(['merch']),
             ...mapState(['products']),
+            
+
+            min_dob () {
+              var d = new Date();
+
+              d.setFullYear(d.getFullYear() - 18)
+              d.toLocaleString({timeZone: 'America/Phoenix'})
+
+              var month = '' + (d.getMonth() + 1),
+              day = '' + d.getDate(),
+              year = d.getFullYear();
+
+              if (month.length < 2) 
+                  month = '0' + month;
+              if (day.length < 2) 
+                  day = '0' + day;
+
+              return [year, month, day].join('-');
+            },
 
 
             agents() {  

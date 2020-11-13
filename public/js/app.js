@@ -3031,6 +3031,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3128,9 +3129,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchData');
+    this.$store.dispatch('fetchData'); //        var d = new Date();
+    // d.setFullYear(d.getFullYear() - 18) 
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), {}, {
+    min_dob: function min_dob() {
+      var d = new Date();
+      d.setFullYear(d.getFullYear() - 18);
+      d.toLocaleString({
+        timeZone: 'America/Phoenix'
+      });
+      var month = '' + (d.getMonth() + 1),
+          day = '' + d.getDate(),
+          year = d.getFullYear();
+      if (month.length < 2) month = '0' + month;
+      if (day.length < 2) day = '0' + day;
+      return [year, month, day].join('-');
+    },
     agents: function agents() {
       this.$store.state.agents.unshift({
         id: null,
@@ -25776,7 +25791,8 @@ var render = function() {
                                         attrs: {
                                           type: "date",
                                           label: "DOB",
-                                          required: ""
+                                          required: "",
+                                          max: _vm.min_dob
                                         },
                                         model: {
                                           value: _vm.editedItem.dateOfBirth,
@@ -28408,7 +28424,7 @@ var render = function() {
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
-        attrs: { headers: _vm.headers, items: _vm.merch, "items-per-page": 10 },
+        attrs: { headers: _vm.headers, items: _vm.merch, "items-per-page": 50 },
         scopedSlots: _vm._u([
           {
             key: "item.actions",

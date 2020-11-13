@@ -68,7 +68,7 @@
         <v-data-table
             :headers="headers"
             :items="merch"
-            :items-per-page="10"
+            :items-per-page="50"
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
