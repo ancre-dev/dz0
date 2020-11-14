@@ -278,10 +278,10 @@ class JumpController extends Controller
      */
     public function search(Request $request) {
 
+        date_default_timezone_set('America/Phoenix');
 
      if($request->filter) {
-
-        date_default_timezone_set('America/Phoenix');
+        
         $range = json_decode($request->filter);
         $from = date($range->start);
         $to = date($range->end . " 23:59:00");
