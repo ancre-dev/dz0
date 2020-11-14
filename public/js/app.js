@@ -3168,14 +3168,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     price: function price() {
       var _this = this;
 
-      if (this.editedIndex === -1) {
-        var selProdObject = this.editedItem.code ? this.products.find(function (x) {
-          return x.code === _this.editedItem.code;
-        }) : null;
-        return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0;
-      } else {
-        return this.editedItem.price;
-      }
+      //if(this.editedIndex === -1) {
+      var selProdObject = this.editedItem.code ? this.products.find(function (x) {
+        return x.code === _this.editedItem.code;
+      }) : null;
+      return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0; // } else {
+      //   return this.editedItem.price
+      // }
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
