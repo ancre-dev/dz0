@@ -57,36 +57,55 @@ class CustomerController extends Controller
         } {
 
             $booking = $request->item !== null ? $request->item : $request->all();
+            $products = $this->getProducts();
             
             $newc = array();
             $newc['client_id'] = $uuid;
 
 
-            if( array_key_exists('customer', $booking) ) {
+
+            if( array_key_exists('participants', $booking) ) { 
+            
+
+                $participants = [];
+
+                $bookeo_par = $booking['participants']['details'];
+
+                foreach ($bookeo_par as $participant) {
+
+                    $newc = $this->getdetails($newc, $participant['personDetails']);
+                    $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
+                }
+
+                return $participants;
+
+                
+
+            } elseif( array_key_exists('customer', $booking) ) {
 
 
                 $item = $booking['customer'];
+                $newc = $this->getdetails($newc, $item);
+
+                // $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
+                // $newc['emailAddress'] = $item['emailAddress'];
+                // $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
+                // $newc['gender'] = $item['gender'];
+
+                // if ( array_key_exists("dateOfBirth", $item) ) 
+                //     $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
 
 
-                $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
-                $newc['emailAddress'] = $item['emailAddress'];
-                $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
-                $newc['gender'] = $item['gender'];
+                // $address = array("address1","city","countryCode","state","postcode");
 
-                if ( array_key_exists("dateOfBirth", $item) ) 
-                    $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
+                // foreach ( $address as $k ) {
 
+                //     if ( array_key_exists($k, $item['streetAddress']) ) {
 
-                $address = array("address1","city","countryCode","state","postcode");
+                //         $newc[$k] = $item['streetAddress'][$k];
 
-                foreach ( $address as $k ) {
-
-                    if ( array_key_exists($k, $item['streetAddress']) ) {
-
-                        $newc[$k] = $item['streetAddress'][$k];
-
-                    }
-                }
+                //     }
+                // }
 
 
             } else {
@@ -94,35 +113,10 @@ class CustomerController extends Controller
                 $newc['fullName'] = $booking["title"];
 
             }
-
-            return $this->savetodb($newc, $b, $uuid);
             
-            // $customer = Customer::create($newc);
-            // $jump = new Jump;
 
+            return $this->savetodb($newc, $booking, $uuid, $products);
 
-            // $jump->client_id = $uuid;
-
-
-            // date_default_timezone_set('America/Phoenix');
-            //  $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
-
-
-            // $jump->price = $booking['price']['totalGross']['amount'];
-
-            // $bookeo_fields = ['productId', 'productName', 'bookingNumber','paymentMethod', 'transport', 'creationAgent'];
-
-            // foreach ( $bookeo_fields as $b ) {
-
-            //  if (array_key_exists($b, $booking))
-            //    $jump->$b = $booking[$b];
-
-            // }
-
-            // $products = $this->getProducts();
-            // $jump->code = $products[$booking['productId']];
-
-            // return $customer->jumps()->save($jump);
         }
 
 
@@ -147,6 +141,7 @@ class CustomerController extends Controller
 
                     if ($request->data ) {
 
+                        $products = $this->getProducts();
 
                         $bookeo_customers = [];
                         $newc = ['client_id' => $uuid];
@@ -156,8 +151,32 @@ class CustomerController extends Controller
 
                         foreach ($bookings as $b) {
 
-                            $newc['fullName'] = $b['title'];
-                            $bookeo_customers[] = $this->savetodb($newc, $b, $uuid);
+
+                            if( array_key_exists('participants', $b) ) { 
+            
+
+                                $bookeo_customers = [];
+
+                                $bookeo_par = $b['participants']['details'];
+
+                                foreach ($bookeo_par as $participant) {
+
+                                    var_dump($participant); 
+
+                                    // $newc = $this->getdetails($newc, $participant['personDetails']);
+                                    // $participants[] = $this->savetodb($newc, $b, $uuid, $products);
+                                }
+
+
+                            } else {
+
+                                $newc['fullName'] = $b['title'];
+                                //$bookeo_customers[] = $this->savetodb($newc, $b, $uuid, $products);
+
+                            }
+
+
+
                         }
 
                         return $bookeo_customers;
@@ -171,9 +190,37 @@ class CustomerController extends Controller
             }
     }
 
+    private function getparticipants() {}
+
+    private function getdetails($newc, $item) {
 
 
-    private function savetodb($newcustomer, $booking, $uuid) {
+
+        $newc['fullName'] = $item['firstName'] . " ".$item['lastName'];
+        $newc['emailAddress'] = $item['emailAddress'];
+        $newc['phoneNumber'] = $item['phoneNumbers'][0]['number'];
+        $newc['gender'] = $item['gender'];
+
+                if ( array_key_exists("dateOfBirth", $item) ) 
+                    $newc['dateOfBirth'] = date("Y-m-d", strtotime($item['dateOfBirth']));
+
+
+                $address = array("address1","city","countryCode","state","postcode");
+
+                foreach ( $address as $k ) {
+
+                    if ( array_key_exists($k, $item['streetAddress']) ) {
+
+                        $newc[$k] = $item['streetAddress'][$k];
+
+                    }
+                }
+
+        return $newc;
+
+    }
+
+    private function savetodb($newcustomer, $booking, $uuid, $products) {
 
             $customer = Customer::create($newcustomer);
             $jump = new Jump;
@@ -197,7 +244,7 @@ class CustomerController extends Controller
 
             }
 
-            $products = $this->getProducts();
+            
             $jump->code = $products[$booking['productId']];
 
             return $customer->jumps()->save($jump);

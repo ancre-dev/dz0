@@ -32,7 +32,7 @@ class JumpController extends Controller
            ->select(DB::raw('jumps.id as jumpId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW, instructor_id as instructorId'))
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
-            ->whereDate('startTime', '=', date('Y-m-d'))
+            ->whereDate('startTime', '>', date('Y-m-d'))
             ->where('status', '=', 2)
             ->orderBy('startTime','ASC')
             ->get();
@@ -57,7 +57,7 @@ class JumpController extends Controller
 
         $customers = DB::table('jumps')
             ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
-            ->whereDate('startTime', '=', date('Y-m-d'))
+            ->whereDate('startTime', '>=', date('Y-m-d'))
             ->where('status', '=', 1)
             //->
             ->orderBy('startTime','ASC')
@@ -165,7 +165,6 @@ class JumpController extends Controller
 
 
         $customer = Customer::create($request->all());
-
         $jump = new Jump;
 
 
