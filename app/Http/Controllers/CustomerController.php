@@ -66,10 +66,7 @@ class CustomerController extends Controller
 
             if( array_key_exists('participants', $booking) ) { 
             
-
                 return $this->getparticipants($newc, $booking, $uuid, $products);
-
-                
 
             } elseif( array_key_exists('customer', $booking) ) {
 
