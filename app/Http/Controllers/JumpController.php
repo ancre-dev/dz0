@@ -307,19 +307,21 @@ state, postcode, weight,height';
 
             $currentMonth = date('m');
 
+
+           // var_dump($currentMonth);
+
           $jumps = DB::table('jumps')
             ->select(DB::raw($fields .', jumps.id as id, GROUP_CONCAT(bills.merch_id) as billItems'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('bills','bills.customer_id', '=','customers.id')
-            ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+            ->where('status', '!=', 1)
+           // ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
             ->groupBy('bills.customer_id')
               ->orderBy('fullName','DESC')
               ->get();
 
 
-            // $jumps = Jump::with('customer')
-            // ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
-            // ->get();
+           
 
          }
 
