@@ -314,7 +314,7 @@ state, postcode, weight,height';
             ->select(DB::raw($fields .', jumps.id as id, GROUP_CONCAT(bills.merch_id) as billItems'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('bills','bills.customer_id', '=','customers.id')
-            ->where('status', '!=', 1)
+            ->where('status', '<>', 1)
            // ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
             ->groupBy('bills.customer_id')
               ->orderBy('fullName','DESC')
