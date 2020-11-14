@@ -26629,7 +26629,7 @@ var render = function() {
         attrs: {
           headers: _vm.headers,
           items: _vm.jumps,
-          "items-per-page": 10,
+          "items-per-page": 20,
           loading: _vm.loaded
         },
         scopedSlots: _vm._u([

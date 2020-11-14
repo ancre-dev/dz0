@@ -320,7 +320,7 @@
     <v-data-table
         :headers="headers"
         :items="jumps"
-        :items-per-page="10"
+        :items-per-page="20"
         class="elevation-1"
         :loading="loaded"
       >
