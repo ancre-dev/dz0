@@ -398,24 +398,59 @@ state, postcode, weight,height';
 
 
 
-    public function totals() {
-        //agents
-        //  "SELECT WEEK(startTime) AS weekNum, a.id agentID, a.name, productName, count(j.id) as total FROM jumps j LEFT JOIN agents as a ON a.id = j.agent_id WHERE status = 2 GROUP BY a.id, WEEK(startTime), productId ORDER BY startTime, a.name";
+    // public function totals($year) {
+        
 
-        $query = 'SELECT WEEK(startTime) AS week, SUM( IF(productId = "41556Y6CJRH1735A07AC58_MFAPYKWW", 1, 0) ) as "Naked", SUM( IF(productId = "41556Y6CJRH1735A07AC58_PNUXUNMH", 1, 0) ) as "Canyon", SUM( IF(productId = "41556Y6CJRH1735A07AC58_XTLJMYUJ", 1, 0) ) as "Extreme" FROM `jumps` j  WHERE status = 3 GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
+    //     $query = 'SELECT WEEK(startTime) AS week, SUM( IF(productId = "41556Y6CJRH1735A07AC58_MFAPYKWW", 1, 0) ) as "Naked", SUM( IF(productId = "41556Y6CJRH1735A07AC58_PNUXUNMH", 1, 0) ) as "Canyon", SUM( IF(productId = "41556Y6CJRH1735A07AC58_XTLJMYUJ", 1, 0) ) as "Extreme" FROM `jumps` j  WHERE status = 3 GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
 
-         $totals = DB::select( DB::raw($query));
+    //      $totals = DB::select( DB::raw($query));
 
 
-         foreach ($totals as $t ) {
+    //      foreach ($totals as $t ) {
              
-             $w = $t->week + 1;
-             $range = $this->getStartAndEndDate($w, 2020);
-             $t->week = $range['week_start'] . " - " . $range['week_end'];
+    //          $w = $t->week + 1;
+    //          $range = $this->getStartAndEndDate($w, 2020);
+    //          $t->week = $range['week_start'] . " - " . $range['week_end'];
 
-         }
+    //      }
 
-        return $totals;
+    //     return $totals;
+    // }
+
+    public function totals($year) {
+
+        $products = $this->getProducts();
+        $sql_colum = "SUM( IF(productId = PRODUCTID, 1, 0) ) as CODE, ";
+
+        foreach ($products as $p) {
+            
+             $sql_colum = str_replace('PRODUCTID', $p['productId'], $sql_colum);
+             $sql_colum = str_replace('CODE', $p['code'] , $sql_colum);
+
+             var_dump($sql_colum);
+        }
+
+        return $products;
+
+    }
+
+
+    private function getProducts() {
+
+        $products = Product::all();
+
+        $p = [];
+
+
+            $products = $products->all();
+
+            foreach ($products as $val) {
+
+                $p[$val->productId] = $val->code;
+                
+            }
+
+        return $p;
     }
 
 

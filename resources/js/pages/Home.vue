@@ -294,7 +294,7 @@
                                       
                                     </v-radio-group>
                     
-                    <v-btn :href="waiver" :disabled="!saved"
+                    <v-btn :href="waiver"
                     color="green darken-3"
                   >
                     Get Waiver

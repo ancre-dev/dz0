@@ -26589,7 +26589,6 @@ var render = function() {
                                     {
                                       attrs: {
                                         href: _vm.waiver,
-                                        disabled: !_vm.saved,
                                         color: "green darken-3"
                                       }
                                     },
