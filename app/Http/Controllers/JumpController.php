@@ -324,7 +324,8 @@ state, postcode, weight,height';
          }
 
             collect($jumps)->map(function ($j) {
-                if ( array_key_exists('billItems', $j) && $j->billItems !==  NULL) {
+
+                if ( isset($j->billItems) && $j->billItems !==  NULL) {
 
                 $j->billItems = array_map('intval', explode(",", $j->billItems) );
                 }
