@@ -315,11 +315,11 @@ state, postcode, weight,height';
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('bills','bills.customer_id', '=','customers.id')
             //->where('status', '<>', 1)
-            //->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
-            ->whereDate('startTime', '<', date('Y-m-d'))
+            ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+            //->whereDate('startTime', '<', date('Y-m-d'))
+            ->whereDate('startTime', '!=', date('Y-m-d'))
             ->groupBy('bills.customer_id')
-              ->orderBy('fullName','DESC')
-              //->get();
+            ->orderBy('fullName','DESC')
             ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
 
          }
