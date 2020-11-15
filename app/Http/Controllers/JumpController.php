@@ -6,6 +6,7 @@ use DateTime;
 
 use App\Jump;
 use App\Customer;
+use App\Product;
 use App\Agent;
 use App\Flight;
 use App\Merch;
@@ -344,8 +345,6 @@ state, postcode, weight,height';
         $d = date('Y-m-d H:i:s');
 
         $jump = Jump::find($id);
-        // $jump->startTime = $d;
-        // $jump->push();
         $jump->update([
             'startTime' => $d,
             'status' => 1
@@ -361,7 +360,9 @@ state, postcode, weight,height';
     public function cancel($id) { 
 
         $jump = Jump::find($id);
-        $jump->status = 0;
+        $jump->update([
+           'status' => 0
+        ]);
         $jump->push();
         return $jump;
     }
@@ -384,55 +385,53 @@ state, postcode, weight,height';
     }
 
 
-    public function reports($by) {
-
-        $jumps = DB::table('jumps')
-              ->where('status',2)
-              ->orderBy('startTime','ASC')
-              ->toSql(); dd($jumps);
-
-        //$jumps = $jumps->groupBy('instructor_id');
-
-        return $jumps;
-    }
 
 
+    public function totals(Request $request) {
 
-    // public function totals($year) {
+
+        $filter = json_decode($request->filter);
+        $currentYear = date('Y');
         
 
-    //     $query = 'SELECT WEEK(startTime) AS week, SUM( IF(productId = "41556Y6CJRH1735A07AC58_MFAPYKWW", 1, 0) ) as "Naked", SUM( IF(productId = "41556Y6CJRH1735A07AC58_PNUXUNMH", 1, 0) ) as "Canyon", SUM( IF(productId = "41556Y6CJRH1735A07AC58_XTLJMYUJ", 1, 0) ) as "Extreme" FROM `jumps` j  WHERE status = 3 GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
-
-    //      $totals = DB::select( DB::raw($query));
-
-
-    //      foreach ($totals as $t ) {
-             
-    //          $w = $t->week + 1;
-    //          $range = $this->getStartAndEndDate($w, 2020);
-    //          $t->week = $range['week_start'] . " - " . $range['week_end'];
-
-    //      }
-
-    //     return $totals;
-    // }
-
-    public function totals($year) {
-
         $products = $this->getProducts();
-        $sql_colum = "SUM( IF(productId = PRODUCTID, 1, 0) ) as CODE, ";
+        $sql_colum = 'SUM( IF(productId = PRODUCTID, 1, 0) ) as CODE ';
+        
 
-        foreach ($products as $p) {
+        $colums = array();
+
+        foreach ($products as $p => $val) {
+
+            $p = '"'. $p .'"';
+            $val =  '"'. $val .'"';
             
-             $sql_colum = str_replace('PRODUCTID', $p['productId'], $sql_colum);
-             $sql_colum = str_replace('CODE', $p['code'] , $sql_colum);
+             $col = str_replace('PRODUCTID', $p, $sql_colum);
+             $col = str_replace('CODE', $val , $col);
+            $columns[] = $col;
 
-             var_dump($sql_colum);
-        }
+        } 
 
-        return $products;
+
+     $query = 'SELECT WEEK(startTime) AS week, '. implode(', ', $columns) .' FROM `jumps` j  WHERE status = 3 AND YEAR(startTime) = "'.$currentYear.'" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
+
+
+     $totals = DB::select( DB::raw($query));
+
+
+         foreach ($totals as $t ) {
+             
+             $w = $t->week + 1;
+             $range = $this->getStartAndEndDate($w, $filter);
+             $t->week = $range['week_start'] . " - " . $range['week_end'];
+
+         }
+
+        return $totals;
 
     }
+
+
+
 
 
     private function getProducts() {

@@ -20,12 +20,15 @@
         data() {
             return {
 
+              year : '2020'
              
             }
         },
 
         mounted () {
-            this.$store.dispatch('fetchReportsData')
+
+
+            this.$store.dispatch('fetchReportsData', this.year)
         },
 
 

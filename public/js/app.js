@@ -5415,10 +5415,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
-    return {};
+    return {
+      year: '2020'
+    };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchReportsData');
+    this.$store.dispatch('fetchReportsData', this.year);
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['totals'])), {}, {
     headers: function headers() {
@@ -91899,30 +91901,35 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee9);
       }))();
     },
-    fetchReportsData: function fetchReportsData(_ref10) {
+    fetchReportsData: function fetchReportsData(_ref10, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
-        var commit, rTotals, totals, rCanceled, canceled;
+        var commit, params, rTotals, totals, rCanceled, canceled;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
           while (1) {
             switch (_context10.prev = _context10.next) {
               case 0:
                 commit = _ref10.commit;
-                _context10.next = 3;
-                return axios.get("/api/jumps/totals");
+                params = {
+                  filter: filter
+                };
+                _context10.next = 4;
+                return axios.get("/api/jumps/totals", {
+                  params: params
+                });
 
-              case 3:
+              case 4:
                 rTotals = _context10.sent;
                 totals = rTotals.data;
                 commit('SET_TOTALS', totals);
-                _context10.next = 8;
+                _context10.next = 9;
                 return axios.get("/api/jumps/canceled");
 
-              case 8:
+              case 9:
                 rCanceled = _context10.sent;
                 canceled = rCanceled.data;
                 commit('SET_CANCELED', canceled);
 
-              case 11:
+              case 12:
               case "end":
                 return _context10.stop();
             }

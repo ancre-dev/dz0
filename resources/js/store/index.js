@@ -176,10 +176,14 @@ export default new Vuex.Store({
         },
 
 
-        async fetchReportsData ({ commit }) {
+        async fetchReportsData ({ commit }, filter) {
+
+            let params = {
+                filter
+            };
 
 
-            const rTotals = await axios.get(`/api/jumps/totals`)
+            const rTotals = await axios.get(`/api/jumps/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
 
