@@ -283,14 +283,15 @@
                   <v-card-actions>
 
                     <v-radio-group v-model="pdf" :disabled="!saved">
-                                      <v-radio
-                                        label="1 Page"
-                                        value="single"
-                                      ></v-radio>
-                                      <v-radio float-right
+                                  <v-radio 
                                         label="Multiple Pages"
                                         value="multi"
                                       ></v-radio>
+                                      <v-radio float-right
+                                        label="1 Page"
+                                        value="single"
+                                      ></v-radio>
+                                      
                                     </v-radio-group>
                     
                     <v-btn :href="waiver" :disabled="!saved"
@@ -425,7 +426,7 @@ import Search from '../components/Search.vue'
                     tips: 0,
                     
 
-                    pdf: 'single',
+                    pdf: 'multi',
 
                     emailRules: [
                         v => !!v || 'E-mail is required',
@@ -454,13 +455,6 @@ import Search from '../components/Search.vue'
         mounted () {
 
             this.$store.dispatch('fetchData')
-
-      //        var d = new Date();
-
-      // d.setFullYear(d.getFullYear() - 18) 
-          
-             
-            
         },
         
         computed : {

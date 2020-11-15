@@ -2013,6 +2013,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -3032,6 +3039,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3108,7 +3116,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       paymentMethod: '',
       transport: '',
       tips: 0,
-      pdf: 'single',
+      pdf: 'multi',
       emailRules: [function (v) {
         return !!v || 'E-mail is required';
       }, function (v) {
@@ -3129,8 +3137,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchData'); //        var d = new Date();
-    // d.setFullYear(d.getFullYear() - 18) 
+    this.$store.dispatch('fetchData');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), {}, {
     min_dob: function min_dob() {
@@ -5330,8 +5337,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'notes'
-      } // { text: '', value: 'actions', sortable: false },
-      ],
+      }, {
+        text: '',
+        value: 'actions',
+        sortable: false
+      }],
       name: '',
       filter: {
         start: '',
@@ -5346,6 +5356,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   methods: {
     search: function search() {
       this.$store.dispatch('fetchResults', this.filter);
+    },
+    isSameDay: function isSameDay(date1, date2) {
+      d.toLocaleString({
+        timeZone: 'America/Phoenix'
+      });
+      return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth() && date1.getDay() === date2.getDay();
+    },
+    reschedule: function reschedule(item) {
+      var _this = this;
+
+      var index = this.results.indexOf(item);
+      confirm('Are you sure you want to Reschedule for today?') && axios.put('/api/jumps/reschedule/' + item.id).then(function (response) {
+        _this.results.splice(index, 1);
+      })["catch"](function (err) {
+        console.log(err);
+      });
     }
   }
 });
@@ -24767,6 +24793,21 @@ var render = function() {
               _vm._v(" "),
               _c(
                 "v-list-item",
+                { attrs: { to: "/results", link: "" } },
+                [
+                  _c(
+                    "v-list-item-action",
+                    [_c("v-icon", [_vm._v("mdi-magnify")])],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("v-list-item-content", [_vm._v("Search")])
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item",
                 { attrs: { to: "/Manifest", link: "" } },
                 [
                   _c(
@@ -26527,16 +26568,16 @@ var render = function() {
                                     [
                                       _c("v-radio", {
                                         attrs: {
-                                          label: "1 Page",
-                                          value: "single"
+                                          label: "Multiple Pages",
+                                          value: "multi"
                                         }
                                       }),
                                       _vm._v(" "),
                                       _c("v-radio", {
                                         attrs: {
                                           "float-right": "",
-                                          label: "Multiple Pages",
-                                          value: "multi"
+                                          label: "1 Page",
+                                          value: "single"
                                         }
                                       })
                                     ],
@@ -29662,7 +29703,38 @@ var render = function() {
           items: _vm.results,
           "items-per-page": 30,
           search: _vm.name
-        }
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                item.status < 3
+                  ? _c(
+                      "v-btn",
+                      {
+                        staticClass: "success ma-2",
+                        attrs: { small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.reschedule(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { left: "" } }, [
+                          _vm._v("mdi-book-check")
+                        ]),
+                        _vm._v(" Reschedule\n                 ")
+                      ],
+                      1
+                    )
+                  : _vm._e()
+              ]
+            }
+          }
+        ])
       })
     ],
     1

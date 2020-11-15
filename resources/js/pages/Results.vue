@@ -35,13 +35,13 @@
              :items-per-page="30"
              :search="name"
            >
-             <!-- <template v-slot:item.actions="{ item }">
-     
-                 <v-btn small class="ma-2" @click="edit(item)">
-                   <v-icon left>mdi-pencil</v-icon> Edit
+             <template v-slot:item.actions="{ item }">
+              
+                 <v-btn v-if="item.status < 3" small class="success ma-2" @click="reschedule(item)">
+                   <v-icon left>mdi-book-check</v-icon> Reschedule
                  </v-btn>
      
-             </template> -->
+             </template>
            </v-data-table>
    </v-main>
 </template>
@@ -71,7 +71,7 @@
                     { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
                     { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
-                    // { text: '', value: 'actions', sortable: false },
+                     { text: '', value: 'actions', sortable: false },
                 ],
       name: '',
       filter : {
@@ -87,7 +87,13 @@
 
     computed : {
 
-            ...mapState(['results'])
+            ...mapState(['results']),
+
+              // resutls() {  
+              //   this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
+
+              //   return this.$store.state.agents;
+              // },
           },
 
     methods : {
@@ -96,7 +102,37 @@
 
         this.$store.dispatch('fetchResults', this.filter)
 
-      }
+      },
+
+      isSameDay(date1, date2){
+
+        d.toLocaleString({timeZone: 'America/Phoenix'})
+
+        return date1.getFullYear() === date2.getFullYear() &&
+          date1.getMonth() === date2.getMonth() &&
+          date1.getDay() === date2.getDay()
+
+        },
+
+        reschedule(item) { 
+
+
+              const index = this.results.indexOf(item)
+
+
+              confirm('Are you sure you want to Reschedule for today?') && 
+              axios.put('/api/jumps/reschedule/' + item.id)
+                        .then( response => {
+
+                        this.results.splice(index, 1)
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+            },
+
     }
     
   }

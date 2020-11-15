@@ -314,25 +314,40 @@ state, postcode, weight,height';
             ->select(DB::raw($fields .', jumps.id as id, GROUP_CONCAT(bills.merch_id) as billItems'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('bills','bills.customer_id', '=','customers.id')
-            ->where('status', '<>', 1)
-           // ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+            //->where('status', '<>', 1)
+            //->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
+            ->whereDate('startTime', '<', date('Y-m-d'))
             ->groupBy('bills.customer_id')
               ->orderBy('fullName','DESC')
               ->get();
 
-
-           
-
          }
 
-
             collect($jumps)->map(function ($j) {
+                if ( array_key_exists('billItems', $j) && $j->billItems !==  NULL) {
+
                 $j->billItems = array_map('intval', explode(",", $j->billItems) );
+                }
             });
 
 
         return $jumps;
     }
+
+
+    public function reschedule($id) { 
+
+        date_default_timezone_set('America/Phoenix');
+
+        $jump = Jump::find($id);
+        $jump->startTime = date('Y-m-d H:i:sP');
+        $jump->push();
+        return $jump;
+    }
+
+
+
+
 
     public function cancel($id) { 
 

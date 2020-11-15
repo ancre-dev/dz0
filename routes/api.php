@@ -23,6 +23,7 @@ Route::get('jumps/search', 'JumpController@search');
 Route::get('jumps/canceled', 'JumpController@canceled');
 Route::put('jumps/cancel/{id}', 'JumpController@cancel');
 Route::get('jumps/{status}', 'JumpController@index');//booked or checked in
+Route::put('jumps/reschedule/{id}', 'JumpController@reschedule');
 
 Route::post('jumps/assign/{id}', 'JumpController@assign');
 Route::post('jumps/unassign/{id}', 'JumpController@unassign');
