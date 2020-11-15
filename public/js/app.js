@@ -29710,27 +29710,25 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                item.status < 3
-                  ? _c(
-                      "v-btn",
-                      {
-                        staticClass: "success ma-2",
-                        attrs: { small: "" },
-                        on: {
-                          click: function($event) {
-                            return _vm.reschedule(item)
-                          }
-                        }
-                      },
-                      [
-                        _c("v-icon", { attrs: { left: "" } }, [
-                          _vm._v("mdi-book-check")
-                        ]),
-                        _vm._v(" Reschedule\n                 ")
-                      ],
-                      1
-                    )
-                  : _vm._e()
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "success ma-2",
+                    attrs: { small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.reschedule(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { left: "" } }, [
+                      _vm._v("mdi-book-check")
+                    ]),
+                    _vm._v(" Reschedule\n                 ")
+                  ],
+                  1
+                )
               ]
             }
           }

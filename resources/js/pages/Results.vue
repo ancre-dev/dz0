@@ -37,7 +37,7 @@
            >
              <template v-slot:item.actions="{ item }">
               
-                 <v-btn v-if="item.status < 3" small class="success ma-2" @click="reschedule(item)">
+                 <v-btn small class="success ma-2" @click="reschedule(item)">
                    <v-icon left>mdi-book-check</v-icon> Reschedule
                  </v-btn>
      

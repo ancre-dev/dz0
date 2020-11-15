@@ -346,7 +346,10 @@ state, postcode, weight,height';
         $jump = Jump::find($id);
         // $jump->startTime = $d;
         // $jump->push();
-        $jump->update(['startTime' => $d]);
+        $jump->update([
+            'startTime' => $d,
+            'status' => 1
+        ]);
 
         return $jump;
     }
