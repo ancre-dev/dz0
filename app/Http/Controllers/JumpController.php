@@ -420,7 +420,7 @@ state, postcode, weight,height';
 
          foreach ($totals as $t ) {
              
-             $w = $t->week + 1;
+             //$w = $t->week + 1;
              $range = $this->getStartAndEndDate($w, $filter);
              $t->week = $range['week_start'] . " - " . $range['week_end'];
 
@@ -454,6 +454,9 @@ state, postcode, weight,height';
 
 
     private function getStartAndEndDate($week, $year) {
+
+        date_default_timezone_set('America/Phoenix');
+        
       $dto = new \DateTime();
       $dto->setISODate($year, $week);
       $ret['week_start'] = $dto->format('d M');
