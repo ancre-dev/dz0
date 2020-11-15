@@ -3082,7 +3082,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       editedIndex: -1,
       saved: false,
       loaded: false,
-      waiver: '/fillwaiver/',
+      //waiver : '/fillwaiver/',
       //Placeholder :
       editedItem: {
         fullName: '',
@@ -3208,6 +3208,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     total: function total() {
       var p = parseFloat(this.editedItem.price);
       return p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0) + this.merch_total - parseFloat(this.editedItem.discount) || 0 || 0;
+    },
+    waiver: function waiver() {
+      return '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
     }
   }),
   watch: {

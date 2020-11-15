@@ -379,7 +379,7 @@ import Search from '../components/Search.vue'
                 editedIndex: -1,
                 saved: false,
                 loaded : false,
-                waiver : '/fillwaiver/',
+                //waiver : '/fillwaiver/',
                 
 
                 //Placeholder :
@@ -570,6 +570,10 @@ import Search from '../components/Search.vue'
                 var p = parseFloat(this.editedItem.price);
 
                 return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) - (parseFloat(this.editedItem.discount)) || 0) || 0
+            },
+
+            waiver () {
+              return '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
             }
 
         },
@@ -586,6 +590,8 @@ import Search from '../components/Search.vue'
             this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
 
           },
+
+
 
 
           pdf (format) {
