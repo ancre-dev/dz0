@@ -291,7 +291,7 @@ class JumpController extends Controller
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")
               ->orderBy('startTime','DESC')
-              ->get(); 
+              ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]); 
 
          } else {
 
@@ -311,7 +311,7 @@ state, postcode, weight,height';
            // var_dump($currentMonth);
 
           $jumps = DB::table('jumps')
-            ->select(DB::raw($fields .', jumps.id as id, GROUP_CONCAT(bills.merch_id) as billItems'))
+           // ->select(DB::raw($fields .', jumps.id as id, GROUP_CONCAT(bills.merch_id) as billItems'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('bills','bills.customer_id', '=','customers.id')
             //->where('status', '<>', 1)
@@ -319,7 +319,8 @@ state, postcode, weight,height';
             ->whereDate('startTime', '<', date('Y-m-d'))
             ->groupBy('bills.customer_id')
               ->orderBy('fullName','DESC')
-              ->get();
+              //->get();
+            ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
 
          }
 
@@ -340,9 +341,13 @@ state, postcode, weight,height';
 
         date_default_timezone_set('America/Phoenix');
 
+        $d = date('Y-m-d H:i:s');
+
         $jump = Jump::find($id);
-        $jump->startTime = date('Y-m-d H:i:sP');
-        $jump->push();
+        // $jump->startTime = $d;
+        // $jump->push();
+        $jump->update(['startTime' => $d]);
+
         return $jump;
     }
 
