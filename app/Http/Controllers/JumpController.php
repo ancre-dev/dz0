@@ -389,10 +389,12 @@ state, postcode, weight,height';
 
     public function totals(Request $request) {
 
+        date_default_timezone_set('America/Phoenix');
 
         $filter = json_decode($request->filter);
         $currentYear = date('Y');
         
+        $filter = $filter ? $filter : $currentYear;
 
         $products = $this->getProducts();
         $sql_colum = 'SUM( IF(productId = PRODUCTID, 1, 0) ) as CODE ';
@@ -412,7 +414,8 @@ state, postcode, weight,height';
         } 
 
 
-     $query = 'SELECT WEEK(startTime) AS week, '. implode(', ', $columns) .' FROM `jumps` j  WHERE status = 3 AND YEAR(startTime) = "'.$currentYear.'" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
+        //GROUP_CONCAT(bookingNumber), 
+     $query = 'SELECT WEEK(startTime) AS week, '. implode(', ', $columns) .' FROM `jumps` j  WHERE status = 3 AND YEAR(startTime) = "'.$filter.'" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
 
 
      $totals = DB::select( DB::raw($query));
@@ -420,7 +423,9 @@ state, postcode, weight,height';
 
          foreach ($totals as $t ) {
              
-             $w = $t->week + 1;
+             //$w = $t->week + 1;
+            $w = $t->week;
+
              $range = $this->getStartAndEndDate($w, $filter);
              $t->week = $range['week_start'] . " - " . $range['week_end'];
 
