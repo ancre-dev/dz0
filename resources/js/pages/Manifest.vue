@@ -11,7 +11,7 @@
                       <v-card-text>
                           <v-container>
                               <v-row>
-                                  <v-form ref="form" v-model="valid" class="row">
+                                  <v-form @submit.prevent="save" ref="form" v-model="valid" class="row">
 
 
                                     <v-col  cols="12" md="6">
@@ -110,13 +110,12 @@
                                         placeholder="Type instructors name"
                                         hide-no-data
                                     >
-                                    
-                                          </v-autocomplete>
+                                     </v-autocomplete>
                       </v-card-text>
                   <v-card-actions>
                           <v-spacer></v-spacer>
                           <v-btn color="blue darken-1" text @click="closeInstBox">Cancel</v-btn>
-                          <v-btn color="blue darken-1" type="Submit"  :disabled="!valid">Save</v-btn>
+                          <v-btn color="blue darken-1" type="Submit">Save</v-btn>
                       </v-card-actions>
 
           </v-form>
@@ -276,7 +275,7 @@
                             >
                               <span>  <strong>{{assigned_jump.code}}</strong>
                                 {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
-                                <v-btn icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-cart-arrow-down</v-icon></v-btn>
+                                <!-- <v-btn icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-tag-plus</v-icon></v-btn> -->
                                   {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
                               
                               </span>
@@ -334,7 +333,7 @@
 
 .v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%; }
  .v-list-item span { display: block; }
-   span.instructorName { text-indent: 3em; font-style: italic;  }
+   span.instructorName { font-style: italic;  }
 
    .checkedin .v-list-item { padding: 0 }
 
@@ -479,7 +478,9 @@ import { mapState } from 'vuex'
 
 
             filteredInstructors() {
-              return this.instructors.filter((el) => { return !this.flightInstructorsIDs.includes(el.id) })
+              return this.instructors.filter((el) => { 
+                
+                return !this.flightInstructorsIDs.includes(el.id) })
             }
 
 

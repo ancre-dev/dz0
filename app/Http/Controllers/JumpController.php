@@ -261,16 +261,8 @@ class JumpController extends Controller
 
          $jump->push();
 
-            if(isset($request->billItems)) {
-
-             $stock = DB::table('merches')
-              ->whereIn('id', $request->billItems)
-              ->decrement('qty');
-
-              }
-
-
-         return $jump;
+            
+            
     }
 
 

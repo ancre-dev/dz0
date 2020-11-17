@@ -318,11 +318,32 @@ class CustomerController extends Controller
 
         $customer = Customer::find($id);
 
-        
-        
-        return $customer->merch;
+        return $customer->merch->pluck('id');
+         
     }
 
+
+    public function shop(Request $request, $id)
+    {
+
+        $customer = Customer::find($id);
+        $customer->merch()->attach($request->billItems);
+
+
+        if(isset($request->billItems)) {
+
+             $stock = DB::table('merches')
+              ->whereIn('id', $request->billItems)
+              ->where('category','=','merch')
+              ->decrement('qty');
+
+              }
+
+        
+
+         return $customer->merch;
+
+    }
 
  /**
      * Update the specified resource in storage.

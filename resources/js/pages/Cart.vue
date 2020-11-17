@@ -1,84 +1,102 @@
 <template>
     <v-main class="pa-2" fluid>
         
-        <v-row>
-              
-            
-        </v-row>
 
-        <v-data-table
+    <v-row>
+            <v-col>
+                <v-form ref="form" v-model="valid" @submit.prevent="save">
+                <v-card>
+                    <v-card-actions>
+                            Total: <strong>{{merch_total}}</strong>
+                          <v-spacer></v-spacer>                          
+                          <v-btn color="blue" type="Submit" :disabled="!valid">Save and go to <v-icon>mdi-home</v-icon>     Home</v-btn>
+                          <v-btn @click="gotomanifest" color="blue darken-1" type="Submit" :disabled="!valid">Save and go to 
+                          <v-icon>mdi-airplane-takeoff</v-icon>    Manifest</v-btn>
+
+<!-- <button type="submit" @submit.prevent="save">Save and go to Home</button>
+            <button type="submit" @click="gotomanifest" >Save and go to Manifest</button> -->
+
+
+                      </v-card-actions>
+                        <v-card-text>
+                            <v-autocomplete
+                                  v-model="editedItem.billItems"
+                                  :items="filteredMerch"
+                                  :rules="mRules"
+                                  label="Add more Merch and Addons"
+                                  item-text="name"
+                                  item-value="id"
+                                  multiple
+                                  hide-selected
+                                  hide-no-data
+                                  required
+                                >
+                                  <template v-slot:selection="data">
+                                    <template v-if="data.item.category === 'addons'">
+                                      <v-chip 
+                                        v-bind="data.attrs"
+                                        :input-value="data.selected"
+                                        close
+                                        @click="data.select"
+                                        @click:close="removeBillItem(data.item)"
+                                        outlined
+                                        label
+                                      >
+                                        
+                                        {{ data.item.name }} ${{data.item.price}}
+                                      </v-chip>
+                                    </template>
+                            
+                                    <template v-else>
+                                      <v-chip 
+                                          v-bind="data.attrs"
+                                          :input-value="data.selected"
+                                          close
+                                          @click="data.select"
+                                          @click:close="removeBillItem(data.item)"
+                                          outlined
+                                        label
+                                        >
+                                          
+                                          {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
+                                        </v-chip>
+                                    </template>
+                            
+                            
+                                  </template>
+                                  <template v-slot:item="data">
+                                    <template v-if="data.item.category === 'addons'">
+                                      <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
+                                    </template>
+                                    <template v-else>
+                                      
+                                      <v-list-item-content>
+                                        {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
+                                      </v-list-item-content>
+                                    </template>
+                                  </template>
+                                </v-autocomplete>
+                        </v-card-text>
+                    
+                </v-card>
+                </v-form>
+            </v-col>
+        </v-row>  
+
+          <!--  <v-data-table
             :headers="headers"
             :items="bill"
             :items-per-page="10"
             class="elevation-1">
-                <!-- <template v-slot:item.actions="{ item }">
+                <template v-slot:item.actions="{ item }">
 
                 <v-btn small class="ma-2" @click="edit(item)">
                   <v-icon center>mdi-pencil</v-icon> 
                 </v-btn>
                 
-                </template> -->
-        </v-data-table>
-
-        <v-row>
-            <v-col>
-                <v-autocomplete
-                      v-model="editedItem.billItems"
-                      :items="merch"
-                      label="Add more Merch and Addons"
-                      item-text="name"
-                      item-value="id"
-                      multiple
-                      hide-selected
-                      hide-no-data
-                    >
-                      <template v-slot:selection="data">
-                        <template v-if="data.item.category === 'addons'">
-                          <v-chip 
-                            v-bind="data.attrs"
-                            :input-value="data.selected"
-                            close
-                            @click="data.select"
-                            @click:close="removeBillItem(data.item)"
-                            outlined
-                            label
-                          >
-                            
-                            {{ data.item.name }} ${{data.item.price}}
-                          </v-chip>
-                        </template>
-                
-                        <template v-else>
-                          <v-chip 
-                              v-bind="data.attrs"
-                              :input-value="data.selected"
-                              close
-                              @click="data.select"
-                              @click:close="removeBillItem(data.item)"
-                              outlined
-                            label
-                            >
-                              
-                              {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
-                            </v-chip>
-                        </template>
-                
-                
-                      </template>
-                      <template v-slot:item="data">
-                        <template v-if="data.item.category === 'addons'">
-                          <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
-                        </template>
-                        <template v-else>
-                          
-                          <v-list-item-content>
-                            {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
-                          </v-list-item-content>
-                        </template>
-                      </template>
-                    </v-autocomplete>
-            </v-col>
-        </v-row>    
+                </template>
+        </v-data-table>         -->
+          
     </v-main>
 </template>
 
@@ -106,20 +124,23 @@
 
                 editedItem : {
                     
+                    id : this.customer_id,
                     billItems :[] 
                 },
+                //bill : [],
 
-                valid: true,
+                valid: false,
                 lazy: true,
                 //isEditing: null,
                 selectedMerch : [],
                 
-                nameRules: [
-                    v => !!v || 'Name is required',
+                mRules: [
+                    v => !!v || 'Select at least one item',
                 ],
-                priceRules: [
-                    v => !!v || 'Price is required',
-                ],
+                // priceRules: [
+                //     v => !!v || 'Price is required',
+                // ],
+                r : '/home'
 
             }
         },
@@ -129,6 +150,8 @@
             this.$store.dispatch('fetchCustomerMerch', this.customer_id)
             this.$store.dispatch('fetchAllMerch')
             
+            
+            
         },
 
 
@@ -137,6 +160,13 @@
             ...mapState(['addons']),
             ...mapState(['bill']),
 
+            filteredMerch() {
+              return this.merch.filter((el) => { 
+              
+                return !this.bill.includes(el.id) })
+            },
+
+    
             merch_total (){
 
               this.selectedMerch = []
@@ -165,6 +195,7 @@
             },
 
 
+
         },
 
         watch: {
@@ -178,32 +209,38 @@
  
             edit(item) { 
 
-                this.editedIndex = this.merch.indexOf(item);
-                this.editedItem = Object.assign({}, item)
+               // this.editedIndex = this.bill.length + 1;
+              //  this.editedItem = Object.assign({}, item)
 
-                this.dialog = true
             },
 
-            close () {
-                this.dialog = false
-                this.$nextTick(() => {
-                  this.editedItem = Object.assign({}, this.defaultItem)
-                  this.editedIndex = -1
-                  
-                })
-              },
+
+            gotomanifest() {
+
+                this.r = '/manifest'
+                this.save()
+            },
 
 
-              save () {
+            save () {
 
-                if (this.editedIndex > -1) {
+               // if (this.editedIndex > -1) {
 
 
-                    axios.put('/api/merch/' + this.editedItem.id, this.editedItem)
+                    axios.put('/api/customers/shop/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.merch[this.editedIndex], this.editedItem)
-                            this.close();
+                            
+                            //this.$store.state.bill = this.bill.concat(this.selectedMerchObjs)
+                            //this.close();
+                            this.editedIndex = -1
+
+                            //this.$store.dispatch('fetchCustomerMerch', this.customer_id)
+                            
+                            this.$router.push({ path: this.r }).catch(()=>{})
+
+                            
+
                             
                         })
                         .catch( err => {
@@ -211,24 +248,30 @@
                         })
 
                   
-                } else {
+                // } //else {
 
 
-                    axios.post('/api/merch', this.editedItem)
-                    .then( response => {
+                //     axios.post('/api/merch', this.editedItem)
+                //     .then( response => {
 
-                        this.merch.push(this.editedItem)
+                //         this.merch.push(this.editedItem)
 
-                        this.close();
+                //         this.close();
                         
-                    })
-                    .catch( err => {
-                        console.log( err )
-                    })
+                //     })
+                //     .catch( err => {
+                //         console.log( err )
+                //     })
                   
-                }
+                // }
 
-              }
+              },
+
+              removeBillItem(item){
+                const index = this.editedItem.billItems.indexOf(item.id)
+
+                        if (index >= 0) this.editedItem.billItems.splice(index, 1)
+            }
         }
     }
 </script>
