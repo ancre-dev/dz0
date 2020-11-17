@@ -21,7 +21,8 @@ export default new Vuex.Store({
         flights: [],
         results: [],
         products: [],
-        uuid : null
+        uuid : null,
+        owc : { wc1 : 35, wc2 : 50 },
 
         
     },

@@ -6,7 +6,7 @@ use GoldSpecDigital\LaravelEloquentUUID\Database\Eloquent\Model;
 
 class Client extends Model
 {
-      protected $fillable = ['company','apiKey','user_id'];
+      protected $fillable = ['company','apiKey','timezone','settings'];
 
      public function products()
 	{

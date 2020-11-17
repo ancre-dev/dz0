@@ -81,7 +81,10 @@ class MerchController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
+
+
     {
+
         $merch = Merch::find($id);
         $merch->update($request->all());
 

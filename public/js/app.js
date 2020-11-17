@@ -3040,6 +3040,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3185,7 +3189,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
-      if (w >= 210 && w <= 230) return 35;else if (w > 230) return 60;else return 0;
+      if (w >= 210 && w <= 230) return this.$store.state.owc.wc1;else if (w > 230) return this.$store.state.owc.wc2;else return 0;
     },
     merch_total: function merch_total() {
       var _this2 = this;
@@ -4279,7 +4283,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       if (this.editedIndex > -1) {
-        axios.put('/api/merch/merch' + this.editedItem.id, this.editedItem).then(function (response) {
+        axios.put('/api/merch/' + this.editedItem.id, this.editedItem).then(function (response) {
           Object.assign(_this2.merch[_this2.editedIndex], _this2.editedItem);
 
           _this2.close();
@@ -5253,7 +5257,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
 //
 //
 //
@@ -26103,9 +26106,8 @@ var render = function() {
                                     [
                                       _vm.editedItem.bookingNumber
                                         ? _c("p", [
-                                            _c("strong", [_vm._v("Bookeo:")]),
                                             _vm._v(
-                                              " " +
+                                              "\n                               \n                               " +
                                                 _vm._s(
                                                   _vm.editedItem.productName
                                                 )
@@ -26174,6 +26176,13 @@ var render = function() {
                                               "float-right": "",
                                               label: "Cash",
                                               value: "Cash"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("v-radio", {
+                                            attrs: {
+                                              label: "prepaid",
+                                              value: "prepaid"
                                             }
                                           })
                                         ],
@@ -91607,7 +91616,11 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     flights: [],
     results: [],
     products: [],
-    uuid: null
+    uuid: null,
+    owc: {
+      wc1: 35,
+      wc2: 50
+    }
   },
   mutations: {
     SET_PRODUCTS: function SET_PRODUCTS(state, products) {

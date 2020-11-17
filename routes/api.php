@@ -34,7 +34,7 @@ Route::post('customers/{uuid}', 'CustomerController@store');
 
 Route::get('/merch/{by}', 'MerchController@index');
 Route::get('customers/search', 'CustomerController@search');
-Route::get('customers/getmerch/{id}', 'CustomerController@getmerh');
+Route::get('customers/getmerch/{id}', 'CustomerController@getmerch');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::get('instructors/select', 'InstructorController@select');
 Route::post('products/import/{uuid}', 'ProductController@import');
@@ -43,7 +43,7 @@ Route::post('customers/import/{uuid}', 'CustomerController@import');
 
 Route::apiResource('/agents', 'AgentController');
 Route::apiResource('/addons', 'AddonController');
-Route::apiResource('/merch/', 'MerchController');
+Route::apiResource('/merch', 'MerchController');
 
 Route::apiResource('/instructors', 'InstructorController');
 Route::apiResource('/jumpTypes', 'JumpTypeController');

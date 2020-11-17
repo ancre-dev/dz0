@@ -167,7 +167,7 @@
                 if (this.editedIndex > -1) {
 
 
-                    axios.put('/api/merch/merch' + this.editedItem.id, this.editedItem)
+                    axios.put('/api/merch/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
                             Object.assign(this.merch[this.editedIndex], this.editedItem)

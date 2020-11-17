@@ -29,17 +29,6 @@ class Jump extends Model
 		return $this->belongsTo('App\Customer','customer_id');
 	}
 
-	// public function addon()
-	// {
-	// 	return $this->belongsTo('App\Addon','addon_id');
-	// }
-
-
-	// public function merch()
-	// {
-	// 	return $this->belongsToMany('App\Merch');
-	// }
-
 
 	public function flight() {
 		return $this->belongsTo('App\Load','flight_id');

@@ -185,6 +185,11 @@ class JumpController extends Controller
             $merch = Merch::find($request->billItems);
             $customer->merch()->attach($merch);
 
+
+
+            // $stock = Merch::whereRaw('age > ? and votes = 100', [25]);
+            //     $stock
+
         }
 
 
@@ -241,15 +246,16 @@ class JumpController extends Controller
             if ($field != "client_id") $jump->$field = $request->$field;
             
 
-            if($field == "status"){ echo $field; var_dump($jump->$field);}
+            //if($field == "status"){ echo $field;  }
             
         }
             
 
         if( $jump->status == 1) {
 
-            $jump->status = 2; //checked-in
+           // $jump->status = 2; //checked-in
             $customer->merch()->attach($request->billItems);
+
 
             
         } else {
@@ -257,8 +263,19 @@ class JumpController extends Controller
         }
         
          $jump->push();
+
+
+             $stock = DB::table('merches')
+              ->whereIn('id', $request->billItems)
+              ->decrement('qty');
+
+
          return $jump;
     }
+
+
+
+
 
     /**
      * Remove the specified resource from storage.
@@ -327,11 +344,16 @@ state, postcode, weight,height';
 
             collect($jumps)->map(function ($j) {
 
+               // $j->startTime = date("M d Y H:i:s", strtotime($j->startTime));
+
                 if ( isset($j->billItems) && $j->billItems !==  NULL) {
 
                 $j->billItems = array_map('intval', explode(",", $j->billItems) );
                 }
             });
+
+
+
 
 
         return $jumps;
@@ -442,7 +464,6 @@ state, postcode, weight,height';
     private function getProducts() {
 
         $products = Product::all();
-
         $p = [];
 
 

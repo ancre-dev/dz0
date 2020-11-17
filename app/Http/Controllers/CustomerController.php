@@ -354,7 +354,6 @@ class CustomerController extends Controller
             $filename = str_replace(" ","_",$c->fullName) . str_replace(" ","_",$c->created_at) . ".pdf";
 
 
-            // Get data
             $pdf = new Pdf($pdf . ".pdf");
 
 
@@ -376,8 +375,7 @@ class CustomerController extends Controller
                 'Country' => $c->countryCode,
                 'Phone Number' => $c->phoneNumber,
                 'Email Address' => $c->emailAddress,
-                // 'Number of Previous Jumps' => $c->previousJumps,
-                // 'USPA Number' => $c->uspaNum,
+
 
             ])
                 ->needAppearances()

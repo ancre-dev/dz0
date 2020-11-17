@@ -1,6 +1,5 @@
 <template>
 	 <v-main class="pa-2" fluid>
-    
       
        <v-form  @submit.prevent="search"
                        v-model="valid">

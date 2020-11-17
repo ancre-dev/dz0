@@ -129,7 +129,7 @@
 
                               <p v-if="editedItem.bookingNumber">
                                
-                               <strong>Bookeo:</strong> {{ editedItem.productName }}<br />
+                               {{ editedItem.productName }}<br />
                                <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </p>
 
                                <v-text-field v-else type="datetime-local"
@@ -148,6 +148,10 @@
                                       <v-radio float-right
                                         label="Cash"
                                         value="Cash"
+                                      ></v-radio>
+                                      <v-radio
+                                        label="prepaid"
+                                        value="prepaid"
                                       ></v-radio>
                                    
                                     </v-radio-group>
@@ -527,11 +531,11 @@ import Search from '../components/Search.vue'
 
                 if (  w >= 210 && w <= 230 ) 
 
-                  return 35;
+                  return this.$store.state.owc.wc1;
 
                 else if ( w > 230 ) 
 
-                  return 60;
+                  return this.$store.state.owc.wc2;
 
                  else 
                   return 0;
@@ -573,6 +577,7 @@ import Search from '../components/Search.vue'
             },
 
             waiver () {
+
               return '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
             }
 

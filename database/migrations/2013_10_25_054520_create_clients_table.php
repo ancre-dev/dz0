@@ -20,6 +20,7 @@ class CreateClientsTable extends Migration
             $table->string('company');
             $table->string('timezone');
             $table->string('apiKey');
+            $table->string('settings');
             $table->timestamps();
         });
     }
