@@ -53,7 +53,7 @@ class CustomerController extends Controller
  
 
         if (!$client) {
-            return response('Invalid URL', 403);
+            return response('Invalid URL', 404);
         } {
 
             $booking = $request->item !== null ? $request->item : $request->all();
@@ -103,11 +103,11 @@ class CustomerController extends Controller
         $client = Client::find($uuid);
 
             if (!$client) {
-                return response('Invalid URL', 403);
+                return response('Invalid URL', 404);
             } else {
                 
 
-                    if ($request->data ) {
+                    if ( $request->data ) {
 
                         $products = $this->getProducts();
 
@@ -141,7 +141,7 @@ class CustomerController extends Controller
 
 
                     } else {
-                        return response('Empty Body Not Allowed', 403);
+                        return response('Empty Body Not Allowed', 404);
                     }
 
                 

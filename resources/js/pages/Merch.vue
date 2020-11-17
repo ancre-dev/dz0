@@ -1,6 +1,6 @@
 <template>
     <v-main class="pa-2" fluid>
-        <h1>Merch</h1>
+        <h1>Shoping Cart</h1>
         <v-row>
             <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                 <template v-slot:activator="{ on }">

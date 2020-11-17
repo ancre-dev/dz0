@@ -11,17 +11,17 @@ class CreateJumpTypesTable extends Migration
      *
      * @return void
      */
-    public function up()
-    {
-        Schema::create('jump_types', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->integer('price');
-            $table->integer('eventId');
+    // public function up()
+    // {
+    //     Schema::create('jump_types', function (Blueprint $table) {
+    //         $table->id();
+    //         $table->string('name');
+    //         $table->integer('price');
+    //         $table->integer('eventId');
             
-            $table->timestamps();
-        });
-    }
+    //         $table->timestamps();
+    //     });
+    // }
 
     /**
      * Reverse the migrations.

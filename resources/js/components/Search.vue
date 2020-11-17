@@ -32,7 +32,14 @@
                 
                 <v-btn color="primary" class="ma-2" @click="edit(selectedResult)">
                        <v-icon left>mdi-pencil</v-icon> Edit
-                     </v-btn><strong>{{selectedResult.code}}</strong> {{selectedResult.startTime}} {{selectedResult.fullName}}
+                     </v-btn>
+
+                     <v-btn class="ma-2" :to="/cart/ + selectedResult.customer_id" link>
+                       <v-icon left>mdi-cart-arrow-down</v-icon>
+                       Add Merch
+                     </v-btn>
+
+                     <strong>{{selectedResult.code}}</strong> {{selectedResult.startTime}} {{selectedResult.fullName}}
           </v-card-text>
         </v-expand-transition>
           <v-spacer></v-spacer>

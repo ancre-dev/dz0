@@ -220,9 +220,9 @@
                 <v-row>
                   
                     <v-col>
-                      <h4>LOAD {{flight.number}} <v-btn depressed small @click="edit(flight)">
+                      <h4>LOAD {{flight.number}} <v-btn icon depressed small @click="edit(flight)">
                         <v-icon center>mdi-pencil</v-icon> 
-                      </v-btn> </h4>
+                      </v-btn > </h4>
                     </v-col>
                         
                   
@@ -253,12 +253,14 @@
                       </v-chip>
 
 
+
+
                           <span class="aircraft">{{flight.aircraft}}</span>
                           <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
                         </v-col>
 
                         <v-col cols="12" md="6">
-                          <time class="booked">{{flight.booked_time ? flight.booked_time : ' --:--' }}</time>
+                          <!-- <time class="booked">{{flight.booked_time ? flight.booked_time : ' --:--' }}</time> -->
                           <time class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
                           <time class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
                         </v-col>
@@ -274,6 +276,7 @@
                             >
                               <span>  <strong>{{assigned_jump.code}}</strong>
                                 {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
+                                <v-btn icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-cart-arrow-down</v-icon></v-btn>
                                   {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
                               
                               </span>

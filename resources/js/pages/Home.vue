@@ -181,13 +181,13 @@
                                 ></v-select>
                                 <hr />
 
-                                <v-autocomplete
+                <v-autocomplete
               v-model="editedItem.billItems"
               :items="merch"
               label="Merch and Addons"
               item-text="name"
               item-value="id"
-              :class="{ hidden : formTitle == 'New Jump' }"
+              :class="{ hidden : formTitle != 'Check-in' }"
               multiple
               hide-selected
               hide-no-data
@@ -272,7 +272,7 @@
                                     <v-text-field type="number" readonly
                                     v-model="merch_total"
                                     label="Merch & Addons"
-                                    :class="{ hidden : formTitle == 'New Jump' }"
+                                    :class="{ hidden : formTitle != 'Check-in' }"
                                     ></v-text-field>
                                     <strong>{{total}}</strong>
                             </v-col>
@@ -304,7 +304,7 @@
                     Get Waiver
                   </v-btn>
                   <v-btn @click="finish" :disabled="!saved">
-                    <v-icon left>mdi-close</v-icon>Finish
+                    <v-icon left>mdi-account-check</v-icon>Paid
                   </v-btn>
 
                   <v-spacer></v-spacer>
@@ -459,6 +459,8 @@ import Search from '../components/Search.vue'
         mounted () {
 
             this.$store.dispatch('fetchData')
+            this.$store.dispatch('fetchAllMerch')
+            
         },
         
         computed : {

@@ -2,10 +2,7 @@
     <v-main class="pa-2" fluid>
         <h1>Aircrafts</h1>
         <v-row>
-            <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-                <template v-slot:activator="{ on }">
-                    <v-btn color="primary" dark v-on="on">Add new Aircraft</v-btn>
-                </template>
+            
                 <v-card color="lighten-1">
                     <v-toolbar>
                         <v-toolbar-title>
@@ -34,7 +31,7 @@
                         <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
                     </v-card-actions>
                 </v-card>
-            </v-dialog>
+            
         </v-row>
 
         <v-data-table

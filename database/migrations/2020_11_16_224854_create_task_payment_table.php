@@ -13,7 +13,7 @@ class CreateTaskPaymentTable extends Migration
      */
     public function up()
     {
-        Schema::create('day', function (Blueprint $table) {
+        Schema::create('days', function (Blueprint $table) {
             $table->id();
             $table->integer('task_id')->unsigned();
             $table->integer('payment_id')->unsigned();
@@ -28,6 +28,6 @@ class CreateTaskPaymentTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('day');
+        Schema::dropIfExists('days');
     }
 }

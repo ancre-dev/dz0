@@ -19,6 +19,7 @@ import Manifest from './pages/Manifest'
 import Results from './pages/Results'
 import Dashboard from './pages/Dashboard'
 import Product from './pages/Product'
+import Cart from './pages/Cart'
 
 Vue.use(VueRouter)
 
@@ -41,5 +42,6 @@ export default new VueRouter({
         { path: '/results', component: Results },
         { path: '/dashboard', component: Dashboard },
         { path: '/products', component: Product },
+        { path: '/cart/:customer_id', component: Cart,  props: true }
     ]
 })

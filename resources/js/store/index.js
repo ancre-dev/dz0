@@ -21,6 +21,7 @@ export default new Vuex.Store({
         flights: [],
         results: [],
         products: [],
+        bill: [],
         uuid : null,
         owc : { wc1 : 35, wc2 : 50 },
 
@@ -82,6 +83,10 @@ export default new Vuex.Store({
         SET_RESULTS (state, results) {
             state.results = results
         },
+
+        SET_BILL (state, bill) {
+            state.bill = bill
+        },
     },
 
     actions: {
@@ -106,11 +111,18 @@ export default new Vuex.Store({
             commit('SET_JUMPS', jumps)
 
 
+            
+
+        },
+
+        async fetchAllMerch({commit}) {
+
             const rMerch = await axios.get(`/api/merch/all`)
             const merch = rMerch.data
             commit('SET_MERCH', merch)
 
         },
+
         async fetchInstructors({commit}) {
 
             const respInstructors = await axios.get(`/api/instructors`)
@@ -173,6 +185,19 @@ export default new Vuex.Store({
             const rflights = await axios.get(`/api/flights`)
             const flights = rflights.data
             commit('SET_FLIGHTS', flights)
+
+        },
+
+        async fetchCustomerMerch ({commit}, filter) {
+
+
+            let params = {
+                filter
+            };
+
+            const rMerch = await axios.get(`/api/customers/getmerch/` + params.filter)
+            const bill = rMerch.data
+            commit('SET_BILL', bill)
 
         },
 

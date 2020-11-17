@@ -137,7 +137,7 @@ class JumpController extends Controller
     private function getJson($id) {
 
         $jumps = DB::table('jumps')
-           ->select(DB::raw('jumps.id as jumpId, flight_id as flightId, instructor_id as instructorId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
+           ->select(DB::raw('jumps.id as jumpId, customers.id as customer_id, flight_id as flightId, instructor_id as instructorId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
             
@@ -163,7 +163,7 @@ class JumpController extends Controller
     public function store(Request $request)
     {
 
-        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id", "notes","startTime",'client_id'];
+        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id", "group","notes","startTime",'client_id'];
 
 
         $customer = Customer::create($request->all());
@@ -185,10 +185,6 @@ class JumpController extends Controller
             $merch = Merch::find($request->billItems);
             $customer->merch()->attach($merch);
 
-
-
-            // $stock = Merch::whereRaw('age > ? and votes = 100', [25]);
-            //     $stock
 
         }
 
@@ -237,7 +233,7 @@ class JumpController extends Controller
 
                 }
 
-               // 
+               
             }
         }
 
@@ -245,15 +241,15 @@ class JumpController extends Controller
 
             if ($field != "client_id") $jump->$field = $request->$field;
             
-
-            //if($field == "status"){ echo $field;  }
             
         }
             
+          
+
 
         if( $jump->status == 1) {
 
-           // $jump->status = 2; //checked-in
+            $jump->status = 2; //checked-in
             $customer->merch()->attach($request->billItems);
 
 
@@ -262,12 +258,16 @@ class JumpController extends Controller
             $customer->merch()->sync($request->billItems);
         }
         
+
          $jump->push();
 
+            if(isset($request->billItems)) {
 
              $stock = DB::table('merches')
               ->whereIn('id', $request->billItems)
               ->decrement('qty');
+
+              }
 
 
          return $jump;
@@ -318,7 +318,7 @@ class JumpController extends Controller
 
             $fields = 'status, overweight, discount, startTime, productId, productName, code, 
 price, bookingNumber, jumps.customer_id, instructor_id, agent_id, flight_id, tips, 
-paymentMethod, transport, notes, creationAgent, transportStatus, fullName, 
+paymentMethod, transport, notes, creationAgent, group, fullName, 
 emailAddress, phoneNumber, gender, dateOfBirth, address1, city, countryCode, 
 state, postcode, weight,height';
 
