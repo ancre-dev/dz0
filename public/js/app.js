@@ -2612,10 +2612,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -2883,10 +2879,8 @@ __webpack_require__.r(__webpack_exports__);
       menus: [{
         header: "Settings",
         items: [// { path: '/customers', title: 'Customers' },
+        //{ path: '/agents', title: 'Agents' },
         {
-          path: '/agents',
-          title: 'Agents'
-        }, {
           path: '/addons',
           title: 'Addons'
         }, {
@@ -2909,14 +2903,12 @@ __webpack_require__.r(__webpack_exports__);
         header: "Reports",
         items: [{
           path: '/totals',
-          title: 'Totals'
+          title: 'Weekly Totals by type'
         }, {
           path: '/canceled',
           title: 'Canceled'
-        }, {
-          path: '/results',
-          title: 'Search'
-        }]
+        } //{ path: '/results', title: 'Search' },
+        ]
       }, {
         header: "Bookeo",
         items: [{
@@ -2948,6 +2940,12 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -3364,6 +3362,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         state: '',
         countryCode: '',
         emailAddress: '',
+        creationAgent: '',
         startTime: '',
         billItems: [],
         overweight: 0,
@@ -5674,14 +5673,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
-    return {
-      year: '2020'
-    };
+    return {};
+  },
+  props: {
+    year: {
+      type: Number,
+      "default": function _default() {
+        var d = new Date();
+        return d.getFullYear();
+      }
+    }
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchReportsData', this.year);
@@ -25893,7 +25897,7 @@ var render = function() {
                       _c(
                         "v-card-actions",
                         [
-                          _vm._v("\n                            Total: "),
+                          _vm._v("\n                        Total: "),
                           _c("strong", [_vm._v(_vm._s(_vm.merch_total))]),
                           _vm._v(" "),
                           _c("v-spacer"),
@@ -25926,9 +25930,7 @@ var render = function() {
                               on: { click: _vm.gotomanifest }
                             },
                             [
-                              _vm._v(
-                                "Save and go to \n                          "
-                              ),
+                              _vm._v("Save and go to \n                      "),
                               _c("v-icon", [_vm._v("mdi-airplane-takeoff")]),
                               _vm._v("    Manifest")
                             ],
@@ -25987,11 +25989,11 @@ var render = function() {
                                             ),
                                             [
                                               _vm._v(
-                                                "\n                                        \n                                        " +
+                                                "\n                                    \n                                    " +
                                                   _vm._s(data.item.name) +
                                                   " $" +
                                                   _vm._s(data.item.price) +
-                                                  "\n                                      "
+                                                  "\n                                  "
                                               )
                                             ]
                                           )
@@ -26024,7 +26026,7 @@ var render = function() {
                                             ),
                                             [
                                               _vm._v(
-                                                "\n                                          \n                                          " +
+                                                "\n                                      \n                                      " +
                                                   _vm._s(data.item.name) +
                                                   " | " +
                                                   _vm._s(data.item.m_l) +
@@ -26034,7 +26036,7 @@ var render = function() {
                                                   _vm._s(data.item.size) +
                                                   " $ " +
                                                   _vm._s(data.item.price) +
-                                                  "\n                                        "
+                                                  "\n                                    "
                                               )
                                             ]
                                           )
@@ -26061,7 +26063,7 @@ var render = function() {
                                       : [
                                           _c("v-list-item-content", [
                                             _vm._v(
-                                              "\n                                        " +
+                                              "\n                                    " +
                                                 _vm._s(data.item.name) +
                                                 " | " +
                                                 _vm._s(data.item.m_l) +
@@ -26071,7 +26073,7 @@ var render = function() {
                                                 _vm._s(data.item.size) +
                                                 " $ " +
                                                 _vm._s(data.item.price) +
-                                                "\n                                      "
+                                                "\n                                  "
                                             )
                                           ])
                                         ]
@@ -26216,33 +26218,7 @@ var render = function() {
                         )
                       }),
                       _vm._v(" "),
-                      _c(
-                        "v-list-item",
-                        [
-                          menu.header == "Bookeo"
-                            ? _c(
-                                "v-btn",
-                                {
-                                  attrs: {
-                                    small: "",
-                                    href:
-                                      "https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=" +
-                                      _vm.uuid,
-                                    color: "green"
-                                  }
-                                },
-                                [
-                                  _c("v-icon", { attrs: { left: "" } }, [
-                                    _vm._v("mdi-pipe")
-                                  ]),
-                                  _vm._v("Connect \n                ")
-                                ],
-                                1
-                              )
-                            : _vm._e()
-                        ],
-                        1
-                      )
+                      _c("v-list-item")
                     ],
                     2
                   )
@@ -26765,34 +26741,20 @@ var render = function() {
                                         }
                                       }),
                                       _vm._v(" "),
-                                      _c("v-select", {
-                                        ref: "agent",
-                                        attrs: {
-                                          items: _vm.agents,
-                                          label: "Agent",
-                                          "item-text": "name",
-                                          "item-value": "id",
-                                          value:
-                                            _vm.editedItem.agent_id || null,
-                                          "persistent-hint": "",
-                                          dense: "",
-                                          outlined: "",
-                                          "hide-details": ""
-                                        },
+                                      _c("v-text-field", {
+                                        attrs: { label: "Anget", required: "" },
                                         model: {
-                                          value: _vm.editedItem.agent_id,
+                                          value: _vm.editedItem.creationAgent,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.editedItem,
-                                              "agent_id",
+                                              "creationAgent",
                                               $$v
                                             )
                                           },
-                                          expression: "editedItem.agent_id"
+                                          expression: "editedItem.creationAgent"
                                         }
                                       }),
-                                      _vm._v(" "),
-                                      _c("hr"),
                                       _vm._v(" "),
                                       _c("v-autocomplete", {
                                         class: {
@@ -30209,25 +30171,27 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                _c(
-                  "v-btn",
-                  {
-                    staticClass: "success ma-2",
-                    attrs: { small: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.reschedule(item)
-                      }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { left: "" } }, [
-                      _vm._v("mdi-book-check")
-                    ]),
-                    _vm._v(" Reschedule\n                 ")
-                  ],
-                  1
-                )
+                item.status != 4
+                  ? _c(
+                      "v-btn",
+                      {
+                        staticClass: "success ma-2",
+                        attrs: { small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.reschedule(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { left: "" } }, [
+                          _vm._v("mdi-book-check")
+                        ]),
+                        _vm._v(" Reschedule\n                 ")
+                      ],
+                      1
+                    )
+                  : _vm._e()
               ]
             }
           }
@@ -30264,7 +30228,7 @@ var render = function() {
     { staticClass: "pa-2", attrs: { fluid: "" } },
     [
       _c("h1", [_vm._v("Weekly Totals")]),
-      _vm._v("\n\n    Only completed jumps are added to the report\n\n\n    "),
+      _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
         attrs: { headers: _vm.headers, items: _vm.totals, "items-per-page": 10 }

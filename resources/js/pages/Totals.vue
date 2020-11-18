@@ -2,9 +2,7 @@
     <v-main class="pa-2" fluid>
         <h1>Weekly Totals</h1>
 
-        Only completed jumps are added to the report
   
-
         <v-data-table
             :headers="headers"
             :items="totals"
@@ -20,14 +18,23 @@
         data() {
             return {
 
-              year : '2020'
+
              
             }
         },
 
+        props : {
+          year: {
+            type: Number,
+            default: function() {
+              var d = new Date();
+
+              return d.getFullYear()
+            }
+          }
+        },
+
         mounted () {
-
-
             this.$store.dispatch('fetchReportsData', this.year)
         },
 

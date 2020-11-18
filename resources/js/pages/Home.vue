@@ -166,7 +166,13 @@
                                   >
                                   </v-select>
 
-                                  <v-select
+                                  <v-text-field
+                                v-model="editedItem.creationAgent"
+                                label="Anget"
+                                required
+                              ></v-text-field>
+
+                                  <!-- <v-select
                                   v-model="editedItem.agent_id"
                                   :items="agents"
                                   ref="agent"
@@ -179,7 +185,7 @@
                                   outlined
                                   hide-details
                                 ></v-select>
-                                <hr />
+                                <hr /> -->
 
                 <v-autocomplete
               v-model="editedItem.billItems"
@@ -401,6 +407,7 @@ import Search from '../components/Search.vue'
                     state:'',
                     countryCode:'',
                     emailAddress:'',
+                    creationAgent : '',
                     
                     startTime: '',
                     billItems : [],

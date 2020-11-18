@@ -35,11 +35,11 @@
 
             </v-list-item>
             <v-list-item>
-            <v-btn small v-if="menu.header == 'Bookeo'" :href="'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=' + uuid" 
+            <!-- <v-btn small v-if="menu.header == 'Bookeo'" :href="'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=' + uuid" 
                             color="green"
                           >
         <v-icon left>mdi-pipe</v-icon>Connect 
-                  </v-btn>
+                  </v-btn> -->
           </v-list-item>
           </v-list>
           
@@ -61,7 +61,7 @@
             header : "Settings", 
             items : [
               // { path: '/customers', title: 'Customers' },
-              { path: '/agents', title: 'Agents' },
+              //{ path: '/agents', title: 'Agents' },
               { path: '/addons', title: 'Addons' },
               { path: '/merch', title: 'Merch Stock' },
             ]
@@ -77,9 +77,9 @@
            {
             header : "Reports", 
             items : [
-              { path: '/totals', title: 'Totals' },
+              { path: '/totals', title: 'Weekly Totals by type' },
               { path: '/canceled', title: 'Canceled' },
-              { path: '/results', title: 'Search' },
+              //{ path: '/results', title: 'Search' },
             ]
           },
           { 

@@ -13,10 +13,6 @@
                           <v-btn @click="gotomanifest" color="blue darken-1" type="Submit" :disabled="!valid">Save and go to 
                           <v-icon>mdi-airplane-takeoff</v-icon>    Manifest</v-btn>
 
-<!-- <button type="submit" @submit.prevent="save">Save and go to Home</button>
-            <button type="submit" @click="gotomanifest" >Save and go to Manifest</button> -->
-
-
                       </v-card-actions>
                         <v-card-text>
                             <v-autocomplete
