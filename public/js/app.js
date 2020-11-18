@@ -2360,8 +2360,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2375,32 +2373,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'name'
       }, {
-        text: 'Email',
+        text: 'Spots',
         align: 'start',
         sortable: true,
-        value: 'email'
+        value: 'spots'
       }],
       dialog: false,
       editedIndex: -1,
       valid: true,
       lazy: true,
       isEditing: null,
-      agent_data: {
-        'name': '' //'email': ''
-
+      editedItem: {
+        'name': '',
+        'email': '',
+        'prepaid': 0,
+        'phone': null,
+        'commission': 0
       },
       nameRules: [function (v) {
         return !!v || 'Name is required';
       }],
-      emailRules: [function (v) {
-        return !!v || 'E-mail is required';
-      }, function (v) {
-        return /.+@.+\..+/.test(v) || 'E-mail must be valid';
+      spotsRules: [function (v) {
+        return !!v || 'Spot is required';
       }]
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchData');
+    this.$store.dispatch('fetchManifestData');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), {}, {
     formTitle: function formTitle() {
@@ -2412,22 +2411,40 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
-    createAgent: function createAgent() {
+    edit: function edit(item) {
+      this.editedIndex = this.agents.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    close: function close() {
       var _this = this;
 
-      axios.post('/api/agents', this.agent_data).then(function (response) {
-        var new_row = {
-          'name': response.data.name,
-          'email': response.data.email
-        };
-        _this.dialog = false;
-
-        _this.agents.push(new_row);
-
-        _this.$refs.form.reset();
-      })["catch"](function (err) {
-        console.log(err);
+      this.dialog = false;
+      this.$nextTick(function () {
+        _this.editedItem = Object.assign({}, _this.defaultItem);
+        _this.editedIndex = -1;
       });
+    },
+    save: function save() {
+      var _this2 = this;
+
+      if (this.editedIndex > -1) {
+        axios.put('/api/agents/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.agents[_this2.editedIndex], _this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        axios.post('/api/agents', this.editedItem).then(function (response) {
+          _this2.agents.push(_this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
     }
   }
 });
@@ -2879,8 +2896,10 @@ __webpack_require__.r(__webpack_exports__);
       menus: [{
         header: "Settings",
         items: [// { path: '/customers', title: 'Customers' },
-        //{ path: '/agents', title: 'Agents' },
         {
+          path: '/agents',
+          title: 'Agents'
+        }, {
           path: '/addons',
           title: 'Addons'
         }, {
@@ -3442,13 +3461,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     price: function price() {
       var _this = this;
 
-      //if(this.editedIndex === -1) {
       var selProdObject = this.editedItem.code ? this.products.find(function (x) {
         return x.code === _this.editedItem.code;
       }) : null;
-      return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0; // } else {
-      //   return this.editedItem.price
-      // }
+      return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0;
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
@@ -5676,19 +5692,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
-    return {};
+    return {
+      filter: {
+        type: this.type,
+        year: this.year
+      }
+    };
   },
   props: {
     year: {
-      type: Number,
+      type: String,
       "default": function _default() {
         var d = new Date();
         return d.getFullYear();
       }
+    },
+    type: {
+      type: String,
+      "default": 'type'
     }
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchReportsData', this.year);
+    this.$store.dispatch('fetchReportsData', this.filter);
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['totals'])), {}, {
     headers: function headers() {
@@ -25606,136 +25631,87 @@ var render = function() {
         "v-row",
         [
           _c(
-            "v-dialog",
-            {
-              attrs: { persistent: "", "max-width": "600px" },
-              on: {
-                keydown: function($event) {
-                  if (
-                    !$event.type.indexOf("key") &&
-                    _vm._k($event.keyCode, "esc", 27, $event.key, [
-                      "Esc",
-                      "Escape"
-                    ])
-                  ) {
-                    return null
-                  }
-                  _vm.dialog = false
-                }
-              },
-              scopedSlots: _vm._u([
-                {
-                  key: "activator",
-                  fn: function(ref) {
-                    var on = ref.on
-                    return [
-                      _c(
-                        "v-btn",
-                        _vm._g({ attrs: { color: "primary", dark: "" } }, on),
-                        [_vm._v("Add new Agent")]
-                      )
-                    ]
-                  }
-                }
-              ]),
-              model: {
-                value: _vm.dialog,
-                callback: function($$v) {
-                  _vm.dialog = $$v
-                },
-                expression: "dialog"
-              }
-            },
+            "v-card",
+            { attrs: { color: "lighten-1" } },
             [
+              _c(
+                "v-toolbar",
+                [
+                  _c("v-toolbar-title", [
+                    _c("span", { staticClass: "headline" }, [
+                      _vm._v("New Agent")
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("v-spacer")
+                ],
+                1
+              ),
               _vm._v(" "),
               _c(
-                "v-card",
-                { attrs: { color: "lighten-1" } },
+                "v-card-text",
                 [
                   _c(
-                    "v-toolbar",
-                    [
-                      _c("v-toolbar-title", [
-                        _c("span", { staticClass: "headline" }, [
-                          _vm._v("New Agent")
-                        ])
-                      ]),
-                      _vm._v(" "),
-                      _c("v-spacer")
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-card-text",
+                    "v-container",
                     [
                       _c(
-                        "v-container",
+                        "v-row",
                         [
                           _c(
-                            "v-row",
+                            "v-form",
+                            {
+                              ref: "form",
+                              staticClass: "row",
+                              model: {
+                                value: _vm.valid,
+                                callback: function($$v) {
+                                  _vm.valid = $$v
+                                },
+                                expression: "valid"
+                              }
+                            },
                             [
                               _c(
-                                "v-form",
-                                {
-                                  ref: "form",
-                                  staticClass: "row",
-                                  model: {
-                                    value: _vm.valid,
-                                    callback: function($$v) {
-                                      _vm.valid = $$v
-                                    },
-                                    expression: "valid"
-                                  }
-                                },
+                                "v-col",
+                                { attrs: { cols: "12", md: "12" } },
                                 [
-                                  _c(
-                                    "v-col",
-                                    { attrs: { cols: "12", md: "12" } },
-                                    [
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          label: "Name",
-                                          rules: _vm.nameRules,
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.agent_data.name,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.agent_data,
-                                              "name",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "agent_data.name"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { attrs: { cols: "12", md: "12" } },
-                                    [
-                                      _c("v-text-field", {
-                                        attrs: { label: "Email" },
-                                        model: {
-                                          value: _vm.agent_data.email,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.agent_data,
-                                              "email",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "agent_data.email"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  )
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      label: "Name",
+                                      rules: _vm.nameRules,
+                                      required: ""
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.name,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "name", $$v)
+                                      },
+                                      expression: "editedItem.name"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "12", md: "12" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      label: "Spots",
+                                      rules: _vm.spotsRules,
+                                      required: "",
+                                      type: "number"
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.spots,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "spots", $$v)
+                                      },
+                                      expression: "editedItem.spots"
+                                    }
+                                  })
                                 ],
                                 1
                               )
@@ -25747,40 +25723,36 @@ var render = function() {
                       )
                     ],
                     1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "blue darken-1", text: "" },
+                      on: { click: _vm.close }
+                    },
+                    [_vm._v("Cancel")]
                   ),
                   _vm._v(" "),
                   _c(
-                    "v-card-actions",
-                    [
-                      _c("v-spacer"),
-                      _vm._v(" "),
-                      _c(
-                        "v-btn",
-                        {
-                          attrs: { color: "blue darken-1", text: "" },
-                          on: {
-                            click: function($event) {
-                              _vm.dialog = false
-                            }
-                          }
-                        },
-                        [_vm._v("Cancel")]
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-btn",
-                        {
-                          attrs: {
-                            color: "blue darken-1",
-                            type: "submit",
-                            disabled: !_vm.valid
-                          },
-                          on: { click: _vm.createAgent }
-                        },
-                        [_vm._v("Create Agent")]
-                      )
-                    ],
-                    1
+                    "v-btn",
+                    {
+                      attrs: {
+                        color: "blue darken-1",
+                        type: "submit",
+                        disabled: !_vm.valid
+                      },
+                      on: { click: _vm.save }
+                    },
+                    [_vm._v("Save")]
                   )
                 ],
                 1
@@ -92095,6 +92067,10 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
   }, {
     path: '/cart/:customer_id',
     component: _pages_Cart__WEBPACK_IMPORTED_MODULE_18__["default"],
+    props: true
+  }, {
+    path: '/totals/:type/:year',
+    component: _pages_Totals__WEBPACK_IMPORTED_MODULE_8__["default"],
     props: true
   }]
 }));

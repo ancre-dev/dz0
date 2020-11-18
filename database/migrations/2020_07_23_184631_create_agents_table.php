@@ -17,6 +17,9 @@ class CreateAgentsTable extends Migration
             $table->id();
             $table->String('name');
             $table->String('email')->nullable();
+            $table->Integer('phone')->nullable();
+            $table->boolean('prepaid')->default(0);
+            $table->Integer('commission')->default(0);
             $table->timestamps();
         });
     }

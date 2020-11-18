@@ -2,10 +2,7 @@
     <v-main class="pa-2" fluid>
         <h1>Agents</h1>
         <v-row>
-            <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-                <template v-slot:activator="{ on }">
-                    <v-btn color="primary" dark v-on="on">Add new Agent</v-btn>
-                </template>
+            
                 <v-card color="lighten-1">
                     <v-toolbar>
                         <v-toolbar-title>
@@ -18,10 +15,11 @@
                             <v-row>
                                 <v-form ref="form" v-model="valid" class="row">
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="Name" v-model="agent_data.name" :rules="nameRules" required></v-text-field>
+                                        <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="Email" v-model="agent_data.email"></v-text-field>
+                                        <v-text-field label="Spots" v-model="editedItem.spots" :rules="spotsRules" required type="number"
+                                        ></v-text-field>
                                     </v-col>
                                 </v-form>
                             </v-row>
@@ -29,11 +27,11 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="blue darken-1" text @click="dialog = false">Cancel</v-btn>
-                        <v-btn color="blue darken-1" type="submit" @click="createAgent" :disabled="!valid">Create Agent</v-btn>
+                        <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
+                        <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
                     </v-card-actions>
                 </v-card>
-            </v-dialog>
+            
         </v-row>
 
         <v-data-table
@@ -53,7 +51,7 @@
                 headers: [
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
-                    { text: 'Email', align: 'start', sortable: true, value: 'email', },
+                    { text: 'Spots', align: 'start', sortable: true, value: 'spots', },
                 ],
 
                 dialog: false,
@@ -61,22 +59,24 @@
                 valid: true,
                 lazy: true,
                 isEditing: null,
-                agent_data: {
+                editedItem: {
                     'name': '',
-                    //'email': ''
+                    'email': '',
+                    'prepaid' : 0,
+                    'phone' : null,
+                    'commission' : 0,
                 },
                 nameRules: [
                     v => !!v || 'Name is required',
                 ],
-                emailRules: [
-                    v => !!v || 'E-mail is required',
-                    v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
+                spotsRules: [
+                    v => !!v || 'Spot is required',
                 ],
             }
         },
 
         mounted () {
-            this.$store.dispatch('fetchData')
+            this.$store.dispatch('fetchManifestData')
         },
 
 
@@ -90,32 +90,65 @@
 
         watch: {
             dialog (val) {
-                
               //  val || this.close()
             },
         },
         
         methods: {
 
-            createAgent() {
-            
-            axios.post('/api/agents', this.agent_data)
-                .then( response => {
+            edit(item) { 
 
-                     var new_row = {
-                    'name': response.data.name,
-                    'email': response.data.email
-                    }
-                    
-                    this.dialog = false;
-                    this.agents.push(new_row);
-                    this.$refs.form.reset();
-                    
+                this.editedIndex = this.agents.indexOf(item);
+                this.editedItem = Object.assign({}, item)
+
+                this.dialog = true
+            },
+
+            close () {
+                this.dialog = false
+                this.$nextTick(() => {
+                  this.editedItem = Object.assign({}, this.defaultItem)
+                  this.editedIndex = -1
+                  
                 })
-                .catch( err => {
-                    console.log( err )
-                })
-        }
-        }
+              },
+
+
+              save () {
+
+                if (this.editedIndex > -1) {
+
+
+                    axios.put('/api/agents/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            Object.assign(this.agents[this.editedIndex], this.editedItem)
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+                  
+                } else {
+
+
+                    axios.post('/api/agents', this.editedItem)
+                    .then( response => {
+
+                        this.agents.push(this.editedItem)
+
+                        this.close();
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+                  
+                }
+
+              }
+          }
     }
 </script>

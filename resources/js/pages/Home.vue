@@ -515,9 +515,6 @@ import Search from '../components/Search.vue'
             },
 
             price() {
-
-
-              //if(this.editedIndex === -1) {
                 
 
                 const selProdObject = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null;
@@ -526,11 +523,6 @@ import Search from '../components/Search.vue'
                 return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0;
                   
 
-              // } else {
-
-              //   return this.editedItem.price
-
-              // }
 
             },
 

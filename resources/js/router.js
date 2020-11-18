@@ -42,6 +42,7 @@ export default new VueRouter({
         { path: '/results', component: Results },
         { path: '/dashboard', component: Dashboard },
         { path: '/products', component: Product },
-        { path: '/cart/:customer_id', component: Cart,  props: true }
+         { path: '/cart/:customer_id', component: Cart,  props: true },
+        { path: '/totals/:type/:year', component: Totals,  props: true }
     ]
 })

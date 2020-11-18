@@ -61,7 +61,7 @@
             header : "Settings", 
             items : [
               // { path: '/customers', title: 'Customers' },
-              //{ path: '/agents', title: 'Agents' },
+              { path: '/agents', title: 'Agents' },
               { path: '/addons', title: 'Addons' },
               { path: '/merch', title: 'Merch Stock' },
             ]

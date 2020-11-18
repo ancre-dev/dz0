@@ -18,24 +18,31 @@
         data() {
             return {
 
+              filter : {
+                type : this.type,
+                year : this.year
+              }
 
              
             }
         },
 
         props : {
+
           year: {
-            type: Number,
+            type: String,
             default: function() {
               var d = new Date();
 
               return d.getFullYear()
             }
-          }
+          },
+
+          type :  {type : String, default : 'type' }
         },
 
         mounted () {
-            this.$store.dispatch('fetchReportsData', this.year)
+            this.$store.dispatch('fetchReportsData', this.filter)
         },
 
 
