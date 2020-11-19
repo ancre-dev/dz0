@@ -2506,7 +2506,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchReportsData');
+    this.$store.dispatch('fetchCanceledJumps');
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['canceled'])),
   watch: {},
@@ -5709,7 +5709,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     type: {
       type: String,
-      "default": 'type'
+      "default": 'jumps'
     }
   },
   mounted: function mounted() {
@@ -5737,6 +5737,132 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {}
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/WeeklyJumps.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/WeeklyJumps.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      filter: {
+        type: this.type,
+        year: this.year,
+        id: null
+      },
+      currentInstructor: ''
+    };
+  },
+  props: {
+    year: {
+      type: String,
+      "default": function _default() {
+        var d = new Date();
+        return d.getFullYear().toString();
+      }
+    },
+    type: {
+      type: String,
+      "default": 'type'
+    }
+  },
+  mounted: function mounted() {
+    this.$store.dispatch('fetchJumpsbyWeek', this.filter);
+    this.$store.dispatch('fetchInstructors');
+  },
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['totals'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
+    headers: function headers() {
+      var s = new Set();
+      var f;
+      this.totals.forEach(function (item) {
+        for (f in item) {
+          s.add(f);
+        }
+      });
+      return Array.from(s).map(function (a) {
+        return {
+          text: a.toUpperCase(),
+          value: a
+        };
+      });
+    }
+  }),
+  watch: {
+    currentInstructor: function currentInstructor(val) {
+      this.changefilter('instructors', val);
+    }
+  },
+  methods: {
+    changefilter: function changefilter(by, id) {
+      this.filter.type = by;
+      this.filter.id = id;
+      this.$store.dispatch('fetchJumpsbyWeek', this.filter);
+    }
+  }
 });
 
 /***/ }),
@@ -25309,7 +25435,7 @@ var render = function() {
                                 },
                                 [
                                   _c("v-icon", { attrs: { left: "" } }, [
-                                    _vm._v("mdi-tag-plus")
+                                    _vm._v("mdi-basket-plus")
                                   ]),
                                   _vm._v(
                                     "\n                       Add Merch\n                     "
@@ -30200,6 +30326,83 @@ var render = function() {
     { staticClass: "pa-2", attrs: { fluid: "" } },
     [
       _c("h1", [_vm._v("Weekly Totals")]),
+      _vm._v(" "),
+      _c("v-data-table", {
+        staticClass: "elevation-1",
+        attrs: { headers: _vm.headers, items: _vm.totals, "items-per-page": 10 }
+      })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/WeeklyJumps.vue?vue&type=template&id=0ecb9dea&":
+/*!*********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/WeeklyJumps.vue?vue&type=template&id=0ecb9dea& ***!
+  \*********************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-main",
+    { staticClass: "pa-2", attrs: { fluid: "" } },
+    [
+      _c(
+        "v-toolbar",
+        { attrs: { flat: "" } },
+        [
+          _c("v-toolbar-title", [_vm._v("Total jumps by week")]),
+          _vm._v(" "),
+          _c("v-spacer"),
+          _vm._v(" "),
+          _c("v-select", {
+            attrs: {
+              "max-widh": "30%",
+              items: _vm.instructors,
+              required: "",
+              dense: "",
+              "item-text": "name",
+              "item-value": "id",
+              label: "Filter by Instructor"
+            },
+            model: {
+              value: _vm.currentInstructor,
+              callback: function($$v) {
+                _vm.currentInstructor = $$v
+              },
+              expression: "currentInstructor"
+            }
+          }),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              attrs: { disabled: _vm.filter.type == "type" },
+              on: {
+                click: function($event) {
+                  return _vm.changefilter("type")
+                }
+              }
+            },
+            [_vm._v("By type")]
+          )
+        ],
+        1
+      ),
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
@@ -91967,6 +92170,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/pages/WeeklyJumps.vue":
+/*!********************************************!*\
+  !*** ./resources/js/pages/WeeklyJumps.vue ***!
+  \********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _WeeklyJumps_vue_vue_type_template_id_0ecb9dea___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./WeeklyJumps.vue?vue&type=template&id=0ecb9dea& */ "./resources/js/pages/WeeklyJumps.vue?vue&type=template&id=0ecb9dea&");
+/* harmony import */ var _WeeklyJumps_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./WeeklyJumps.vue?vue&type=script&lang=js& */ "./resources/js/pages/WeeklyJumps.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _WeeklyJumps_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _WeeklyJumps_vue_vue_type_template_id_0ecb9dea___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _WeeklyJumps_vue_vue_type_template_id_0ecb9dea___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/pages/WeeklyJumps.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/pages/WeeklyJumps.vue?vue&type=script&lang=js&":
+/*!*********************************************************************!*\
+  !*** ./resources/js/pages/WeeklyJumps.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_WeeklyJumps_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./WeeklyJumps.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/WeeklyJumps.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_WeeklyJumps_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/pages/WeeklyJumps.vue?vue&type=template&id=0ecb9dea&":
+/*!***************************************************************************!*\
+  !*** ./resources/js/pages/WeeklyJumps.vue?vue&type=template&id=0ecb9dea& ***!
+  \***************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_WeeklyJumps_vue_vue_type_template_id_0ecb9dea___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./WeeklyJumps.vue?vue&type=template&id=0ecb9dea& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/WeeklyJumps.vue?vue&type=template&id=0ecb9dea&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_WeeklyJumps_vue_vue_type_template_id_0ecb9dea___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_WeeklyJumps_vue_vue_type_template_id_0ecb9dea___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/router.js":
 /*!********************************!*\
   !*** ./resources/js/router.js ***!
@@ -91996,8 +92268,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pages_Dashboard__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./pages/Dashboard */ "./resources/js/pages/Dashboard.vue");
 /* harmony import */ var _pages_Product__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./pages/Product */ "./resources/js/pages/Product.vue");
 /* harmony import */ var _pages_Cart__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./pages/Cart */ "./resources/js/pages/Cart.vue");
+/* harmony import */ var _pages_WeeklyJumps__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./pages/WeeklyJumps */ "./resources/js/pages/WeeklyJumps.vue");
 
  //Views
+
 
 
 
@@ -92068,9 +92342,10 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     path: '/cart/:customer_id',
     component: _pages_Cart__WEBPACK_IMPORTED_MODULE_18__["default"],
     props: true
-  }, {
-    path: '/totals/:type/:year',
-    component: _pages_Totals__WEBPACK_IMPORTED_MODULE_8__["default"],
+  }, // { path: '/totals/:type/:year', component: Totals,  props: true },
+  {
+    path: '/weeklyjumps',
+    component: _pages_WeeklyJumps__WEBPACK_IMPORTED_MODULE_19__["default"],
     props: true
   }]
 }));
@@ -92463,9 +92738,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee11);
       }))();
     },
-    fetchReportsData: function fetchReportsData(_ref12, filter) {
+    fetchJumpsbyWeek: function fetchJumpsbyWeek(_ref12, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee12() {
-        var commit, params, rTotals, totals, rCanceled, canceled;
+        var commit, params, rTotals, totals;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee12$(_context12) {
           while (1) {
             switch (_context12.prev = _context12.next) {
@@ -92483,15 +92758,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 rTotals = _context12.sent;
                 totals = rTotals.data;
                 commit('SET_TOTALS', totals);
-                _context12.next = 9;
-                return axios.get("/api/jumps/canceled");
 
-              case 9:
-                rCanceled = _context12.sent;
-                canceled = rCanceled.data;
-                commit('SET_CANCELED', canceled);
-
-              case 12:
+              case 7:
               case "end":
                 return _context12.stop();
             }
@@ -92499,14 +92767,38 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee12);
       }))();
     },
-    fetchResults: function fetchResults(_ref13, filter) {
+    fetchCanceledJumps: function fetchCanceledJumps(_ref13, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee13() {
-        var commit, params;
+        var commit, rCanceled, canceled;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee13$(_context13) {
           while (1) {
             switch (_context13.prev = _context13.next) {
               case 0:
                 commit = _ref13.commit;
+                _context13.next = 3;
+                return axios.get("/api/jumps/canceled");
+
+              case 3:
+                rCanceled = _context13.sent;
+                canceled = rCanceled.data;
+                commit('SET_CANCELED', canceled);
+
+              case 6:
+              case "end":
+                return _context13.stop();
+            }
+          }
+        }, _callee13);
+      }))();
+    },
+    fetchResults: function fetchResults(_ref14, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
+          while (1) {
+            switch (_context14.prev = _context14.next) {
+              case 0:
+                commit = _ref14.commit;
                 params = {
                   filter: filter
                 };
@@ -92520,10 +92812,10 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 
               case 3:
               case "end":
-                return _context13.stop();
+                return _context14.stop();
             }
           }
-        }, _callee13);
+        }, _callee14);
       }))();
     }
   },

@@ -401,6 +401,9 @@ state, postcode, weight,height';
 
 
 
+
+
+
     public function totals(Request $request) {
 
 
@@ -412,7 +415,23 @@ state, postcode, weight,height';
         
         $year = $filter ? $filter->year : $currentYear;
 
-        $products = $this->getProducts();
+ 
+      if ($filter->type == "instructors") {
+
+        $query = 'SELECT WEEK(startTime) AS week, COUNT(j.instructor_id) as jumps,
+        SUM( IF(j.overweight = 35,1, 0) ) as wc1,
+        SUM( IF(j.overweight = 60,1, 0) ) as wc2
+        from jumps j
+        left join instructors i ON i.id = j.instructor_id
+        WHERE YEAR(startTime) = '.$year.' and j.status = 3 AND instructor_id = '.$filter->id.'
+        ORDER BY WEEK(startTime) DESC';
+
+     
+
+      } else {
+
+
+               $products = $this->getProducts();
         $sql_colum = 'SUM( IF(productId = PRODUCTID, 1, 0) ) as CODE ';
         
 
@@ -434,22 +453,9 @@ state, postcode, weight,height';
      $query = 'SELECT WEEK(startTime) AS week, '. implode(', ', $columns) .' FROM `jumps` j  WHERE status = 3 AND YEAR(startTime) = "'.$year.'" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
 
 
-      if ($filter->type == "instructors") {
 
-        $query = 'SELECT WEEK(startTime) AS week, i.name, COUNT(j.instructor_id) as jumps,
-        SUM( IF(j.overweight = 35,1, 0) ) as wc1,
-        SUM( IF(j.overweight = 60,1, 0) ) as wc2
-        from jumps j
-        left join instructors i ON i.id = j.instructor_id
-        WHERE YEAR(startTime) = '.$year.' and j.status = 3
-        GROUP BY instructor_id';
-
-     
 
       }
-
-
-
 
 
      $totals = DB::select( DB::raw($query));
@@ -465,9 +471,15 @@ state, postcode, weight,height';
 
          }
 
+
+        
+        //return $byinstructor;
+
         return $totals;
 
+
     }
+
 
 
 

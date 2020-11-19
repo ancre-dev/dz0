@@ -202,7 +202,7 @@ export default new Vuex.Store({
         },
 
 
-        async fetchReportsData ({ commit }, filter) {
+        async fetchJumpsbyWeek ({ commit }, filter) {
 
             let params = {
                 filter
@@ -212,6 +212,13 @@ export default new Vuex.Store({
             const rTotals = await axios.get(`/api/jumps/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
+
+            
+        },
+
+
+        async fetchCanceledJumps ({ commit }, filter) {
+
 
             const rCanceled = await axios.get(`/api/jumps/canceled`)
             const canceled = rCanceled.data

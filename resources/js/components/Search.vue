@@ -35,7 +35,7 @@
                      </v-btn>
 
                      <v-btn class="ma-2" :to="/cart/ + selectedResult.customer_id" link>
-                       <v-icon left>mdi-tag-plus</v-icon>
+                       <v-icon left>mdi-basket-plus</v-icon>
                        Add Merch
                      </v-btn>
 

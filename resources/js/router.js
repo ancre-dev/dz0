@@ -20,6 +20,7 @@ import Results from './pages/Results'
 import Dashboard from './pages/Dashboard'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
+import WeeklyJumps from './pages/WeeklyJumps'
 
 Vue.use(VueRouter)
 
@@ -43,6 +44,7 @@ export default new VueRouter({
         { path: '/dashboard', component: Dashboard },
         { path: '/products', component: Product },
          { path: '/cart/:customer_id', component: Cart,  props: true },
-        { path: '/totals/:type/:year', component: Totals,  props: true }
+        // { path: '/totals/:type/:year', component: Totals,  props: true },
+        { path: '/weeklyjumps', component: WeeklyJumps,  props: true }
     ]
 })

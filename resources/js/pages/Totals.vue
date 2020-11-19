@@ -38,7 +38,7 @@
             }
           },
 
-          type :  {type : String, default : 'type' }
+          type :  { type : String, default : 'jumps' }
         },
 
         mounted () {
