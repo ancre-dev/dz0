@@ -18,7 +18,7 @@
             hide-no-data
             item-text="fullName"
             item-value="id"
-            placeholder="Only today's jumpers appear on this search"
+            placeholder="Only jumpers booked for today appear on this search"
             prepend-icon="mdi-database-search"
             return-object
             autofocus

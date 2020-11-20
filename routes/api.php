@@ -34,6 +34,7 @@ Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor');
 
 Route::post('customers/{uuid}', 'CustomerController@store');
 
+Route::get('/customers/withaddons', 'CustomerController@withaddons');
 Route::get('/merch/{by}', 'MerchController@index');
 Route::get('customers/search', 'CustomerController@search');
 Route::get('customers/getmerch/{id}', 'CustomerController@getmerch');

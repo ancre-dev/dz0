@@ -188,8 +188,7 @@ a {
 
 a:hover {
   color: #1d68a7;
-  /*text-decoration: underline;*/
-  text-decoration: inherit;
+  text-decoration: underline;
 }
 
 a:not([href]) {
