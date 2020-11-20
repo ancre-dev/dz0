@@ -18,7 +18,7 @@
             hide-no-data
             item-text="fullName"
             item-value="id"
-            placeholder="Start typing to Search or press ESC to close"
+            placeholder="Only today's jumpers appear on this search"
             prepend-icon="mdi-database-search"
             return-object
             autofocus
@@ -66,7 +66,11 @@
       isLoading: false,
       selectedResult: null,
       search: null,
-      sheet: false
+      sheet: false,
+
+      filter : {
+        type : 'today'
+      }
     }),
 
 
@@ -89,7 +93,7 @@
 
         this.isLoading = true
 
-      this.$store.dispatch('fetchResults')
+      this.$store.dispatch('fetchResults', this.filter)
 
     
       },

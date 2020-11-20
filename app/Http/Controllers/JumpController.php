@@ -22,10 +22,12 @@ class JumpController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($filter)
+    public function index($filter, Request $request)
     {
-        
+
         date_default_timezone_set('America/Phoenix');
+
+
 
         if ( $filter == 'checked-in' ) {
 
@@ -42,13 +44,21 @@ class JumpController extends Controller
                 $c->startTime = date("h:i A", strtotime($c->startTime));
             });
     
-        }  else if ($filter == 'instructors') {
+        }  elseif ($filter == 'getweekdetail') {
 
-             $jumps = DB::table('jumps')
-             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
-              ->whereRaw("jumps.status = 2 && jumps.instructor_id is not null")
-              ->orderBy('startTime','ASC')
-              ->get(); 
+            $w = $request->weeknum - 1;
+
+
+                $query = 'SELECT startTime AS day, COUNT(j.instructor_id) as jumps,
+                SUM( IF(j.overweight = 35,1, 0) ) as wc1,
+                SUM( IF(j.overweight = 60,1, 0) ) as wc2
+                from jumps j
+                left join instructors i ON i.id = j.instructor_id
+                WHERE WEEK(startTime, 1) = '.$w.' and j.status = 3 AND instructor_id = '.$request->id .' GROUP BY  startTime';
+
+              
+
+              $customers = DB::select( DB::raw($query));
 
         }
         else {
@@ -56,19 +66,19 @@ class JumpController extends Controller
 
             //var_dump(Auth::user()); die();
 
-        $customers = DB::table('jumps')
-            ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
-            ->whereDate('startTime', '=', date('Y-m-d'))
-            //->whereDate('startTime', '=', date('2020-11-14'))
-            ->where('status', '=', 1)
-            //->
-            ->orderBy('startTime','ASC')
-            ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
+            $customers = DB::table('jumps')
+                ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
+                ->whereDate('startTime', '=', date('Y-m-d'))
+                //->whereDate('startTime', '=', date('2020-11-14'))
+                ->where('status', '=', 1)
+                //->
+                ->orderBy('startTime','ASC')
+                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
 
 
-        collect($customers)->map(function ($c) {
-            $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
-        });
+            collect($customers)->map(function ($c) {
+                $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
+            });
 
         }
  
@@ -289,66 +299,86 @@ class JumpController extends Controller
     public function search(Request $request) {
 
         date_default_timezone_set('America/Phoenix');
+        
+
 
      if($request->filter) {
-        
-        $range = json_decode($request->filter);
-        $from = date($range->start);
-        $to = date($range->end . " 23:59:00");
 
 
-          $jumps = DB::table('jumps')
+
+        $filter = json_decode($request->filter);
+        $type = $filter->type;
+
+
+
+        switch ($type) {
+
+            case 'range':
+
+                $range = json_decode($request->filter);
+                $from = date($range->start);
+                $to = date($range->end . " 23:59:00");
+
+
+                return  DB::table('jumps')
+                ->select( DB::raw('customers.id as customer_id,jumps.id, customers.*,jumps.*,
+                IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete'))
+                ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+                ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")
+                ->whereDate('startTime', '!=', date('Y-m-d'))
+                  ->orderBy('startTime','ASC')
+                  ->get();
+
+                break;
+
+            case "today" :
+
+
+          //$jumps = 
+            return DB::table('jumps')
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-            ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")
-              ->orderBy('startTime','DESC')
-              ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]); 
+            ->whereDate('startTime', '=', date('Y-m-d'))
+            ->where('status', '!=', 1)
+            ->orderBy('fullName','DESC')
+            ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
+            
+
+
+            
+            default:
+
+
+
+            return DB::table('jumps')
+            ->select( DB::raw('customers.id as customer_id,jumps.id, customers.*,jumps.*,
+                IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete'))
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+            //->whereDate('startTime', '<', date('Y-m-d'))
+            ->whereRaw('startTime BETWEEN NOW() - INTERVAL 30 DAY AND NOW()')
+            ->orderBy('fullName','DESC')
+            ->get();
+
+                
+                break;
+        }
+        
+         
 
          } else {
 
-        //$users = User::whereRaw('YEAR(created_at) == ? AND MONTH(created_at) == ?', [date('Y'),date('m')])->get();
 
 
-            $fields = 'status, overweight, discount, startTime, productId, productName, code, 
-price, bookingNumber, jumps.customer_id, instructor_id, agent_id, flight_id, tips, 
-paymentMethod, transport, notes, creationAgent, group, fullName, 
-emailAddress, phoneNumber, gender, dateOfBirth, address1, city, countryCode, 
-state, postcode, weight,height';
-
-
-            $currentMonth = date('m');
-
-
-           // var_dump($currentMonth);
-
-          $jumps = DB::table('jumps')
-           // ->select(DB::raw($fields .', jumps.id as id, GROUP_CONCAT(bills.merch_id) as billItems'))
+            return DB::table('jumps')
+            ->select( DB::raw('customers.id as customer_id,jumps.id, customers.*,jumps.*,
+                IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete,
+                DATE_FORMAT(startTime, "%m/%d/%Y")'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-            ->leftJoin('bills','bills.customer_id', '=','customers.id')
-            //->where('status', '<>', 1)
-            ->whereRaw('MONTH(startTime) = ? AND jumps.status != 1',[$currentMonth])
-            //->whereDate('startTime', '<', date('Y-m-d'))
-            ->whereDate('startTime', '!=', date('Y-m-d'))
-            ->groupBy('bills.customer_id')
-            ->orderBy('fullName','DESC')
-            ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
+            ->whereDate('startTime', '<', date('Y-m-d'))
+            ->orderBy('startTime','DESC')
+            ->get();
 
          }
 
-            collect($jumps)->map(function ($j) {
-
-               // $j->startTime = date("M d Y H:i:s", strtotime($j->startTime));
-
-                if ( isset($j->billItems) && $j->billItems !==  NULL) {
-
-                $j->billItems = array_map('intval', explode(",", $j->billItems) );
-                }
-            });
-
-
-
-
-
-        return $jumps;
     }
 
 
@@ -423,15 +453,15 @@ state, postcode, weight,height';
         SUM( IF(j.overweight = 60,1, 0) ) as wc2
         from jumps j
         left join instructors i ON i.id = j.instructor_id
-        WHERE YEAR(startTime) = '.$year.' and j.status = 3 AND instructor_id = '.$filter->id.'
-        ORDER BY WEEK(startTime) DESC';
+        WHERE YEAR(startTime) = '.$year.' and j.status = 3 AND j.instructor_id = '.$filter->id.'
+        ORDER BY WEEK(startTime, 0) DESC';
 
      
 
       } else {
 
 
-               $products = $this->getProducts();
+        $products = $this->getProducts();
         $sql_colum = 'SUM( IF(productId = PRODUCTID, 1, 0) ) as CODE ';
         
 
@@ -450,7 +480,7 @@ state, postcode, weight,height';
 
 
         //GROUP_CONCAT(bookingNumber), 
-     $query = 'SELECT WEEK(startTime) AS week, '. implode(', ', $columns) .' FROM `jumps` j  WHERE status = 3 AND YEAR(startTime) = "'.$year.'" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
+     $query = 'SELECT WEEK(startTime, 0) AS week, '. implode(', ', $columns) .' FROM `jumps` j  WHERE status = 3 AND YEAR(startTime) = "'.$year.'" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
 
 
 
@@ -463,24 +493,23 @@ state, postcode, weight,height';
 
          foreach ($totals as $t ) {
              
-             //$w = $t->week + 1;
-            $w = $t->week;
+            $w = $t->week + 1;
+            //$w = $t->week;
 
              $range = $this->getStartAndEndDate($w, $filter->year);
+
+             if ($filter->type == 'instructors') $t->detail = $w;
+
+             
              $t->week = $range['week_start'] . " - " . $range['week_end'];
 
          }
 
 
-        
-        //return $byinstructor;
-
         return $totals;
 
 
     }
-
-
 
 
 

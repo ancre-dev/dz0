@@ -34,7 +34,7 @@ class CreateJumpsTable extends Migration
              $table->String('transport')->nullable();
              $table->String('creationAgent')->nullable();
              $table->String('notes')->nullable();
-            $table->boolean('group')->default(0);
+            $table->boolean('group')->default(0)->nullable();
              $table->uuid('client_id');
              $table->foreign('client_id')->references('id')->on('clients');
             $table->timestamps();

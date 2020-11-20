@@ -24,11 +24,13 @@ Route::get('jumps/canceled', 'JumpController@canceled');
 Route::put('jumps/cancel/{id}', 'JumpController@cancel');
 Route::get('jumps/{status}', 'JumpController@index');//booked or checked in
 Route::put('jumps/reschedule/{id}', 'JumpController@reschedule');
+//Route::get('jumps/getweekdetail', 'JumpController@getweekdetail');
 
 Route::post('jumps/assign/{id}', 'JumpController@assign');
 Route::post('jumps/unassign/{id}', 'JumpController@unassign');
 Route::post('jumps/assignInstructor/{id}', 'JumpController@assignInstructor');
 Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor');
+
 
 Route::post('customers/{uuid}', 'CustomerController@store');
 

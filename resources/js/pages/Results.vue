@@ -36,7 +36,9 @@
            >
              <template v-slot:item.actions="{ item }">
               
-                 <v-btn v-if="item.status != 4" small class="success ma-2" @click="reschedule(item)">
+
+
+                 <v-btn v-if="item.incomplete" small class="success ma-2" @click="reschedule(item)">
                    <v-icon left>mdi-book-check</v-icon> Reschedule
                  </v-btn>
      
@@ -74,6 +76,7 @@
                 ],
       name: '',
       filter : {
+        type : 'range',
         start: '',
         end:''
       }
@@ -88,11 +91,6 @@
 
             ...mapState(['results']),
 
-              // resutls() {  
-              //   this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
-
-              //   return this.$store.state.agents;
-              // },
           },
 
     methods : {
@@ -103,9 +101,14 @@
 
       },
 
-      isSameDay(date1, date2){
+      isToday(startTime){
 
-        d.toLocaleString({timeZone: 'America/Phoenix'})
+
+
+        var date1 = new Date(),
+          date2 = new Date(startTime)
+
+        date1.toLocaleString({timeZone: 'America/Phoenix'})
 
         return date1.getFullYear() === date2.getFullYear() &&
           date1.getMonth() === date2.getMonth() &&

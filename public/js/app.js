@@ -2130,7 +2130,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       isLoading: false,
       selectedResult: null,
       search: null,
-      sheet: false
+      sheet: false,
+      filter: {
+        type: 'today'
+      }
     };
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])),
@@ -2141,7 +2144,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (this.isLoading) return;
       this.isLoading = true;
-      this.$store.dispatch('fetchResults');
+      this.$store.dispatch('fetchResults', this.filter);
     }
   },
   methods: {
@@ -5590,6 +5593,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -5626,6 +5631,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }],
       name: '',
       filter: {
+        type: 'range',
         start: '',
         end: ''
       }
@@ -5639,8 +5645,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     search: function search() {
       this.$store.dispatch('fetchResults', this.filter);
     },
-    isSameDay: function isSameDay(date1, date2) {
-      d.toLocaleString({
+    isToday: function isToday(startTime) {
+      var date1 = new Date(),
+          date2 = new Date(startTime);
+      date1.toLocaleString({
         timeZone: 'America/Phoenix'
       });
       return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth() && date1.getDay() === date2.getDay();
@@ -5805,6 +5813,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -5814,7 +5830,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         year: this.year,
         id: null
       },
-      currentInstructor: ''
+      currentInstructor: '',
+      details: [],
+      detailsHeaders: [{
+        text: '',
+        value: 'data-table-expand'
+      }, {
+        text: 'Date',
+        align: 'start',
+        sortable: true,
+        value: 'startTime'
+      }, {
+        text: 'Jumps',
+        align: 'start',
+        sortable: true,
+        value: 'jumps'
+      }, {
+        text: 'WC1',
+        align: 'start',
+        sortable: true,
+        value: 'wc1'
+      }, {
+        text: 'WC2',
+        align: 'start',
+        sortable: true,
+        value: 'wc2'
+      }],
+      detailsDialog: false
     };
   },
   props: {
@@ -5861,6 +5903,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.filter.type = by;
       this.filter.id = id;
       this.$store.dispatch('fetchJumpsbyWeek', this.filter);
+    },
+    detail: function detail(type, id, weeknum) {
+      var _this = this;
+
+      var params = {
+        type: type,
+        id: id,
+        weeknum: weeknum
+      };
+      axios.get("/api/jumps/getweekdetail", {
+        params: params
+      }).then(function (res) {
+        _this.details = res.data;
+        console.log(res.data);
+      })["catch"](function (err) {
+        console.log(err);
+      });
+      this.detailsDialog = true; //console.log(type, id, weeknum)
     }
   }
 });
@@ -25367,8 +25427,7 @@ var render = function() {
                       "hide-no-data": "",
                       "item-text": "fullName",
                       "item-value": "id",
-                      placeholder:
-                        "Start typing to Search or press ESC to close",
+                      placeholder: "Only today's jumpers appear on this search",
                       "prepend-icon": "mdi-database-search",
                       "return-object": "",
                       autofocus: ""
@@ -30269,7 +30328,7 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                item.status != 4
+                item.incomplete
                   ? _c(
                       "v-btn",
                       {
@@ -30406,8 +30465,83 @@ var render = function() {
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
-        attrs: { headers: _vm.headers, items: _vm.totals, "items-per-page": 10 }
-      })
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.totals,
+          "items-per-page": 10
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.detail",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm.filter.type == "instructors"
+                  ? _c(
+                      "v-btn",
+                      {
+                        staticClass: "ma-2",
+                        attrs: { small: "", blue: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.detail(
+                              "instructors",
+                              _vm.currentInstructor,
+                              item.detail
+                            )
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { left: "" } }, [
+                          _vm._v("mdi-account-details")
+                        ]),
+                        _vm._v(" Detail\n            ")
+                      ],
+                      1
+                    )
+                  : _vm._e()
+              ]
+            }
+          }
+        ])
+      }),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          model: {
+            value: _vm.detailsDialog,
+            callback: function($$v) {
+              _vm.detailsDialog = $$v
+            },
+            expression: "detailsDialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c(
+                "v-card-text",
+                [
+                  _c("v-data-table", {
+                    staticClass: "elevation-1",
+                    attrs: {
+                      headers: _vm.detailsHeaders,
+                      items: _vm.details,
+                      "items-per-page": 10
+                    }
+                  })
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
     ],
     1
   )
