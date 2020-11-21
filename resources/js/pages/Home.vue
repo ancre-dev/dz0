@@ -1,18 +1,38 @@
 <template>
     
 <v-main class="pa-2">
+
+
+<v-row>
+  <v-col>
     <v-app-bar
-      color="white"
-      elevate-on-scroll
-    >
+          color="white"
+          elevate-on-scroll
+        >
+    
+          <v-toolbar-title tag="h1">Today</v-toolbar-title>
+    
+          <v-spacer></v-spacer>
+    
+          <v-btn color="primary" dark @click.stop="dialog = true">Add Jump</v-btn>
+          <Search @edit-checkedIn="checkIn"/>
+        </v-app-bar>
+  </v-col>
+</v-row>
 
-      <v-toolbar-title>Upcoming Jumps</v-toolbar-title>
-
-      <v-spacer></v-spacer>
-
-      <v-btn color="primary" dark @click.stop="dialog = true">Add Jump</v-btn>
-      <Search @edit-checkedIn="checkIn"/>
-    </v-app-bar>
+<v-row>
+      <v-col
+        cols="12"
+        sm="6"
+        md="8"
+      >
+        <v-card
+          class="pa-2"
+          
+          tile
+        >
+          <!-- .col-12 .col-sm-6 .col-md-8 -->
+    
 
         <v-dialog v-model="dialog">
 
@@ -22,6 +42,7 @@
                 <v-card-text>
                   
                 <v-row>
+
                     <v-col cols="12" md="6">
                     <label><strong>{{ formTitle }} </strong> {{ editedItem.startTime }}</label>
 
@@ -326,13 +347,11 @@
                 </v-form>
             </v-card>
         </v-dialog>
-
-
     <v-data-table
         :headers="headers"
         :items="jumps"
         :items-per-page="20"
-        class="elevation-1"
+        
         :loading="loaded"
       >
         <template v-slot:item.actions="{ item }">
@@ -345,6 +364,23 @@
             </v-btn>
         </template>
     </v-data-table>
+
+
+        </v-card>
+      </v-col>
+
+      <v-col
+        cols="6"
+        md="4"
+      >
+        <WithAddons />
+      </v-col>
+    </v-row>
+
+
+
+
+
 </v-main>
 
 </template>
@@ -359,17 +395,19 @@
 h3 { text-align: right; }
 
 .hidden { display: none; }
-
+a:hover, a:focus { text-decoration: none;}
  </style>
-}
+
 
 <script>
 import { mapState } from 'vuex'
 import Search from '../components/Search.vue'
+import WithAddons from '../components/WithAddons.vue'
 
   export default {
     components: { 
-         Search
+         Search,
+         WithAddons
      },
         data() {
             return {
@@ -380,7 +418,7 @@ import Search from '../components/Search.vue'
                     { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
                     { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
-                    { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
+                   // { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
                     { text: '', value: 'actions', sortable: false },
                 ],
 
@@ -476,6 +514,7 @@ import Search from '../components/Search.vue'
             ...mapState(['addons']),
             ...mapState(['merch']),
             ...mapState(['products']),
+            ...mapState(['customers']),
             
 
             min_dob () {

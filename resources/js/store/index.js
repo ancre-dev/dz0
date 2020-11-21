@@ -40,9 +40,9 @@ export default new Vuex.Store({
             state.instructors = instructors
         },
 
-        // SET_CUSTOMERS (state, customers) {
-        //     state.customers = customers
-        // },
+        SET_CUSTOMERS (state, customers) {
+            state.customers = customers
+        },
 
         SET_JUMPS (state, jumps) {
             state.jumps = jumps
@@ -102,10 +102,6 @@ export default new Vuex.Store({
             commit('SET_AGENTS', agents)
 
 
-            // const rCustomers = await axios.get(`/api/customers`)
-            // const customers = rCustomers.data
-            // commit('SET_CUSTOMERS', customers)
-
             const rJumps = await axios.get(`/api/jumps/booked`)
             const jumps = rJumps.data
             commit('SET_JUMPS', jumps)
@@ -114,6 +110,13 @@ export default new Vuex.Store({
             
 
         },
+
+        async fetchCustomersWithAddons ({ commit }) {
+        const rCustomers = await axios.get(`/api/customers/withaddons`)
+            const customers = rCustomers.data
+            commit('SET_CUSTOMERS', customers)
+        },
+
 
         async fetchAllMerch({commit}) {
 

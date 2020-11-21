@@ -354,7 +354,7 @@ class JumpController extends Controller
                 IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             //->whereDate('startTime', '<', date('Y-m-d'))
-            ->whereRaw('startTime BETWEEN NOW() - INTERVAL 30 DAY AND NOW()')
+            ->whereRaw('startTime BETWEEN NOW() - INTERVAL 10 DAY AND NOW()')
             ->orderBy('fullName','DESC')
             ->get();
 

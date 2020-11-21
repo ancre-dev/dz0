@@ -1,7 +1,7 @@
 <template>
   <div>
 <v-btn icon @click="sheet = !sheet">
-        <v-icon>mdi-magnify</v-icon>
+        <v-icon>mdi-basket-plus</v-icon>
       </v-btn>
     <v-bottom-sheet v-model="sheet"
       
@@ -29,15 +29,17 @@
         <v-card-actions>
           <v-expand-transition>
           <v-card-text v-if="selectedResult" class="lighten-3">
-                
-                <v-btn color="primary" class="ma-2" @click="edit(selectedResult)">
-                       <v-icon left>mdi-pencil</v-icon> Edit
-                     </v-btn>
 
-                     <v-btn class="ma-2" :to="/cart/ + selectedResult.customer_id" link>
+            <v-btn class="ma-2" color="primary" :to="/cart/ + selectedResult.customer_id" link>
                        <v-icon left>mdi-basket-plus</v-icon>
                        Add Merch
                      </v-btn>
+                
+                <v-btn class="ma-2" @click="edit(selectedResult)">
+                       <v-icon left>mdi-pencil</v-icon> Edit
+                     </v-btn>
+
+                     
 
                      <strong>{{selectedResult.code}}</strong> {{selectedResult.startTime}} {{selectedResult.fullName}}
           </v-card-text>
@@ -97,6 +99,12 @@
 
     
       },
+    },
+
+    mounted () {
+
+      this.$store.state.results = [];
+
     },
 
     methods: {
