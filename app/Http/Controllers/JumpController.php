@@ -173,7 +173,7 @@ class JumpController extends Controller
     public function store(Request $request)
     {
 
-        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id", "group","notes","startTime",'client_id'];
+        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id","notes","startTime",'client_id'];
 
 
         $customer = Customer::create($request->all());
@@ -354,7 +354,7 @@ class JumpController extends Controller
                 IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             //->whereDate('startTime', '<', date('Y-m-d'))
-            ->whereRaw('startTime BETWEEN NOW() - INTERVAL 10 DAY AND NOW()')
+            ->whereRaw('startTime BETWEEN NOW() - INTERVAL 7 DAY AND NOW()')
             ->orderBy('fullName','DESC')
             ->get();
 
