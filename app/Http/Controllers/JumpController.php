@@ -383,7 +383,7 @@ GROUP BY jumps.id
 
 
 
-            $q = '(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
+            $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
@@ -392,7 +392,7 @@ WHERE date(startTime) < CURDATE()
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
 UNION
-(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 

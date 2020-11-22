@@ -43,7 +43,15 @@
                                           hide-details
                                           :rules="plainRules"
                                         ></v-select>
-                                          <hr />
+                                
+                                      
+                                    </v-col>
+
+
+
+                                      <v-col  cols="12" md="6">
+
+
                                               <v-select
                                                 v-model="editedItem.pilot_id"
                                                 :items="pilots"
@@ -58,16 +66,10 @@
                                                 hide-details
                                                 :rules="pilotRules"
                                         ></v-select>
-                                      
-                                    </v-col>
-
-
-
-                                      <v-col  cols="12" md="6">
 
                                         <!-- <v-text-field dense label="Booked" v-model="editedItem.booked_time"  type="time" required></v-text-field> -->
-                                        <v-text-field dense label="Depart" v-model="editedItem.departed_time"  type="time" required></v-text-field>
-                                        <v-text-field dense label="Land" v-model="editedItem.land_time"  type="time" required></v-text-field>
+                                        <!-- <v-text-field dense label="Depart" v-model="editedItem.departed_time"  type="time" required></v-text-field>
+                                        <v-text-field dense label="Land" v-model="editedItem.land_time"  type="time" required></v-text-field> -->
 
                                         <!-- <v-text-field dense label="Canopies" v-model="editedItem.canopies"  type="number" required></v-text-field> -->
 
@@ -216,33 +218,39 @@
                    @click="toggle"
                 >
                 
-                <v-row>
-                  
-                    <v-col>
-                      <h4>LOAD {{flight.number}} <v-btn icon depressed small @click="edit(flight)">
-                        <v-icon center>mdi-pencil</v-icon> 
-                      </v-btn > </h4>
-                    </v-col>
-                        
-                  
-                </v-row>
+                      <v-app-bar color="transparent" flat>
+                        <v-toolbar-title>
+                          LOAD {{flight.number}} 
+                          
+                        </v-toolbar-title>
+                        <v-spacer></v-spacer>
+
+                        <v-btn v-if="flight.status < 3"  small class="ma-2" @click="edit(item)">
+                        <v-icon left>mdi-airplane-off</v-icon> Cancel
+                      </v-btn>
+                      <StatusChip v-if="flight.status != 2" :status="flight.status" />
+                      </v-app-bar>
+                    
                     <v-row>
                         <v-col cols="12" md="6" class="load_info">
-
-                          <StatusChip :status="flight.status" />
-
                           <span class="aircraft">{{flight.aircraft}}</span>
                           <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
                         </v-col>
 
-                        <v-col cols="12" md="6">
+                        <v-col cols="6" md="6">
                           <!-- <time class="booked">{{flight.booked_time ? flight.booked_time : ' --:--' }}</time> -->
-                          <time class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
-                          <time class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
+                          <v-btn v-if="flight.status < 3" small color="green" text-color="white">
+                            <v-icon>mdi-airplane-takeoff</v-icon> Depart
+                          </v-btn>
+                          <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
+                          <v-btn v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
+                            <v-icon>mdi-airplane-landing</v-icon> Land
+                          </v-btn>
+                          <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
                         </v-col>
                        <v-col @click="dropJump(flight)">
                            <v-chip-group 
-                            column
+                            column :class="{ landed_group : flight.status == 4 }"
                             active-class="primary--text"
                             
                                                    >
@@ -252,7 +260,7 @@
                             >
                               <span>  <strong>{{assigned_jump.code}}</strong>
                                 {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
-                                <v-btn icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-basket-plus</v-icon></v-btn>
+                                <v-btn v-if="flight.status == 4" icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-basket-plus</v-icon></v-btn>
                                   {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
                               
                               </span>
@@ -265,14 +273,16 @@
                   <v-row>
                     <v-col>
 
-                      <p><strong>Notes:</strong> {{flight.notes}}</p>
+                      <p><strong>Notes:</strong> {{flight.notes}} <v-btn icon depressed small @click="edit(flight)">
+                            <v-icon center>mdi-pencil</v-icon> 
+                          </v-btn ></p>
                     </v-col>
                   </v-row>
 
                   <v-row>
                     <v-col cols="12"
                 md="12">
-                Total Weight <br />
+                Total Weight:
 
                  {{ 
 
@@ -317,6 +327,7 @@
 
 .container.container--fluid { padding-left:  0; padding-right: 0 }
 
+
 @media (min-width: 1200px) {
 .container {
     max-width: 1400px;
@@ -330,16 +341,16 @@
 
 .load_info .v-chip__content { font-weight: bold }
 
-time { display: block; text-align: left; }
+time { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0 }
 
 .load_info span:before, time:before {
     font-size: 83%;
     top: -5px;
 }
-.load_info li { width: 50%; float: left; }
+.load_info li { width: 50%; /*float: right;*/ }
 
-.depart:before { content: "Depart: " }
-.land:before { content: "Land: " }
+.depart:before { content: "Departed at: " }
+.land:before { content: "Landed at: " }
 /*.selectedJumps {
     position: fixed;
     width: 19%;
@@ -365,6 +376,8 @@ time { display: block; text-align: left; }
 h4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px; }
 
 h4 { text-align: right; }
+
+.landed_group button.v-chip__close { display: none; }
 
 </style>
 <script>

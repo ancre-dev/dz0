@@ -21,6 +21,7 @@
             <v-btn icon small class="ma-2" :to="/cart/ + item.customer_id" link>
               <v-icon left>mdi-basket-plus</v-icon>
             </v-btn>
+            <StatusChip v-if="item.status != 2" :status="item.status" />
         </template>
 
        
@@ -33,8 +34,13 @@
 
 <script>
 import { mapState } from 'vuex'
+import StatusChip from '../components/StatusChip.vue'
 
 export default {
+  components : {
+    StatusChip
+  },
+
    data: () => ({
     headers : [
       { text: 'Pckg', align: 'start', sortable: true, value: 'code', },

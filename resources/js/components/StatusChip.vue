@@ -1,7 +1,7 @@
 <template>
     <div>
-    	    <v-chip label v-if="status == 0" color="indigo darken-4" text-color="#FFFFFF">
-    	    Cancelled Airport
+    	    <v-chip label v-if="status == 0" color="gray lighten-1" text-color="#CCCCCC">
+    	    Cancelled Weather
     	    </v-chip>
     	    <v-chip label v-if="status == 2" color="green" text-color="#FFFFFF">
     	    READY

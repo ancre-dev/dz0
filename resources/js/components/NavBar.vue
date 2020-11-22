@@ -5,10 +5,10 @@
                         
                     <v-list-item to="/home" link>
                             <v-list-item-action>
-                              <v-icon>mdi-home</v-icon>    
+                              <v-icon>mdi-airport</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
-                            <v-list-item-title>Home</v-list-item-title>
+                            <v-list-item-title>Drop Zone</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
 
@@ -23,7 +23,7 @@
                         
                         <v-list-item to="/Manifest" link>
                             <v-list-item-action>
-                              <v-icon>mdi-airplane-takeoff</v-icon>    
+                              <v-icon>mdi-airplane</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
                             <v-list-item-title>Manifest</v-list-item-title>

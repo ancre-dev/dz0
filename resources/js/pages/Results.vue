@@ -41,6 +41,8 @@
                  <v-btn v-if="item.incomplete" small class="success ma-2" @click="reschedule(item)">
                    <v-icon left>mdi-book-check</v-icon> Reschedule
                  </v-btn>
+
+                 <StatusChip v-if="!item.incomplete" :status="item.status" />
      
              </template>
            </v-data-table>
@@ -59,7 +61,12 @@
 }
 <script>
   import { mapState } from 'vuex'
+  import StatusChip from '../components/StatusChip.vue'
   export default {
+
+    components : {
+      StatusChip
+    },
 
     data: () => ({
       
@@ -71,7 +78,7 @@
                     { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
                     { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
-                    { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
+                    { text: 'Addons', align: 'start', sortable: true, value: 'names', },
                      { text: '', value: 'actions', sortable: false },
                 ],
       name: '',

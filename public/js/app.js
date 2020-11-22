@@ -2237,6 +2237,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/StatusChip.vue */ "./resources/js/components/StatusChip.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -2276,8 +2277,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
   data: function data() {
     return {
       headers: [{
@@ -4304,6 +4310,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -5693,6 +5712,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/StatusChip.vue */ "./resources/js/components/StatusChip.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -5758,8 +5778,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
   data: function data() {
     return {
       dialog: false,
@@ -5781,10 +5807,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'fullName'
       }, {
-        text: 'Notes',
+        text: 'Addons',
         align: 'start',
         sortable: true,
-        value: 'notes'
+        value: 'names'
       }, {
         text: '',
         value: 'actions',
@@ -6159,7 +6185,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.depart:before { content: \"Depart: \"\n}\n.land:before { content: \"Land: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jump first, then click Here to add it to this load\"; color: #ccc; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed at: \"\n}\n.land:before { content: \"Landed at: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jump first, then click Here to add it to this load\"; color: #ccc; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n\n", ""]);
 
 // exports
 
@@ -25451,13 +25477,13 @@ var render = function() {
                 [
                   _c(
                     "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-home")])],
+                    [_c("v-icon", [_vm._v("mdi-airport")])],
                     1
                   ),
                   _vm._v(" "),
                   _c(
                     "v-list-item-content",
-                    [_c("v-list-item-title", [_vm._v("Home")])],
+                    [_c("v-list-item-title", [_vm._v("Drop Zone")])],
                     1
                   )
                 ],
@@ -25485,7 +25511,7 @@ var render = function() {
                 [
                   _c(
                     "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-airplane-takeoff")])],
+                    [_c("v-icon", [_vm._v("mdi-airplane")])],
                     1
                   ),
                   _vm._v(" "),
@@ -25775,11 +25801,11 @@ var render = function() {
             {
               attrs: {
                 label: "",
-                color: "indigo darken-4",
-                "text-color": "#FFFFFF"
+                color: "gray lighten-1",
+                "text-color": "#CCCCCC"
               }
             },
-            [_vm._v("\n\t    Cancelled Airport\n\t    ")]
+            [_vm._v("\n\t    Cancelled Weather\n\t    ")]
           )
         : _vm._e(),
       _vm._v(" "),
@@ -25888,7 +25914,11 @@ var render = function() {
                     ])
                   ],
                   1
-                )
+                ),
+                _vm._v(" "),
+                item.status != 2
+                  ? _c("StatusChip", { attrs: { status: item.status } })
+                  : _vm._e()
               ]
             }
           }
@@ -28358,10 +28388,15 @@ var render = function() {
                                           },
                                           expression: "editedItem.plain_id"
                                         }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("hr"),
-                                      _vm._v(" "),
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12", md: "6" } },
+                                    [
                                       _c("v-select", {
                                         ref: "pilot",
                                         attrs: {
@@ -28385,53 +28420,6 @@ var render = function() {
                                             )
                                           },
                                           expression: "editedItem.pilot_id"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { attrs: { cols: "12", md: "6" } },
-                                    [
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          dense: "",
-                                          label: "Depart",
-                                          type: "time",
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.departed_time,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "departed_time",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.departed_time"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          dense: "",
-                                          label: "Land",
-                                          type: "time",
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.land_time,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "land_time",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.land_time"
                                         }
                                       })
                                     ],
@@ -28818,58 +28806,69 @@ var render = function() {
                                             },
                                             [
                                               _c(
-                                                "v-row",
+                                                "v-app-bar",
+                                                {
+                                                  attrs: {
+                                                    color: "transparent",
+                                                    flat: ""
+                                                  }
+                                                },
                                                 [
-                                                  _c("v-col", [
-                                                    _c(
-                                                      "h4",
-                                                      [
-                                                        _vm._v(
-                                                          "LOAD " +
-                                                            _vm._s(
-                                                              flight.number
-                                                            ) +
-                                                            " "
-                                                        ),
-                                                        _c(
-                                                          "v-btn",
-                                                          {
-                                                            attrs: {
-                                                              icon: "",
-                                                              depressed: "",
-                                                              small: ""
-                                                            },
-                                                            on: {
-                                                              click: function(
-                                                                $event
-                                                              ) {
-                                                                return _vm.edit(
-                                                                  flight
-                                                                )
-                                                              }
-                                                            }
-                                                          },
-                                                          [
-                                                            _c(
-                                                              "v-icon",
-                                                              {
-                                                                attrs: {
-                                                                  center: ""
-                                                                }
-                                                              },
-                                                              [
-                                                                _vm._v(
-                                                                  "mdi-pencil"
-                                                                )
-                                                              ]
-                                                            )
-                                                          ],
-                                                          1
-                                                        )
-                                                      ],
-                                                      1
+                                                  _c("v-toolbar-title", [
+                                                    _vm._v(
+                                                      "\n                        LOAD " +
+                                                        _vm._s(flight.number) +
+                                                        " \n                        \n                      "
                                                     )
-                                                  ])
+                                                  ]),
+                                                  _vm._v(" "),
+                                                  _c("v-spacer"),
+                                                  _vm._v(" "),
+                                                  flight.status < 3
+                                                    ? _c(
+                                                        "v-btn",
+                                                        {
+                                                          staticClass: "ma-2",
+                                                          attrs: { small: "" },
+                                                          on: {
+                                                            click: function(
+                                                              $event
+                                                            ) {
+                                                              return _vm.edit(
+                                                                _vm.item
+                                                              )
+                                                            }
+                                                          }
+                                                        },
+                                                        [
+                                                          _c(
+                                                            "v-icon",
+                                                            {
+                                                              attrs: {
+                                                                left: ""
+                                                              }
+                                                            },
+                                                            [
+                                                              _vm._v(
+                                                                "mdi-airplane-off"
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v(
+                                                            " Cancel\n                    "
+                                                          )
+                                                        ],
+                                                        1
+                                                      )
+                                                    : _vm._e(),
+                                                  _vm._v(" "),
+                                                  flight.status != 2
+                                                    ? _c("StatusChip", {
+                                                        attrs: {
+                                                          status: flight.status
+                                                        }
+                                                      })
+                                                    : _vm._e()
                                                 ],
                                                 1
                                               ),
@@ -28887,12 +28886,6 @@ var render = function() {
                                                       }
                                                     },
                                                     [
-                                                      _c("StatusChip", {
-                                                        attrs: {
-                                                          status: flight.status
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
                                                       _c(
                                                         "span",
                                                         {
@@ -28928,49 +28921,102 @@ var render = function() {
                                                           ])
                                                         ]
                                                       )
-                                                    ],
-                                                    1
+                                                    ]
                                                   ),
                                                   _vm._v(" "),
                                                   _c(
                                                     "v-col",
                                                     {
                                                       attrs: {
-                                                        cols: "12",
+                                                        cols: "6",
                                                         md: "6"
                                                       }
                                                     },
                                                     [
-                                                      _c(
-                                                        "time",
-                                                        {
-                                                          staticClass: "depart"
-                                                        },
-                                                        [
-                                                          _vm._v(
-                                                            _vm._s(
-                                                              flight.departed_time
-                                                                ? flight.departed_time
-                                                                : " --:--"
-                                                            )
+                                                      flight.status < 3
+                                                        ? _c(
+                                                            "v-btn",
+                                                            {
+                                                              attrs: {
+                                                                small: "",
+                                                                color: "green",
+                                                                "text-color":
+                                                                  "white"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c("v-icon", [
+                                                                _vm._v(
+                                                                  "mdi-airplane-takeoff"
+                                                                )
+                                                              ]),
+                                                              _vm._v(
+                                                                " Depart\n                        "
+                                                              )
+                                                            ],
+                                                            1
                                                           )
-                                                        ]
-                                                      ),
+                                                        : _c(
+                                                            "time",
+                                                            {
+                                                              staticClass:
+                                                                "depart"
+                                                            },
+                                                            [
+                                                              _vm._v(
+                                                                _vm._s(
+                                                                  flight.departed_time
+                                                                    ? flight.departed_time
+                                                                    : " --:--"
+                                                                )
+                                                              )
+                                                            ]
+                                                          ),
                                                       _vm._v(" "),
-                                                      _c(
-                                                        "time",
-                                                        { staticClass: "land" },
-                                                        [
-                                                          _vm._v(
-                                                            _vm._s(
-                                                              flight.land_time
-                                                                ? flight.land_time
-                                                                : " --:--"
-                                                            )
+                                                      flight.status == 3
+                                                        ? _c(
+                                                            "v-btn",
+                                                            {
+                                                              attrs: {
+                                                                small: "",
+                                                                color:
+                                                                  "green lighten-5",
+                                                                "text-color":
+                                                                  "light-green darken-4"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c("v-icon", [
+                                                                _vm._v(
+                                                                  "mdi-airplane-landing"
+                                                                )
+                                                              ]),
+                                                              _vm._v(
+                                                                " Land\n                        "
+                                                              )
+                                                            ],
+                                                            1
                                                           )
-                                                        ]
-                                                      )
-                                                    ]
+                                                        : flight.status == 4
+                                                        ? _c(
+                                                            "time",
+                                                            {
+                                                              staticClass:
+                                                                "land"
+                                                            },
+                                                            [
+                                                              _vm._v(
+                                                                _vm._s(
+                                                                  flight.land_time
+                                                                    ? flight.land_time
+                                                                    : " --:--"
+                                                                )
+                                                              )
+                                                            ]
+                                                          )
+                                                        : _vm._e()
+                                                    ],
+                                                    1
                                                   ),
                                                   _vm._v(" "),
                                                   _c(
@@ -28990,6 +29036,10 @@ var render = function() {
                                                       _c(
                                                         "v-chip-group",
                                                         {
+                                                          class: {
+                                                            landed_group:
+                                                              flight.status == 4
+                                                          },
                                                           attrs: {
                                                             column: "",
                                                             "active-class":
@@ -29056,41 +29106,44 @@ var render = function() {
                                                                     _vm._v(" "),
                                                                     _c("br"),
                                                                     _vm._v(" "),
-                                                                    _c(
-                                                                      "v-btn",
-                                                                      {
-                                                                        staticClass:
-                                                                          "ma-2",
-                                                                        attrs: {
-                                                                          icon:
-                                                                            "",
-                                                                          small:
-                                                                            "",
-                                                                          to:
-                                                                            /cart/ +
-                                                                            assigned_jump.customer_id,
-                                                                          link:
-                                                                            ""
-                                                                        }
-                                                                      },
-                                                                      [
-                                                                        _c(
-                                                                          "v-icon",
+                                                                    flight.status ==
+                                                                    4
+                                                                      ? _c(
+                                                                          "v-btn",
                                                                           {
+                                                                            staticClass:
+                                                                              "ma-2",
                                                                             attrs: {
-                                                                              left:
+                                                                              icon:
+                                                                                "",
+                                                                              small:
+                                                                                "",
+                                                                              to:
+                                                                                /cart/ +
+                                                                                assigned_jump.customer_id,
+                                                                              link:
                                                                                 ""
                                                                             }
                                                                           },
                                                                           [
-                                                                            _vm._v(
-                                                                              "mdi-basket-plus"
+                                                                            _c(
+                                                                              "v-icon",
+                                                                              {
+                                                                                attrs: {
+                                                                                  left:
+                                                                                    ""
+                                                                                }
+                                                                              },
+                                                                              [
+                                                                                _vm._v(
+                                                                                  "mdi-basket-plus"
+                                                                                )
+                                                                              ]
                                                                             )
-                                                                          ]
+                                                                          ],
+                                                                          1
                                                                         )
-                                                                      ],
-                                                                      1
-                                                                    ),
+                                                                      : _vm._e(),
                                                                     _vm._v(
                                                                       "\n                                " +
                                                                         _vm._s(
@@ -29128,15 +29181,57 @@ var render = function() {
                                                 "v-row",
                                                 [
                                                   _c("v-col", [
-                                                    _c("p", [
-                                                      _c("strong", [
-                                                        _vm._v("Notes:")
-                                                      ]),
-                                                      _vm._v(
-                                                        " " +
-                                                          _vm._s(flight.notes)
-                                                      )
-                                                    ])
+                                                    _c(
+                                                      "p",
+                                                      [
+                                                        _c("strong", [
+                                                          _vm._v("Notes:")
+                                                        ]),
+                                                        _vm._v(
+                                                          " " +
+                                                            _vm._s(
+                                                              flight.notes
+                                                            ) +
+                                                            " "
+                                                        ),
+                                                        _c(
+                                                          "v-btn",
+                                                          {
+                                                            attrs: {
+                                                              icon: "",
+                                                              depressed: "",
+                                                              small: ""
+                                                            },
+                                                            on: {
+                                                              click: function(
+                                                                $event
+                                                              ) {
+                                                                return _vm.edit(
+                                                                  flight
+                                                                )
+                                                              }
+                                                            }
+                                                          },
+                                                          [
+                                                            _c(
+                                                              "v-icon",
+                                                              {
+                                                                attrs: {
+                                                                  center: ""
+                                                                }
+                                                              },
+                                                              [
+                                                                _vm._v(
+                                                                  "mdi-pencil"
+                                                                )
+                                                              ]
+                                                            )
+                                                          ],
+                                                          1
+                                                        )
+                                                      ],
+                                                      1
+                                                    )
                                                   ])
                                                 ],
                                                 1
@@ -29155,11 +29250,7 @@ var render = function() {
                                                     },
                                                     [
                                                       _vm._v(
-                                                        "\n              Total Weight "
-                                                      ),
-                                                      _c("br"),
-                                                      _vm._v(
-                                                        "\n\n               " +
+                                                        "\n              Total Weight:\n\n               " +
                                                           _vm._s(
                                                             flight.assigned_jumps
                                                               ? _vm.sum(
@@ -30749,6 +30840,10 @@ var render = function() {
                       ],
                       1
                     )
+                  : _vm._e(),
+                _vm._v(" "),
+                !item.incomplete
+                  ? _c("StatusChip", { attrs: { status: item.status } })
                   : _vm._e()
               ]
             }
