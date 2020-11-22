@@ -354,13 +354,13 @@
         
         :loading="loaded"
       >
-       <template v-slot:item.startTtime="{ item }">
+     <!--   <template v-slot:item.startTtime="{ item }">
 
            <span>WHY{{new Date(item.starttime).getTime()}}</span>
-         </template>
+         </template> -->
         <template v-slot:item.actions="{ item }">
 
-            <v-btn icon small class="ma-2" @click="checkIn(item)">
+            <v-btn icon color="green" class="mx-2" @click="checkIn(item)">
               <v-icon left>mdi-book-check</v-icon>
             </v-btn>
             <v-btn icon small class="ma-2" @click="cancelJump(item)">

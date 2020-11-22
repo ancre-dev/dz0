@@ -40,7 +40,7 @@
             
             
                       <v-btn block to="/dashboard">
-                        <v-icon>mdi-view-dashboard</v-icon> &nbsp;     Dashboard
+                        <v-icon>mdi-view-dashboard</v-icon> &nbsp;     Settings
                       </v-btn>
                     </div>
                   </template>

@@ -4239,27 +4239,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -4279,7 +4258,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }]
     }, _defineProperty(_ref, "editedIndex", -1), _defineProperty(_ref, "editedItem", {
       number: 0,
-      booked_time: '',
+      // booked_time : '',
       plain_id: 0,
       pilot_id: 0,
       status: 1,
@@ -4299,17 +4278,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       selectedInstructor: null,
       flightId: null
     }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "status", [{
-      id: -1,
+      id: 0,
       text: "Cancelled DZ/Weather",
       color: "indigo darken-4"
-    }, {
-      id: 0,
-      text: "Cancelled Airport",
-      color: "indigo darken-4"
-    }, {
-      id: 1,
-      text: "New ",
-      color: ""
     }, {
       id: 2,
       text: "READY",
@@ -4322,15 +4293,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       id: 4,
       text: "Landed",
       color: "green lighten-5"
-    }, {
-      id: 5,
-      text: "OFF Landing",
-      color: "#FFFFFF",
-      textcolor: "red"
-    }, {
-      id: 6,
-      text: "Aborted",
-      color: "red lighten-5"
     }]), _ref;
   },
   mounted: function mounted() {
@@ -6131,7 +6093,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.booked:before { content: \"Booked: \"\n}\n.depart:before { content: \"Depart: \"\n}\n.land:before { content: \"Land: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jump first, then click Here to add it to this load\"; color: #ccc; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; float: left;\n}\n.depart:before { content: \"Depart: \"\n}\n.land:before { content: \"Land: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jump first, then click Here to add it to this load\"; color: #ccc; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n\n", ""]);
 
 // exports
 
@@ -25392,7 +25354,7 @@ var render = function() {
                         { attrs: { block: "", to: "/dashboard" } },
                         [
                           _c("v-icon", [_vm._v("mdi-view-dashboard")]),
-                          _vm._v("       Dashboard\n                      ")
+                          _vm._v("       Settings\n                      ")
                         ],
                         1
                       )
@@ -27793,20 +27755,6 @@ var render = function() {
                     },
                     scopedSlots: _vm._u([
                       {
-                        key: "item.startTtime",
-                        fn: function(ref) {
-                          var item = ref.item
-                          return [
-                            _c("span", [
-                              _vm._v(
-                                "WHY" +
-                                  _vm._s(new Date(item.starttime).getTime())
-                              )
-                            ])
-                          ]
-                        }
-                      },
-                      {
                         key: "item.actions",
                         fn: function(ref) {
                           var item = ref.item
@@ -27814,8 +27762,8 @@ var render = function() {
                             _c(
                               "v-btn",
                               {
-                                staticClass: "ma-2",
-                                attrs: { icon: "", small: "" },
+                                staticClass: "mx-2",
+                                attrs: { icon: "", color: "green" },
                                 on: {
                                   click: function($event) {
                                     return _vm.checkIn(item)
@@ -28224,33 +28172,6 @@ var render = function() {
                                     { attrs: { cols: "12", md: "6" } },
                                     [
                                       _c("v-select", {
-                                        ref: "status",
-                                        attrs: {
-                                          items: _vm.status,
-                                          label: "Status",
-                                          "item-text": "text",
-                                          "item-value": "id",
-                                          value: _vm.editedItem.status,
-                                          "persistent-hint": "",
-                                          outlined: "",
-                                          "hide-details": ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.status,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "status",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.status"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("hr"),
-                                      _vm._v(" "),
-                                      _c("v-select", {
                                         ref: "plain",
                                         attrs: {
                                           items: _vm.plains,
@@ -28314,26 +28235,6 @@ var render = function() {
                                       _c("v-text-field", {
                                         attrs: {
                                           dense: "",
-                                          label: "Booked",
-                                          type: "time",
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.booked_time,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "booked_time",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.booked_time"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          dense: "",
                                           label: "Depart",
                                           type: "time",
                                           required: ""
@@ -28368,26 +28269,6 @@ var render = function() {
                                             )
                                           },
                                           expression: "editedItem.land_time"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          dense: "",
-                                          label: "Canopies",
-                                          type: "number",
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.canopies,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "canopies",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.canopies"
                                         }
                                       })
                                     ],
@@ -28843,145 +28724,6 @@ var render = function() {
                                                       }
                                                     },
                                                     [
-                                                      flight.status == -1
-                                                        ? _c(
-                                                            "v-chip",
-                                                            {
-                                                              attrs: {
-                                                                label: "",
-                                                                color:
-                                                                  "indigo darken-4",
-                                                                "text-color":
-                                                                  "#FFFFFF"
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                      Cancelled DZ/Weather\n                    "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      flight.status == 0
-                                                        ? _c(
-                                                            "v-chip",
-                                                            {
-                                                              attrs: {
-                                                                label: "",
-                                                                color:
-                                                                  "indigo darken-4",
-                                                                "text-color":
-                                                                  "#FFFFFF"
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                      Cancelled Airport\n                    "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      flight.status == 2
-                                                        ? _c(
-                                                            "v-chip",
-                                                            {
-                                                              attrs: {
-                                                                label: "",
-                                                                color: "green",
-                                                                "text-color":
-                                                                  "#FFFFFF"
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                      READY\n                    "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      flight.status == 3
-                                                        ? _c(
-                                                            "v-chip",
-                                                            {
-                                                              attrs: {
-                                                                label: "",
-                                                                color:
-                                                                  "blue lighten-1"
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                      In Progress\n                    "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      flight.status == 4
-                                                        ? _c(
-                                                            "v-chip",
-                                                            {
-                                                              attrs: {
-                                                                label: "",
-                                                                color:
-                                                                  "green lighten-5",
-                                                                "text-color":
-                                                                  "light-green darken-4"
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                      Landed\n                    "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      flight.status == 5
-                                                        ? _c(
-                                                            "v-chip",
-                                                            {
-                                                              attrs: {
-                                                                label: "",
-                                                                color:
-                                                                  "#FFFFFF",
-                                                                outlined: "",
-                                                                "text-color":
-                                                                  "red"
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                      OFF Landing\n                    "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      flight.status == 6
-                                                        ? _c(
-                                                            "v-chip",
-                                                            {
-                                                              attrs: {
-                                                                label: "",
-                                                                color:
-                                                                  "#FFFFFF",
-                                                                outlined: "",
-                                                                "text-color":
-                                                                  "red"
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                      Aborted\n                    "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
                                                       _c(
                                                         "span",
                                                         {
@@ -29017,8 +28759,7 @@ var render = function() {
                                                           ])
                                                         ]
                                                       )
-                                                    ],
-                                                    1
+                                                    ]
                                                   ),
                                                   _vm._v(" "),
                                                   _c(
@@ -29239,7 +28980,7 @@ var render = function() {
                                                     {
                                                       attrs: {
                                                         cols: "12",
-                                                        md: "6"
+                                                        md: "12"
                                                       }
                                                     },
                                                     [
@@ -29263,27 +29004,6 @@ var render = function() {
                                                               : flight.pilotWeight
                                                           ) +
                                                           "\n\n              "
-                                                      )
-                                                    ]
-                                                  ),
-                                                  _vm._v(" "),
-                                                  _c(
-                                                    "v-col",
-                                                    {
-                                                      attrs: {
-                                                        cols: "12",
-                                                        md: "6"
-                                                      }
-                                                    },
-                                                    [
-                                                      _vm._v(" Canopies "),
-                                                      _c("br"),
-                                                      _vm._v(
-                                                        "\n                " +
-                                                          _vm._s(
-                                                            flight.canopies
-                                                          ) +
-                                                          "\n              "
                                                       )
                                                     ]
                                                   )

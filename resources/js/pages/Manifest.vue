@@ -15,7 +15,7 @@
 
 
                                     <v-col  cols="12" md="6">
-                                        <v-select
+                                        <!-- <v-select
                                             v-model="editedItem.status"
                                             :items="status"
                                             ref="status"
@@ -28,7 +28,7 @@
                                             outlined
                                             hide-details
                                           ></v-select>
-                                        <hr />
+                                        <hr /> -->
                                           <v-select
                                           v-model="editedItem.plain_id"
                                           :items="plains"
@@ -65,11 +65,11 @@
 
                                       <v-col  cols="12" md="6">
 
-                                        <v-text-field dense label="Booked" v-model="editedItem.booked_time"  type="time" required></v-text-field>
+                                        <!-- <v-text-field dense label="Booked" v-model="editedItem.booked_time"  type="time" required></v-text-field> -->
                                         <v-text-field dense label="Depart" v-model="editedItem.departed_time"  type="time" required></v-text-field>
                                         <v-text-field dense label="Land" v-model="editedItem.land_time"  type="time" required></v-text-field>
 
-                                        <v-text-field dense label="Canopies" v-model="editedItem.canopies"  type="number" required></v-text-field>
+                                        <!-- <v-text-field dense label="Canopies" v-model="editedItem.canopies"  type="number" required></v-text-field> -->
 
                                         
                                       </v-col>
@@ -228,28 +228,8 @@
                 </v-row>
                     <v-row>
                         <v-col cols="12" md="6" class="load_info">
-                      <v-chip label v-if="flight.status == -1" color="indigo darken-4" text-color="#FFFFFF">
-                        Cancelled DZ/Weather
-                      </v-chip>
 
-                      <v-chip label v-if="flight.status == 0" color="indigo darken-4" text-color="#FFFFFF">
-                        Cancelled Airport
-                      </v-chip>
-                      <v-chip label v-if="flight.status == 2" color="green" text-color="#FFFFFF">
-                        READY
-                      </v-chip>
-                      <v-chip label v-if="flight.status == 3" color="blue lighten-1">
-                        In Progress
-                      </v-chip>
-                      <v-chip label v-if="flight.status == 4" color="green lighten-5" text-color="light-green darken-4">
-                        Landed
-                      </v-chip>
-                      <v-chip label v-if="flight.status == 5" color="#FFFFFF" outlined text-color="red">
-                        OFF Landing
-                      </v-chip>
-                      <v-chip label v-if="flight.status == 6" color="#FFFFFF" outlined text-color="red">
-                        Aborted
-                      </v-chip>
+                      <v-chip label v-if="flight.status == 0" color="indigo darken-4"
 
 
 
@@ -294,7 +274,7 @@
 
                   <v-row>
                     <v-col cols="12"
-                md="6">
+                md="12">
                 Total Weight <br />
 
                  {{ 
@@ -306,10 +286,10 @@
                 }}
 
                 </v-col>
-                <v-col cols="12"
+                <!-- <v-col cols="12"
                 md="6"> Canopies <br />
                   {{flight.canopies}}
-                </v-col>
+                </v-col> -->
                   </v-row>
                 
                   
@@ -361,7 +341,6 @@ time { display: block; text-align: left; }
 }
 .load_info li { width: 50%; float: left; }
 
-.booked:before { content: "Booked: " }
 .depart:before { content: "Depart: " }
 .land:before { content: "Land: " }
 /*.selectedJumps {
@@ -415,7 +394,7 @@ import { mapState } from 'vuex'
                 editedIndex: -1,
                 editedItem: {
                   number : 0,
-                  booked_time : '',
+                  // booked_time : '',
                   plain_id : 0,
                   pilot_id : 0,
                   status : 1,
@@ -448,14 +427,11 @@ import { mapState } from 'vuex'
                 snackbar : false,
 
                 status : [
-                { id : -1, text: "Cancelled DZ/Weather", color : "indigo darken-4"},
-                { id : 0, text: "Cancelled Airport", color : "indigo darken-4" },
-                { id : 1, text: "New ", color : "" },
+                
+                { id : 0, text: "Cancelled DZ/Weather", color : "indigo darken-4" },
                 { id : 2, text: "READY", color : "green"},
                 { id : 3, text: "In Progress", color : "blue lighten-1" },
                 { id : 4, text: "Landed", color : "green lighten-5"},
-                { id : 5, text: "OFF Landing", color : "#FFFFFF", textcolor: "red"},
-                { id : 6, text: "Aborted", color : "red lighten-5"},
                 ]               
         }
       },
