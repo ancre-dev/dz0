@@ -383,37 +383,37 @@ class CustomerController extends Controller
 
 
 
-         $q = '(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 1, true, false) as incomplete 
+//          $q = '(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names 
+// FROM `customers`
+// LEFT JOIN jumps ON  jumps.customer_id = customers.id
+// left JOIN bills ON bills.customer_id = customers.id
+// left join merches on merches.id = bills.merch_id
+// WHERE date(startTime) = CURDATE()  AND jumps.status > 1 
+// GROUP BY bills.customer_id
+// ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
+// UNION
+// (SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, null as incomplete 
+// FROM `customers`
+// LEFT JOIN jumps ON  jumps.customer_id = customers.id
+
+// WHERE date(startTime) = CURDATE() AND jumps.status > 1
+// GROUP BY jumps.id
+//  ORDER BY date(jumps.startTime) ASC) LIMIT 30';
+
+ $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names
 FROM `customers`
-LEFT JOIN jumps ON  jumps.customer_id = customers.id
+LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status > 1
 left JOIN bills ON bills.customer_id = customers.id
 left join merches on merches.id = bills.merch_id
-WHERE date(startTime) = CURDATE()  AND jumps.status > 1 
-GROUP BY bills.customer_id
-ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
-UNION
-(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 1, true, false) as incomplete 
-FROM `customers`
-LEFT JOIN jumps ON  jumps.customer_id = customers.id
-
 WHERE date(startTime) = CURDATE() AND jumps.status > 1
-GROUP BY jumps.id
- ORDER BY date(jumps.startTime) ASC) LIMIT 30';
-
- $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
-FROM `customers`
-LEFT JOIN jumps ON  jumps.customer_id = customers.id
-left JOIN bills ON bills.customer_id = customers.id
-left join merches on merches.id = bills.merch_id
-WHERE date(startTime) < CURDATE()
-GROUP BY bills.customer_id
+GROUP BY bills.customer_id, jumps.id
 ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
 UNION
-(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
-WHERE date(startTime) < CURDATE()
+WHERE date(startTime) = '2020-11-21' AND jumps.status > 1
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) ASC) LIMIT 30";
 
