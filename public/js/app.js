@@ -2213,12 +2213,42 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      headers: [{
+        text: 'Pckg',
+        align: 'start',
+        sortable: true,
+        value: 'code'
+      }, {
+        text: 'Jumper',
+        align: 'start',
+        sortable: true,
+        value: 'fullName'
+      }, {
+        text: 'Addons',
+        align: 'start',
+        sortable: true,
+        value: 'names'
+      }, {
+        text: '',
+        value: 'actions',
+        sortable: false
+      }]
+    };
+  },
   mounted: function mounted() {
     this.$store.dispatch('fetchCustomersWithAddons');
   },
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['customers']))
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['customers'])),
+  methods: {
+    edit: function edit(item) {
+      this.$emit('edit-checkedIn', item);
+    }
+  }
 });
 
 /***/ }),
@@ -2956,6 +2986,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -2982,13 +3014,13 @@ __webpack_require__.r(__webpack_exports__);
           title: 'Pilots'
         }, {
           path: '/aircrafts',
-          title: 'Plains'
+          title: 'Aircrafts'
         }]
       }, {
         header: "Reports",
         items: [{
-          path: '/totals',
-          title: 'Weekly Totals by type'
+          path: '/weeklyjumps',
+          title: 'Total Jumps by week'
         }, {
           path: '/canceled',
           title: 'Canceled'
@@ -3427,6 +3459,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3438,21 +3476,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   data: function data() {
     return {
       dialog: false,
-      headers: [{
-        text: '',
-        value: 'data-table-expand'
-      }, {
+      headers: [// { text: '', value: 'data-table-expand' },
+      {
         text: 'Date',
         align: 'start',
-        sortable: true,
-        value: 'startTime'
+        sortable: false,
+        value: 'startTime',
+        dataType: "Date"
       }, {
-        text: 'Type',
+        text: 'Pckg',
         align: 'start',
         sortable: true,
         value: 'code'
       }, {
-        text: 'Customer',
+        text: 'Jumper',
         align: 'start',
         sortable: true,
         value: 'fullName'
@@ -5699,10 +5736,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     return {
       dialog: false,
       valid: true,
-      headers: [{
-        text: '',
-        value: 'data-table-expand'
-      }, {
+      headers: [//  { text: '', value: 'data-table-expand' },
+      {
         text: 'Date',
         align: 'start',
         sortable: true,
@@ -5863,6 +5898,8 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
 //
 //
 //
@@ -25341,6 +25378,32 @@ var render = function() {
         "v-navigation-drawer",
         {
           attrs: { app: "" },
+          scopedSlots: _vm._u([
+            {
+              key: "append",
+              fn: function() {
+                return [
+                  _c(
+                    "div",
+                    { staticClass: "pa-2" },
+                    [
+                      _c(
+                        "v-btn",
+                        { attrs: { block: "", to: "/dashboard" } },
+                        [
+                          _c("v-icon", [_vm._v("mdi-view-dashboard")]),
+                          _vm._v("       Dashboard\n                      ")
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ]
+              },
+              proxy: true
+            }
+          ]),
           model: {
             value: _vm.drawer,
             callback: function($$v) {
@@ -25679,48 +25742,62 @@ var render = function() {
     "v-card",
     { staticClass: "mx-auto" },
     [
-      _vm.customers.length == 0
-        ? _c(
-            "v-row",
-            [
-              _c("v-col", [
-                _c("p", [
-                  _vm._v(
-                    "Jumpers that have Video or Photo addons will appear here"
-                  )
-                ])
-              ])
-            ],
-            1
-          )
-        : _vm._e(),
-      _vm._v(" "),
-      _vm._l(_vm.customers, function(item, i) {
-        return [
-          _c(
-            "v-list-item",
-            [
-              _c(
-                "v-list-item-content",
-                [
-                  _c("v-list-item-title", [
-                    _c("strong", [_vm._v(_vm._s(item.code))]),
-                    _vm._v(" " + _vm._s(item.fullName))
-                  ]),
-                  _vm._v(" "),
-                  item.names
-                    ? _c("v-list-item-subtitle", [_vm._v(_vm._s(item.names))])
-                    : _vm._e()
-                ],
-                1
-              )
-            ],
-            1
-          )
-        ]
+      _c("v-data-table", {
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.customers,
+          "items-per-page": 20
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "ma-2",
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.edit(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { left: "" } }, [
+                      _vm._v("mdi-pencil")
+                    ])
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "ma-2",
+                    attrs: {
+                      icon: "",
+                      small: "",
+                      to: /cart/ + item.customer_id,
+                      link: ""
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { left: "" } }, [
+                      _vm._v("mdi-basket-plus")
+                    ])
+                  ],
+                  1
+                )
+              ]
+            }
+          }
+        ])
       })
     ],
-    2
+    1
   )
 }
 var staticRenderFns = []
@@ -26499,54 +26576,60 @@ var render = function() {
   return _c(
     "v-card",
     { staticClass: "pa-12 dashboard", attrs: { flat: "" } },
-    _vm._l(_vm.menus, function(menu) {
-      return _c(
-        "v-col",
-        {
-          key: menu.header,
-          attrs: { elevation: "2", cols: "4", md: "4", sm: "12" }
-        },
-        [
-          _c(
-            "v-card",
+    [
+      _c(
+        "v-row",
+        _vm._l(_vm.menus, function(menu) {
+          return _c(
+            "v-col",
+            {
+              key: menu.header,
+              attrs: { elevation: "2", cols: "4", md: "4", sm: "12" }
+            },
             [
-              _c("v-subheader", { attrs: { inset: true } }, [
-                _vm._v("\n        " + _vm._s(menu.header) + "\n      ")
-              ]),
-              _vm._v(" "),
               _c(
-                "v-navigation-drawer",
-                { attrs: { floating: "", permanent: "" } },
+                "v-card",
                 [
+                  _c("v-subheader", { attrs: { inset: true } }, [
+                    _vm._v("\n          " + _vm._s(menu.header) + "\n        ")
+                  ]),
+                  _vm._v(" "),
                   _c(
-                    "v-list",
-                    { attrs: { dense: "", rounded: "" } },
+                    "v-navigation-drawer",
+                    { attrs: { floating: "", permanent: "" } },
                     [
-                      _vm._l(menu.items, function(item) {
-                        return _c(
-                          "v-list-item",
-                          {
-                            key: item.title,
-                            attrs: { to: item.path, link: "" }
-                          },
-                          [
-                            _c(
-                              "v-list-item-content",
+                      _c(
+                        "v-list",
+                        { attrs: { dense: "", rounded: "" } },
+                        [
+                          _vm._l(menu.items, function(item) {
+                            return _c(
+                              "v-list-item",
+                              {
+                                key: item.title,
+                                attrs: { to: item.path, link: "" }
+                              },
                               [
-                                _c("v-list-item-title", [
-                                  _vm._v(_vm._s(item.title))
-                                ])
+                                _c(
+                                  "v-list-item-content",
+                                  [
+                                    _c("v-list-item-title", [
+                                      _vm._v(_vm._s(item.title))
+                                    ])
+                                  ],
+                                  1
+                                )
                               ],
                               1
                             )
-                          ],
-                          1
-                        )
-                      }),
-                      _vm._v(" "),
-                      _c("v-list-item")
+                          }),
+                          _vm._v(" "),
+                          _c("v-list-item")
+                        ],
+                        2
+                      )
                     ],
-                    2
+                    1
                   )
                 ],
                 1
@@ -26554,10 +26637,10 @@ var render = function() {
             ],
             1
           )
-        ],
+        }),
         1
       )
-    }),
+    ],
     1
   )
 }
@@ -26633,7 +26716,7 @@ var render = function() {
         [
           _c(
             "v-col",
-            { attrs: { cols: "12", sm: "6", md: "8" } },
+            { attrs: { cols: "12", sm: "6", md: "6" } },
             [
               _c(
                 "v-card",
@@ -27710,6 +27793,20 @@ var render = function() {
                     },
                     scopedSlots: _vm._u([
                       {
+                        key: "item.startTtime",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c("span", [
+                              _vm._v(
+                                "WHY" +
+                                  _vm._s(new Date(item.starttime).getTime())
+                              )
+                            ])
+                          ]
+                        }
+                      },
+                      {
                         key: "item.actions",
                         fn: function(ref) {
                           var item = ref.item
@@ -27717,8 +27814,8 @@ var render = function() {
                             _c(
                               "v-btn",
                               {
-                                staticClass: "ma-2 success",
-                                attrs: { small: "" },
+                                staticClass: "ma-2",
+                                attrs: { icon: "", small: "" },
                                 on: {
                                   click: function($event) {
                                     return _vm.checkIn(item)
@@ -27728,8 +27825,7 @@ var render = function() {
                               [
                                 _c("v-icon", { attrs: { left: "" } }, [
                                   _vm._v("mdi-book-check")
-                                ]),
-                                _vm._v(" Check-in\n            ")
+                                ])
                               ],
                               1
                             ),
@@ -27738,7 +27834,7 @@ var render = function() {
                               "v-btn",
                               {
                                 staticClass: "ma-2",
-                                attrs: { small: "" },
+                                attrs: { icon: "", small: "" },
                                 on: {
                                   click: function($event) {
                                     return _vm.cancelJump(item)
@@ -27748,8 +27844,7 @@ var render = function() {
                               [
                                 _c("v-icon", { attrs: { left: "" } }, [
                                   _vm._v("mdi-cancel")
-                                ]),
-                                _vm._v(" Cancel\n            ")
+                                ])
                               ],
                               1
                             )
@@ -27765,7 +27860,12 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("v-col", { attrs: { cols: "6", md: "4" } }, [_c("WithAddons")], 1)
+          _c(
+            "v-col",
+            { attrs: { cols: "6", md: "6" } },
+            [_c("WithAddons", { on: { "edit-checkedIn": _vm.checkIn } })],
+            1
+          )
         ],
         1
       )
@@ -30836,6 +30936,8 @@ var render = function() {
         { attrs: { flat: "" } },
         [
           _c("v-toolbar-title", [_vm._v("Total jumps by week")]),
+          _vm._v(" "),
+          _c("p", [_vm._v("the details button desnt work")]),
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),

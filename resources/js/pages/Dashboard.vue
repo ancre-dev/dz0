@@ -3,49 +3,51 @@
     class="pa-12 dashboard"
     flat
   >
-    <v-col
-      elevation="2"
-      cols="4" md="4" sm="12"
-      v-for="menu in menus"
-            :key="menu.header"
-            
-    >
-     <v-card>
-       <v-subheader :inset="true">
-          {{menu.header}}
-        </v-subheader>
-        <v-navigation-drawer
-          floating
-          permanent
-        >
-          <v-list
-            dense
-            rounded
+    <v-row>
+      <v-col
+        elevation="2"
+        cols="4" md="4" sm="12"
+        v-for="menu in menus"
+              :key="menu.header"
+              
+      >
+       <v-card>
+         <v-subheader :inset="true">
+            {{menu.header}}
+          </v-subheader>
+          <v-navigation-drawer
+            floating
+            permanent
           >
-            <v-list-item
-       
-              v-for="item in menu.items"
-              :key="item.title"
-              :to="item.path"  
-              link
+            <v-list
+              dense
+              rounded
             >
-              <v-list-item-content>
-                <v-list-item-title>{{ item.title }}</v-list-item-title>
-              </v-list-item-content>
-
+              <v-list-item
+         
+                v-for="item in menu.items"
+                :key="item.title"
+                :to="item.path"  
+                link
+              >
+                <v-list-item-content>
+                  <v-list-item-title>{{ item.title }}</v-list-item-title>
+                </v-list-item-content>
+      
+              </v-list-item>
+              <v-list-item>
+              <!-- <v-btn small v-if="menu.header == 'Bookeo'" :href="'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=' + uuid" 
+                              color="green"
+                            >
+          <v-icon left>mdi-pipe</v-icon>Connect 
+                    </v-btn> -->
             </v-list-item>
-            <v-list-item>
-            <!-- <v-btn small v-if="menu.header == 'Bookeo'" :href="'https://signin.bookeo.com/?authappid=JRC94TKRAMCL&permissions=bookings_r_all,customers_r_all&state=' + uuid" 
-                            color="green"
-                          >
-        <v-icon left>mdi-pipe</v-icon>Connect 
-                  </v-btn> -->
-          </v-list-item>
-          </v-list>
-          
-        </v-navigation-drawer>
-     </v-card>
-    </v-col>
+            </v-list>
+            
+          </v-navigation-drawer>
+       </v-card>
+      </v-col>
+    </v-row>
   </v-card>
 </template>
 
@@ -71,13 +73,13 @@
               items : [
               { path: '/instructors', title: 'Instructors' },
               { path: '/pilots', title: 'Pilots' },
-              { path: '/aircrafts', title: 'Plains' },
+              { path: '/aircrafts', title: 'Aircrafts' },
               ]
            },
            {
             header : "Reports", 
             items : [
-              { path: '/totals', title: 'Weekly Totals by type' },
+              { path: '/weeklyjumps', title: 'Total Jumps by week' },
               { path: '/canceled', title: 'Canceled' },
               //{ path: '/results', title: 'Search' },
             ]

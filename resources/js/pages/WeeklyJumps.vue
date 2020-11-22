@@ -5,7 +5,9 @@
   flat
 >
   <v-toolbar-title>Total jumps by week</v-toolbar-title>
+  <p>the details button desnt work</p>
   <v-spacer></v-spacer>
+
 
     <v-select max-widh="30%" v-model="currentInstructor"
                                   :items="instructors"

@@ -4,26 +4,27 @@
           
           
         >
-         
-
-      <v-row v-if="customers.length == 0">
-        <v-col>
-          <p >Jumpers that have Video or Photo addons will appear here</p>
-        </v-col>
-      </v-row>
 
 
-    <template v-for="(item, i) in customers">
-      <v-list-item>
-        <v-list-item-content>
-          <v-list-item-title><strong>{{item.code}}</strong> {{item.fullName}}</v-list-item-title>
-          <v-list-item-subtitle v-if="item.names">{{item.names}}</v-list-item-subtitle>
-        </v-list-item-content>
-      </v-list-item>
-      
-        
-      </v-list-item>
-    </template>
+    <v-data-table
+        :headers="headers"
+        :items="customers"
+        :items-per-page="20"
+      >
+     
+        <template v-slot:item.actions="{ item }">
+
+            <v-btn icon small class="ma-2" @click="edit(item)">
+              <v-icon left>mdi-pencil</v-icon>
+            </v-btn>
+
+            <v-btn icon small class="ma-2" :to="/cart/ + item.customer_id" link>
+              <v-icon left>mdi-basket-plus</v-icon>
+            </v-btn>
+        </template>
+
+       
+    </v-data-table>
   
 
 
@@ -34,6 +35,14 @@
 import { mapState } from 'vuex'
 
 export default {
+   data: () => ({
+    headers : [
+      { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
+      { text: 'Jumper', align: 'start', sortable: true, value: 'fullName', },
+      { text: 'Addons', align: 'start', sortable: true, value: 'names', },
+      { text: '', value: 'actions', sortable: false },
+    ]
+   }),
 
 	mounted () {
 
@@ -45,7 +54,14 @@ export default {
 
 		...mapState(['customers'])
 
-	}
+	},
+
+  methods : {
+
+    edit(item) {
+              this.$emit('edit-checkedIn', item)
+        }
+  }
 
 }
 </script>

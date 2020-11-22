@@ -314,7 +314,7 @@ class JumpController extends Controller
         switch ($type) {
 
             case 'range':
-
+//select COUNT(*) from jumps where startTime between '2020-11-15' and '2020-11-15 23:59:59'
                 $range = json_decode($request->filter);
                 $from = date($range->start);
                 $to = date($range->end . " 23:59:00");
@@ -328,6 +328,22 @@ class JumpController extends Controller
                 ->whereDate('startTime', '!=', date('Y-m-d'))
                   ->orderBy('startTime','ASC')
                   ->get();
+
+                  $q = 'SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF(date(startTime) < CURDATE() && jumps.status < 3, true, false) as incomplete 
+FROM `customers`
+LEFT JOIN jumps ON  jumps.customer_id = customers.id
+left JOIN bills ON bills.customer_id = customers.id
+left join merches on merches.id = bills.merch_id
+WHERE startTime BETWEEN NOW() - INTERVAL 1 DAY AND NOW()
+GROUP BY bills.customer_id
+UNION
+(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+FROM `customers`
+LEFT JOIN jumps ON  jumps.customer_id = customers.id
+
+WHERE date(startTime) < CURDATE()
+GROUP BY jumps.id
+ ORDER BY jumps.startTime DESC)';
 
                 break;
 
@@ -348,13 +364,12 @@ class JumpController extends Controller
             default:
 
 
-
             return DB::table('jumps')
             ->select( DB::raw('customers.id as customer_id,jumps.id, customers.*,jumps.*,
                 IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             //->whereDate('startTime', '<', date('Y-m-d'))
-            ->whereRaw('startTime BETWEEN NOW() - INTERVAL 7 DAY AND NOW()')
+            ->whereRaw('startTime BETWEEN NOW() - INTERVAL 1 DAY AND NOW()')
             ->orderBy('fullName','DESC')
             ->get();
 
@@ -368,14 +383,27 @@ class JumpController extends Controller
 
 
 
-            return DB::table('jumps')
-            ->select( DB::raw('customers.id as customer_id,jumps.id, customers.*,jumps.*,
-                IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete,
-                DATE_FORMAT(startTime, "%m/%d/%Y")'))
-            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-            ->whereDate('startTime', '<', date('Y-m-d'))
-            ->orderBy('startTime','DESC')
-            ->get();
+            $q = '(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
+FROM `customers`
+LEFT JOIN jumps ON  jumps.customer_id = customers.id
+left JOIN bills ON bills.customer_id = customers.id
+left join merches on merches.id = bills.merch_id
+WHERE date(startTime) < CURDATE()
+GROUP BY bills.customer_id
+ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
+UNION
+(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+FROM `customers`
+LEFT JOIN jumps ON  jumps.customer_id = customers.id
+
+WHERE date(startTime) < CURDATE()
+GROUP BY jumps.id
+ ORDER BY date(jumps.startTime) ASC) LIMIT 30';
+
+            $jumps = DB::select( DB::raw($q));
+
+            return collect($jumps)->unique('id');
+
 
          }
 

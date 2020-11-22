@@ -34,7 +34,7 @@
         
                     </v-list>
 
-                    <!-- <template v-slot:append>
+                    <template v-slot:append>
                     <div class="pa-2">
                         
             
@@ -43,7 +43,7 @@
                         <v-icon>mdi-view-dashboard</v-icon> &nbsp;     Dashboard
                       </v-btn>
                     </div>
-                  </template> -->
+                  </template>
                 </v-navigation-drawer>
                 <v-app-bar app color="indigo" dark>
                     <v-app-bar-nav-icon @click.stop="drawer = !drawer" />

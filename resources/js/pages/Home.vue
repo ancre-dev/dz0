@@ -24,7 +24,7 @@
       <v-col
         cols="12"
         sm="6"
-        md="8"
+        md="6"
       >
         <v-card
           class="pa-2"
@@ -354,15 +354,21 @@
         
         :loading="loaded"
       >
+       <template v-slot:item.startTtime="{ item }">
+
+           <span>WHY{{new Date(item.starttime).getTime()}}</span>
+         </template>
         <template v-slot:item.actions="{ item }">
 
-            <v-btn small class="ma-2 success" @click="checkIn(item)">
-              <v-icon left>mdi-book-check</v-icon> Check-in
+            <v-btn icon small class="ma-2" @click="checkIn(item)">
+              <v-icon left>mdi-book-check</v-icon>
             </v-btn>
-            <v-btn small class="ma-2" @click="cancelJump(item)">
-              <v-icon left>mdi-cancel</v-icon> Cancel
+            <v-btn icon small class="ma-2" @click="cancelJump(item)">
+              <v-icon left>mdi-cancel</v-icon>
             </v-btn>
         </template>
+
+       
     </v-data-table>
 
 
@@ -371,9 +377,9 @@
 
       <v-col
         cols="6"
-        md="4"
+        md="6"
       >
-        <WithAddons />
+        <WithAddons @edit-checkedIn="checkIn" />
       </v-col>
     </v-row>
 
@@ -414,10 +420,10 @@ import WithAddons from '../components/WithAddons.vue'
                 dialog: false,
 
                 headers: [
-                    { text: '', value: 'data-table-expand' },
-                    { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
-                    { text: 'Type', align: 'start', sortable: true, value: 'code', },
-                    { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
+                   // { text: '', value: 'data-table-expand' },
+                    { text: 'Date', align: 'start', sortable: false, value: 'startTime', dataType: "Date"},
+                    { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
+                    { text: 'Jumper', align: 'start', sortable: true, value: 'fullName', },
                    // { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
                     { text: '', value: 'actions', sortable: false },
                 ],

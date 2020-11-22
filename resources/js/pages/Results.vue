@@ -67,7 +67,7 @@
       valid: true,
 
                 headers: [
-                    { text: '', value: 'data-table-expand' },
+                  //  { text: '', value: 'data-table-expand' },
                     { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
                     { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },

@@ -27,7 +27,18 @@ class CustomerController extends Controller
     public function index()
     {
 
-           return Customer::id();
+        return Customer::with(['jumps' => function ($query) {
+            return $query->where('status', '=', 1);
+            
+        }])->get();
+ 
+
+           // Customer::with('jumps','merch')
+           //->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+           //->where('jumps.status' ,'>' , 1)
+           //->where('id' ,'=' , 184)
+           //->whereDate('jumps.startTime', '=', date('Y-m-d'))
+          //  ->get();
     }
 
 
@@ -347,7 +358,7 @@ class CustomerController extends Controller
 
 
 
-    
+
 
     public function withaddons()
     {
@@ -355,7 +366,7 @@ class CustomerController extends Controller
         $query ="SELECT customers.id as customer_id, jumps.startTime, GROUP_CONCAT(bills.merch_id) as billItems, jumps.id, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
-left JOIN bills ON bills.customer_id = customers.id AND bills.merch_id in (55,57,62)
+left JOIN bills ON bills.customer_id = customers.id
 left join merches on merches.id = bills.merch_id
 WHERE date(jumps.startTime) = CURDATE() AND jumps.status > 1
 GROUP BY bills.customer_id
@@ -365,15 +376,18 @@ NULL as names
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
-WHERE (jumps.code = 'CExp' OR jumps.code = 'EExp') AND jumps.status > 1 AND date(jumps.startTime) = CURDATE()
+WHERE jumps.status > 1 AND date(jumps.startTime) = CURDATE()
 GROUP BY jumps.id
  ORDER BY jumps.startTime DESC)";
 
-     //$query;
-            //$jumpers = DB::select( DB::raw($query));
+     
+            $jumps = DB::select( DB::raw($query));
 
+            $jumps = collect($jumps)->unique('id');
 
-           return DB::select( DB::raw($query));
+            return $jumps->values()->all();
+            
+
     }
 
 
