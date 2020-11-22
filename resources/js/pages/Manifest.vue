@@ -15,7 +15,7 @@
 
 
                                     <v-col  cols="12" md="6">
-                                        <!-- <v-select
+                                        <v-select
                                             v-model="editedItem.status"
                                             :items="status"
                                             ref="status"
@@ -28,7 +28,7 @@
                                             outlined
                                             hide-details
                                           ></v-select>
-                                        <hr /> -->
+                                        <hr />
                                           <v-select
                                           v-model="editedItem.plain_id"
                                           :items="plains"
@@ -229,10 +229,7 @@
                     <v-row>
                         <v-col cols="12" md="6" class="load_info">
 
-                      <v-chip label v-if="flight.status == 0" color="indigo darken-4"
-
-
-
+                          <StatusChip :status="flight.status" />
 
                           <span class="aircraft">{{flight.aircraft}}</span>
                           <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
@@ -372,8 +369,12 @@ h4 { text-align: right; }
 </style>
 <script>
 import { mapState } from 'vuex'
+import StatusChip from '../components/StatusChip.vue'
 
   export default {
+    components: { 
+      StatusChip
+    },
         data() {
             return {
 
@@ -529,12 +530,12 @@ import { mapState } from 'vuex'
           },
 
 
-          getStatus(val) {//para poner el color
+          // getStatus(val) {//para poner el color
 
-            const index = this.status.map(function (s) { return s.id; }).indexOf(val);
-            return this.status[index]
+          //   const index = this.status.map(function (s) { return s.id; }).indexOf(val);
+          //   return this.status[index]
 
-          },
+          // },
 
           sum (items, prop){
 

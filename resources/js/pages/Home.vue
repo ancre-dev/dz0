@@ -723,6 +723,9 @@ import WithAddons from '../components/WithAddons.vue'
                         .then( response => {
 
                             //Object.assign(this.jumps[this.editedIndex], this.editedItem)
+                        //this.customers.push(this.editedItem)
+                        this.editedItem.status = 2 //checkin
+                        this.$store.state.customers.push(this.editedItem)
                         this.saved = true;
 
                         this.formTitle ==='Check-in'

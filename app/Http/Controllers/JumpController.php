@@ -173,7 +173,7 @@ class JumpController extends Controller
     public function store(Request $request)
     {
 
-        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id","notes","startTime",'client_id'];
+        $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id","notes","creationAgent","startTime",'client_id'];
 
 
         $customer = Customer::create($request->all());

@@ -365,9 +365,15 @@ class CustomerController extends Controller
 
     date_default_timezone_set('America/Phoenix');
       
+    $customer_fields = ['fullName', 'emailAddress', 'phoneNumber', 'gender', 'dateOfBirth','address1', "city","countryCode","state","postcode", 'weight','height'];
 
 
-     $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names
+    $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'paymentMethod', 'transport','notes', 'creationAgent', 'jumps.group'];
+
+
+
+
+     $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status > 1
     left JOIN bills ON bills.customer_id = customers.id
@@ -376,7 +382,7 @@ class CustomerController extends Controller
     GROUP BY bills.customer_id, jumps.id
     ORDER BY DATE(jumps.startTime) ASC)
     UNION
-    (SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names
+    (SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
@@ -384,7 +390,7 @@ class CustomerController extends Controller
     GROUP BY jumps.id
      ORDER BY date(jumps.startTime) ASC)";
 
-     
+    // return $q1;
             $jumps = DB::select( DB::raw($q1));
 
             $jumps = collect($jumps)->unique('id');
