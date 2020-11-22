@@ -363,6 +363,7 @@ class CustomerController extends Controller
     public function withaddons()
     {
 
+date_default_timezone_set('America/Phoenix');
         $query ="SELECT customers.id as customer_id, jumps.startTime, GROUP_CONCAT(bills.merch_id) as billItems, jumps.id, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names
         FROM `customers`
         LEFT JOIN jumps ON  jumps.customer_id = customers.id
@@ -413,7 +414,7 @@ UNION
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
-WHERE date(startTime) = '2020-11-21' AND jumps.status > 1
+WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status > 1
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) ASC) LIMIT 30";
 
