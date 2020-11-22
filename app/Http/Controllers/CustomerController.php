@@ -364,24 +364,61 @@ class CustomerController extends Controller
     {
 
         $query ="SELECT customers.id as customer_id, jumps.startTime, GROUP_CONCAT(bills.merch_id) as billItems, jumps.id, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names
+        FROM `customers`
+        LEFT JOIN jumps ON  jumps.customer_id = customers.id
+        left JOIN bills ON bills.customer_id = customers.id
+        left join merches on merches.id = bills.merch_id
+        WHERE date(jumps.startTime) = CURDATE() AND jumps.status > 1
+        GROUP BY bills.customer_id
+
+        UNION
+        (SELECT customers.id as customer_id, jumps.startTime, NULL as billItems, jumps.id, customers.fullName, jumps.code,
+        NULL as names
+        FROM `customers`
+        LEFT JOIN jumps ON  jumps.customer_id = customers.id
+
+        WHERE jumps.status > 1 AND date(jumps.startTime) = CURDATE()
+        GROUP BY jumps.id
+         ORDER BY jumps.startTime DESC)";
+
+
+
+         $q = '(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 1, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
 left join merches on merches.id = bills.merch_id
-WHERE date(jumps.startTime) = CURDATE() AND jumps.status > 1
+WHERE date(startTime) = CURDATE()  AND jumps.status > 1 
 GROUP BY bills.customer_id
+ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
 UNION
-(SELECT customers.id as customer_id, jumps.startTime, NULL as billItems, jumps.id, customers.fullName, jumps.code,
-NULL as names
+(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 1, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
-WHERE jumps.status > 1 AND date(jumps.startTime) = CURDATE()
+WHERE date(startTime) = CURDATE() AND jumps.status > 1
 GROUP BY jumps.id
- ORDER BY jumps.startTime DESC)";
+ ORDER BY date(jumps.startTime) ASC) LIMIT 30';
+
+ $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
+FROM `customers`
+LEFT JOIN jumps ON  jumps.customer_id = customers.id
+left JOIN bills ON bills.customer_id = customers.id
+left join merches on merches.id = bills.merch_id
+WHERE date(startTime) < CURDATE()
+GROUP BY bills.customer_id
+ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
+UNION
+(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+FROM `customers`
+LEFT JOIN jumps ON  jumps.customer_id = customers.id
+
+WHERE date(startTime) < CURDATE()
+GROUP BY jumps.id
+ ORDER BY date(jumps.startTime) ASC) LIMIT 30";
 
      
-            $jumps = DB::select( DB::raw($query));
+            $jumps = DB::select( DB::raw($q1));
 
             $jumps = collect($jumps)->unique('id');
 
