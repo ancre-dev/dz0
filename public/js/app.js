@@ -3758,12 +3758,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           //this.customers.push(this.editedItem)
           _this5.editedItem.status = 2; //checkin
 
-          _this5.$store.state.customers.push(_this5.editedItem);
-
           _this5.saved = true;
           _this5.formTitle === 'Check-in';
 
           _this5.jumps.splice(_this5.editedIndex, 1);
+
+          _this5.editedItem.billItems = _this5.editedItem.billItems !== undefined ? _this5.editedItem.billItems : [];
+
+          if (_this5.editedItem.billItems.length > 0) {
+            _this5.$store.dispatch('fetchCustomersWithAddons');
+
+            console.log(_this5.editedItem.billItems);
+          } else {
+            _this5.$store.state.customers.push(_this5.editedItem);
+          }
         })["catch"](function (err) {
           console.log(err);
         });
@@ -3771,7 +3779,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
         this.editedItem.client_id = this.$store.state.uuid;
-        console.log(this.editedItem.billItems);
         axios.post('/api/jumps', this.editedItem).then(function (response) {
           _this5.jumps.push(_this5.editedItem);
 
@@ -3779,9 +3786,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         })["catch"](function (err) {
           console.log(err);
         });
-      }
+      } //this.$store.dispatch('fetchResults')
 
-      this.$store.dispatch('fetchResults');
     },
     removeBillItem: function removeBillItem(item) {
       var index = this.editedItem.billItems.indexOf(item.id);

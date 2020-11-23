@@ -721,15 +721,29 @@ import WithAddons from '../components/WithAddons.vue'
 
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
-
+                  
                             //Object.assign(this.jumps[this.editedIndex], this.editedItem)
                         //this.customers.push(this.editedItem)
+
                         this.editedItem.status = 2 //checkin
-                        this.$store.state.customers.push(this.editedItem)
+
                         this.saved = true;
 
                         this.formTitle ==='Check-in'
                         this.jumps.splice(this.editedIndex, 1)
+
+                        this.editedItem.billItems = this.editedItem.billItems !== undefined ? this.editedItem.billItems : [];
+
+                          if ( this.editedItem.billItems.length > 0 ) {
+
+                            this.$store.dispatch('fetchCustomersWithAddons')
+                            console.log(this.editedItem.billItems) 
+
+                            } else {
+
+                              this.$store.state.customers.push(this.editedItem)
+
+                            }
 
                             
                         })
@@ -745,7 +759,7 @@ import WithAddons from '../components/WithAddons.vue'
 
                   this.editedItem.client_id = this.$store.state.uuid
 
-                  console.log(this.editedItem.billItems)
+
 
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
@@ -762,7 +776,7 @@ import WithAddons from '../components/WithAddons.vue'
                   
                 }
 
-                this.$store.dispatch('fetchResults')
+                //this.$store.dispatch('fetchResults')
 
             },
 
