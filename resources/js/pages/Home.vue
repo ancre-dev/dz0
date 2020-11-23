@@ -313,7 +313,7 @@
                         ></v-text-field>
                   <v-card-actions>
 
-                    <v-radio-group v-model="pdf" :disabled="!saved">
+                    <v-radio-group v-model="pdf">
                                   <v-radio 
                                         label="Multiple Pages"
                                         value="multi"
@@ -745,6 +745,7 @@ import WithAddons from '../components/WithAddons.vue'
 
                   this.editedItem.client_id = this.$store.state.uuid
 
+                  console.log(this.editedItem.billItems)
 
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {

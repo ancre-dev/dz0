@@ -298,7 +298,7 @@ class JumpController extends Controller
      */
     public function search(Request $request) {
 
-        date_default_timezone_set('America/Phoenix');
+        //date_default_timezone_set('America/Phoenix');
         
 
 
@@ -402,7 +402,9 @@ GROUP BY jumps.id
 
             $jumps = DB::select( DB::raw($q));
 
-            return collect($jumps)->unique('id');
+             $jumps = collect($jumps)->unique('id');
+
+            return $jumps->values()->all();
 
 
          }

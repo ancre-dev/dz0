@@ -239,7 +239,9 @@
 
                         <v-col cols="6" md="6">
                           <!-- <time class="booked">{{flight.booked_time ? flight.booked_time : ' --:--' }}</time> -->
-                          <v-btn v-if="flight.status < 3" small color="green" text-color="white">
+                          <v-btn v-if="flight.status < 3" small color="green" text-color="white"
+                          @click="depart(flight.id)"
+                          >
                             <v-icon>mdi-airplane-takeoff</v-icon> Depart
                           </v-btn>
                           <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
@@ -360,7 +362,7 @@ time { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0 }
 
 .v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;    }
 
-.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jump first, then click Here to add it to this load"; color: #ccc; text-indent: 1em; }
+.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jumper first, then click Here to add it to this load"; color: #ccc; text-indent: 1em; }
 
 .deep-purple .v-slide-group__content:empty:before { color: #FFFFFF }
 
@@ -719,6 +721,22 @@ import StatusChip from '../components/StatusChip.vue'
                     .catch( err => {
                         console.log( err )
                     })
+
+              },
+
+              depart(flightId) {
+
+                axios.put('/api/flights/depart' + flightId)
+                        .then( response => {
+
+                            // this.$store.dispatch('reloadFlights').then(() => {
+                            //   this.close()
+                            // });
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
 
               }
             

@@ -77,6 +77,22 @@ class FlightController extends Controller
         return $flight;
     }
 
+
+    public function depart(Request $request, $id)
+    {
+
+     //date_default_timezone_set('');
+
+
+        $flight = Flight::find($id);
+        $flight->update($request->all());
+
+        return $flight;
+    }
+
+
+    
+
     /**
      * Remove the specified resource from storage.
      *
