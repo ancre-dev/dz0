@@ -81,11 +81,28 @@ class FlightController extends Controller
     public function depart(Request $request, $id)
     {
 
-     //date_default_timezone_set('');
-
+         $d = date('H:i:s');
 
         $flight = Flight::find($id);
-        $flight->update($request->all());
+        $flight->update([
+            'departed_time' => $d,
+            'status' => 3
+]);
+
+        return $flight;
+    }
+
+
+    public function land(Request $request, $id)
+    {
+
+         $d = date('H:i:s');
+
+        $flight = Flight::find($id);
+        $flight->update([
+            'land_time' => $d,
+            'status' => 4
+]);
 
         return $flight;
     }

@@ -314,43 +314,38 @@ class JumpController extends Controller
         switch ($type) {
 
             case 'range':
-//select COUNT(*) from jumps where startTime between '2020-11-15' and '2020-11-15 23:59:59'
+
                 $range = json_decode($request->filter);
                 $from = date($range->start);
-                $to = date($range->end . " 23:59:00");
+                $to = date($range->end . " 23:59:59");
 
 
-                return  DB::table('jumps')
-                ->select( DB::raw('customers.id as customer_id,jumps.id, customers.*,jumps.*,
-                IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete'))
-                ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-                ->whereRaw("startTime >= '".$from."' && startTime <= '".$to."'")
-                ->whereDate('startTime', '!=', date('Y-m-d'))
-                  ->orderBy('startTime','ASC')
-                  ->get();
-
-                  $q = 'SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF(date(startTime) < CURDATE() && jumps.status < 3, true, false) as incomplete 
+                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
 left join merches on merches.id = bills.merch_id
-WHERE startTime BETWEEN NOW() - INTERVAL 1 DAY AND NOW()
+WHERE startTime between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
 GROUP BY bills.customer_id
+ORDER BY DATE(jumps.startTime) ASC)
 UNION
-(SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
 FROM `customers`
-LEFT JOIN jumps ON  jumps.customer_id = customers.id
-
-WHERE date(startTime) < CURDATE()
+LEFT JOIN jumps ON  jumps.customer_id = customers.id 
+WHERE startTime between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
 GROUP BY jumps.id
- ORDER BY jumps.startTime DESC)';
+ ORDER BY date(jumps.startTime) ASC)';
+
+
+            $jumps = DB::select( DB::raw($q));
+            $jumps = collect($jumps)->unique('id');
+            return $jumps->values()->all();
 
                 break;
 
             case "today" :
 
 
-          //$jumps = 
             return DB::table('jumps')
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->whereDate('startTime', '=', date('Y-m-d'))
@@ -358,7 +353,6 @@ GROUP BY jumps.id
             ->orderBy('fullName','DESC')
             ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
             
-
 
             
             default:

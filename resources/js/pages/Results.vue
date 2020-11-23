@@ -78,8 +78,9 @@
                     { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
                     { text: 'Type', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
+                    { text: '', value: 'actions', sortable: false },
                     { text: 'Addons', align: 'start', sortable: true, value: 'names', },
-                     { text: '', value: 'actions', sortable: false },
+                     
                 ],
       name: '',
       filter : {

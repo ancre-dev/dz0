@@ -3767,8 +3767,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
           if (_this5.editedItem.billItems.length > 0) {
             _this5.$store.dispatch('fetchCustomersWithAddons');
-
-            console.log(_this5.editedItem.billItems);
           } else {
             _this5.$store.state.customers.push(_this5.editedItem);
           }
@@ -4557,9 +4555,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     depart: function depart(flightId) {
-      axios.put('/api/flights/depart' + flightId).then(function (response) {// this.$store.dispatch('reloadFlights').then(() => {
-        //   this.close()
-        // });
+      var _this9 = this;
+
+      axios.put('/api/flights/depart/' + flightId).then(function (response) {
+        console.log(response.data);
+
+        var index = _this9.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId);
+
+        _this9.$store.state.flights[index].status = 3;
+        _this9.$store.state.flights[index].departed_time = response.data.departed_time;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    land: function land(flightId) {
+      var _this10 = this;
+
+      axios.put('/api/flights/land/' + flightId).then(function (response) {
+        console.log(response.data);
+
+        var index = _this10.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId);
+
+        _this10.$store.state.flights[index].status = 4;
+        _this10.$store.state.flights[index].land_time = response.data.land_time;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -5824,14 +5846,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'fullName'
       }, {
+        text: '',
+        value: 'actions',
+        sortable: false
+      }, {
         text: 'Addons',
         align: 'start',
         sortable: true,
         value: 'names'
-      }, {
-        text: '',
-        value: 'actions',
-        sortable: false
       }],
       name: '',
       filter: {
@@ -29006,6 +29028,15 @@ var render = function() {
                                                                   "green lighten-5",
                                                                 "text-color":
                                                                   "light-green darken-4"
+                                                              },
+                                                              on: {
+                                                                click: function(
+                                                                  $event
+                                                                ) {
+                                                                  return _vm.land(
+                                                                    flight.id
+                                                                  )
+                                                                }
                                                               }
                                                             },
                                                             [

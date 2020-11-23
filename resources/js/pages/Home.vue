@@ -737,7 +737,7 @@ import WithAddons from '../components/WithAddons.vue'
                           if ( this.editedItem.billItems.length > 0 ) {
 
                             this.$store.dispatch('fetchCustomersWithAddons')
-                            console.log(this.editedItem.billItems) 
+
 
                             } else {
 

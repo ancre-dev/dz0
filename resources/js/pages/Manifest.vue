@@ -245,7 +245,7 @@
                             <v-icon>mdi-airplane-takeoff</v-icon> Depart
                           </v-btn>
                           <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
-                          <v-btn v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
+                          <v-btn @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
                             <v-icon>mdi-airplane-landing</v-icon> Land
                           </v-btn>
                           <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
@@ -726,13 +726,31 @@ import StatusChip from '../components/StatusChip.vue'
 
               depart(flightId) {
 
-                axios.put('/api/flights/depart' + flightId)
+                axios.put('/api/flights/depart/' + flightId)
                         .then( response => {
 
-                            // this.$store.dispatch('reloadFlights').then(() => {
-                            //   this.close()
-                            // });
-                            
+                            console.log(response.data)
+                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+
+                            this.$store.state.flights[index].status = 3
+                            this.$store.state.flights[index].departed_time = response.data.departed_time
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+              },
+
+              land(flightId) {
+
+                axios.put('/api/flights/land/' + flightId)
+                        .then( response => {
+
+                            console.log(response.data)
+                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+
+                            this.$store.state.flights[index].status = 4
+                            this.$store.state.flights[index].land_time = response.data.land_time
                         })
                         .catch( err => {
                             console.log( err )
