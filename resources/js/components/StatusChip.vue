@@ -1,6 +1,9 @@
 <template>
     <div>
-    	    <v-chip label v-if="status <= 0" color="red darken-3" text-color="#FFFFFF">
+        <v-chip label v-if="status == -1" color="red darken-4" text-color="#FFFFFF">
+            Taken off and Canceled
+            </v-chip>
+    	    <v-chip label v-if="status == 0" color="red darken-3" text-color="#FFFFFF">
     	    Cancelled Weather
     	    </v-chip>
             <!--<v-chip label v-if="status == 1" color="yellow darken-3" text-color="#FFFFFF">

@@ -115,8 +115,13 @@ class FlightController extends Controller
          $d = date('H:i:s');
 
         $flight = Flight::find($id);
+
+        $canceled = $flight->status == 3 ? -1 : 0; //Cancelled and taken off
+        $canceled = 1;
+
+
         $flight->update([
-            'status' => 0
+            'status' => $canceled
         ]);
     
         return $flight;
@@ -133,6 +138,10 @@ class FlightController extends Controller
      */
     public function destroy($id)
     {
-        //
+        //$flight = Flight::find($id);
+
+        return Flight::destroy($id);
+    
+
     }
 }

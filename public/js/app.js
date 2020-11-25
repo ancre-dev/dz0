@@ -2197,6 +2197,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['status'],
   data: function data() {
@@ -4350,6 +4353,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4384,10 +4388,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       departed_time: '',
       land_time: '',
       total_weight: 0,
-      canopies: 0,
+      //canopies : 0,
       notes: '',
       assigned_jumps: []
-    }), _defineProperty(_ref, "selectedJumps", null), _defineProperty(_ref, "activeLoad", null), _defineProperty(_ref, "flightInstructorsIDs", []), _defineProperty(_ref, "jump", {
+    }), _defineProperty(_ref, "selectedJumps", null), _defineProperty(_ref, "activeLoad", null), _defineProperty(_ref, "selectedFlight", null), _defineProperty(_ref, "flightInstructorsIDs", []), _defineProperty(_ref, "jump", {
       jumpId: 0,
       code: '',
       fullName: '',
@@ -4396,7 +4400,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       instructorW: '',
       selectedInstructor: null,
       flightId: null
-    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "assignedJumpers", null), _ref;
+    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "snackbartext", ''), _ref;
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
@@ -4410,7 +4414,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.instructors.filter(function (el) {
         return !_this.flightInstructorsIDs.includes(el.id);
       });
-    } // formTitle () {
+    } // flightIndex () {
+    // }
+    // formTitle () {
     //     return this.editedIndex === -1 ? 'New Load' : 'Edit Load'
     // },
 
@@ -4425,6 +4431,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: {
     dropJump: function dropJump(flight) {
+      if (flight.status != 1) {
+        this.snackbartext = 'Select a working Load';
+        this.snackbar = true;
+        return;
+      }
+
       if (typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null) {
         //console.log("this.selectedJumps", this.selectedJumps)
         this.jump = this.checkedin[this.selectedJumps];
@@ -4442,6 +4454,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           } else {
             //If the Instructor is Already on the Load..
             if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
+              this.snackbartext = jump.instructorName + 'is already in that Load';
               this.snackbar = true;
             } else {
               this.assignJumps(flight.id);
@@ -4535,7 +4548,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       } else {
-        this.editedItem.number = Object.keys(this.flights).length + 1;
+        //const lastIndex = Object.keys(this.flights).length;
+        var lastIndex = this.flights.length;
+        console.log(lastIndex);
+        this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1;
         axios.post('/api/flights', this.editedItem).then(function (response) {
           _this6.$store.dispatch('reloadFlights').then(function () {
             _this6.close();
@@ -4575,14 +4591,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this9 = this;
 
       axios.put('/api/flights/depart/' + flightId).then(function (response) {
-        console.log(response.data);
-
-        var index = _this9.flights.map(function (f) {
-          return f.id;
-        }).indexOf(flightId);
-
-        _this9.$store.state.flights[index].status = 3;
-        _this9.$store.state.flights[index].departed_time = response.data.departed_time;
+        _this9.$store.state.flights[_this9.activeLoad].status = 3;
+        _this9.$store.state.flights[_this9.activeLoad].departed_time = response.data.departed_time;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -4591,14 +4601,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this10 = this;
 
       axios.put('/api/flights/land/' + flightId).then(function (response) {
-        console.log(response.data);
+        console.log(response.data); //const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
-        var index = _this10.flights.map(function (f) {
-          return f.id;
-        }).indexOf(flightId);
-
-        _this10.$store.state.flights[index].status = 4;
-        _this10.$store.state.flights[index].land_time = response.data.land_time;
+        _this10.$store.state.flights[_this10.activeLoad].status = 4;
+        _this10.$store.state.flights[_this10.activeLoad].land_time = response.data.land_time;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -4608,11 +4614,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       confirm('Are you sure you want to cancel this Load?') && axios.put('/api/flights/cancel/' + flightId).then(function (response) {
         //console.log(response.data)
-        var index = _this11.flights.map(function (f) {
-          return f.id;
-        }).indexOf(flightId);
+        // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+        // console.log(index)
+        // console.log(this.activeLoad)
+        _this11.$store.state.flights[_this11.activeLoad].status = response.status;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    del: function del(flightId) {
+      var _this12 = this;
 
-        _this11.$store.state.flights[index].status = 0;
+      confirm('Are you sure you want to delete this Load? This action can not be undone') && axios["delete"]('/api/flights/' + flightId).then(function (response) {
+        //console.log(response.data)
+        // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+        //this.$store.state.flights[this.activeLoad].status = response.status
+        _this12.$store.state.flights.splice(_this12.activeLoad, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -25865,7 +25882,21 @@ var render = function() {
   return _c(
     "div",
     [
-      _vm.status <= 0
+      _vm.status == -1
+        ? _c(
+            "v-chip",
+            {
+              attrs: {
+                label: "",
+                color: "red darken-4",
+                "text-color": "#FFFFFF"
+              }
+            },
+            [_vm._v("\n        Taken off and Canceled\n        ")]
+          )
+        : _vm._e(),
+      _vm._v(" "),
+      _vm.status == 0
         ? _c(
             "v-chip",
             {
@@ -28783,8 +28814,8 @@ var render = function() {
                 [
                   _vm._v(
                     "\n              " +
-                      _vm._s(_vm.jump.instructorName) +
-                      " is already in that Load\n\n              "
+                      _vm._s(_vm.snackbartext) +
+                      " \n\n              "
                   )
                 ]
               )
@@ -28873,7 +28904,7 @@ var render = function() {
                                                   _c("v-spacer"),
                                                   _vm._v(" "),
                                                   flight.status <= 3 &&
-                                                  flight.status != 0
+                                                  flight.status > 0
                                                     ? _c(
                                                         "v-btn",
                                                         {
@@ -29342,7 +29373,16 @@ var render = function() {
                                                         {
                                                           staticClass:
                                                             "red--text",
-                                                          attrs: { small: "" }
+                                                          attrs: { small: "" },
+                                                          on: {
+                                                            click: function(
+                                                              $event
+                                                            ) {
+                                                              return _vm.del(
+                                                                flight.id
+                                                              )
+                                                            }
+                                                          }
                                                         },
                                                         [
                                                           _c("v-icon", [

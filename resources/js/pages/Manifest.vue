@@ -174,7 +174,7 @@
               <v-snackbar
                 v-model="snackbar"
               >
-                {{ jump.instructorName }} is already in that Load
+                {{ snackbartext }} 
 
                 <template v-slot:action="{ attrs }">
                   <v-btn
@@ -226,7 +226,7 @@
                         </v-toolbar-title>
                         <v-spacer></v-spacer>
 
-                        <v-btn v-if="flight.status <= 3 && flight.status != 0"  small class="ma-2" @click="cancel(flight.id)">
+                        <v-btn v-if="flight.status <= 3 && flight.status > 0"  small class="ma-2" @click="cancel(flight.id)">
                         <v-icon left>mdi-airplane-off</v-icon> Cancel
                       </v-btn>
                       <StatusChip v-if="flight.status != 2 && flight.status != 3" :status="flight.status" />
@@ -309,7 +309,8 @@
                       sum(flight.assigned_jumps,'instructorW') + sum(flight.assigned_jumps,'customerW') + flight.pilotWeight : flight.pilotWeight
                                       }}
                         <v-spacer></v-spacer>
-                        <v-btn v-if="flight.status == 1 && (flight.assigned_jumps === null || flight.assigned_jumps.length === 0)" small class="red--text"><v-icon>mdi-trash-can</v-icon> Delete</v-btn>
+                        <v-btn v-if="flight.status == 1 && (flight.assigned_jumps === null || flight.assigned_jumps.length === 0)" small class="red--text"
+                        @click="del(flight.id)"><v-icon>mdi-trash-can</v-icon> Delete</v-btn>
                   </v-card-actions>
 
                 </v-card>
@@ -431,7 +432,7 @@ import StatusChip from '../components/StatusChip.vue'
                   departed_time : '',
                   land_time : '',
                   total_weight : 0,
-                  canopies : 0,
+                  //canopies : 0,
                   notes : '',
                   assigned_jumps : []
                   
@@ -439,7 +440,7 @@ import StatusChip from '../components/StatusChip.vue'
 
                 selectedJumps : null,
                 activeLoad : null, 
-                //selectedFlight : null,
+                selectedFlight : null,
                 flightInstructorsIDs : [],
 
                 jump : {
@@ -454,8 +455,9 @@ import StatusChip from '../components/StatusChip.vue'
                 },
 
                 snackbar : false,
+                snackbartext : '',
 
-                assignedJumpers : null,
+                //assignedJumpers : null,
 
                 // status : [
                 
@@ -488,7 +490,11 @@ import StatusChip from '../components/StatusChip.vue'
               return this.instructors.filter((el) => { 
                 
                 return !this.flightInstructorsIDs.includes(el.id) })
-            }
+            },
+
+            // flightIndex () {
+            
+            // }
 
 
             // formTitle () {
@@ -517,6 +523,13 @@ import StatusChip from '../components/StatusChip.vue'
         methods: {
 
           dropJump(flight) {
+
+
+            if (flight.status != 1) {
+              this.snackbartext = 'Select a working Load'
+              this.snackbar = true;
+                          return
+            }
              
 
             if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null ) {
@@ -545,6 +558,7 @@ import StatusChip from '../components/StatusChip.vue'
                       //If the Instructor is Already on the Load..
                       if (assignedJumps.length > 0 && this.getflightInstructors(assignedJumps).includes(this.jump.instructorId)) {
 
+                          this.snackbartext = jump.instructorName + 'is already in that Load'
                           this.snackbar = true;
 
                       } else {
@@ -710,7 +724,14 @@ import StatusChip from '../components/StatusChip.vue'
                   
                 } else {
 
-                    this.editedItem.number = Object.keys(this.flights).length + 1
+                     //const lastIndex = Object.keys(this.flights).length;
+                     const lastIndex = this.flights.length;
+
+                     console.log(lastIndex)
+
+
+
+                     this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1;
 
                     axios.post('/api/flights', this.editedItem)
                     .then( response => {
@@ -770,11 +791,10 @@ import StatusChip from '../components/StatusChip.vue'
                 axios.put('/api/flights/depart/' + flightId)
                         .then( response => {
 
-                            console.log(response.data)
-                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                            
 
-                            this.$store.state.flights[index].status = 3
-                            this.$store.state.flights[index].departed_time = response.data.departed_time
+                            this.$store.state.flights[this.activeLoad].status = 3
+                            this.$store.state.flights[this.activeLoad].departed_time = response.data.departed_time
                         })
                         .catch( err => {
                             console.log( err )
@@ -788,10 +808,12 @@ import StatusChip from '../components/StatusChip.vue'
                         .then( response => {
 
                             console.log(response.data)
-                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                            //const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
-                            this.$store.state.flights[index].status = 4
-                            this.$store.state.flights[index].land_time = response.data.land_time
+                            
+
+                            this.$store.state.flights[this.activeLoad].status = 4
+                            this.$store.state.flights[this.activeLoad].land_time = response.data.land_time
                         })
                         .catch( err => {
                             console.log( err )
@@ -807,15 +829,40 @@ import StatusChip from '../components/StatusChip.vue'
                         .then( response => {
 
                             //console.log(response.data)
-                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                            // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
-                            this.$store.state.flights[index].status = 0
+
+                            // console.log(index)
+                            // console.log(this.activeLoad)
+
+                            this.$store.state.flights[this.activeLoad].status = response.status
                         })
                         .catch( err => {
                             console.log( err )
                         })
 
               },
+
+
+              del(flightId) {
+                
+
+                confirm('Are you sure you want to delete this Load? This action can not be undone') && 
+
+                axios.delete('/api/flights/' + flightId)
+                        .then( response => {
+
+                            //console.log(response.data)
+                            // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+
+                            //this.$store.state.flights[this.activeLoad].status = response.status
+                            this.$store.state.flights.splice(this.activeLoad, 1)
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+              }
+
 
 
             
