@@ -15,7 +15,7 @@
 
 
                                     <v-col  cols="12" md="6">
-                                        <v-select
+                                       <!--  <v-select
                                             v-model="editedItem.status"
                                             :items="status"
                                             ref="status"
@@ -28,7 +28,7 @@
                                             outlined
                                             hide-details
                                           ></v-select>
-                                        <hr />
+                                        <hr /> -->
                                           <v-select
                                           v-model="editedItem.plain_id"
                                           :items="plains"
@@ -97,27 +97,28 @@
       <v-dialog color="white" v-model="selectInstructorBox" @keydown.esc="selectInstructorBox = false" persistent max-width="600px">
         <v-card>
 
-          <v-form @submit.prevent="assignInstructor">
+          <v-form @submit.prevent="assignInstructor" v-model="validInstructor">
 
 
                       <v-card-text>
                         <strong>{{jump.code}}</strong>
                         <span> {{jump.fullName }} <small>({{jump.customerW}})</small></span>
                                   
-                                    <v-autocomplete
+                                    <v-select
                                     v-model="jump.selectedInstructor"
                                         :items="filteredInstructors"
                                         item-text="name"
                                         item-value="id"
                                         placeholder="Type instructors name"
                                         hide-no-data
+                                        :rules="instructorRules"
                                     >
-                                     </v-autocomplete>
+                                     </v-select>
                       </v-card-text>
                   <v-card-actions>
                           <v-spacer></v-spacer>
                           <v-btn color="blue darken-1" text @click="closeInstBox">Cancel</v-btn>
-                          <v-btn color="blue darken-1" type="Submit">Save</v-btn>
+                          <v-btn color="blue darken-1" type="Submit" :disabled="!validInstructor">Save</v-btn>
                       </v-card-actions>
 
           </v-form>
@@ -143,7 +144,7 @@
                   
                   :key="`item-${i}`"
                   :value="item.id"
-                  active-class="deep-purple--text text--accent-4"
+                  active-class="cyan lighten-3"
                 >
                   <div>
                     <em>{{item.code}}</em>
@@ -211,24 +212,24 @@
               >
 
               <v-item v-slot:default="{ active, toggle }">
-                <v-card :color="active ? 'deep-purple lighten-4' : ''"
+                <v-card :color="active ? 'cyan lighten-5' : ''"
                   class="pa-2"
                   
                   tile
                    @click="toggle"
                 >
                 
-                      <v-app-bar color="transparent" flat>
+                      <v-app-bar :color="getColor(flight.status)" text-color="white" flat>
                         <v-toolbar-title>
                           LOAD {{flight.number}} 
                           
                         </v-toolbar-title>
                         <v-spacer></v-spacer>
 
-                        <v-btn v-if="flight.status < 3"  small class="ma-2" @click="edit(item)">
+                        <v-btn v-if="flight.status <= 3 && flight.status != 0"  small class="ma-2" @click="cancel(flight.id)">
                         <v-icon left>mdi-airplane-off</v-icon> Cancel
                       </v-btn>
-                      <StatusChip v-if="flight.status != 2" :status="flight.status" />
+                      <StatusChip v-if="flight.status != 2 && flight.status != 3" :status="flight.status" />
                       </v-app-bar>
                     
                     <v-row>
@@ -238,9 +239,9 @@
                         </v-col>
 
                         <v-col cols="6" md="6">
-                          <!-- <time class="booked">{{flight.booked_time ? flight.booked_time : ' --:--' }}</time> -->
-                          <v-btn v-if="flight.status < 3" small color="green" text-color="white"
-                          @click="depart(flight.id)"
+
+                          <v-btn v-if="flight.status < 3 && flight.status != 0 && flight.assigned_jumps !== null && flight.assigned_jumps.length > 0" small color="green" text-color="white"
+                          @click="depart(flight.id)"  
                           >
                             <v-icon>mdi-airplane-takeoff</v-icon> Depart
                           </v-btn>
@@ -250,6 +251,7 @@
                           </v-btn>
                           <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
                         </v-col>
+
                        <v-col @click="dropJump(flight)">
                            <v-chip-group 
                             column :class="{ landed_group : flight.status == 4 }"
@@ -281,27 +283,34 @@
                     </v-col>
                   </v-row>
 
-                  <v-row>
+                 <!--  <v-row>
                     <v-col cols="12"
                 md="12">
-                Total Weight:
-
-                 {{ 
-
-                  flight.assigned_jumps ?
-
-
-                  sum(flight.assigned_jumps,'instructorW') + sum(flight.assigned_jumps,'customerW') + flight.pilotWeight : flight.pilotWeight
-                }}
+                
 
                 </v-col>
-                <!-- <v-col cols="12"
+
+
+                <v-col cols="12"
                 md="6"> Canopies <br />
                   {{flight.canopies}}
-                </v-col> -->
-                  </v-row>
+                </v-col>
+                  </v-row> -->
                 
-                  
+                  <v-card-actions>
+                    
+                      Total Weight:
+                      
+                                       {{ 
+                      
+                      flight.assigned_jumps ?
+                      
+                      
+                      sum(flight.assigned_jumps,'instructorW') + sum(flight.assigned_jumps,'customerW') + flight.pilotWeight : flight.pilotWeight
+                                      }}
+                        <v-spacer></v-spacer>
+                        <v-btn v-if="flight.status == 1 && (flight.assigned_jumps === null || flight.assigned_jumps.length === 0)" small class="red--text"><v-icon>mdi-trash-can</v-icon> Delete</v-btn>
+                  </v-card-actions>
 
                 </v-card>
               </v-item>
@@ -351,8 +360,8 @@ time { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0 }
 }
 .load_info li { width: 50%; /*float: right;*/ }
 
-.depart:before { content: "Departed at: " }
-.land:before { content: "Landed at: " }
+.depart:before { content: "Departed: " }
+.land:before { content: "Landed: " }
 /*.selectedJumps {
     position: fixed;
     width: 19%;
@@ -362,11 +371,11 @@ time { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0 }
 
 .v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;    }
 
-.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jumper first, then click Here to add it to this load"; color: #ccc; text-indent: 1em; }
+.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jumper first, then click Here to add it to this load"; color: #999; text-indent: 1em; }
 
 .deep-purple .v-slide-group__content:empty:before { color: #FFFFFF }
 
-
+.v-toolbar__title { color: #FFFFFF }
 
 
 .float-right { float: right; }
@@ -397,6 +406,7 @@ import StatusChip from '../components/StatusChip.vue'
               selectInstructorBox: false,
               //Form:
                 valid : true,
+                validInstructor : false,
                 editedIndex: -1,
 
                 pilotRules:[
@@ -404,6 +414,9 @@ import StatusChip from '../components/StatusChip.vue'
                       ],
                 plainRules:[
                         v => !!v || 'An Aircraft must be selected',
+                      ],
+                instructorRules:[
+                        v => !!v || 'Please select an Instructor',
                       ],
 
                 
@@ -442,13 +455,15 @@ import StatusChip from '../components/StatusChip.vue'
 
                 snackbar : false,
 
-                status : [
+                assignedJumpers : null,
+
+                // status : [
                 
-                { id : 0, text: "Cancelled DZ/Weather", color : "indigo darken-4" },
-                { id : 2, text: "READY", color : "green"},
-                { id : 3, text: "In Progress", color : "blue lighten-1" },
-                { id : 4, text: "Landed", color : "green lighten-5"},
-                ]               
+                // { id : 0, text: "Cancelled DZ/Weather", color : "indigo darken-4" },
+                // { id : 2, text: "READY", color : "green"},
+                // { id : 3, text: "In Progress", color : "blue lighten-1" },
+                // { id : 4, text: "Landed", color : "green lighten-5"},
+                // ]               
         }
       },
 
@@ -488,6 +503,11 @@ import StatusChip from '../components/StatusChip.vue'
           dialog (val) {
             val || this.close()
             },
+
+
+            // assignedJumpers (val) {
+            //   console.log(val)  
+            // }
 
          
         },
@@ -551,6 +571,27 @@ import StatusChip from '../components/StatusChip.vue'
           //   return this.status[index]
 
           // },
+
+
+          getColor(status) {
+
+            if (status < 1 )
+
+            return "red darken-2"
+
+          if ( status <= 2 )
+
+            return "yellow darken-2"
+
+            if ( status == 3 )
+
+            return "green darken-2"
+
+          if ( status == 4 )
+
+            return "blue"
+
+          },
 
           sum (items, prop){
 
@@ -756,7 +797,27 @@ import StatusChip from '../components/StatusChip.vue'
                             console.log( err )
                         })
 
-              }
+              },
+
+              cancel(flightId) {
+
+                confirm('Are you sure you want to cancel this Load?') && 
+
+                axios.put('/api/flights/cancel/' + flightId)
+                        .then( response => {
+
+                            //console.log(response.data)
+                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+
+                            this.$store.state.flights[index].status = 0
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+              },
+
+
             
         }
     }

@@ -2191,14 +2191,24 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['status'],
   data: function data() {
     return {
       options: [{
+        id: -1,
+        text: "Taken off and Canceled",
+        color: "red darken-3"
+      }, {
         id: 0,
         text: "Cancelled DZ/Weather",
-        color: "indigo darken-4"
+        color: "red darken-3"
       }, {
         id: 2,
         text: "READY",
@@ -2206,11 +2216,11 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         id: 3,
         text: "In Progress",
-        color: "blue lighten-1"
+        color: "green lighten-5"
       }, {
         id: 4,
         text: "Landed",
-        color: "green lighten-5"
+        color: "blue lighten-1"
       }]
     };
   },
@@ -3533,6 +3543,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -4330,6 +4341,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4344,12 +4364,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       selectInstructorBox: false,
       //Form:
       valid: true,
+      validInstructor: false,
       editedIndex: -1,
       pilotRules: [function (v) {
         return !!v || 'A Pilot must be selected';
       }],
       plainRules: [function (v) {
         return !!v || 'An Aircraft must be selected';
+      }],
+      instructorRules: [function (v) {
+        return !!v || 'Please select an Instructor';
       }]
     }, _defineProperty(_ref, "editedIndex", -1), _defineProperty(_ref, "editedItem", {
       number: 0,
@@ -4372,23 +4396,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       instructorW: '',
       selectedInstructor: null,
       flightId: null
-    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "status", [{
-      id: 0,
-      text: "Cancelled DZ/Weather",
-      color: "indigo darken-4"
-    }, {
-      id: 2,
-      text: "READY",
-      color: "green"
-    }, {
-      id: 3,
-      text: "In Progress",
-      color: "blue lighten-1"
-    }, {
-      id: 4,
-      text: "Landed",
-      color: "green lighten-5"
-    }]), _ref;
+    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "assignedJumpers", null), _ref;
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
@@ -4410,7 +4418,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   watch: {
     dialog: function dialog(val) {
       val || this.close();
-    }
+    } // assignedJumpers (val) {
+    //   console.log(val)  
+    // }
+
   },
   methods: {
     dropJump: function dropJump(flight) {
@@ -4443,6 +4454,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     //   const index = this.status.map(function (s) { return s.id; }).indexOf(val);
     //   return this.status[index]
     // },
+    getColor: function getColor(status) {
+      if (status < 1) return "red darken-2";
+      if (status <= 2) return "yellow darken-2";
+      if (status == 3) return "green darken-2";
+      if (status == 4) return "blue";
+    },
     sum: function sum(items, prop) {
       return items.reduce(function (a, b) {
         return a + b[prop];
@@ -4582,6 +4599,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this10.$store.state.flights[index].status = 4;
         _this10.$store.state.flights[index].land_time = response.data.land_time;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    cancel: function cancel(flightId) {
+      var _this11 = this;
+
+      confirm('Are you sure you want to cancel this Load?') && axios.put('/api/flights/cancel/' + flightId).then(function (response) {
+        //console.log(response.data)
+        var index = _this11.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId);
+
+        _this11.$store.state.flights[index].status = 0;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -6224,7 +6255,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed at: \"\n}\n.land:before { content: \"Landed at: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #ccc; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n\n", ""]);
 
 // exports
 
@@ -25435,7 +25466,7 @@ var render = function() {
         1
       ),
       _vm._v(" "),
-      _c("v-footer", { attrs: { color: "indigo", app: "" } }, [
+      _c("v-footer", { attrs: { color: "blue-grey lighten-2", app: "" } }, [
         _c("span", { staticClass: "white--text" }, [_vm._v("© 2020")])
       ])
     ],
@@ -25571,7 +25602,7 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-app-bar",
-        { attrs: { app: "", color: "indigo", dark: "" } },
+        { attrs: { app: "", color: "blue-grey lighten-2", dark: "" } },
         [
           _c("v-app-bar-nav-icon", {
             on: {
@@ -25834,32 +25865,26 @@ var render = function() {
   return _c(
     "div",
     [
-      _vm.status == 0
+      _vm.status <= 0
         ? _c(
             "v-chip",
             {
               attrs: {
                 label: "",
-                color: "gray lighten-1",
-                "text-color": "#CCCCCC"
+                color: "red darken-3",
+                "text-color": "#FFFFFF"
               }
             },
             [_vm._v("\n\t    Cancelled Weather\n\t    ")]
           )
         : _vm._e(),
       _vm._v(" "),
-      _vm.status == 2
+      _vm.status == 3
         ? _c(
             "v-chip",
             { attrs: { label: "", color: "green", "text-color": "#FFFFFF" } },
-            [_vm._v("\n\t    READY\n\t    ")]
+            [_vm._v("\n\t    In Progress\n\t    ")]
           )
-        : _vm._e(),
-      _vm._v(" "),
-      _vm.status == 3
-        ? _c("v-chip", { attrs: { label: "", color: "blue lighten-1" } }, [
-            _vm._v("\n\t    In Progress\n\t    ")
-          ])
         : _vm._e(),
       _vm._v(" "),
       _vm.status == 4
@@ -25868,11 +25893,11 @@ var render = function() {
             {
               attrs: {
                 label: "",
-                color: "green lighten-5",
-                "text-color": "light-green darken-4"
+                color: "blue lighten-1",
+                "text-color": "darken-4"
               }
             },
-            [_vm._v("\n\t    Landed\n\t    ")]
+            [_vm._v("\n        Landed\n        ")]
           )
         : _vm._e()
     ],
@@ -28012,7 +28037,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "6", md: "6" } },
+            { attrs: { cols: "12", sm: "6", md: "6" } },
             [_c("WithAddons", { on: { "edit-checkedIn": _vm.checkIn } })],
             1
           )
@@ -28374,33 +28399,6 @@ var render = function() {
                                     { attrs: { cols: "12", md: "6" } },
                                     [
                                       _c("v-select", {
-                                        ref: "status",
-                                        attrs: {
-                                          items: _vm.status,
-                                          label: "Status",
-                                          "item-text": "text",
-                                          "item-value": "id",
-                                          value: _vm.editedItem.status,
-                                          "persistent-hint": "",
-                                          outlined: "",
-                                          "hide-details": ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.status,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "status",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.status"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("hr"),
-                                      _vm._v(" "),
-                                      _c("v-select", {
                                         ref: "plain",
                                         attrs: {
                                           items: _vm.plains,
@@ -28565,6 +28563,13 @@ var render = function() {
                           $event.preventDefault()
                           return _vm.assignInstructor($event)
                         }
+                      },
+                      model: {
+                        value: _vm.validInstructor,
+                        callback: function($$v) {
+                          _vm.validInstructor = $$v
+                        },
+                        expression: "validInstructor"
                       }
                     },
                     [
@@ -28580,13 +28585,14 @@ var render = function() {
                             ])
                           ]),
                           _vm._v(" "),
-                          _c("v-autocomplete", {
+                          _c("v-select", {
                             attrs: {
                               items: _vm.filteredInstructors,
                               "item-text": "name",
                               "item-value": "id",
                               placeholder: "Type instructors name",
-                              "hide-no-data": ""
+                              "hide-no-data": "",
+                              rules: _vm.instructorRules
                             },
                             model: {
                               value: _vm.jump.selectedInstructor,
@@ -28617,7 +28623,11 @@ var render = function() {
                           _c(
                             "v-btn",
                             {
-                              attrs: { color: "blue darken-1", type: "Submit" }
+                              attrs: {
+                                color: "blue darken-1",
+                                type: "Submit",
+                                disabled: !_vm.validInstructor
+                              }
                             },
                             [_vm._v("Save")]
                           )
@@ -28665,8 +28675,7 @@ var render = function() {
                               key: "item-" + i,
                               attrs: {
                                 value: item.id,
-                                "active-class":
-                                  "deep-purple--text text--accent-4"
+                                "active-class": "cyan lighten-3"
                               }
                             },
                             [
@@ -28834,7 +28843,7 @@ var render = function() {
                                               staticClass: "pa-2",
                                               attrs: {
                                                 color: active
-                                                  ? "deep-purple lighten-4"
+                                                  ? "cyan lighten-5"
                                                   : "",
                                                 tile: ""
                                               },
@@ -28845,7 +28854,10 @@ var render = function() {
                                                 "v-app-bar",
                                                 {
                                                   attrs: {
-                                                    color: "transparent",
+                                                    color: _vm.getColor(
+                                                      flight.status
+                                                    ),
+                                                    "text-color": "white",
                                                     flat: ""
                                                   }
                                                 },
@@ -28860,7 +28872,8 @@ var render = function() {
                                                   _vm._v(" "),
                                                   _c("v-spacer"),
                                                   _vm._v(" "),
-                                                  flight.status < 3
+                                                  flight.status <= 3 &&
+                                                  flight.status != 0
                                                     ? _c(
                                                         "v-btn",
                                                         {
@@ -28870,8 +28883,8 @@ var render = function() {
                                                             click: function(
                                                               $event
                                                             ) {
-                                                              return _vm.edit(
-                                                                _vm.item
+                                                              return _vm.cancel(
+                                                                flight.id
                                                               )
                                                             }
                                                           }
@@ -28898,7 +28911,8 @@ var render = function() {
                                                       )
                                                     : _vm._e(),
                                                   _vm._v(" "),
-                                                  flight.status != 2
+                                                  flight.status != 2 &&
+                                                  flight.status != 3
                                                     ? _c("StatusChip", {
                                                         attrs: {
                                                           status: flight.status
@@ -28969,7 +28983,12 @@ var render = function() {
                                                       }
                                                     },
                                                     [
-                                                      flight.status < 3
+                                                      flight.status < 3 &&
+                                                      flight.status != 0 &&
+                                                      flight.assigned_jumps !==
+                                                        null &&
+                                                      flight.assigned_jumps
+                                                        .length > 0
                                                         ? _c(
                                                             "v-btn",
                                                             {
@@ -29292,36 +29311,50 @@ var render = function() {
                                               ),
                                               _vm._v(" "),
                                               _c(
-                                                "v-row",
+                                                "v-card-actions",
                                                 [
-                                                  _c(
-                                                    "v-col",
-                                                    {
-                                                      attrs: {
-                                                        cols: "12",
-                                                        md: "12"
-                                                      }
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n              Total Weight:\n\n               " +
-                                                          _vm._s(
-                                                            flight.assigned_jumps
-                                                              ? _vm.sum(
-                                                                  flight.assigned_jumps,
-                                                                  "instructorW"
-                                                                ) +
-                                                                  _vm.sum(
-                                                                    flight.assigned_jumps,
-                                                                    "customerW"
-                                                                  ) +
-                                                                  flight.pilotWeight
-                                                              : flight.pilotWeight
-                                                          ) +
-                                                          "\n\n              "
+                                                  _vm._v(
+                                                    "\n                  \n                    Total Weight:\n                    \n                                     " +
+                                                      _vm._s(
+                                                        flight.assigned_jumps
+                                                          ? _vm.sum(
+                                                              flight.assigned_jumps,
+                                                              "instructorW"
+                                                            ) +
+                                                              _vm.sum(
+                                                                flight.assigned_jumps,
+                                                                "customerW"
+                                                              ) +
+                                                              flight.pilotWeight
+                                                          : flight.pilotWeight
+                                                      ) +
+                                                      "\n                      "
+                                                  ),
+                                                  _c("v-spacer"),
+                                                  _vm._v(" "),
+                                                  flight.status == 1 &&
+                                                  (flight.assigned_jumps ===
+                                                    null ||
+                                                    flight.assigned_jumps
+                                                      .length === 0)
+                                                    ? _c(
+                                                        "v-btn",
+                                                        {
+                                                          staticClass:
+                                                            "red--text",
+                                                          attrs: { small: "" }
+                                                        },
+                                                        [
+                                                          _c("v-icon", [
+                                                            _vm._v(
+                                                              "mdi-trash-can"
+                                                            )
+                                                          ]),
+                                                          _vm._v(" Delete")
+                                                        ],
+                                                        1
                                                       )
-                                                    ]
-                                                  )
+                                                    : _vm._e()
                                                 ],
                                                 1
                                               )
@@ -91326,7 +91359,8 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuetify__WEBPACK_IMPORTED_MODULE_
 
 var app = new vue__WEBPACK_IMPORTED_MODULE_0___default.a({
   el: '#app',
-  vuetify: new vuetify__WEBPACK_IMPORTED_MODULE_3___default.a(),
+  vuetify: new vuetify__WEBPACK_IMPORTED_MODULE_3___default.a({//theme: {dark : true }
+  }),
   components: {
     App: _components_App__WEBPACK_IMPORTED_MODULE_4__["default"]
   },

@@ -12,7 +12,7 @@
             </v-container>
         </v-main>
 
-        <v-footer color="indigo" app>
+        <v-footer color="blue-grey lighten-2" app>
             <span class="white--text">&copy; 2020</span>
         </v-footer>
     </v-app>

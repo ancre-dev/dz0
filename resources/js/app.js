@@ -13,7 +13,10 @@ import App from './components/App'
 
 const app = new Vue({
     el: '#app',
-    vuetify: new Vuetify,
+    vuetify: new Vuetify ({
+      //theme: {dark : true }
+
+    }),
     components: {
         App
     },

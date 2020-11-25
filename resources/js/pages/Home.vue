@@ -376,7 +376,8 @@
       </v-col>
 
       <v-col
-        cols="6"
+        cols="12"
+        sm="6"
         md="6"
       >
         <WithAddons @edit-checkedIn="checkIn" />

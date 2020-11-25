@@ -17,7 +17,7 @@ class FlightController extends Controller
      */
     public function index()
     {
-        date_default_timezone_set('America/Phoenix');
+        //date_default_timezone_set('America/Phoenix');
 
         $flights = DB::table('flights')
         ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, pilot_id, plain_id, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
@@ -30,7 +30,8 @@ class FlightController extends Controller
         collect($flights)->map(function ($c) {
 
             if ($c->assigned_jumps ) {
-                    $c->assigned_jumps = json_decode($c->assigned_jumps, true);
+                //var_dump();
+                    $c->assigned_jumps = $c->assigned_jumps ? json_decode($c->assigned_jumps, true) : array();
             }   
                 
         });
@@ -104,6 +105,20 @@ class FlightController extends Controller
             'status' => 4
 ]);
 
+        return $flight;
+    }
+
+
+    public function cancel(Request $request, $id)
+    {
+
+         $d = date('H:i:s');
+
+        $flight = Flight::find($id);
+        $flight->update([
+            'status' => 0
+        ]);
+    
         return $flight;
     }
 

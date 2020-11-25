@@ -45,7 +45,7 @@
                     </div>
                   </template>
                 </v-navigation-drawer>
-                <v-app-bar app color="indigo" dark>
+                <v-app-bar app color="blue-grey lighten-2" dark>
                     <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
                     <v-toolbar-title>Paragon DropZone</v-toolbar-title>
                 </v-app-bar>

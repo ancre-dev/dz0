@@ -25,7 +25,7 @@ class JumpController extends Controller
     public function index($filter, Request $request)
     {
 
-        date_default_timezone_set('America/Phoenix');
+        //date_default_timezone_set('America/Phoenix');
 
 
 
