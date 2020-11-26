@@ -4410,6 +4410,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
  //import LandedLoads from '../components/LandedLoads.vue'
 
@@ -4716,6 +4734,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log(err);
       });
     },
+    hide: function hide(flight) {
+      flight.expand = false;
+      this.landedloads.push(flight);
+    },
     maximize: function maximize(flightId) {
       var allIndex = this.flights.map(function (f) {
         return f.id;
@@ -4723,6 +4745,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var minifiedIndex = this.landedloads.map(function (f) {
         return f.id;
       }).indexOf(flightId);
+      this.activeLoad = allIndex;
       this.flights[allIndex].expand = true;
       this.landedloads.splice(minifiedIndex, 1);
       console.log(this.landedloads.length);
@@ -6366,7 +6389,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  /*transform: translateX(0);\n  transition: transform ease-in 0.5s;*/\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n  /*transform: translateX(100%);*/\n}\n\n\n", ""]);
 
 // exports
 
@@ -28518,13 +28541,28 @@ var render = function() {
                   [
                     _c(
                       "v-list-item-avatar",
-                      [_c("v-avatar", { attrs: { size: "32px", tile: "" } })],
+                      [
+                        _c(
+                          "v-avatar",
+                          {
+                            attrs: {
+                              color: _vm.getColor(f.status),
+                              size: "32px",
+                              tile: ""
+                            }
+                          },
+                          [_c("v-icon", [_vm._v("mdi-window-maximize")])],
+                          1
+                        )
+                      ],
                       1
                     ),
                     _vm._v(" "),
                     _c("v-list-item-title", [
                       _vm._v("LOAD " + _vm._s(f.number))
-                    ])
+                    ]),
+                    _vm._v(" "),
+                    _c("StatusChip", { attrs: { status: f.status } })
                   ],
                   1
                 )
@@ -29024,7 +29062,10 @@ var render = function() {
                             "v-col",
                             {
                               key: "flight-" + f,
-                              class: { hidden: !flight.expand },
+                              class: {
+                                hidden: !flight.expand,
+                                minified: "minified"
+                              },
                               attrs: {
                                 value: flight.id,
                                 cols: "12",
@@ -29067,13 +29108,48 @@ var render = function() {
                                                   }
                                                 },
                                                 [
-                                                  _c("v-toolbar-title", [
-                                                    _vm._v(
-                                                      "\n                          LOAD " +
-                                                        _vm._s(flight.number) +
-                                                        " \n                          \n                        "
-                                                    )
-                                                  ]),
+                                                  _c(
+                                                    "v-toolbar-title",
+                                                    [
+                                                      flight.status == 4
+                                                        ? _c(
+                                                            "v-btn",
+                                                            {
+                                                              staticClass:
+                                                                "white--text",
+                                                              attrs: {
+                                                                icon: ""
+                                                              },
+                                                              on: {
+                                                                click: function(
+                                                                  $event
+                                                                ) {
+                                                                  return _vm.hide(
+                                                                    flight
+                                                                  )
+                                                                }
+                                                              }
+                                                            },
+                                                            [
+                                                              _c("v-icon", [
+                                                                _vm._v(
+                                                                  "mdi-window-minimize"
+                                                                )
+                                                              ])
+                                                            ],
+                                                            1
+                                                          )
+                                                        : _vm._e(),
+                                                      _vm._v(
+                                                        "\n                          LOAD " +
+                                                          _vm._s(
+                                                            flight.number
+                                                          ) +
+                                                          " \n                        "
+                                                      )
+                                                    ],
+                                                    1
+                                                  ),
                                                   _vm._v(" "),
                                                   _c("v-spacer"),
                                                   _vm._v(" "),

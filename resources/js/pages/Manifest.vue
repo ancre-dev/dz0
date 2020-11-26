@@ -31,14 +31,15 @@
               @click="maximize(f.id)"
             >
               <v-list-item-avatar>
-                <v-avatar 
+                <v-avatar  :color="getColor(f.status)"
                   size="32px"
                   tile
                 >
-                  
+                  <v-icon>mdi-window-maximize</v-icon>
                 </v-avatar>
               </v-list-item-avatar>
               <v-list-item-title>LOAD {{ f.number }}</v-list-item-title>
+              <StatusChip  :status="f.status" />
             </v-list-item>
           </v-list>
         </v-bottom-sheet>
@@ -247,7 +248,7 @@
                 cols="12"
                 md="4"
                 sm="6"
-              :class="{ hidden : !flight.expand }"
+              :class="{ hidden : !flight.expand, minified :'minified' } "
               >
 
               <v-item v-slot:default="{ active, toggle }">
@@ -259,9 +260,10 @@
                   >
                   
                         <v-app-bar :color="getColor(flight.status)" class="load-title" flat>
+                          
                           <v-toolbar-title>
+                            <v-btn class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
                             LOAD {{flight.number}} 
-                            
                           </v-toolbar-title>
                           <v-spacer></v-spacer>
                   
@@ -357,7 +359,7 @@
               </v-item>
           
               </v-col>
-              </v-expand-transition-group>
+              
         </v-row>    
           
           </v-item-group>
@@ -444,6 +446,22 @@ h4 { text-align: right; }
 .selectedJumps.fixed-bar {
   top: 12em;
 }
+.v-item-group .col-12.minified.hidden {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  /*transform: translateX(0);
+  transition: transform ease-in 0.5s;*/
+  transition: opacity 600ms, visibility 600ms;
+}
+
+.v-item-group .col-12.minified {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  /*transform: translateX(100%);*/
+}
+
 
 </style>
 <script>
@@ -933,12 +951,19 @@ import StatusChip from '../components/StatusChip.vue'
                         })
               },
 
+              hide(flight) {
+
+                flight.expand = false                
+                this.landedloads.push(flight)
+
+              },
+
               maximize(flightId) {
 
                 const allIndex = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
                 const minifiedIndex = this.landedloads.map(function (f) { return f.id; }).indexOf(flightId)
 
-
+                this.activeLoad = allIndex
                 this.flights[allIndex].expand = true
                                 this.landedloads.splice(minifiedIndex, 1)
 
