@@ -5,18 +5,18 @@
 
 <v-row>
   <v-col>
-    <v-app-bar
-          color="white"
-          elevate-on-scroll
+    <v-toolbar
+     
+          flat
         >
-    
+
           <v-toolbar-title tag="h1">Today</v-toolbar-title>
     
           <v-spacer></v-spacer>
     
-          <v-btn color="primary" dark @click.stop="dialog = true">Add Jump</v-btn>
+          <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
           <Search @edit-checkedIn="checkIn"/>
-        </v-app-bar>
+        </v-toolbar>
   </v-col>
 </v-row>
 
@@ -582,6 +582,8 @@ import WithAddons from '../components/WithAddons.vue'
 
                 else if ( w > 230 ) 
 
+                  
+
                   return this.$store.state.owc.wc2;
 
                  else 
@@ -720,12 +722,11 @@ import WithAddons from '../components/WithAddons.vue'
                     this.editedItem.overweight = this.overweight;
                     this.editedItem.price = this.price;
 
+//console.log(this.editedItem); return
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                   
-                            //Object.assign(this.jumps[this.editedIndex], this.editedItem)
-                        //this.customers.push(this.editedItem)
-
+                       console.log(response.data)
                         this.editedItem.status = 2 //checkin
 
                         this.saved = true;

@@ -40,7 +40,7 @@
             
             
                       <v-btn block to="/dashboard">
-                        <v-icon>mdi-view-dashboard</v-icon> &nbsp;     Settings
+                        <v-icon>mdi-cog-outline</v-icon> &nbsp;     Settings
                       </v-btn>
                     </div>
                   </template>
@@ -54,7 +54,7 @@
 <script>
   export default {
     data: () => ({
-      drawer: null,
+      drawer: false,
     })
   }
 </script>

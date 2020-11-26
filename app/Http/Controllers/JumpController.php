@@ -474,7 +474,7 @@ GROUP BY jumps.id
 
         $query = 'SELECT WEEK(startTime) AS week, COUNT(j.instructor_id) as jumps,
         SUM( IF(j.overweight = 35,1, 0) ) as wc1,
-        SUM( IF(j.overweight = 60,1, 0) ) as wc2
+        SUM( IF(j.overweight = 50,1, 0) ) as wc2
         from jumps j
         left join instructors i ON i.id = j.instructor_id
         WHERE YEAR(startTime) = '.$year.' and j.status = 3 AND j.instructor_id = '.$filter->id.'

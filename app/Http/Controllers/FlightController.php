@@ -117,7 +117,6 @@ class FlightController extends Controller
         $flight = Flight::find($id);
 
         $canceled = $flight->status == 3 ? -1 : 0; //Cancelled and taken off
-        $canceled = 1;
 
 
         $flight->update([

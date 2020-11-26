@@ -1,10 +1,54 @@
 <template>
   <v-container class="">
+        <v-toolbar 
+          color="white"
+          flat class="fixed-bar"
+
+        >
+    
+          
+     <v-badge
+          color="blue"
+          :content="landedloads.length"
+          :value="landedloads.length"
+        >
+        <v-btn @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon> Minified Loads</v-btn>
+        </v-badge>
+          <v-spacer></v-spacer>
+    
+          <v-btn @click="dialog = true" color="primary" dark><v-icon>mdi-plus</v-icon> Add Load</v-btn>
+          
+          
+    
+        </v-toolbar>
+       <v-bottom-sheet v-model="landedLoadsSheet">
+  
+          <v-list>
+            <v-subheader>Click on a Load to view</v-subheader>
+            <v-list-item 
+              v-for="f in landedloads"
+              :key="f.number"
+              @click="maximize(f.id)"
+            >
+              <v-list-item-avatar>
+                <v-avatar 
+                  size="32px"
+                  tile
+                >
+                  
+                </v-avatar>
+              </v-list-item-avatar>
+              <v-list-item-title>LOAD {{ f.number }}</v-list-item-title>
+            </v-list-item>
+          </v-list>
+        </v-bottom-sheet>
+  
+
     <v-row>      
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-                  <template v-slot:activator="{ on }">
+                  <!-- <template v-slot:activator="{ on }">
                       <v-btn class="float-right" color="primary" dark v-on="on">Add Load</v-btn>
-                  </template>
+                  </template> -->
                   <v-card color="lighten-1">
                       
                               
@@ -67,13 +111,6 @@
                                                 :rules="pilotRules"
                                         ></v-select>
 
-                                        <!-- <v-text-field dense label="Booked" v-model="editedItem.booked_time"  type="time" required></v-text-field> -->
-                                        <!-- <v-text-field dense label="Depart" v-model="editedItem.departed_time"  type="time" required></v-text-field>
-                                        <v-text-field dense label="Land" v-model="editedItem.land_time"  type="time" required></v-text-field> -->
-
-                                        <!-- <v-text-field dense label="Canopies" v-model="editedItem.canopies"  type="number" required></v-text-field> -->
-
-                                        
                                       </v-col>
 
 
@@ -132,7 +169,7 @@
 
 
         <v-card
-          class="pa-2 selectedJumps"
+          class="pa-2 selectedJumps fixed-bar"
           outlined
           tile
         >
@@ -205,117 +242,122 @@
                 <v-col v-for="(flight, f) in flights"
                 :key="`flight-${f}`"
                   :value="flight.id"
-                  active-class="deep-purple--text text--accent-4"
+                  
                 
-                cols="6"
+                cols="12"
                 md="4"
+                sm="6"
+              :class="{ hidden : !flight.expand }"
               >
 
               <v-item v-slot:default="{ active, toggle }">
-                <v-card :color="active ? 'cyan lighten-5' : ''"
-                  class="pa-2"
+                
+                  <v-card :color="active ? 'cyan lighten-5' : ''"
+                    class="pa-2"
+                    tile
+                     @click="toggle"
+                  >
                   
-                  tile
-                   @click="toggle"
-                >
-                
-                      <v-app-bar :color="getColor(flight.status)" text-color="white" flat>
-                        <v-toolbar-title>
-                          LOAD {{flight.number}} 
-                          
-                        </v-toolbar-title>
-                        <v-spacer></v-spacer>
-
-                        <v-btn v-if="flight.status <= 3 && flight.status > 0"  small class="ma-2" @click="cancel(flight.id)">
-                        <v-icon left>mdi-airplane-off</v-icon> Cancel
-                      </v-btn>
-                      <StatusChip v-if="flight.status != 2 && flight.status != 3" :status="flight.status" />
-                      </v-app-bar>
-                    
-                    <v-row>
-                        <v-col cols="12" md="6" class="load_info">
-                          <span class="aircraft">{{flight.aircraft}}</span>
-                          <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
-                        </v-col>
-
-                        <v-col cols="6" md="6">
-
-                          <v-btn v-if="flight.status < 3 && flight.status != 0 && flight.assigned_jumps !== null && flight.assigned_jumps.length > 0" small color="green" text-color="white"
-                          @click="depart(flight.id)"  
-                          >
-                            <v-icon>mdi-airplane-takeoff</v-icon> Depart
-                          </v-btn>
-                          <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
-                          <v-btn @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
-                            <v-icon>mdi-airplane-landing</v-icon> Land
-                          </v-btn>
-                          <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
-                        </v-col>
-
-                       <v-col @click="dropJump(flight)">
-                           <v-chip-group 
-                            column :class="{ landed_group : flight.status == 4 }"
-                            active-class="primary--text"
+                        <v-app-bar :color="getColor(flight.status)" class="load-title" flat>
+                          <v-toolbar-title>
+                            LOAD {{flight.number}} 
                             
-                                                   >
-                            <v-chip close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
-
-                            @click:close="remove_jump(flight.id, assigned_jump.jumpId, f)"
+                          </v-toolbar-title>
+                          <v-spacer></v-spacer>
+                  
+                          <v-btn v-if="flight.status <= 3 && flight.status > 0"  small class="ma-2" @click="cancel(flight.id)">
+                          <v-icon left>mdi-airplane-off</v-icon> Cancel
+                        </v-btn>
+                        <StatusChip v-if="flight.status != 2 && flight.status != 3" :status="flight.status" />
+                        </v-app-bar>
+                      
+                      <v-row>
+                          <v-col cols="12" md="6" class="load_info">
+                            <span class="aircraft">{{flight.aircraft}}</span>
+                            <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
+                          </v-col>
+                  
+                          <v-col cols="6" md="6">
+                  
+                            <v-btn v-if="flight.status < 3 && flight.status > 0 && flight.assigned_jumps !== null && flight.assigned_jumps.length > 0" small color="green" text-color="white"
+                            @click="depart(flight.id)"  
                             >
-                              <span>  <strong>{{assigned_jump.code}}</strong>
-                                {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
-                                <v-btn v-if="flight.status == 4" icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-basket-plus</v-icon></v-btn>
-                                  {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
+                              <v-icon>mdi-airplane-takeoff</v-icon> Depart
+                            </v-btn>
+                            <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
+                            <v-btn @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
+                              <v-icon>mdi-airplane-landing</v-icon> Land
+                            </v-btn>
+                            <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
+                          </v-col>
+                  
+                         <v-col @click="dropJump(flight)">
+                             <v-chip-group 
+                              column :class="{ landed_group : flight.status == 4 }"
+                              active-class="primary--text"
                               
-                              </span>
-                           
-                            </v-chip>
-                            </v-chip-group>
-                         </v-col>
+                                                     >
+                              <v-chip close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
+                  
+                              @click:close="remove_jump(flight.id, assigned_jump.jumpId, f)"
+                              >
+                                <span>  <strong>{{assigned_jump.code}}</strong>
+                                  {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
+                                  <v-btn v-if="flight.status == 4" icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-basket-plus</v-icon></v-btn>
+                                    {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
+                                
+                                </span>
+                             
+                              </v-chip>
+                              </v-chip-group>
+                           </v-col>
+                      </v-row>
+                  
+                    <v-row>
+                      <v-col>
+                  
+                        <p><strong>Notes:</strong> {{flight.notes}} <v-btn icon depressed small @click="edit(flight)">
+                              <v-icon center>mdi-pencil</v-icon> 
+                            </v-btn ></p>
+                      </v-col>
                     </v-row>
-
-                  <v-row>
-                    <v-col>
-
-                      <p><strong>Notes:</strong> {{flight.notes}} <v-btn icon depressed small @click="edit(flight)">
-                            <v-icon center>mdi-pencil</v-icon> 
-                          </v-btn ></p>
-                    </v-col>
-                  </v-row>
-
-                 <!--  <v-row>
-                    <v-col cols="12"
-                md="12">
+                  
+                   <!--  <v-row>
+                      <v-col cols="12"
+                  md="12">
+                  
+                  
+                  </v-col>
+                  
+                  
+                  <v-col cols="12"
+                  md="6"> Canopies <br />
+                    {{flight.canopies}}
+                  </v-col>
+                    </v-row> -->
+                  
+                    <v-card-actions>
+                      
+                        Total Weight:
+                        
+                                         {{ 
+                        
+                        flight.assigned_jumps ?
+                        
+                        
+                        sum(flight.assigned_jumps,'instructorW') + sum(flight.assigned_jumps,'customerW') + flight.pilotWeight : flight.pilotWeight
+                                        }}
+                          <v-spacer></v-spacer>
+                          <v-btn v-if="flight.status == 1 && (flight.assigned_jumps === null || flight.assigned_jumps.length === 0)" small class="red--text"
+                          @click="del(flight.id)"><v-icon>mdi-delete-forever</v-icon> Delete</v-btn>
+                    </v-card-actions>
+                  
+                  </v-card>
                 
-
-                </v-col>
-
-
-                <v-col cols="12"
-                md="6"> Canopies <br />
-                  {{flight.canopies}}
-                </v-col>
-                  </v-row> -->
-                
-                  <v-card-actions>
-                    
-                      Total Weight:
-                      
-                                       {{ 
-                      
-                      flight.assigned_jumps ?
-                      
-                      
-                      sum(flight.assigned_jumps,'instructorW') + sum(flight.assigned_jumps,'customerW') + flight.pilotWeight : flight.pilotWeight
-                                      }}
-                        <v-spacer></v-spacer>
-                        <v-btn v-if="flight.status == 1 && (flight.assigned_jumps === null || flight.assigned_jumps.length === 0)" small class="red--text"
-                        @click="del(flight.id)"><v-icon>mdi-trash-can</v-icon> Delete</v-btn>
-                  </v-card-actions>
-
-                </v-card>
               </v-item>
+          
               </v-col>
+              </v-expand-transition-group>
         </v-row>    
           
           </v-item-group>
@@ -376,7 +418,8 @@ time { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0 }
 
 .deep-purple .v-slide-group__content:empty:before { color: #FFFFFF }
 
-.v-toolbar__title { color: #FFFFFF }
+
+.load-title .v-toolbar__title { color: #FFFFFF }
 
 
 .float-right { float: right; }
@@ -391,13 +434,26 @@ h4 { text-align: right; }
 
 .landed_group button.v-chip__close { display: none; }
 
+.fixed-bar {
+  position: sticky;
+  position: -webkit-sticky; /* for Safari */
+  top: 6em;
+  z-index: 2;
+}
+
+.selectedJumps.fixed-bar {
+  top: 12em;
+}
+
 </style>
 <script>
 import { mapState } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'
+//import LandedLoads from '../components/LandedLoads.vue'
 
   export default {
     components: { 
+     // LandedLoads,
       StatusChip
     },
         data() {
@@ -434,7 +490,8 @@ import StatusChip from '../components/StatusChip.vue'
                   total_weight : 0,
                   //canopies : 0,
                   notes : '',
-                  assigned_jumps : []
+                  assigned_jumps : [],
+                  expand : true
                   
                 },
 
@@ -457,15 +514,7 @@ import StatusChip from '../components/StatusChip.vue'
                 snackbar : false,
                 snackbartext : '',
 
-                //assignedJumpers : null,
-
-                // status : [
-                
-                // { id : 0, text: "Cancelled DZ/Weather", color : "indigo darken-4" },
-                // { id : 2, text: "READY", color : "green"},
-                // { id : 3, text: "In Progress", color : "blue lighten-1" },
-                // { id : 4, text: "Landed", color : "green lighten-5"},
-                // ]               
+                landedLoadsSheet: false,
         }
       },
 
@@ -482,9 +531,36 @@ import StatusChip from '../components/StatusChip.vue'
             ...mapState(['checkedin']),
             ...mapState(['pilots']),
             ...mapState(['plains']),
-            ...mapState(['flights']),
+            //...mapState(['flights']),
             ...mapState(['instructors']),
 
+            flights() {
+              this.$store.state.flights.forEach(function (f) {
+
+                if (f.status != 4)
+
+                  f.expand = true
+                // else 
+                //   f.expand = false
+
+                })
+
+              return this.$store.state.flights
+
+            },
+
+
+            landedloads () {
+              
+
+               return this.flights.filter(function(f) {
+                  return f.status == 4;
+              }) 
+
+
+            },
+
+            
 
             filteredInstructors() {
               return this.instructors.filter((el) => { 
@@ -532,7 +608,7 @@ import StatusChip from '../components/StatusChip.vue'
             }
              
 
-            if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null ) {
+            if ( typeof this.selectedJumps !== undefined && this.selectedJumps !== null ) {
               //console.log("this.selectedJumps", this.selectedJumps)
 
 
@@ -540,7 +616,7 @@ import StatusChip from '../components/StatusChip.vue'
               var assignedJumps =  flight.assigned_jumps !== null ? flight.assigned_jumps : []
 
 
-            if (this.jump !== 'undefined') {
+            if (this.jump !== undefined) {
 
                 if ( this.jump.instructorName === null ) {
 
@@ -727,10 +803,6 @@ import StatusChip from '../components/StatusChip.vue'
                      //const lastIndex = Object.keys(this.flights).length;
                      const lastIndex = this.flights.length;
 
-                     console.log(lastIndex)
-
-
-
                      this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1;
 
                     axios.post('/api/flights', this.editedItem)
@@ -790,11 +862,9 @@ import StatusChip from '../components/StatusChip.vue'
 
                 axios.put('/api/flights/depart/' + flightId)
                         .then( response => {
-
-                            
-
-                            this.$store.state.flights[this.activeLoad].status = 3
-                            this.$store.state.flights[this.activeLoad].departed_time = response.data.departed_time
+                          const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                            this.$store.state.flights[index].status = 3
+                            this.$store.state.flights[index].departed_time = response.data.departed_time
                         })
                         .catch( err => {
                             console.log( err )
@@ -807,13 +877,13 @@ import StatusChip from '../components/StatusChip.vue'
                 axios.put('/api/flights/land/' + flightId)
                         .then( response => {
 
-                            console.log(response.data)
-                            //const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                            
+                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
                             
 
-                            this.$store.state.flights[this.activeLoad].status = 4
-                            this.$store.state.flights[this.activeLoad].land_time = response.data.land_time
+                            this.$store.state.flights[index].status = 4
+                            this.$store.state.flights[index].land_time = response.data.land_time
                         })
                         .catch( err => {
                             console.log( err )
@@ -828,14 +898,15 @@ import StatusChip from '../components/StatusChip.vue'
                 axios.put('/api/flights/cancel/' + flightId)
                         .then( response => {
 
-                            //console.log(response.data)
-                            // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
-
+                            
+                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
                             // console.log(index)
                             // console.log(this.activeLoad)
 
-                            this.$store.state.flights[this.activeLoad].status = response.status
+                            // console.log(response.status)
+
+                            this.$store.state.flights[index].status = response.data.status
                         })
                         .catch( err => {
                             console.log( err )
@@ -852,15 +923,27 @@ import StatusChip from '../components/StatusChip.vue'
                 axios.delete('/api/flights/' + flightId)
                         .then( response => {
 
-                            //console.log(response.data)
-                            // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
-                            //this.$store.state.flights[this.activeLoad].status = response.status
-                            this.$store.state.flights.splice(this.activeLoad, 1)
+                            this.$store.state.flights[index].status = response.status
+                            this.$store.state.flights.splice(index, 1)
                         })
                         .catch( err => {
                             console.log( err )
                         })
+              },
+
+              maximize(flightId) {
+
+                const allIndex = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                const minifiedIndex = this.landedloads.map(function (f) { return f.id; }).indexOf(flightId)
+
+
+                this.flights[allIndex].expand = true
+                                this.landedloads.splice(minifiedIndex, 1)
+
+                                console.log(this.landedloads.length)
+                this.landedLoadsSheet = false;
               }
 
 

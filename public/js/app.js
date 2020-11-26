@@ -2023,7 +2023,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      drawer: null
+      drawer: false
     };
   }
 });
@@ -3766,10 +3766,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
         this.editedItem.overweight = this.overweight;
-        this.editedItem.price = this.price;
+        this.editedItem.price = this.price; //console.log(this.editedItem); return
+
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
-          //Object.assign(this.jumps[this.editedIndex], this.editedItem)
-          //this.customers.push(this.editedItem)
+          console.log(response.data);
           _this5.editedItem.status = 2; //checkin
 
           _this5.saved = true;
@@ -3954,6 +3954,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/StatusChip.vue */ "./resources/js/components/StatusChip.vue");
+function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { _typeof = function _typeof(obj) { return typeof obj; }; } else { _typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return _typeof(obj); }
+
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -4354,10 +4356,66 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
+ //import LandedLoads from '../components/LandedLoads.vue'
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
+    // LandedLoads,
     StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
@@ -4390,7 +4448,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       total_weight: 0,
       //canopies : 0,
       notes: '',
-      assigned_jumps: []
+      assigned_jumps: [],
+      expand: true
     }), _defineProperty(_ref, "selectedJumps", null), _defineProperty(_ref, "activeLoad", null), _defineProperty(_ref, "selectedFlight", null), _defineProperty(_ref, "flightInstructorsIDs", []), _defineProperty(_ref, "jump", {
       jumpId: 0,
       code: '',
@@ -4400,14 +4459,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       instructorW: '',
       selectedInstructor: null,
       flightId: null
-    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "snackbartext", ''), _ref;
+    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "snackbartext", ''), _defineProperty(_ref, "landedLoadsSheet", false), _ref;
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
     this.$store.dispatch('reloadManifest');
     this.$store.dispatch('fetchInstructors');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['flights'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
+    flights: function flights() {
+      this.$store.state.flights.forEach(function (f) {
+        if (f.status != 4) f.expand = true; // else 
+        //   f.expand = false
+      });
+      return this.$store.state.flights;
+    },
+    landedloads: function landedloads() {
+      return this.flights.filter(function (f) {
+        return f.status == 4;
+      });
+    },
     filteredInstructors: function filteredInstructors() {
       var _this = this;
 
@@ -4437,12 +4508,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return;
       }
 
-      if (typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null) {
+      if (_typeof(this.selectedJumps) !== undefined && this.selectedJumps !== null) {
         //console.log("this.selectedJumps", this.selectedJumps)
         this.jump = this.checkedin[this.selectedJumps];
         var assignedJumps = flight.assigned_jumps !== null ? flight.assigned_jumps : [];
 
-        if (this.jump !== 'undefined') {
+        if (this.jump !== undefined) {
           if (this.jump.instructorName === null) {
             this.jump.flightId = flight.id;
             this.selectInstructorBox = true;
@@ -4550,7 +4621,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         //const lastIndex = Object.keys(this.flights).length;
         var lastIndex = this.flights.length;
-        console.log(lastIndex);
         this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1;
         axios.post('/api/flights', this.editedItem).then(function (response) {
           _this6.$store.dispatch('reloadFlights').then(function () {
@@ -4591,8 +4661,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this9 = this;
 
       axios.put('/api/flights/depart/' + flightId).then(function (response) {
-        _this9.$store.state.flights[_this9.activeLoad].status = 3;
-        _this9.$store.state.flights[_this9.activeLoad].departed_time = response.data.departed_time;
+        var index = _this9.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId);
+
+        _this9.$store.state.flights[index].status = 3;
+        _this9.$store.state.flights[index].departed_time = response.data.departed_time;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -4601,10 +4675,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this10 = this;
 
       axios.put('/api/flights/land/' + flightId).then(function (response) {
-        console.log(response.data); //const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+        var index = _this10.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId);
 
-        _this10.$store.state.flights[_this10.activeLoad].status = 4;
-        _this10.$store.state.flights[_this10.activeLoad].land_time = response.data.land_time;
+        _this10.$store.state.flights[index].status = 4;
+        _this10.$store.state.flights[index].land_time = response.data.land_time;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -4613,11 +4689,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this11 = this;
 
       confirm('Are you sure you want to cancel this Load?') && axios.put('/api/flights/cancel/' + flightId).then(function (response) {
-        //console.log(response.data)
-        // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
-        // console.log(index)
+        var index = _this11.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId); // console.log(index)
         // console.log(this.activeLoad)
-        _this11.$store.state.flights[_this11.activeLoad].status = response.status;
+        // console.log(response.status)
+
+
+        _this11.$store.state.flights[index].status = response.data.status;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -4626,13 +4705,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this12 = this;
 
       confirm('Are you sure you want to delete this Load? This action can not be undone') && axios["delete"]('/api/flights/' + flightId).then(function (response) {
-        //console.log(response.data)
-        // const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
-        //this.$store.state.flights[this.activeLoad].status = response.status
-        _this12.$store.state.flights.splice(_this12.activeLoad, 1);
+        var index = _this12.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId);
+
+        _this12.$store.state.flights[index].status = response.status;
+
+        _this12.$store.state.flights.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
+    },
+    maximize: function maximize(flightId) {
+      var allIndex = this.flights.map(function (f) {
+        return f.id;
+      }).indexOf(flightId);
+      var minifiedIndex = this.landedloads.map(function (f) {
+        return f.id;
+      }).indexOf(flightId);
+      this.flights[allIndex].expand = true;
+      this.landedloads.splice(minifiedIndex, 1);
+      console.log(this.landedloads.length);
+      this.landedLoadsSheet = false;
     }
   }
 });
@@ -6272,7 +6366,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n\n", ""]);
 
 // exports
 
@@ -25532,7 +25626,7 @@ var render = function() {
                         "v-btn",
                         { attrs: { block: "", to: "/dashboard" } },
                         [
-                          _c("v-icon", [_vm._v("mdi-view-dashboard")]),
+                          _c("v-icon", [_vm._v("mdi-cog-outline")]),
                           _vm._v("       Settings\n                      ")
                         ],
                         1
@@ -26900,8 +26994,8 @@ var render = function() {
             "v-col",
             [
               _c(
-                "v-app-bar",
-                { attrs: { color: "white", "elevate-on-scroll": "" } },
+                "v-toolbar",
+                { attrs: { flat: "" } },
                 [
                   _c("v-toolbar-title", { attrs: { tag: "h1" } }, [
                     _vm._v("Today")
@@ -26920,7 +27014,8 @@ var render = function() {
                         }
                       }
                     },
-                    [_vm._v("Add Jump")]
+                    [_c("v-icon", [_vm._v("mdi-plus")]), _vm._v(" Add Jump")],
+                    1
                   ),
                   _vm._v(" "),
                   _c("Search", { on: { "edit-checkedIn": _vm.checkIn } })
@@ -28341,6 +28436,107 @@ var render = function() {
     {},
     [
       _c(
+        "v-toolbar",
+        { staticClass: "fixed-bar", attrs: { color: "white", flat: "" } },
+        [
+          _c(
+            "v-badge",
+            {
+              attrs: {
+                color: "blue",
+                content: _vm.landedloads.length,
+                value: _vm.landedloads.length
+              }
+            },
+            [
+              _c(
+                "v-btn",
+                {
+                  on: {
+                    click: function($event) {
+                      _vm.landedLoadsSheet = true
+                    }
+                  }
+                },
+                [
+                  _c("v-icon", [_vm._v("mdi-window-minimize")]),
+                  _vm._v(" Minified Loads")
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c("v-spacer"),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              attrs: { color: "primary", dark: "" },
+              on: {
+                click: function($event) {
+                  _vm.dialog = true
+                }
+              }
+            },
+            [_c("v-icon", [_vm._v("mdi-plus")]), _vm._v(" Add Load")],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-bottom-sheet",
+        {
+          model: {
+            value: _vm.landedLoadsSheet,
+            callback: function($$v) {
+              _vm.landedLoadsSheet = $$v
+            },
+            expression: "landedLoadsSheet"
+          }
+        },
+        [
+          _c(
+            "v-list",
+            [
+              _c("v-subheader", [_vm._v("Click on a Load to view")]),
+              _vm._v(" "),
+              _vm._l(_vm.landedloads, function(f) {
+                return _c(
+                  "v-list-item",
+                  {
+                    key: f.number,
+                    on: {
+                      click: function($event) {
+                        return _vm.maximize(f.id)
+                      }
+                    }
+                  },
+                  [
+                    _c(
+                      "v-list-item-avatar",
+                      [_c("v-avatar", { attrs: { size: "32px", tile: "" } })],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c("v-list-item-title", [
+                      _vm._v("LOAD " + _vm._s(f.number))
+                    ])
+                  ],
+                  1
+                )
+              })
+            ],
+            2
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
         "v-row",
         [
           _c(
@@ -28361,27 +28557,6 @@ var render = function() {
                   _vm.dialog = false
                 }
               },
-              scopedSlots: _vm._u([
-                {
-                  key: "activator",
-                  fn: function(ref) {
-                    var on = ref.on
-                    return [
-                      _c(
-                        "v-btn",
-                        _vm._g(
-                          {
-                            staticClass: "float-right",
-                            attrs: { color: "primary", dark: "" }
-                          },
-                          on
-                        ),
-                        [_vm._v("Add Load")]
-                      )
-                    ]
-                  }
-                }
-              ]),
               model: {
                 value: _vm.dialog,
                 callback: function($$v) {
@@ -28391,7 +28566,6 @@ var render = function() {
               }
             },
             [
-              _vm._v(" "),
               _c(
                 "v-card",
                 { attrs: { color: "lighten-1" } },
@@ -28682,7 +28856,7 @@ var render = function() {
               _c(
                 "v-card",
                 {
-                  staticClass: "pa-2 selectedJumps",
+                  staticClass: "pa-2 selectedJumps fixed-bar",
                   attrs: { outlined: "", tile: "" }
                 },
                 [
@@ -28850,12 +29024,12 @@ var render = function() {
                             "v-col",
                             {
                               key: "flight-" + f,
+                              class: { hidden: !flight.expand },
                               attrs: {
                                 value: flight.id,
-                                "active-class":
-                                  "deep-purple--text text--accent-4",
-                                cols: "6",
-                                md: "4"
+                                cols: "12",
+                                md: "4",
+                                sm: "6"
                               }
                             },
                             [
@@ -28884,20 +29058,20 @@ var render = function() {
                                               _c(
                                                 "v-app-bar",
                                                 {
+                                                  staticClass: "load-title",
                                                   attrs: {
                                                     color: _vm.getColor(
                                                       flight.status
                                                     ),
-                                                    "text-color": "white",
                                                     flat: ""
                                                   }
                                                 },
                                                 [
                                                   _c("v-toolbar-title", [
                                                     _vm._v(
-                                                      "\n                        LOAD " +
+                                                      "\n                          LOAD " +
                                                         _vm._s(flight.number) +
-                                                        " \n                        \n                      "
+                                                        " \n                          \n                        "
                                                     )
                                                   ]),
                                                   _vm._v(" "),
@@ -28935,7 +29109,7 @@ var render = function() {
                                                             ]
                                                           ),
                                                           _vm._v(
-                                                            " Cancel\n                    "
+                                                            " Cancel\n                      "
                                                           )
                                                         ],
                                                         1
@@ -29015,7 +29189,7 @@ var render = function() {
                                                     },
                                                     [
                                                       flight.status < 3 &&
-                                                      flight.status != 0 &&
+                                                      flight.status > 0 &&
                                                       flight.assigned_jumps !==
                                                         null &&
                                                       flight.assigned_jumps
@@ -29046,7 +29220,7 @@ var render = function() {
                                                                 )
                                                               ]),
                                                               _vm._v(
-                                                                " Depart\n                        "
+                                                                " Depart\n                          "
                                                               )
                                                             ],
                                                             1
@@ -29096,7 +29270,7 @@ var render = function() {
                                                                 )
                                                               ]),
                                                               _vm._v(
-                                                                " Land\n                        "
+                                                                " Land\n                          "
                                                               )
                                                             ],
                                                             1
@@ -29191,7 +29365,7 @@ var render = function() {
                                                                       ]
                                                                     ),
                                                                     _vm._v(
-                                                                      "\n                              " +
+                                                                      "\n                                " +
                                                                         _vm._s(
                                                                           assigned_jump.fullName
                                                                         ) +
@@ -29249,7 +29423,7 @@ var render = function() {
                                                                         )
                                                                       : _vm._e(),
                                                                     _vm._v(
-                                                                      "\n                                " +
+                                                                      "\n                                  " +
                                                                         _vm._s(
                                                                           assigned_jump.instructorName
                                                                         ) +
@@ -29345,7 +29519,7 @@ var render = function() {
                                                 "v-card-actions",
                                                 [
                                                   _vm._v(
-                                                    "\n                  \n                    Total Weight:\n                    \n                                     " +
+                                                    "\n                    \n                      Total Weight:\n                      \n                                       " +
                                                       _vm._s(
                                                         flight.assigned_jumps
                                                           ? _vm.sum(
@@ -29359,7 +29533,7 @@ var render = function() {
                                                               flight.pilotWeight
                                                           : flight.pilotWeight
                                                       ) +
-                                                      "\n                      "
+                                                      "\n                        "
                                                   ),
                                                   _c("v-spacer"),
                                                   _vm._v(" "),
@@ -29387,7 +29561,7 @@ var render = function() {
                                                         [
                                                           _c("v-icon", [
                                                             _vm._v(
-                                                              "mdi-trash-can"
+                                                              "mdi-delete-forever"
                                                             )
                                                           ]),
                                                           _vm._v(" Delete")
