@@ -23,7 +23,7 @@ export default new Vuex.Store({
         products: [],
         bill: [],
         uuid : null,
-        owc : { wc1 : 35, wc2 : 50 },
+        owc : { wc1 : 35, wc2 : 1.5 },
 
         
     },

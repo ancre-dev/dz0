@@ -3688,7 +3688,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
-      if (w >= 210 && w <= 230) return this.$store.state.owc.wc1;else if (w > 230) return this.$store.state.owc.wc2;else return 0;
+      if (w >= 210 && w <= 230) return this.$store.state.owc.wc1;else if (w > 230) //const ow = ;
+        return (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;else return 0;
     },
     merch_total: function merch_total() {
       var _this2 = this;
@@ -93546,7 +93547,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     uuid: null,
     owc: {
       wc1: 35,
-      wc2: 50
+      wc2: 1.5
     }
   },
   mutations: {

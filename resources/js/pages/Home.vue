@@ -582,9 +582,10 @@ import WithAddons from '../components/WithAddons.vue'
 
                 else if ( w > 230 ) 
 
+                  //const ow = ;
                   
 
-                  return this.$store.state.owc.wc2;
+                  return ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
 
                  else 
                   return 0;
