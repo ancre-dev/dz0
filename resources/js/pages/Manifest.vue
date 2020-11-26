@@ -12,7 +12,7 @@
           :content="landedloads.length"
           :value="landedloads.length"
         >
-        <v-btn @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon> Minified Loads</v-btn>
+        <v-btn :disabled="landedloads.length == 0" @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon> Minified Loads</v-btn>
         </v-badge>
           <v-spacer></v-spacer>
     
@@ -901,6 +901,7 @@ import StatusChip from '../components/StatusChip.vue'
                             
 
                             this.$store.state.flights[index].status = 4
+                            this.$store.state.flights[index].expand = false
                             this.$store.state.flights[index].land_time = response.data.land_time
                         })
                         .catch( err => {
@@ -967,7 +968,7 @@ import StatusChip from '../components/StatusChip.vue'
                 this.flights[allIndex].expand = true
                                 this.landedloads.splice(minifiedIndex, 1)
 
-                                console.log(this.landedloads.length)
+                                //console.log(this.landedloads.length)
                 this.landedLoadsSheet = false;
               }
 

@@ -4698,6 +4698,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         }).indexOf(flightId);
 
         _this10.$store.state.flights[index].status = 4;
+        _this10.$store.state.flights[index].expand = false;
         _this10.$store.state.flights[index].land_time = response.data.land_time;
       })["catch"](function (err) {
         console.log(err);
@@ -4747,8 +4748,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }).indexOf(flightId);
       this.activeLoad = allIndex;
       this.flights[allIndex].expand = true;
-      this.landedloads.splice(minifiedIndex, 1);
-      console.log(this.landedloads.length);
+      this.landedloads.splice(minifiedIndex, 1); //console.log(this.landedloads.length)
+
       this.landedLoadsSheet = false;
     }
   }
@@ -28475,6 +28476,7 @@ var render = function() {
               _c(
                 "v-btn",
                 {
+                  attrs: { disabled: _vm.landedloads.length == 0 },
                   on: {
                     click: function($event) {
                       _vm.landedLoadsSheet = true
