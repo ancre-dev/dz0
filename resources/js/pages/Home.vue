@@ -550,6 +550,8 @@ import WithAddons from '../components/WithAddons.vue'
 
             formTitle () {
 
+              console.log(this.editedItem)
+
               if(this.editedItem.id) {
 
                 if( this.editedItem.status === 1 ) 
@@ -723,11 +725,10 @@ import WithAddons from '../components/WithAddons.vue'
                     this.editedItem.overweight = this.overweight;
                     this.editedItem.price = this.price;
 
-//console.log(this.editedItem); return
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                   
-                       console.log(response.data)
+                       
                         this.editedItem.status = 2 //checkin
 
                         this.saved = true;
@@ -761,6 +762,7 @@ import WithAddons from '../components/WithAddons.vue'
                   this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
                   this.editedItem.client_id = this.$store.state.uuid
+                  
 
 
 
@@ -768,7 +770,8 @@ import WithAddons from '../components/WithAddons.vue'
                      .then( response => {
 
 
-
+                        
+                        console.log(this.editedItem)
                         this.jumps.push(this.editedItem)
                         this.saved = true;
                         

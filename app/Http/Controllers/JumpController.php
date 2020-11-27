@@ -179,6 +179,8 @@ class JumpController extends Controller
         $customer = Customer::create($request->all());
         $jump = new Jump;
 
+        $jump->status = 1;
+
 
          foreach ( $jump_fields as $j ) {
          

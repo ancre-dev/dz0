@@ -3668,6 +3668,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.$store.state.agents;
     },
     formTitle: function formTitle() {
+      console.log(this.editedItem);
+
       if (this.editedItem.id) {
         if (this.editedItem.status === 1) {
           return 'Check-in';
@@ -3767,10 +3769,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
         this.editedItem.overweight = this.overweight;
-        this.editedItem.price = this.price; //console.log(this.editedItem); return
-
+        this.editedItem.price = this.price;
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
-          console.log(response.data);
           _this5.editedItem.status = 2; //checkin
 
           _this5.saved = true;
@@ -3793,6 +3793,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
+          console.log(_this5.editedItem);
+
           _this5.jumps.push(_this5.editedItem);
 
           _this5.saved = true;

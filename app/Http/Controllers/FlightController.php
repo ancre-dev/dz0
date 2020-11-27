@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use DateTime;
 use App\Pilot;
 use App\Flight;
+use App\Jump;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Arr;
@@ -83,14 +84,19 @@ class FlightController extends Controller
     {
 
          $d = date('H:i:s');
+         
 
         $flight = Flight::find($id);
-        $flight->update([
+        $flight->jumps()->update(['status' => 3]);
+
+        if($flight->update([
             'departed_time' => $d,
             'status' => 3
-]);
+        ]))
 
         return $flight;
+
+        else return response('There was an error, please refresh the page and try again', 404);
     }
 
 
@@ -100,12 +106,19 @@ class FlightController extends Controller
          $d = date('H:i:s');
 
         $flight = Flight::find($id);
-        $flight->update([
+
+        $flight->jumps()->update(['status' => 4]);
+
+        if( $flight->update([
             'land_time' => $d,
             'status' => 4
-]);
+        ]))
 
         return $flight;
+
+        else return response('There was an error, please refresh the page and try again', 404);
+
+        //return $flight;
     }
 
 
@@ -118,12 +131,15 @@ class FlightController extends Controller
 
         $canceled = $flight->status == 3 ? -1 : 0; //Cancelled and taken off
 
+        $flight->jumps()->update(['status' => $canceled]);
 
-        $flight->update([
+        if ($flight->update([
             'status' => $canceled
-        ]);
+        ]))
     
         return $flight;
+
+        else return response('There was an error, please refresh the page and try again', 404);
     }
 
 

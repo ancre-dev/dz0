@@ -23,6 +23,6 @@ class Flight extends Model
 
 	public function jumps()
 	{
-	    return $this->hasMany('Jump');
+	    return $this->hasMany('App\Jump');
 	}
 }
