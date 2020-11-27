@@ -322,7 +322,7 @@ class JumpController extends Controller
                 $to = date($range->end . " 23:59:59");
 
 
-                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
+                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
@@ -362,7 +362,7 @@ GROUP BY jumps.id
 
             return DB::table('jumps')
             ->select( DB::raw('customers.id as customer_id,jumps.id, customers.*,jumps.*,
-                IF(startTime < "'.date('Y-m-d').'" && status < 3, true, false) as incomplete'))
+                IF(startTime < "'.date('Y-m-d').'" && status < 4, true, false) as incomplete'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             //->whereDate('startTime', '<', date('Y-m-d'))
             ->whereRaw('startTime BETWEEN NOW() - INTERVAL 1 DAY AND NOW()')
@@ -379,7 +379,7 @@ GROUP BY jumps.id
 
 
 
-            $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 3, true, false) as incomplete 
+            $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
@@ -388,7 +388,7 @@ WHERE date(startTime) < CURDATE()
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
 UNION
-(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4, true, false) as incomplete 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
@@ -410,7 +410,7 @@ GROUP BY jumps.id
 
     public function reschedule($id) { 
 
-        date_default_timezone_set('America/Phoenix');
+        //date_default_timezone_set('America/Phoenix');
 
         $d = date('Y-m-d H:i:s');
 
@@ -479,7 +479,7 @@ GROUP BY jumps.id
         SUM( IF(j.overweight = 50,1, 0) ) as wc2
         from jumps j
         left join instructors i ON i.id = j.instructor_id
-        WHERE YEAR(startTime) = '.$year.' and j.status = 3 AND j.instructor_id = '.$filter->id.'
+        WHERE YEAR(startTime) = '.$year.' and j.status = 4 AND j.instructor_id = '.$filter->id.'
         ORDER BY WEEK(startTime, 0) DESC';
 
      
