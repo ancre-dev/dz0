@@ -205,7 +205,7 @@ export default new Vuex.Store({
         },
 
 
-        async fetchJumpsbyWeek ({ commit }, filter) {
+        async fetchJumpsbyInstructor ({ commit }, filter) {
 
             let params = {
                 filter

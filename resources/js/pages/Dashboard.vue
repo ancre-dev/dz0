@@ -79,7 +79,7 @@
            {
             header : "Reports", 
             items : [
-              { path: '/weeklyjumps', title: 'Total Jumps by week' },
+              { path: '/jumpsbyinstructor', title: 'Jumps by Instructor' },
               { path: '/canceled', title: 'Canceled' },
               //{ path: '/results', title: 'Search' },
             ]

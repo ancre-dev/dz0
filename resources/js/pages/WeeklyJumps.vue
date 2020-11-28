@@ -1,15 +1,15 @@
 <template>
     <v-main class="pa-2" fluid>
-
+<RangePicker/>
 <v-toolbar
   flat
 >
   <v-toolbar-title>Total jumps by week</v-toolbar-title>
-  <p>the details button desnt work</p>
+
   <v-spacer></v-spacer>
 
 
-    <v-select max-widh="30%" v-model="currentInstructor"
+    <!-- <v-select max-widh="30%" v-model="currentInstructor"
                                   :items="instructors"
                                   required
                                   dense
@@ -17,7 +17,7 @@
                                   item-value="id"
                                   label="Filter by Instructor"
                                   >
-                                  </v-select>
+                                  </v-select> -->
 <v-btn :disabled="filter.type == 'type'" @click="changefilter('type')">By type</v-btn>
 </v-toolbar>
         <v-data-table
@@ -58,6 +58,7 @@
 
 <script>
     import { mapState } from 'vuex'
+    import RangePicker from '../components/RangePicker.vue'
 
     export default {
         data() {
@@ -102,13 +103,13 @@
 
         mounted () {
             this.$store.dispatch('fetchJumpsbyWeek', this.filter)
-            this.$store.dispatch('fetchInstructors')
+           // this.$store.dispatch('fetchInstructors')
         },
 
 
         computed: {
             ...mapState(['totals']),
-            ...mapState(['instructors']),
+           // ...mapState(['instructors']),
 
 
             headers() {
