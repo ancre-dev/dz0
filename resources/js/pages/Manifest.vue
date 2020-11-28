@@ -683,31 +683,31 @@ import StatusChip from '../components/StatusChip.vue'
 
           getColor(status) {
 
-            if (status < 1 )
+                  if (status < 1 )
 
-            return "red darken-2"
+                  return "red darken-2"
 
-          if ( status <= 2 )
+                if ( status <= 2 )
 
-            return "yellow darken-2"
+                  return "yellow darken-2"
 
-            if ( status == 3 )
+                  if ( status == 3 )
 
-            return "green darken-2"
+                  return "green darken-2"
 
-          if ( status == 4 )
+                if ( status == 4 )
 
-            return "blue"
+                  return "blue"
 
           },
 
-          sum (items, prop){
+          // sum (items, prop){
 
-                return items.reduce( function(a, b){
-                      return a + b[prop];
-                  }, 0);
+          //       return items.reduce( function(a, b){
+          //             return a + b[prop];
+          //         }, 0);
 
-              },
+          //     },
 
           getflightInstructors(jumps){
 

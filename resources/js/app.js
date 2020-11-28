@@ -27,6 +27,14 @@ Vue.mixin({
 
                return [lastThursday.yyyymmdd(), endRange.yyyymmdd()]
           },
+          
+    sum (items, prop){
+
+                return items.reduce( function(a, b){
+                      return a + b[prop];
+                  }, 0);
+
+              },
   },
 })
 
@@ -44,12 +52,12 @@ const app = new Vue({
     router,
     store,
     methods : {
-                  sum (items, prop){
+              //     sum (items, prop){
 
-                  return items.reduce( function(a, b){
-                      return a + b[prop];
-                  }, 0);
-              },
+              //     return items.reduce( function(a, b){
+              //         return a + b[prop];
+              //     }, 0);
+              // },
     }
 });
 
