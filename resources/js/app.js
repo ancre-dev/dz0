@@ -9,6 +9,27 @@ Vue.config.productionTip = false
 
 Vue.use(Vuetify)
 
+Vue.mixin({
+  methods: {
+    globalHelper: function () {
+      alert("Hello world")
+    },
+
+    getDefaultWeek() {
+              var now = new Date(),
+               daysAfterLastThursday = (-7 + 4) - now.getDay(), // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
+               currentMs = now.getTime(),
+               lastThursday = new Date(currentMs + (daysAfterLastThursday * 24 * 60 * 60 * 1000)),
+               endRange = new Date();
+               
+               endRange.setDate(lastThursday.getDate() + 6);
+               
+
+               return [lastThursday.yyyymmdd(), endRange.yyyymmdd()]
+          },
+  },
+})
+
 import App from './components/App'
 
 const app = new Vue({
@@ -31,3 +52,5 @@ const app = new Vue({
               },
     }
 });
+
+

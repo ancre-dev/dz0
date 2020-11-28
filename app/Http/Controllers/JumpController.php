@@ -455,21 +455,46 @@ GROUP BY jumps.id
     }
 
 
-
-
-
-
-
     public function totals(Request $request) {
 
 
-        date_default_timezone_set('America/Phoenix');
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+
+// var_dump($filter->range[0]);
+// var_dump($filter->range[1]);
+
+
+        $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps, 
+        SUM( IF(j.overweight = 35,1, 0) ) as wc1,
+        SUM( IF(j.overweight >= 50,1, 0) ) as wc2
+        from jumps j
+        INNER join instructors i ON i.id = j.instructor_id
+        WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
+        GROUP BY j.instructor_id
+        ORDER BY i.name ASC';
+
+        $totals = DB::select( DB::raw($query));
+
+        return $totals;
+
+    }
+
+
+
+
+    public function oldtotals(Request $request) {
+
+
+        //date_default_timezone_set('America/Phoenix');
         $filter = json_decode($request->filter);
 
         
         $currentYear = date('Y');
         
-        $year = $filter ? $filter->year : $currentYear;
+        $year = $filter && isset($filter->year)? $filter->year : $currentYear;
+
+        return $filter->range; die();   
 
  
       if ($filter->type == "instructors") {
@@ -478,7 +503,7 @@ GROUP BY jumps.id
         SUM( IF(j.overweight = 35,1, 0) ) as wc1,
         SUM( IF(j.overweight = 50,1, 0) ) as wc2
         from jumps j
-        left join instructors i ON i.id = j.instructor_id
+        inner join instructors i ON i.id = j.instructor_id
         WHERE YEAR(startTime) = '.$year.' and j.status = 4 AND j.instructor_id = '.$filter->id.'
         ORDER BY WEEK(startTime, 0) DESC';
 

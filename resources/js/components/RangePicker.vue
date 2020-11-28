@@ -22,7 +22,6 @@
         readonly
         
       ></v-text-field>
-      model: {{ dates }}
     </v-col>
   </v-row>
 </template>
@@ -62,10 +61,7 @@
          return [lastThursday.yyyymmdd(), endRange.yyyymmdd()]
     },
 
-    methods : {
-
-      
-      }
+    
     }
   }
 </script>
