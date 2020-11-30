@@ -1,66 +1,77 @@
 <template>
-  <v-row>
-    <v-col
-      cols="12"
-      sm="6"
-    >
-      <v-date-picker
-        v-model="getDefaultWeek"
-        range
-        :first-day-of-week="4"
-        :no-title="true"
-      ></v-date-picker>
-    </v-col>
-    <v-col
-      cols="12"
-      sm="6"
-    >
-      <v-text-field
-        v-model="dateRangeText"
-        label="Select a week"
-        prepend-icon="mdi-calendar"
-        readonly
-        
-      ></v-text-field>
-    </v-col>
-  </v-row>
+ <div>
+   <v-toolbar flat>
+   
+    <v-text-field
+            v-model="dateRangeText"
+            label="Currently viewing data for"
+            prepend-icon="mdi-calendar"
+            readonly
+            
+          ></v-text-field>
+   <v-spacer></v-spacer>
+   <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-reload</v-icon> Change dates</v-btn>
+   </v-toolbar>
+   
+   <v-dialog v-model="dialog">
+    <v-date-picker
+            v-model="range"
+            range
+            :first-day-of-week="4"
+            picker-date
+          ></v-date-picker>
+   </v-dialog>
+ </div>
 </template>
 
 <script>
-  Date.prototype.yyyymmdd = function() {
-  var mm = this.getMonth() + 1; // getMonth() is zero-based
-  var dd = this.getDate();
-
-  return [this.getFullYear(),
-          (mm>9 ? '' : '0') + mm,
-          (dd>9 ? '' : '0') + dd
-         ].join('-');
-};
-
+import { mapState } from 'vuex'
   export default {
 
     data: () => ({
-      dates: ['2020-11-19', '2019-09-25'],
+
+      dialog : false,
+      //range : 
+     
     }),
 
+
     computed: {
-      dateRangeText () {
-        return this.dates.join(' ~ ')
+      //...mapState(['range']),
+
+
+      range () {
+        return this.getDefaultWeek()
+          //return this.$store.range
       },
 
-      getDefaultWeek() {
-        var now = new Date(),
-         daysAfterLastThursday = (-7 + 4) - now.getDay(), // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
-         currentMs = now.getTime(),
-         lastThursday = new Date(currentMs + (daysAfterLastThursday * 24 * 60 * 60 * 1000)),
-         endRange = new Date();
-         
-         endRange.setDate(lastThursday.getDate() + 6);
-         
+      dateRangeText () {
 
-         return [lastThursday.yyyymmdd(), endRange.yyyymmdd()]
-    },
+        return this.$store.getters.dateRangeText
+      },
 
+
+      watch: {
+
+          range (val) {
+
+            
+            if (val.length == 2) { //if the two dates have been selected
+
+              this.$store.dispatch('fetchJumpsbyRange', {
+               type : this.type,
+                range : val
+
+            })
+
+              this.dialog = false
+
+            }
+          }
+            
+        },
+        
+     
     
     }
   }

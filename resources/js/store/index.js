@@ -25,10 +25,18 @@ export default new Vuex.Store({
         uuid : null,
         owc : { wc1 : 35, wc2 : 1.5 },
 
-        
+        range : [],
     },
 
     mutations: {
+
+        SET_RANGE (state, range) {
+
+            state.range = range
+
+        },
+
+
         SET_PRODUCTS (state, products) {
             state.products = products
         },
@@ -50,6 +58,10 @@ export default new Vuex.Store({
 
         SET_TOTALS (state, totals) {
             state.totals = totals
+        },
+
+        SET_DETAIL (state, totals) {
+            state.detail = detail
         },
 
         SET_CANCELED (state, canceled) {
@@ -212,9 +224,25 @@ export default new Vuex.Store({
             };
 
 
+            commit('SET_RANGE', params.filter.range)
             const rTotals = await axios.get(`/api/jumps/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
+
+            
+        },
+
+
+        async fetchJumpsbyInstructor({ commit }, filter) {
+
+            let params = {
+                filter : { range : state.range }
+            };
+
+
+            const rTotals = await axios.get(`/api/instructors/detail`, {params})
+            const detail = rTotals.detail
+            commit('SET_DETAIL', detail)
 
             
         },
@@ -241,6 +269,7 @@ export default new Vuex.Store({
                 .then(res => {
                     
                     commit('SET_RESULTS', res.data)
+
                         //console.log('request sent successfully')
 
                 }).catch(err => {
@@ -258,5 +287,10 @@ export default new Vuex.Store({
     },
 
     getters: {
+
+        dateRangeText : state => {
+
+        return state.range.join(' ~ ')
+      },
     }
 })

@@ -51,7 +51,7 @@ export default new VueRouter({
         // { path: '/totals/:type/:year', component: Totals,  props: true },
          { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
         { path: '/jumpsbydates', component: JumpsbyRange },
-        { path: '/report/:type', component: ReportbyDateRange,  props: true },
+        { path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
         //{ path: '/reportdetail/', component: ReportDetail,  props: true },
     ]
 })

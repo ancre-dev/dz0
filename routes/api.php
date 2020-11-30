@@ -43,7 +43,10 @@ Route::get('customers/search', 'CustomerController@search');
 Route::get('customers/getmerch/{id}', 'CustomerController@getmerch');
 Route::put('customers/shop/{id}', 'CustomerController@shop');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
+
 Route::get('instructors/select', 'InstructorController@select');
+Route::get('instructors/detail', 'InstructorController@detail');
+
 Route::post('products/import/{uuid}', 'ProductController@import');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
 

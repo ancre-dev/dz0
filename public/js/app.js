@@ -2054,6 +2054,92 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangeDetailsTable.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/RangeDetailsTable.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {// dialog : false
+    };
+  },
+  // mounted () {
+  //     this.$store.dispatch('fetchJumpsbyRange', {
+  //        type : this.type,
+  //         range : this.range
+  //     })
+  //},
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detail'])), {}, {
+    // ...mapState(['range']),
+    headers: function headers() {
+      var s = new Set();
+      var f;
+      this.totals.forEach(function (item) {
+        for (f in item) {
+          s.add(f);
+        }
+      });
+      return Array.from(s).map(function (a) {
+        return {
+          text: a.toUpperCase(),
+          value: a
+        };
+      });
+    }
+  }),
+  methods: {}
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangePicker.vue?vue&type=script&lang=js&":
 /*!**********************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/RangePicker.vue?vue&type=script&lang=js& ***!
@@ -2063,6 +2149,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 //
 //
 //
@@ -2089,34 +2176,33 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-Date.prototype.yyyymmdd = function () {
-  var mm = this.getMonth() + 1; // getMonth() is zero-based
-
-  var dd = this.getDate();
-  return [this.getFullYear(), (mm > 9 ? '' : '0') + mm, (dd > 9 ? '' : '0') + dd].join('-');
-};
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      dates: ['2020-11-19', '2019-09-25']
+      dialog: false //range : 
+
     };
   },
   computed: {
-    dateRangeText: function dateRangeText() {
-      return this.dates.join(' ~ ');
+    //...mapState(['range']),
+    range: function range() {
+      return this.getDefaultWeek(); //return this.$store.range
     },
-    getDefaultWeek: function getDefaultWeek() {
-      var now = new Date(),
-          daysAfterLastThursday = -7 + 4 - now.getDay(),
-          // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
-      currentMs = now.getTime(),
-          lastThursday = new Date(currentMs + daysAfterLastThursday * 24 * 60 * 60 * 1000),
-          endRange = new Date();
-      endRange.setDate(lastThursday.getDate() + 6);
-      return [lastThursday.yyyymmdd(), endRange.yyyymmdd()];
+    dateRangeText: function dateRangeText() {
+      return this.$store.getters.dateRangeText;
+    },
+    watch: {
+      range: function range(val) {
+        if (val.length == 2) {
+          //if the two dates have been selected
+          this.$store.dispatch('fetchJumpsbyRange', {
+            type: this.type,
+            range: val
+          });
+          this.dialog = false;
+        }
+      }
     }
   }
 });
@@ -3782,7 +3868,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           if (typeof selMerchObject !== 'undefined') this.selectedMerch.push(selMerchObject);
         }
 
-        return this.selectedMerch.length > 0 ? this.$root.sum(this.selectedMerch, 'price') : 0;
+        return this.selectedMerch.length > 0 ? this.sum(this.selectedMerch, 'price') : 0;
       } else {
         return 0;
       }
@@ -4508,7 +4594,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 
- //import LandedLoads from '../components/LandedLoads.vue'
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -6530,6 +6615,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/RangePicker.vue */ "./resources/js/components/RangePicker.vue");
+/* harmony import */ var _components_RangeDetailsTable_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/RangeDetailsTable.vue */ "./resources/js/components/RangeDetailsTable.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -6561,21 +6648,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    RangeDetailsTable: _components_RangeDetailsTable_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
   data: function data() {
     return {
-      range: this.getDefaultWeek(),
       dialog: false
     };
   },
@@ -6583,15 +6665,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     type: {
       type: String,
       "default": 'instructors'
-    },
-    year: {
-      type: String,
-      "default": function _default() {
-        var d = new Date();
-        return d.getFullYear().toString();
-      }
-    } // range : { type : Array, default : }
-
+    }
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchJumpsbyRange', {
@@ -6614,27 +6688,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           value: a
         };
       });
-    },
-    dateRangeText: function dateRangeText() {
-      return this.range.join(' ~ ');
     }
   }),
-  watch: {
-    range: function range(val) {
-      if (val.length == 2) {
-        //if the two dates have been selected
-        this.$store.dispatch('fetchJumpsbyRange', {
-          type: this.type,
-          range: val
-        });
-        this.dialog = false;
-      }
-    } // dialog (val) {
-    //   //  val || this.close()
-    // },
-
-  },
-  methods: {}
+  // watch: {
+  //   range (val) {
+  //     if (val.length == 2) { //if the two dates have been selected
+  //       this.$store.dispatch('fetchJumpsbyRange', {
+  //        type : this.type,
+  //         range : val
+  //     })
+  //       this.dialog = false
+  //     }
+  //   }
+  // },
+  methods: {
+    getdetail: function getdetail(item) {
+      this.$store.dispatch('fetchJumpsbyInstructor');
+    }
+  }
 });
 
 /***/ }),
@@ -26105,6 +26176,75 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangeDetailsTable.vue?vue&type=template&id=59976d2e&":
+/*!********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/RangeDetailsTable.vue?vue&type=template&id=59976d2e& ***!
+  \********************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-data-table",
+    {
+      attrs: { headers: _vm.headers, items: _vm.detail, "item-key": "id" },
+      scopedSlots: _vm._u([
+        {
+          key: "item",
+          fn: function(ref) {
+            var item = ref.item
+            return [
+              _c("tr", [
+                _c("td", [_vm._v(_vm._s(item.name))]),
+                _vm._v(" "),
+                _c("td", [_vm._v(_vm._s(item.jumps))]),
+                _vm._v(" "),
+                _c("td", [_vm._v(_vm._s(item.wc1))]),
+                _vm._v(" "),
+                _c("td", [_vm._v(_vm._s(item.wc2))])
+              ])
+            ]
+          }
+        }
+      ])
+    },
+    [
+      _vm._v(" "),
+      _c("template", { slot: "body.append" }, [
+        _c("tr", { staticClass: "pink--text" }, [
+          _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
+          _vm._v(" "),
+          _c("th", { staticClass: "title" }, [
+            _vm._v(_vm._s(_vm.sumField("jumps")))
+          ]),
+          _vm._v(" "),
+          _c("th", { staticClass: "title" }, [
+            _vm._v(_vm._s(_vm.sumField("wc1")))
+          ]),
+          _vm._v(" "),
+          _c("th", { staticClass: "title" }, [
+            _vm._v(_vm._s(_vm.sumField("wc1")))
+          ])
+        ])
+      ])
+    ],
+    2
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangePicker.vue?vue&type=template&id=0f130ce0&":
 /*!**************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/RangePicker.vue?vue&type=template&id=0f130ce0& ***!
@@ -26121,33 +26261,15 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-row",
+    "div",
     [
       _c(
-        "v-col",
-        { attrs: { cols: "12", sm: "6" } },
-        [
-          _c("v-date-picker", {
-            attrs: { range: "", "first-day-of-week": 4, "no-title": true },
-            model: {
-              value: _vm.getDefaultWeek,
-              callback: function($$v) {
-                _vm.getDefaultWeek = $$v
-              },
-              expression: "getDefaultWeek"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "v-col",
-        { attrs: { cols: "12", sm: "6" } },
+        "v-toolbar",
+        { attrs: { flat: "" } },
         [
           _c("v-text-field", {
             attrs: {
-              label: "Select a week",
+              label: "Currently viewing data for",
               "prepend-icon": "mdi-calendar",
               readonly: ""
             },
@@ -26157,6 +26279,49 @@ var render = function() {
                 _vm.dateRangeText = $$v
               },
               expression: "dateRangeText"
+            }
+          }),
+          _vm._v(" "),
+          _c("v-spacer"),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              attrs: { color: "primary", dark: "" },
+              on: {
+                click: function($event) {
+                  $event.stopPropagation()
+                  _vm.dialog = true
+                }
+              }
+            },
+            [_c("v-icon", [_vm._v("mdi-reload")]), _vm._v(" Change dates")],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c("v-date-picker", {
+            attrs: { range: "", "first-day-of-week": 4, "picker-date": "" },
+            model: {
+              value: _vm.range,
+              callback: function($$v) {
+                _vm.range = $$v
+              },
+              expression: "range"
             }
           })
         ],
@@ -31915,44 +32080,44 @@ var render = function() {
     "v-main",
     { staticClass: "pa-2", attrs: { fluid: "" } },
     [
-      _c(
-        "v-toolbar",
-        { attrs: { flat: "" } },
-        [
-          _c("v-text-field", {
-            attrs: {
-              label: "Currently viewing data for",
-              "prepend-icon": "mdi-calendar",
-              readonly: ""
-            },
-            model: {
-              value: _vm.dateRangeText,
-              callback: function($$v) {
-                _vm.dateRangeText = $$v
-              },
-              expression: "dateRangeText"
+      _c("RangePicker"),
+      _vm._v(" "),
+      _c("v-data-table", {
+        staticClass: "elevation-1",
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.totals,
+          "items-per-page": 10
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.detail",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "mx-2",
+                    attrs: { icon: "", color: "green" },
+                    on: {
+                      click: function($event) {
+                        return _vm.getdetail(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { left: "" } }, [
+                      _vm._v("mdi-account-details")
+                    ])
+                  ],
+                  1
+                )
+              ]
             }
-          }),
-          _vm._v(" "),
-          _c("v-spacer"),
-          _vm._v(" "),
-          _c(
-            "v-btn",
-            {
-              attrs: { color: "primary", dark: "" },
-              on: {
-                click: function($event) {
-                  $event.stopPropagation()
-                  _vm.dialog = true
-                }
-              }
-            },
-            [_c("v-icon", [_vm._v("mdi-reload")]), _vm._v(" Change dates")],
-            1
-          )
-        ],
-        1
-      ),
+          }
+        ])
+      }),
       _vm._v(" "),
       _c(
         "v-dialog",
@@ -31965,25 +32130,9 @@ var render = function() {
             expression: "dialog"
           }
         },
-        [
-          _c("v-date-picker", {
-            attrs: { range: "", "first-day-of-week": 4, "picker-date": "" },
-            model: {
-              value: _vm.range,
-              callback: function($$v) {
-                _vm.range = $$v
-              },
-              expression: "range"
-            }
-          })
-        ],
+        [_c("RangeDetailsTable")],
         1
-      ),
-      _vm._v(" "),
-      _c("v-data-table", {
-        staticClass: "elevation-1",
-        attrs: { headers: _vm.headers, items: _vm.totals, "items-per-page": 10 }
-      })
+      )
     ],
     1
   )
@@ -92505,6 +92654,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/RangeDetailsTable.vue":
+/*!*******************************************************!*\
+  !*** ./resources/js/components/RangeDetailsTable.vue ***!
+  \*******************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _RangeDetailsTable_vue_vue_type_template_id_59976d2e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RangeDetailsTable.vue?vue&type=template&id=59976d2e& */ "./resources/js/components/RangeDetailsTable.vue?vue&type=template&id=59976d2e&");
+/* harmony import */ var _RangeDetailsTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./RangeDetailsTable.vue?vue&type=script&lang=js& */ "./resources/js/components/RangeDetailsTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _RangeDetailsTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _RangeDetailsTable_vue_vue_type_template_id_59976d2e___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _RangeDetailsTable_vue_vue_type_template_id_59976d2e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/RangeDetailsTable.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/RangeDetailsTable.vue?vue&type=script&lang=js&":
+/*!********************************************************************************!*\
+  !*** ./resources/js/components/RangeDetailsTable.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RangeDetailsTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./RangeDetailsTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangeDetailsTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RangeDetailsTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/RangeDetailsTable.vue?vue&type=template&id=59976d2e&":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/components/RangeDetailsTable.vue?vue&type=template&id=59976d2e& ***!
+  \**************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RangeDetailsTable_vue_vue_type_template_id_59976d2e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./RangeDetailsTable.vue?vue&type=template&id=59976d2e& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangeDetailsTable.vue?vue&type=template&id=59976d2e&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RangeDetailsTable_vue_vue_type_template_id_59976d2e___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RangeDetailsTable_vue_vue_type_template_id_59976d2e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/RangePicker.vue":
 /*!*************************************************!*\
   !*** ./resources/js/components/RangePicker.vue ***!
@@ -94299,7 +94517,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     path: '/jumpsbydates',
     component: _reports_JumpsbyRange__WEBPACK_IMPORTED_MODULE_20__["default"]
   }, {
-    path: '/report/:type',
+    path: '/rangereport/:type',
     component: _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_21__["default"],
     props: true
   } //{ path: '/reportdetail/', component: ReportDetail,  props: true },
@@ -94353,9 +94571,13 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     owc: {
       wc1: 35,
       wc2: 1.5
-    }
+    },
+    range: []
   },
   mutations: {
+    SET_RANGE: function SET_RANGE(state, range) {
+      state.range = range;
+    },
     SET_PRODUCTS: function SET_PRODUCTS(state, products) {
       state.products = products;
     },
@@ -94373,6 +94595,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     SET_TOTALS: function SET_TOTALS(state, totals) {
       state.totals = totals;
+    },
+    SET_DETAIL: function SET_DETAIL(state, totals) {
+      state.detail = detail;
     },
     SET_CANCELED: function SET_CANCELED(state, canceled) {
       state.canceled = canceled;
@@ -94726,17 +94951,18 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 params = {
                   filter: filter
                 };
-                _context13.next = 4;
+                commit('SET_RANGE', params.filter.range);
+                _context13.next = 5;
                 return axios.get("/api/jumps/totals", {
                   params: params
                 });
 
-              case 4:
+              case 5:
                 rTotals = _context13.sent;
                 totals = rTotals.data;
                 commit('SET_TOTALS', totals);
 
-              case 7:
+              case 8:
               case "end":
                 return _context13.stop();
             }
@@ -94744,23 +94970,30 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee13);
       }))();
     },
-    fetchCanceledJumps: function fetchCanceledJumps(_ref14, filter) {
+    fetchJumpsbyInstructor: function fetchJumpsbyInstructor(_ref14, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14() {
-        var commit, rCanceled, canceled;
+        var commit, params, rTotals, detail;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
           while (1) {
             switch (_context14.prev = _context14.next) {
               case 0:
                 commit = _ref14.commit;
-                _context14.next = 3;
-                return axios.get("/api/jumps/canceled");
+                params = {
+                  filter: {
+                    range: state.range
+                  }
+                };
+                _context14.next = 4;
+                return axios.get("/api/instructors/detail", {
+                  params: params
+                });
 
-              case 3:
-                rCanceled = _context14.sent;
-                canceled = rCanceled.data;
-                commit('SET_CANCELED', canceled);
+              case 4:
+                rTotals = _context14.sent;
+                detail = rTotals.detail;
+                commit('SET_DETAIL', detail);
 
-              case 6:
+              case 7:
               case "end":
                 return _context14.stop();
             }
@@ -94768,14 +95001,38 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee14);
       }))();
     },
-    fetchResults: function fetchResults(_ref15, filter) {
+    fetchCanceledJumps: function fetchCanceledJumps(_ref15, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee15() {
-        var commit, params;
+        var commit, rCanceled, canceled;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee15$(_context15) {
           while (1) {
             switch (_context15.prev = _context15.next) {
               case 0:
                 commit = _ref15.commit;
+                _context15.next = 3;
+                return axios.get("/api/jumps/canceled");
+
+              case 3:
+                rCanceled = _context15.sent;
+                canceled = rCanceled.data;
+                commit('SET_CANCELED', canceled);
+
+              case 6:
+              case "end":
+                return _context15.stop();
+            }
+          }
+        }, _callee15);
+      }))();
+    },
+    fetchResults: function fetchResults(_ref16, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee16() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee16$(_context16) {
+          while (1) {
+            switch (_context16.prev = _context16.next) {
+              case 0:
+                commit = _ref16.commit;
                 params = {
                   filter: filter
                 };
@@ -94789,15 +95046,19 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 
               case 3:
               case "end":
-                return _context15.stop();
+                return _context16.stop();
             }
           }
-        }, _callee15);
+        }, _callee16);
       }))();
     }
   },
   modules: {},
-  getters: {}
+  getters: {
+    dateRangeText: function dateRangeText(state) {
+      return state.range.join(' ~ ');
+    }
+  }
 }));
 
 /***/ }),

@@ -44,24 +44,23 @@ class JumpController extends Controller
                 $c->startTime = date("h:i A", strtotime($c->startTime));
             });
     
-        }  elseif ($filter == 'getweekdetail') {
+        // }  elseif ($filter == 'getweekdetail') {
 
-            $w = $request->weeknum - 1;
+            
 
 
-                $query = 'SELECT startTime AS day, COUNT(j.instructor_id) as jumps,
-                SUM( IF(j.overweight = 35,1, 0) ) as wc1,
-                SUM( IF(j.overweight = 60,1, 0) ) as wc2
-                from jumps j
-                left join instructors i ON i.id = j.instructor_id
-                WHERE WEEK(startTime, 1) = '.$w.' and j.status = 3 AND instructor_id = '.$request->id .' GROUP BY  startTime';
+        //         $query = 'SELECT startTime AS day, COUNT(j.instructor_id) as jumps,
+        //         SUM( IF(j.overweight = 35,1, 0) ) as wc1,
+        //         SUM( IF(j.overweight = 60,1, 0) ) as wc2
+        //         from jumps j
+        //         left join instructors i ON i.id = j.instructor_id
+        //         WHERE WEEK(startTime, 1) = '.$w.' and j.status = 3 AND instructor_id = '.$request->id .' GROUP BY  startTime';
 
               
 
-              $customers = DB::select( DB::raw($query));
+        //       $customers = DB::select( DB::raw($query));
 
-        }
-        else {
+         } else {
 
 
             //var_dump(Auth::user()); die();
@@ -461,12 +460,8 @@ GROUP BY jumps.id
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
 
-// var_dump($filter->range[0]);
-// var_dump($filter->range[1]);
-
-
         $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps, 
-        SUM( IF(j.overweight = 35,1, 0) ) as wc1,
+        SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
         SUM( IF(j.overweight >= 50,1, 0) ) as wc2, i.id as detail
         from jumps j
         INNER join instructors i ON i.id = j.instructor_id
@@ -552,7 +547,6 @@ GROUP BY jumps.id
              $range = $this->getStartAndEndDate($w, $filter->year);
 
              if ($filter->type == 'instructors') $t->detail = $w;
-
              
              $t->week = $range['week_start'] . " - " . $range['week_end'];
 
@@ -583,6 +577,7 @@ GROUP BY jumps.id
 
         return $p;
     }
+
 
 
     private function getStartAndEndDate($week, $year) {

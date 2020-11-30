@@ -611,7 +611,7 @@ import WithAddons from '../components/WithAddons.vue'
 
                 } 
 
-                return this.selectedMerch.length > 0 ? this.$root.sum(this.selectedMerch,'price') : 0 
+                return this.selectedMerch.length > 0 ? this.sum(this.selectedMerch,'price') : 0 
 
               } else {
 
@@ -762,7 +762,7 @@ import WithAddons from '../components/WithAddons.vue'
                   this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
                   this.editedItem.client_id = this.$store.state.uuid
-                  
+
 
 
 

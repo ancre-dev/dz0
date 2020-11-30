@@ -1,51 +1,44 @@
 <template>
     <v-main class="pa-2" fluid>
+<RangePicker />
 
-<v-toolbar flat>
-
-  <v-text-field
-          v-model="dateRangeText"
-          label="Currently viewing data for"
-          prepend-icon="mdi-calendar"
-          readonly
-          
-        ></v-text-field>
-<v-spacer></v-spacer>
-<v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-reload</v-icon> Change dates</v-btn>
-</v-toolbar>
-
-<v-dialog v-model="dialog">
-  <v-date-picker
-          v-model="range"
-          range
-          :first-day-of-week="4"
-          picker-date
-        ></v-date-picker>
-</v-dialog>
-  
         
           <v-data-table
               :headers="headers"
               :items="totals"
               :items-per-page="10"
-              class="elevation-1"></v-data-table>
+              class="elevation-1">
+                <template v-slot:item.detail="{ item }">
 
+            <v-btn icon color="green" class="mx-2" @click="getdetail(item)">
+              <v-icon left>mdi-account-details</v-icon>
+            </v-btn>
+
+        </template>
+              </v-data-table>
+
+  <v-dialog v-model="dialog">
+    <RangeDetailsTable />
+  </v-dialog>
     </v-main>
 </template>
 
 <script>
     import { mapState } from 'vuex'
+    import RangePicker from '../components/RangePicker.vue'
+    import RangeDetailsTable from '../components/RangeDetailsTable.vue'
   
 
     export default {
+        components : { RangePicker, RangeDetailsTable },
       
         data() {
 
 
             return {
 
-              range : this.getDefaultWeek(),
               dialog : false
+              
              
             }
         },
@@ -54,18 +47,12 @@
 
 
           type :  { type : String, default : 'instructors' },
-          year: {
-            type: String,
-            default: function() {
-              var d = new Date();
-
-              return d.getFullYear().toString()
-            }
-          },
-          // range : { type : Array, default : }
+       
         },
 
         mounted () {
+
+
             this.$store.dispatch('fetchJumpsbyRange', {
                type : this.type,
                 range : this.getDefaultWeek()
@@ -76,6 +63,7 @@
 
         computed: {
             ...mapState(['totals']),
+            
 
 
             headers() {
@@ -101,36 +89,37 @@
             },            
 
 
-          dateRangeText () {
-              return this.range.join(' ~ ')
-            },
-
         },
 
-        watch: {
+        // watch: {
 
-          range (val) {
+        //   range (val) {
 
             
-            if (val.length == 2) { //if the two dates have been selected
+        //     if (val.length == 2) { //if the two dates have been selected
 
-              this.$store.dispatch('fetchJumpsbyRange', {
-               type : this.type,
-                range : val
+        //       this.$store.dispatch('fetchJumpsbyRange', {
+        //        type : this.type,
+        //         range : val
 
-            })
+        //     })
 
-              this.dialog = false
+        //       this.dialog = false
 
-            }
-          }
-            // dialog (val) {
-                
-            //   //  val || this.close()
-            // },
-        },
+        //     }
+        //   }
+            
+        // },
         
         methods: {
+
+
+          getdetail(item) {
+
+
+            this.$store.dispatch('fetchJumpsbyInstructor')
+
+          }
 
           
 
