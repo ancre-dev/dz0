@@ -10,12 +10,12 @@
               class="elevation-1">
                 <template v-slot:item.detail="{ item }">
 
-            <v-btn icon color="green" class="mx-2" @click="getdetail(item)">
-              <v-icon left>mdi-account-details</v-icon>
-            </v-btn>
+                  <v-btn icon color="green" class="mx-2" @click="getdetail(item)">
+                    <v-icon left>mdi-account-details</v-icon>
+                  </v-btn>
 
-        </template>
-              </v-data-table>
+              </template>
+          </v-data-table>
 
   <v-dialog v-model="dialog">
     <RangeDetailsTable />

@@ -550,7 +550,7 @@ import WithAddons from '../components/WithAddons.vue'
 
             formTitle () {
 
-              console.log(this.editedItem)
+              //console.log(this.editedItem)
 
               if(this.editedItem.id) {
 

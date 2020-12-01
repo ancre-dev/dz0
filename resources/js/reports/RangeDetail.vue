@@ -1,13 +1,39 @@
 <template>
     
-            <v-main class="pa-2" fluid>
+            <v-main class="pa-2 report_detail" fluid>
 
-              <RangePicker @reloadData="loadData"/>
+        <v-row>
 
-              
+                <v-col cols="12" md="4"> <!-- {{currentInstructor}} -->
+                  <!-- <v-select max-widh="30%"
+                                      :items="instructors"
+                                      
+                                      item-text="name"
+                                      item-value="id"
+                                      label="Select an Instructor"
+                                      :value="$store.getters.preselectedValueObject(intID)"
+                                      @input="setSelectedObj"
+                                      >
+                                      </v-select> -->
+                    <!-- <v-select max-widh="30%" 
+                                      :items="instructors"
+                                      
+                                      item-text="name"
+                                      item-value="id"
+                                      label="Select an Instructor"
+                                      :value="preselectedValueObject"
+                                      @input="setSelectedObj"
+                                      >
+                                      </v-select> -->
+                </v-col>
+                <v-col cols="12" md="8">
+                  <RangePicker @reloadData="loadData"/>
+                </v-col>
+              </v-row>
+                          
               <v-data-table 
                   :headers="headers" 
-                  :items="detail" item-key="id">
+                  :items="detailbyID" item-key="id">
                    <template v-slot:item="{ item }">
                       <tr>
                           <td>{{item.jumpsDate}}</td>
@@ -20,9 +46,9 @@
                  <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
-                          <th class="title">{{ sum(detail, 'jumps') }}</th>
-                          <th class="title">{{ sum(detail, 'wc1') }}</th>
-                          <th class="title">{{ sum(detail, 'wc2') }}</th>
+                          <th class="title">{{ sum(detailbyID, 'jumps') }}</th>
+                          <th class="title">{{ sum(detailbyID, 'wc1') }}</th>
+                          <th class="title">{{ sum(detailbyID, 'wc2') }}</th>
                           
                       </tr>
                   </template>
@@ -30,7 +56,9 @@
             </v-main>
     
 </template>
-
+<style>.report_detail td { text-align: left; }
+.report_detail  .v-text-field__details { display: none; }
+</style>
 <script>
     import { mapState } from 'vuex'
     import RangePicker from '../components/RangePicker.vue'
@@ -38,6 +66,8 @@
     export default {
 
       components : { RangePicker }, 
+
+      props : { id : {type : String, default : "0" }},
       
         data() {
 
@@ -45,11 +75,15 @@
             return {
 
               headers : [
-              {text : "Date", value: "jumpDate"},
-              {text : "Jumps", value: "jumps"},
-              {text : "WC1", value: "wc1"},
-              {text : "WC2", value: "wc2"},
-              ]
+              {text : "Date", align: 'left', value: "jumpDate"},
+              {text : "Jumps", align: 'left', value: "jumps"},
+              {text : "WC1", align: 'left', value: "wc1"},
+              {text : "WC2", align: 'left', value: "wc2"},
+              ],
+
+
+              intID :  parseInt(this.id) || null,
+              currentInstructor : null
              // dialog : false
              
             }
@@ -57,11 +91,13 @@
 
         mounted () {
 
+          this.$store.dispatch('fetchInstructors')
 
-          this.$store.dispatch('fetchJumpsbyInstructor', {
-                range : this.getDefaultWeek()
+          // this.$store.dispatch('fetchJumpsbyInstructor', {
+          //       range : this.getDefaultWeek()
 
-            })
+          //   })
+
 
         },
 
@@ -69,35 +105,18 @@
         computed: {
 
             ...mapState(['detail']),
-
-
-
-            // headers() {
-            //   let s = new Set();
-            //   var f;
-
-
-            //   this.detail.forEach(item => {
-            //     for (f in item) {
-            //       s.add(f)
-            //     }
-            //   });
-
-            //   return Array.from(s).map(a => {
-                
-            //     return {
-
-            //       text: a.toUpperCase(),
-            //       value: a
-            //     }
-            //   });
-                
-            // },            
-
+          ...mapState(['instructors']),
 
         },
 
 
+        watch : { 
+
+          currentInstructor(val) {
+            console.log("currentInstructor", val)
+          }
+
+      },
         
 
         methods: {
@@ -109,7 +128,17 @@
 
             })
 
-          }
+          },
+
+          detailbyID () {
+
+
+            //if this.detail.length == 0
+            
+            //const id = parseInt(this.id)
+          // return this.detail.filter(detail => detail.id == this.intID)
+            //return this.$store.getters.getDetailById(this.intID)
+          },
 
         
         }

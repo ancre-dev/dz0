@@ -2,45 +2,24 @@
     
             <v-main class="pa-2" fluid>
 
-              <RangePicker @reloadData="loadData"/>
+            <RangePicker @reloadData="loadData"/>
+
               <v-data-table
                   :headers="headers"
                   :items="totals"
                   :items-per-page="10"
                   class="elevation-1">
-                  </v-data-table>
+                  <!-- <template v-slot:item.detail="{ item }">
 
-
-                <template v-slot:item.detail="{ item }">
-
-                  <v-btn icon color="green" class="mx-2" @click="getdetail(item)">
+                  <v-btn icon color="green" class="mx-2" :to="/rangedetail/ + item.detail" link>
                     <v-icon left>mdi-account-details</v-icon>
                   </v-btn>
 
-              </template>
+              </template> -->
               
-              <v-data-table 
-                  :headers="headersDetails" 
-                  :items="detail" item-key="id">
-                   <template v-slot:item="{ item }">
-                      <tr>
-                          <td>{{item.name}}</td>
-                          <td>{{item.jumps}}</td>
-                          <td>{{item.wc1}}</td>
-                          <td>{{item.wc2}}</td>
-                          
-                      </tr>
-                  </template>
-                 <!-- <template slot="body.append">
-                      <tr class="pink--text">
-                          <th class="title">Totals</th>
-                          <th class="title">{{ sum('jumps') }}</th>
-                          <th class="title">{{ sum('wc1') }}</th>
-                          <th class="title">{{ sum('wc1') }}</th>
-                          
-                      </tr>
-                  </template> -->
-              </v-data-table>
+                  </v-data-table>
+
+              
             </v-main>
     
 </template>
@@ -58,7 +37,12 @@
 
             return {
 
-              
+              headers : [
+              {text : "Name", align: 'left', value: "name"},
+              {text : "Jumps", align: 'left', value: "jumps"},
+              {text : "WC1", align: 'left', value: "wc1"},
+              {text : "WC2", align: 'left', value: "wc2"},
+              ],
              // dialog : false
              
             }
@@ -73,11 +57,6 @@
             })
 
 
-          // this.$store.dispatch('fetchJumpsbyInstructor', {
-          //       range : this.getDefaultWeek()
-
-          //   })
-
         },
 
 
@@ -85,27 +64,27 @@
             ...mapState(['totals']),
 
 
-            headers() {
-              let s = new Set();
-              var f;
+            // headers() {
+            //   let s = new Set();
+            //   var f;
 
 
-              this.totals.forEach(item => {
-                for (f in item) {
-                  s.add(f)
-                }
-              });
+            //   this.totals.forEach(item => {
+            //     for (f in item) {
+            //       s.add(f)
+            //     }
+            //   });
 
-              return Array.from(s).map(a => {
+            //   return Array.from(s).map(a => {
                 
-                return {
+            //     return {
 
-                  text: a.toUpperCase(),
-                  value: a
-                }
-              });
+            //       text: a.toUpperCase(),
+            //       value: a
+            //     }
+            //   });
                 
-            },            
+            // },            
 
 
         },
@@ -123,7 +102,10 @@
 
             })
 
-          }
+          }, 
+
+
+
 
         
         }
