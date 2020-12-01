@@ -4,27 +4,16 @@
 
         <v-row>
 
-                <v-col cols="12" md="4"> <!-- {{currentInstructor}} -->
-                  <!-- <v-select max-widh="30%"
+                <v-col cols="12" md="4">
+         
+                    <v-select max-widh="30%" v-model="currentInstructor"
                                       :items="instructors"
                                       
                                       item-text="name"
                                       item-value="id"
-                                      label="Select an Instructor"
-                                      :value="$store.getters.preselectedValueObject(intID)"
-                                      @input="setSelectedObj"
+                                      label="Select Instructor"
                                       >
-                                      </v-select> -->
-                    <!-- <v-select max-widh="30%" 
-                                      :items="instructors"
-                                      
-                                      item-text="name"
-                                      item-value="id"
-                                      label="Select an Instructor"
-                                      :value="preselectedValueObject"
-                                      @input="setSelectedObj"
-                                      >
-                                      </v-select> -->
+                                      </v-select>
                 </v-col>
                 <v-col cols="12" md="8">
                   <RangePicker @reloadData="loadData"/>
@@ -81,8 +70,6 @@
               {text : "WC2", align: 'left', value: "wc2"},
               ],
 
-
-              intID :  parseInt(this.id) || null,
               currentInstructor : null
              // dialog : false
              
@@ -93,10 +80,10 @@
 
           this.$store.dispatch('fetchInstructors')
 
-          // this.$store.dispatch('fetchJumpsbyInstructor', {
-          //       range : this.getDefaultWeek()
+          this.$store.dispatch('fetchJumpsbyInstructor', {
+                range : this.getDefaultWeek()
 
-          //   })
+            })
 
 
         },
@@ -107,6 +94,16 @@
             ...mapState(['detail']),
           ...mapState(['instructors']),
 
+          detailbyID () {
+
+            if (this.detail.length > 0)
+
+           return this.getDetailbyID(this.currentInstructor)
+
+         else return []
+           // return this.$store.getters.getDetailById(this.intID)
+          },
+
         },
 
 
@@ -114,6 +111,8 @@
 
           currentInstructor(val) {
             console.log("currentInstructor", val)
+
+            //this.detailbyID(val)
           }
 
       },
@@ -130,14 +129,10 @@
 
           },
 
-          detailbyID () {
+          getDetailbyID (id) {
 
-
-            //if this.detail.length == 0
-            
-            //const id = parseInt(this.id)
-          // return this.detail.filter(detail => detail.id == this.intID)
-            //return this.$store.getters.getDetailById(this.intID)
+           return this.detail.filter(detail => detail.id == id)
+           // return this.$store.getters.getDetailById(this.intID)
           },
 
         
