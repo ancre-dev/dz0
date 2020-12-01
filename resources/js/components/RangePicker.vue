@@ -28,26 +28,38 @@
 import { mapState } from 'vuex'
   export default {
 
-    data: () => ({
+    // data: () => ({
 
-      dialog : false,
-      //range : 
+    //   dialog : false,
+    //   range : this.getDefaultWeek(),
+    //   //range : []
      
-    }),
+    // }),
+    data() {
 
+
+            return {
+
+              range : this.getDefaultWeek(),
+              dialog : false
+             
+            }
+        },
+
+    mounted ()  {
+
+     //this.range = this.getDefaultWeek()
+
+    },
 
     computed: {
-      //...mapState(['range']),
 
-
-      range () {
-        return this.getDefaultWeek()
-          //return this.$store.range
-      },
 
       dateRangeText () {
+        return this.range.join(' ~ ')
 
-        return this.$store.getters.dateRangeText
+        //return this.$store.getters.dateRangeText
+        }
       },
 
 
@@ -58,11 +70,10 @@ import { mapState } from 'vuex'
             
             if (val.length == 2) { //if the two dates have been selected
 
-              this.$store.dispatch('fetchJumpsbyRange', {
-               type : this.type,
-                range : val
+            
+                this.$emit('reloadData', val)
+              //this.reloadData(val)
 
-            })
 
               this.dialog = false
 
@@ -70,9 +81,15 @@ import { mapState } from 'vuex'
           }
             
         },
+
+
+        methods : {
+
+            loadData(range) { this.$emit('reloadData', range) }
+        }
         
      
     
-    }
+    
   }
 </script>

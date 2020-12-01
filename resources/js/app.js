@@ -11,9 +11,6 @@ Vue.use(Vuetify)
 
 Vue.mixin({
   methods: {
-    globalHelper: function () {
-      alert("Hello world")
-    },
 
     getDefaultWeek() {
               var now = new Date(),
@@ -52,12 +49,7 @@ const app = new Vue({
     router,
     store,
     methods : {
-              //     sum (items, prop){
 
-              //     return items.reduce( function(a, b){
-              //         return a + b[prop];
-              //     }, 0);
-              // },
     }
 });
 

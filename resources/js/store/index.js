@@ -224,7 +224,7 @@ export default new Vuex.Store({
             };
 
 
-            commit('SET_RANGE', params.filter.range)
+            
             const rTotals = await axios.get(`/api/jumps/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
@@ -288,9 +288,9 @@ export default new Vuex.Store({
 
     getters: {
 
-        dateRangeText : state => {
+      //   dateRangeText : state => {
 
-        return state.range.join(' ~ ')
-      },
+      //   return state.range.join(' ~ ')
+      // },
     }
 })

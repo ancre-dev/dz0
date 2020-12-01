@@ -21,9 +21,9 @@ import Dashboard from './pages/Dashboard'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
 import WeeklyJumps from './pages/WeeklyJumps'
-import JumpsbyRange from './reports/JumpsbyRange'
-import ReportbyDateRange from './reports/ReportbyDateRange'
-//import ReportDetail from './reports/ReportDetail'
+//import JumpsbyRange from './reports/JumpsbyRange'
+//import ReportbyDateRange from './reports/ReportbyDateRange'
+import InstructorsReport from './reports/InstructorsReport'
 
 
 Vue.use(VueRouter)
@@ -49,9 +49,10 @@ export default new VueRouter({
         { path: '/products', component: Product },
          { path: '/cart/:customer_id', component: Cart,  props: true },
         // { path: '/totals/:type/:year', component: Totals,  props: true },
-         { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
-        { path: '/jumpsbydates', component: JumpsbyRange },
-        { path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
+        // { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
+        //{ path: '/jumpsbydates', component: JumpsbyRange },
+        //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
         //{ path: '/reportdetail/', component: ReportDetail,  props: true },
+        { path: '/instructorsreport', component: InstructorsReport }
     ]
 })

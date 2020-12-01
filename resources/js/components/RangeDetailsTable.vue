@@ -23,9 +23,9 @@
                 <template slot="body.append">
                     <tr class="pink--text">
                         <th class="title">Totals</th>
-                        <th class="title">{{ sumField('jumps') }}</th>
-                        <th class="title">{{ sumField('wc1') }}</th>
-                        <th class="title">{{ sumField('wc1') }}</th>
+                        <th class="title">{{ sum('jumps') }}</th>
+                        <th class="title">{{ sum('wc1') }}</th>
+                        <th class="title">{{ sum('wc1') }}</th>
                         
                     </tr>
                 </template>
@@ -51,19 +51,9 @@
         },
 
 
-
-        // mounted () {
-        //     this.$store.dispatch('fetchJumpsbyRange', {
-        //        type : this.type,
-        //         range : this.range
-
-        //     })
-        //},
-
-
         computed: {
             ...mapState(['detail']),
-            // ...mapState(['range']),
+
 
 
             headers() {
@@ -97,8 +87,6 @@
         methods: {
 
 
-
-          
 
         
         }
