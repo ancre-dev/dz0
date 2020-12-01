@@ -9,11 +9,20 @@
                   :items-per-page="10"
                   class="elevation-1">
                   </v-data-table>
+
+
+                <template v-slot:item.detail="{ item }">
+
+                  <v-btn icon color="green" class="mx-2" @click="getdetail(item)">
+                    <v-icon left>mdi-account-details</v-icon>
+                  </v-btn>
+
+              </template>
               
-              <!-- <v-data-table 
-                  :headers="headers" 
+              <v-data-table 
+                  :headers="headersDetails" 
                   :items="detail" item-key="id">
-                  <template v-slot:item="{ item }">
+                   <template v-slot:item="{ item }">
                       <tr>
                           <td>{{item.name}}</td>
                           <td>{{item.jumps}}</td>
@@ -22,7 +31,7 @@
                           
                       </tr>
                   </template>
-                  <template slot="body.append">
+                 <!-- <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
                           <th class="title">{{ sum('jumps') }}</th>
@@ -30,8 +39,8 @@
                           <th class="title">{{ sum('wc1') }}</th>
                           
                       </tr>
-                  </template>
-              </v-data-table> -->
+                  </template> -->
+              </v-data-table>
             </v-main>
     
 </template>
@@ -63,13 +72,17 @@
 
             })
 
+
+          // this.$store.dispatch('fetchJumpsbyInstructor', {
+          //       range : this.getDefaultWeek()
+
+          //   })
+
         },
 
 
         computed: {
             ...mapState(['totals']),
-            //...mapState(['detail']),
-
 
 
             headers() {

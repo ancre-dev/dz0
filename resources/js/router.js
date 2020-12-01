@@ -22,7 +22,7 @@ import Product from './pages/Product'
 import Cart from './pages/Cart'
 import WeeklyJumps from './pages/WeeklyJumps'
 //import JumpsbyRange from './reports/JumpsbyRange'
-//import ReportbyDateRange from './reports/ReportbyDateRange'
+import RangeDetail from './reports/RangeDetail'
 import InstructorsReport from './reports/InstructorsReport'
 
 
@@ -52,7 +52,9 @@ export default new VueRouter({
         // { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
         //{ path: '/jumpsbydates', component: JumpsbyRange },
         //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
-        //{ path: '/reportdetail/', component: ReportDetail,  props: true },
-        { path: '/instructorsreport', component: InstructorsReport }
+       
+        { path: '/instructorsreport', component: InstructorsReport },
+         { path: '/rangedetail/', component: RangeDetail,  props: true },
+
     ]
 })

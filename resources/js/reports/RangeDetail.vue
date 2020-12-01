@@ -1,132 +1,115 @@
 <template>
-    <v-main class="pa-2" fluid>
-        
-          <v-data-table
-              :headers="headers"
-              :items="totals"
-              :items-per-page="10"
-              class="elevation-1">
-                <template v-slot:item.detail="{ item }">
+    
+            <v-main class="pa-2" fluid>
 
-            <v-btn icon color="green" class="mx-2" @click="getdetail(item)">
-              <v-icon left>mdi-account-details</v-icon>
-            </v-btn>
+              <RangePicker @reloadData="loadData"/>
 
-        </template>
+              
+              <v-data-table 
+                  :headers="headers" 
+                  :items="detail" item-key="id">
+                   <template v-slot:item="{ item }">
+                      <tr>
+                          <td>{{item.jumpsDate}}</td>
+                          <td>{{item.jumps}}</td>
+                          <td>{{item.wc1}}</td>
+                          <td>{{item.wc2}}</td>
+                          
+                      </tr>
+                  </template>
+                 <template slot="body.append">
+                      <tr class="pink--text">
+                          <th class="title">Totals</th>
+                          <th class="title">{{ sum(detail, 'jumps') }}</th>
+                          <th class="title">{{ sum(detail, 'wc1') }}</th>
+                          <th class="title">{{ sum(detail, 'wc2') }}</th>
+                          
+                      </tr>
+                  </template>
               </v-data-table>
-
-    </v-main>
+            </v-main>
+    
 </template>
 
 <script>
     import { mapState } from 'vuex'
-  
+    import RangePicker from '../components/RangePicker.vue'
 
     export default {
+
+      components : { RangePicker }, 
       
         data() {
 
 
             return {
 
-              range : this.getDefaultWeek(),
-              dialog : false
+              headers : [
+              {text : "Date", value: "jumpDate"},
+              {text : "Jumps", value: "jumps"},
+              {text : "WC1", value: "wc1"},
+              {text : "WC2", value: "wc2"},
+              ]
+             // dialog : false
              
             }
         },
 
-        props : {
-
-
-          type :  { type : String, default : 'instructors' },
-          // year: {
-          //   type: String,
-          //   default: function() {
-          //     var d = new Date();
-
-          //     return d.getFullYear().toString()
-          //   }
-          //},
-          // range : { type : Array, default : }
-        },
-
         mounted () {
-            this.$store.dispatch('fetchJumpsbyRange', {
-               type : this.type,
-                range : this.range
+
+
+          this.$store.dispatch('fetchJumpsbyInstructor', {
+                range : this.getDefaultWeek()
 
             })
+
         },
 
 
         computed: {
-            ...mapState(['totals']),
-            ...mapState(['range']),
+
+            ...mapState(['detail']),
 
 
-            headers() {
-              let s = new Set();
-              var f;
+
+            // headers() {
+            //   let s = new Set();
+            //   var f;
 
 
-              this.totals.forEach(item => {
-                for (f in item) {
-                  s.add(f)
-                }
-              });
+            //   this.detail.forEach(item => {
+            //     for (f in item) {
+            //       s.add(f)
+            //     }
+            //   });
 
-              return Array.from(s).map(a => {
+            //   return Array.from(s).map(a => {
                 
-                return {
+            //     return {
 
-                  text: a.toUpperCase(),
-                  value: a
-                }
-              });
+            //       text: a.toUpperCase(),
+            //       value: a
+            //     }
+            //   });
                 
-            },            
+            // },            
 
-
-          dateRangeText () {
-              return this.range.join(' ~ ')
-            },
 
         },
 
-        watch: {
 
-          range (val) {
+        
 
-            
-            if (val.length == 2) { //if the two dates have been selected
+        methods: {
 
-              this.$store.dispatch('fetchJumpsbyRange', {
-               type : this.type,
-                range : val
+          loadData(range) {
+
+              this.$store.dispatch('fetchJumpsbyInstructor', {
+                range : range
 
             })
 
-              this.dialog = false
-
-            }
           }
-            // dialog (val) {
-                
-            //   //  val || this.close()
-            // },
-        },
-        
-        methods: {
-
-
-          getdetail() {
-
-
-            //fetchData
-
-          }
-
-          
 
         
         }

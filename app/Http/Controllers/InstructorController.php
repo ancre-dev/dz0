@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Instructor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 
 class InstructorController extends Controller
 {
@@ -46,23 +48,35 @@ class InstructorController extends Controller
 
 
 
-        public function detail($id)
+        public function detail(Request $request)
     {
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-        $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps, 
+        // $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps, 
+        // SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
+        // SUM( IF(j.overweight >= 50,1, 0) ) as wc2, i.id as detail
+        // from jumps j
+        // INNER join instructors i ON i.id = j.instructor_id 
+        // WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
+        // GROUP BY j.instructor_id, j.startTime
+        // ORDER BY i.name ASC';
+
+        $query = 'SELECT date(j.startTime) as jumpsDate, i.id, i.name, COUNT(j.instructor_id) as jumps, 
         SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
-        SUM( IF(j.overweight >= 50,1, 0) ) as wc2, i.id as detail
+        SUM( IF(j.overweight >= 50,1, 0) ) as wc2
         from jumps j
         INNER join instructors i ON i.id = j.instructor_id 
         WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
-        GROUP BY j.instructor_id
-        ORDER BY i.name ASC';
+        GROUP BY date(j.startTime), j.instructor_id
+        ORDER BY i.name, j.startTime DESC';
 
         $detail = DB::select( DB::raw($query));
 
-
+        collect($detail)->map(function ($d) {
+                $d->wc1 = intval($d->wc1);
+                $d->wc2 = intval($d->wc2);
+            });
 
         return $detail;
 

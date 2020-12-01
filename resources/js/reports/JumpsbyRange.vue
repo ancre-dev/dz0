@@ -66,8 +66,14 @@
         },
 
         mounted () {
+
             this.$store.dispatch('fetchJumpsbyRange', {
                type : this.type,
+                range : this.getDefaultWeek()
+
+            })
+
+            this.$store.dispatch('fetchJumpsbyInstructor', {
                 range : this.getDefaultWeek()
 
             })
@@ -76,6 +82,8 @@
 
         computed: {
             ...mapState(['totals']),
+            ...mapState(['detail']),
+
 
 
             headers() {

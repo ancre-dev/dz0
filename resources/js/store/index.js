@@ -26,6 +26,7 @@ export default new Vuex.Store({
         owc : { wc1 : 35, wc2 : 1.5 },
 
         range : [],
+        detail : []
     },
 
     mutations: {
@@ -60,7 +61,7 @@ export default new Vuex.Store({
             state.totals = totals
         },
 
-        SET_DETAIL (state, totals) {
+        SET_DETAIL (state, detail) {
             state.detail = detail
         },
 
@@ -236,12 +237,13 @@ export default new Vuex.Store({
         async fetchJumpsbyInstructor({ commit }, filter) {
 
             let params = {
-                filter : { range : state.range }
+                filter 
             };
 
 
-            const rTotals = await axios.get(`/api/instructors/detail`, {params})
-            const detail = rTotals.detail
+            const rDetail = await axios.get(`/api/instructors/detail`, {params})
+            const detail = rDetail.data
+
             commit('SET_DETAIL', detail)
 
             
