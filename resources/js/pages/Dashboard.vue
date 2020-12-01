@@ -80,6 +80,7 @@
             header : "Reports", 
             items : [
               { path: '/instructorsreport', title: 'Jumps per Instructor' },
+              { path: '/rangedetail', title: 'Reports by Day' },
               { path: '/canceled', title: 'Canceled' },
               //{ path: '/results', title: 'Search' },
             ]

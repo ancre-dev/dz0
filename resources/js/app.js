@@ -9,20 +9,38 @@ Vue.config.productionTip = false
 
 Vue.use(Vuetify)
 
+Date.prototype.addDays = function (days) {
+  let date = new Date(this.valueOf());
+  date.setDate(date.getDate() + days);
+  return date;
+}
+
+
+Date.prototype.yyyymmdd = function() {
+  var mm = this.getMonth() + 1; // getMonth() is zero-based
+  var dd = this.getDate();
+
+  return [this.getFullYear(),
+          (mm>9 ? '' : '0') + mm,
+          (dd>9 ? '' : '0') + dd
+         ].join('-');
+};
+
 Vue.mixin({
   methods: {
 
     getDefaultWeek() {
-              var now = new Date(),
-               daysAfterLastThursday = (-7 + 4) - now.getDay(), // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
+      //
+              var now = new Date();
+
+               var daysAfterLastThursday = (-7 + 4) - now.getDay(), // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
                currentMs = now.getTime(),
                lastThursday = new Date(currentMs + (daysAfterLastThursday * 24 * 60 * 60 * 1000)),
-               endRange = new Date();
-               
-               endRange.setDate(lastThursday.getDate() + 6);
-               
+               endRange = new Date(lastThursday.getFullYear(),
+                lastThursday.getMonth(),
+                lastThursday.getDate());
 
-               return [lastThursday.yyyymmdd(), endRange.yyyymmdd()]
+               return [lastThursday.yyyymmdd(), endRange.addDays(6).yyyymmdd()]
           },
           
     sum (items, prop){

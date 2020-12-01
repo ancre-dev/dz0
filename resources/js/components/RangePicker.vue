@@ -1,7 +1,7 @@
 <template>
  <div>
    <v-toolbar flat>
-   
+  
     <v-text-field
             v-model="dateRangeText"
             label="Currently viewing data for"
@@ -9,8 +9,16 @@
             readonly
             
           ></v-text-field>
-   <v-spacer></v-spacer>
+   <!-- <v-spacer></v-spacer> -->
    <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-reload</v-icon> Change dates</v-btn>
+
+<v-btn v-if="isByDay" color="green" class="mx-2" to="/instructorsreport" link>
+    <v-icon left>mdi-calendar-range</v-icon> View All
+    </v-btn>
+    <v-btn v-else color="green" class="mx-2" to="/rangedetail" link>
+    <v-icon left>mdi-account-details</v-icon> View By Day
+    </v-btn>
+
    </v-toolbar>
    
    <v-dialog v-model="dialog">
@@ -36,8 +44,6 @@ import { mapState } from 'vuex'
      
     // }),
     data() {
-
-
             return {
 
               range : this.getDefaultWeek(),
@@ -48,11 +54,20 @@ import { mapState } from 'vuex'
 
     mounted ()  {
 
+      
+
      //this.range = this.getDefaultWeek()
 
     },
 
     computed: {
+
+
+      isByDay () {
+        return this.$route.name == 'rangedetail'
+      },
+
+
 
 
       dateRangeText () {

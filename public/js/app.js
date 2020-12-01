@@ -1941,13 +1941,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-Date.prototype.yyyymmdd = function () {
-  var mm = this.getMonth() + 1; // getMonth() is zero-based
-
-  var dd = this.getDate();
-  return [this.getFullYear(), (mm > 9 ? '' : '0') + mm, (dd > 9 ? '' : '0') + dd].join('-');
-};
-
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -2091,6 +2084,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   // data: () => ({
@@ -2107,6 +2108,9 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {//this.range = this.getDefaultWeek()
   },
   computed: {
+    isByDay: function isByDay() {
+      return this.$route.name == 'rangedetail';
+    },
     dateRangeText: function dateRangeText() {
       return this.range.join(' ~ '); //return this.$store.getters.dateRangeText
     }
@@ -3185,6 +3189,9 @@ __webpack_require__.r(__webpack_exports__);
         items: [{
           path: '/instructorsreport',
           title: 'Jumps per Instructor'
+        }, {
+          path: '/rangedetail',
+          title: 'Reports by Day'
         }, {
           path: '/canceled',
           title: 'Canceled'
@@ -6450,27 +6457,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -6478,34 +6464,34 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
-    return {// dialog : false
+    return {
+      headers: [{
+        text: "Name",
+        align: 'left',
+        value: "name"
+      }, {
+        text: "Jumps",
+        align: 'left',
+        value: "jumps"
+      }, {
+        text: "WC1",
+        align: 'left',
+        value: "wc1"
+      }, {
+        text: "WC2",
+        align: 'left',
+        value: "wc2"
+      }] // dialog : false
+
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchJumpsbyRange', {
       type: 'instructors',
       range: this.getDefaultWeek()
-    }); // this.$store.dispatch('fetchJumpsbyInstructor', {
-    //       range : this.getDefaultWeek()
-    //   })
+    });
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['totals'])), {}, {
-    headers: function headers() {
-      var s = new Set();
-      var f;
-      this.totals.forEach(function (item) {
-        for (f in item) {
-          s.add(f);
-        }
-      });
-      return Array.from(s).map(function (a) {
-        return {
-          text: a.toUpperCase(),
-          value: a
-        };
-      });
-    }
-  }),
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['totals'])),
   methods: {
     loadData: function loadData(range) {
       this.$store.dispatch('fetchJumpsbyRange', {
@@ -6568,11 +6554,34 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  props: {
+    id: {
+      type: String,
+      "default": "0"
+    }
   },
   data: function data() {
     return {
@@ -6592,21 +6601,37 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "WC2",
         align: 'left',
         value: "wc2"
-      }] // dialog : false
+      }],
+      currentInstructor: null // dialog : false
 
     };
   },
   mounted: function mounted() {
+    this.$store.dispatch('fetchInstructors');
     this.$store.dispatch('fetchJumpsbyInstructor', {
       range: this.getDefaultWeek()
     });
   },
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detail'])),
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
+    detailbyID: function detailbyID() {
+      if (this.detail.length > 0) return this.getDetailbyID(this.currentInstructor);else return []; // return this.$store.getters.getDetailById(this.intID)
+    }
+  }),
+  watch: {// currentInstructor(val) {
+    //   console.log("currentInstructor", val)
+    //   //this.detailbyID(val)
+    // }
+  },
   methods: {
     loadData: function loadData(range) {
       this.$store.dispatch('fetchJumpsbyInstructor', {
         range: range
       });
+    },
+    getDetailbyID: function getDetailbyID(id) {
+      return this.detail.filter(function (detail) {
+        return detail.id == id;
+      }); // return this.$store.getters.getDetailById(this.intID)
     }
   }
 });
@@ -6720,7 +6745,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.report_detail td { text-align: left;\n}", ""]);
+exports.push([module.i, "\n.report_detail td { text-align: left;\n}\n.report_detail  .v-text-field__details { display: none;\n}\n", ""]);
 
 // exports
 
@@ -26165,8 +26190,6 @@ var render = function() {
             }
           }),
           _vm._v(" "),
-          _c("v-spacer"),
-          _vm._v(" "),
           _c(
             "v-btn",
             {
@@ -26180,7 +26203,37 @@ var render = function() {
             },
             [_c("v-icon", [_vm._v("mdi-reload")]), _vm._v(" Change dates")],
             1
-          )
+          ),
+          _vm._v(" "),
+          _vm.isByDay
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "mx-2",
+                  attrs: { color: "green", to: "/instructorsreport", link: "" }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v("mdi-calendar-range")
+                  ]),
+                  _vm._v(" View All\n    ")
+                ],
+                1
+              )
+            : _c(
+                "v-btn",
+                {
+                  staticClass: "mx-2",
+                  attrs: { color: "green", to: "/rangedetail", link: "" }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v("mdi-account-details")
+                  ]),
+                  _vm._v(" View By Day\n    ")
+                ],
+                1
+              )
         ],
         1
       ),
@@ -31862,72 +31915,13 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "v-main",
-    {
-      staticClass: "pa-2",
-      attrs: { fluid: "" },
-      scopedSlots: _vm._u([
-        {
-          key: "item.detail",
-          fn: function(ref) {
-            var item = ref.item
-            return [
-              _c(
-                "v-btn",
-                {
-                  staticClass: "mx-2",
-                  attrs: { icon: "", color: "green" },
-                  on: {
-                    click: function($event) {
-                      return _vm.getdetail(item)
-                    }
-                  }
-                },
-                [
-                  _c("v-icon", { attrs: { left: "" } }, [
-                    _vm._v("mdi-account-details")
-                  ])
-                ],
-                1
-              )
-            ]
-          }
-        }
-      ])
-    },
+    { staticClass: "pa-2", attrs: { fluid: "" } },
     [
       _c("RangePicker", { on: { reloadData: _vm.loadData } }),
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
         attrs: { headers: _vm.headers, items: _vm.totals, "items-per-page": 10 }
-      }),
-      _vm._v(" "),
-      _vm._v(" "),
-      _c("v-data-table", {
-        attrs: {
-          headers: _vm.headersDetails,
-          items: _vm.detail,
-          "item-key": "id"
-        },
-        scopedSlots: _vm._u([
-          {
-            key: "item",
-            fn: function(ref) {
-              var item = ref.item
-              return [
-                _c("tr", [
-                  _c("td", [_vm._v(_vm._s(item.name))]),
-                  _vm._v(" "),
-                  _c("td", [_vm._v(_vm._s(item.jumps))]),
-                  _vm._v(" "),
-                  _c("td", [_vm._v(_vm._s(item.wc1))]),
-                  _vm._v(" "),
-                  _c("td", [_vm._v(_vm._s(item.wc2))])
-                ])
-              ]
-            }
-          }
-        ])
       })
     ],
     1
@@ -31957,15 +31951,53 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "v-main",
-    { staticClass: "pa-2", attrs: { fluid: "" } },
+    { staticClass: "pa-2 report_detail", attrs: { fluid: "" } },
     [
-      _c("RangePicker", { on: { reloadData: _vm.loadData } }),
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "4" } },
+            [
+              _c("v-select", {
+                attrs: {
+                  "max-widh": "30%",
+                  items: _vm.instructors,
+                  "item-text": "name",
+                  "item-value": "id",
+                  label: "Select Instructor"
+                },
+                model: {
+                  value: _vm.currentInstructor,
+                  callback: function($$v) {
+                    _vm.currentInstructor = $$v
+                  },
+                  expression: "currentInstructor"
+                }
+              })
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "8" } },
+            [_c("RangePicker", { on: { reloadData: _vm.loadData } })],
+            1
+          )
+        ],
+        1
+      ),
       _vm._v(" "),
       _c(
         "v-data-table",
         {
-          staticClass: "report_detail",
-          attrs: { headers: _vm.headers, items: _vm.detail, "item-key": "id" },
+          attrs: {
+            headers: _vm.headers,
+            items: _vm.detailbyID,
+            "item-key": "id"
+          },
           scopedSlots: _vm._u([
             {
               key: "item",
@@ -31993,15 +32025,15 @@ var render = function() {
               _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.detail, "jumps")))
+                _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "jumps")))
               ]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.detail, "wc1")))
+                _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "wc1")))
               ]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.detail, "wc2")))
+                _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "wc2")))
               ])
             ])
           ])
@@ -92237,17 +92269,31 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 window.Vue = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.config.productionTip = false;
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuetify__WEBPACK_IMPORTED_MODULE_3___default.a);
+
+Date.prototype.addDays = function (days) {
+  var date = new Date(this.valueOf());
+  date.setDate(date.getDate() + days);
+  return date;
+};
+
+Date.prototype.yyyymmdd = function () {
+  var mm = this.getMonth() + 1; // getMonth() is zero-based
+
+  var dd = this.getDate();
+  return [this.getFullYear(), (mm > 9 ? '' : '0') + mm, (dd > 9 ? '' : '0') + dd].join('-');
+};
+
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
   methods: {
     getDefaultWeek: function getDefaultWeek() {
-      var now = new Date(),
-          daysAfterLastThursday = -7 + 4 - now.getDay(),
+      //
+      var now = new Date();
+      var daysAfterLastThursday = -7 + 4 - now.getDay(),
           // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
       currentMs = now.getTime(),
           lastThursday = new Date(currentMs + daysAfterLastThursday * 24 * 60 * 60 * 1000),
-          endRange = new Date();
-      endRange.setDate(lastThursday.getDate() + 6);
-      return [lastThursday.yyyymmdd(), endRange.yyyymmdd()];
+          endRange = new Date(lastThursday.getFullYear(), lastThursday.getMonth(), lastThursday.getDate());
+      return [lastThursday.yyyymmdd(), endRange.addDays(6).yyyymmdd()];
     },
     sum: function sum(items, prop) {
       return items.reduce(function (a, b) {
@@ -94330,11 +94376,12 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
   //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
   {
     path: '/instructorsreport',
-    component: _reports_InstructorsReport__WEBPACK_IMPORTED_MODULE_21__["default"]
+    component: _reports_InstructorsReport__WEBPACK_IMPORTED_MODULE_21__["default"],
+    name: 'rangereport'
   }, {
-    path: '/rangedetail/',
+    path: '/rangedetail',
     component: _reports_RangeDetail__WEBPACK_IMPORTED_MODULE_20__["default"],
-    props: true
+    name: 'rangedetail'
   }]
 }));
 
@@ -94866,8 +94913,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     }
   },
   modules: {},
-  getters: {//   dateRangeText : state => {
-    //   return state.range.join(' ~ ')
+  getters: {// getDetailById: (state) => (id) => {
+    //   return state.detail.filter(detail => detail.id == id)
     // },
   }
 }));

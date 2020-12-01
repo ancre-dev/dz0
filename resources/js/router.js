@@ -53,8 +53,8 @@ export default new VueRouter({
         //{ path: '/jumpsbydates', component: JumpsbyRange },
         //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
        
-        { path: '/instructorsreport', component: InstructorsReport },
-         { path: '/rangedetail/', component: RangeDetail,  props: true },
+        { path: '/instructorsreport', component: InstructorsReport, name : 'rangereport' },
+         { path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
 
     ]
 })

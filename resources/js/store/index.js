@@ -290,9 +290,11 @@ export default new Vuex.Store({
 
     getters: {
 
-      //   dateRangeText : state => {
+      // getDetailById: (state) => (id) => {
 
-      //   return state.range.join(' ~ ')
+      //   return state.detail.filter(detail => detail.id == id)
       // },
+
+
     }
 })
