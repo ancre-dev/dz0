@@ -109,11 +109,11 @@
 
         watch : { 
 
-          currentInstructor(val) {
-            console.log("currentInstructor", val)
+          // currentInstructor(val) {
+          //   console.log("currentInstructor", val)
 
-            //this.detailbyID(val)
-          }
+          //   //this.detailbyID(val)
+          // }
 
       },
         
