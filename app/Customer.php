@@ -26,7 +26,7 @@ class Customer extends Model
 
 	public function merch()
     {
-        return $this->belongsToMany('App\Merch','bills');
+        return $this->belongsToMany('App\Merch','bills')->withPivot('paymentMethod','price','notes');
     }
 
 }

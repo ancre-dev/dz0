@@ -17,6 +17,9 @@ class CreateCustomerMerchTable extends Migration
             $table->id();
             $table->integer('customer_id')->unsigned();
             $table->integer('merch_id')->unsigned();
+            $table->String('paymentMethod')->nullable();
+            $table->String('notes')->nullable();
+            $table->integer('price')->nullable();
             $table->timestamps();
         });
     }

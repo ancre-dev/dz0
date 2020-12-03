@@ -56,7 +56,7 @@
 
       components : { RangePicker }, 
 
-      props : { id : {type : String, default : "0" }},
+      // props : { id : {type : String, default : "0" }},
       
         data() {
 

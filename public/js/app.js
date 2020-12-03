@@ -6577,12 +6577,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   components: {
     RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
-  props: {
-    id: {
-      type: String,
-      "default": "0"
-    }
-  },
+  // props : { id : {type : String, default : "0" }},
   data: function data() {
     return {
       headers: [{
