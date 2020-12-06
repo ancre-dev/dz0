@@ -22,7 +22,7 @@
                                   v-model="editedItem.billItems"
                                   :items="filteredMerch"
                                   :rules="mRules"
-                                  label="Add more Merch and Addons"
+                                  label="Search to find and add a Product"
                                   item-text="name"
                                   item-value="id"
                                   multiple

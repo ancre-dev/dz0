@@ -109,18 +109,18 @@ class FlightController extends Controller
 
         $flight = Flight::find($id);
 
-        // $flight->jumps()->update(['status' => 4]);
+        $flight->jumps()->update(['status' => 4]);
 
-        // if( $flight->update([
-        //     'land_time' => $d,
-        //     'status' => 4
-        // ]))
+        if( $flight->update([
+            'land_time' => $d,
+            'status' => 4
+        ]))
 
-        // return $flight;
+        return $flight;
 
-        // else return response('There was an error, please refresh the page and try again', 404);
+        else return response('There was an error, please refresh the page and try again', 404);
 
-        //return $flight;
+        return $flight;
     }
 
 

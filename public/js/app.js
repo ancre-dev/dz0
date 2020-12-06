@@ -27312,7 +27312,7 @@ var render = function() {
                             attrs: {
                               items: _vm.filteredMerch,
                               rules: _vm.mRules,
-                              label: "Add more Merch and Addons",
+                              label: "Search to find and add a Product",
                               "item-text": "name",
                               "item-value": "id",
                               multiple: "",
@@ -29177,7 +29177,7 @@ var render = function() {
           _c(
             "v-list",
             [
-              _c("v-subheader", [_vm._v("Click on a Load to view")]),
+              _c("v-subheader", [_vm._v("Click on a Load to view it")]),
               _vm._v(" "),
               _vm._l(_vm.landedloads, function(f) {
                 return _c(

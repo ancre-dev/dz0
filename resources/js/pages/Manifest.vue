@@ -23,7 +23,7 @@
        <v-bottom-sheet v-model="landedLoadsSheet">
   
           <v-list>
-            <v-subheader>Click on a Load to view</v-subheader>
+            <v-subheader>Click on a Load to view it</v-subheader>
             <v-list-item 
               v-for="f in landedloads"
               :key="f.number"
@@ -336,7 +336,7 @@
               </v-col>
               
         </v-row>    
-          
+
           </v-item-group>
 
         </v-card>
