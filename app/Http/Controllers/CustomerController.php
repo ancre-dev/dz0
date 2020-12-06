@@ -343,6 +343,10 @@ class CustomerController extends Controller
 
         if(isset($request->billItems)) {
 
+
+            $customer->merch()->updateExistingPivot($request->billItems, 
+                ['paymentMethod' => $request->paymentMethod]);
+
              $stock = DB::table('merches')
               ->whereIn('id', $request->billItems)
               ->where('category','=','merch')
@@ -363,12 +367,12 @@ class CustomerController extends Controller
     public function withaddons()
     {
 
-    date_default_timezone_set('America/Phoenix');
+    //date_default_timezone_set('America/Phoenix');
       
     $customer_fields = ['fullName', 'emailAddress', 'phoneNumber', 'gender', 'dateOfBirth','address1', "city","countryCode","state","postcode", 'weight','height'];
 
 
-    $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'paymentMethod', 'transport','notes', 'creationAgent', 'jumps.group'];
+    $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
 
 
 

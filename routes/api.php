@@ -27,6 +27,7 @@ Route::put('jumps/reschedule/{id}', 'JumpController@reschedule');
 Route::put('flights/depart/{id}', 'FlightController@depart');
 Route::put('flights/land/{id}', 'FlightController@land');
 Route::put('flights/cancel/{id}', 'FlightController@cancel');
+Route::get('flights/{date}', 'FlightController@index');
 
 
 Route::post('jumps/assign/{id}', 'JumpController@assign');

@@ -16,15 +16,17 @@ class FlightController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($date)
     {
-        //date_default_timezone_set('America/Phoenix');
+        
+
+        $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d'); 
 
         $flights = DB::table('flights')
-        ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, canopies, flights.notes, pilot_id, plain_id, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
+        ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, flights.notes, pilot_id, plain_id, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
         ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
         ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
-        ->whereDate('flights.created_at', '=', date('Y-m-d'))
+        ->whereDate('flights.created_at', '=', $filter_date)
             ->get();
 
   
@@ -107,16 +109,16 @@ class FlightController extends Controller
 
         $flight = Flight::find($id);
 
-        $flight->jumps()->update(['status' => 4]);
+        // $flight->jumps()->update(['status' => 4]);
 
-        if( $flight->update([
-            'land_time' => $d,
-            'status' => 4
-        ]))
+        // if( $flight->update([
+        //     'land_time' => $d,
+        //     'status' => 4
+        // ]))
 
-        return $flight;
+        // return $flight;
 
-        else return response('There was an error, please refresh the page and try again', 404);
+        // else return response('There was an error, please refresh the page and try again', 404);
 
         //return $flight;
     }

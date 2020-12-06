@@ -174,9 +174,9 @@ export default new Vuex.Store({
             commit('SET_PLAIN', plains)
         },
 
-        async reloadManifest ({ commit }) {
+        async reloadManifest ({ commit }) { //So it can just keep working the way it is
 
-            const rflights = await axios.get(`/api/flights`)
+            const rflights = await axios.get(`/api/flights/today`)
             const flights = rflights.data
             commit('SET_FLIGHTS', flights)
 
@@ -196,9 +196,13 @@ export default new Vuex.Store({
         },
 
 
-        async reloadFlights ({ commit }) {
+        async getFlightsbyDate ({ commit }, filter) {
 
-            const rflights = await axios.get(`/api/flights`)
+             let params = {
+                filter
+            };
+
+            const rflights = await axios.get(`/api/flights/` + params.filter )
             const flights = rflights.data
             commit('SET_FLIGHTS', flights)
 

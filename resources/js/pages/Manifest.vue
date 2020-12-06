@@ -1,12 +1,11 @@
 <template>
   <v-container class="">
+   
+    <DayPicker @reloadData="loadData"/>
         <v-toolbar 
           color="white"
           flat class="fixed-bar"
-
         >
-    
-          
      <v-badge
           color="blue"
           :content="landedloads.length"
@@ -16,7 +15,7 @@
         </v-badge>
           <v-spacer></v-spacer>
     
-          <v-btn @click="dialog = true" color="primary" dark><v-icon>mdi-plus</v-icon> Add Load</v-btn>
+          <v-btn :disabled="!viewingToday" @click="dialog = true" color="primary"><v-icon>mdi-plus</v-icon> Add Load</v-btn>
           
           
     
@@ -47,9 +46,7 @@
 
     <v-row>      
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-                  <!-- <template v-slot:activator="{ on }">
-                      <v-btn class="float-right" color="primary" dark v-on="on">Add Load</v-btn>
-                  </template> -->
+                  
                   <v-card color="lighten-1">
                       
                               
@@ -60,20 +57,7 @@
 
 
                                     <v-col  cols="12" md="6">
-                                       <!--  <v-select
-                                            v-model="editedItem.status"
-                                            :items="status"
-                                            ref="status"
-                                            label="Status"
-                                            item-text="text"
-                                            item-value="id"
-                                            :value="editedItem.status"
-                                            persistent-hint
-                                            
-                                            outlined
-                                            hide-details
-                                          ></v-select>
-                                        <hr /> -->
+                                       
                                           <v-select
                                           v-model="editedItem.plain_id"
                                           :items="plains"
@@ -164,7 +148,7 @@
         </v-card>
       </v-dialog>
       <v-col
-        cols="6"
+        cols="12"
         md="3"
       >
 
@@ -176,35 +160,38 @@
         >
          
         
-      <v-list-item-group v-model="selectedJumps">
-          <template v-for="(item, i) in checkedin">
-                <v-list-item
-                  
-                  :key="`item-${i}`"
-                  :value="item.id"
-                  active-class="cyan lighten-3"
-                >
-                  <div>
-                    <em>{{item.code}}</em>
-                    <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
-
-                    <span v-if="item.instructorName !== null" class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small>
-
-                      <v-btn 
-                                  @click="removeInstructor(item)"
-                                  small
-                                  icon
-                                  depressed
-                                >
-                                  
-                                  <v-icon>mdi-close</v-icon>
-                                </v-btn>
-
-                    </span>
-                  </div>
-          </v-list-item>
-          </template>
-        </v-list-item-group>
+      
+        <v-list-item-group v-model="selectedJumps">
+            <template v-for="(item, i) in checkedin">
+                  <v-list-item
+                    
+                    :key="`item-${i}`"
+                    :value="item.id"
+                    active-class="cyan lighten-3"
+                    :disabled="!viewingToday"
+                  >
+                    <div>
+                      <em>{{item.code}}</em>
+                      <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
+        
+                      <span v-if="item.instructorName !== null" class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small>
+        
+                        <v-btn 
+                                    @click="removeInstructor(item)"
+                                    small
+                                    icon
+                                    depressed
+                                  >
+                                    
+                                    <v-icon>mdi-close</v-icon>
+                                  </v-btn>
+        
+                      </span>
+                    </div>
+            </v-list-item>
+            </template>
+          </v-list-item-group>
+      
 
 
         </v-card>
@@ -324,19 +311,7 @@
                       </v-col>
                     </v-row>
                   
-                   <!--  <v-row>
-                      <v-col cols="12"
-                  md="12">
                   
-                  
-                  </v-col>
-                  
-                  
-                  <v-col cols="12"
-                  md="6"> Canopies <br />
-                    {{flight.canopies}}
-                  </v-col>
-                    </v-row> -->
                   
                     <v-card-actions>
                       
@@ -467,12 +442,12 @@ h4 { text-align: right; }
 <script>
 import { mapState } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'
-
+import DayPicker from '../components/DayPicker.vue'
 
   export default {
-    components: { 
-     // LandedLoads,
-      StatusChip
+    components: {   
+
+      StatusChip, DayPicker
     },
         data() {
             return {
@@ -498,7 +473,7 @@ import StatusChip from '../components/StatusChip.vue'
                 editedIndex: -1,
                 editedItem: {
                   number : 0,
-                  // booked_time : '',
+                  
                   plain_id : 0,
                   pilot_id : 0,
                   status : 1,
@@ -533,12 +508,16 @@ import StatusChip from '../components/StatusChip.vue'
                 snackbartext : '',
 
                 landedLoadsSheet: false,
+                viewingToday :true,
+                viewJumpersList : true
         }
       },
 
         mounted () {
             this.$store.dispatch('fetchManifestData')
             this.$store.dispatch('reloadManifest')
+            this.$store.dispatch('reloadCheckedIn')
+            
             this.$store.dispatch('fetchInstructors')
 
             
@@ -553,14 +532,15 @@ import StatusChip from '../components/StatusChip.vue'
             ...mapState(['instructors']),
 
             flights() {
+
+              const viewingToday = this.viewingToday
               this.$store.state.flights.forEach(function (f) {
 
-                if (f.status != 4)
-
+                  if ( (f.status != 4 && viewingToday) || !viewingToday )
                   f.expand = true
-                // else 
-                //   f.expand = false
 
+
+                
                 })
 
               return this.$store.state.flights
@@ -570,9 +550,10 @@ import StatusChip from '../components/StatusChip.vue'
 
             landedloads () {
               
-
+                const viewingToday = this.viewingToday
                return this.flights.filter(function(f) {
-                  return f.status == 4;
+                return f.status == 4 && viewingToday
+                  //return f.expand == false;
               }) 
 
 
@@ -586,14 +567,6 @@ import StatusChip from '../components/StatusChip.vue'
                 return !this.flightInstructorsIDs.includes(el.id) })
             },
 
-            // flightIndex () {
-            
-            // }
-
-
-            // formTitle () {
-            //     return this.editedIndex === -1 ? 'New Load' : 'Edit Load'
-            // },
 
            
         },
@@ -603,11 +576,6 @@ import StatusChip from '../components/StatusChip.vue'
           dialog (val) {
             val || this.close()
             },
-
-
-            // assignedJumpers (val) {
-            //   console.log(val)  
-            // }
 
          
         },
@@ -626,7 +594,7 @@ import StatusChip from '../components/StatusChip.vue'
             }
              
 
-            if ( typeof this.selectedJumps !== undefined && this.selectedJumps !== null ) {
+            if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null ) {
               //console.log("this.selectedJumps", this.selectedJumps)
 
 
@@ -806,7 +774,7 @@ import StatusChip from '../components/StatusChip.vue'
                     axios.put('/api/flights/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            this.$store.dispatch('reloadFlights').then(() => {
+                            this.$store.dispatch('getFlightsbyDate  ','today').then(() => {
                               this.close()
                             });
                             
@@ -826,7 +794,7 @@ import StatusChip from '../components/StatusChip.vue'
                     axios.post('/api/flights', this.editedItem)
                     .then( response => {
 
-                        this.$store.dispatch('reloadFlights').then(() => {
+                        this.$store.dispatch('getFlightsbyDate','today').then(() => {
                               this.close()
                             });
                         
@@ -901,8 +869,11 @@ import StatusChip from '../components/StatusChip.vue'
                             
 
                             this.$store.state.flights[index].status = 4
-                            this.$store.state.flights[index].expand = false
+                            //this.$store.state.flights[index].expand = false
+
                             this.$store.state.flights[index].land_time = response.data.land_time
+
+                            this.hide(this.$store.state.flights[index])
                         })
                         .catch( err => {
                             console.log( err )
@@ -970,7 +941,21 @@ import StatusChip from '../components/StatusChip.vue'
 
                                 //console.log(this.landedloads.length)
                 this.landedLoadsSheet = false;
-              }
+              },
+
+
+              loadData(day) {
+
+
+                const date = new Date(day + "T00:00:00")
+                
+              this.viewingToday = date.isToday() ? true : false
+              this.$store.dispatch('getFlightsbyDate', day)
+              
+              this.viewJumpersList = false
+              this.selectedJumps = null
+
+          }, 
 
 
 

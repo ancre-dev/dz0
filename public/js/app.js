@@ -1959,6 +1959,73 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DayPicker.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DayPicker.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      day: new Date().toISOString().substr(0, 10),
+      dialog: false,
+      nowDate: new Date().toISOString().slice(0, 10)
+    };
+  },
+  mounted: function mounted() {},
+  computed: {//   getEndDate() {
+    //  var endDate = new Date(this.date.getFullYear(), this.date.getMonth() );
+    //  return endDate.toISOString().slice(0,10)
+    // }
+  },
+  watch: {
+    day: function day(val) {
+      this.$emit('reloadData', val);
+      this.dialog = false;
+    }
+  },
+  methods: {
+    loadData: function loadData(day) {
+      this.$emit('reloadData', day);
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/NavBar.vue?vue&type=script&lang=js&":
 /*!*****************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/NavBar.vue?vue&type=script&lang=js& ***!
@@ -2795,6 +2862,28 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -4046,8 +4135,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/StatusChip.vue */ "./resources/js/components/StatusChip.vue");
-function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { _typeof = function _typeof(obj) { return typeof obj; }; } else { _typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return _typeof(obj); }
-
+/* harmony import */ var _components_DayPicker_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/DayPicker.vue */ "./resources/js/components/DayPicker.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -4495,37 +4583,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    // LandedLoads,
-    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    DayPicker: _components_DayPicker_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
     var _ref;
@@ -4548,7 +4612,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }]
     }, _defineProperty(_ref, "editedIndex", -1), _defineProperty(_ref, "editedItem", {
       number: 0,
-      // booked_time : '',
       plain_id: 0,
       pilot_id: 0,
       status: 1,
@@ -4568,24 +4631,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       instructorW: '',
       selectedInstructor: null,
       flightId: null
-    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "snackbartext", ''), _defineProperty(_ref, "landedLoadsSheet", false), _ref;
+    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "snackbartext", ''), _defineProperty(_ref, "landedLoadsSheet", false), _defineProperty(_ref, "viewingToday", true), _defineProperty(_ref, "viewJumpersList", true), _ref;
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
     this.$store.dispatch('reloadManifest');
+    this.$store.dispatch('reloadCheckedIn');
     this.$store.dispatch('fetchInstructors');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
     flights: function flights() {
+      var viewingToday = this.viewingToday;
       this.$store.state.flights.forEach(function (f) {
-        if (f.status != 4) f.expand = true; // else 
-        //   f.expand = false
+        if (f.status != 4 && viewingToday || !viewingToday) f.expand = true;
       });
       return this.$store.state.flights;
     },
     landedloads: function landedloads() {
+      var viewingToday = this.viewingToday;
       return this.flights.filter(function (f) {
-        return f.status == 4;
+        return f.status == 4 && viewingToday; //return f.expand == false;
       });
     },
     filteredInstructors: function filteredInstructors() {
@@ -4594,20 +4659,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.instructors.filter(function (el) {
         return !_this.flightInstructorsIDs.includes(el.id);
       });
-    } // flightIndex () {
-    // }
-    // formTitle () {
-    //     return this.editedIndex === -1 ? 'New Load' : 'Edit Load'
-    // },
-
+    }
   }),
   watch: {
     dialog: function dialog(val) {
       val || this.close();
-    } // assignedJumpers (val) {
-    //   console.log(val)  
-    // }
-
+    }
   },
   methods: {
     dropJump: function dropJump(flight) {
@@ -4617,7 +4674,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return;
       }
 
-      if (_typeof(this.selectedJumps) !== undefined && this.selectedJumps !== null) {
+      if (typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null) {
         //console.log("this.selectedJumps", this.selectedJumps)
         this.jump = this.checkedin[this.selectedJumps];
         var assignedJumps = flight.assigned_jumps !== null ? flight.assigned_jumps : [];
@@ -4721,7 +4778,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (this.editedIndex > -1) {
         axios.put('/api/flights/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this6.$store.dispatch('reloadFlights').then(function () {
+          _this6.$store.dispatch('getFlightsbyDate  ', 'today').then(function () {
             _this6.close();
           });
         })["catch"](function (err) {
@@ -4732,7 +4789,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         var lastIndex = this.flights.length;
         this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1;
         axios.post('/api/flights', this.editedItem).then(function (response) {
-          _this6.$store.dispatch('reloadFlights').then(function () {
+          _this6.$store.dispatch('getFlightsbyDate', 'today').then(function () {
             _this6.close();
           });
         })["catch"](function (err) {
@@ -4788,9 +4845,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           return f.id;
         }).indexOf(flightId);
 
-        _this10.$store.state.flights[index].status = 4;
-        _this10.$store.state.flights[index].expand = false;
+        _this10.$store.state.flights[index].status = 4; //this.$store.state.flights[index].expand = false
+
         _this10.$store.state.flights[index].land_time = response.data.land_time;
+
+        _this10.hide(_this10.$store.state.flights[index]);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -4842,6 +4901,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.landedloads.splice(minifiedIndex, 1); //console.log(this.landedloads.length)
 
       this.landedLoadsSheet = false;
+    },
+    loadData: function loadData(day) {
+      var date = new Date(day + "T00:00:00");
+      this.viewingToday = date.isToday() ? true : false;
+      this.$store.dispatch('getFlightsbyDate', day);
+      this.viewJumpersList = false;
+      this.selectedJumps = null;
     }
   }
 });
@@ -25976,6 +26042,79 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DayPicker.vue?vue&type=template&id=75256f22&":
+/*!************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DayPicker.vue?vue&type=template&id=75256f22& ***!
+  \************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c("v-text-field", {
+        attrs: {
+          label: "Click here to change the date",
+          "prepend-icon": "mdi-calendar",
+          readonly: "",
+          value: _vm.day
+        },
+        on: {
+          click: function($event) {
+            $event.stopPropagation()
+            _vm.dialog = true
+          }
+        }
+      }),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c("v-date-picker", {
+            attrs: {
+              "first-day-of-week": 4,
+              "picker-date": "",
+              max: _vm.nowDate
+            },
+            model: {
+              value: _vm.day,
+              callback: function($$v) {
+                _vm.day = $$v
+              },
+              expression: "day"
+            }
+          })
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/NavBar.vue?vue&type=template&id=5dd24bca&":
 /*!*********************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/NavBar.vue?vue&type=template&id=5dd24bca& ***!
@@ -27274,19 +27413,8 @@ var render = function() {
                                 key: "item",
                                 fn: function(data) {
                                   return [
-                                    data.item.category === "addons"
+                                    data.item.category === "merch"
                                       ? [
-                                          _c("v-list-item-content", {
-                                            domProps: {
-                                              textContent: _vm._s(
-                                                data.item.name +
-                                                  " $" +
-                                                  data.item.price
-                                              )
-                                            }
-                                          })
-                                        ]
-                                      : [
                                           _c("v-list-item-content", [
                                             _vm._v(
                                               "\n                                    " +
@@ -27303,6 +27431,17 @@ var render = function() {
                                             )
                                           ])
                                         ]
+                                      : [
+                                          _c("v-list-item-content", {
+                                            domProps: {
+                                              textContent: _vm._s(
+                                                data.item.name +
+                                                  " $" +
+                                                  data.item.price
+                                              )
+                                            }
+                                          })
+                                        ]
                                   ]
                                 }
                               }
@@ -27314,7 +27453,34 @@ var render = function() {
                               },
                               expression: "editedItem.billItems"
                             }
-                          })
+                          }),
+                          _vm._v(" "),
+                          _c(
+                            "v-radio-group",
+                            {
+                              model: {
+                                value: _vm.editedItem.paymentMethod,
+                                callback: function($$v) {
+                                  _vm.$set(_vm.editedItem, "paymentMethod", $$v)
+                                },
+                                expression: "editedItem.paymentMethod"
+                              }
+                            },
+                            [
+                              _c("v-radio", {
+                                attrs: { label: "CC", value: "CC" }
+                              }),
+                              _vm._v(" "),
+                              _c("v-radio", {
+                                attrs: {
+                                  "float-right": "",
+                                  label: "Cash",
+                                  value: "Cash"
+                                }
+                              })
+                            ],
+                            1
+                          )
                         ],
                         1
                       )
@@ -28941,6 +29107,8 @@ var render = function() {
     "v-container",
     {},
     [
+      _c("DayPicker", { on: { reloadData: _vm.loadData } }),
+      _vm._v(" "),
       _c(
         "v-toolbar",
         { staticClass: "fixed-bar", attrs: { color: "white", flat: "" } },
@@ -28980,7 +29148,7 @@ var render = function() {
           _c(
             "v-btn",
             {
-              attrs: { color: "primary", dark: "" },
+              attrs: { disabled: !_vm.viewingToday, color: "primary" },
               on: {
                 click: function($event) {
                   _vm.dialog = true
@@ -29373,7 +29541,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "6", md: "3" } },
+            { attrs: { cols: "12", md: "3" } },
             [
               _c(
                 "v-card",
@@ -29402,7 +29570,8 @@ var render = function() {
                               key: "item-" + i,
                               attrs: {
                                 value: item.id,
-                                "active-class": "cyan lighten-3"
+                                "active-class": "cyan lighten-3",
+                                disabled: !_vm.viewingToday
                               }
                             },
                             [
@@ -92278,6 +92447,11 @@ Date.prototype.yyyymmdd = function () {
   return [this.getFullYear(), (mm > 9 ? '' : '0') + mm, (dd > 9 ? '' : '0') + dd].join('-');
 };
 
+Date.prototype.isToday = function () {
+  var today = new Date();
+  return this.getDate() === today.getDate() && this.getMonth() === today.getMonth() && this.getFullYear() === today.getFullYear();
+};
+
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
   methods: {
     getDefaultWeek: function getDefaultWeek() {
@@ -92419,6 +92593,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_App_vue_vue_type_template_id_332fccf4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_App_vue_vue_type_template_id_332fccf4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/DayPicker.vue":
+/*!***********************************************!*\
+  !*** ./resources/js/components/DayPicker.vue ***!
+  \***********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DayPicker_vue_vue_type_template_id_75256f22___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DayPicker.vue?vue&type=template&id=75256f22& */ "./resources/js/components/DayPicker.vue?vue&type=template&id=75256f22&");
+/* harmony import */ var _DayPicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DayPicker.vue?vue&type=script&lang=js& */ "./resources/js/components/DayPicker.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _DayPicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DayPicker_vue_vue_type_template_id_75256f22___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DayPicker_vue_vue_type_template_id_75256f22___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/DayPicker.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/DayPicker.vue?vue&type=script&lang=js&":
+/*!************************************************************************!*\
+  !*** ./resources/js/components/DayPicker.vue?vue&type=script&lang=js& ***!
+  \************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DayPicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./DayPicker.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DayPicker.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DayPicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/DayPicker.vue?vue&type=template&id=75256f22&":
+/*!******************************************************************************!*\
+  !*** ./resources/js/components/DayPicker.vue?vue&type=template&id=75256f22& ***!
+  \******************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DayPicker_vue_vue_type_template_id_75256f22___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./DayPicker.vue?vue&type=template&id=75256f22& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DayPicker.vue?vue&type=template&id=75256f22&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DayPicker_vue_vue_type_template_id_75256f22___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DayPicker_vue_vue_type_template_id_75256f22___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -94700,7 +94943,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
               case 0:
                 commit = _ref9.commit;
                 _context9.next = 3;
-                return axios.get("/api/flights");
+                return axios.get("/api/flights/today");
 
               case 3:
                 rflights = _context9.sent;
@@ -94746,23 +94989,26 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee10);
       }))();
     },
-    reloadFlights: function reloadFlights(_ref11) {
+    getFlightsbyDate: function getFlightsbyDate(_ref11, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee11() {
-        var commit, rflights, flights;
+        var commit, params, rflights, flights;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee11$(_context11) {
           while (1) {
             switch (_context11.prev = _context11.next) {
               case 0:
                 commit = _ref11.commit;
-                _context11.next = 3;
-                return axios.get("/api/flights");
+                params = {
+                  filter: filter
+                };
+                _context11.next = 4;
+                return axios.get("/api/flights/" + params.filter);
 
-              case 3:
+              case 4:
                 rflights = _context11.sent;
                 flights = rflights.data;
                 commit('SET_FLIGHTS', flights);
 
-              case 6:
+              case 7:
               case "end":
                 return _context11.stop();
             }

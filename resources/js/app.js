@@ -26,6 +26,13 @@ Date.prototype.yyyymmdd = function() {
          ].join('-');
 };
 
+Date.prototype.isToday = function () {
+    const today = new Date()
+    return this.getDate() === today.getDate() &&
+    this.getMonth() === today.getMonth() &&
+    this.getFullYear() === today.getFullYear();
+};
+
 Vue.mixin({
   methods: {
 

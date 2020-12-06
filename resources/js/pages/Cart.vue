@@ -15,6 +15,9 @@
 
                       </v-card-actions>
                         <v-card-text>
+                          <!-- <label for="paymentMethod">Payment Method</label> -->
+                               
+
                             <v-autocomplete
                                   v-model="editedItem.billItems"
                                   :items="filteredMerch"
@@ -61,17 +64,36 @@
                             
                                   </template>
                                   <template v-slot:item="data">
-                                    <template v-if="data.item.category === 'addons'">
-                                      <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
-                                    </template>
-                                    <template v-else>
-                                      
+
+                                    <template v-if="data.item.category === 'merch'">  
                                       <v-list-item-content>
                                         {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
                                       </v-list-item-content>
                                     </template>
+                                      <template v-else>
+                                      <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
+                                    </template>
+
                                   </template>
                                 </v-autocomplete>
+
+                                 <v-radio-group v-model="editedItem.paymentMethod">
+                                      <v-radio
+                                        label="CC"
+                                        value="CC"
+                                      ></v-radio>
+                                      <v-radio float-right
+                                        label="Cash"
+                                        value="Cash"
+                                      ></v-radio>
+                                      <!-- <v-radio
+                                        label="prepaid"
+                                        value="prepaid"
+                                      ></v-radio> -->
+                                   
+                                    </v-radio-group>
+
+                                
                         </v-card-text>
                     
                 </v-card>
@@ -121,7 +143,8 @@
                 editedItem : {
                     
                     id : this.customer_id,
-                    billItems :[] 
+                    billItems :[] ,
+
                 },
                 //bill : [],
 
@@ -159,7 +182,8 @@
             filteredMerch() {
               return this.merch.filter((el) => { 
               
-                return !this.bill.includes(el.id) })
+                return !this.bill.includes(el.id) 
+              })
             },
 
     

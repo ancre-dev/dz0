@@ -44,21 +44,6 @@ class JumpController extends Controller
                 $c->startTime = date("h:i A", strtotime($c->startTime));
             });
     
-        // }  elseif ($filter == 'getweekdetail') {
-
-            
-
-
-        //         $query = 'SELECT startTime AS day, COUNT(j.instructor_id) as jumps,
-        //         SUM( IF(j.overweight = 35,1, 0) ) as wc1,
-        //         SUM( IF(j.overweight = 60,1, 0) ) as wc2
-        //         from jumps j
-        //         left join instructors i ON i.id = j.instructor_id
-        //         WHERE WEEK(startTime, 1) = '.$w.' and j.status = 3 AND instructor_id = '.$request->id .' GROUP BY  startTime';
-
-              
-
-        //       $customers = DB::select( DB::raw($query));
 
          } else {
 
