@@ -153,7 +153,7 @@
                                {{ editedItem.productName }}<br />
                                <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </p>
 
-                               <v-text-field v-else type="datetime-local"
+                               <v-text-field v-else class="date-time-field" type="datetime-local"
                                 v-model="editedItem.startTime"
                                 label="Date and Time"
                                 :rules="startTimeRules"
@@ -161,12 +161,12 @@
 
                                 
                                 <label for="paymentMethod">Payment Method</label>
-                                <v-radio-group v-model="editedItem.paymentMethod">
-                                      <v-radio
+                                <v-radio-group class="method" v-model="editedItem.paymentMethod" flex>
+                                      <v-radio 
                                         label="CC"
                                         value="CC"
                                       ></v-radio>
-                                      <v-radio float-right
+                                      <v-radio 
                                         label="Cash"
                                         value="Cash"
                                       ></v-radio>
@@ -211,13 +211,14 @@
                 <v-autocomplete
               v-model="editedItem.billItems"
               :items="merch"
-              label="Merch and Addons"
+              label="Merch - Addons - Tips"
               item-text="name"
               item-value="id"
               :class="{ hidden : formTitle != 'Check-in' }"
               multiple
               hide-selected
               hide-no-data
+              prepend-icon="mdi-magnify"
             >
               <template v-slot:selection="data">
                 <template v-if="data.item.category === 'addons'">
@@ -311,32 +312,39 @@
                             v-model="editedItem.notes"
                             label="Notes"
                         ></v-text-field>
+
                   <v-card-actions>
 
-                    <v-radio-group v-model="pdf">
-                                  <v-radio 
-                                        label="Multiple Pages"
-                                        value="multi"
-                                      ></v-radio>
-                                      <v-radio float-right
-                                        label="1 Page"
-                                        value="single"
-                                      ></v-radio>
-                                      
-                                    </v-radio-group>
-                    
-                    <v-btn :href="waiver"
-                    color="green darken-3"
-                  >
-                    Get Waiver
-                  </v-btn>
-                  <v-btn @click="finish" :disabled="!saved">
-                    <v-icon left>mdi-account-check</v-icon>Paid
-                  </v-btn>
+                    <v-row>
+                      <v-col cols="12" md="12" lg="6">
 
-                  <v-spacer></v-spacer>
-                  <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
-                  <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
+                        <v-radio-group v-model="pdf">
+                                      <v-radio 
+                                            label="Multiple Pages"
+                                            value="multi"
+                                          ></v-radio>
+                                          <v-radio float-right
+                                            label="1 Page"
+                                            value="single"
+                                          ></v-radio>
+                                          
+                        </v-radio-group>
+
+                        <v-btn :href="waiver"
+                        color="green darken-3"
+                                          >
+                        Get Waiver
+                                          </v-btn>
+                                          <v-btn @click="finish" :disabled="!saved">
+                        <v-icon left>mdi-account-check</v-icon>Paid
+                                          </v-btn>
+                        </v-col>
+                        <v-col cols="12" md="12" lg="6" class="formactions">
+                          
+                                          <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
+                                          <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
+                      </v-col>
+                    </v-row>
                 </v-card-actions>
                     </v-col>
 
@@ -391,6 +399,7 @@
 </v-main>
 
 </template>
+
 <style>hr { margin: 1em 0 1em 0  }
 .v-input--radio-group--column .v-input--radio-group__input {
     flex-direction: row;
@@ -402,8 +411,34 @@
 h3 { text-align: right; }
 
 .hidden { display: none; }
-a:hover, a:focus { text-decoration: none;}
- </style>
+a:hover, a:focus { text-decoration: none; }
+
+input[type=datetime-local], .date-time-field { width: 80% }
+
+
+
+.method.v-input--radio-group--column .v-input--radio-group__input {
+ flex-direction: column;
+}
+
+@media only screen 
+and (min-device-width : 768px) 
+and (max-device-width : 1024px)  { 
+
+form .v-input--radio-group--column .v-input--radio-group__input {
+ flex-direction: column;
+}
+
+form .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row; }
+
+}
+
+
+.formactions {    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end; }
+
+</style>
 
 
 <script>

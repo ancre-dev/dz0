@@ -22,13 +22,14 @@
                                   v-model="editedItem.billItems"
                                   :items="filteredMerch"
                                   :rules="mRules"
-                                  label="Search to find and add a Product"
+                                  label="Search Merch - Addons - Tips"
                                   item-text="name"
                                   item-value="id"
                                   multiple
                                   hide-selected
                                   hide-no-data
                                   required
+                                  prepend-icon="mdi-magnify"
                                 >
                                   <template v-slot:selection="data">
                                     <template v-if="data.item.category === 'addons'">

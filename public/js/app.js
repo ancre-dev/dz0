@@ -2982,6 +2982,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -3318,6 +3319,41 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -4142,6 +4178,9 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
 //
 //
 //
@@ -6749,7 +6788,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nhr { margin: 1em 0 1em 0\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;}\n ", ""]);
+exports.push([module.i, "\nhr { margin: 1em 0 1em 0\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -27312,13 +27351,14 @@ var render = function() {
                             attrs: {
                               items: _vm.filteredMerch,
                               rules: _vm.mRules,
-                              label: "Search to find and add a Product",
+                              label: "Search Merch - Addons - Tips",
                               "item-text": "name",
                               "item-value": "id",
                               multiple: "",
                               "hide-selected": "",
                               "hide-no-data": "",
-                              required: ""
+                              required: "",
+                              "prepend-icon": "mdi-magnify"
                             },
                             scopedSlots: _vm._u([
                               {
@@ -28138,6 +28178,8 @@ var render = function() {
                                                         )
                                                       ])
                                                     : _c("v-text-field", {
+                                                        staticClass:
+                                                          "date-time-field",
                                                         attrs: {
                                                           type:
                                                             "datetime-local",
@@ -28177,6 +28219,8 @@ var render = function() {
                                                   _c(
                                                     "v-radio-group",
                                                     {
+                                                      staticClass: "method",
+                                                      attrs: { flex: "" },
                                                       model: {
                                                         value:
                                                           _vm.editedItem
@@ -28204,7 +28248,6 @@ var render = function() {
                                                       _vm._v(" "),
                                                       _c("v-radio", {
                                                         attrs: {
-                                                          "float-right": "",
                                                           label: "Cash",
                                                           value: "Cash"
                                                         }
@@ -28276,12 +28319,15 @@ var render = function() {
                                                     },
                                                     attrs: {
                                                       items: _vm.merch,
-                                                      label: "Merch and Addons",
+                                                      label:
+                                                        "Merch - Addons - Tips",
                                                       "item-text": "name",
                                                       "item-value": "id",
                                                       multiple: "",
                                                       "hide-selected": "",
-                                                      "hide-no-data": ""
+                                                      "hide-no-data": "",
+                                                      "prepend-icon":
+                                                        "mdi-magnify"
                                                     },
                                                     scopedSlots: _vm._u([
                                                       {
@@ -28653,101 +28699,151 @@ var render = function() {
                                             "v-card-actions",
                                             [
                                               _c(
-                                                "v-radio-group",
-                                                {
-                                                  model: {
-                                                    value: _vm.pdf,
-                                                    callback: function($$v) {
-                                                      _vm.pdf = $$v
-                                                    },
-                                                    expression: "pdf"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-radio", {
-                                                    attrs: {
-                                                      label: "Multiple Pages",
-                                                      value: "multi"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-radio", {
-                                                    attrs: {
-                                                      "float-right": "",
-                                                      label: "1 Page",
-                                                      value: "single"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: {
-                                                    href: _vm.waiver,
-                                                    color: "green darken-3"
-                                                  }
-                                                },
-                                                [
-                                                  _vm._v(
-                                                    "\n                    Get Waiver\n                  "
-                                                  )
-                                                ]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: {
-                                                    disabled: !_vm.saved
-                                                  },
-                                                  on: { click: _vm.finish }
-                                                },
+                                                "v-row",
                                                 [
                                                   _c(
-                                                    "v-icon",
-                                                    { attrs: { left: "" } },
+                                                    "v-col",
+                                                    {
+                                                      attrs: {
+                                                        cols: "12",
+                                                        md: "12",
+                                                        lg: "6"
+                                                      }
+                                                    },
                                                     [
-                                                      _vm._v(
-                                                        "mdi-account-check"
+                                                      _c(
+                                                        "v-radio-group",
+                                                        {
+                                                          model: {
+                                                            value: _vm.pdf,
+                                                            callback: function(
+                                                              $$v
+                                                            ) {
+                                                              _vm.pdf = $$v
+                                                            },
+                                                            expression: "pdf"
+                                                          }
+                                                        },
+                                                        [
+                                                          _c("v-radio", {
+                                                            attrs: {
+                                                              label:
+                                                                "Multiple Pages",
+                                                              value: "multi"
+                                                            }
+                                                          }),
+                                                          _vm._v(" "),
+                                                          _c("v-radio", {
+                                                            attrs: {
+                                                              "float-right": "",
+                                                              label: "1 Page",
+                                                              value: "single"
+                                                            }
+                                                          })
+                                                        ],
+                                                        1
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "v-btn",
+                                                        {
+                                                          attrs: {
+                                                            href: _vm.waiver,
+                                                            color:
+                                                              "green darken-3"
+                                                          }
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            "\n                        Get Waiver\n                                          "
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "v-btn",
+                                                        {
+                                                          attrs: {
+                                                            disabled: !_vm.saved
+                                                          },
+                                                          on: {
+                                                            click: _vm.finish
+                                                          }
+                                                        },
+                                                        [
+                                                          _c(
+                                                            "v-icon",
+                                                            {
+                                                              attrs: {
+                                                                left: ""
+                                                              }
+                                                            },
+                                                            [
+                                                              _vm._v(
+                                                                "mdi-account-check"
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v(
+                                                            "Paid\n                                          "
+                                                          )
+                                                        ],
+                                                        1
                                                       )
-                                                    ]
+                                                    ],
+                                                    1
                                                   ),
-                                                  _vm._v(
-                                                    "Paid\n                  "
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "v-col",
+                                                    {
+                                                      staticClass:
+                                                        "formactions",
+                                                      attrs: {
+                                                        cols: "12",
+                                                        md: "12",
+                                                        lg: "6"
+                                                      }
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "v-btn",
+                                                        {
+                                                          class: {
+                                                            hidden: _vm.saved
+                                                          },
+                                                          attrs: {
+                                                            color:
+                                                              "blue darken-1",
+                                                            text: ""
+                                                          },
+                                                          on: {
+                                                            click: _vm.close
+                                                          }
+                                                        },
+                                                        [_vm._v("Cancel")]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "v-btn",
+                                                        {
+                                                          class: {
+                                                            hidden: _vm.saved
+                                                          },
+                                                          attrs: {
+                                                            color:
+                                                              "blue darken-1",
+                                                            disabled: !_vm.valid,
+                                                            type: "Submit"
+                                                          }
+                                                        },
+                                                        [_vm._v("Save")]
+                                                      )
+                                                    ],
+                                                    1
                                                   )
                                                 ],
                                                 1
-                                              ),
-                                              _vm._v(" "),
-                                              _c("v-spacer"),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  class: { hidden: _vm.saved },
-                                                  attrs: {
-                                                    color: "blue darken-1",
-                                                    text: ""
-                                                  },
-                                                  on: { click: _vm.close }
-                                                },
-                                                [_vm._v("Cancel")]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  class: { hidden: _vm.saved },
-                                                  attrs: {
-                                                    color: "blue darken-1",
-                                                    disabled: !_vm.valid,
-                                                    type: "Submit"
-                                                  }
-                                                },
-                                                [_vm._v("Save")]
                                               )
                                             ],
                                             1
@@ -29541,7 +29637,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "3" } },
+            { attrs: { cols: "12", md: "3", lg: "3" } },
             [
               _c(
                 "v-card",
@@ -29690,7 +29786,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "9" } },
+            { attrs: { cols: "12", md: "9", lg: "9" } },
             [
               _c(
                 "v-card",
@@ -29722,8 +29818,9 @@ var render = function() {
                               attrs: {
                                 value: flight.id,
                                 cols: "12",
-                                md: "4",
-                                sm: "6"
+                                md: "6",
+                                sm: "6",
+                                lg: "4"
                               }
                             },
                             [
@@ -29771,6 +29868,7 @@ var render = function() {
                                                               staticClass:
                                                                 "white--text",
                                                               attrs: {
+                                                                small: "",
                                                                 icon: ""
                                                               },
                                                               on: {
@@ -29846,7 +29944,7 @@ var render = function() {
                                                     : _vm._e(),
                                                   _vm._v(" "),
                                                   flight.status != 2 &&
-                                                  flight.status != 3
+                                                  flight.status < 3
                                                     ? _c("StatusChip", {
                                                         attrs: {
                                                           status: flight.status
@@ -29865,7 +29963,7 @@ var render = function() {
                                                     {
                                                       staticClass: "load_info",
                                                       attrs: {
-                                                        cols: "12",
+                                                        cols: "6",
                                                         md: "6"
                                                       }
                                                     },

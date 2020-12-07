@@ -150,6 +150,7 @@
       <v-col
         cols="12"
         md="3"
+        lg="3"
       >
 
 
@@ -217,6 +218,7 @@
       <v-col
         cols="12"
         md="9"
+        lg="9"
       >
         <v-card
           class="pa-2"
@@ -233,8 +235,9 @@
                   
                 
                 cols="12"
-                md="4"
+                md="6"
                 sm="6"
+                lg="4"
               :class="{ hidden : !flight.expand, minified :'minified' } "
               >
 
@@ -249,7 +252,7 @@
                         <v-app-bar :color="getColor(flight.status)" class="load-title" flat>
                           
                           <v-toolbar-title>
-                            <v-btn class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
+                            <v-btn small class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
                             LOAD {{flight.number}} 
                           </v-toolbar-title>
                           <v-spacer></v-spacer>
@@ -257,11 +260,11 @@
                           <v-btn v-if="flight.status <= 3 && flight.status > 0"  small class="ma-2" @click="cancel(flight.id)">
                           <v-icon left>mdi-airplane-off</v-icon> Cancel
                         </v-btn>
-                        <StatusChip v-if="flight.status != 2 && flight.status != 3" :status="flight.status" />
+                        <StatusChip v-if="flight.status != 2 && flight.status < 3" :status="flight.status" />
                         </v-app-bar>
                       
                       <v-row>
-                          <v-col cols="12" md="6" class="load_info">
+                          <v-col cols="6" md="6" class="load_info">
                             <span class="aircraft">{{flight.aircraft}}</span>
                             <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
                           </v-col>
