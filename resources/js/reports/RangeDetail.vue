@@ -25,7 +25,9 @@
                   :items="detailbyID" item-key="id">
                    <template v-slot:item="{ item }">
                       <tr>
-                          <td><span>{{new Date(item.startTime).toLocaleString("en-US",  { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</span></td>
+                          <td>
+                            {{new Date(item.startTime).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                           </td>
                           <td>{{item.jumps}}</td>
                           <td>{{item.wc1}}</td>
                           <td>{{item.wc2}}</td>

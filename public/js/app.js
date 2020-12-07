@@ -6683,6 +6683,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -28916,7 +28918,8 @@ var render = function() {
                                 _vm._s(
                                   new Date(
                                     item.startTime
-                                  ).toLocaleString("en-US", {
+                                  ).toLocaleString("en-AU", {
+                                    timeZone: "UTC",
                                     weekday: "short",
                                     day: "numeric",
                                     month: "short"
@@ -31992,6 +31995,7 @@ var render = function() {
                   _vm._v(
                     _vm._s(
                       new Date(item.startTime).toLocaleString("en-AU", {
+                        timeZone: "UTC",
                         weekday: "short",
                         year: "numeric",
                         month: "short",
@@ -32295,18 +32299,19 @@ var render = function() {
                 return [
                   _c("tr", [
                     _c("td", [
-                      _c("span", [
-                        _vm._v(
+                      _vm._v(
+                        "\n                    " +
                           _vm._s(
-                            new Date(item.startTime).toLocaleString("en-US", {
+                            new Date(item.startTime).toLocaleString("en-AU", {
+                              timeZone: "UTC",
                               weekday: "short",
                               year: "numeric",
                               month: "short",
                               day: "numeric"
                             })
-                          )
-                        )
-                      ])
+                          ) +
+                          "\n                   "
+                      )
                     ]),
                     _vm._v(" "),
                     _c("td", [_vm._v(_vm._s(item.jumps))]),

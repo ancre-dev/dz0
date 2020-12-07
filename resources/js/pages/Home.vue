@@ -376,7 +376,7 @@
             </v-btn>
         </template>
 <template v-slot:item.startTime="{ item }">
-               <span>{{new Date(item.startTime).toLocaleString("en-US", { weekday: 'short', day: 'numeric', month: 'short'})}}</span>
+               <span>{{new Date(item.startTime).toLocaleString("en-AU", {timeZone : "UTC", weekday: 'short', day: 'numeric', month: 'short'})}}</span>
              </template>
        
     </v-data-table>
