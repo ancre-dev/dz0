@@ -211,7 +211,7 @@
                 <v-autocomplete
               v-model="editedItem.billItems"
               :items="merch"
-              label="Merch - Addons - Tips"
+              label="Search Merch or Addons"
               item-text="name"
               item-value="id"
               :class="{ hidden : formTitle != 'Check-in' }"
@@ -294,9 +294,9 @@
                                                  label="Discount"
                                     ></v-text-field>
 
-                                    <v-text-field ref="tips" type="number" v-model="editedItem.tips"
+                                    <!-- <v-text-field ref="tips" type="number" v-model="editedItem.tips"
                                                  label="Tips"
-                                    ></v-text-field>
+                                    ></v-text-field> -->
                                     <v-text-field type="number" readonly
                                     v-model="merch_total"
                                     label="Merch & Addons"
@@ -375,7 +375,9 @@
               <v-icon left>mdi-cancel</v-icon>
             </v-btn>
         </template>
-
+<template v-slot:item.startTime="{ item }">
+               <span>{{new Date(item.startTime).toLocaleString("en-US", { weekday: 'short', day: 'numeric', month: 'short'})}}</span>
+             </template>
        
     </v-data-table>
 

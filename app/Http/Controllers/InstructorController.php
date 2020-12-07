@@ -53,16 +53,7 @@ class InstructorController extends Controller
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-        // $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps, 
-        // SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
-        // SUM( IF(j.overweight >= 50,1, 0) ) as wc2, i.id as detail
-        // from jumps j
-        // INNER join instructors i ON i.id = j.instructor_id 
-        // WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
-        // GROUP BY j.instructor_id, j.startTime
-        // ORDER BY i.name ASC';
-
-        $query = 'SELECT date(j.startTime) as jumpsDate, i.id, i.name, COUNT(j.instructor_id) as jumps, 
+        $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps, 
         SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
         SUM( IF(j.overweight >= 50,1, 0) ) as wc2
         from jumps j

@@ -35,15 +35,16 @@
              :search="name"
            >
              <template v-slot:item.actions="{ item }">
-              
-
-
                  <v-btn v-if="item.incomplete" small class="success ma-2" @click="reschedule(item)">
                    <v-icon left>mdi-book-check</v-icon> Reschedule
                  </v-btn>
 
                  <StatusChip v-if="!item.incomplete" :status="item.status" />
      
+             </template>
+
+             <template v-slot:item.startTime="{ item }">
+               <span>{{new Date(item.startTime).toLocaleString("en-AU",  { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</span>
              </template>
            </v-data-table>
    </v-main>
@@ -75,8 +76,8 @@
 
                 headers: [
                   //  { text: '', value: 'data-table-expand' },
-                    { text: 'Date', align: 'start', sortable: true, value: 'startTime', },
-                    { text: 'Type', align: 'start', sortable: true, value: 'code', },
+                    { text: 'Date', align: 'start', sortable: true, value: 'startTime', dataType: "Date" },
+                    { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
                     { text: '', value: 'actions', sortable: false },
                     { text: 'Addons', align: 'start', sortable: true, value: 'names', },

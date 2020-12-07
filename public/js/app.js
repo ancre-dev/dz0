@@ -3762,6 +3762,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -6181,6 +6183,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -6196,9 +6199,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: 'Date',
         align: 'start',
         sortable: true,
-        value: 'startTime'
+        value: 'startTime',
+        dataType: "Date"
       }, {
-        text: 'Type',
+        text: 'Pckg',
         align: 'start',
         sortable: true,
         value: 'code'
@@ -6676,6 +6680,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -6688,7 +6695,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       headers: [{
         text: "Date",
         align: 'left',
-        value: "jumpDate"
+        value: "startTime"
       }, {
         text: "Jumps",
         align: 'left',
@@ -28320,7 +28327,7 @@ var render = function() {
                                                     attrs: {
                                                       items: _vm.merch,
                                                       label:
-                                                        "Merch - Addons - Tips",
+                                                        "Search Merch or Addons",
                                                       "item-text": "name",
                                                       "item-value": "id",
                                                       multiple: "",
@@ -28630,27 +28637,6 @@ var render = function() {
                                                   }),
                                                   _vm._v(" "),
                                                   _c("v-text-field", {
-                                                    ref: "tips",
-                                                    attrs: {
-                                                      type: "number",
-                                                      label: "Tips"
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.tips,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "tips",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.tips"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
                                                     class: {
                                                       hidden:
                                                         _vm.formTitle !=
@@ -28917,6 +28903,27 @@ var render = function() {
                               ],
                               1
                             )
+                          ]
+                        }
+                      },
+                      {
+                        key: "item.startTime",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c("span", [
+                              _vm._v(
+                                _vm._s(
+                                  new Date(
+                                    item.startTime
+                                  ).toLocaleString("en-US", {
+                                    weekday: "short",
+                                    day: "numeric",
+                                    month: "short"
+                                  })
+                                )
+                              )
+                            ])
                           ]
                         }
                       }
@@ -31975,6 +31982,26 @@ var render = function() {
                   : _vm._e()
               ]
             }
+          },
+          {
+            key: "item.startTime",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c("span", [
+                  _vm._v(
+                    _vm._s(
+                      new Date(item.startTime).toLocaleString("en-AU", {
+                        weekday: "short",
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric"
+                      })
+                    )
+                  )
+                ])
+              ]
+            }
           }
         ])
       })
@@ -32267,7 +32294,20 @@ var render = function() {
                 var item = ref.item
                 return [
                   _c("tr", [
-                    _c("td", [_vm._v(_vm._s(item.jumpsDate))]),
+                    _c("td", [
+                      _c("span", [
+                        _vm._v(
+                          _vm._s(
+                            new Date(item.startTime).toLocaleString("en-US", {
+                              weekday: "short",
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric"
+                            })
+                          )
+                        )
+                      ])
+                    ]),
                     _vm._v(" "),
                     _c("td", [_vm._v(_vm._s(item.jumps))]),
                     _vm._v(" "),

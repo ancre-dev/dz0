@@ -25,7 +25,7 @@
                   :items="detailbyID" item-key="id">
                    <template v-slot:item="{ item }">
                       <tr>
-                          <td>{{item.jumpsDate}}</td>
+                          <td><span>{{new Date(item.startTime).toLocaleString("en-US",  { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</span></td>
                           <td>{{item.jumps}}</td>
                           <td>{{item.wc1}}</td>
                           <td>{{item.wc2}}</td>
@@ -41,6 +41,9 @@
                           
                       </tr>
                   </template>
+                  <!-- <template v-slot:item.startTime="{ item }">
+               <span>{{new Date(item.startTime).toLocaleString("en-AU",  { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</span>
+             </template> -->
               </v-data-table>
             </v-main>
     
@@ -64,7 +67,7 @@
             return {
 
               headers : [
-              {text : "Date", align: 'left', value: "jumpDate"},
+              {text : "Date", align: 'left', value: "startTime"},
               {text : "Jumps", align: 'left', value: "jumps"},
               {text : "WC1", align: 'left', value: "wc1"},
               {text : "WC2", align: 'left', value: "wc2"},
