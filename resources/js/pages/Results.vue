@@ -3,28 +3,66 @@
       
        <v-form  @submit.prevent="search"
                        v-model="valid">
+              <v-row>
+                <v-col cols="12" class="inline-form">
 
-            <v-card-actions class="inline-form">
+                  <v-text-field
+                     v-model="name"
+                     append-icon="mdi-magnify"
+                     label="Customer, Merch or Addons"
+                   ></v-text-field>
+                  
+                        <SearchRangePicker @reloadData="search"/>
+                
+                </v-col>
+              </v-row>
 
-              <v-text-field
-                 v-model="filter.start"
-                 type="date"
-                 label="From"
-                 required
-               ></v-text-field>
-               <v-text-field
-                 v-model="filter.end"
-                 type="date"
-                 label="To"
-                 required
-               ></v-text-field>
-                     <v-btn color="blue darken-1" type="submit" @click="search" :disabled="!valid">Select Dates</v-btn>
-              <v-text-field
-                 v-model="name"
-                 append-icon="mdi-magnify"
-                 label="Type a customers name"
-               ></v-text-field>
-            </v-card-actions>
+              <v-row>
+                <v-col cols="12" md="12" class="inline-form filters">
+                  <v-select
+                            v-model="selectedCodes"
+                            :items="codes"
+                            :menu-props="{ maxHeight: '400' }"
+                            label="Packages"
+                            multiple
+                            persistent-hint
+                          ></v-select>
+                        <v-select
+                            v-model="status"
+                            :items="statusOpts"
+                            :menu-props="{ maxHeight: '400' }"
+                            item-text="text"
+                            item-value="id"
+                            label="Status"
+                            multiple
+                            persistent-hint
+                          ></v-select>
+                         <v-select v-model="transport"
+                            :items="['Bus','Airplane','Self Drive']"
+                              
+                              
+                              label="Transport"
+                              multiple
+                              >
+                          </v-select> 
+                          <v-select v-model="transport"
+                            :items="['CC','Cash','prepaid']"
+                              
+                              
+                              label="Payment Method"
+                              multiple
+                              >
+                          </v-select> 
+                          <v-select 
+                          
+                              label="Agent"
+                              multiple
+                              >
+                          </v-select>
+                </v-col>
+              </v-row>
+
+            
            </v-form>
     
      
@@ -53,8 +91,13 @@
 .v-card__actions.inline-form { display: block; }
 
 @media (min-width: 768px) {
-.v-card__actions.inline-form { display: flex; justify-content: space-between; }
-.inline-form .v-input {max-width: 27%}
+ .range-picker, .inline-form { display: flex; justify-content: space-between; }
+
+ .range-picker { min-width: 58% }
+/*.inline-form .v-input {max-width: 27%}*/
+
+ /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/
+ .filters .v-input { max-width: 19% }
 }
 
 
@@ -63,15 +106,16 @@
 <script>
   import { mapState } from 'vuex'
   import StatusChip from '../components/StatusChip.vue'
+  import SearchRangePicker from '../components/SearchRangePicker.vue'
   export default {
 
     components : {
-      StatusChip
+      StatusChip, SearchRangePicker
     },
 
     data: () => ({
       
-      dialog: false,
+      
       valid: true,
 
                 headers: [
@@ -79,8 +123,13 @@
                     { text: 'Date', align: 'start', sortable: true, value: 'startTime', dataType: "Date" },
                     { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
                     { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
-                    { text: '', value: 'actions', sortable: false },
+                    { text: 'Status', value: 'actions', sortable: false },
                     { text: 'Addons', align: 'start', sortable: true, value: 'names', },
+                    { text: 'Transport', align: 'start', sortable: true, value: 'transport', },
+                    { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent', },
+                    { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
+
+
                      
                 ],
       name: '',
@@ -88,7 +137,19 @@
         type : 'range',
         start: '',
         end:''
-      }
+      },
+      selectedCodes : [],
+
+      statusOpts : [
+          { id : -1, text: "Cancelled after Take Off"},
+          { id : 0, text: "Cancelled DZ/Weather"},
+          // { id : 1, text: "Booked", color : "" },
+          // { id : 2, text: "Checked-in", color : "green"},
+          // { id : 3, text: "In Progress"},
+          { id : 4, text: "Landed"},
+      ],
+      status : [],
+      transport : []
     }),
 
     mounted () {
@@ -100,30 +161,23 @@
 
             ...mapState(['results']),
 
+            codes()  {
+                return this.$store.state.products.map(p => p.code);
+            }
+
           },
 
     methods : {
 
-      search() {
+      search(range) {
+
+        this.filter.start = range[0]
+        this.filter.end = range[1]
 
         this.$store.dispatch('fetchResults', this.filter)
 
       },
 
-      isToday(startTime){
-
-
-
-        var date1 = new Date(),
-          date2 = new Date(startTime)
-
-        date1.toLocaleString({timeZone: 'America/Phoenix'})
-
-        return date1.getFullYear() === date2.getFullYear() &&
-          date1.getMonth() === date2.getMonth() &&
-          date1.getDay() === date2.getDay()
-
-        },
 
         reschedule(item) { 
 

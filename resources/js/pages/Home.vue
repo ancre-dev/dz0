@@ -44,7 +44,26 @@
                 <v-row>
 
                     <v-col cols="12" md="6">
-                    <label><strong>{{ formTitle }} </strong> {{ editedItem.startTime }}</label>
+
+
+                    <v-row>
+                       <v-col cols="12" md="6">
+                         <label><strong>{{ formTitle }} </strong> {{ editedItem.startTime }}</label>
+                         
+                         </v-col>
+                        <v-col cols="12" md="6">
+                         <p v-if="editedItem.bookingNumber">
+                                    
+                                    {{ editedItem.productName }}<br />
+                                    <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </p>
+                         
+                                    <v-text-field v-else class="date-time-field" type="datetime-local"
+                                     v-model="editedItem.startTime"
+                                     label="Date and Time"
+                                     :rules="startTimeRules"
+                                   ></v-text-field>
+                       </v-col>
+                     </v-row> 
 
                           <v-row>
                               <v-col cols="12" md="6">
@@ -68,6 +87,7 @@
                               </v-col>
 
                                <v-col cols="12" md="6">
+
                                  <v-text-field
                             v-model="editedItem.IDnumber"
                             label="Photo Identification #"
@@ -148,16 +168,7 @@
 
 
 
-                              <p v-if="editedItem.bookingNumber">
-                               
-                               {{ editedItem.productName }}<br />
-                               <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </p>
 
-                               <v-text-field v-else class="date-time-field" type="datetime-local"
-                                v-model="editedItem.startTime"
-                                label="Date and Time"
-                                :rules="startTimeRules"
-                              ></v-text-field> 
 
                                 
                                 <label for="paymentMethod">Payment Method</label>
@@ -171,7 +182,7 @@
                                         value="Cash"
                                       ></v-radio>
                                       <v-radio
-                                        label="prepaid"
+                                        label="Prepaid"
                                         value="prepaid"
                                       ></v-radio>
                                    
@@ -375,9 +386,10 @@
               <v-icon left>mdi-cancel</v-icon>
             </v-btn>
         </template>
-<template v-slot:item.startTime="{ item }">
-               <span>{{new Date(item.startTime).toLocaleString("en-AU", {timeZone : "UTC", weekday: 'short', day: 'numeric', month: 'short'})}}</span>
-             </template>
+<!-- <template v-slot:item.startTime="{ item }">
+               <span>{{new Date(item.startTime).toLocaleString("en-AU",{timeZone : "UTC-7", hour12 : true })}}</span>
+               {{item.startTime}}
+             </template> -->
        
     </v-data-table>
 
