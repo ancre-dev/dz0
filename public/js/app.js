@@ -2319,6 +2319,77 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/SearchRangePicker.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/SearchRangePicker.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      range: [],
+      //range : this.getDefaultWeek(),
+      dialog: false
+    };
+  },
+  mounted: function mounted() {//this.range = this.getDefaultWeek()
+  },
+  computed: {
+    dateRangeText: function dateRangeText() {
+      return this.range.join(' ~ ');
+    }
+  },
+  watch: {
+    range: function range(val) {
+      if (val.length == 2) {
+        //if the two dates have been selected
+        this.$emit('reloadData', val); //this.reloadData(val)
+
+        this.dialog = false;
+      }
+    }
+  },
+  methods: {
+    loadData: function loadData(range) {
+      this.$emit('reloadData', range);
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/StatusChip.vue?vue&type=script&lang=js&":
 /*!*********************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/StatusChip.vue?vue&type=script&lang=js& ***!
@@ -3319,6 +3390,18 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -6116,6 +6199,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/StatusChip.vue */ "./resources/js/components/StatusChip.vue");
+/* harmony import */ var _components_SearchRangePicker_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/SearchRangePicker.vue */ "./resources/js/components/SearchRangePicker.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -6184,15 +6268,62 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    SearchRangePicker: _components_SearchRangePicker_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
     return {
-      dialog: false,
       valid: true,
       headers: [//  { text: '', value: 'data-table-expand' },
       {
@@ -6212,7 +6343,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'fullName'
       }, {
-        text: '',
+        text: 'Status',
         value: 'actions',
         sortable: false
       }, {
@@ -6220,30 +6351,61 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'names'
+      }, {
+        text: 'Transport',
+        align: 'start',
+        sortable: true,
+        value: 'transport'
+      }, {
+        text: 'Agent',
+        align: 'start',
+        sortable: true,
+        value: 'creationAgent'
+      }, {
+        text: 'Notes',
+        align: 'start',
+        sortable: true,
+        value: 'notes'
       }],
       name: '',
       filter: {
         type: 'range',
         start: '',
         end: ''
-      }
+      },
+      selectedCodes: [],
+      statusOpts: [{
+        id: -1,
+        text: "Cancelled after Take Off"
+      }, {
+        id: 0,
+        text: "Cancelled DZ/Weather"
+      }, // { id : 1, text: "Booked", color : "" },
+      // { id : 2, text: "Checked-in", color : "green"},
+      // { id : 3, text: "In Progress"},
+      {
+        id: 4,
+        text: "Landed"
+      }],
+      status: [],
+      transport: []
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchResults');
   },
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])),
-  methods: {
-    search: function search() {
-      this.$store.dispatch('fetchResults', this.filter);
-    },
-    isToday: function isToday(startTime) {
-      var date1 = new Date(),
-          date2 = new Date(startTime);
-      date1.toLocaleString({
-        timeZone: 'America/Phoenix'
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])), {}, {
+    codes: function codes() {
+      return this.$store.state.products.map(function (p) {
+        return p.code;
       });
-      return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth() && date1.getDay() === date2.getDay();
+    }
+  }),
+  methods: {
+    search: function search(range) {
+      this.filter.start = range[0];
+      this.filter.end = range[1];
+      this.$store.dispatch('fetchResults', this.filter);
     },
     reschedule: function reschedule(item) {
       var _this = this;
@@ -6682,9 +6844,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -6835,7 +6994,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.v-card__actions.inline-form { display: flex; justify-content: space-between;\n}\n.inline-form .v-input {max-width: 27%}\n}\n\n\n ", ""]);
+exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-between;\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
 
 // exports
 
@@ -26651,6 +26810,91 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/SearchRangePicker.vue?vue&type=template&id=0cfb9908&":
+/*!********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/SearchRangePicker.vue?vue&type=template&id=0cfb9908& ***!
+  \********************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    { staticClass: "range-picker" },
+    [
+      _c("v-text-field", {
+        attrs: {
+          label: "Enter date range",
+          "prepend-icon": "mdi-calendar",
+          readonly: ""
+        },
+        model: {
+          value: _vm.dateRangeText,
+          callback: function($$v) {
+            _vm.dateRangeText = $$v
+          },
+          expression: "dateRangeText"
+        }
+      }),
+      _vm._v(" "),
+      _c(
+        "v-btn",
+        {
+          attrs: { color: "primary", dark: "" },
+          on: {
+            click: function($event) {
+              $event.stopPropagation()
+              _vm.dialog = true
+            }
+          }
+        },
+        [_c("v-icon", [_vm._v("mdi-reload")]), _vm._v(" Change dates")],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c("v-date-picker", {
+            attrs: { range: "", "first-day-of-week": 4, "picker-date": "" },
+            model: {
+              value: _vm.range,
+              callback: function($$v) {
+                _vm.range = $$v
+              },
+              expression: "range"
+            }
+          })
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/StatusChip.vue?vue&type=template&id=1ed75d09&":
 /*!*************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/StatusChip.vue?vue&type=template&id=1ed75d09& ***!
@@ -27804,17 +28048,96 @@ var render = function() {
                                         "v-col",
                                         { attrs: { cols: "12", md: "6" } },
                                         [
-                                          _c("label", [
-                                            _c("strong", [
-                                              _vm._v(
-                                                _vm._s(_vm.formTitle) + " "
+                                          _c(
+                                            "v-row",
+                                            [
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  attrs: { cols: "12", md: "6" }
+                                                },
+                                                [
+                                                  _c("label", [
+                                                    _c("strong", [
+                                                      _vm._v(
+                                                        _vm._s(_vm.formTitle) +
+                                                          " "
+                                                      )
+                                                    ]),
+                                                    _vm._v(
+                                                      " " +
+                                                        _vm._s(
+                                                          _vm.editedItem
+                                                            .startTime
+                                                        )
+                                                    )
+                                                  ])
+                                                ]
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  attrs: { cols: "12", md: "6" }
+                                                },
+                                                [
+                                                  _vm.editedItem.bookingNumber
+                                                    ? _c("p", [
+                                                        _vm._v(
+                                                          "\n                                    \n                                    " +
+                                                            _vm._s(
+                                                              _vm.editedItem
+                                                                .productName
+                                                            )
+                                                        ),
+                                                        _c("br"),
+                                                        _vm._v(" "),
+                                                        _c("strong", [
+                                                          _vm._v("Booking No.:")
+                                                        ]),
+                                                        _vm._v(
+                                                          " " +
+                                                            _vm._s(
+                                                              _vm.editedItem
+                                                                .bookingNumber
+                                                            ) +
+                                                            " "
+                                                        )
+                                                      ])
+                                                    : _c("v-text-field", {
+                                                        staticClass:
+                                                          "date-time-field",
+                                                        attrs: {
+                                                          type:
+                                                            "datetime-local",
+                                                          label:
+                                                            "Date and Time",
+                                                          rules:
+                                                            _vm.startTimeRules
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .startTime,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "startTime",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.startTime"
+                                                        }
+                                                      })
+                                                ],
+                                                1
                                               )
-                                            ]),
-                                            _vm._v(
-                                              " " +
-                                                _vm._s(_vm.editedItem.startTime)
-                                            )
-                                          ]),
+                                            ],
+                                            1
+                                          ),
                                           _vm._v(" "),
                                           _c(
                                             "v-row",
@@ -28163,58 +28486,6 @@ var render = function() {
                                               _c(
                                                 "v-col",
                                                 [
-                                                  _vm.editedItem.bookingNumber
-                                                    ? _c("p", [
-                                                        _vm._v(
-                                                          "\n                               \n                               " +
-                                                            _vm._s(
-                                                              _vm.editedItem
-                                                                .productName
-                                                            )
-                                                        ),
-                                                        _c("br"),
-                                                        _vm._v(" "),
-                                                        _c("strong", [
-                                                          _vm._v("Booking No.:")
-                                                        ]),
-                                                        _vm._v(
-                                                          " " +
-                                                            _vm._s(
-                                                              _vm.editedItem
-                                                                .bookingNumber
-                                                            ) +
-                                                            " "
-                                                        )
-                                                      ])
-                                                    : _c("v-text-field", {
-                                                        staticClass:
-                                                          "date-time-field",
-                                                        attrs: {
-                                                          type:
-                                                            "datetime-local",
-                                                          label:
-                                                            "Date and Time",
-                                                          rules:
-                                                            _vm.startTimeRules
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.editedItem
-                                                              .startTime,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.editedItem,
-                                                              "startTime",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "editedItem.startTime"
-                                                        }
-                                                      }),
-                                                  _vm._v(" "),
                                                   _c(
                                                     "label",
                                                     {
@@ -28264,7 +28535,7 @@ var render = function() {
                                                       _vm._v(" "),
                                                       _c("v-radio", {
                                                         attrs: {
-                                                          label: "prepaid",
+                                                          label: "Prepaid",
                                                           value: "prepaid"
                                                         }
                                                       })
@@ -28905,28 +29176,6 @@ var render = function() {
                               ],
                               1
                             )
-                          ]
-                        }
-                      },
-                      {
-                        key: "item.startTime",
-                        fn: function(ref) {
-                          var item = ref.item
-                          return [
-                            _c("span", [
-                              _vm._v(
-                                _vm._s(
-                                  new Date(
-                                    item.startTime
-                                  ).toLocaleString("en-AU", {
-                                    timeZone: "UTC",
-                                    weekday: "short",
-                                    day: "numeric",
-                                    month: "short"
-                                  })
-                                )
-                              )
-                            ])
                           ]
                         }
                       }
@@ -31887,57 +32136,124 @@ var render = function() {
         },
         [
           _c(
-            "v-card-actions",
-            { staticClass: "inline-form" },
+            "v-row",
             [
-              _c("v-text-field", {
-                attrs: { type: "date", label: "From", required: "" },
-                model: {
-                  value: _vm.filter.start,
-                  callback: function($$v) {
-                    _vm.$set(_vm.filter, "start", $$v)
-                  },
-                  expression: "filter.start"
-                }
-              }),
-              _vm._v(" "),
-              _c("v-text-field", {
-                attrs: { type: "date", label: "To", required: "" },
-                model: {
-                  value: _vm.filter.end,
-                  callback: function($$v) {
-                    _vm.$set(_vm.filter, "end", $$v)
-                  },
-                  expression: "filter.end"
-                }
-              }),
-              _vm._v(" "),
               _c(
-                "v-btn",
+                "v-col",
+                { staticClass: "inline-form", attrs: { cols: "12" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      "append-icon": "mdi-magnify",
+                      label: "Customer, Merch or Addons"
+                    },
+                    model: {
+                      value: _vm.name,
+                      callback: function($$v) {
+                        _vm.name = $$v
+                      },
+                      expression: "name"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("SearchRangePicker", { on: { reloadData: _vm.search } })
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
                 {
-                  attrs: {
-                    color: "blue darken-1",
-                    type: "submit",
-                    disabled: !_vm.valid
-                  },
-                  on: { click: _vm.search }
+                  staticClass: "inline-form filters",
+                  attrs: { cols: "12", md: "12" }
                 },
-                [_vm._v("Select Dates")]
-              ),
-              _vm._v(" "),
-              _c("v-text-field", {
-                attrs: {
-                  "append-icon": "mdi-magnify",
-                  label: "Type a customers name"
-                },
-                model: {
-                  value: _vm.name,
-                  callback: function($$v) {
-                    _vm.name = $$v
-                  },
-                  expression: "name"
-                }
-              })
+                [
+                  _c("v-select", {
+                    attrs: {
+                      items: _vm.codes,
+                      "menu-props": { maxHeight: "400" },
+                      label: "Package",
+                      multiple: "",
+                      "persistent-hint": ""
+                    },
+                    model: {
+                      value: _vm.selectedCodes,
+                      callback: function($$v) {
+                        _vm.selectedCodes = $$v
+                      },
+                      expression: "selectedCodes"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("v-select", {
+                    attrs: {
+                      items: _vm.statusOpts,
+                      "menu-props": { maxHeight: "400" },
+                      "item-text": "text",
+                      "item-value": "id",
+                      label: "Status",
+                      multiple: "",
+                      "persistent-hint": ""
+                    },
+                    model: {
+                      value: _vm.status,
+                      callback: function($$v) {
+                        _vm.status = $$v
+                      },
+                      expression: "status"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("v-select", {
+                    attrs: {
+                      items: ["Bus", "Airplane", "Self Drive"],
+                      label: "Transport",
+                      multiple: ""
+                    },
+                    model: {
+                      value: _vm.transport,
+                      callback: function($$v) {
+                        _vm.transport = $$v
+                      },
+                      expression: "transport"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("v-select", {
+                    attrs: {
+                      items: ["CC", "Cash", "prepaid"],
+                      label: "Payment Method",
+                      multiple: ""
+                    },
+                    model: {
+                      value: _vm.transport,
+                      callback: function($$v) {
+                        _vm.transport = $$v
+                      },
+                      expression: "transport"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("v-select", { attrs: { label: "Agent", multiple: "" } })
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-actions",
+            [
+              _c("v-btn", { attrs: { type: "submit" } }, [
+                _vm._v("Apply Filters")
+              ])
             ],
             1
           )
@@ -93086,6 +93402,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/SearchRangePicker.vue":
+/*!*******************************************************!*\
+  !*** ./resources/js/components/SearchRangePicker.vue ***!
+  \*******************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _SearchRangePicker_vue_vue_type_template_id_0cfb9908___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SearchRangePicker.vue?vue&type=template&id=0cfb9908& */ "./resources/js/components/SearchRangePicker.vue?vue&type=template&id=0cfb9908&");
+/* harmony import */ var _SearchRangePicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SearchRangePicker.vue?vue&type=script&lang=js& */ "./resources/js/components/SearchRangePicker.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _SearchRangePicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _SearchRangePicker_vue_vue_type_template_id_0cfb9908___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _SearchRangePicker_vue_vue_type_template_id_0cfb9908___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/SearchRangePicker.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/SearchRangePicker.vue?vue&type=script&lang=js&":
+/*!********************************************************************************!*\
+  !*** ./resources/js/components/SearchRangePicker.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchRangePicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./SearchRangePicker.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/SearchRangePicker.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchRangePicker_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/SearchRangePicker.vue?vue&type=template&id=0cfb9908&":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/components/SearchRangePicker.vue?vue&type=template&id=0cfb9908& ***!
+  \**************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchRangePicker_vue_vue_type_template_id_0cfb9908___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./SearchRangePicker.vue?vue&type=template&id=0cfb9908& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/SearchRangePicker.vue?vue&type=template&id=0cfb9908&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchRangePicker_vue_vue_type_template_id_0cfb9908___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchRangePicker_vue_vue_type_template_id_0cfb9908___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/StatusChip.vue":
 /*!************************************************!*\
   !*** ./resources/js/components/StatusChip.vue ***!
@@ -94897,28 +95282,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     fetchData: function fetchData(_ref2) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var commit, response, agents, rJumps, jumps;
+        var commit, rJumps, jumps;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
                 commit = _ref2.commit;
                 _context2.next = 3;
-                return axios.get("/api/agents");
-
-              case 3:
-                response = _context2.sent;
-                agents = response.data;
-                commit('SET_AGENTS', agents);
-                _context2.next = 8;
                 return axios.get("/api/jumps/booked");
 
-              case 8:
+              case 3:
                 rJumps = _context2.sent;
                 jumps = rJumps.data;
                 commit('SET_JUMPS', jumps);
 
-              case 11:
+              case 6:
               case "end":
                 return _context2.stop();
             }

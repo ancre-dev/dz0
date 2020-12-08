@@ -110,9 +110,9 @@ export default new Vuex.Store({
         },
 
         async fetchData ({ commit }) {
-            const response = await axios.get(`/api/agents`)
-            const agents = response.data
-            commit('SET_AGENTS', agents)
+            // const response = await axios.get(`/api/agents`)
+            // const agents = response.data
+            // commit('SET_AGENTS', agents)
 
 
             const rJumps = await axios.get(`/api/jumps/booked`)

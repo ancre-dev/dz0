@@ -306,19 +306,19 @@ class JumpController extends Controller
                 $to = date($range->end . " 23:59:59");
 
 
-                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4, true, false) as incomplete 
+                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
 left join merches on merches.id = bills.merch_id
-WHERE startTime between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
+WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC)
 UNION
-(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 3, true, false) as incomplete 
+(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id 
-WHERE startTime between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
+WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) ASC)';
 
@@ -363,7 +363,7 @@ GROUP BY jumps.id
 
 
 
-            $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4, true, false) as incomplete 
+            $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes  
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
@@ -372,7 +372,7 @@ WHERE date(startTime) < CURDATE()
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
 UNION
-(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4, true, false) as incomplete 
+(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes  
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 

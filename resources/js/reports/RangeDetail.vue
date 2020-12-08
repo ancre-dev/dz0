@@ -43,9 +43,6 @@
                           
                       </tr>
                   </template>
-                  <!-- <template v-slot:item.startTime="{ item }">
-               <span>{{new Date(item.startTime).toLocaleString("en-AU",  { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</span>
-             </template> -->
               </v-data-table>
             </v-main>
     

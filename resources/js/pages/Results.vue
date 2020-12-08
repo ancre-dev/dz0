@@ -23,7 +23,7 @@
                             v-model="selectedCodes"
                             :items="codes"
                             :menu-props="{ maxHeight: '400' }"
-                            label="Packages"
+                            label="Package"
                             multiple
                             persistent-hint
                           ></v-select>
@@ -62,6 +62,9 @@
                 </v-col>
               </v-row>
 
+<v-card-actions>
+  <v-btn type="submit">Apply Filters</v-btn>
+</v-card-actions>
             
            </v-form>
     
