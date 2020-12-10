@@ -6314,6 +6314,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 
@@ -6357,6 +6360,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'transport'
       }, {
+        text: 'Payment M',
+        align: 'start',
+        sortable: true,
+        value: 'paymentMethod'
+      }, {
         text: 'Agent',
         align: 'start',
         sortable: true,
@@ -6368,12 +6376,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: 'notes'
       }],
       name: '',
-      filter: {
+      date_filter: {
         type: 'range',
         start: '',
         end: ''
       },
-      selectedCodes: [],
       statusOpts: [{
         id: -1,
         text: "Cancelled after Take Off"
@@ -6387,8 +6394,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         id: 4,
         text: "Landed"
       }],
-      status: [],
-      transport: []
+      transportOpts: ['Bus', 'Airplane', 'Self Drive'],
+      filters: {
+        search: '',
+        selectedCodes: [],
+        status: [],
+        transport: [] //     paymentMethod : []
+
+      }
     };
   },
   mounted: function mounted() {
@@ -6399,13 +6412,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.$store.state.products.map(function (p) {
         return p.code;
       });
+    },
+    filteredResults: function filteredResults() {
+      var codes = this.filters.selectedCodes.length == 0 ? this.codes : this.filters.selectedCodes,
+          statusOpts = this.filters.status.length == 0 ? this.statusOpts.map(function (o) {
+        return o.id;
+      }) : this.filters.status,
+          transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport; //console.log(transportOpts);
+
+      return this.results.filter(function (r) {
+        return codes.includes(r.code);
+      }).filter(function (r) {
+        return statusOpts.includes(r.status);
+      }).filter(function (r) {
+        return !r.transport || transportOpts.includes(r.transport);
+      });
     }
   }),
   methods: {
-    search: function search(range) {
-      this.filter.start = range[0];
-      this.filter.end = range[1];
-      this.$store.dispatch('fetchResults', this.filter);
+    changeRange: function changeRange(range) {
+      this.date_filter.start = range[0];
+      this.date_filter.end = range[1];
+      this.$store.dispatch('fetchResults', this.date_filter);
     },
     reschedule: function reschedule(item) {
       var _this = this;
@@ -32123,7 +32151,7 @@ var render = function() {
           on: {
             submit: function($event) {
               $event.preventDefault()
-              return _vm.search($event)
+              return _vm.changeRange($event)
             }
           },
           model: {
@@ -32156,7 +32184,9 @@ var render = function() {
                     }
                   }),
                   _vm._v(" "),
-                  _c("SearchRangePicker", { on: { reloadData: _vm.search } })
+                  _c("SearchRangePicker", {
+                    on: { reloadData: _vm.changeRange }
+                  })
                 ],
                 1
               )
@@ -32183,11 +32213,11 @@ var render = function() {
                       "persistent-hint": ""
                     },
                     model: {
-                      value: _vm.selectedCodes,
+                      value: _vm.filters.selectedCodes,
                       callback: function($$v) {
-                        _vm.selectedCodes = $$v
+                        _vm.$set(_vm.filters, "selectedCodes", $$v)
                       },
-                      expression: "selectedCodes"
+                      expression: "filters.selectedCodes"
                     }
                   }),
                   _vm._v(" "),
@@ -32202,26 +32232,26 @@ var render = function() {
                       "persistent-hint": ""
                     },
                     model: {
-                      value: _vm.status,
+                      value: _vm.filters.status,
                       callback: function($$v) {
-                        _vm.status = $$v
+                        _vm.$set(_vm.filters, "status", $$v)
                       },
-                      expression: "status"
+                      expression: "filters.status"
                     }
                   }),
                   _vm._v(" "),
                   _c("v-select", {
                     attrs: {
-                      items: ["Bus", "Airplane", "Self Drive"],
+                      items: _vm.transportOpts,
                       label: "Transport",
                       multiple: ""
                     },
                     model: {
-                      value: _vm.transport,
+                      value: _vm.filters.transport,
                       callback: function($$v) {
-                        _vm.transport = $$v
+                        _vm.$set(_vm.filters, "transport", $$v)
                       },
-                      expression: "transport"
+                      expression: "filters.transport"
                     }
                   }),
                   _vm._v(" "),
@@ -32232,11 +32262,11 @@ var render = function() {
                       multiple: ""
                     },
                     model: {
-                      value: _vm.transport,
+                      value: _vm.filters.paymentMethod,
                       callback: function($$v) {
-                        _vm.transport = $$v
+                        _vm.$set(_vm.filters, "paymentMethod", $$v)
                       },
-                      expression: "transport"
+                      expression: "filters.paymentMethod"
                     }
                   }),
                   _vm._v(" "),
@@ -32244,16 +32274,6 @@ var render = function() {
                 ],
                 1
               )
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-card-actions",
-            [
-              _c("v-btn", { attrs: { type: "submit" } }, [
-                _vm._v("Apply Filters")
-              ])
             ],
             1
           )
@@ -32264,8 +32284,9 @@ var render = function() {
       _c("v-data-table", {
         attrs: {
           headers: _vm.headers,
-          items: _vm.results,
+          items: _vm.filteredResults,
           "items-per-page": 30,
+          "item-key": "id",
           search: _vm.name
         },
         scopedSlots: _vm._u([

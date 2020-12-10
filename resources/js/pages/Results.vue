@@ -40,7 +40,7 @@
                             persistent-hint
                           ></v-select>
                          <v-select v-model="filters.transport"
-                            :items="['Bus','Airplane','Self Drive']"
+                            :items="transportOpts"
                               
                               
                               label="Transport"
@@ -61,7 +61,6 @@
                               multiple
                               >
                           </v-select>
-                          <v-btn>Apply Filters</v-btn>
                 </v-col>
               </v-row>
 
@@ -104,7 +103,7 @@
 /*.inline-form .v-input {max-width: 27%}*/
 
  /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/
- .filters .v-input { max-width: 17% }
+ .filters .v-input { max-width: 19% }
 }
 
 
@@ -133,6 +132,7 @@
                     { text: 'Status', value: 'actions', sortable: false },
                     { text: 'Addons', align: 'start', sortable: true, value: 'names', },
                     { text: 'Transport', align: 'start', sortable: true, value: 'transport', },
+                    { text: 'Payment M', align: 'start', sortable: true, value: 'paymentMethod', },
                     { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent', },
                     { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
 
@@ -154,12 +154,13 @@
           // { id : 3, text: "In Progress"},
           { id : 4, text: "Landed"},
       ],
+      transportOpts : ['Bus','Airplane','Self Drive'],
 
       filters : {
         search : '',
          selectedCodes : [],
              status : [],
-        //     transport : [],
+            transport : [],
         //     paymentMethod : []
           }
     }),
@@ -175,7 +176,6 @@
 
             codes()  {
 
-              // this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
 
                 return this.$store.state.products.map(p => p.code);
             },
@@ -186,13 +186,19 @@
 
               let codes = this.filters.selectedCodes.length ==  0 ? this.codes : this.filters.selectedCodes,
 
-              statusOpts = this.filters.status.length ==  0 ? this.statusOpts.map(o => o.id) : this.filters.status;
+              statusOpts = this.filters.status.length ==  0 ? this.statusOpts.map(o => o.id) : this.filters.status,
+
+              transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport
+
+            //console.log(transportOpts);
 
               return this.results.filter((r) => {
                 return codes.includes(r.code)
               }).filter((r) => {
-               // console.log(r.status)
                 return statusOpts.includes(r.status)
+              }).filter((r) => {
+                
+                return !r.transport || transportOpts.includes(r.transport)
               })
 
 
@@ -211,45 +217,6 @@
         this.$store.dispatch('fetchResults', this.date_filter)
 
       },
-
-      customFilter(items, filters, filter, headers) {
-        // Init the filter class.
-        const cf = new this.$MultiFilters(items, filters, filter, headers);
-
-        cf.registerFilter('search', function (searchWord, items) {
-          if (searchWord.trim() === '') return items;
-
-          return items.filter(item => {
-            return item.fullName.toLowerCase().includes(searchWord.toLowerCase());
-          }, searchWord);
-
-        });
-
-
-        // cf.registerFilter('added_by', function (added_by, items) {
-        //   if (added_by.trim() === '') return items;
-
-        //   return items.filter(item => {
-        //     return item.added_by.toLowerCase() === added_by.toLowerCase();
-        //   }, added_by);
-
-        // });
-
-        // Its time to run all created filters.
-        // Will be executed in the order thay were defined.
-        return cf.runFilters();
-      },
-
-
-      /**
-       * Handler when user input something at the "Filter" text field.
-       */
-      filterSearch(val) {
-        this.filters = this.$MultiFilters.updateFilters(this.filters, { search: val});
-      },
-
-
-
         reschedule(item) { 
 
 
