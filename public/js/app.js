@@ -6387,8 +6387,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }, {
         id: 0,
         text: "Cancelled DZ/Weather"
-      }, // { id : 1, text: "Booked", color : "" },
-      // { id : 2, text: "Checked-in", color : "green"},
+      }, {
+        id: 1,
+        text: "Booked",
+        color: ""
+      }, // { id : 2, text: "Checked-in", color : "green"},
       // { id : 3, text: "In Progress"},
       {
         id: 4,

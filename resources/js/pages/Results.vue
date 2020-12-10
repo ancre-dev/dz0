@@ -149,7 +149,7 @@
       statusOpts : [
           { id : -1, text: "Cancelled after Take Off"},
           { id : 0, text: "Cancelled DZ/Weather"},
-          // { id : 1, text: "Booked", color : "" },
+          { id : 1, text: "Booked", color : "" },
           // { id : 2, text: "Checked-in", color : "green"},
           // { id : 3, text: "In Progress"},
           { id : 4, text: "Landed"},
