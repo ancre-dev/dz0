@@ -158,7 +158,7 @@
       filters : {
         search : '',
          selectedCodes : [],
-        //     status : [],
+             status : [],
         //     transport : [],
         //     paymentMethod : []
           }
@@ -180,23 +180,19 @@
                 return this.$store.state.products.map(p => p.code);
             },
 
-            // filteredItems() {
-            //   return this.food.filter((i) => {
-            //   return !this.foodType || (i.type === this.foodType);
-            // })
 
             filteredResults() {
 
-              // let codes = this.codes, 
-              // filters = this.filters
 
+              let codes = this.filters.selectedCodes.length ==  0 ? this.codes : this.filters.selectedCodes,
 
-              console.log(this.filters.selectedCodes)
-
-              let codes = this.filters.selectedCodes ==  0 ? this.codes : this.filters.selectedCodes
+              statusOpts = this.filters.status.length ==  0 ? this.statusOpts.map(o => o.id) : this.filters.status;
 
               return this.results.filter((r) => {
                 return codes.includes(r.code)
+              }).filter((r) => {
+               // console.log(r.status)
+                return statusOpts.includes(r.status)
               })
 
 
