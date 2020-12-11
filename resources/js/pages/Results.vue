@@ -132,7 +132,7 @@
                     { text: 'Status', value: 'actions', sortable: false },
                     { text: 'Addons', align: 'start', sortable: true, value: 'names', },
                     { text: 'Transport', align: 'start', sortable: true, value: 'transport', },
-                    { text: 'Payment M', align: 'start', sortable: true, value: 'paymentMethod', },
+                    { text: 'Payment Method', align: 'start', sortable: true, value: 'paymentMethod', },
                     { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent', },
                     { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
 
@@ -150,8 +150,8 @@
           { id : -1, text: "Cancelled after Take Off"},
           { id : 0, text: "Cancelled DZ/Weather"},
           { id : 1, text: "Booked", color : "" },
-          // { id : 2, text: "Checked-in", color : "green"},
-          // { id : 3, text: "In Progress"},
+          { id : 2, text: "Checked-in", color : "green"},
+          { id : 3, text: "In Progress"},
           { id : 4, text: "Landed"},
       ],
       transportOpts : ['Bus','Airplane','Self Drive'],
@@ -190,7 +190,6 @@
 
               transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport
 
-            //console.log(transportOpts);
 
               return this.results.filter((r) => {
                 return codes.includes(r.code)

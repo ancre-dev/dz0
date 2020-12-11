@@ -6360,7 +6360,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'transport'
       }, {
-        text: 'Payment M',
+        text: 'Payment Method',
         align: 'start',
         sortable: true,
         value: 'paymentMethod'
@@ -6391,9 +6391,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         id: 1,
         text: "Booked",
         color: ""
-      }, // { id : 2, text: "Checked-in", color : "green"},
-      // { id : 3, text: "In Progress"},
-      {
+      }, {
+        id: 2,
+        text: "Checked-in",
+        color: "green"
+      }, {
+        id: 3,
+        text: "In Progress"
+      }, {
         id: 4,
         text: "Landed"
       }],
@@ -6421,8 +6426,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           statusOpts = this.filters.status.length == 0 ? this.statusOpts.map(function (o) {
         return o.id;
       }) : this.filters.status,
-          transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport; //console.log(transportOpts);
-
+          transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport;
       return this.results.filter(function (r) {
         return codes.includes(r.code);
       }).filter(function (r) {
