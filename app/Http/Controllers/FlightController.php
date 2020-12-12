@@ -155,7 +155,6 @@ class FlightController extends Controller
      */
     public function destroy($id)
     {
-        //$flight = Flight::find($id);
 
         return Flight::destroy($id);
     

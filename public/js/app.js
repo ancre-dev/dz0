@@ -5240,14 +5240,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -5368,6 +5360,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       }
+    },
+    deleteMerch: function deleteMerch(id) {
+      var _this3 = this;
+
+      confirm('Are you sure you want to delete this Load? This action can not be undone') && axios["delete"]('/api/merch/' + id).then(function (response) {
+        var index = _this3.merch.map(function (f) {
+          return f.id;
+        }).indexOf(id);
+
+        _this3.$store.state.merch.splice(index, 1);
+      })["catch"](function (err) {
+        console.log(err);
+      });
     }
   }
 });
@@ -26506,7 +26511,7 @@ var render = function() {
         attrs: {
           items: _vm.m_lOpts,
           "menu-props": { maxHeight: "400" },
-          label: "Men/Ladies",
+          label: "M/L/Unisex",
           "persistent-hint": "",
           multiple: ""
         },
@@ -27798,7 +27803,7 @@ var render = function() {
                       _c(
                         "v-card-actions",
                         [
-                          _vm._v("\n                        Total: "),
+                          _vm._v("\n                            Total: "),
                           _c("strong", [_vm._v(_vm._s(_vm.merch_total))]),
                           _vm._v(" "),
                           _c("v-spacer"),
@@ -27831,7 +27836,9 @@ var render = function() {
                               on: { click: _vm.gotomanifest }
                             },
                             [
-                              _vm._v("Save and go to \n                      "),
+                              _vm._v(
+                                "Save and go to \n                          "
+                              ),
                               _c("v-icon", [_vm._v("mdi-airplane-takeoff")]),
                               _vm._v("    Manifest")
                             ],
@@ -27844,6 +27851,10 @@ var render = function() {
                       _c(
                         "v-card-text",
                         [
+                          _c("label", { attrs: { for: "" } }, [
+                            _vm._v("Filter Merch Items")
+                          ]),
+                          _vm._v(" "),
                           _c("FilterMerch"),
                           _vm._v(" "),
                           _c("v-autocomplete", {
@@ -27893,11 +27904,11 @@ var render = function() {
                                             ),
                                             [
                                               _vm._v(
-                                                "\n                                    \n                                    " +
+                                                "\n                                        \n                                        " +
                                                   _vm._s(data.item.name) +
                                                   " $" +
                                                   _vm._s(data.item.price) +
-                                                  "\n                                  "
+                                                  "\n                                      "
                                               )
                                             ]
                                           )
@@ -27930,7 +27941,7 @@ var render = function() {
                                             ),
                                             [
                                               _vm._v(
-                                                "\n                                      \n                                      " +
+                                                "\n                                          \n                                          " +
                                                   _vm._s(data.item.name) +
                                                   " | " +
                                                   _vm._s(data.item.m_l) +
@@ -27940,7 +27951,7 @@ var render = function() {
                                                   _vm._s(data.item.size) +
                                                   " $ " +
                                                   _vm._s(data.item.price) +
-                                                  "\n                                    "
+                                                  "\n                                        "
                                               )
                                             ]
                                           )
@@ -27956,7 +27967,7 @@ var render = function() {
                                       ? [
                                           _c("v-list-item-content", [
                                             _vm._v(
-                                              "\n                                    " +
+                                              "\n                                        " +
                                                 _vm._s(data.item.name) +
                                                 " | " +
                                                 _vm._s(data.item.m_l) +
@@ -27966,7 +27977,7 @@ var render = function() {
                                                 _vm._s(data.item.size) +
                                                 " $ " +
                                                 _vm._s(data.item.price) +
-                                                "\n                                  "
+                                                "\n                                      "
                                             )
                                           ])
                                         ]
@@ -31112,12 +31123,6 @@ var render = function() {
                                         }
                                       }),
                                       _vm._v(" "),
-                                      _c(
-                                        "label",
-                                        { attrs: { for: "Men/Ladies" } },
-                                        [_vm._v("Men/Ladies")]
-                                      ),
-                                      _vm._v(" "),
                                       _c("v-select", {
                                         attrs: {
                                           items: _vm.m_lOpts,
@@ -31260,8 +31265,7 @@ var render = function() {
                 _c(
                   "v-btn",
                   {
-                    staticClass: "ma-2",
-                    attrs: { small: "" },
+                    attrs: { icon: "", small: "" },
                     on: {
                       click: function($event) {
                         return _vm.edit(item)
@@ -31274,7 +31278,27 @@ var render = function() {
                     ])
                   ],
                   1
-                )
+                ),
+                _vm._v(" "),
+                item.qty <= 0
+                  ? _c(
+                      "v-btn",
+                      {
+                        attrs: { icon: "", small: "", color: "red" },
+                        on: {
+                          click: function($event) {
+                            return _vm.deleteMerch(item.id)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-delete-forever")
+                        ])
+                      ],
+                      1
+                    )
+                  : _vm._e()
               ]
             }
           }

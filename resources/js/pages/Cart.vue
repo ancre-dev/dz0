@@ -17,7 +17,7 @@
                         <v-card-text>
                           <!-- <label for="paymentMethod">Payment Method</label> -->
                           
-
+<label for="">Filter Merch Items</label>
                           <FilterMerch />
                             <v-autocomplete
                                   v-model="editedItem.billItems"

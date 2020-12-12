@@ -4,7 +4,7 @@
 	                                    v-model="filters.m_l"
 	                                    :items="m_lOpts"
 	                                    :menu-props="{ maxHeight: '400' }"
-	                                    label="Men/Ladies"                                    
+	                                    label="M/L/Unisex"                                    
 	                                    persistent-hint
 	                                    multiple
 	                                    @change="m_lFilter"

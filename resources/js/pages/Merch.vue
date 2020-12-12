@@ -38,19 +38,6 @@
                                     
                                         <v-text-field label="Price" v-model="editedItem.price"  :rules="priceRules" required></v-text-field>
 
-                                        <label for="Men/Ladies">Men/Ladies</label>
-
-                                   <!-- <v-radio-group v-model="editedItem.m_l">
-                                      <v-radio
-                                        label="Men"
-                                        value="Men"
-                                      ></v-radio>
-                                      <v-radio float-right
-                                        label="Ladies"
-                                        value="Ladies"
-                                      ></v-radio>
-                                    </v-radio-group> -->
-
                                 <v-select v-model="editedItem.m_l"
                                   :items="m_lOpts"
                                   required
@@ -98,10 +85,15 @@
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
-                <v-btn small class="ma-2" @click="edit(item)">
+                <v-btn icon small @click="edit(item)">
                   <v-icon center>mdi-pencil</v-icon> 
                 </v-btn>
-                
+
+                <v-btn v-if="item.qty <= 0" icon small color="red" @click="deleteMerch(item.id)">
+                  <v-icon center>mdi-delete-forever</v-icon> 
+                </v-btn>
+
+
                 </template>
         </v-data-table>
     </v-main>
@@ -237,6 +229,21 @@
                   
                 }
 
+              },
+
+              deleteMerch(id) {
+                confirm('Are you sure you want to delete this Load? This action can not be undone') && 
+
+                axios.delete('/api/merch/' + id)
+                        .then( response => {
+
+                            const index = this.merch.map(function (f) { return f.id }).indexOf(id)
+
+                            this.$store.state.merch.splice(index, 1)
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
               }
         }
     }
