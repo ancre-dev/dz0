@@ -312,18 +312,12 @@ export default new Vuex.Store({
 
         filteredMerch : state => {
 
-            //if ( !state.merch_filters.m_l ) return state.merch
 
             let m_lOpts = state.merch_filters.m_l.length == 0 ? state.m_lOpts : state.merch_filters.m_l,
 
             colours = state.merch_filters.colour.length == 0 ? state.colours : state.merch_filters.colour,
 
             sizes = state.merch_filters.size.length == 0 ? state.sizes : state.merch_filters.size
-
-console.log(state.merch_filters)
-            // return state.merch.filter(item => {
-            //     return !item.m_l || item.m_l === state.merch_filters.m_l
-            //   })
 
 
             return state.merch.filter(item => {

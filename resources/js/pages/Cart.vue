@@ -16,8 +16,9 @@
                       </v-card-actions>
                         <v-card-text>
                           <!-- <label for="paymentMethod">Payment Method</label> -->
-                               
+                          
 
+                          <FilterMerch />
                             <v-autocomplete
                                   v-model="editedItem.billItems"
                                   :items="filteredMerch"
@@ -121,9 +122,12 @@
 
 <script>
     import { mapState } from 'vuex'
+    import FilterMerch from '../components/FilterMerch.vue'
 
     export default {
         props: { customer_id :  {type : String, default : 0 }},
+
+        components : { FilterMerch },
 
         data() {
             return {
@@ -179,9 +183,10 @@
             ...mapState(['merch']),
             ...mapState(['addons']),
             ...mapState(['bill']),
+            
 
             filteredMerch() {
-              return this.merch.filter((el) => { 
+              return this.$store.getters.filteredMerch.filter((el) => { 
               
                 return !this.bill.includes(el.id) 
               })
