@@ -6,6 +6,7 @@
 	                                    :menu-props="{ maxHeight: '400' }"
 	                                    label="Men/Ladies"                                    
 	                                    persistent-hint
+	                                    multiple
 	                                    @change="m_lFilter"
 
 	                                  ></v-select>
@@ -16,6 +17,7 @@
 	                                    label="Colour"                                    
 	                                    persistent-hint
 	                                    multiple
+	                                    @change="colourFilter"
 	                                  ></v-select>
 	                                  <v-select
 	                                    v-model="filters.size"
@@ -24,6 +26,7 @@
 	                                    label="Size"                                    
 	                                    persistent-hint
 	                                    multiple
+	                                    @change="sizeFilter"
 	                                  ></v-select>
 </div>
 </template>
@@ -35,7 +38,7 @@ export default {
 	data: () => ({
 
       filters : {
-                    m_l : '',
+                    m_l : [],
                     colour : [],
                     size : []
                 }
@@ -64,7 +67,19 @@ export default {
 
     		this.filters.m_l = val
     		this.$store.commit('SET_MERCHFILTERS', this.filters)
-    	}
+    	},
+
+    	colourFilter(val) {
+
+    		this.filters.colour = val
+    		this.$store.commit('SET_MERCHFILTERS', this.filters)
+    	},
+
+    	sizeFilter(val) {
+
+    		this.filters.size = val
+    		this.$store.commit('SET_MERCHFILTERS', this.filters)
+    	},
 
     }
 

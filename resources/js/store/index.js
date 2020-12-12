@@ -33,7 +33,7 @@ export default new Vuex.Store({
         sizes : ['XS','S','M','L','XL','XXL','XXXL','XXXXL'],
 
         merch_filters : {
-            m_l : '',
+            m_l : [],
             colour : [],
             size : []
         }
@@ -47,6 +47,7 @@ export default new Vuex.Store({
 
             state.merch_filters = filters
         },
+
 
         SET_RANGE (state, range) {
 
@@ -302,8 +303,6 @@ export default new Vuex.Store({
 
         }
 
-
-
     },
 
     modules: {
@@ -313,10 +312,26 @@ export default new Vuex.Store({
 
         filteredMerch : state => {
 
-            if ( !state.merch_filters.m_l ) return state.merch
+            //if ( !state.merch_filters.m_l ) return state.merch
+
+            let m_lOpts = state.merch_filters.m_l.length == 0 ? state.m_lOpts : state.merch_filters.m_l,
+
+            colours = state.merch_filters.colour.length == 0 ? state.colours : state.merch_filters.colour,
+
+            sizes = state.merch_filters.size.length == 0 ? state.sizes : state.merch_filters.size
+
+console.log(state.merch_filters)
+            // return state.merch.filter(item => {
+            //     return !item.m_l || item.m_l === state.merch_filters.m_l
+            //   })
+
 
             return state.merch.filter(item => {
-                return !item.m_l || item.m_l === state.merch_filters.m_l
+                return !item.m_l || m_lOpts.includes(item.m_l)
+              }).filter(item => {
+                return !item.colour || colours.includes(item.colour)
+              }).filter(item => {
+                return !item.size || sizes.includes(item.size)
               })
 
 

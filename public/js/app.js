@@ -2072,12 +2072,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
       filters: {
-        m_l: '',
+        m_l: [],
         colour: [],
         size: []
       }
@@ -2091,6 +2094,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   methods: {
     m_lFilter: function m_lFilter(val) {
       this.filters.m_l = val;
+      this.$store.commit('SET_MERCHFILTERS', this.filters);
+    },
+    colourFilter: function colourFilter(val) {
+      this.filters.colour = val;
+      this.$store.commit('SET_MERCHFILTERS', this.filters);
+    },
+    sizeFilter: function sizeFilter(val) {
+      this.filters.size = val;
       this.$store.commit('SET_MERCHFILTERS', this.filters);
     }
   }
@@ -26490,7 +26501,8 @@ var render = function() {
           items: _vm.m_lOpts,
           "menu-props": { maxHeight: "400" },
           label: "Men/Ladies",
-          "persistent-hint": ""
+          "persistent-hint": "",
+          multiple: ""
         },
         on: { change: _vm.m_lFilter },
         model: {
@@ -26510,6 +26522,7 @@ var render = function() {
           "persistent-hint": "",
           multiple: ""
         },
+        on: { change: _vm.colourFilter },
         model: {
           value: _vm.filters.colour,
           callback: function($$v) {
@@ -26527,6 +26540,7 @@ var render = function() {
           "persistent-hint": "",
           multiple: ""
         },
+        on: { change: _vm.sizeFilter },
         model: {
           value: _vm.filters.size,
           callback: function($$v) {
@@ -95480,7 +95494,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     colours: ['Black', 'White', 'Blue', 'Turquoise', 'Gray', 'Light Blue'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL'],
     merch_filters: {
-      m_l: '',
+      m_l: [],
       colour: [],
       size: []
     }
@@ -95963,9 +95977,20 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
   modules: {},
   getters: {
     filteredMerch: function filteredMerch(state) {
-      if (!state.merch_filters.m_l) return state.merch;
+      //if ( !state.merch_filters.m_l ) return state.merch
+      var m_lOpts = state.merch_filters.m_l.length == 0 ? state.m_lOpts : state.merch_filters.m_l,
+          colours = state.merch_filters.colour.length == 0 ? state.colours : state.merch_filters.colour,
+          sizes = state.merch_filters.size.length == 0 ? state.sizes : state.merch_filters.size;
+      console.log(state.merch_filters); // return state.merch.filter(item => {
+      //     return !item.m_l || item.m_l === state.merch_filters.m_l
+      //   })
+
       return state.merch.filter(function (item) {
-        return !item.m_l || item.m_l === state.merch_filters.m_l;
+        return !item.m_l || m_lOpts.includes(item.m_l);
+      }).filter(function (item) {
+        return !item.colour || colours.includes(item.colour);
+      }).filter(function (item) {
+        return !item.size || sizes.includes(item.size);
       });
     } // getDetailById: (state) => (id) => {
     //   return state.detail.filter(detail => detail.id == id)
