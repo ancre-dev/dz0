@@ -36,13 +36,7 @@
 import { mapState } from 'vuex'
   export default {
 
-    // data: () => ({
-
-    //   dialog : false,
-    //   range : this.getDefaultWeek(),
-    //   //range : []
-     
-    // }),
+    
     data() {
             return {
 

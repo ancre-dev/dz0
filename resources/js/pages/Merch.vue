@@ -1,13 +1,29 @@
 <template>
     <v-main class="pa-2" fluid>
-        <h1>Shoping Cart</h1>
+
+        
+        <v-toolbar flat class="filters">
+                        
+            <v-btn @click="dialog = true" color="primary" dark>Add new Merch</v-btn>                
+                <v-spacer></v-spacer>                        
+
+                <v-text-field
+                     v-model="name"
+                     append-icon="mdi-magnify"
+                     label="Search"
+                     
+                   ></v-text-field>
+                        
+                <FilterMerch />
+                            
+        </v-toolbar>
         <v-row>
             <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-                <template v-slot:activator="{ on }">
-                    <v-btn color="primary" dark v-on="on">Add new Merch</v-btn>
-                </template>
+                <!-- <template v-slot:activator="{ on }">
+                    
+                </template> -->
                 <v-card color="lighten-1">
-                    <v-toolbar>
+                    <v-toolbar flat>
                         <v-toolbar-title>
                             <span class="headline">New Merch</span>
                         </v-toolbar-title>
@@ -24,7 +40,7 @@
 
                                         <label for="Men/Ladies">Men/Ladies</label>
 
-                                   <v-radio-group v-model="editedItem.m_l">
+                                   <!-- <v-radio-group v-model="editedItem.m_l">
                                       <v-radio
                                         label="Men"
                                         value="Men"
@@ -33,16 +49,25 @@
                                         label="Ladies"
                                         value="Ladies"
                                       ></v-radio>
-                                    </v-radio-group>
+                                    </v-radio-group> -->
+
+                                <v-select v-model="editedItem.m_l"
+                                  :items="m_lOpts"
+                                  required
+                                  dense
+                                  label="M/L/Unisex"
+                                  >
+                                  </v-select>
+
                                         <v-select v-model="editedItem.colour"
-                                  :items="['Black','White','Blue','Turquoise','Gray','Light Blue']"
+                                  :items="colours"
                                   required
                                   dense
                                   label="Colour"
                                   >
                                   </v-select>
                                   <v-select v-model="editedItem.size"
-                                  :items="['XS','S','M','L','XL','XXL','XXXL','XXXXL']"
+                                  :items="sizes"
                                   required
                                   dense
                                   label="Size"
@@ -67,8 +92,9 @@
 
         <v-data-table
             :headers="headers"
-            :items="merch"
+            :items="filteredMerch"
             :items-per-page="50"
+            :search="name"
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
@@ -83,21 +109,23 @@
 
 <script>
     import { mapState } from 'vuex'
+    import FilterMerch from '../components/FilterMerch.vue'
 
     export default {
+        components : { FilterMerch },
         data() {
             return {
                 headers: [
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
-                    { text: 'Men/Ladies', align: 'start', sortable: true, value: 'm_l', },
+                    { text: 'M/L/Unisex', align: 'start', sortable: true, value: 'm_l', },
                     { text: 'Colour', align: 'start', sortable: true, value: 'colour', },
                     { text: 'Size', align: 'start', sortable: true, value: 'size', },
                     { text: 'Price', align: 'start', sortable: true, value: 'price', },
                     { text: 'Quantity', align: 'start', sortable: true, value: 'qty', },
                     { text: '', align: 'start', sortable: false, value: 'actions', },
                 ],
-
+                name : '',
                 dialog: false,
                 editedIndex: -1,
                 editedItem : {
@@ -119,16 +147,29 @@
                     v => !!v || 'Price is required',
                 ],
 
+
+                
+
             }
         },
 
         mounted () {
+            if (this.$store.state.merch.length == 0)
             this.$store.dispatch('fetchMerch')
         },
 
 
         computed: {
             ...mapState(['merch']),
+            ...mapState(['m_lOpts']),
+            ...mapState(['colours']),
+            ...mapState(['sizes']),
+
+
+            filteredMerch() {
+                return this.$store.getters.filteredMerch
+            },
+
 
             formTitle () {
                 return this.editedIndex === -1 ? 'New Merch' : 'Edit Merch Item'

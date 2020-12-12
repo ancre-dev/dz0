@@ -26,10 +26,27 @@ export default new Vuex.Store({
         owc : { wc1 : 35, wc2 : 1.5 },
 
         range : [],
-        detail : []
+        detail : [],
+
+        m_lOpts : ['Men','Ladies','Unisex'],
+        colours :['Black','White','Blue','Turquoise','Gray','Light Blue'],
+        sizes : ['XS','S','M','L','XL','XXL','XXXL','XXXXL'],
+
+        merch_filters : {
+            m_l : '',
+            colour : [],
+            size : []
+        }
+
+
     },
 
     mutations: {
+
+        SET_MERCHFILTERS (state, filters) {
+
+            state.merch_filters = filters
+        },
 
         SET_RANGE (state, range) {
 
@@ -293,6 +310,17 @@ export default new Vuex.Store({
     },
 
     getters: {
+
+        filteredMerch : state => {
+
+            if ( !state.merch_filters.m_l ) return state.merch
+
+            return state.merch.filter(item => {
+                return !item.m_l || item.m_l === state.merch_filters.m_l
+              })
+
+
+        }
 
       // getDetailById: (state) => (id) => {
 

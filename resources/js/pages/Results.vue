@@ -97,7 +97,7 @@
 .v-card__actions.inline-form { display: block; }
 
 @media (min-width: 768px) {
- .range-picker, .inline-form { display: flex; justify-content: space-between; }
+ .range-picker, .inline-form { display: flex; justify-content: space-around; }
 
  .range-picker { min-width: 58% }
 /*.inline-form .v-input {max-width: 27%}*/
@@ -157,7 +157,6 @@
       transportOpts : ['Bus','Airplane','Self Drive'],
 
       filters : {
-        search : '',
          selectedCodes : [],
              status : [],
             transport : [],
@@ -200,6 +199,16 @@
                 return !r.transport || transportOpts.includes(r.transport)
               })
 
+
+            },
+
+            selectStatusOpts () {
+
+              let selectableStatus = [-1,0,4]
+
+              return this.statusOpts.map(o => o.id).filter((s) => {
+                return selectableStatus.includes(i.d)
+              })
 
             }
             

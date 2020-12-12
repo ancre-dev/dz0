@@ -39,7 +39,7 @@
         <v-data-table
             :headers="headers"
             :items="addons"
-            :items-per-page="10"
+            :items-per-page="20"
             class="elevation-1"></v-data-table>
     </v-main>
 </template>
