@@ -165,11 +165,23 @@
      
                         <v-row>
                             <v-col>
+                               <v-select v-model="editedItem.transport"
+ :items="['Bus','Airplane','Self Drive']"
+ required
+ dense
+ label="Transport"
+ >
+ </v-select>
 
-
-
-
-
+                               <v-select v-model="editedItem.code"
+                                  :items="products"
+                                    :rules="codeRules"
+                                    item-text="code"
+                                            item-value="code"
+                                    :value="editedItem.code"
+                                  label="Package"
+                                  >
+                                  </v-select>
                                 
                                 <label for="paymentMethod">Payment Method</label>
                                 <v-radio-group class="method" v-model="editedItem.paymentMethod" flex>
@@ -188,37 +200,7 @@
                                    
                                     </v-radio-group>
 
-                                
-                                
-                                  <v-select v-model="editedItem.transport"
-                                  :items="['Bus','Airplane','Self Drive']"
-                                  required
-                                  dense
-                                  label="Transport"
-                                  >
-                                  </v-select>
-
-                                  <v-text-field
-                                v-model="editedItem.creationAgent"
-                                label="Anget"
-                                required
-                              ></v-text-field>
-
-                                  <!-- <v-select
-                                  v-model="editedItem.agent_id"
-                                  :items="agents"
-                                  ref="agent"
-                                  label="Agent"
-                                  item-text="name"
-                                  item-value="id"
-                                  :value="editedItem.agent_id || null"
-                                  persistent-hint
-                                  dense
-                                  outlined
-                                  hide-details
-                                ></v-select>
-                                <hr /> -->
-
+                           
                 <v-autocomplete
               v-model="editedItem.billItems"
               :items="merch"
@@ -282,15 +264,32 @@
                             </v-col>
 
                             <v-col>
-                               <v-select v-model="editedItem.code"
-                                  :items="products"
-                                    :rules="codeRules"
-                                    item-text="code"
-                                            item-value="code"
-                                    :value="editedItem.code"
-                                  label="Package Code"
-                                  >
-                                  </v-select>
+
+
+                                
+                                  
+                                  <v-text-field
+                                v-model="editedItem.creationAgent"
+                                label="Agent"
+                                required
+                              ></v-text-field>
+
+                                  <!-- <v-select
+                                  v-model="editedItem.agent_id"
+                                  :items="agents"
+                                  ref="agent"
+                                  label="Agent"
+                                  item-text="name"
+                                  item-value="id"
+                                  :value="editedItem.agent_id || null"
+                                  persistent-hint
+                                  dense
+                                  outlined
+                                  hide-details
+                                ></v-select>
+                                -->
+
+
 
                                 <v-text-field ref="price" readonly type="number" v-model="price"
                                                  label="Price"

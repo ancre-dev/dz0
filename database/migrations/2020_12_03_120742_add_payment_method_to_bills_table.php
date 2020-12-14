@@ -16,7 +16,8 @@ class AddPaymentMethodToBillsTable extends Migration
         Schema::table('bills', function (Blueprint $table) {
             $table->String('paymentMethod')->nullable()->after('merch_id');
             $table->integer('price')->nullable()->after('paymentMethod');
-            $table->String('notes')->nullable()->after('price');
+            $table->String('paymentStatus')->nullable()->after('price');
+            $table->String('notes')->nullable()->after('paymentStatus');
             
         });
     }
@@ -32,6 +33,7 @@ class AddPaymentMethodToBillsTable extends Migration
 
             $table->dropColumn('paymentMethod');
             $table->dropColumn('price');
+            $table->dropColumn('paymentStatus');
             $table->dropColumn('notes');
         });
     }

@@ -3930,7 +3930,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -28743,6 +28742,58 @@ var render = function() {
                                               _c(
                                                 "v-col",
                                                 [
+                                                  _c("v-select", {
+                                                    attrs: {
+                                                      items: [
+                                                        "Bus",
+                                                        "Airplane",
+                                                        "Self Drive"
+                                                      ],
+                                                      required: "",
+                                                      dense: "",
+                                                      label: "Transport"
+                                                    },
+                                                    model: {
+                                                      value:
+                                                        _vm.editedItem
+                                                          .transport,
+                                                      callback: function($$v) {
+                                                        _vm.$set(
+                                                          _vm.editedItem,
+                                                          "transport",
+                                                          $$v
+                                                        )
+                                                      },
+                                                      expression:
+                                                        "editedItem.transport"
+                                                    }
+                                                  }),
+                                                  _vm._v(" "),
+                                                  _c("v-select", {
+                                                    attrs: {
+                                                      items: _vm.products,
+                                                      rules: _vm.codeRules,
+                                                      "item-text": "code",
+                                                      "item-value": "code",
+                                                      value:
+                                                        _vm.editedItem.code,
+                                                      label: "Package"
+                                                    },
+                                                    model: {
+                                                      value:
+                                                        _vm.editedItem.code,
+                                                      callback: function($$v) {
+                                                        _vm.$set(
+                                                          _vm.editedItem,
+                                                          "code",
+                                                          $$v
+                                                        )
+                                                      },
+                                                      expression:
+                                                        "editedItem.code"
+                                                    }
+                                                  }),
+                                                  _vm._v(" "),
                                                   _c(
                                                     "label",
                                                     {
@@ -28799,54 +28850,6 @@ var render = function() {
                                                     ],
                                                     1
                                                   ),
-                                                  _vm._v(" "),
-                                                  _c("v-select", {
-                                                    attrs: {
-                                                      items: [
-                                                        "Bus",
-                                                        "Airplane",
-                                                        "Self Drive"
-                                                      ],
-                                                      required: "",
-                                                      dense: "",
-                                                      label: "Transport"
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .transport,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "transport",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.transport"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "Anget",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .creationAgent,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "creationAgent",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.creationAgent"
-                                                    }
-                                                  }),
                                                   _vm._v(" "),
                                                   _c("v-autocomplete", {
                                                     class: {
@@ -29086,28 +29089,24 @@ var render = function() {
                                               _c(
                                                 "v-col",
                                                 [
-                                                  _c("v-select", {
+                                                  _c("v-text-field", {
                                                     attrs: {
-                                                      items: _vm.products,
-                                                      rules: _vm.codeRules,
-                                                      "item-text": "code",
-                                                      "item-value": "code",
-                                                      value:
-                                                        _vm.editedItem.code,
-                                                      label: "Package Code"
+                                                      label: "Agent",
+                                                      required: ""
                                                     },
                                                     model: {
                                                       value:
-                                                        _vm.editedItem.code,
+                                                        _vm.editedItem
+                                                          .creationAgent,
                                                       callback: function($$v) {
                                                         _vm.$set(
                                                           _vm.editedItem,
-                                                          "code",
+                                                          "creationAgent",
                                                           $$v
                                                         )
                                                       },
                                                       expression:
-                                                        "editedItem.code"
+                                                        "editedItem.creationAgent"
                                                     }
                                                   }),
                                                   _vm._v(" "),
