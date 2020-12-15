@@ -28,6 +28,7 @@
 	                                    multiple
 	                                    @change="sizeFilter"
 	                                  ></v-select>
+                                      <v-btn text @click="clearFilter()">Clear</v-btn>
 </div>
 </template>
 
@@ -41,7 +42,8 @@ export default {
                     m_l : [],
                     colour : [],
                     size : []
-                }
+                },
+   
      
     }),
 
@@ -54,6 +56,8 @@ export default {
     	...mapState(['m_lOpts']),
         ...mapState(['colours']),
         ...mapState(['sizes']),
+
+    
     },
 
     watch : {
@@ -80,6 +84,17 @@ export default {
     		this.filters.size = val
     		this.$store.commit('SET_MERCHFILTERS', this.filters)
     	},
+
+        clearFilter(){
+
+            this.filters.size = this.filters.colour = this.filters.m_l = []
+
+            this.$store.commit('SET_MERCHFILTERS', this.filters)
+
+
+            
+
+        }
 
     }
 

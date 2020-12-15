@@ -2075,6 +2075,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2102,6 +2103,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     sizeFilter: function sizeFilter(val) {
       this.filters.size = val;
+      this.$store.commit('SET_MERCHFILTERS', this.filters);
+    },
+    clearFilter: function clearFilter() {
+      this.filters.size = this.filters.colour = this.filters.m_l = [];
       this.$store.commit('SET_MERCHFILTERS', this.filters);
     }
   }
@@ -3133,7 +3138,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3247,9 +3251,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       // if (this.editedIndex > -1) {
       axios.put('/api/customers/shop/' + this.editedItem.id, this.editedItem).then(function (response) {
-        //this.$store.state.bill = this.bill.concat(this.selectedMerchObjs)
-        //this.close();
-        _this3.editedIndex = -1; //this.$store.dispatch('fetchCustomerMerch', this.customer_id)
+        _this3.editedIndex = -1;
 
         _this3.$router.push({
           path: _this3.r
@@ -3468,6 +3470,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_Search_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/Search.vue */ "./resources/js/components/Search.vue");
 /* harmony import */ var _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/WithAddons.vue */ "./resources/js/components/WithAddons.vue");
+/* harmony import */ var _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/FilterMerch.vue */ "./resources/js/components/FilterMerch.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -3930,13 +3933,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     Search: _components_Search_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    WithAddons: _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+    WithAddons: _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    FilterMerch: _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
   data: function data() {
     return {
@@ -3998,12 +4021,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         notes: '',
         code: ''
       },
+      basket: {
+        customer_id: null,
+        billItems: []
+      },
+      readyToPay: false,
       addon: null,
       selectedMerch: [],
       discount: 0,
       paymentMethod: '',
       transport: '',
-      tips: 0,
+      //tips: 0,
       pdf: 'multi',
       emailRules: [function (v) {
         return !!v || 'E-mail is required';
@@ -4011,17 +4039,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return /.+@.+\..+/.test(v) || 'E-mail must be valid';
       }],
       weightRules: [function (v) {
-        return !!v || 'Weight is required';
+        return !!v || 'Required';
       }],
       codeRules: [function (v) {
-        return !!v || 'Pleae select a code';
+        return !!v || 'Required';
       }],
       startTimeRules: [function (v) {
-        return !!v || 'Pleae enter a date and time of jump';
+        return !!v || 'Date and Time are required';
       }],
       countryCodeRules: [function (v) {
-        return !!v || 'Pleae select a Country Code';
-      }]
+        return !!v || 'Country Code required';
+      }],
+      step: 1
     };
   },
   mounted: function mounted() {
@@ -4080,10 +4109,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       this.selectedMerch = [];
 
-      if (this.editedItem.billItems && this.editedItem.billItems.length > 0) {
-        for (var i = this.editedItem.billItems.length - 1; i >= 0; i--) {
+      if (this.basket.billItems && this.basket.billItems.length > 0) {
+        for (var i = this.basket.billItems.length - 1; i >= 0; i--) {
           var selMerchObject = this.merch.find(function (x) {
-            return x.id === _this2.editedItem.billItems[i];
+            return x.id === _this2.basket.billItems[i];
           });
           if (typeof selMerchObject !== 'undefined') this.selectedMerch.push(selMerchObject);
         }
@@ -4143,52 +4172,64 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this4.editedItem = Object.assign({}, _this4.defaultItem);
         _this4.editedIndex = -1;
         _this4.saved = false;
+        _this4.step = 1;
       });
     },
     save: function save() {
       var _this5 = this;
 
+      this.editedItem.overweight = this.overweight;
+
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
-        this.editedItem.overweight = this.overweight;
         this.editedItem.price = this.price;
+        this.basket.customer_id = this.editedItem.customer_id;
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this5.editedItem.status = 2; //checkin
-
+          //this.editedItem.status = 2 //checkin
           _this5.saved = true;
+          _this5.step = 2;
+
+          _this5.$store.state.customers.push(_this5.editedItem);
+
           _this5.formTitle === 'Check-in';
 
           _this5.jumps.splice(_this5.editedIndex, 1);
-
-          _this5.editedItem.billItems = _this5.editedItem.billItems !== undefined ? _this5.editedItem.billItems : [];
-
-          if (_this5.editedItem.billItems.length > 0) {
-            _this5.$store.dispatch('fetchCustomersWithAddons');
-          } else {
-            _this5.$store.state.customers.push(_this5.editedItem);
-          }
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
-        this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
-        this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+        this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount; // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          console.log(_this5.editedItem);
-
           _this5.jumps.push(_this5.editedItem);
 
           _this5.saved = true;
+          _this5.step = 2;
         })["catch"](function (err) {
           console.log(err);
         });
-      } //this.$store.dispatch('fetchResults')
+      }
+    },
+    addToBasket: function addToBasket() {
+      var _this6 = this;
 
+      this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
+      axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id).then(function (response) {
+        _this6.readyToPay = true;
+
+        if (_this6.basket.billItems.length > 0) {
+          _this6.$store.dispatch('fetchCustomersWithAddons');
+        }
+
+        _this6.step = 3;
+      })["catch"](function (err) {
+        console.log(err);
+      });
     },
     removeBillItem: function removeBillItem(item) {
-      var index = this.editedItem.billItems.indexOf(item.id);
-      if (index >= 0) this.editedItem.billItems.splice(index, 1);
+      var index = this.basket.billItems.indexOf(item.id);
+      if (index >= 0) this.basket.billItems.splice(index, 1);
     }
   }
 });
@@ -26558,7 +26599,20 @@ var render = function() {
           },
           expression: "filters.size"
         }
-      })
+      }),
+      _vm._v(" "),
+      _c(
+        "v-btn",
+        {
+          attrs: { text: "" },
+          on: {
+            click: function($event) {
+              return _vm.clearFilter()
+            }
+          }
+        },
+        [_vm._v("Clear")]
+      )
     ],
     1
   )
@@ -28274,35 +28328,90 @@ var render = function() {
                     },
                     [
                       _c(
-                        "v-card",
+                        "v-form",
+                        {
+                          on: {
+                            submit: function($event) {
+                              $event.preventDefault()
+                              return _vm.save($event)
+                            }
+                          },
+                          model: {
+                            value: _vm.valid,
+                            callback: function($$v) {
+                              _vm.valid = $$v
+                            },
+                            expression: "valid"
+                          }
+                        },
                         [
                           _c(
-                            "v-form",
+                            "v-stepper",
                             {
-                              on: {
-                                submit: function($event) {
-                                  $event.preventDefault()
-                                  return _vm.save($event)
-                                }
-                              },
+                              attrs: { vertical: "" },
                               model: {
-                                value: _vm.valid,
+                                value: _vm.step,
                                 callback: function($$v) {
-                                  _vm.valid = $$v
+                                  _vm.step = $$v
                                 },
-                                expression: "valid"
+                                expression: "step"
                               }
                             },
                             [
                               _c(
-                                "v-card-text",
+                                "v-row",
                                 [
                                   _c(
-                                    "v-row",
+                                    "v-col",
+                                    { attrs: { cols: "12", md: "8" } },
                                     [
                                       _c(
-                                        "v-col",
-                                        { attrs: { cols: "12", md: "6" } },
+                                        "v-stepper-step",
+                                        {
+                                          attrs: {
+                                            complete: _vm.saved,
+                                            step: "1"
+                                          }
+                                        },
+                                        [
+                                          _vm._v(_vm._s(_vm.formTitle) + " "),
+                                          _vm.editedItem.bookingNumber
+                                            ? _c("span", [
+                                                _vm._v(
+                                                  "\n                                     " +
+                                                    _vm._s(
+                                                      _vm.editedItem.productName
+                                                    ) +
+                                                    " - " +
+                                                    _vm._s(
+                                                      _vm.editedItem.startTime
+                                                    ) +
+                                                    "\n                                     "
+                                                )
+                                              ])
+                                            : _vm._e(),
+                                          _vm._v(" "),
+                                          _vm.editedItem.bookingNumber
+                                            ? _c("small", [
+                                                _c("strong", [
+                                                  _vm._v("Booking No.:")
+                                                ]),
+                                                _vm._v(
+                                                  " " +
+                                                    _vm._s(
+                                                      _vm.editedItem
+                                                        .bookingNumber
+                                                    ) +
+                                                    " "
+                                                )
+                                              ])
+                                            : _vm._e()
+                                        ]
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "v-stepper-content",
+                                        { attrs: { step: "1" } },
                                         [
                                           _c(
                                             "v-row",
@@ -28310,57 +28419,37 @@ var render = function() {
                                               _c(
                                                 "v-col",
                                                 {
+                                                  staticClass: "inline-form",
                                                   attrs: { cols: "12", md: "6" }
                                                 },
                                                 [
-                                                  _c("label", [
-                                                    _c("strong", [
-                                                      _vm._v(
-                                                        _vm._s(_vm.formTitle) +
-                                                          " "
-                                                      )
-                                                    ]),
-                                                    _vm._v(
-                                                      " " +
-                                                        _vm._s(
-                                                          _vm.editedItem
-                                                            .startTime
+                                                  _c("v-select", {
+                                                    attrs: {
+                                                      items: _vm.products,
+                                                      rules: _vm.codeRules,
+                                                      "item-text": "code",
+                                                      "item-value": "code",
+                                                      value:
+                                                        _vm.editedItem.code,
+                                                      label: "Package"
+                                                    },
+                                                    model: {
+                                                      value:
+                                                        _vm.editedItem.code,
+                                                      callback: function($$v) {
+                                                        _vm.$set(
+                                                          _vm.editedItem,
+                                                          "code",
+                                                          $$v
                                                         )
-                                                    )
-                                                  ])
-                                                ]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: { cols: "12", md: "6" }
-                                                },
-                                                [
-                                                  _vm.editedItem.bookingNumber
-                                                    ? _c("p", [
-                                                        _vm._v(
-                                                          "\n                                    \n                                    " +
-                                                            _vm._s(
-                                                              _vm.editedItem
-                                                                .productName
-                                                            )
-                                                        ),
-                                                        _c("br"),
-                                                        _vm._v(" "),
-                                                        _c("strong", [
-                                                          _vm._v("Booking No.:")
-                                                        ]),
-                                                        _vm._v(
-                                                          " " +
-                                                            _vm._s(
-                                                              _vm.editedItem
-                                                                .bookingNumber
-                                                            ) +
-                                                            " "
-                                                        )
-                                                      ])
-                                                    : _c("v-text-field", {
+                                                      },
+                                                      expression:
+                                                        "editedItem.code"
+                                                    }
+                                                  }),
+                                                  _vm._v(" "),
+                                                  !_vm.editedItem.bookingNumber
+                                                    ? _c("v-text-field", {
                                                         staticClass:
                                                           "date-time-field",
                                                         attrs: {
@@ -28388,6 +28477,65 @@ var render = function() {
                                                             "editedItem.startTime"
                                                         }
                                                       })
+                                                    : _vm._e()
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  staticClass: "inline-form",
+                                                  attrs: { cols: "12", md: "6" }
+                                                },
+                                                [
+                                                  _c("v-text-field", {
+                                                    attrs: {
+                                                      label: "Agent",
+                                                      required: ""
+                                                    },
+                                                    model: {
+                                                      value:
+                                                        _vm.editedItem
+                                                          .creationAgent,
+                                                      callback: function($$v) {
+                                                        _vm.$set(
+                                                          _vm.editedItem,
+                                                          "creationAgent",
+                                                          $$v
+                                                        )
+                                                      },
+                                                      expression:
+                                                        "editedItem.creationAgent"
+                                                    }
+                                                  }),
+                                                  _vm._v(" "),
+                                                  _c("v-select", {
+                                                    attrs: {
+                                                      items: [
+                                                        "Bus",
+                                                        "Airplane",
+                                                        "Self Drive"
+                                                      ],
+                                                      required: "",
+                                                      dense: "",
+                                                      label: "Transport"
+                                                    },
+                                                    model: {
+                                                      value:
+                                                        _vm.editedItem
+                                                          .transport,
+                                                      callback: function($$v) {
+                                                        _vm.$set(
+                                                          _vm.editedItem,
+                                                          "transport",
+                                                          $$v
+                                                        )
+                                                      },
+                                                      expression:
+                                                        "editedItem.transport"
+                                                    }
+                                                  })
                                                 ],
                                                 1
                                               )
@@ -28426,59 +28574,6 @@ var render = function() {
                                                   _vm._v(" "),
                                                   _c("v-text-field", {
                                                     attrs: {
-                                                      type: "date",
-                                                      label: "DOB",
-                                                      required: "",
-                                                      max: _vm.min_dob
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .dateOfBirth,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "dateOfBirth",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.dateOfBirth"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      type: "number",
-                                                      label: "Weight",
-                                                      rules: _vm.weightRules
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.weight,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "weight",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.weight"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: { cols: "12", md: "6" }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
                                                       label:
                                                         "Photo Identification #",
                                                       required: ""
@@ -28499,809 +28594,71 @@ var render = function() {
                                                   }),
                                                   _vm._v(" "),
                                                   _c(
-                                                    "v-radio-group",
+                                                    "fieldset",
                                                     {
-                                                      model: {
-                                                        value:
-                                                          _vm.editedItem.gender,
-                                                        callback: function(
-                                                          $$v
-                                                        ) {
-                                                          _vm.$set(
-                                                            _vm.editedItem,
-                                                            "gender",
-                                                            $$v
-                                                          )
+                                                      staticClass: "inline-form"
+                                                    },
+                                                    [
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          type: "date",
+                                                          label: "DOB",
+                                                          required: "",
+                                                          max: _vm.min_dob
                                                         },
-                                                        expression:
-                                                          "editedItem.gender"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("v-radio", {
-                                                        attrs: {
-                                                          label: "Male",
-                                                          value: "Male"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _c("v-radio", {
-                                                        attrs: {
-                                                          "float-right": "",
-                                                          label: "Female",
-                                                          value: "Female"
-                                                        }
-                                                      })
-                                                    ],
-                                                    1
-                                                  ),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      type: "number",
-                                                      label: "Height"
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.height,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "height",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.height"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c("v-text-field", {
-                                            attrs: {
-                                              label: "Address",
-                                              required: ""
-                                            },
-                                            model: {
-                                              value: _vm.editedItem.address1,
-                                              callback: function($$v) {
-                                                _vm.$set(
-                                                  _vm.editedItem,
-                                                  "address1",
-                                                  $$v
-                                                )
-                                              },
-                                              expression: "editedItem.address1"
-                                            }
-                                          }),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-row",
-                                            [
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: { cols: "12", md: "6" }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "City",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.city,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "city",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.city"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "Zip Code",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.postcode,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "postcode",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.postcode"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "Phone Number",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .phoneNumber,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "phoneNumber",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.phoneNumber"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: { cols: "12", md: "6" }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "State",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.state,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "state",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.state"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "Country",
-                                                      rules:
-                                                        _vm.countryCodeRules
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .countryCode,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "countryCode",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.countryCode"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      rules: _vm.emailRules,
-                                                      label: "E-mail",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .emailAddress,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "emailAddress",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.emailAddress"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "v-col",
-                                        { attrs: { cols: "12", md: "6" } },
-                                        [
-                                          _c(
-                                            "v-row",
-                                            [
-                                              _c(
-                                                "v-col",
-                                                [
-                                                  _c("v-select", {
-                                                    attrs: {
-                                                      items: [
-                                                        "Bus",
-                                                        "Airplane",
-                                                        "Self Drive"
-                                                      ],
-                                                      required: "",
-                                                      dense: "",
-                                                      label: "Transport"
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .transport,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "transport",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.transport"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-select", {
-                                                    attrs: {
-                                                      items: _vm.products,
-                                                      rules: _vm.codeRules,
-                                                      "item-text": "code",
-                                                      "item-value": "code",
-                                                      value:
-                                                        _vm.editedItem.code,
-                                                      label: "Package"
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.code,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "code",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.code"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c(
-                                                    "label",
-                                                    {
-                                                      attrs: {
-                                                        for: "paymentMethod"
-                                                      }
-                                                    },
-                                                    [_vm._v("Payment Method")]
-                                                  ),
-                                                  _vm._v(" "),
-                                                  _c(
-                                                    "v-radio-group",
-                                                    {
-                                                      staticClass: "method",
-                                                      attrs: { flex: "" },
-                                                      model: {
-                                                        value:
-                                                          _vm.editedItem
-                                                            .paymentMethod,
-                                                        callback: function(
-                                                          $$v
-                                                        ) {
-                                                          _vm.$set(
-                                                            _vm.editedItem,
-                                                            "paymentMethod",
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .dateOfBirth,
+                                                          callback: function(
                                                             $$v
-                                                          )
-                                                        },
-                                                        expression:
-                                                          "editedItem.paymentMethod"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("v-radio", {
-                                                        attrs: {
-                                                          label: "CC",
-                                                          value: "CC"
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "dateOfBirth",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.dateOfBirth"
                                                         }
                                                       }),
                                                       _vm._v(" "),
-                                                      _c("v-radio", {
-                                                        attrs: {
-                                                          label: "Cash",
-                                                          value: "Cash"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _c("v-radio", {
-                                                        attrs: {
-                                                          label: "Prepaid",
-                                                          value: "prepaid"
-                                                        }
-                                                      })
-                                                    ],
-                                                    1
-                                                  ),
-                                                  _vm._v(" "),
-                                                  _c("v-autocomplete", {
-                                                    class: {
-                                                      hidden:
-                                                        _vm.formTitle !=
-                                                        "Check-in"
-                                                    },
-                                                    attrs: {
-                                                      items: _vm.merch,
-                                                      label:
-                                                        "Search Merch or Addons",
-                                                      "item-text": "name",
-                                                      "item-value": "id",
-                                                      multiple: "",
-                                                      "hide-selected": "",
-                                                      "hide-no-data": "",
-                                                      "prepend-icon":
-                                                        "mdi-magnify"
-                                                    },
-                                                    scopedSlots: _vm._u([
-                                                      {
-                                                        key: "selection",
-                                                        fn: function(data) {
-                                                          return [
-                                                            data.item
-                                                              .category ===
-                                                            "addons"
-                                                              ? [
-                                                                  _c(
-                                                                    "v-chip",
-                                                                    _vm._b(
-                                                                      {
-                                                                        attrs: {
-                                                                          "input-value":
-                                                                            data.selected,
-                                                                          close:
-                                                                            "",
-                                                                          outlined:
-                                                                            "",
-                                                                          label:
-                                                                            ""
-                                                                        },
-                                                                        on: {
-                                                                          click:
-                                                                            data.select,
-                                                                          "click:close": function(
-                                                                            $event
-                                                                          ) {
-                                                                            return _vm.removeBillItem(
-                                                                              data.item
-                                                                            )
-                                                                          }
-                                                                        }
-                                                                      },
-                                                                      "v-chip",
-                                                                      data.attrs,
-                                                                      false
-                                                                    ),
-                                                                    [
-                                                                      _vm._v(
-                                                                        "\n                    \n                    " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .name
-                                                                          ) +
-                                                                          " $" +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .price
-                                                                          ) +
-                                                                          "\n                  "
-                                                                      )
-                                                                    ]
-                                                                  )
-                                                                ]
-                                                              : [
-                                                                  _c(
-                                                                    "v-chip",
-                                                                    _vm._b(
-                                                                      {
-                                                                        attrs: {
-                                                                          "input-value":
-                                                                            data.selected,
-                                                                          close:
-                                                                            "",
-                                                                          outlined:
-                                                                            "",
-                                                                          label:
-                                                                            ""
-                                                                        },
-                                                                        on: {
-                                                                          click:
-                                                                            data.select,
-                                                                          "click:close": function(
-                                                                            $event
-                                                                          ) {
-                                                                            return _vm.removeBillItem(
-                                                                              data.item
-                                                                            )
-                                                                          }
-                                                                        }
-                                                                      },
-                                                                      "v-chip",
-                                                                      data.attrs,
-                                                                      false
-                                                                    ),
-                                                                    [
-                                                                      _vm._v(
-                                                                        "\n                      \n                      " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .name
-                                                                          ) +
-                                                                          " | " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .m_l
-                                                                          ) +
-                                                                          " | " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .colour
-                                                                          ) +
-                                                                          " | " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .size
-                                                                          ) +
-                                                                          " $ " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .price
-                                                                          ) +
-                                                                          "\n                    "
-                                                                      )
-                                                                    ]
-                                                                  )
-                                                                ]
-                                                          ]
-                                                        }
-                                                      },
-                                                      {
-                                                        key: "item",
-                                                        fn: function(data) {
-                                                          return [
-                                                            data.item
-                                                              .category ===
-                                                            "addons"
-                                                              ? [
-                                                                  _c(
-                                                                    "v-list-item-content",
-                                                                    {
-                                                                      domProps: {
-                                                                        textContent: _vm._s(
-                                                                          data
-                                                                            .item
-                                                                            .name +
-                                                                            " $" +
-                                                                            data
-                                                                              .item
-                                                                              .price
-                                                                        )
-                                                                      }
-                                                                    }
-                                                                  )
-                                                                ]
-                                                              : [
-                                                                  _c(
-                                                                    "v-list-item-content",
-                                                                    [
-                                                                      _vm._v(
-                                                                        "\n                    " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .name
-                                                                          ) +
-                                                                          " | " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .m_l
-                                                                          ) +
-                                                                          " | " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .colour
-                                                                          ) +
-                                                                          " | " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .size
-                                                                          ) +
-                                                                          " $ " +
-                                                                          _vm._s(
-                                                                            data
-                                                                              .item
-                                                                              .price
-                                                                          ) +
-                                                                          "\n                  "
-                                                                      )
-                                                                    ]
-                                                                  )
-                                                                ]
-                                                          ]
-                                                        }
-                                                      }
-                                                    ]),
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .billItems,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "billItems",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.billItems"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "Agent",
-                                                      required: ""
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .creationAgent,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "creationAgent",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.creationAgent"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    ref: "price",
-                                                    attrs: {
-                                                      readonly: "",
-                                                      type: "number",
-                                                      label: "Price"
-                                                    },
-                                                    model: {
-                                                      value: _vm.price,
-                                                      callback: function($$v) {
-                                                        _vm.price = $$v
-                                                      },
-                                                      expression: "price"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      type: "number",
-                                                      readonly: "",
-                                                      label:
-                                                        "Overweight Surcharge"
-                                                    },
-                                                    model: {
-                                                      value: _vm.overweight,
-                                                      callback: function($$v) {
-                                                        _vm.overweight = $$v
-                                                      },
-                                                      expression: "overweight"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    ref: "discount",
-                                                    staticClass: "discount",
-                                                    attrs: {
-                                                      type: "number",
-                                                      value: "0",
-                                                      label: "Discount"
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.discount,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "discount",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.discount"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-text-field", {
-                                                    class: {
-                                                      hidden:
-                                                        _vm.formTitle !=
-                                                        "Check-in"
-                                                    },
-                                                    attrs: {
-                                                      type: "number",
-                                                      readonly: "",
-                                                      label: "Merch & Addons"
-                                                    },
-                                                    model: {
-                                                      value: _vm.merch_total,
-                                                      callback: function($$v) {
-                                                        _vm.merch_total = $$v
-                                                      },
-                                                      expression: "merch_total"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("strong", [
-                                                    _vm._v(_vm._s(_vm.total))
-                                                  ])
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c("v-text-field", {
-                                            attrs: { label: "Notes" },
-                                            model: {
-                                              value: _vm.editedItem.notes,
-                                              callback: function($$v) {
-                                                _vm.$set(
-                                                  _vm.editedItem,
-                                                  "notes",
-                                                  $$v
-                                                )
-                                              },
-                                              expression: "editedItem.notes"
-                                            }
-                                          }),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-card-actions",
-                                            [
-                                              _c(
-                                                "v-row",
-                                                [
-                                                  _c(
-                                                    "v-col",
-                                                    {
-                                                      attrs: {
-                                                        cols: "12",
-                                                        md: "12",
-                                                        lg: "6"
-                                                      }
-                                                    },
-                                                    [
                                                       _c(
                                                         "v-radio-group",
                                                         {
                                                           model: {
-                                                            value: _vm.pdf,
+                                                            value:
+                                                              _vm.editedItem
+                                                                .gender,
                                                             callback: function(
                                                               $$v
                                                             ) {
-                                                              _vm.pdf = $$v
+                                                              _vm.$set(
+                                                                _vm.editedItem,
+                                                                "gender",
+                                                                $$v
+                                                              )
                                                             },
-                                                            expression: "pdf"
+                                                            expression:
+                                                              "editedItem.gender"
                                                           }
                                                         },
                                                         [
                                                           _c("v-radio", {
                                                             attrs: {
-                                                              label:
-                                                                "Multiple Pages",
-                                                              value: "multi"
+                                                              label: "Male",
+                                                              value: "Male"
                                                             }
                                                           }),
                                                           _vm._v(" "),
                                                           _c("v-radio", {
                                                             attrs: {
                                                               "float-right": "",
-                                                              label: "1 Page",
-                                                              value: "single"
+                                                              label: "Female",
+                                                              value: "Female"
                                                             }
                                                           })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-btn",
-                                                        {
-                                                          attrs: {
-                                                            href: _vm.waiver,
-                                                            color:
-                                                              "green darken-3"
-                                                          }
-                                                        },
-                                                        [
-                                                          _vm._v(
-                                                            "\n                        Get Waiver\n                                          "
-                                                          )
-                                                        ]
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-btn",
-                                                        {
-                                                          attrs: {
-                                                            disabled: !_vm.saved
-                                                          },
-                                                          on: {
-                                                            click: _vm.finish
-                                                          }
-                                                        },
-                                                        [
-                                                          _c(
-                                                            "v-icon",
-                                                            {
-                                                              attrs: {
-                                                                left: ""
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "mdi-account-check"
-                                                              )
-                                                            ]
-                                                          ),
-                                                          _vm._v(
-                                                            "Paid\n                                          "
-                                                          )
                                                         ],
                                                         1
                                                       )
@@ -29310,50 +28667,294 @@ var render = function() {
                                                   ),
                                                   _vm._v(" "),
                                                   _c(
-                                                    "v-col",
+                                                    "fieldset",
                                                     {
-                                                      staticClass:
-                                                        "formactions",
-                                                      attrs: {
-                                                        cols: "12",
-                                                        md: "12",
-                                                        lg: "6"
+                                                      staticClass: "inline-form"
+                                                    },
+                                                    [
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          type: "number",
+                                                          label: "Weight",
+                                                          rules: _vm.weightRules
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .weight,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "weight",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.weight"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          type: "number",
+                                                          label: "Height"
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .height,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "height",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.height"
+                                                        }
+                                                      })
+                                                    ],
+                                                    1
+                                                  )
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  attrs: { cols: "12", md: "6" }
+                                                },
+                                                [
+                                                  _c("v-text-field", {
+                                                    attrs: {
+                                                      label: "Address",
+                                                      required: ""
+                                                    },
+                                                    model: {
+                                                      value:
+                                                        _vm.editedItem.address1,
+                                                      callback: function($$v) {
+                                                        _vm.$set(
+                                                          _vm.editedItem,
+                                                          "address1",
+                                                          $$v
+                                                        )
+                                                      },
+                                                      expression:
+                                                        "editedItem.address1"
+                                                    }
+                                                  }),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "fieldset",
+                                                    {
+                                                      staticClass: "inline-form"
+                                                    },
+                                                    [
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          label: "City",
+                                                          required: ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem.city,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "city",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.city"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          label: "State",
+                                                          required: ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .state,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "state",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.state"
+                                                        }
+                                                      })
+                                                    ],
+                                                    1
+                                                  ),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "fieldset",
+                                                    {
+                                                      staticClass: "inline-form"
+                                                    },
+                                                    [
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          label: "Zip Code",
+                                                          required: ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .postcode,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "postcode",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.postcode"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          label: "Country",
+                                                          rules:
+                                                            _vm.countryCodeRules
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .countryCode,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "countryCode",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.countryCode"
+                                                        }
+                                                      })
+                                                    ],
+                                                    1
+                                                  ),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "fieldset",
+                                                    {
+                                                      staticClass: "inline-form"
+                                                    },
+                                                    [
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          label: "Phone Number",
+                                                          required: ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .phoneNumber,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "phoneNumber",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.phoneNumber"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _c("v-text-field", {
+                                                        attrs: {
+                                                          rules: _vm.emailRules,
+                                                          label: "E-mail",
+                                                          required: ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .emailAddress,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "emailAddress",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.emailAddress"
+                                                        }
+                                                      })
+                                                    ],
+                                                    1
+                                                  )
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  attrs: { cols: "12", md: "6" }
+                                                },
+                                                [
+                                                  _c(
+                                                    "v-radio-group",
+                                                    {
+                                                      model: {
+                                                        value: _vm.pdf,
+                                                        callback: function(
+                                                          $$v
+                                                        ) {
+                                                          _vm.pdf = $$v
+                                                        },
+                                                        expression: "pdf"
                                                       }
                                                     },
                                                     [
-                                                      _c(
-                                                        "v-btn",
-                                                        {
-                                                          class: {
-                                                            hidden: _vm.saved
-                                                          },
-                                                          attrs: {
-                                                            color:
-                                                              "blue darken-1",
-                                                            text: ""
-                                                          },
-                                                          on: {
-                                                            click: _vm.close
-                                                          }
-                                                        },
-                                                        [_vm._v("Cancel")]
-                                                      ),
+                                                      _c("v-radio", {
+                                                        attrs: {
+                                                          label:
+                                                            "Multiple Pages",
+                                                          value: "multi"
+                                                        }
+                                                      }),
                                                       _vm._v(" "),
-                                                      _c(
-                                                        "v-btn",
-                                                        {
-                                                          class: {
-                                                            hidden: _vm.saved
-                                                          },
-                                                          attrs: {
-                                                            color:
-                                                              "blue darken-1",
-                                                            disabled: !_vm.valid,
-                                                            type: "Submit"
-                                                          }
-                                                        },
-                                                        [_vm._v("Save")]
-                                                      )
+                                                      _c("v-radio", {
+                                                        attrs: {
+                                                          "float-right": "",
+                                                          label: "1 Page",
+                                                          value: "single"
+                                                        }
+                                                      })
                                                     ],
                                                     1
                                                   )
@@ -29362,7 +28963,407 @@ var render = function() {
                                               )
                                             ],
                                             1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-btn",
+                                            {
+                                              attrs: {
+                                                href: _vm.waiver,
+                                                color: "green darken-3"
+                                              }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "\n                                                              Get Waiver\n                                            "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-btn",
+                                            {
+                                              class: { hidden: _vm.saved },
+                                              attrs: { text: "" },
+                                              on: { click: _vm.close }
+                                            },
+                                            [_vm._v("Cancel")]
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-btn",
+                                            {
+                                              class: { hidden: _vm.saved },
+                                              attrs: {
+                                                color: "blue darken-1",
+                                                disabled: !_vm.valid,
+                                                type: "Submit"
+                                              }
+                                            },
+                                            [_vm._v("Save")]
                                           )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "v-stepper-step",
+                                        {
+                                          attrs: {
+                                            complete: _vm.readyToPay,
+                                            step: "2"
+                                          }
+                                        },
+                                        [_vm._v("Add Merch or Addons")]
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "v-stepper-content",
+                                        { attrs: { step: "2" } },
+                                        [
+                                          _c("v-autocomplete", {
+                                            class: {
+                                              hidden:
+                                                _vm.formTitle != "Check-in"
+                                            },
+                                            attrs: {
+                                              items: _vm.merch,
+                                              label: "Search Merch or Addons",
+                                              "item-text": "name",
+                                              "item-value": "id",
+                                              multiple: "",
+                                              "hide-selected": "",
+                                              "hide-no-data": "",
+                                              "prepend-icon": "mdi-magnify"
+                                            },
+                                            scopedSlots: _vm._u([
+                                              {
+                                                key: "selection",
+                                                fn: function(data) {
+                                                  return [
+                                                    data.item.category ===
+                                                    "addons"
+                                                      ? [
+                                                          _c(
+                                                            "v-chip",
+                                                            _vm._b(
+                                                              {
+                                                                attrs: {
+                                                                  "input-value":
+                                                                    data.selected,
+                                                                  close: "",
+                                                                  outlined: "",
+                                                                  label: ""
+                                                                },
+                                                                on: {
+                                                                  click:
+                                                                    data.select,
+                                                                  "click:close": function(
+                                                                    $event
+                                                                  ) {
+                                                                    return _vm.removeBillItem(
+                                                                      data.item
+                                                                    )
+                                                                  }
+                                                                }
+                                                              },
+                                                              "v-chip",
+                                                              data.attrs,
+                                                              false
+                                                            ),
+                                                            [
+                                                              _vm._v(
+                                                                "\n                    \n                    " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .name
+                                                                  ) +
+                                                                  " $" +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .price
+                                                                  ) +
+                                                                  "\n                  "
+                                                              )
+                                                            ]
+                                                          )
+                                                        ]
+                                                      : [
+                                                          _c(
+                                                            "v-chip",
+                                                            _vm._b(
+                                                              {
+                                                                attrs: {
+                                                                  "input-value":
+                                                                    data.selected,
+                                                                  close: "",
+                                                                  outlined: "",
+                                                                  label: ""
+                                                                },
+                                                                on: {
+                                                                  click:
+                                                                    data.select,
+                                                                  "click:close": function(
+                                                                    $event
+                                                                  ) {
+                                                                    return _vm.removeBillItem(
+                                                                      data.item
+                                                                    )
+                                                                  }
+                                                                }
+                                                              },
+                                                              "v-chip",
+                                                              data.attrs,
+                                                              false
+                                                            ),
+                                                            [
+                                                              _vm._v(
+                                                                "\n                      \n                      " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .name
+                                                                  ) +
+                                                                  " | " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .m_l
+                                                                  ) +
+                                                                  " | " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .colour
+                                                                  ) +
+                                                                  " | " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .size
+                                                                  ) +
+                                                                  " $ " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .price
+                                                                  ) +
+                                                                  "\n                    "
+                                                              )
+                                                            ]
+                                                          )
+                                                        ]
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                key: "item",
+                                                fn: function(data) {
+                                                  return [
+                                                    data.item.category ===
+                                                    "addons"
+                                                      ? [
+                                                          _c(
+                                                            "v-list-item-content",
+                                                            {
+                                                              domProps: {
+                                                                textContent: _vm._s(
+                                                                  data.item
+                                                                    .name +
+                                                                    " $" +
+                                                                    data.item
+                                                                      .price
+                                                                )
+                                                              }
+                                                            }
+                                                          )
+                                                        ]
+                                                      : [
+                                                          _c(
+                                                            "v-list-item-content",
+                                                            [
+                                                              _vm._v(
+                                                                "\n                    " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .name
+                                                                  ) +
+                                                                  " | " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .m_l
+                                                                  ) +
+                                                                  " | " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .colour
+                                                                  ) +
+                                                                  " | " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .size
+                                                                  ) +
+                                                                  " $ " +
+                                                                  _vm._s(
+                                                                    data.item
+                                                                      .price
+                                                                  ) +
+                                                                  "\n                  "
+                                                              )
+                                                            ]
+                                                          )
+                                                        ]
+                                                  ]
+                                                }
+                                              }
+                                            ]),
+                                            model: {
+                                              value: _vm.basket.billItems,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.basket,
+                                                  "billItems",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "basket.billItems"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("FilterMerch"),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-card-actions",
+                                            [
+                                              _c(
+                                                "v-btn",
+                                                { attrs: { color: "primary" } },
+                                                [
+                                                  _c(
+                                                    "v-icon",
+                                                    { attrs: { left: "" } },
+                                                    [_vm._v("mdi-basket-plus")]
+                                                  ),
+                                                  _vm._v(
+                                                    " Add\n                                "
+                                                  )
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-btn",
+                                                {
+                                                  class: { hidden: _vm.saved },
+                                                  attrs: {
+                                                    color: "blue darken-1",
+                                                    text: ""
+                                                  },
+                                                  on: { click: _vm.close }
+                                                },
+                                                [_vm._v("Cancel")]
+                                              ),
+                                              _vm._v(" "),
+                                              _c("v-spacer"),
+                                              _vm._v(
+                                                "\n                            Total: "
+                                              ),
+                                              _c("strong", [
+                                                _vm._v(_vm._s(_vm.merch_total))
+                                              ])
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12", md: "4" } },
+                                    [
+                                      _c(
+                                        "v-stepper-step",
+                                        { attrs: { step: "3" } },
+                                        [_vm._v("Payment")]
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "v-stepper-content",
+                                        { attrs: { step: "3" } },
+                                        [
+                                          _c("v-text-field", {
+                                            ref: "price",
+                                            attrs: {
+                                              readonly: "",
+                                              type: "number",
+                                              label: "Price"
+                                            },
+                                            model: {
+                                              value: _vm.price,
+                                              callback: function($$v) {
+                                                _vm.price = $$v
+                                              },
+                                              expression: "price"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("v-text-field", {
+                                            attrs: {
+                                              type: "number",
+                                              readonly: "",
+                                              label: "Overweight Surcharge"
+                                            },
+                                            model: {
+                                              value: _vm.overweight,
+                                              callback: function($$v) {
+                                                _vm.overweight = $$v
+                                              },
+                                              expression: "overweight"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("v-text-field", {
+                                            ref: "discount",
+                                            staticClass: "discount",
+                                            attrs: {
+                                              type: "number",
+                                              value: "0",
+                                              label: "Discount"
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.discount,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "discount",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.discount"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("v-text-field", {
+                                            class: {
+                                              hidden:
+                                                _vm.formTitle != "Check-in"
+                                            },
+                                            attrs: {
+                                              type: "number",
+                                              readonly: "",
+                                              label: "Merch & Addons"
+                                            },
+                                            model: {
+                                              value: _vm.merch_total,
+                                              callback: function($$v) {
+                                                _vm.merch_total = $$v
+                                              },
+                                              expression: "merch_total"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("strong", [
+                                            _vm._v(_vm._s(_vm.total))
+                                          ])
                                         ],
                                         1
                                       )
@@ -95523,14 +95524,18 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     detail: [],
     m_lOpts: ['Men', 'Ladies', 'Unisex'],
     colours: ['Black', 'White', 'Blue', 'Turquoise', 'Gray', 'Light Blue'],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL', 'Uni Size'],
     merch_filters: {
       m_l: [],
       colour: [],
       size: []
-    }
+    },
+    basket: []
   },
   mutations: {
+    SET_BASKET: function SET_BASKET(state, items) {
+      state.merch_filters = filters;
+    },
     SET_MERCHFILTERS: function SET_MERCHFILTERS(state, filters) {
       state.merch_filters = filters;
     },

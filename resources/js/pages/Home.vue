@@ -32,177 +32,236 @@
           tile
         >
           <!-- .col-12 .col-sm-6 .col-md-8 -->
-    
+
+   
 
         <v-dialog v-model="dialog">
 
-            <v-card>
+            
                 <v-form @submit.prevent="save"
+           
                 v-model="valid">
-                <v-card-text>
-                  
-                <v-row>
-
-                    <v-col cols="12" md="6">
 
 
+<v-stepper vertical v-model="step">
                     <v-row>
-                       <v-col cols="12" md="6">
-                         <label><strong>{{ formTitle }} </strong> {{ editedItem.startTime }}</label>
+                      <v-col cols=12 md="8">
+                        
+                          <v-stepper-step  :complete="saved" step="1">{{ formTitle }} <span v-if="editedItem.bookingNumber">
+                                     {{ editedItem.productName }} - {{ editedItem.startTime }}
+                                     </span>
+                            
                          
-                         </v-col>
-                        <v-col cols="12" md="6">
-                         <p v-if="editedItem.bookingNumber">
-                                    
-                                    {{ editedItem.productName }}<br />
-                                    <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </p>
+                       
+                         <small v-if="editedItem.bookingNumber">
+
+                                    <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </small>
                          
-                                    <v-text-field v-else class="date-time-field" type="datetime-local"
+                       
+
+                          </v-stepper-step>
+                        
+                        
+                                   <v-stepper-content step="1">
+                        
+                                     <v-row>
+                                       <v-col cols="12" md="6" class="inline-form">
+
+
+                                         <v-select v-model="editedItem.code"
+                                            :items="products"
+                                              :rules="codeRules"
+                                              item-text="code"
+                                                      item-value="code"
+                                              :value="editedItem.code"
+                                            label="Package"
+                                            >
+                                            </v-select>
+
+                                            <v-text-field v-if="!editedItem.bookingNumber" class="date-time-field" type="datetime-local"
                                      v-model="editedItem.startTime"
                                      label="Date and Time"
                                      :rules="startTimeRules"
                                    ></v-text-field>
-                       </v-col>
-                     </v-row> 
+                                         </v-col>
+                                        <v-col cols="12" md="6" class="inline-form">
+                                         
+                                            
+                                            <v-text-field
+                                          v-model="editedItem.creationAgent"
+                                          label="Agent"
+                                          required
+                                                                       ></v-text-field>
+                                         
+                                            <!-- <v-select
+                                            v-model="editedItem.agent_id"
+                                            :items="agents"
+                                            ref="agent"
+                                            label="Agent"
+                                            item-text="name"
+                                            item-value="id"
+                                            :value="editedItem.agent_id || null"
+                                            persistent-hint
+                                            dense
+                                            outlined
+                                            hide-details
+                                          ></v-select>
+                                          -->
+                                          <v-select v-model="editedItem.transport"
+                                           :items="['Bus','Airplane','Self Drive']"
+                                           required
+                                           dense
+                                           label="Transport"
+                                           >
+                                           </v-select>
+                                       </v-col>
+                                     </v-row>
+                                     <v-row>
 
-                          <v-row>
-                              <v-col cols="12" md="6">
-                                <v-text-field 
-                        v-model="editedItem.fullName"
-                        label="Full Name"
-                        required
-                        ></v-text-field>
-                                  <v-text-field
-                                    v-model="editedItem.dateOfBirth" type="date"
-                                    label="DOB"
-                                    required
-                                    :max="min_dob"
-                                  ></v-text-field>
+                                      <v-col cols="12" md="6">
 
-                                  <v-text-field type="number"
-                                    v-model="editedItem.weight"
-                                    label="Weight"
-                                    :rules="weightRules"
-                                    ></v-text-field>
-                              </v-col>
 
-                               <v-col cols="12" md="6">
+                                        <v-text-field 
+                                                                v-model="editedItem.fullName"
+                                                                label="Full Name"
+                                                                required
+                                                                ></v-text-field>
 
-                                 <v-text-field
+                                        <v-text-field
                             v-model="editedItem.IDnumber"
                             label="Photo Identification #"
                             required
                           ></v-text-field>
-                                   <v-radio-group v-model="editedItem.gender">
-                                      <v-radio
-                                        label="Male"
-                                        value="Male"
-                                      ></v-radio>
-                                      <v-radio float-right
-                                        label="Female"
-                                        value="Female"
-                                      ></v-radio>
-                                   
-                                    </v-radio-group>
 
-                                    <v-text-field type="number"
-                                    v-model="editedItem.height"
-                                    label="Height"
+
+                                  <fieldset class="inline-form">
+                                    <v-text-field
+                                      v-model="editedItem.dateOfBirth" type="date"
+                                      label="DOB"
+                                      required
+                                      :max="min_dob"
                                     ></v-text-field>
-                               </v-col>
-                          </v-row>
+                                    
+                                    <v-radio-group v-model="editedItem.gender">
+                                        <v-radio
+                                          label="Male"
+                                          value="Male"
+                                        ></v-radio>
+                                        <v-radio float-right
+                                          label="Female"
+                                          value="Female"
+                                        ></v-radio>
+                                     
+                                      </v-radio-group>
 
-                            <v-text-field
-                            v-model="editedItem.address1"
-                            label="Address"
-                            required
-                          ></v-text-field>
-                        <v-row>
-                            <v-col cols="12" md="6">
-                                <v-text-field
-                                v-model="editedItem.city"
-                                label="City"
-                                required
-                              ></v-text-field>
-                              <v-text-field
-                                v-model="editedItem.postcode"
-                                label="Zip Code"
-                                required
-                              ></v-text-field>
-                              <v-text-field
-                                v-model="editedItem.phoneNumber"
-                                label="Phone Number"
-                                required
-                              ></v-text-field>
-                              
-                            </v-col>
-                            
-                            <v-col cols="12" md="6">
-                                <v-text-field
-                                v-model="editedItem.state"
-                                label="State"
-                                required
-                              ></v-text-field>
-                              <v-text-field
-                                v-model="editedItem.countryCode"
-                                label="Country"
-                                :rules="countryCodeRules"
-                              ></v-text-field>
+                                  </fieldset>
 
-                                <v-text-field
-                                v-model="editedItem.emailAddress"
-                                :rules="emailRules"
-                                label="E-mail"
-                                required
-                              ></v-text-field>
-                              
-                            </v-col>
-                            
-                        </v-row>
-                    </v-col>
-            
-                    <v-col cols="12" md="6">
-     
-                        <v-row>
-                            <v-col>
-                               <v-select v-model="editedItem.transport"
- :items="['Bus','Airplane','Self Drive']"
- required
- dense
- label="Transport"
- >
- </v-select>
 
-                               <v-select v-model="editedItem.code"
-                                  :items="products"
-                                    :rules="codeRules"
-                                    item-text="code"
-                                            item-value="code"
-                                    :value="editedItem.code"
-                                  label="Package"
-                                  >
-                                  </v-select>
-                                
-                                <label for="paymentMethod">Payment Method</label>
-                                <v-radio-group class="method" v-model="editedItem.paymentMethod" flex>
-                                      <v-radio 
-                                        label="CC"
-                                        value="CC"
-                                      ></v-radio>
-                                      <v-radio 
-                                        label="Cash"
-                                        value="Cash"
-                                      ></v-radio>
-                                      <v-radio
-                                        label="Prepaid"
-                                        value="prepaid"
-                                      ></v-radio>
-                                   
-                                    </v-radio-group>
+                                  <fieldset class="inline-form">
+                                    <v-text-field type="number"
+                                      v-model="editedItem.weight"
+                                      label="Weight"
+                                      :rules="weightRules"
+                                      ></v-text-field>
+                                    
+                                    
+                                      <v-text-field type="number"
+                                      v-model="editedItem.height"
+                                      label="Height"
+                                      ></v-text-field>
+                                  </fieldset>
 
-                           
-                <v-autocomplete
-              v-model="editedItem.billItems"
+
+                                      </v-col>
+
+
+
+                                       <v-col cols="12" md="6">
+                                         <v-text-field
+                                                                     v-model="editedItem.address1"
+                                                                     label="Address"
+                                                                     required
+                                                                   ></v-text-field>
+                                        
+                                        <fieldset class="inline-form">
+                                          <v-text-field
+                                                                          v-model="editedItem.city"
+                                                                          label="City"
+                                                                          required
+                                                                        ></v-text-field>
+                                                                        <v-text-field
+                                                                          v-model="editedItem.state"
+                                                                          label="State"
+                                                                          required
+                                                                        ></v-text-field>
+                                        </fieldset>
+
+                                      <fieldset class="inline-form">
+                                        <v-text-field
+                                                                        v-model="editedItem.postcode"
+                                                                        label="Zip Code"
+                                                                        required
+                                                                      ></v-text-field>
+                                                                      <v-text-field
+                                                                        v-model="editedItem.countryCode"
+                                                                        label="Country"
+                                                                        :rules="countryCodeRules"
+                                                                      ></v-text-field>
+                                      </fieldset>
+
+
+                                    <fieldset class="inline-form">
+                                      <v-text-field
+                                                                      v-model="editedItem.phoneNumber"
+                                                                      label="Phone Number"
+                                                                      required
+                                                                    ></v-text-field>
+                                      
+                                                                    <v-text-field
+                                                                      v-model="editedItem.emailAddress"
+                                                                      :rules="emailRules"
+                                                                      label="E-mail"
+                                                                      required
+                                                                    ></v-text-field>
+                                    </fieldset>
+
+                                       </v-col>
+
+                                    <v-col cols="12" md="6">
+                                      <v-radio-group v-model="pdf">
+                                        <v-radio 
+                                              label="Multiple Pages"
+                                              value="multi"
+                                            ></v-radio>
+                                            <v-radio float-right
+                                              label="1 Page"
+                                              value="single"
+                                            ></v-radio>
+                                            
+                                                              </v-radio-group>
+                                      
+                                                            
+                                    </v-col>
+                                     </v-row>
+
+                                       <v-btn :href="waiver"
+                                                              color="green darken-3"
+                                            >
+                                                              Get Waiver
+                                            </v-btn>
+                   
+
+                              <v-btn :class="{ hidden : saved }" text @click="close">Cancel</v-btn>
+                                          <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
+
+                                    </v-stepper-content>
+
+                    <v-stepper-step :complete="readyToPay" step="2">Add Merch or Addons</v-stepper-step>
+
+                        <v-stepper-content step="2">
+
+                        <v-autocomplete
+              v-model="basket.billItems"
               :items="merch"
               label="Search Merch or Addons"
               item-text="name"
@@ -261,109 +320,68 @@
               </template>
             </v-autocomplete>
 
-                            </v-col>
+                          <FilterMerch />
+                            
 
-                            <v-col>
+            <v-card-actions>
+              
+              
+                                             <v-btn
+                                  color="primary"
+                                 
+                                >
+                                  <v-icon left>mdi-basket-plus</v-icon> Add
+                                </v-btn>
+                                <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
+                                <v-spacer></v-spacer>
+                            Total: <strong>{{merch_total}}</strong>
+            </v-card-actions>
 
-
-                                
-                                  
-                                  <v-text-field
-                                v-model="editedItem.creationAgent"
-                                label="Agent"
-                                required
-                              ></v-text-field>
-
-                                  <!-- <v-select
-                                  v-model="editedItem.agent_id"
-                                  :items="agents"
-                                  ref="agent"
-                                  label="Agent"
-                                  item-text="name"
-                                  item-value="id"
-                                  :value="editedItem.agent_id || null"
-                                  persistent-hint
-                                  dense
-                                  outlined
-                                  hide-details
-                                ></v-select>
-                                -->
+                              
+                        </v-stepper-content>
 
 
 
-                                <v-text-field ref="price" readonly type="number" v-model="price"
-                                                 label="Price"
-                                    ></v-text-field>
-                                
-                                    <v-text-field type="number" readonly
-                                    v-model="overweight"
-                                    label="Overweight Surcharge"
-                                    ></v-text-field>
-                                
-                                    <v-text-field class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
-                                                 label="Discount"
-                                    ></v-text-field>
-
-                                    <!-- <v-text-field ref="tips" type="number" v-model="editedItem.tips"
-                                                 label="Tips"
-                                    ></v-text-field> -->
-                                    <v-text-field type="number" readonly
-                                    v-model="merch_total"
-                                    label="Merch & Addons"
-                                    :class="{ hidden : formTitle != 'Check-in' }"
-                                    ></v-text-field>
-                                    <strong>{{total}}</strong>
-                            </v-col>
-
-  
-                        </v-row>
-
-                        <v-text-field 
-                            v-model="editedItem.notes"
-                            label="Notes"
-                        ></v-text-field>
-
-                  <v-card-actions>
-
-                    <v-row>
-                      <v-col cols="12" md="12" lg="6">
-
-                        <v-radio-group v-model="pdf">
-                                      <v-radio 
-                                            label="Multiple Pages"
-                                            value="multi"
-                                          ></v-radio>
-                                          <v-radio float-right
-                                            label="1 Page"
-                                            value="single"
-                                          ></v-radio>
-                                          
-                        </v-radio-group>
-
-                        <v-btn :href="waiver"
-                        color="green darken-3"
-                                          >
-                        Get Waiver
-                                          </v-btn>
-                                          <v-btn @click="finish" :disabled="!saved">
-                        <v-icon left>mdi-account-check</v-icon>Paid
-                                          </v-btn>
-                        </v-col>
-                        <v-col cols="12" md="12" lg="6" class="formactions">
-                          
-                                          <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
-                                          <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
+                        
                       </v-col>
-                    </v-row>
-                </v-card-actions>
-                    </v-col>
 
-                </v-row>
-                </v-card-text>
-            
-                
+
+                      <v-col cols="12" md="4">
+
+                        <v-stepper-step step="3">Payment</v-stepper-step>
+
+                                <v-stepper-content step="3">
+                                  <v-text-field ref="price" readonly type="number" v-model="price"
+                                                   label="Price"
+                                      ></v-text-field>
+                                  
+                                      <v-text-field type="number" readonly
+                                      v-model="overweight"
+                                      label="Overweight Surcharge"
+                                      ></v-text-field>
+                                  
+                                      <v-text-field class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
+                                                   label="Discount"
+                                      ></v-text-field>
+                                  
+                                     
+                                      <v-text-field type="number" readonly
+                                      v-model="merch_total"
+                                      label="Merch & Addons"
+                                      :class="{ hidden : formTitle != 'Check-in' }"
+                                      ></v-text-field>
+                                      <strong>{{total}}</strong>
+                                </v-stepper-content>
+                            </v-col>
+
+
+
+                    </v-row>
+    </v-stepper>
+
+
                 </v-form>
-            </v-card>
+            
         </v-dialog>
     <v-data-table
         :headers="headers"
@@ -458,11 +476,13 @@ form .v-card__actions .v-input--radio-group--column .v-input--radio-group__input
 import { mapState } from 'vuex'
 import Search from '../components/Search.vue'
 import WithAddons from '../components/WithAddons.vue'
+import FilterMerch from '../components/FilterMerch.vue'
 
   export default {
     components: { 
          Search,
-         WithAddons
+         WithAddons,
+         FilterMerch
      },
         data() {
             return {
@@ -518,6 +538,14 @@ import WithAddons from '../components/WithAddons.vue'
                     code :''
 
                   },
+
+                  basket : { 
+                    customer_id : null,
+                    billItems : [], 
+                  },
+
+                  readyToPay : false,
+
                     
                      addon: null,
                     
@@ -527,7 +555,7 @@ import WithAddons from '../components/WithAddons.vue'
 
                     paymentMethod: '',
                     transport: '',
-                    tips: 0,
+                    //tips: 0,
                     
 
                     pdf: 'multi',
@@ -537,19 +565,21 @@ import WithAddons from '../components/WithAddons.vue'
                         v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
                       ],
                     weightRules: [
-                        v => !!v || 'Weight is required',
+                        v => !!v || 'Required',
                       ],
                     codeRules: [
-                        v => !!v || 'Pleae select a code',
+                        v => !!v || 'Required',
                       ],
                     startTimeRules : [
 
-                    v => !!v || 'Pleae enter a date and time of jump',
+                    v => !!v || 'Date and Time are required',
                     ],
 
                     countryCodeRules : [
-                    v => !!v || 'Pleae select a Country Code',
-                    ]
+                    v => !!v || 'Country Code required',
+                    ],
+
+                    step : 1
                     
 
 
@@ -646,13 +676,14 @@ import WithAddons from '../components/WithAddons.vue'
 
               this.selectedMerch = []
 
-              if (this.editedItem.billItems && this.editedItem.billItems.length > 0) {
+
+              if (this.basket.billItems && this.basket.billItems.length > 0) {
 
 
-                for (var i = this.editedItem.billItems.length - 1; i >= 0; i--) {
+                for (var i = this.basket.billItems.length - 1; i >= 0; i--) {
 
 
-                  const selMerchObject = this.merch.find(x => x.id === this.editedItem.billItems[i])
+                  const selMerchObject = this.merch.find(x => x.id === this.basket.billItems[i])
 
                   if (typeof selMerchObject !== 'undefined')
                     this.selectedMerch.push( selMerchObject )
@@ -760,42 +791,38 @@ import WithAddons from '../components/WithAddons.vue'
 
                   this.editedIndex = -1
                   this.saved = false;
+                  this.step = 1;
 
                 })
               },
 
             save() {
 
+              this.editedItem.overweight = this.overweight;
+
                   if( this.formTitle !=='New Jump' ) {
 
 
                     //Im not sure how to do this correctly
-                    this.editedItem.overweight = this.overweight;
+                    
                     this.editedItem.price = this.price;
+                    this.basket.customer_id = this.editedItem.customer_id
 
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                   
                        
-                        this.editedItem.status = 2 //checkin
+                        //this.editedItem.status = 2 //checkin
 
                         this.saved = true;
+                        this.step = 2;
+                        this.$store.state.customers.push(this.editedItem)
+
 
                         this.formTitle ==='Check-in'
                         this.jumps.splice(this.editedIndex, 1)
 
-                        this.editedItem.billItems = this.editedItem.billItems !== undefined ? this.editedItem.billItems : [];
-
-                          if ( this.editedItem.billItems.length > 0 ) {
-
-                            this.$store.dispatch('fetchCustomersWithAddons')
-
-
-                            } else {
-
-                              this.$store.state.customers.push(this.editedItem)
-
-                            }
+                        
 
                             
                         })
@@ -807,7 +834,7 @@ import WithAddons from '../components/WithAddons.vue'
                 } else {
 
                   this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
-                  this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+                  // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
                   this.editedItem.client_id = this.$store.state.uuid
 
@@ -818,10 +845,10 @@ import WithAddons from '../components/WithAddons.vue'
                      .then( response => {
 
 
-                        
-                        console.log(this.editedItem)
+
                         this.jumps.push(this.editedItem)
                         this.saved = true;
+                        this.step = 2;
                         
                      })
                      .catch( err => {
@@ -830,14 +857,41 @@ import WithAddons from '../components/WithAddons.vue'
                   
                 }
 
-                //this.$store.dispatch('fetchResults')
+
+            },
+
+            addToBasket() {
+              this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
+
+
+              axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
+                        .then( response => {
+
+                                                        
+                          this.readyToPay = true;
+                            
+                            if ( this.basket.billItems.length > 0 ) {
+
+                            this.$store.dispatch('fetchCustomersWithAddons')
+                          }
+
+                            this.step = 3
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+
+                          
+
 
             },
 
             removeBillItem(item){
-                const index = this.editedItem.billItems.indexOf(item.id)
+                const index = this.basket.billItems.indexOf(item.id)
 
-                        if (index >= 0) this.editedItem.billItems.splice(index, 1)
+                        if (index >= 0) this.basket.billItems.splice(index, 1)
             }
             
         }

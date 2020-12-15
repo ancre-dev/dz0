@@ -245,7 +245,7 @@ class JumpController extends Controller
 
         if( $jump->status == 1) {
 
-            $jump->status = 2; //checked-in
+           // $jump->status = 2; //checked-in
             $customer->merch()->attach($request->billItems);
 
 

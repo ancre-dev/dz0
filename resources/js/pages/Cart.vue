@@ -15,7 +15,6 @@
 
                       </v-card-actions>
                         <v-card-text>
-                          <!-- <label for="paymentMethod">Payment Method</label> -->
                           
 <label for="">Filter Merch Items</label>
                           <FilterMerch />
@@ -256,12 +255,8 @@
                     axios.put('/api/customers/shop/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            
-                            //this.$store.state.bill = this.bill.concat(this.selectedMerchObjs)
-                            //this.close();
-                            this.editedIndex = -1
+                                                        this.editedIndex = -1
 
-                            //this.$store.dispatch('fetchCustomerMerch', this.customer_id)
                             
                             this.$router.push({ path: this.r }).catch(()=>{})
 

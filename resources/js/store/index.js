@@ -30,18 +30,24 @@ export default new Vuex.Store({
 
         m_lOpts : ['Men','Ladies','Unisex'],
         colours :['Black','White','Blue','Turquoise','Gray','Light Blue'],
-        sizes : ['XS','S','M','L','XL','XXL','XXXL','XXXXL'],
+        sizes : ['XS','S','M','L','XL','XXL','XXXL','XXXXL','Uni Size'],
 
         merch_filters : {
             m_l : [],
             colour : [],
             size : []
-        }
+        },
+
+        basket : []
 
 
     },
 
     mutations: {
+        SET_BASKET (state, items) {
+            state.merch_filters = filters
+
+        },
 
         SET_MERCHFILTERS (state, filters) {
 

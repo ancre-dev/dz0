@@ -46,8 +46,13 @@
                     <v-col cols="12" md="6">
 
 
-                    <v-row>
-                       <v-col cols="12" md="6">
+                    
+                       
+                     
+
+                          <v-row>
+
+                            <v-col cols="12" md="6">
                          <label><strong>{{ formTitle }} </strong> {{ editedItem.startTime }}</label>
                          
                          </v-col>
@@ -63,9 +68,8 @@
                                      :rules="startTimeRules"
                                    ></v-text-field>
                        </v-col>
-                     </v-row> 
 
-                          <v-row>
+
                               <v-col cols="12" md="6">
                                 <v-text-field 
                         v-model="editedItem.fullName"
@@ -165,23 +169,8 @@
      
                         <v-row>
                             <v-col>
-                               <v-select v-model="editedItem.transport"
- :items="['Bus','Airplane','Self Drive']"
- required
- dense
- label="Transport"
- >
- </v-select>
+                               
 
-                               <v-select v-model="editedItem.code"
-                                  :items="products"
-                                    :rules="codeRules"
-                                    item-text="code"
-                                            item-value="code"
-                                    :value="editedItem.code"
-                                  label="Package"
-                                  >
-                                  </v-select>
                                 
                                 <label for="paymentMethod">Payment Method</label>
                                 <v-radio-group class="method" v-model="editedItem.paymentMethod" flex>
@@ -264,33 +253,6 @@
                             </v-col>
 
                             <v-col>
-
-
-                                
-                                  
-                                  <v-text-field
-                                v-model="editedItem.creationAgent"
-                                label="Agent"
-                                required
-                              ></v-text-field>
-
-                                  <!-- <v-select
-                                  v-model="editedItem.agent_id"
-                                  :items="agents"
-                                  ref="agent"
-                                  label="Agent"
-                                  item-text="name"
-                                  item-value="id"
-                                  :value="editedItem.agent_id || null"
-                                  persistent-hint
-                                  dense
-                                  outlined
-                                  hide-details
-                                ></v-select>
-                                -->
-
-
-
                                 <v-text-field ref="price" readonly type="number" v-model="price"
                                                  label="Price"
                                     ></v-text-field>
