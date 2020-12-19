@@ -326,22 +326,33 @@
                               <v-list v-for="item in customItemsValues" :key="item.id">
                                 <v-list-item>
                                   <template v-slot:default="">
-                                    <v-list-item-content>
-                                      <!-- <v-list-item-title>Notifications</v-list-item-title>
-                                      <v-list-item-subtitle>Allow notifications</v-list-item-subtitle> -->
-                                      <v-text-field v-model="item.notes"  :rules="req"
-                                                      label="Staff member's name"
-                                                       ></v-text-field>
 
-                                    </v-list-item-content>
-                                    <v-list-item-action>
-                                      <v-text-field v-model="item.price" :rules="req" label="Amount $"></v-text-field>
-                                    </v-list-item-action>
+                                    <template v-if="item.category === 'tips'">
+                                      <v-list-item-content>
+                                        <v-text-field v-model="item.notes"  :rules="req"
+                                                        label="Staff member's name"
+                                                         ></v-text-field>
+                                      
+                                      </v-list-item-content>
+                                      <v-list-item-action>
+                                        <v-text-field v-model="item.price" :rules="req" label="Amount $"></v-text-field>
+                                      </v-list-item-action>
+                                    </template>
+
+                                    <template v-else>
+                                      <v-list-item-content>
+                                          Enter an amount betwen 20 and {{price - 20}}
+                                        
+                                        </v-list-item-content>
+                                        <v-list-item-action>
+                                          <v-text-field v-model="item.price" :rules="[min_max]" label="Amount $"></v-text-field>
+                                        </v-list-item-action>
+                                    </template>
                                   </template>
                                 </v-list-item>
                               </v-list>
-                              
-                          
+                              <!-- borrar -->
+                          {{basket.billItems}}
                                       <v-card-actions>
                                         
                                                <v-btn color="primary" type="Submit" :disabled="!validItems">
@@ -598,7 +609,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                     
                      addon: null,
                     
-                    selectedMerch :[],
+                    //selectedMerch :[],
                     
                     discount: 0,
 
@@ -632,7 +643,9 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                     step : 1,
 
-                    req: [ v => !!(v && v.length) || 'Item is required']
+                    req: [ v => !!(v && v.length) || 'Item is required'],
+
+
                       
 
             }
@@ -724,40 +737,47 @@ import FilterMerch from '../components/FilterMerch.vue'
                 
             },
 
-            merch_total (){
+            selectedMerch() {
 
-              this.selectedMerch = []
+              const bill = this.merch.filter((el) => { 
+              
+                return this.basket.billItems.includes(el.id) 
 
-
-              if (this.basket.billItems && this.basket.billItems.length > 0) {
-
-
-                for (var i = this.basket.billItems.length - 1; i >= 0; i--) {
+              })
 
 
-                  const selMerchObject = this.merch.find(x => x.id === this.basket.billItems[i])
+              bill.forEach(function (el) {
 
-                  if (typeof selMerchObject !== 'undefined')
-                    this.selectedMerch.push( selMerchObject )
+                  el.price = el.price !== "" ? parseInt(el.price) : 0
+                
+              })
 
-                } 
+
+              return bill
+
+            },
+
+            // purchasedItems() {
+            //   return this.merch.filter((el) => { 
+              
+            //     return this.basket.billItems.includes(el.id) 
+            //   })
+            // },
+
+            merch_total () {
 
                 return this.selectedMerch.length > 0 ? this.sum(this.selectedMerch,'price') : 0 
-
-              } else {
-
-                  return 0;
-                
-            }
-
             },
 
             total () {
 
-                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price);
+                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) - (parseFloat(this.editedItem.discount)) || 0;
 
-                return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) - (parseFloat(this.editedItem.discount)) || 0) || 0
+                return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) ) || 0
             },
+
+
+
 
 
         },
@@ -1011,9 +1031,9 @@ import FilterMerch from '../components/FilterMerch.vue'
 
               console.log("minmax",val)
 
-              console.log(val >=20 && val <= (this.price -20))
+              // console.log()
 
-                return true
+                return val >=20 && val <= (this.price -20)
             }
             
         }

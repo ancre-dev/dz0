@@ -3993,6 +3993,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4075,7 +4086,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       customItemsValues: [],
       readyToPay: false,
       addon: null,
-      selectedMerch: [],
+      //selectedMerch :[],
       discount: 0
     }, _defineProperty(_ref, "paymentMethod", ''), _defineProperty(_ref, "transport", ''), _defineProperty(_ref, "pdf", 'multi'), _defineProperty(_ref, "emailRules", [function (v) {
       return !!v || 'E-mail is required';
@@ -4143,27 +4154,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (w >= 210 && w <= 230) return this.$store.state.owc.wc1;else if (w > 230) //const ow = ;
         return (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;else return 0;
     },
-    merch_total: function merch_total() {
+    selectedMerch: function selectedMerch() {
       var _this2 = this;
 
-      this.selectedMerch = [];
-
-      if (this.basket.billItems && this.basket.billItems.length > 0) {
-        for (var i = this.basket.billItems.length - 1; i >= 0; i--) {
-          var selMerchObject = this.merch.find(function (x) {
-            return x.id === _this2.basket.billItems[i];
-          });
-          if (typeof selMerchObject !== 'undefined') this.selectedMerch.push(selMerchObject);
-        }
-
-        return this.selectedMerch.length > 0 ? this.sum(this.selectedMerch, 'price') : 0;
-      } else {
-        return 0;
-      }
+      var bill = this.merch.filter(function (el) {
+        return _this2.basket.billItems.includes(el.id);
+      });
+      bill.forEach(function (el) {
+        el.price = el.price !== "" ? parseInt(el.price) : 0;
+      });
+      return bill;
+    },
+    // purchasedItems() {
+    //   return this.merch.filter((el) => { 
+    //     return this.basket.billItems.includes(el.id) 
+    //   })
+    // },
+    merch_total: function merch_total() {
+      return this.selectedMerch.length > 0 ? this.sum(this.selectedMerch, 'price') : 0;
     },
     total: function total() {
-      var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price);
-      return p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0) + this.merch_total - parseFloat(this.editedItem.discount) || 0 || 0;
+      var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) - parseFloat(this.editedItem.discount) || 0;
+      return p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0) + this.merch_total || 0;
     }
   }),
   watch: {
@@ -4300,9 +4312,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     min_max: function min_max(val) {
-      console.log("minmax", val);
-      console.log(val >= 20 && val <= this.price - 20);
-      return true;
+      console.log("minmax", val); // console.log()
+
+      return val >= 20 && val <= this.price - 20;
     }
   }
 });
@@ -29372,71 +29384,124 @@ var render = function() {
                                                           key: "default",
                                                           fn: function() {
                                                             return [
-                                                              _c(
-                                                                "v-list-item-content",
-                                                                [
-                                                                  _c(
-                                                                    "v-text-field",
-                                                                    {
-                                                                      attrs: {
-                                                                        rules:
-                                                                          _vm.req,
-                                                                        label:
-                                                                          "Staff member's name"
-                                                                      },
-                                                                      model: {
-                                                                        value:
-                                                                          item.notes,
-                                                                        callback: function(
-                                                                          $$v
-                                                                        ) {
-                                                                          _vm.$set(
-                                                                            item,
-                                                                            "notes",
-                                                                            $$v
-                                                                          )
-                                                                        },
-                                                                        expression:
-                                                                          "item.notes"
-                                                                      }
-                                                                    }
-                                                                  )
-                                                                ],
-                                                                1
-                                                              ),
-                                                              _vm._v(" "),
-                                                              _c(
-                                                                "v-list-item-action",
-                                                                [
-                                                                  _c(
-                                                                    "v-text-field",
-                                                                    {
-                                                                      attrs: {
-                                                                        rules:
-                                                                          _vm.req,
-                                                                        label:
-                                                                          "Amount $"
-                                                                      },
-                                                                      model: {
-                                                                        value:
-                                                                          item.price,
-                                                                        callback: function(
-                                                                          $$v
-                                                                        ) {
-                                                                          _vm.$set(
-                                                                            item,
-                                                                            "price",
-                                                                            $$v
-                                                                          )
-                                                                        },
-                                                                        expression:
-                                                                          "item.price"
-                                                                      }
-                                                                    }
-                                                                  )
-                                                                ],
-                                                                1
-                                                              )
+                                                              item.category ===
+                                                              "tips"
+                                                                ? [
+                                                                    _c(
+                                                                      "v-list-item-content",
+                                                                      [
+                                                                        _c(
+                                                                          "v-text-field",
+                                                                          {
+                                                                            attrs: {
+                                                                              rules:
+                                                                                _vm.req,
+                                                                              label:
+                                                                                "Staff member's name"
+                                                                            },
+                                                                            model: {
+                                                                              value:
+                                                                                item.notes,
+                                                                              callback: function(
+                                                                                $$v
+                                                                              ) {
+                                                                                _vm.$set(
+                                                                                  item,
+                                                                                  "notes",
+                                                                                  $$v
+                                                                                )
+                                                                              },
+                                                                              expression:
+                                                                                "item.notes"
+                                                                            }
+                                                                          }
+                                                                        )
+                                                                      ],
+                                                                      1
+                                                                    ),
+                                                                    _vm._v(" "),
+                                                                    _c(
+                                                                      "v-list-item-action",
+                                                                      [
+                                                                        _c(
+                                                                          "v-text-field",
+                                                                          {
+                                                                            attrs: {
+                                                                              rules:
+                                                                                _vm.req,
+                                                                              label:
+                                                                                "Amount $"
+                                                                            },
+                                                                            model: {
+                                                                              value:
+                                                                                item.price,
+                                                                              callback: function(
+                                                                                $$v
+                                                                              ) {
+                                                                                _vm.$set(
+                                                                                  item,
+                                                                                  "price",
+                                                                                  $$v
+                                                                                )
+                                                                              },
+                                                                              expression:
+                                                                                "item.price"
+                                                                            }
+                                                                          }
+                                                                        )
+                                                                      ],
+                                                                      1
+                                                                    )
+                                                                  ]
+                                                                : [
+                                                                    _c(
+                                                                      "v-list-item-content",
+                                                                      [
+                                                                        _vm._v(
+                                                                          "\n                                          Enter an amount betwen 20 and " +
+                                                                            _vm._s(
+                                                                              _vm.price -
+                                                                                20
+                                                                            ) +
+                                                                            "\n                                        \n                                        "
+                                                                        )
+                                                                      ]
+                                                                    ),
+                                                                    _vm._v(" "),
+                                                                    _c(
+                                                                      "v-list-item-action",
+                                                                      [
+                                                                        _c(
+                                                                          "v-text-field",
+                                                                          {
+                                                                            attrs: {
+                                                                              rules: [
+                                                                                _vm.min_max
+                                                                              ],
+                                                                              label:
+                                                                                "Amount $"
+                                                                            },
+                                                                            model: {
+                                                                              value:
+                                                                                item.price,
+                                                                              callback: function(
+                                                                                $$v
+                                                                              ) {
+                                                                                _vm.$set(
+                                                                                  item,
+                                                                                  "price",
+                                                                                  $$v
+                                                                                )
+                                                                              },
+                                                                              expression:
+                                                                                "item.price"
+                                                                            }
+                                                                          }
+                                                                        )
+                                                                      ],
+                                                                      1
+                                                                    )
+                                                                  ]
                                                             ]
                                                           },
                                                           proxy: true
@@ -29452,6 +29517,11 @@ var render = function() {
                                             }
                                           ),
                                           _vm._v(" "),
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(_vm.basket.billItems) +
+                                              "\n                                      "
+                                          ),
                                           _c(
                                             "v-card-actions",
                                             [
@@ -93495,7 +93565,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
     },
     sum: function sum(items, prop) {
       return items.reduce(function (a, b) {
-        return a + b[prop];
+        return a + parseInt(b[prop]);
       }, 0);
     }
   }
