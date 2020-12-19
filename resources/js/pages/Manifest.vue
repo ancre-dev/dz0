@@ -131,7 +131,7 @@
                                         :items="filteredInstructors"
                                         item-text="name"
                                         item-value="id"
-                                        placeholder="Type instructors name"
+                                        placeholder="instructors"
                                         hide-no-data
                                         :rules="instructorRules"
                                     >

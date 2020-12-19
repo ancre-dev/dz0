@@ -255,7 +255,8 @@ class JumpController extends Controller
         }
         
 
-         $jump->push();
+        $jump->push();
+        return $jump;
 
             
             

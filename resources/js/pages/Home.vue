@@ -37,15 +37,13 @@
 
         <v-dialog v-model="dialog">
 
-            
-                <v-form @submit.prevent="save"
-           
-                v-model="valid">
 
+            <v-stepper vertical v-model="step">
 
-<v-stepper vertical v-model="step">
                     <v-row>
                       <v-col cols=12 md="8">
+
+                        <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
                         
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} <span v-if="editedItem.bookingNumber">
                                      {{ editedItem.productName }} - {{ editedItem.startTime }}
@@ -57,12 +55,8 @@
 
                                     <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </small>
                          
-                       
-
                           </v-stepper-step>
-                        
-                        
-                                   <v-stepper-content step="1">
+                          <v-stepper-content step="1">
                         
                                      <v-row>
                                        <v-col cols="12" md="6" class="inline-form">
@@ -91,7 +85,7 @@
                                           v-model="editedItem.creationAgent"
                                           label="Agent"
                                           required
-                                                                       ></v-text-field>
+                                          ></v-text-field>
                                          
                                             <!-- <v-select
                                             v-model="editedItem.agent_id"
@@ -114,18 +108,15 @@
                                            label="Transport"
                                            >
                                            </v-select>
-                                       </v-col>
-                                     </v-row>
-                                     <v-row>
+                       </v-col>
+                 </v-row>
+                 <v-row>
 
-                                      <v-col cols="12" md="6">
+                    <v-col cols="12" md="6">
 
 
-                                        <v-text-field 
-                                                                v-model="editedItem.fullName"
-                                                                label="Full Name"
-                                                                required
-                                                                ></v-text-field>
+                          <v-text-field v-model="editedItem.fullName"
+                          label="Full Name"></v-text-field>
 
                                         <v-text-field
                             v-model="editedItem.IDnumber"
@@ -214,20 +205,25 @@
                                       <v-text-field
                                                                       v-model="editedItem.phoneNumber"
                                                                       label="Phone Number"
-                                                                      required
+                                                                      
                                                                     ></v-text-field>
                                       
                                                                     <v-text-field
                                                                       v-model="editedItem.emailAddress"
                                                                       :rules="emailRules"
                                                                       label="E-mail"
-                                                                      required
+                                                                      
                                                                     ></v-text-field>
                                     </fieldset>
 
                                        </v-col>
 
                                     <v-col cols="12" md="6">
+                                      <v-checkbox v-if="formTitle ==='New Jump'" :class="{ hidden : saved }" v-model="forLater"
+                                      label="Close after Save"
+                                      >
+                                      
+                                    </v-checkbox> 
                                       <v-radio-group v-model="pdf">
                                         <v-radio 
                                               label="Multiple Pages"
@@ -238,108 +234,127 @@
                                               value="single"
                                             ></v-radio>
                                             
-                                                              </v-radio-group>
+                                      </v-radio-group>
                                       
                                                             
                                     </v-col>
                                      </v-row>
 
-                                       <v-btn :href="waiver"
-                                                              color="green darken-3"
-                                            >
-                                                              Get Waiver
-                                            </v-btn>
-                   
+                                       <v-card-actions>
+                                         <v-btn :href="waiver" color="green darken-3" >Get Waiver</v-btn>
+                                            <v-spacer></v-spacer>
+                                         
+                                          <v-btn :class="{ hidden : saved }" text @click="close">Cancel</v-btn>
+                                            <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
 
-                              <v-btn :class="{ hidden : saved }" text @click="close">Cancel</v-btn>
-                                          <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
-
+                                          <v-btn  text :disabled="!saved" @click="nextStep">Continue</v-btn>
+                                       </v-card-actions>
+                
                                     </v-stepper-content>
+                    </v-form>
 
-                    <v-stepper-step :complete="readyToPay" step="2">Add Merch or Addons</v-stepper-step>
+
+                    <v-form @submit.prevent="addToBasket" v-model="validItems">
+                    <v-stepper-step :complete="readyToPay" step="2">Add to Basket</v-stepper-step>
 
                         <v-stepper-content step="2">
 
-                        <v-autocomplete
-              v-model="basket.billItems"
-              :items="merch"
-              label="Search Merch or Addons"
-              item-text="name"
-              item-value="id"
-              :class="{ hidden : formTitle != 'Check-in' }"
-              multiple
-              hide-selected
-              hide-no-data
-              prepend-icon="mdi-magnify"
-            >
-              <template v-slot:selection="data">
-                <template v-if="data.item.category === 'addons'">
-                  <v-chip 
-                    v-bind="data.attrs"
-                    :input-value="data.selected"
-                    close
-                    @click="data.select"
-                    @click:close="removeBillItem(data.item)"
-                    outlined
-                    label
-                  >
-                    
-                    {{ data.item.name }} ${{data.item.price}}
-                  </v-chip>
-                </template>
-
-                <template v-else>
-                  <v-chip 
-                      v-bind="data.attrs"
-                      :input-value="data.selected"
-                      close
-                      @click="data.select"
-                      @click:close="removeBillItem(data.item)"
-                      outlined
-                    label
-                    >
-                      
-                      {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
-                    </v-chip>
-                </template>
+                        <FilterMerch />
 
 
-              </template>
-              <template v-slot:item="data">
-                <template v-if="data.item.category === 'addons'">
-                  <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
-                </template>
-                <template v-else>
-                  
-                  <v-list-item-content>
-                    <!-- <v-list-item-title v-html="data.item.name"></v-list-item-title> -->
-                    <!-- <v-list-item-subtitle v-html="'$' + data.item.price"></v-list-item-subtitle> -->
-                    {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
-                  </v-list-item-content>
-                </template>
-              </template>
-            </v-autocomplete>
+                          <v-autocomplete @change="setItemValue"
+                                        v-model="basket.billItems"
+                                        :items="merch"
+                                        label="Search for Merch, Addons, Tips, or Split Payment"
+                                        item-text="name"
+                                        item-value="id"
+                                        :class="{ hidden : formTitle != 'Check-in' }"
+                                        multiple
+                                        :rules="req"
+                                        hide-no-data
+                                        prepend-icon="mdi-magnify"
+                                      >
+                                        <template v-slot:selection="data">
+                                          <template v-if="data.item.category === 'addons'">
+                                            <v-chip 
+                                              v-bind="data.attrs"
+                                              :input-value="data.selected"
+                                              close
+                                              @click="data.select"
+                                              @click:close="removeBillItem(data.item)"
+                                              outlined
+                                              label
+                                            >
+                                              
+                                              {{ data.item.name }} ${{data.item.price}}
+                                            </v-chip>
+                                          </template>
+                          
+                                          <template v-else>
+                                            <v-chip 
+                                                v-bind="data.attrs"
+                                                :input-value="data.selected"
+                                                close
+                                                @click="data.select"
+                                                @click:close="removeBillItem(data.item)"
+                                                outlined
+                                              label
+                                              >
+                                                
+                                                {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
+                                              </v-chip>
+                                          </template>
+                          
+                          
+                                        </template>
+                                        <template v-slot:item="data">
+                                          <template v-if="data.item.category !== 'merch'">
+                                            <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
+                                          </template>
+                                          <template v-else>
+                                            
+                                            <v-list-item-content>
+                                              <!-- <v-list-item-title v-html="data.item.name"></v-list-item-title> -->
+                                              <!-- <v-list-item-subtitle v-html="'$' + data.item.price"></v-list-item-subtitle> -->
+                                              {{data.item.name}} | {{data.item.m_l}} | {{data.item.colour}} | {{data.item.size}} $ {{data.item.price}}
+                                            </v-list-item-content>
+                                          </template>
+                                        </template>
+                                      </v-autocomplete>
+                          
+                              
+                              <v-list v-for="item in customItemsValues" :key="item.id">
+                                <v-list-item>
+                                  <template v-slot:default="">
+                                    <v-list-item-content>
+                                      <!-- <v-list-item-title>Notifications</v-list-item-title>
+                                      <v-list-item-subtitle>Allow notifications</v-list-item-subtitle> -->
+                                      <v-text-field v-model="item.notes"  :rules="req"
+                                                      label="Staff member's name"
+                                                       ></v-text-field>
 
-                          <FilterMerch />
-                            
-
-            <v-card-actions>
-              
-              
-                                             <v-btn
-                                  color="primary"
-                                 
-                                >
-                                  <v-icon left>mdi-basket-plus</v-icon> Add
-                                </v-btn>
-                                <v-btn :class="{ hidden : saved }" color="blue darken-1" text @click="close">Cancel</v-btn>
-                                <v-spacer></v-spacer>
-                            Total: <strong>{{merch_total}}</strong>
-            </v-card-actions>
-
+                                    </v-list-item-content>
+                                    <v-list-item-action>
+                                      <v-text-field v-model="item.price" :rules="req" label="Amount $"></v-text-field>
+                                    </v-list-item-action>
+                                  </template>
+                                </v-list-item>
+                              </v-list>
+                              
+                          
+                                      <v-card-actions>
+                                        
+                                               <v-btn color="primary" type="Submit" :disabled="!validItems">
+                                    <v-icon left>mdi-basket-plus</v-icon> Add
+                                  </v-btn>
+                                  <v-btn text @click="skipMerch">Skip</v-btn>
+                                  <v-spacer></v-spacer>
+                              Total: <strong>{{merch_total}}</strong>
+                                      </v-card-actions>
                               
                         </v-stepper-content>
 
+                        </v-form>
 
 
                         
@@ -351,8 +366,12 @@
                         <v-stepper-step step="3">Payment</v-stepper-step>
 
                                 <v-stepper-content step="3">
+
+                                  <v-checkbox v-model="editedItem.prepaidBooking" label="Prepaid Booking" />
+
+
                                   <v-text-field ref="price" readonly type="number" v-model="price"
-                                                   label="Price"
+                                                   :label="editedItem.productName || 'Package Price'"
                                       ></v-text-field>
                                   
                                       <v-text-field type="number" readonly
@@ -370,7 +389,32 @@
                                       label="Merch & Addons"
                                       :class="{ hidden : formTitle != 'Check-in' }"
                                       ></v-text-field>
-                                      <strong>{{total}}</strong>
+                                      Balance: <strong>{{total}}</strong>
+
+                                  <!-- <v-select  class="method" v-model="paymentMethod" :items="['CC','Cash','prepaid']" label="Method"> 
+                                    </v-select> -->
+
+                                <v-radio-group  v-model="paymentMethod" flex>
+                                      <v-radio 
+                                        label="CC"
+                                        value="CC"
+                                      ></v-radio>
+                                      <v-radio 
+                                        label="Cash"
+                                        value="Cash"
+                                      ></v-radio>
+                                   
+                                    </v-radio-group>
+
+
+                            <v-card-actions>
+
+                              <v-btn color="green" @click="finish" :disabled="!saved">
+                              <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
+                              <v-btn text @click="close">
+                                    <v-icon left>mdi-basket-plus</v-icon> Group Payment
+                                  </v-btn>
+                            </v-card-actions>
                                 </v-stepper-content>
                             </v-col>
 
@@ -378,16 +422,14 @@
 
                     </v-row>
     </v-stepper>
-
-
-                </v-form>
             
         </v-dialog>
     <v-data-table
         :headers="headers"
         :items="jumps"
         :items-per-page="20"
-        
+        disable-pagination
+        :footer-props="{ disablePagination: true }"
         :loading="loaded"
       >
      <!--   <template v-slot:item.startTtime="{ item }">
@@ -487,6 +529,7 @@ import FilterMerch from '../components/FilterMerch.vue'
         data() {
             return {
                 dialog: false,
+                forLater : false,
 
                 headers: [
                    // { text: '', value: 'data-table-expand' },
@@ -497,8 +540,9 @@ import FilterMerch from '../components/FilterMerch.vue'
                     { text: '', value: 'actions', sortable: false },
                 ],
 
-                //Form:
+                //Edit Customer Data Form:
                 valid : true,
+                
                 editedIndex: -1,
                 saved: false,
                 loaded : false,
@@ -510,7 +554,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                     fullName: '',
                     dateOfBirth:'',
                     gender:'',
-                    weight: 0,
+                    weight: null,
                     height: 0,
 
                     address1:'',
@@ -523,7 +567,8 @@ import FilterMerch from '../components/FilterMerch.vue'
                     creationAgent : '',
                     
                     startTime: '',
-                    billItems : [],
+                    //billItems : [],
+                    prepaidBooking : false,
                     
 
                     overweight: 0,
@@ -531,7 +576,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                     agent_id: null,
                     discount: 0,
                     price: 0,
-                    paymentMethod: '',
+                    
                     transport: '',
                     tips: 0,
                     notes : '',
@@ -539,10 +584,14 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                   },
 
+                  paymentMethod: '',
+
                   basket : { 
                     customer_id : null,
                     billItems : [], 
                   },
+                  validItems : false,
+                  customItemsValues : [],
 
                   readyToPay : false,
 
@@ -579,9 +628,12 @@ import FilterMerch from '../components/FilterMerch.vue'
                     v => !!v || 'Country Code required',
                     ],
 
-                    step : 1
-                    
 
+
+                    step : 1,
+
+                    req: [ v => !!(v && v.length) || 'Item is required']
+                      
 
             }
         },
@@ -628,7 +680,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             formTitle () {
 
-              //console.log(this.editedItem)
+              
 
               if(this.editedItem.id) {
 
@@ -702,7 +754,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             total () {
 
-                var p = parseFloat(this.editedItem.price);
+                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price);
 
                 return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) - (parseFloat(this.editedItem.discount)) || 0) || 0
             },
@@ -711,6 +763,10 @@ import FilterMerch from '../components/FilterMerch.vue'
         },
 
         watch: {
+
+          // forLater (val) {
+          //   console.log(val)
+          // },
 
           dialog (val) {
             val || this.close()
@@ -790,8 +846,9 @@ import FilterMerch from '../components/FilterMerch.vue'
                   this.editedItem = Object.assign({}, this.defaultItem)
 
                   this.editedIndex = -1
-                  this.saved = false;
-                  this.step = 1;
+                  this.saved = false
+                  this.step = 1
+                  this.forLater = false
 
                 })
               },
@@ -811,11 +868,13 @@ import FilterMerch from '../components/FilterMerch.vue'
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                   
-                       
+                       this.basket.customer_id = response.data.customer_id
                         //this.editedItem.status = 2 //checkin
 
                         this.saved = true;
-                        this.step = 2;
+                        
+
+                        
                         this.$store.state.customers.push(this.editedItem)
 
 
@@ -833,6 +892,10 @@ import FilterMerch from '../components/FilterMerch.vue'
                   
                 } else {
 
+
+                  
+
+
                   this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
                   // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
@@ -848,7 +911,14 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                         this.jumps.push(this.editedItem)
                         this.saved = true;
-                        this.step = 2;
+
+
+                        if(this.forLater == true) {
+
+                          this.close()
+
+                        } else { this.step = 2 }
+
                         
                      })
                      .catch( err => {
@@ -860,7 +930,18 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             },
 
+            nextStep() {
+              this.step = 2
+              //this.save()
+              
+
+            },
+
+
             addToBasket() {
+
+              //console.log("validItems: ", this.validItems)
+
               this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
 
 
@@ -868,7 +949,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                         .then( response => {
 
                                                         
-                          this.readyToPay = true;
+                          this.readyToPay = true
                             
                             if ( this.basket.billItems.length > 0 ) {
 
@@ -889,9 +970,50 @@ import FilterMerch from '../components/FilterMerch.vue'
             },
 
             removeBillItem(item){
-                const index = this.basket.billItems.indexOf(item.id)
+                const index = this.basket.billItems.indexOf(item.id),
+                customAmountIndex = this.customItemsValues.indexOf(item)
+
+
+                console.log("customAmountIndex: ", customAmountIndex)
+
+                
+
+                //this.customItemsValues = []
 
                         if (index >= 0) this.basket.billItems.splice(index, 1)
+                        if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex,1)
+            },
+
+
+            skipMerch () {
+              this.basket.billItems = []
+              this.readyToPay = true
+              this.step = 3
+
+            },
+
+            setItemValue(val) {
+
+
+              if (val.length > 0) {
+
+                this.customItemsValues = this.merch.filter(item => {
+
+                return val.includes(item.id) &&( item.name == 'Individual Tip' || item.category == 'split' )
+              })
+
+              }
+
+
+            },
+
+            min_max(val) {
+
+              console.log("minmax",val)
+
+              console.log(val >=20 && val <= (this.price -20))
+
+                return true
             }
             
         }
