@@ -328,9 +328,11 @@
 
                                     <template v-if="item.category === 'tips'">
                                       <v-list-item-content>
-                                        <v-text-field v-model="item.notes"  :rules="req"
+                                        <v-text-field v-if="item.name == 'Individual Tip'" v-model="item.notes"  :rules="req"
                                                         label="Staff member's name"
                                                          ></v-text-field>
+
+                                        <label v-else>Staff Tip</label>
                                       
                                       </v-list-item-content>
                                       <v-list-item-action>
@@ -714,14 +716,16 @@ import FilterMerch from '../components/FilterMerch.vue'
             price() {
                 
 
-                const selProdObject = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null;
+                const selProdObject = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null,
+
+                discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0,
+
+                pckg_price =  this.editedItem.code ? selProdObject.price : 0;
+
+                return discount !== 0 ? pckg_price - discount : pckg_price
 
 
-
-
-
-
-                return  this.editedItem.code ? selProdObject.price - (parseFloat(this.editedItem.discount)) : 0;
+                // return  this.editedItem.code ? selProdObject.price - (parseFloat(this.editedItem.discount)) : 0;
                   
 
 
@@ -1029,7 +1033,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 this.customItemsValues = this.merch.filter(item => {
 
-                return val.includes(item.id) &&( item.name == 'Individual Tip' || item.category == 'split' )
+                return val.includes(item.id) &&( item.category == 'tips' || item.category == 'split' )
               })
 
               }

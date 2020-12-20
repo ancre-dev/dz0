@@ -4006,6 +4006,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -4150,8 +4152,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       var selProdObject = this.editedItem.code ? this.products.find(function (x) {
         return x.code === _this.editedItem.code;
-      }) : null;
-      return this.editedItem.code ? selProdObject.price - parseFloat(this.editedItem.discount) : 0;
+      }) : null,
+          discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0,
+          pckg_price = this.editedItem.code ? selProdObject.price : 0;
+      return discount !== 0 ? pckg_price - discount : pckg_price; // return  this.editedItem.code ? selProdObject.price - (parseFloat(this.editedItem.discount)) : 0;
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
@@ -4311,7 +4315,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     setItemValue: function setItemValue(val) {
       if (val.length > 0) {
         this.customItemsValues = this.merch.filter(function (item) {
-          return val.includes(item.id) && (item.name == 'Individual Tip' || item.category == 'split');
+          return val.includes(item.id) && (item.category == 'tips' || item.category == 'split');
         });
       }
     },
@@ -29391,32 +29395,42 @@ var render = function() {
                                                                     _c(
                                                                       "v-list-item-content",
                                                                       [
-                                                                        _c(
-                                                                          "v-text-field",
-                                                                          {
-                                                                            attrs: {
-                                                                              rules:
-                                                                                _vm.req,
-                                                                              label:
-                                                                                "Staff member's name"
-                                                                            },
-                                                                            model: {
-                                                                              value:
-                                                                                item.notes,
-                                                                              callback: function(
-                                                                                $$v
-                                                                              ) {
-                                                                                _vm.$set(
-                                                                                  item,
-                                                                                  "notes",
-                                                                                  $$v
+                                                                        item.name ==
+                                                                        "Individual Tip"
+                                                                          ? _c(
+                                                                              "v-text-field",
+                                                                              {
+                                                                                attrs: {
+                                                                                  rules:
+                                                                                    _vm.req,
+                                                                                  label:
+                                                                                    "Staff member's name"
+                                                                                },
+                                                                                model: {
+                                                                                  value:
+                                                                                    item.notes,
+                                                                                  callback: function(
+                                                                                    $$v
+                                                                                  ) {
+                                                                                    _vm.$set(
+                                                                                      item,
+                                                                                      "notes",
+                                                                                      $$v
+                                                                                    )
+                                                                                  },
+                                                                                  expression:
+                                                                                    "item.notes"
+                                                                                }
+                                                                              }
+                                                                            )
+                                                                          : _c(
+                                                                              "label",
+                                                                              [
+                                                                                _vm._v(
+                                                                                  "Staff Tip"
                                                                                 )
-                                                                              },
-                                                                              expression:
-                                                                                "item.notes"
-                                                                            }
-                                                                          }
-                                                                        )
+                                                                              ]
+                                                                            )
                                                                       ],
                                                                       1
                                                                     ),
