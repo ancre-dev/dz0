@@ -4004,6 +4004,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -4100,6 +4102,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return !!v || 'Date and Time are required';
     }]), _defineProperty(_ref, "countryCodeRules", [function (v) {
       return !!v || 'Country Code required';
+    }]), _defineProperty(_ref, "priceReq", [function (v) {
+      return !!v || 'Required';
     }]), _defineProperty(_ref, "step", 1), _defineProperty(_ref, "req", [function (v) {
       return !!(v && v.length) || 'Item is required';
     }]), _ref;
@@ -4147,7 +4151,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var selProdObject = this.editedItem.code ? this.products.find(function (x) {
         return x.code === _this.editedItem.code;
       }) : null;
-      return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0;
+      return this.editedItem.code ? selProdObject.price - parseFloat(this.editedItem.discount) : 0;
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
@@ -4174,7 +4178,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.selectedMerch.length > 0 ? this.sum(this.selectedMerch, 'price') : 0;
     },
     total: function total() {
-      var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) - parseFloat(this.editedItem.discount) || 0;
+      var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) || 0;
       return p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0) + this.merch_total || 0;
     }
   }),
@@ -28576,10 +28580,7 @@ var render = function() {
                                                 },
                                                 [
                                                   _c("v-text-field", {
-                                                    attrs: {
-                                                      label: "Agent",
-                                                      required: ""
-                                                    },
+                                                    attrs: { label: "Agent" },
                                                     model: {
                                                       value:
                                                         _vm.editedItem
@@ -29428,7 +29429,7 @@ var render = function() {
                                                                           {
                                                                             attrs: {
                                                                               rules:
-                                                                                _vm.req,
+                                                                                _vm.priceReq,
                                                                               label:
                                                                                 "Amount $"
                                                                             },
@@ -29517,11 +29518,6 @@ var render = function() {
                                             }
                                           ),
                                           _vm._v(" "),
-                                          _vm._v(
-                                            "\n                          " +
-                                              _vm._s(_vm.basket.billItems) +
-                                              "\n                                      "
-                                          ),
                                           _c(
                                             "v-card-actions",
                                             [
@@ -29642,6 +29638,9 @@ var render = function() {
                                       _c("v-text-field", {
                                         ref: "discount",
                                         staticClass: "discount",
+                                        class: {
+                                          hidden: _vm.editedItem.prepaidBooking
+                                        },
                                         attrs: {
                                           type: "number",
                                           value: "0",
@@ -29708,6 +29707,21 @@ var render = function() {
                                         ],
                                         1
                                       ),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        attrs: { label: "Notes" },
+                                        model: {
+                                          value: _vm.editedItem.notes,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "notes",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.notes"
+                                        }
+                                      }),
                                       _vm._v(" "),
                                       _c(
                                         "v-card-actions",

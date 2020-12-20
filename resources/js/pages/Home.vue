@@ -84,7 +84,6 @@
                                             <v-text-field
                                           v-model="editedItem.creationAgent"
                                           label="Agent"
-                                          required
                                           ></v-text-field>
                                          
                                             <!-- <v-select
@@ -335,7 +334,7 @@
                                       
                                       </v-list-item-content>
                                       <v-list-item-action>
-                                        <v-text-field v-model="item.price" :rules="req" label="Amount $"></v-text-field>
+                                        <v-text-field v-model="item.price" :rules="priceReq" label="Amount $"></v-text-field>
                                       </v-list-item-action>
                                     </template>
 
@@ -351,8 +350,6 @@
                                   </template>
                                 </v-list-item>
                               </v-list>
-                              <!-- borrar -->
-                          {{basket.billItems}}
                                       <v-card-actions>
                                         
                                                <v-btn color="primary" type="Submit" :disabled="!validItems">
@@ -389,8 +386,10 @@
                                       v-model="overweight"
                                       label="Overweight Surcharge"
                                       ></v-text-field>
-                                  
-                                      <v-text-field class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
+
+                                  <!-- {{ editedItem.prepaidBooking }} -->
+
+                                      <v-text-field  :class="{ hidden : editedItem.prepaidBooking }" class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
                                                    label="Discount"
                                       ></v-text-field>
                                   
@@ -416,7 +415,10 @@
                                       ></v-radio>
                                    
                                     </v-radio-group>
-
+                        <v-text-field 
+                            v-model="editedItem.notes"
+                            label="Notes"
+                        ></v-text-field>
 
                             <v-card-actions>
 
@@ -639,6 +641,10 @@ import FilterMerch from '../components/FilterMerch.vue'
                     v => !!v || 'Country Code required',
                     ],
 
+                    priceReq: [
+                        v => !!v || 'Required',
+                      ],
+
 
 
                     step : 1,
@@ -711,7 +717,11 @@ import FilterMerch from '../components/FilterMerch.vue'
                 const selProdObject = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null;
 
 
-                return this.editedItem.price = this.editedItem.code ? selProdObject.price : 0;
+
+
+
+
+                return  this.editedItem.code ? selProdObject.price - (parseFloat(this.editedItem.discount)) : 0;
                   
 
 
@@ -771,7 +781,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             total () {
 
-                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) - (parseFloat(this.editedItem.discount)) || 0;
+                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) || 0;
 
                 return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) ) || 0
             },
