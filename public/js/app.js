@@ -29801,7 +29801,8 @@ var render = function() {
                                                 {
                                                   attrs: {
                                                     color: "green",
-                                                    type: "Submit"
+                                                    type: "Submit",
+                                                    disabled: !_vm.validPayment
                                                   }
                                                 },
                                                 [

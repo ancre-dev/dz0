@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Merch;
+use App\Client;
 use Illuminate\Http\Request;
 
 class MerchController extends Controller
@@ -60,6 +61,55 @@ class MerchController extends Controller
         
 
         return Merch::create($request->all());
+    }
+
+
+
+    public function importPackages(Request $request, $uuid)
+    {
+        
+        $client = Client::find($uuid);
+
+            if (!$client) {
+                return response('Invalid URL', 403);
+            } else {
+                
+
+                    if ($request->data ) {
+
+
+                        $bookeo_products = [];
+                        //$f = ['name','description','productId','productCode','price'];
+                        $f = ['name','price','category'];
+
+                        foreach ($request->data as $p) {
+
+                            foreach ($f as $key) {
+
+                                if($key == 'price') {
+
+                                    $p[$key] = $p['defaultRates'][0]['price']['amount'];
+
+                                } elseif ($key == 'category') {
+
+                                    $p[$key] = 'pckg';
+
+                                } else { $p[$key] = $p[$key]; }
+                                
+                            }
+                           
+                            $bookeo_products[] = $p;
+                         }
+
+                        return $client->merch()->createMany($bookeo_products);
+
+
+                    } else {
+                        return response('Empty Body Not Allowed', 403);
+                    }
+
+                
+            }
     }
 
     /**

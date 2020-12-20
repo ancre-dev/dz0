@@ -424,7 +424,7 @@
                           
                               <v-card-actions>
                           
-                                <v-btn color="green" type="Submit">
+                                <v-btn color="green" type="Submit" :disabled="!validPayment">
                                 <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
                                 <v-btn text @click="close">
                                       <v-icon left>mdi-basket-plus</v-icon> Group Payment

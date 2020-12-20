@@ -12,4 +12,9 @@ class Client extends Model
 	{
 	    return $this->hasMany('App\Product');
 	}
+
+	public function merch()
+	{
+	    return $this->hasMany('App\Merch');
+	}
 }
