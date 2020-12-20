@@ -342,7 +342,7 @@
 
                                     <template v-else>
                                       <v-list-item-content>
-                                          Enter an amount betwen 20 and {{price - 20}}
+                                          Enter an amount betwen 20 and {{editedItem.price - 20}}
                                         
                                         </v-list-item-content>
                                         <v-list-item-action>
@@ -373,68 +373,67 @@
 
                       <v-col cols="12" md="4">
 
-                        <v-stepper-step step="3">Payment</v-stepper-step>
+                        <v-form @submit.prevent="pay" v-model="validPayment">
 
-                                <v-stepper-content step="3">
-
-                                  <v-checkbox v-model="editedItem.prepaidBooking" label="Prepaid Booking" />
-
-
-                                  <v-text-field ref="price" readonly type="number" v-model="price"
-                                                   :label="editedItem.productName || 'Package Price'"
-                                      ></v-text-field>
-                                  
-                                      <v-text-field type="number" readonly
-                                      v-model="overweight"
-                                      label="Overweight Surcharge"
-                                      ></v-text-field>
-
-                                  <!-- {{ editedItem.prepaidBooking }} -->
-
-                                      <v-text-field  :class="{ hidden : editedItem.prepaidBooking }" class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
-                                                   label="Discount"
-                                      ></v-text-field>
-                                  
+                          <v-stepper-step step="3">Payment</v-stepper-step>
+                          
+                                  <v-stepper-content step="3">
+                          
+                                    <v-checkbox v-model="editedItem.prepaidBooking" label="Prepaid Booking" />
+                          
+                          
+                                    <v-text-field ref="price" readonly type="number" v-model="price"
+                                                     :label="editedItem.productName || 'Package Price'"
+                                        ></v-text-field>
+                                    
+                                        <v-text-field :class="{ hidden : overweight == 0 }" type="number" readonly
+                                        v-model="overweight"
+                                        label="Overweight Surcharge"
+                                        ></v-text-field>
+                          
+                                        <v-text-field  :disabled="editedItem.prepaidBooking" class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
+                                                     label="Discount"
+                                        ></v-text-field>
+                                    
+                                       
+                                        <v-text-field type="number" readonly
+                                        v-model="merch_total"
+                                        label="Merch & Addons"
+                                        :class="{ hidden : formTitle != 'Check-in' }"
+                                        ></v-text-field>
+                                        Balance: <strong>{{total}}</strong>
+                          
+                                    <!-- <v-select  class="method" v-model="paymentMethod" :items="['CC','Cash','prepaid']" label="Method"> 
+                                      </v-select> -->
+                          
+                                  <v-radio-group :disabled="editedItem.prepaidBooking"  v-model="basket.paymentMethod" :rules="req" flex>
+                                        <v-radio 
+                                          label="CC"
+                                          value="CC"
+                                        ></v-radio>
+                                        <v-radio 
+                                          label="Cash"
+                                          value="Cash"
+                                        ></v-radio>
                                      
-                                      <v-text-field type="number" readonly
-                                      v-model="merch_total"
-                                      label="Merch & Addons"
-                                      :class="{ hidden : formTitle != 'Check-in' }"
-                                      ></v-text-field>
-                                      Balance: <strong>{{total}}</strong>
+                                      </v-radio-group>
+                          <v-text-field 
+                              v-model="editedItem.notes"
+                              label="Notes"
+                          ></v-text-field>
+                          
+                              <v-card-actions>
+                          
+                                <v-btn color="green" type="Submit">
+                                <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
+                                <v-btn text @click="close">
+                                      <v-icon left>mdi-basket-plus</v-icon> Group Payment
+                                    </v-btn>
+                              </v-card-actions>
+                                  </v-stepper-content>
+                        </v-form>
 
-                                  <!-- <v-select  class="method" v-model="paymentMethod" :items="['CC','Cash','prepaid']" label="Method"> 
-                                    </v-select> -->
-
-                                <v-radio-group  v-model="paymentMethod" flex>
-                                      <v-radio 
-                                        label="CC"
-                                        value="CC"
-                                      ></v-radio>
-                                      <v-radio 
-                                        label="Cash"
-                                        value="Cash"
-                                      ></v-radio>
-                                   
-                                    </v-radio-group>
-                        <v-text-field 
-                            v-model="editedItem.notes"
-                            label="Notes"
-                        ></v-text-field>
-
-                            <v-card-actions>
-
-                              <v-btn color="green" @click="finish" :disabled="!saved">
-                              <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                              <v-btn text @click="close">
-                                    <v-icon left>mdi-basket-plus</v-icon> Group Payment
-                                  </v-btn>
-                            </v-card-actions>
-                                </v-stepper-content>
                             </v-col>
-
-
-
                     </v-row>
     </v-stepper>
             
@@ -599,17 +598,18 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                   },
 
-                  paymentMethod: '',
+                  
 
                   basket : { 
                     customer_id : null,
                     billItems : [], 
+                    paymentMethod: '',
                   },
                   validItems : false,
                   customItemsValues : [],
 
                   readyToPay : false,
-
+                  validPayment : false,
                     
                      addon: null,
                     
@@ -617,7 +617,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                     
                     discount: 0,
 
-                    paymentMethod: '',
+                    // paymentMethod: '',
                     transport: '',
                     //tips: 0,
                     
@@ -714,13 +714,16 @@ import FilterMerch from '../components/FilterMerch.vue'
             },
 
             price() {
-                
 
                 const selProdObject = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null,
 
-                discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0,
+                splitPayBalance = this.selectedMerch.length > 0 ? this.selectedMerch.find(m => m.category === 'split') : null,
 
-                pckg_price =  this.editedItem.code ? selProdObject.price : 0;
+                discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
+
+                var pckg_price =  this.editedItem.code ? selProdObject.price : 0;
+
+                pckg_price = splitPayBalance ? pckg_price - splitPayBalance.price : pckg_price
 
                 return discount !== 0 ? pckg_price - discount : pckg_price
 
@@ -741,9 +744,6 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 else if ( w > 230 ) 
 
-                  //const ow = ;
-                  
-
                   return ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
 
                  else 
@@ -763,7 +763,6 @@ import FilterMerch from '../components/FilterMerch.vue'
               bill.forEach(function (el) {
 
                   el.price = el.price !== "" ? parseInt(el.price) : 0
-                
               })
 
 
@@ -780,7 +779,13 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             merch_total () {
 
-                return this.selectedMerch.length > 0 ? this.sum(this.selectedMerch,'price') : 0 
+              const noCredit = this.selectedMerch.filter((el) => { 
+              
+                return el.category !== 'split'
+
+              })
+
+                return noCredit.length > 0 ? this.sum(noCredit,'price') : 0 
             },
 
             total () {
@@ -903,8 +908,6 @@ import FilterMerch from '../components/FilterMerch.vue'
                         .then( response => {
                   
                        this.basket.customer_id = response.data.customer_id
-                        //this.editedItem.status = 2 //checkin
-
                         this.saved = true;
                         
 
@@ -913,6 +916,8 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
                         this.formTitle ==='Check-in'
+
+
                         this.jumps.splice(this.editedIndex, 1)
 
                         
@@ -1041,13 +1046,14 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             },
 
-            min_max(val) {
-
-              console.log("minmax",val)
-
-              // console.log()
+            min_max(val) { //split Pay Validation
 
                 return val >=20 && val <= (this.price -20)
+            },
+
+            pay() {
+
+              this.editedItem.status = 2 //checkin
             }
             
         }
