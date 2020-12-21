@@ -3999,14 +3999,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -4081,7 +4073,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       basket: {
         customer_id: null,
         billItems: [],
-        paymentMethod: ''
+        //IDs
+        paymentMethod: 'CC',
+        bookingItems: [] //IDs
+
       },
       validItems: false,
       customItemsValues: [],
@@ -4114,7 +4109,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       priceReq: [function (v) {
         return !!v || 'Required';
       }],
-      step: 1,
+      step: 2,
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -4124,13 +4119,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchData');
     this.$store.dispatch('fetchAllMerch');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['addons'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['merch'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['customers'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['customers'])), {}, {
     min_dob: function min_dob() {
       var d = new Date();
-      d.setFullYear(d.getFullYear() - 18);
-      d.toLocaleString({
-        timeZone: 'America/Phoenix'
-      });
+      d.setFullYear(d.getFullYear() - 18); // d.toLocaleString({timeZone: 'America/Phoenix'})
+
       var month = '' + (d.getMonth() + 1),
           day = '' + d.getDate(),
           year = d.getFullYear();
@@ -4146,6 +4139,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
       return this.$store.state.agents;
     },
+    merch: function merch() {
+      return this.$store.state.merch.filter(function (el) {
+        return el.category !== 'pckg' && el.name !== 'Overweight Surcharge';
+      });
+    },
+    owSurcharge: function owSurcharge() {
+      return this.$store.state.merch.filter(function (el) {
+        return el.name === 'Overweight Surcharge';
+      });
+    },
+    pckgs: function pckgs() {
+      return this.$store.state.merch.filter(function (el) {
+        return el.category !== 'pckg';
+      });
+    },
     formTitle: function formTitle() {
       if (this.editedItem.id) {
         if (this.editedItem.status === 1) {
@@ -4157,19 +4165,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return 'New Jump';
       }
     },
-    price: function price() {
+    selProdObject: function selProdObject() {
       var _this = this;
 
-      var selProdObject = this.editedItem.code ? this.products.find(function (x) {
+      return this.editedItem.code ? this.products.find(function (x) {
         return x.code === _this.editedItem.code;
-      }) : null,
-          splitPayBalance = this.selectedMerch.length > 0 ? this.selectedMerch.find(function (m) {
+      }) : null;
+    },
+    price: function price() {
+      var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
+      var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
+      pckg_price = this.splitPayBalance ? pckg_price - this.splitPayBalance.price : pckg_price;
+      return discount !== 0 ? pckg_price - discount : pckg_price;
+    },
+    splitPayBalance: function splitPayBalance() {
+      return this.selectedMerch.length > 0 ? this.selectedMerch.find(function (m) {
         return m.category === 'split';
-      }) : null,
-          discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
-      var pckg_price = this.editedItem.code ? selProdObject.price : 0;
-      pckg_price = splitPayBalance ? pckg_price - splitPayBalance.price : pckg_price;
-      return discount !== 0 ? pckg_price - discount : pckg_price; // return  this.editedItem.code ? selProdObject.price - (parseFloat(this.editedItem.discount)) : 0;
+      }) : null;
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
@@ -4179,7 +4191,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       var bill = this.merch.filter(function (el) {
-        return _this2.basket.billItems.includes(el.id);
+        return _this2.basket.billItems.includes(el);
       });
       bill.forEach(function (el) {
         el.price = el.price !== "" ? parseInt(el.price) : 0;
@@ -4192,7 +4204,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     //   })
     // },
     merch_total: function merch_total() {
-      var noCredit = this.selectedMerch.filter(function (el) {
+      // const noCredit = this.selectedMerch.filter((el) => { 
+      //   return el.category !== 'split'
+      // })
+      var noCredit = this.basket.billItems.filter(function (el) {
         return el.category !== 'split';
       });
       return noCredit.length > 0 ? this.sum(noCredit, 'price') : 0;
@@ -4295,30 +4310,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     nextStep: function nextStep() {
-      this.step = 2; //this.save()
+      this.step = 2;
     },
     addToBasket: function addToBasket() {
-      var _this6 = this;
+      console.log(this.basket.billItems); // this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
+      // axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
+      //           .then( response => {
 
-      //console.log("validItems: ", this.validItems)
-      this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
-      axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id).then(function (response) {
-        _this6.readyToPay = true;
+      this.readyToPay = true; //               if ( this.basket.billItems.length > 0 ) {
+      //               this.$store.dispatch('fetchCustomersWithAddons')
+      //             }
 
-        if (_this6.basket.billItems.length > 0) {
-          _this6.$store.dispatch('fetchCustomersWithAddons');
-        }
-
-        _this6.step = 3;
-      })["catch"](function (err) {
-        console.log(err);
-      });
+      this.step = 3; //           })
+      //           .catch( err => {
+      //               console.log( err )
+      //           })
     },
     removeBillItem: function removeBillItem(item) {
-      var index = this.basket.billItems.indexOf(item.id),
+      var index = this.basket.billItems.indexOf(item),
           customAmountIndex = this.customItemsValues.indexOf(item);
-      console.log("customAmountIndex: ", customAmountIndex); //this.customItemsValues = []
-
       if (index >= 0) this.basket.billItems.splice(index, 1);
       if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex, 1);
     },
@@ -4328,6 +4338,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.step = 3;
     },
     setItemValue: function setItemValue(val) {
+      //called on change
       if (val.length > 0) {
         this.customItemsValues = this.merch.filter(function (item) {
           return val.includes(item.id) && (item.category == 'tips' || item.category == 'split');
@@ -4336,9 +4347,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     min_max: function min_max(val) {
       //split Pay Validation
-      return val >= 20 && val <= this.price - 20;
+      return val >= 20 && val <= parseFloat(this.editedItem.price) - 20;
     },
     pay: function pay() {
+      this.basket.bookingItems.push(this.selProdObject); //Jump
+
+      console.log(this.selProdObject);
+      console.log(this.basket.bookingItems);
+
+      if (this.overweight > 0) {
+        this.basket.bookingItems.push(this.owSurcharge);
+      }
+
+      console.log("this.basket: ", this.basket);
+      var allItems = this.basket.bookingItems.concat(this.basket.billItems);
+      console.log("allItems: ", allItems); //add ow if ow
+
       this.editedItem.status = 2; //checkin
     }
   }
@@ -29175,6 +29199,13 @@ var render = function() {
                                           attrs: {
                                             complete: _vm.readyToPay,
                                             step: "2"
+                                          },
+                                          model: {
+                                            value: _vm.forLater,
+                                            callback: function($$v) {
+                                              _vm.forLater = $$v
+                                            },
+                                            expression: "forLater"
                                           }
                                         },
                                         [_vm._v("Add to Basket")]
@@ -29200,7 +29231,8 @@ var render = function() {
                                               multiple: "",
                                               rules: _vm.req,
                                               "hide-no-data": "",
-                                              "prepend-icon": "mdi-magnify"
+                                              "prepend-icon": "mdi-magnify",
+                                              "return-object": ""
                                             },
                                             on: { change: _vm.setItemValue },
                                             scopedSlots: _vm._u([
@@ -29340,7 +29372,9 @@ var render = function() {
                                                             }
                                                           )
                                                         ]
-                                                      : [
+                                                      : data.item.category ===
+                                                        "merch"
+                                                      ? [
                                                           _c(
                                                             "v-list-item-content",
                                                             [
@@ -29375,6 +29409,7 @@ var render = function() {
                                                             ]
                                                           )
                                                         ]
+                                                      : _vm._e()
                                                   ]
                                                 }
                                               }
@@ -29459,6 +29494,8 @@ var render = function() {
                                                                           "v-text-field",
                                                                           {
                                                                             attrs: {
+                                                                              type:
+                                                                                "number",
                                                                               rules:
                                                                                 _vm.priceReq,
                                                                               label:
@@ -29509,6 +29546,8 @@ var render = function() {
                                                                           "v-text-field",
                                                                           {
                                                                             attrs: {
+                                                                              type:
+                                                                                "number",
                                                                               rules: [
                                                                                 _vm.min_max
                                                                               ],
@@ -29558,9 +29597,9 @@ var render = function() {
                                                 "v-btn",
                                                 {
                                                   attrs: {
-                                                    color: "primary",
-                                                    type: "Submit",
-                                                    disabled: !_vm.validItems
+                                                    color: "blue darken-1",
+                                                    disabled: !_vm.validItems,
+                                                    type: "Submit"
                                                   }
                                                 },
                                                 [
@@ -29569,9 +29608,7 @@ var render = function() {
                                                     { attrs: { left: "" } },
                                                     [_vm._v("mdi-basket-plus")]
                                                   ),
-                                                  _vm._v(
-                                                    " Add\n                                  "
-                                                  )
+                                                  _vm._v(" Add")
                                                 ],
                                                 1
                                               ),
@@ -29743,7 +29780,7 @@ var render = function() {
                                             {
                                               attrs: {
                                                 disabled:
-                                                  _vm.editedItem.prepaidBooking,
+                                                  _vm.splitPayBalance !== null,
                                                 rules: _vm.req,
                                                 flex: ""
                                               },

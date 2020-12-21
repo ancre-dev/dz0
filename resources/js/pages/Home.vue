@@ -31,15 +31,10 @@
           
           tile
         >
-          <!-- .col-12 .col-sm-6 .col-md-8 -->
-
-   
 
         <v-dialog v-model="dialog">
 
-
             <v-stepper vertical v-model="step">
-
                     <v-row>
                       <v-col cols=12 md="8">
 
@@ -254,9 +249,9 @@
 
 
                     <v-form @submit.prevent="addToBasket" v-model="validItems">
-                    <v-stepper-step :complete="readyToPay" step="2">Add to Basket</v-stepper-step>
+                    <v-stepper-step :complete="readyToPay" v-model="forLater" step="2">Add to Basket</v-stepper-step>
 
-                        <v-stepper-content step="2">
+                        <v-stepper-content step="2" > <!-- :change="addToBasket" -->
 
                         <FilterMerch />
 
@@ -272,6 +267,7 @@
                                         :rules="req"
                                         hide-no-data
                                         prepend-icon="mdi-magnify"
+                                        return-object
                                       >
                                         <template v-slot:selection="data">
                                           <template v-if="data.item.category === 'addons'">
@@ -307,10 +303,10 @@
                           
                                         </template>
                                         <template v-slot:item="data">
-                                          <template v-if="data.item.category !== 'merch'">
+                                          <template v-if="data.item.category !== 'merch' ">
                                             <v-list-item-content v-text="data.item.name + ' $' + data.item.price"></v-list-item-content>
                                           </template>
-                                          <template v-else>
+                                          <template v-else-if="data.item.category === 'merch'">
                                             
                                             <v-list-item-content>
                                               <!-- <v-list-item-title v-html="data.item.name"></v-list-item-title> -->
@@ -336,7 +332,7 @@
                                       
                                       </v-list-item-content>
                                       <v-list-item-action>
-                                        <v-text-field v-model="item.price" :rules="priceReq" label="Amount $"></v-text-field>
+                                        <v-text-field v-model="item.price" type="number" :rules="priceReq" label="Amount $"></v-text-field>
                                       </v-list-item-action>
                                     </template>
 
@@ -346,21 +342,25 @@
                                         
                                         </v-list-item-content>
                                         <v-list-item-action>
-                                          <v-text-field v-model="item.price" :rules="[min_max]" label="Amount $"></v-text-field>
+                                          <v-text-field v-model="item.price" type="number" :rules="[min_max]" label="Amount $"></v-text-field>
                                         </v-list-item-action>
                                     </template>
                                   </template>
                                 </v-list-item>
                               </v-list>
-                                      <v-card-actions>
+
+                               <v-card-actions>
                                         
-                                               <v-btn color="primary" type="Submit" :disabled="!validItems">
+                                    <!-- <v-btn color="primary" type="Submit" :disabled="!validItems">
                                     <v-icon left>mdi-basket-plus</v-icon> Add
-                                  </v-btn>
+                                  </v-btn> -->
+
+<v-btn color="blue darken-1" :disabled="!validItems" type="Submit"><v-icon left>mdi-basket-plus</v-icon> Add</v-btn>
+
                                   <v-btn text @click="skipMerch">Skip</v-btn>
                                   <v-spacer></v-spacer>
                               Total: <strong>{{merch_total}}</strong>
-                                      </v-card-actions>
+                              </v-card-actions>
                               
                         </v-stepper-content>
 
@@ -403,10 +403,8 @@
                                         ></v-text-field>
                                         Balance: <strong>{{total}}</strong>
                           
-                                    <!-- <v-select  class="method" v-model="paymentMethod" :items="['CC','Cash','prepaid']" label="Method"> 
-                                      </v-select> -->
-                          
-                                  <v-radio-group :disabled="editedItem.prepaidBooking"  v-model="basket.paymentMethod" :rules="req" flex>
+
+                                  <v-radio-group :disabled="splitPayBalance !== null"  v-model="basket.paymentMethod" :rules="req" flex>
                                         <v-radio 
                                           label="CC"
                                           value="CC"
@@ -446,10 +444,7 @@
         :footer-props="{ disablePagination: true }"
         :loading="loaded"
       >
-     <!--   <template v-slot:item.startTtime="{ item }">
-
-           <span>WHY{{new Date(item.starttime).getTime()}}</span>
-         </template> -->
+    
         <template v-slot:item.actions="{ item }">
 
             <v-btn icon color="green" class="mx-2" @click="checkIn(item)">
@@ -459,10 +454,7 @@
               <v-icon left>mdi-cancel</v-icon>
             </v-btn>
         </template>
-<!-- <template v-slot:item.startTime="{ item }">
-               <span>{{new Date(item.startTime).toLocaleString("en-AU",{timeZone : "UTC-7", hour12 : true })}}</span>
-               {{item.startTime}}
-             </template> -->
+
        
     </v-data-table>
 
@@ -602,8 +594,9 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                   basket : { 
                     customer_id : null,
-                    billItems : [], 
-                    paymentMethod: '',
+                    billItems : [], //IDs
+                    paymentMethod: 'CC',
+                    bookingItems : [] //IDs
                   },
                   validItems : false,
                   customItemsValues : [],
@@ -649,7 +642,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
 
-                    step : 1,
+                    step : 2,
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -669,8 +662,8 @@ import FilterMerch from '../components/FilterMerch.vue'
         computed : {
 
             ...mapState(['jumps']),
-            ...mapState(['addons']),
-            ...mapState(['merch']),
+            // ...mapState(['addons']),
+            // ...mapState(['merch']),
             ...mapState(['products']),
             ...mapState(['customers']),
             
@@ -679,7 +672,7 @@ import FilterMerch from '../components/FilterMerch.vue'
               var d = new Date();
 
               d.setFullYear(d.getFullYear() - 18)
-              d.toLocaleString({timeZone: 'America/Phoenix'})
+              // d.toLocaleString({timeZone: 'America/Phoenix'})
 
               var month = '' + (d.getMonth() + 1),
               day = '' + d.getDate(),
@@ -699,6 +692,32 @@ import FilterMerch from '../components/FilterMerch.vue'
               return this.$store.state.agents;
             },
 
+
+            merch() {
+
+              return this.$store.state.merch.filter((el) => { 
+              
+                return el.category !== 'pckg' && el.name !== 'Overweight Surcharge'
+              })
+
+            },
+
+            owSurcharge() {
+              return this.$store.state.merch.filter((el) => { 
+              
+                return el.name === 'Overweight Surcharge'
+              })
+            },
+
+
+            pckgs() {
+              return this.$store.state.merch.filter((el) => { 
+              
+                return el.category !== 'pckg'
+              })
+            },
+
+
             formTitle () {
 
               
@@ -713,24 +732,32 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             },
 
+
+            selProdObject() {
+
+              return this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null
+
+            },
+
+
+
             price() {
 
-                const selProdObject = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null,
 
-                splitPayBalance = this.selectedMerch.length > 0 ? this.selectedMerch.find(m => m.category === 'split') : null,
+                const discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
 
-                discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
+                var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
-                var pckg_price =  this.editedItem.code ? selProdObject.price : 0;
-
-                pckg_price = splitPayBalance ? pckg_price - splitPayBalance.price : pckg_price
+                pckg_price = this.splitPayBalance ? pckg_price - this.splitPayBalance.price : pckg_price
 
                 return discount !== 0 ? pckg_price - discount : pckg_price
-
-
-                // return  this.editedItem.code ? selProdObject.price - (parseFloat(this.editedItem.discount)) : 0;
                   
+            },
 
+            splitPayBalance() {
+
+
+              return this.selectedMerch.length > 0 ? this.selectedMerch.find(m => m.category === 'split') : null
 
             },
 
@@ -755,7 +782,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
               const bill = this.merch.filter((el) => { 
               
-                return this.basket.billItems.includes(el.id) 
+                return this.basket.billItems.includes(el) 
 
               })
 
@@ -779,7 +806,13 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             merch_total () {
 
-              const noCredit = this.selectedMerch.filter((el) => { 
+              // const noCredit = this.selectedMerch.filter((el) => { 
+              
+              //   return el.category !== 'split'
+
+              // })
+
+              const noCredit = this.basket.billItems.filter((el) => { 
               
                 return el.category !== 'split'
 
@@ -795,13 +828,10 @@ import FilterMerch from '../components/FilterMerch.vue'
                 return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) ) || 0
             },
 
-
-
-
-
         },
 
         watch: {
+
 
           // forLater (val) {
           //   console.log(val)
@@ -894,7 +924,10 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             save() {
 
+              
+
               this.editedItem.overweight = this.overweight;
+
 
                   if( this.formTitle !=='New Jump' ) {
 
@@ -932,21 +965,13 @@ import FilterMerch from '../components/FilterMerch.vue'
                 } else {
 
 
-                  
-
-
                   this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
                   // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
 
                   this.editedItem.client_id = this.$store.state.uuid
 
-
-
-
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
-
-
 
                         this.jumps.push(this.editedItem)
                         this.saved = true;
@@ -971,36 +996,37 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             nextStep() {
               this.step = 2
-              //this.save()
-              
-
             },
 
 
             addToBasket() {
 
-              //console.log("validItems: ", this.validItems)
-
-              this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
 
 
-              axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
-                        .then( response => {
+              console.log(this.basket.billItems)
 
-                                                        
-                          this.readyToPay = true
-                            
-                            if ( this.basket.billItems.length > 0 ) {
 
-                            this.$store.dispatch('fetchCustomersWithAddons')
-                          }
 
-                            this.step = 3
-                            
-                        })
-                        .catch( err => {
-                            console.log( err )
-                        })
+              // this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
+
+
+                // axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
+                //           .then( response => {
+
+                                                          
+                             this.readyToPay = true
+                              
+                //               if ( this.basket.billItems.length > 0 ) {
+
+                //               this.$store.dispatch('fetchCustomersWithAddons')
+                //             }
+
+                               this.step = 3
+                              
+                //           })
+                //           .catch( err => {
+                //               console.log( err )
+                //           })
 
 
                           
@@ -1009,15 +1035,9 @@ import FilterMerch from '../components/FilterMerch.vue'
             },
 
             removeBillItem(item){
-                const index = this.basket.billItems.indexOf(item.id),
+                const index = this.basket.billItems.indexOf(item),
                 customAmountIndex = this.customItemsValues.indexOf(item)
 
-
-                console.log("customAmountIndex: ", customAmountIndex)
-
-                
-
-                //this.customItemsValues = []
 
                         if (index >= 0) this.basket.billItems.splice(index, 1)
                         if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex,1)
@@ -1031,7 +1051,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             },
 
-            setItemValue(val) {
+            setItemValue(val) { //called on change
 
 
               if (val.length > 0) {
@@ -1048,10 +1068,33 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             min_max(val) { //split Pay Validation
 
-                return val >=20 && val <= (this.price -20)
+                return val >=20 && val <= (parseFloat(this.editedItem.price) - 20)
             },
 
             pay() {
+
+            this.basket.bookingItems.push(this.selProdObject) //Jump
+
+
+              console.log(this.selProdObject)
+              console.log(this.basket.bookingItems)
+
+
+              if ( this.overweight > 0)  {
+
+                this.basket.bookingItems.push(this.owSurcharge)
+
+              }
+
+console.log("this.basket: ", this.basket)
+
+var allItems = this.basket.bookingItems.concat(this.basket.billItems)
+
+
+console.log("allItems: ", allItems)
+
+
+              //add ow if ow
 
               this.editedItem.status = 2 //checkin
             }
