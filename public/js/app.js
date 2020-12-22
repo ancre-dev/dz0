@@ -4003,7 +4003,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -4289,13 +4288,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this5 = this;
 
       this.editedItem.overweight = this.overweight;
+      this.editedItem.price = this.price;
 
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
-        this.editedItem.price = this.price;
-        this.basket.customer_id = this.editedItem.customer_id;
+        //this.basket.customer_id = this.editedItem.customer_id
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this5.basket.customer_id = response.data.customer_id;
+          //this.basket.customer_id = response.data.id
           _this5.saved = true;
 
           if (_this5.forLater == true) {
@@ -4305,13 +4304,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       } else {
-        this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount; // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
-
+        this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          _this5.basket.customer_id = response.data.customer_id; //this.jumps.push(this.editedItem)
+          //console.log("post new jump response", response.data)
+          console.log("response.data[0]: ", response.data[0]);
+
+          _this5.jumps.push(response.data[0]);
 
           _this5.saved = true;
+
+          _this5.checkIn(response.data[0]);
 
           if (_this5.forLater == true) {
             _this5.close();
@@ -4322,6 +4325,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       }
+
+      this.basket.customer_id = this.editedItem.customer_id;
     },
     nextStep: function nextStep() {
       this.step = 2;
@@ -4356,6 +4361,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     pay: function pay() {
       var _this6 = this;
 
+      console.log(this.editedItem);
+      console.log(this.basket);
       var pckg = this.pckgs.find(function (x) {
         return x.name === _this6.selProdObject.name;
       });
@@ -4383,14 +4390,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this6.jumps.splice(_this6.editedIndex, 1);
 
+        _this6.save();
+
         if (_this6.basket.billItems.length > 0) {
           //this.formTitle = 'Check-in'
           _this6.$store.dispatch('fetchCustomersWithAddons');
         } else {
           _this6.$store.state.customers.push(_this6.editedItem);
         }
-
-        _this6.save();
 
         _this6.close();
       })["catch"](function (err) {
@@ -29791,10 +29798,6 @@ var render = function() {
                                           }),
                                           _vm._v(" "),
                                           _c("v-text-field", {
-                                            class: {
-                                              hidden:
-                                                _vm.formTitle != "Check-in"
-                                            },
                                             attrs: {
                                               type: "number",
                                               readonly: "",

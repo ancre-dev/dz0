@@ -404,7 +404,6 @@
                                         <v-text-field type="number" readonly
                                         v-model="merch_total"
                                         label="Merch & Addons"
-                                        :class="{ hidden : formTitle != 'Check-in' }"
                                         ></v-text-field>
                                         Balance: <strong>{{total}}</strong>
                           
@@ -935,9 +934,8 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             save() {
 
-              
-
               this.editedItem.overweight = this.overweight;
+              this.editedItem.price = this.price;
 
 
                   if( this.formTitle !=='New Jump' ) {
@@ -945,13 +943,13 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                     //Im not sure how to do this correctly
                     
-                    this.editedItem.price = this.price;
-                    this.basket.customer_id = this.editedItem.customer_id
+                    
+                    //this.basket.customer_id = this.editedItem.customer_id
 
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                   
-                        this.basket.customer_id = response.data.customer_id
+                        //this.basket.customer_id = response.data.id
                         this.saved = true;
 
                         if(this.forLater == true) { this.close() }
@@ -966,16 +964,26 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
                   this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
-                  // this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+                  
 
                   this.editedItem.client_id = this.$store.state.uuid
 
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
 
-                        this.basket.customer_id = response.data.customer_id
-                        //this.jumps.push(this.editedItem)
+      //console.log("post new jump response", response.data)
+
+
+console.log("response.data[0]: ", response.data[0])
+                       
+                        this.jumps.push(response.data[0])
                         this.saved = true;
+
+
+
+                         this.checkIn(response.data[0])
+
+
 
 
                         if(this.forLater == true) {
@@ -991,6 +999,9 @@ import FilterMerch from '../components/FilterMerch.vue'
                      })
                   
                 }
+
+
+                this.basket.customer_id = this.editedItem.customer_id
 
 
             },
@@ -1044,6 +1055,11 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             pay() {
 
+
+
+console.log(this.editedItem)
+console.log(this.basket)
+
                 var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
 
                 pckg.price = this.price //package Price after discounts
@@ -1081,22 +1097,19 @@ import FilterMerch from '../components/FilterMerch.vue'
                             this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
                             this.jumps.splice(this.editedIndex, 1)
 
-
+                            this.save()
                               
                             if ( this.basket.billItems.length > 0 ) {
 
                                 //this.formTitle = 'Check-in'
-                              
                               this.$store.dispatch('fetchCustomersWithAddons')
-                              
-
+                            
                             } else {
 
-                             
                               this.$store.state.customers.push(this.editedItem)
                               
                             }
-                              this.save()
+                              
                               this.close() 
                               
                           })

@@ -173,19 +173,23 @@ class JumpController extends Controller
 
 
         
-        $customer->jumps()->save($jump);
+        $newcustomer = $customer->jumps()->save($jump);
+
+        //Customer::where('id', $newcustomer->customer_id)->with('jumps')->get();
+
+        $new = DB::table('jumps')
+                ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
+                ->where('customers.id',$newcustomer->customer_id)
+                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
 
 
-        if ( !empty($request->billItems) ) {
+            collect($new)->map(function ($c) {
+                $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
+                
+            });
+       // $new->startTime = date("Y-m-d\TH:i:s", strtotime($new->startTime));
+        return $new;
             
-            $merch = Merch::find($request->billItems);
-            $customer->merch()->attach($merch);
-
-
-        }
-
-
-        return $customer;
         
     }
 
