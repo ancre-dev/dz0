@@ -41,7 +41,7 @@
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
                         
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} <span v-if="editedItem.bookingNumber">
-                                     {{ editedItem.productName }} - {{ editedItem.startTime }}
+                                     {{ editedItem.code }} - {{ editedItem.fullName }}
                                      </span>
                             
                          
@@ -213,11 +213,7 @@
                                        </v-col>
 
                                     <v-col cols="12" md="6">
-                                      <v-checkbox v-if="formTitle ==='New Jump'" :class="{ hidden : saved }" v-model="forLater"
-                                      label="Close after Save"
-                                      >
-                                      
-                                    </v-checkbox> 
+                                  
                                       <v-radio-group v-model="pdf">
                                         <v-radio 
                                               label="Multiple Pages"
@@ -228,10 +224,20 @@
                                               value="single"
                                             ></v-radio>
                                             
-                                      </v-radio-group>
+                                      </v-radio-group>      
+                                    </v-col>
+                                    
+
+                                    <v-col cols="12" md="6">
+                                      <v-checkbox :disabled="editedItem.status == 2" v-if="formTitle !=='Check-in'" :class="{ hidden : saved }" v-model="forLater"
+                                      label="Close after Save"
+                                      >
                                       
+                                    </v-checkbox> 
+                                
                                                             
                                     </v-col>
+
                                      </v-row>
 
                                        <v-card-actions>
@@ -387,7 +393,7 @@
                                     
                                         <v-text-field :class="{ hidden : overweight == 0 }" type="number" readonly
                                         v-model="overweight"
-                                        label="Overweight Surcharge"
+                                        :label="owSurcharge.name"
                                         ></v-text-field>
                           
                                         <v-text-field  :disabled="editedItem.prepaidBooking" class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
@@ -403,7 +409,7 @@
                                         Balance: <strong>{{total}}</strong>
                           
 
-                                  <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="basket.paymentMethod" :rules="req" flex>
+                                  <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
                                         <v-radio 
                                           label="CC"
                                           value="CC"
@@ -423,7 +429,7 @@
                           
                                 <v-btn color="green" type="Submit" :disabled="!validPayment">
                                 <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                                <v-btn text @click="close">
+                                <v-btn text @click="close" class="hidden">
                                       <v-icon left>mdi-basket-plus</v-icon> Group Payment
                                     </v-btn>
                               </v-card-actions>
@@ -440,7 +446,7 @@
         :items="jumps"
         :items-per-page="20"
         disable-pagination
-        :footer-props="{ disablePagination: true }"
+        
         :loading="loaded"
       >
     
@@ -572,7 +578,6 @@ import FilterMerch from '../components/FilterMerch.vue'
                     creationAgent : '',
                     
                     startTime: '',
-                    //billItems : [],
                     prepaidBooking : false,
                     
 
@@ -581,7 +586,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                     agent_id: null,
                     discount: 0,
                     price: 0,
-                    
+                    paymentMethod: 'CC',
                     transport: '',
                     tips: 0,
                     notes : '',
@@ -594,7 +599,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                   basket : { 
                     customer_id : null,
                     billItems : [], //IDs
-                    paymentMethod: 'CC',
+                    
                     bookingItems : [] //IDs
                   },
                   validItems : false,
@@ -641,7 +646,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
 
-                    step : 2,
+                    step : 1,
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -764,16 +769,19 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 var w = parseFloat(this.editedItem.weight); 
 
-                if (  w >= 210 && w <= 230 ) 
+                if (  w >= 210 && w <= 230 ) {
 
+                  this.owSurcharge.name = "OW1"
                   return this.$store.state.owc.wc1;
 
-                else if ( w > 230 ) 
+                } else if ( w > 230 ) {
 
+                  this.owSurcharge.name = "OW2"
                   return ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
-
-                 else 
+                }
+                 else {
                   return 0;
+                  }
                 
             },
 
@@ -901,7 +909,11 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
                 this.basket.customer_id = this.editedItem.customer_id
+                this.editedItem.paymentMethod = 'CC'
                 this.dialog = true
+
+                this.forLater = this.editedItem.status != 1 ? true : false;
+
             },
 
 
@@ -941,6 +953,8 @@ import FilterMerch from '../components/FilterMerch.vue'
                   
                         this.basket.customer_id = response.data.customer_id
                         this.saved = true;
+
+                        if(this.forLater == true) { this.close() }
                             
                         })
                         .catch( err => {
@@ -1036,15 +1050,17 @@ import FilterMerch from '../components/FilterMerch.vue'
                 this.basket.bookingItems.push(pckg) //package
 
 
-                  if ( this.overweight > 0)  {
+                  if ( this.overweight > 0 && this.editedItem.status == 1)  {
 
                     this.owSurcharge[0].price = this.overweight
                     this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
 
                   }
 
-                  var allItems = this.basket.bookingItems.concat(this.basket.billItems),
-                  selectedMethod = this.basket.paymentMethod,
+          
+                  var allItems = this.editedItem.status == 1 ? this.basket.bookingItems.concat(this.basket.billItems) : this.basket.billItems
+
+                  var selectedMethod = this.editedItem.paymentMethod,
                   prepaidBooking = this.editedItem.prepaidBooking
 
                   allItems.forEach(function (el) {
@@ -1057,41 +1073,36 @@ import FilterMerch from '../components/FilterMerch.vue'
                   })
 
 
-
-
-
                     axios.put('/api/customers/shop/' + this.basket.customer_id, 
                       { billItems : allItems })
                           .then( response => {
+
+
+                            this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
+                            this.jumps.splice(this.editedIndex, 1)
+
+
                               
                             if ( this.basket.billItems.length > 0 ) {
 
-                                this.save()
-
-
-                                this.formTitle = 'Check-in'
-                                this.jumps.splice(this.editedIndex, 1)
-                                //this.editedItem.status = 2 //checkin
-
-                                this.close()
-
+                                //this.formTitle = 'Check-in'
+                              
                               this.$store.dispatch('fetchCustomersWithAddons')
+                              
 
                             } else {
-                              this.$store.state.customers.push(this.editedItem)
-                            }
 
-                               
+                             
+                              this.$store.state.customers.push(this.editedItem)
+                              
+                            }
+                              this.save()
+                              this.close() 
                               
                           })
                           .catch( err => {
                               console.log( err )
                           })
-
-
-
-
-
                     
               
             }

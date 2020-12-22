@@ -3998,6 +3998,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4057,13 +4063,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         emailAddress: '',
         creationAgent: '',
         startTime: '',
-        //billItems : [],
         prepaidBooking: false,
         overweight: 0,
         instructor_id: null,
         agent_id: null,
         discount: 0,
         price: 0,
+        paymentMethod: 'CC',
         transport: '',
         tips: 0,
         notes: '',
@@ -4073,7 +4079,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         customer_id: null,
         billItems: [],
         //IDs
-        paymentMethod: 'CC',
         bookingItems: [] //IDs
 
       },
@@ -4108,7 +4113,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       priceReq: [function (v) {
         return !!v || 'Required';
       }],
-      step: 2,
+      step: 1,
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -4184,7 +4189,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     overweight: function overweight() {
       var w = parseFloat(this.editedItem.weight);
-      if (w >= 210 && w <= 230) return this.$store.state.owc.wc1;else if (w > 230) return (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;else return 0;
+
+      if (w >= 210 && w <= 230) {
+        this.owSurcharge.name = "OW1";
+        return this.$store.state.owc.wc1;
+      } else if (w > 230) {
+        this.owSurcharge.name = "OW2";
+        return (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
+      } else {
+        return 0;
+      }
     },
     selectedMerch: function selectedMerch() {
       var _this2 = this;
@@ -4255,7 +4269,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem = Object.assign({}, item);
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
+      this.editedItem.paymentMethod = 'CC';
       this.dialog = true;
+      this.forLater = this.editedItem.status != 1 ? true : false;
     },
     close: function close() {
       var _this4 = this;
@@ -4281,6 +4297,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           _this5.basket.customer_id = response.data.customer_id;
           _this5.saved = true;
+
+          if (_this5.forLater == true) {
+            _this5.close();
+          }
         })["catch"](function (err) {
           console.log(err);
         });
@@ -4343,13 +4363,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       this.basket.bookingItems.push(pckg); //package
 
-      if (this.overweight > 0) {
+      if (this.overweight > 0 && this.editedItem.status == 1) {
         this.owSurcharge[0].price = this.overweight;
         this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
       }
 
-      var allItems = this.basket.bookingItems.concat(this.basket.billItems),
-          selectedMethod = this.basket.paymentMethod,
+      var allItems = this.editedItem.status == 1 ? this.basket.bookingItems.concat(this.basket.billItems) : this.basket.billItems;
+      var selectedMethod = this.editedItem.paymentMethod,
           prepaidBooking = this.editedItem.prepaidBooking;
       allItems.forEach(function (el) {
         el.price = el.price !== "" ? parseInt(el.price) : 0;
@@ -4359,20 +4379,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
+        _this6.editedItem.status = _this6.editedItem.status == 1 ? 2 : _this6.editedItem.status; //checkin if not checked in yet
+
+        _this6.jumps.splice(_this6.editedIndex, 1);
+
         if (_this6.basket.billItems.length > 0) {
-          _this6.save();
-
-          _this6.formTitle = 'Check-in';
-
-          _this6.jumps.splice(_this6.editedIndex, 1); //this.editedItem.status = 2 //checkin
-
-
-          _this6.close();
-
+          //this.formTitle = 'Check-in'
           _this6.$store.dispatch('fetchCustomersWithAddons');
         } else {
           _this6.$store.state.customers.push(_this6.editedItem);
         }
+
+        _this6.save();
+
+        _this6.close();
       })["catch"](function (err) {
         console.log(err);
       });
@@ -28527,11 +28547,11 @@ var render = function() {
                                                 _vm._v(
                                                   "\n                                     " +
                                                     _vm._s(
-                                                      _vm.editedItem.productName
+                                                      _vm.editedItem.code
                                                     ) +
                                                     " - " +
                                                     _vm._s(
-                                                      _vm.editedItem.startTime
+                                                      _vm.editedItem.fullName
                                                     ) +
                                                     "\n                                     "
                                                 )
@@ -29067,27 +29087,6 @@ var render = function() {
                                                   attrs: { cols: "12", md: "6" }
                                                 },
                                                 [
-                                                  _vm.formTitle === "New Jump"
-                                                    ? _c("v-checkbox", {
-                                                        class: {
-                                                          hidden: _vm.saved
-                                                        },
-                                                        attrs: {
-                                                          label:
-                                                            "Close after Save"
-                                                        },
-                                                        model: {
-                                                          value: _vm.forLater,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.forLater = $$v
-                                                          },
-                                                          expression: "forLater"
-                                                        }
-                                                      })
-                                                    : _vm._e(),
-                                                  _vm._v(" "),
                                                   _c(
                                                     "v-radio-group",
                                                     {
@@ -29120,6 +29119,39 @@ var render = function() {
                                                     ],
                                                     1
                                                   )
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  attrs: { cols: "12", md: "6" }
+                                                },
+                                                [
+                                                  _vm.formTitle !== "Check-in"
+                                                    ? _c("v-checkbox", {
+                                                        class: {
+                                                          hidden: _vm.saved
+                                                        },
+                                                        attrs: {
+                                                          disabled:
+                                                            _vm.editedItem
+                                                              .status == 2,
+                                                          label:
+                                                            "Close after Save"
+                                                        },
+                                                        model: {
+                                                          value: _vm.forLater,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.forLater = $$v
+                                                          },
+                                                          expression: "forLater"
+                                                        }
+                                                      })
+                                                    : _vm._e()
                                                 ],
                                                 1
                                               )
@@ -29724,7 +29756,7 @@ var render = function() {
                                             attrs: {
                                               type: "number",
                                               readonly: "",
-                                              label: "Overweight Surcharge"
+                                              label: _vm.owSurcharge.name
                                             },
                                             model: {
                                               value: _vm.overweight,
@@ -29796,16 +29828,17 @@ var render = function() {
                                                 flex: ""
                                               },
                                               model: {
-                                                value: _vm.basket.paymentMethod,
+                                                value:
+                                                  _vm.editedItem.paymentMethod,
                                                 callback: function($$v) {
                                                   _vm.$set(
-                                                    _vm.basket,
+                                                    _vm.editedItem,
                                                     "paymentMethod",
                                                     $$v
                                                   )
                                                 },
                                                 expression:
-                                                  "basket.paymentMethod"
+                                                  "editedItem.paymentMethod"
                                               }
                                             },
                                             [
@@ -29871,6 +29904,7 @@ var render = function() {
                                               _c(
                                                 "v-btn",
                                                 {
+                                                  staticClass: "hidden",
                                                   attrs: { text: "" },
                                                   on: { click: _vm.close }
                                                 },
@@ -29914,7 +29948,6 @@ var render = function() {
                       items: _vm.jumps,
                       "items-per-page": 20,
                       "disable-pagination": "",
-                      "footer-props": { disablePagination: true },
                       loading: _vm.loaded
                     },
                     scopedSlots: _vm._u([

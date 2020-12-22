@@ -349,14 +349,11 @@ class CustomerController extends Controller
         //remove merch fields not necessary for bills table
         foreach ($items as $id => $item) {
 
-           // var_dump($item);
             $charges[$id] = array_diff_key($item, $extra_fields);
         }
 
         
-
        // return $charges;
-
 
         if( $customer->merch()->attach($charges)) {
 
@@ -365,7 +362,7 @@ class CustomerController extends Controller
             //     ['paymentMethod' => $request->paymentMethod]);
 
              $stock = DB::table('merches')
-              ->whereIn('id', $request->billItems)
+              ->whereIn('id', $customer->merch->pluck('id'))
               ->where('category','=','merch')
               ->decrement('qty');
 
@@ -377,16 +374,9 @@ class CustomerController extends Controller
 
 
 
-
-
-
-
-
-
     public function withaddons()
     {
 
-    //date_default_timezone_set('America/Phoenix');
       
     $customer_fields = ['fullName', 'emailAddress', 'phoneNumber', 'gender', 'dateOfBirth','address1', "city","countryCode","state","postcode", 'weight','height'];
 
@@ -400,8 +390,8 @@ class CustomerController extends Controller
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status > 1
     left JOIN bills ON bills.customer_id = customers.id
-    left join merches on merches.id = bills.merch_id
-    WHERE date(startTime) = CURDATE() AND jumps.status > 1
+    left join merches on merches.id = bills.merch_id AND merches.category != 'pckg'
+    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1
     GROUP BY bills.customer_id, jumps.id
     ORDER BY DATE(jumps.startTime) ASC)
     UNION
@@ -409,7 +399,7 @@ class CustomerController extends Controller
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
-    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status > 1
+    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1
     GROUP BY jumps.id
      ORDER BY date(jumps.startTime) ASC)";
 

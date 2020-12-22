@@ -239,20 +239,17 @@ class JumpController extends Controller
             
             
         }
-            
-          
 
+        // if( $jump->status == 1) {
 
-        if( $jump->status == 1) {
-
-           // $jump->status = 2; //checked-in
-            $customer->merch()->attach($request->billItems);
+        //    // $jump->status = 2; //checked-in
+        //     $customer->merch()->attach($request->billItems);
 
 
             
-        } else {
-            $customer->merch()->sync($request->billItems);
-        }
+        // } else {
+        //     $customer->merch()->sync($request->billItems);
+        // }
         
 
         $jump->push();
@@ -311,7 +308,7 @@ class JumpController extends Controller
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
-left join merches on merches.id = bills.merch_id
+left join merches on merches.id = bills.merch_id AND merches.category != "pckg" 
 WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC)
@@ -368,7 +365,7 @@ GROUP BY jumps.id
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
-left join merches on merches.id = bills.merch_id
+left join merches on merches.id = bills.merch_id AND merches.category != "pckg" 
 WHERE date(startTime) < CURDATE()
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
