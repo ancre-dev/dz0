@@ -4109,7 +4109,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       priceReq: [function (v) {
         return !!v || 'Required';
       }],
-      step: 2,
+      step: 1,
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -4179,7 +4179,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return discount !== 0 ? pckg_price - discount : pckg_price;
     },
     splitPayBalance: function splitPayBalance() {
-      return this.selectedMerch.length > 0 ? this.selectedMerch.find(function (m) {
+      return this.basket.billItems.length > 0 ? this.basket.billItems.find(function (m) {
         return m.category === 'split';
       }) : null;
     },
@@ -4281,12 +4281,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.put('/api/jumps/' + this.editedItem.id, this.editedItem).then(function (response) {
           _this5.basket.customer_id = response.data.customer_id;
           _this5.saved = true;
-
-          _this5.$store.state.customers.push(_this5.editedItem);
-
-          _this5.formTitle === 'Check-in';
-
-          _this5.jumps.splice(_this5.editedIndex, 1);
         })["catch"](function (err) {
           console.log(err);
         });
@@ -4313,10 +4307,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.step = 2;
     },
     addToBasket: function addToBasket() {
-      console.log(this.basket.billItems); // this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
       // axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
       //           .then( response => {
-
       this.readyToPay = true; //               if ( this.basket.billItems.length > 0 ) {
       //               this.$store.dispatch('fetchCustomersWithAddons')
       //             }
@@ -4341,7 +4333,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       //called on change
       if (val.length > 0) {
         this.customItemsValues = this.merch.filter(function (item) {
-          return val.includes(item.id) && (item.category == 'tips' || item.category == 'split');
+          return val.includes(item) && (item.category == 'tips' || item.category == 'split');
         });
       }
     },
@@ -4350,20 +4342,36 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return val >= 20 && val <= parseFloat(this.editedItem.price) - 20;
     },
     pay: function pay() {
-      this.basket.bookingItems.push(this.selProdObject); //Jump
+      this.selProdObject.price = this.price; //package Price after discounts
+      // if (this.splitPayBalance !== null && this.splitPayBalance !== undefined ) {
+      //   // this.splitPayBalance.paymentMethod = 'Cash'
+      //   // this.basket.bookingItems.push(this.splitPayBalance)
+      // }
 
-      console.log(this.selProdObject);
-      console.log(this.basket.bookingItems);
+      this.basket.bookingItems.push(this.selProdObject); //package
+      // console.log("this.overweight: ", this.overweight)
 
       if (this.overweight > 0) {
-        this.basket.bookingItems.push(this.owSurcharge);
+        this.owSurcharge[0].price = this.overweight;
+        console.log("this.owSurcharge: ", this.owSurcharge);
+        this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
       }
 
-      console.log("this.basket: ", this.basket);
       var allItems = this.basket.bookingItems.concat(this.basket.billItems);
-      console.log("allItems: ", allItems); //add ow if ow
+      console.log("allItems: ", allItems); // allItems.forEach(function (el) {
+      // console.log(typeof el.price)
+      //                   el.price = el.price !== "" ? parseInt(el.price) : 0
+      //                   el.paymentMethod == el.category !== 'split' ? this.basket.paymentMethod : 'Cash'
+      //                   el.paymentStatus = 'paid'
+      //               })
 
+      this.$store.state.customers.push(this.editedItem);
+      this.formTitle === 'Check-in';
+      this.jumps.splice(this.editedIndex, 1);
       this.editedItem.status = 2; //checkin
+      //this.close()
+
+      this.close();
     }
   }
 });
@@ -29780,7 +29788,10 @@ var render = function() {
                                             {
                                               attrs: {
                                                 disabled:
-                                                  _vm.splitPayBalance !== null,
+                                                  _vm.splitPayBalance !==
+                                                    null &&
+                                                  _vm.splitPayBalance !==
+                                                    undefined,
                                                 rules: _vm.req,
                                                 flex: ""
                                               },

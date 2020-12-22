@@ -404,7 +404,7 @@
                                         Balance: <strong>{{total}}</strong>
                           
 
-                                  <v-radio-group :disabled="splitPayBalance !== null"  v-model="basket.paymentMethod" :rules="req" flex>
+                                  <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="basket.paymentMethod" :rules="req" flex>
                                         <v-radio 
                                           label="CC"
                                           value="CC"
@@ -642,7 +642,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
 
-                    step : 2,
+                    step : 1,
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -757,7 +757,7 @@ import FilterMerch from '../components/FilterMerch.vue'
             splitPayBalance() {
 
 
-              return this.selectedMerch.length > 0 ? this.selectedMerch.find(m => m.category === 'split') : null
+              return this.basket.billItems.length > 0 ? this.basket.billItems.find(m => m.category === 'split') : null
 
             },
 
@@ -942,17 +942,8 @@ import FilterMerch from '../components/FilterMerch.vue'
                   
                        this.basket.customer_id = response.data.customer_id
                         this.saved = true;
-                        
 
                         
-                        this.$store.state.customers.push(this.editedItem)
-
-
-                        this.formTitle ==='Check-in'
-
-
-                        this.jumps.splice(this.editedIndex, 1)
-
                         
 
                             
@@ -1000,15 +991,6 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
             addToBasket() {
-
-
-
-              console.log(this.basket.billItems)
-
-
-
-              // this.basket.billItems = this.basket.billItems !== undefined ? this.basket.billItems : [];
-
 
                 // axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
                 //           .then( response => {
@@ -1058,7 +1040,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 this.customItemsValues = this.merch.filter(item => {
 
-                return val.includes(item.id) &&( item.category == 'tips' || item.category == 'split' )
+                return val.includes(item) &&( item.category == 'tips' || item.category == 'split' )
               })
 
               }
@@ -1073,30 +1055,58 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             pay() {
 
-            this.basket.bookingItems.push(this.selProdObject) //Jump
+
+              this.selProdObject.price = this.price //package Price after discounts
+
+              // if (this.splitPayBalance !== null && this.splitPayBalance !== undefined ) {
+
+              //   // this.splitPayBalance.paymentMethod = 'Cash'
+              //   // this.basket.bookingItems.push(this.splitPayBalance)
+
+              // }
 
 
-              console.log(this.selProdObject)
-              console.log(this.basket.bookingItems)
+            this.basket.bookingItems.push(this.selProdObject) //package
 
+// console.log("this.overweight: ", this.overweight)
 
               if ( this.overweight > 0)  {
 
-                this.basket.bookingItems.push(this.owSurcharge)
+
+
+
+                this.owSurcharge[0].price = this.overweight
+
+
+                console.log("this.owSurcharge: ", this.owSurcharge)
+
+                this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
 
               }
 
-console.log("this.basket: ", this.basket)
 
-var allItems = this.basket.bookingItems.concat(this.basket.billItems)
 
+      var allItems = this.basket.bookingItems.concat(this.basket.billItems)
 
 console.log("allItems: ", allItems)
 
+// allItems.forEach(function (el) {
+// console.log(typeof el.price)
+//                   el.price = el.price !== "" ? parseInt(el.price) : 0
 
-              //add ow if ow
+//                   el.paymentMethod == el.category !== 'split' ? this.basket.paymentMethod : 'Cash'
+//                   el.paymentStatus = 'paid'
+//               })
 
-              this.editedItem.status = 2 //checkin
+
+                        this.$store.state.customers.push(this.editedItem)
+
+                        this.formTitle ==='Check-in'
+                        this.jumps.splice(this.editedIndex, 1)
+                        this.editedItem.status = 2 //checkin
+//this.close()
+                        this.close()
+              
             }
             
         }
