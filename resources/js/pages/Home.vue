@@ -642,7 +642,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
 
-                    step : 1,
+                    step : 3,
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -713,7 +713,7 @@ import FilterMerch from '../components/FilterMerch.vue'
             pckgs() {
               return this.$store.state.merch.filter((el) => { 
               
-                return el.category !== 'pckg'
+                return el.category === 'pckg'
               })
             },
 
@@ -1056,55 +1056,46 @@ import FilterMerch from '../components/FilterMerch.vue'
             pay() {
 
 
-              this.selProdObject.price = this.price //package Price after discounts
 
-              // if (this.splitPayBalance !== null && this.splitPayBalance !== undefined ) {
+                var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
 
-              //   // this.splitPayBalance.paymentMethod = 'Cash'
-              //   // this.basket.bookingItems.push(this.splitPayBalance)
-
-              // }
+                pckg.price = this.price //package Price after discounts
 
 
-            this.basket.bookingItems.push(this.selProdObject) //package
-
-// console.log("this.overweight: ", this.overweight)
-
-              if ( this.overweight > 0)  {
+                this.basket.bookingItems.push(pckg) //package
 
 
+                  if ( this.overweight > 0)  {
+
+                    this.owSurcharge[0].price = this.overweight
+                    this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
+
+                  }
+
+                  var allItems = this.basket.bookingItems.concat(this.basket.billItems),
+                  selectedMethod = this.basket.paymentMethod,
+                  prepaidBooking = this.editedItem.prepaidBooking
+
+                  
 
 
-                this.owSurcharge[0].price = this.overweight
+                  allItems.forEach(function (el) {
 
+                      el.price = el.price !== "" ? parseInt(el.price) : 0
+                       el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
 
-                console.log("this.owSurcharge: ", this.owSurcharge)
+                       el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
+                  })
 
-                this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
-
-              }
-
-
-
-      var allItems = this.basket.bookingItems.concat(this.basket.billItems)
 
 console.log("allItems: ", allItems)
-
-// allItems.forEach(function (el) {
-// console.log(typeof el.price)
-//                   el.price = el.price !== "" ? parseInt(el.price) : 0
-
-//                   el.paymentMethod == el.category !== 'split' ? this.basket.paymentMethod : 'Cash'
-//                   el.paymentStatus = 'paid'
-//               })
-
 
                         this.$store.state.customers.push(this.editedItem)
 
                         this.formTitle ==='Check-in'
                         this.jumps.splice(this.editedIndex, 1)
                         this.editedItem.status = 2 //checkin
-//this.close()
+
                         this.close()
               
             }
