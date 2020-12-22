@@ -3998,7 +3998,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -4364,11 +4363,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
         el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
       });
+      console.log("this.editedItem.notes: ", this.editedItem.notes);
+      if (this.editedItem.notes !== "") this.save();
       console.log("allItems: ", allItems);
       this.$store.state.customers.push(this.editedItem);
       this.formTitle === 'Check-in';
-      this.jumps.splice(this.editedIndex, 1);
-      this.editedItem.status = 2; //checkin
+      this.jumps.splice(this.editedIndex, 1); //this.editedItem.status = 2 //checkin
 
       this.close();
     }
@@ -29225,10 +29225,6 @@ var render = function() {
                                           _c("FilterMerch"),
                                           _vm._v(" "),
                                           _c("v-autocomplete", {
-                                            class: {
-                                              hidden:
-                                                _vm.formTitle != "Check-in"
-                                            },
                                             attrs: {
                                               items: _vm.merch,
                                               label:

@@ -262,7 +262,6 @@
                                         label="Search for Merch, Addons, Tips, or Split Payment"
                                         item-text="name"
                                         item-value="id"
-                                        :class="{ hidden : formTitle != 'Check-in' }"
                                         multiple
                                         :rules="req"
                                         hide-no-data
@@ -1060,8 +1059,6 @@ import FilterMerch from '../components/FilterMerch.vue'
                 var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
 
                 pckg.price = this.price //package Price after discounts
-
-
                 this.basket.bookingItems.push(pckg) //package
 
 
@@ -1076,7 +1073,6 @@ import FilterMerch from '../components/FilterMerch.vue'
                   selectedMethod = this.basket.paymentMethod,
                   prepaidBooking = this.editedItem.prepaidBooking
 
-                  
 
 
                   allItems.forEach(function (el) {
@@ -1087,6 +1083,8 @@ import FilterMerch from '../components/FilterMerch.vue'
                        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
                   })
 
+console.log("this.editedItem.notes: ", this.editedItem.notes)
+if (this.editedItem.notes !== "") this.save()
 
 console.log("allItems: ", allItems)
 
@@ -1094,7 +1092,7 @@ console.log("allItems: ", allItems)
 
                         this.formTitle ==='Check-in'
                         this.jumps.splice(this.editedIndex, 1)
-                        this.editedItem.status = 2 //checkin
+                        //this.editedItem.status = 2 //checkin
 
                         this.close()
               
