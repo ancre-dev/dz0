@@ -4108,7 +4108,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       priceReq: [function (v) {
         return !!v || 'Required';
       }],
-      step: 3,
+      step: 2,
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -4254,6 +4254,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedIndex = this.jumps.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
+      this.basket.customer_id = this.editedItem.customer_id;
       this.dialog = true;
     },
     close: function close() {
@@ -4288,7 +4289,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          _this5.jumps.push(_this5.editedItem);
+          _this5.basket.customer_id = response.data.customer_id; //this.jumps.push(this.editedItem)
 
           _this5.saved = true;
 
@@ -4306,16 +4307,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.step = 2;
     },
     addToBasket: function addToBasket() {
-      // axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
-      //           .then( response => {
-      this.readyToPay = true; //               if ( this.basket.billItems.length > 0 ) {
-      //               this.$store.dispatch('fetchCustomersWithAddons')
-      //             }
-
-      this.step = 3; //           })
-      //           .catch( err => {
-      //               console.log( err )
-      //           })
+      this.readyToPay = true;
+      this.step = 3;
     },
     removeBillItem: function removeBillItem(item) {
       var index = this.basket.billItems.indexOf(item),
@@ -4363,14 +4356,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
         el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
       });
-      console.log("this.editedItem.notes: ", this.editedItem.notes);
-      if (this.editedItem.notes !== "") this.save();
-      console.log("allItems: ", allItems);
-      this.$store.state.customers.push(this.editedItem);
-      this.formTitle === 'Check-in';
-      this.jumps.splice(this.editedIndex, 1); //this.editedItem.status = 2 //checkin
+      axios.put('/api/customers/shop/' + this.basket.customer_id, {
+        billItems: allItems
+      }).then(function (response) {
+        if (_this6.basket.billItems.length > 0) {
+          _this6.save();
 
-      this.close();
+          _this6.formTitle = 'Check-in';
+
+          _this6.jumps.splice(_this6.editedIndex, 1); //this.editedItem.status = 2 //checkin
+
+
+          _this6.close();
+
+          _this6.$store.dispatch('fetchCustomersWithAddons');
+        } else {
+          _this6.$store.state.customers.push(_this6.editedItem);
+        }
+      })["catch"](function (err) {
+        console.log(err);
+      });
     }
   }
 });

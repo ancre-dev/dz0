@@ -641,7 +641,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
 
-                    step : 3,
+                    step : 2,
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -900,7 +900,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                 this.editedItem = Object.assign({}, item)
 
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
-
+                this.basket.customer_id = this.editedItem.customer_id
                 this.dialog = true
             },
 
@@ -939,12 +939,8 @@ import FilterMerch from '../components/FilterMerch.vue'
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                   
-                       this.basket.customer_id = response.data.customer_id
+                        this.basket.customer_id = response.data.customer_id
                         this.saved = true;
-
-                        
-                        
-
                             
                         })
                         .catch( err => {
@@ -963,7 +959,8 @@ import FilterMerch from '../components/FilterMerch.vue'
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
 
-                        this.jumps.push(this.editedItem)
+                        this.basket.customer_id = response.data.customer_id
+                        //this.jumps.push(this.editedItem)
                         this.saved = true;
 
 
@@ -989,30 +986,9 @@ import FilterMerch from '../components/FilterMerch.vue'
             },
 
 
-            addToBasket() {
-
-                // axios.put('/api/customers/shop/' + this.basket.customer_id, this.basket.customer_id)
-                //           .then( response => {
-
-                                                          
-                             this.readyToPay = true
-                              
-                //               if ( this.basket.billItems.length > 0 ) {
-
-                //               this.$store.dispatch('fetchCustomersWithAddons')
-                //             }
-
-                               this.step = 3
-                              
-                //           })
-                //           .catch( err => {
-                //               console.log( err )
-                //           })
-
-
-                          
-
-
+            addToBasket() {                 
+                            this.readyToPay = true
+                            this.step = 3
             },
 
             removeBillItem(item){
@@ -1054,8 +1030,6 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             pay() {
 
-
-
                 var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
 
                 pckg.price = this.price //package Price after discounts
@@ -1073,28 +1047,52 @@ import FilterMerch from '../components/FilterMerch.vue'
                   selectedMethod = this.basket.paymentMethod,
                   prepaidBooking = this.editedItem.prepaidBooking
 
-
-
                   allItems.forEach(function (el) {
 
                       el.price = el.price !== "" ? parseInt(el.price) : 0
-                       el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
+                      el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
+                      el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
 
-                       el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
+
                   })
 
-console.log("this.editedItem.notes: ", this.editedItem.notes)
-if (this.editedItem.notes !== "") this.save()
 
-console.log("allItems: ", allItems)
 
-                        this.$store.state.customers.push(this.editedItem)
 
-                        this.formTitle ==='Check-in'
-                        this.jumps.splice(this.editedIndex, 1)
-                        //this.editedItem.status = 2 //checkin
 
-                        this.close()
+                    axios.put('/api/customers/shop/' + this.basket.customer_id, 
+                      { billItems : allItems })
+                          .then( response => {
+                              
+                            if ( this.basket.billItems.length > 0 ) {
+
+                                this.save()
+
+
+                                this.formTitle = 'Check-in'
+                                this.jumps.splice(this.editedIndex, 1)
+                                //this.editedItem.status = 2 //checkin
+
+                                this.close()
+
+                              this.$store.dispatch('fetchCustomersWithAddons')
+
+                            } else {
+                              this.$store.state.customers.push(this.editedItem)
+                            }
+
+                               
+                              
+                          })
+                          .catch( err => {
+                              console.log( err )
+                          })
+
+
+
+
+
+                    
               
             }
             

@@ -338,14 +338,31 @@ class CustomerController extends Controller
     {
 
         $customer = Customer::find($id);
-        $customer->merch()->attach($request->billItems);
+
+        $extra_fields = ['id' => null,'name' => null, 'm_l' => null, 'colour'=> null, 'size'=> null, 'qty'=> null, 'category' => null, 'client_id' => null, 'created_at' => null, 'updated_at' => null];
 
 
-        if(isset($request->billItems)) {
+        $items = collect($request->billItems)->keyBy('id');
+
+        $charges = [];
+
+        //remove merch fields not necessary for bills table
+        foreach ($items as $id => $item) {
+
+           // var_dump($item);
+            $charges[$id] = array_diff_key($item, $extra_fields);
+        }
+
+        
+
+       // return $charges;
 
 
-            $customer->merch()->updateExistingPivot($request->billItems, 
-                ['paymentMethod' => $request->paymentMethod]);
+        if( $customer->merch()->attach($charges)) {
+
+
+            // $customer->merch()->updateExistingPivot($request->billItems, 
+            //     ['paymentMethod' => $request->paymentMethod]);
 
              $stock = DB::table('merches')
               ->whereIn('id', $request->billItems)
@@ -354,11 +371,13 @@ class CustomerController extends Controller
 
               }
 
-        
-
-         return $customer->merch;
+        return $customer->merch;
 
     }
+
+
+
+
 
 
 
@@ -488,7 +507,6 @@ class CustomerController extends Controller
     private function getProducts() {
 
         $products = Product::all();
-
         $p = [];
 
 
