@@ -42,7 +42,7 @@
                         
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} <span v-if="editedItem.bookingNumber">
                                      {{ editedItem.code }} - {{ editedItem.fullName }}
-                                     </span>
+                                     </span>status: {{editedItem.status}}
                             
                          
                        
@@ -471,7 +471,7 @@
         sm="6"
         md="6"
       >
-        <WithAddons @edit-checkedIn="checkIn" />
+        <WithAddons @edit-checkedIn="checkIn" @addMerchStep="addMerch" />
       </v-col>
     </v-row>
 
@@ -705,7 +705,39 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             },
 
-            owSurcharge() {
+            // owSurcharge : {
+
+            //   get: function() {
+            //   return this.$store.state.merch.filter((el) => { 
+              
+            //     return el.name === 'Overweight Surcharge'
+            //   })
+            // },
+
+            //   set: function(price) {
+
+
+            //     var w = this.editedItem.weight
+
+
+
+            //           return this.$store.state.merch.map( function (o) {
+
+            //           if( o.name === 'Overweight Surcharge')
+
+            //             o.price = price
+            //           o.name = w > 230 ? "OW2" : "OW1"
+
+            //             return o
+            //           })
+
+
+
+            //   }
+
+            // },
+
+             owSurcharge() {
               return this.$store.state.merch.filter((el) => { 
               
                 return el.name === 'Overweight Surcharge'
@@ -770,12 +802,12 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 if (  w >= 210 && w <= 230 ) {
 
-                  this.owSurcharge.name = "OW1"
+                  // this.owSurcharge[0].name = "OW1"
                   return this.$store.state.owc.wc1;
 
                 } else if ( w > 230 ) {
 
-                  this.owSurcharge.name = "OW2"
+                  // this.owSurcharge[0].name = "OW2"
                   return ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
                 }
                  else {
@@ -887,6 +919,10 @@ import FilterMerch from '../components/FilterMerch.vue'
               axios.put('/api/jumps/cancel/' + item.id)
                         .then( response => {
 
+                          // console.log(response.data)
+
+                        this.customers.push(response.data)
+
                         this.jumps.splice(index, 1)
                             
                         })
@@ -923,16 +959,18 @@ import FilterMerch from '../components/FilterMerch.vue'
                 this.$nextTick(() => {
 
                   this.editedItem = Object.assign({}, this.defaultItem)
+                 
 
                   this.editedIndex = -1
                   this.saved = false
                   this.step = 1
                   this.forLater = false
+                  this.basket.billItems = []
 
                 })
               },
 
-            save() {
+            save () {
 
               this.editedItem.overweight = this.overweight;
               this.editedItem.price = this.price;
@@ -942,8 +980,6 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
                     //Im not sure how to do this correctly
-                    
-                    
                     //this.basket.customer_id = this.editedItem.customer_id
 
                     axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
@@ -971,19 +1007,22 @@ import FilterMerch from '../components/FilterMerch.vue'
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
 
-      //console.log("post new jump response", response.data)
-
-
-console.log("response.data[0]: ", response.data[0])
                        
-                        this.jumps.push(response.data[0])
+                        
+
+//
+ console.log("response.data[0]: ", response.data[0])
+
+//
+                   
+
+this.$store.dispatch('fetchData')
+//this.jumps.push(response.data[0])
+
+this.checkIn(response.data[0])
+
+       console.log("editedItem ", this.editedItem)
                         this.saved = true;
-
-
-
-                         this.checkIn(response.data[0])
-
-
 
 
                         if(this.forLater == true) {
@@ -1008,6 +1047,16 @@ console.log("response.data[0]: ", response.data[0])
 
             nextStep() {
               this.step = 2
+              
+            },
+
+
+            addMerch(item) {
+
+              this.nextStep()
+                this.checkIn(item)
+
+                //DISPLAY PURCHASED ITEMS
             },
 
 
@@ -1056,10 +1105,6 @@ console.log("response.data[0]: ", response.data[0])
             pay() {
 
 
-
-console.log(this.editedItem)
-console.log(this.basket)
-
                 var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
 
                 pckg.price = this.price //package Price after discounts
@@ -1068,20 +1113,22 @@ console.log(this.basket)
 
                   if ( this.overweight > 0 && this.editedItem.status == 1)  {
 
+
                     this.owSurcharge[0].price = this.overweight
+                    this.owSurcharge[0].name = this.overweight > 35 ? "OW2" : "OW1"
                     this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
 
                   }
 
           
-                  var allItems = this.editedItem.status == 1 ? this.basket.bookingItems.concat(this.basket.billItems) : this.basket.billItems
+                  var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
 
                   var selectedMethod = this.editedItem.paymentMethod,
                   prepaidBooking = this.editedItem.prepaidBooking
 
                   allItems.forEach(function (el) {
 
-                      el.price = el.price !== "" ? parseInt(el.price) : 0
+                      el.price = el.price !== "" ? parseFloat(el.price) : 0
                       el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
                       el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
 
