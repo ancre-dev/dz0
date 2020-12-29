@@ -130,8 +130,7 @@ class CustomerController extends Controller
                         foreach ($bookings as $b) {
 
 
-                            if( array_key_exists('participants', $b) ) { 
-            
+                            if( array_key_exists('participants', $b ) )  { 
 
                                 $bookeo_customers[] = $this->getparticipants($newc, $b, $uuid, $products);
 
@@ -162,26 +161,45 @@ class CustomerController extends Controller
 
                 $participants = [];
 
-                $bookeo_par = $booking['participants']['details'];
 
+
+                if( array_key_exists('details',$booking['participants']) ) {
+
+                    $bookeo_par = $booking['participants']['details'];
+
+
+                    foreach ($bookeo_par as $participant) {
+
+
+                        if ( array_key_exists('personDetails', $participant) ){
+
+                            $newc = $this->getdetails($newc, $participant['personDetails']);
+
+                        } else {
+                            $newc['fullName'] = $participant['personId'] . " " . $participant['categoryIndex'];
+                        }
+
+                    
+                    
+                        $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
+                    }
+
+
+                } else {
+
+                    $newc['fullName'] = $booking['title'];
+                    $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
+
+                }
+
+
+
+
+                    
 
                 
 
-                foreach ($bookeo_par as $participant) {
-
-
-                    if ( array_key_exists('personDetails', $participant) ){
-
-                        $newc = $this->getdetails($newc, $participant['personDetails']);
-
-                    } else {
-                        $newc['fullName'] = $participant['personId'] . " ".$participant['categoryIndex'];
-                    }
-
-                    
-                    
-                    $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
-                }
+                
 
                 return $participants;
     }

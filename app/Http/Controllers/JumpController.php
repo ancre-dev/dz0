@@ -25,9 +25,6 @@ class JumpController extends Controller
     public function index($filter, Request $request)
     {
 
-        //date_default_timezone_set('America/Phoenix');
-
-
 
         if ( $filter == 'checked-in' ) {
 
@@ -47,8 +44,6 @@ class JumpController extends Controller
 
          } else {
 
-
-            //var_dump(Auth::user()); die();
 
             $customers = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
@@ -175,7 +170,6 @@ class JumpController extends Controller
         
         $newcustomer = $customer->jumps()->save($jump);
 
-        //Customer::where('id', $newcustomer->customer_id)->with('jumps')->get();
 
         $new = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')

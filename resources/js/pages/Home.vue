@@ -9,7 +9,6 @@
      
           flat
         >
-
           <v-toolbar-title tag="h1">Today</v-toolbar-title>
     
           <v-spacer></v-spacer>
@@ -428,7 +427,7 @@
                           
                                 <v-btn color="green" type="Submit" :disabled="!validPayment">
                                 <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                                <v-btn text @click="close" class="hidden">
+                                <v-btn text @click="close">
                                       <v-icon left>mdi-basket-plus</v-icon> Group Payment
                                     </v-btn>
                               </v-card-actions>
@@ -972,8 +971,11 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             save () {
 
-              this.editedItem.overweight = this.overweight;
-              this.editedItem.price = this.price;
+
+
+
+              this.editedItem.overweight = this.overweight
+              this.editedItem.price = this.price
 
 
                   if( this.formTitle !=='New Jump' ) {
@@ -1007,13 +1009,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
 
-                       
-                        
 
-//
- console.log("response.data[0]: ", response.data[0])
-
-//
                    
 
 this.$store.dispatch('fetchData')
@@ -1021,7 +1017,7 @@ this.$store.dispatch('fetchData')
 
 this.checkIn(response.data[0])
 
-       console.log("editedItem ", this.editedItem)
+
                         this.saved = true;
 
 

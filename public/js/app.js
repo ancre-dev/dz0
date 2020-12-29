@@ -4012,7 +4012,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -4337,15 +4336,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          //
-          console.log("response.data[0]: ", response.data[0]); //
-
           _this5.$store.dispatch('fetchData'); //this.jumps.push(response.data[0])
 
 
           _this5.checkIn(response.data[0]);
 
-          console.log("editedItem ", _this5.editedItem);
           _this5.saved = true;
 
           if (_this5.forLater == true) {
@@ -29965,7 +29960,6 @@ var render = function() {
                                               _c(
                                                 "v-btn",
                                                 {
-                                                  staticClass: "hidden",
                                                   attrs: { text: "" },
                                                   on: { click: _vm.close }
                                                 },
