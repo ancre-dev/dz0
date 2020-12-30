@@ -4076,7 +4076,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         instructor_id: null,
         agent_id: null,
         discount: 0,
-        price: 0,
+        price: this.price,
         paymentMethod: 'CC',
         transport: '',
         tips: 0,
@@ -4151,30 +4151,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
       return this.$store.state.agents;
     },
-    merch: function merch() {
-      return this.$store.state.merch.filter(function (el) {
-        return el.category !== 'pckg' && el.name !== 'Overweight Surcharge';
-      });
-    },
-    // owSurcharge : {
-    //   get: function() {
-    //   return this.$store.state.merch.filter((el) => { 
-    //     return el.name === 'Overweight Surcharge'
-    //   })
-    // },
-    //   set: function(price) {
-    //     var w = this.editedItem.weight
-    //           return this.$store.state.merch.map( function (o) {
-    //           if( o.name === 'Overweight Surcharge')
-    //             o.price = price
-    //           o.name = w > 230 ? "OW2" : "OW1"
-    //             return o
-    //           })
+    //             owSurcharge() {
+    //               //console.log(this.$store.state.merch)
+    //               return this.$store.state.merch.filter((el) => { 
+    // if (el.category !== 'merch')
+    //   { console.log(el.name) 
+    //     console.log(el.category) 
     //   }
-    // },
+    //                 return el.name === 'Overweight Surcharge'
+    //               })
+    //             },
     owSurcharge: function owSurcharge() {
       return this.$store.state.merch.filter(function (el) {
-        return el.name === 'Overweight Surcharge';
+        if (el.category !== 'merch') return el.category == 'ow';
+      });
+    },
+    merch: function merch() {
+      return this.$store.state.merch.filter(function (el) {
+        return el.category !== 'pckg' && el.category !== 'ow';
       });
     },
     pckgs: function pckgs() {
@@ -4203,7 +4197,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     price: function price() {
       var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
       var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
-      pckg_price = this.splitPayBalance ? pckg_price - this.splitPayBalance.price : pckg_price;
+      pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
       return discount !== 0 ? pckg_price - discount : pckg_price;
     },
     splitPayBalance: function splitPayBalance() {
@@ -4235,15 +4229,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
       return bill;
     },
-    // purchasedItems() {
-    //   return this.merch.filter((el) => { 
-    //     return this.basket.billItems.includes(el.id) 
-    //   })
-    // },
     merch_total: function merch_total() {
-      // const noCredit = this.selectedMerch.filter((el) => { 
-      //   return el.category !== 'split'
-      // })
       var noCredit = this.basket.billItems.filter(function (el) {
         return el.category !== 'split';
       });
@@ -4255,9 +4241,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    // forLater (val) {
-    //   console.log(val)
-    // },
     dialog: function dialog(val) {
       val || this.close();
     },
@@ -4336,8 +4319,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          _this5.$store.dispatch('fetchData'); //this.jumps.push(response.data[0])
-
+          _this5.$store.dispatch('fetchData');
 
           _this5.checkIn(response.data[0]);
 
@@ -4397,6 +4379,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
       pckg.price = this.price; //package Price after discounts
 
+      pckg.notes = pckg.name;
       this.basket.bookingItems.push(pckg); //package
 
       if (this.overweight > 0 && this.editedItem.status == 1) {
@@ -4410,9 +4393,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           prepaidBooking = this.editedItem.prepaidBooking;
       allItems.forEach(function (el) {
         el.price = el.price !== "" ? parseFloat(el.price) : 0;
+        console.log(el.notes);
+        el.notes = el.notes ? el.notes : el.name;
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
         el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
       });
+      console.log("allItems", allItems);
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
@@ -4420,14 +4406,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this6.jumps.splice(_this6.editedIndex, 1);
 
-        _this6.save();
+        _this6.save(); // if ( this.basket.billItems.length > 0 ) {
+        //     //this.formTitle = 'Check-in'
+        // } else {
+        //   this.$store.state.customers.push(this.editedItem)
+        // }
 
-        if (_this6.basket.billItems.length > 0) {
-          //this.formTitle = 'Check-in'
-          _this6.$store.dispatch('fetchCustomersWithAddons');
-        } else {
-          _this6.$store.state.customers.push(_this6.editedItem);
-        }
+
+        _this6.$store.dispatch('fetchCustomersWithAddons');
 
         _this6.close();
       })["catch"](function (err) {
@@ -28613,11 +28599,7 @@ var render = function() {
                                                 )
                                               ])
                                             : _vm._e(),
-                                          _vm._v(
-                                            "status: " +
-                                              _vm._s(_vm.editedItem.status) +
-                                              "\n                            \n                         \n                       \n                         "
-                                          ),
+                                          _vm._v(" "),
                                           _vm.editedItem.bookingNumber
                                             ? _c("small", [
                                                 _c("strong", [
@@ -29960,6 +29942,7 @@ var render = function() {
                                               _c(
                                                 "v-btn",
                                                 {
+                                                  staticClass: "hidden",
                                                   attrs: { text: "" },
                                                   on: { click: _vm.close }
                                                 },

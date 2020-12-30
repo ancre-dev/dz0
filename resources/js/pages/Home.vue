@@ -41,7 +41,7 @@
                         
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} <span v-if="editedItem.bookingNumber">
                                      {{ editedItem.code }} - {{ editedItem.fullName }}
-                                     </span>status: {{editedItem.status}}
+                                     </span>
                             
                          
                        
@@ -427,7 +427,7 @@
                           
                                 <v-btn color="green" type="Submit" :disabled="!validPayment">
                                 <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                                <v-btn text @click="close">
+                                <v-btn class="hidden" text @click="close">
                                       <v-icon left>mdi-basket-plus</v-icon> Group Payment
                                     </v-btn>
                               </v-card-actions>
@@ -583,7 +583,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                     instructor_id: null,
                     agent_id: null,
                     discount: 0,
-                    price: 0,
+                    price: this.price,
                     paymentMethod: 'CC',
                     transport: '',
                     tips: 0,
@@ -658,6 +658,8 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             this.$store.dispatch('fetchData')
             this.$store.dispatch('fetchAllMerch')
+
+
             
         },
         
@@ -694,54 +696,45 @@ import FilterMerch from '../components/FilterMerch.vue'
               return this.$store.state.agents;
             },
 
+//             owSurcharge() {
+
+//               //console.log(this.$store.state.merch)
+//               return this.$store.state.merch.filter((el) => { 
+// if (el.category !== 'merch')
+//   { console.log(el.name) 
+//     console.log(el.category) 
+//   }
+              
+//                 return el.name === 'Overweight Surcharge'
+//               })
+//             },
+
+
+            owSurcharge() {
+
+
+
+              return this.$store.state.merch.filter((el) => { 
+
+                 if (el.category !== 'merch')
+
+              
+                return el.category == 'ow'
+              })
+
+            },
 
             merch() {
 
               return this.$store.state.merch.filter((el) => { 
               
-                return el.category !== 'pckg' && el.name !== 'Overweight Surcharge'
+                return el.category !== 'pckg' && el.category !== 'ow'
               })
 
             },
 
-            // owSurcharge : {
 
-            //   get: function() {
-            //   return this.$store.state.merch.filter((el) => { 
-              
-            //     return el.name === 'Overweight Surcharge'
-            //   })
-            // },
-
-            //   set: function(price) {
-
-
-            //     var w = this.editedItem.weight
-
-
-
-            //           return this.$store.state.merch.map( function (o) {
-
-            //           if( o.name === 'Overweight Surcharge')
-
-            //             o.price = price
-            //           o.name = w > 230 ? "OW2" : "OW1"
-
-            //             return o
-            //           })
-
-
-
-            //   }
-
-            // },
-
-             owSurcharge() {
-              return this.$store.state.merch.filter((el) => { 
-              
-                return el.name === 'Overweight Surcharge'
-              })
-            },
+             
 
 
             pckgs() {
@@ -782,7 +775,8 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
-                pckg_price = this.splitPayBalance ? pckg_price - this.splitPayBalance.price : pckg_price
+
+                pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
 
                 return discount !== 0 ? pckg_price - discount : pckg_price
                   
@@ -834,20 +828,10 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             },
 
-            // purchasedItems() {
-            //   return this.merch.filter((el) => { 
-              
-            //     return this.basket.billItems.includes(el.id) 
-            //   })
-            // },
+            
 
             merch_total () {
 
-              // const noCredit = this.selectedMerch.filter((el) => { 
-              
-              //   return el.category !== 'split'
-
-              // })
 
               const noCredit = this.basket.billItems.filter((el) => { 
               
@@ -857,6 +841,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 return noCredit.length > 0 ? this.sum(noCredit,'price') : 0 
             },
+
 
             total () {
 
@@ -870,9 +855,6 @@ import FilterMerch from '../components/FilterMerch.vue'
         watch: {
 
 
-          // forLater (val) {
-          //   console.log(val)
-          // },
 
           dialog (val) {
             val || this.close()
@@ -1012,10 +994,9 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                    
 
-this.$store.dispatch('fetchData')
-//this.jumps.push(response.data[0])
+                          this.$store.dispatch('fetchData')
 
-this.checkIn(response.data[0])
+                          this.checkIn(response.data[0])
 
 
                         this.saved = true;
@@ -1098,12 +1079,13 @@ this.checkIn(response.data[0])
                 return val >=20 && val <= (parseFloat(this.editedItem.price) - 20)
             },
 
-            pay() {
+            pay () {
 
 
                 var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
 
                 pckg.price = this.price //package Price after discounts
+                pckg.notes = pckg.name
                 this.basket.bookingItems.push(pckg) //package
 
 
@@ -1112,6 +1094,8 @@ this.checkIn(response.data[0])
 
                     this.owSurcharge[0].price = this.overweight
                     this.owSurcharge[0].name = this.overweight > 35 ? "OW2" : "OW1"
+
+
                     this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
 
                   }
@@ -1125,11 +1109,16 @@ this.checkIn(response.data[0])
                   allItems.forEach(function (el) {
 
                       el.price = el.price !== "" ? parseFloat(el.price) : 0
+                      console.log(el.notes)
+                      el.notes = el.notes ? el.notes : el.name
                       el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
                       el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
 
 
                   })
+
+
+console.log("allItems", allItems)
 
 
                     axios.put('/api/customers/shop/' + this.basket.customer_id, 
@@ -1142,17 +1131,17 @@ this.checkIn(response.data[0])
 
                             this.save()
                               
-                            if ( this.basket.billItems.length > 0 ) {
+                            // if ( this.basket.billItems.length > 0 ) {
 
-                                //this.formTitle = 'Check-in'
-                              this.$store.dispatch('fetchCustomersWithAddons')
+                            //     //this.formTitle = 'Check-in'
+                              
                             
-                            } else {
+                            // } else {
 
-                              this.$store.state.customers.push(this.editedItem)
+                            //   this.$store.state.customers.push(this.editedItem)
                               
-                            }
-                              
+                            // }
+                              this.$store.dispatch('fetchCustomersWithAddons')
                               this.close() 
                               
                           })
