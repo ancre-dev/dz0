@@ -1118,8 +1118,6 @@ import FilterMerch from '../components/FilterMerch.vue'
                   })
 
 
-console.log("allItems", allItems)
-
 
                     axios.put('/api/customers/shop/' + this.basket.customer_id, 
                       { billItems : allItems })
@@ -1131,16 +1129,7 @@ console.log("allItems", allItems)
 
                             this.save()
                               
-                            // if ( this.basket.billItems.length > 0 ) {
-
-                            //     //this.formTitle = 'Check-in'
-                              
-                            
-                            // } else {
-
-                            //   this.$store.state.customers.push(this.editedItem)
-                              
-                            // }
+                           
                               this.$store.dispatch('fetchCustomersWithAddons')
                               this.close() 
                               

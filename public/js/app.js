@@ -4398,7 +4398,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
         el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
       });
-      console.log("allItems", allItems);
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
@@ -4406,12 +4405,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this6.jumps.splice(_this6.editedIndex, 1);
 
-        _this6.save(); // if ( this.basket.billItems.length > 0 ) {
-        //     //this.formTitle = 'Check-in'
-        // } else {
-        //   this.$store.state.customers.push(this.editedItem)
-        // }
-
+        _this6.save();
 
         _this6.$store.dispatch('fetchCustomersWithAddons');
 
@@ -5103,7 +5097,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       val || this.close();
     }
   },
-  methods: {
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])(['getFlightsbyDate'])), {}, {
     dropJump: function dropJump(flight) {
       if (flight.status != 1) {
         this.snackbartext = 'Select a working Load';
@@ -5215,7 +5209,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (this.editedIndex > -1) {
         axios.put('/api/flights/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this6.$store.dispatch('getFlightsbyDate  ', 'today').then(function () {
+          _this6.$store.dispatch('getFlightsbyDate', 'today').then(function () {
             _this6.close();
           });
         })["catch"](function (err) {
@@ -5346,7 +5340,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.viewJumpersList = false;
       this.selectedJumps = null;
     }
-  }
+  })
 });
 
 /***/ }),

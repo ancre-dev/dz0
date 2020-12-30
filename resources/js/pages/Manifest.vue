@@ -443,7 +443,7 @@ h4 { text-align: right; }
 
 </style>
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapActions } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'
 import DayPicker from '../components/DayPicker.vue'
 
@@ -586,6 +586,8 @@ import DayPicker from '../components/DayPicker.vue'
 
 
         methods: {
+
+            ...mapActions(['getFlightsbyDate']),
 
           dropJump(flight) {
 
@@ -774,10 +776,12 @@ import DayPicker from '../components/DayPicker.vue'
             if (this.editedIndex > -1) {
 
 
-                    axios.put('/api/flights/' + this.editedItem.id, this.editedItem)
+                     axios.put('/api/flights/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            this.$store.dispatch('getFlightsbyDate  ','today').then(() => {
+
+
+                          this.$store.dispatch('getFlightsbyDate','today').then(() => {
                               this.close()
                             });
                             
