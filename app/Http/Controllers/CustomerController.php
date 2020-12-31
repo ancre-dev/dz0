@@ -352,6 +352,7 @@ class CustomerController extends Controller
     }
 
 
+
     public function shop(Request $request, $id)
     {
 
@@ -392,6 +393,18 @@ class CustomerController extends Controller
 
 
 
+    public function payTogether(Request $request) {
+
+
+        $jumpers = collect($request->jumpers)->pluck('id');
+
+        return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
+
+
+    }
+
+
+
     public function withaddons()
     {
 
@@ -421,7 +434,7 @@ class CustomerController extends Controller
     GROUP BY jumps.id
      ORDER BY date(jumps.startTime) ASC)";
 
-    // return $q1;
+     //return $q1;
             $jumps = DB::select( DB::raw($q1));
 
             $jumps = collect($jumps)->unique('id');

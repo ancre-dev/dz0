@@ -4265,7 +4265,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
-    payTogether: function payTogether() {},
     cancelJump: function cancelJump(item) {
       var _this3 = this;
 
@@ -4383,6 +4382,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.group = 1;
       this.pay();
     },
+    payTogether: function payTogether() {
+      this.groupPayJumpers.forEach(function (el) {
+        el.status = 2;
+      });
+      axios.put('/api/customers/payTogether', {
+        jumpers: this.groupPayJumpers
+      }).then(function (response) {
+        // if ( this.editedItem.group == 0 ) {
+        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
+        //     this.jumps.splice(this.editedIndex, 1)
+        // }
+        // this.save()
+        // this.$store.dispatch('fetchCustomersWithAddons')
+        location.reload(); // this.close() 
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
     pay: function pay() {
       var _this6 = this;
 
@@ -4405,7 +4422,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           prepaidBooking = this.editedItem.prepaidBooking;
       allItems.forEach(function (el) {
         el.price = el.price !== "" ? parseFloat(el.price) : 0;
-        console.log(el.notes);
         el.notes = el.notes ? el.notes : el.name;
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
         el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
@@ -4421,7 +4437,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this6.save();
 
-        _this6.$store.dispatch('fetchCustomersWithAddons');
+        _this6.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
+
+
+        _this6.$store.dispatch('fetchData'); //}
+
 
         _this6.close();
       })["catch"](function (err) {
@@ -5028,7 +5048,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -5114,7 +5133,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])(['getFlightsbyDate'])), {}, {
     dropJump: function dropJump(flight) {
-      if (flight.status < 1 && flight.status > 3) {
+      if (flight.status != 1 && flight.status != 3) {
         this.snackbartext = 'Select a working Load';
         this.snackbar = true;
         return;
@@ -31029,13 +31048,6 @@ var render = function() {
                                                   _c(
                                                     "v-toolbar-title",
                                                     [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            flight.status
-                                                          ) +
-                                                          "\n                          "
-                                                      ),
                                                       flight.status == 4
                                                         ? _c(
                                                             "v-btn",

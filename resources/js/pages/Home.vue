@@ -886,9 +886,6 @@ import FilterMerch from '../components/FilterMerch.vue'
 
         methods: {
 
-          payTogether() {
-
-          },
 
             cancelJump(item) { 
 
@@ -1086,6 +1083,37 @@ import FilterMerch from '../components/FilterMerch.vue'
 
             },
 
+            payTogether () {
+
+
+              this.groupPayJumpers.forEach(function (el) {
+                el.status = 2
+              })
+
+                    axios.put('/api/customers/payTogether', 
+                      { jumpers : this.groupPayJumpers })
+                          .then( response => {
+
+                        // if ( this.editedItem.group == 0 ) {
+                        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
+                        //     this.jumps.splice(this.editedIndex, 1)
+                        // }
+                           // this.save()
+                              
+                           
+                             // this.$store.dispatch('fetchCustomersWithAddons')
+                             location.reload();
+
+                             // this.close() 
+                              
+                          })
+                          .catch( err => {
+                              console.log( err )
+                          })
+            },
+
+
+
             pay () {
 
 
@@ -1116,7 +1144,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                   allItems.forEach(function (el) {
 
                       el.price = el.price !== "" ? parseFloat(el.price) : 0
-                      console.log(el.notes)
+                      
                       el.notes = el.notes ? el.notes : el.name
                       el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
                       el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
@@ -1138,6 +1166,10 @@ import FilterMerch from '../components/FilterMerch.vue'
                               
                            
                               this.$store.dispatch('fetchCustomersWithAddons')
+
+                            // if ( this.editedItem.group == 1 ) {
+                              this.$store.dispatch('fetchData')
+                            //}
                               this.close() 
                               
                           })

@@ -48,7 +48,7 @@ class JumpController extends Controller
             $customers = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
                 ->whereDate('startTime', '=', date('Y-m-d'))
-                //->whereDate('startTime', '=', date('2020-11-14'))
+                //->whereDate('startTime', '=', date('2020-12-31'))
                 ->where('status', '=', 1)
                 //->
                 ->orderBy('startTime','ASC')
