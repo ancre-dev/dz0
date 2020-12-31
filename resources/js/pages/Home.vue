@@ -9,12 +9,14 @@
      
           flat
         >
-          <v-toolbar-title tag="h1">Today</v-toolbar-title>
-    
+          <!-- <v-toolbar-title tag="h1">Today</v-toolbar-title> -->
+    <v-btn :disabled="groupPayJumpers.length < 2" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>
           <v-spacer></v-spacer>
-    
+        
+
           <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
-          <Search @edit-checkedIn="checkIn"/>
+          <!-- <Search @edit-checkedIn="checkIn"/> -->
+
         </v-toolbar>
   </v-col>
 </v-row>
@@ -427,7 +429,7 @@
                           
                                 <v-btn color="green" type="Submit" :disabled="!validPayment">
                                 <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                                <v-btn class="hidden" text @click="close">
+                                <v-btn  text @click="groupPay()">
                                       <v-icon left>mdi-basket-plus</v-icon> Group Payment
                                     </v-btn>
                               </v-card-actions>
@@ -442,12 +444,20 @@
     <v-data-table
         :headers="headers"
         :items="jumps"
-        :items-per-page="20"
+        :items-per-page="30"
         disable-pagination
-        
+        item-key="id"
+
         :loading="loaded"
       >
-    
+    <template v-slot:item.group="{ item }">
+        <v-simple-checkbox
+          v-if="item.group == 1"
+          v-model="item.groupPayment"
+          
+        ></v-simple-checkbox>
+      </template>
+
         <template v-slot:item.actions="{ item }">
 
             <v-btn icon color="green" class="mx-2" @click="checkIn(item)">
@@ -541,7 +551,7 @@ import FilterMerch from '../components/FilterMerch.vue'
                 forLater : false,
 
                 headers: [
-                   // { text: '', value: 'data-table-expand' },
+                    { text: '', value: 'group', align: 'start', sortable: true },
                     { text: 'Date', align: 'start', sortable: false, value: 'startTime', dataType: "Date"},
                     { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
                     { text: 'Jumper', align: 'start', sortable: true, value: 'fullName', },
@@ -588,34 +598,27 @@ import FilterMerch from '../components/FilterMerch.vue'
                     transport: '',
                     tips: 0,
                     notes : '',
-                    code :''
+                    code :'',
+
+                    groupPayment: false
 
                   },
 
                   
-
                   basket : { 
                     customer_id : null,
                     billItems : [], //IDs
-                    
                     bookingItems : [] //IDs
                   },
+
                   validItems : false,
                   customItemsValues : [],
 
                   readyToPay : false,
                   validPayment : false,
-                    
                      addon: null,
-                    
-                    //selectedMerch :[],
-                    
-                    discount: 0,
-
-                    // paymentMethod: '',
+                    discount: 0,                    
                     transport: '',
-                    //tips: 0,
-                    
 
                     pdf: 'multi',
 
@@ -696,30 +699,24 @@ import FilterMerch from '../components/FilterMerch.vue'
               return this.$store.state.agents;
             },
 
-//             owSurcharge() {
-
-//               //console.log(this.$store.state.merch)
-//               return this.$store.state.merch.filter((el) => { 
-// if (el.category !== 'merch')
-//   { console.log(el.name) 
-//     console.log(el.category) 
-//   }
-              
-//                 return el.name === 'Overweight Surcharge'
-//               })
-//             },
 
 
             owSurcharge() {
 
 
-
               return this.$store.state.merch.filter((el) => { 
-
-                 if (el.category !== 'merch')
-
               
                 return el.category == 'ow'
+              })
+
+            },
+
+
+            groupPayJumpers() {
+
+              return this.$store.state.jumps.filter((el) => { 
+              
+                return el.groupPayment == true
               })
 
             },
@@ -855,7 +852,6 @@ import FilterMerch from '../components/FilterMerch.vue'
         watch: {
 
 
-
           dialog (val) {
             val || this.close()
             },
@@ -889,6 +885,10 @@ import FilterMerch from '../components/FilterMerch.vue'
         },
 
         methods: {
+
+          payTogether() {
+
+          },
 
             cancelJump(item) { 
 
@@ -1079,6 +1079,13 @@ import FilterMerch from '../components/FilterMerch.vue'
                 return val >=20 && val <= (parseFloat(this.editedItem.price) - 20)
             },
 
+            groupPay () {
+
+              this.editedItem.group = 1;
+              this.pay()
+
+            },
+
             pay () {
 
 
@@ -1123,10 +1130,10 @@ import FilterMerch from '../components/FilterMerch.vue'
                       { billItems : allItems })
                           .then( response => {
 
-
+                        if ( this.editedItem.group == 0 ) {
                             this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
                             this.jumps.splice(this.editedIndex, 1)
-
+                        }
                             this.save()
                               
                            

@@ -252,6 +252,7 @@
                         <v-app-bar :color="getColor(flight.status)" class="load-title" flat>
                           
                           <v-toolbar-title>
+                            {{flight.status}}
                             <v-btn small class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
                             LOAD {{flight.number}} 
                           </v-toolbar-title>
@@ -592,7 +593,7 @@ import DayPicker from '../components/DayPicker.vue'
           dropJump(flight) {
 
 
-            if (flight.status != 1) {
+            if ( flight.status < 1 && flight.status > 3 ) {
               this.snackbartext = 'Select a working Load'
               this.snackbar = true;
                           return

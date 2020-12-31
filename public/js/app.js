@@ -4012,6 +4012,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4026,8 +4036,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     return {
       dialog: false,
       forLater: false,
-      headers: [// { text: '', value: 'data-table-expand' },
-      {
+      headers: [{
+        text: '',
+        value: 'group',
+        align: 'start',
+        sortable: true
+      }, {
         text: 'Date',
         align: 'start',
         sortable: false,
@@ -4081,7 +4095,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         transport: '',
         tips: 0,
         notes: '',
-        code: ''
+        code: '',
+        groupPayment: false
       },
       basket: {
         customer_id: null,
@@ -4095,11 +4110,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       readyToPay: false,
       validPayment: false,
       addon: null,
-      //selectedMerch :[],
       discount: 0,
-      // paymentMethod: '',
       transport: '',
-      //tips: 0,
       pdf: 'multi',
       emailRules: [function (v) {
         return !!v || 'E-mail is required';
@@ -4151,19 +4163,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
       return this.$store.state.agents;
     },
-    //             owSurcharge() {
-    //               //console.log(this.$store.state.merch)
-    //               return this.$store.state.merch.filter((el) => { 
-    // if (el.category !== 'merch')
-    //   { console.log(el.name) 
-    //     console.log(el.category) 
-    //   }
-    //                 return el.name === 'Overweight Surcharge'
-    //               })
-    //             },
     owSurcharge: function owSurcharge() {
       return this.$store.state.merch.filter(function (el) {
-        if (el.category !== 'merch') return el.category == 'ow';
+        return el.category == 'ow';
+      });
+    },
+    groupPayJumpers: function groupPayJumpers() {
+      return this.$store.state.jumps.filter(function (el) {
+        return el.groupPayment == true;
       });
     },
     merch: function merch() {
@@ -4258,6 +4265,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    payTogether: function payTogether() {},
     cancelJump: function cancelJump(item) {
       var _this3 = this;
 
@@ -4371,6 +4379,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       //split Pay Validation
       return val >= 20 && val <= parseFloat(this.editedItem.price) - 20;
     },
+    groupPay: function groupPay() {
+      this.editedItem.group = 1;
+      this.pay();
+    },
     pay: function pay() {
       var _this6 = this;
 
@@ -4401,9 +4413,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        _this6.editedItem.status = _this6.editedItem.status == 1 ? 2 : _this6.editedItem.status; //checkin if not checked in yet
+        if (_this6.editedItem.group == 0) {
+          _this6.editedItem.status = _this6.editedItem.status == 1 ? 2 : _this6.editedItem.status; //checkin if not checked in yet
 
-        _this6.jumps.splice(_this6.editedIndex, 1);
+          _this6.jumps.splice(_this6.editedIndex, 1);
+        }
 
         _this6.save();
 
@@ -5014,6 +5028,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -5099,7 +5114,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])(['getFlightsbyDate'])), {}, {
     dropJump: function dropJump(flight) {
-      if (flight.status != 1) {
+      if (flight.status < 1 && flight.status > 3) {
         this.snackbartext = 'Select a working Load';
         this.snackbar = true;
         return;
@@ -27481,7 +27496,7 @@ var render = function() {
         attrs: {
           headers: _vm.headers,
           items: _vm.customers,
-          "items-per-page": 20
+          "items-per-page": 30
         },
         scopedSlots: _vm._u([
           {
@@ -28474,9 +28489,26 @@ var render = function() {
                 "v-toolbar",
                 { attrs: { flat: "" } },
                 [
-                  _c("v-toolbar-title", { attrs: { tag: "h1" } }, [
-                    _vm._v("Today")
-                  ]),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: {
+                        disabled: _vm.groupPayJumpers.length < 2,
+                        color: "green"
+                      },
+                      on: {
+                        click: function($event) {
+                          $event.stopPropagation()
+                          return _vm.payTogether()
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", [_vm._v("mdi-playlist-check")]),
+                      _vm._v(" Pay Together")
+                    ],
+                    1
+                  ),
                   _vm._v(" "),
                   _c("v-spacer"),
                   _vm._v(" "),
@@ -28493,9 +28525,7 @@ var render = function() {
                     },
                     [_c("v-icon", [_vm._v("mdi-plus")]), _vm._v(" Add Jump")],
                     1
-                  ),
-                  _vm._v(" "),
-                  _c("Search", { on: { "edit-checkedIn": _vm.checkIn } })
+                  )
                 ],
                 1
               )
@@ -29936,9 +29966,12 @@ var render = function() {
                                               _c(
                                                 "v-btn",
                                                 {
-                                                  staticClass: "hidden",
                                                   attrs: { text: "" },
-                                                  on: { click: _vm.close }
+                                                  on: {
+                                                    click: function($event) {
+                                                      return _vm.groupPay()
+                                                    }
+                                                  }
                                                 },
                                                 [
                                                   _c(
@@ -29978,11 +30011,31 @@ var render = function() {
                     attrs: {
                       headers: _vm.headers,
                       items: _vm.jumps,
-                      "items-per-page": 20,
+                      "items-per-page": 30,
                       "disable-pagination": "",
+                      "item-key": "id",
                       loading: _vm.loaded
                     },
                     scopedSlots: _vm._u([
+                      {
+                        key: "item.group",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            item.group == 1
+                              ? _c("v-simple-checkbox", {
+                                  model: {
+                                    value: item.groupPayment,
+                                    callback: function($$v) {
+                                      _vm.$set(item, "groupPayment", $$v)
+                                    },
+                                    expression: "item.groupPayment"
+                                  }
+                                })
+                              : _vm._e()
+                          ]
+                        }
+                      },
                       {
                         key: "item.actions",
                         fn: function(ref) {
@@ -30976,6 +31029,13 @@ var render = function() {
                                                   _c(
                                                     "v-toolbar-title",
                                                     [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            flight.status
+                                                          ) +
+                                                          "\n                          "
+                                                      ),
                                                       flight.status == 4
                                                         ? _c(
                                                             "v-btn",

@@ -9,7 +9,7 @@
     <v-data-table
         :headers="headers"
         :items="customers"
-        :items-per-page="20"
+        :items-per-page="30"
       >
      
         <template v-slot:item.actions="{ item }">
