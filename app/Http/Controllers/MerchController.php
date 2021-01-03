@@ -6,6 +6,8 @@ use App\Merch;
 use App\Client;
 use Illuminate\Http\Request;
 
+
+
 class MerchController extends Controller
 {
     /**
@@ -22,8 +24,13 @@ class MerchController extends Controller
 
 
             $merch = Merch::all();
+            //Merch::where('category', $by)->get()
+
+            // $merch = Merch::where('category','=','merch')
+            // ->orWhere('category','=','addons')->get();
 
             $bycat = $merch->groupBy(function($item){
+
                 return $item->category;
             });
 
@@ -32,10 +39,18 @@ class MerchController extends Controller
             $i = 0;
             foreach ($bycat as $c => $items) {
 
-                if ($i !== 0 ) { array_push($all, ['divider' => true]); }
-                     array_push($all, ['header' => $c]);
-                     $all = array_merge($all, $items->all());
-                    $i++;
+
+                if ($c == 'merch' || $c == 'addons' ) {
+
+                    if ($i !== 0 ) { 
+                        array_push($all, ['divider' => true]); 
+                    }
+                         array_push($all, ['header' => $c]);
+                }
+
+                $all = array_merge($all, $items->all());
+                $i++;
+
             }
 
             $merch = $all;

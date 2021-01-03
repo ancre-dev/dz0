@@ -2203,6 +2203,67 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Purchased.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Purchased.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['items']
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangePicker.vue?vue&type=script&lang=js&":
 /*!**********************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/RangePicker.vue?vue&type=script&lang=js& ***!
@@ -3481,6 +3542,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Search_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/Search.vue */ "./resources/js/components/Search.vue");
 /* harmony import */ var _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/WithAddons.vue */ "./resources/js/components/WithAddons.vue");
 /* harmony import */ var _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/FilterMerch.vue */ "./resources/js/components/FilterMerch.vue");
+/* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -4022,6 +4084,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -4030,7 +4102,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   components: {
     Search: _components_Search_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     WithAddons: _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
-    FilterMerch: _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    FilterMerch: _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    Purchased: _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   data: function data() {
     return {
@@ -4105,6 +4178,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         bookingItems: [] //IDs
 
       },
+      allItems: [],
       validItems: false,
       customItemsValues: [],
       readyToPay: false,
@@ -4216,10 +4290,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var w = parseFloat(this.editedItem.weight);
 
       if (w >= 210 && w <= 230) {
-        // this.owSurcharge[0].name = "OW1"
+        this.owSurcharge[0].name = "WC1";
         return this.$store.state.owc.wc1;
       } else if (w > 230) {
-        // this.owSurcharge[0].name = "OW2"
+        this.owSurcharge[0].name = "WC2";
         return (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
       } else {
         return 0;
@@ -4352,6 +4426,32 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.checkIn(item); //DISPLAY PURCHASED ITEMS
     },
     addToBasket: function addToBasket() {
+      var _this6 = this;
+
+      var pckg = this.pckgs.find(function (x) {
+        return x.name === _this6.selProdObject.name;
+      });
+      pckg.price = this.price; //package Price after discounts
+
+      pckg.notes = pckg.name;
+      this.basket.bookingItems.push(pckg); //package
+
+      if (this.overweight > 0 && this.editedItem.status == 1) {
+        this.owSurcharge[0].price = this.overweight;
+        this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
+        this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
+      }
+
+      var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems;
+      var selectedMethod = this.editedItem.paymentMethod,
+          prepaidBooking = this.editedItem.prepaidBooking;
+      allItems.forEach(function (el) {
+        el.price = el.price !== "" ? parseFloat(el.price) : 0;
+        el.notes = el.notes ? el.notes : el.name;
+        el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
+        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
+      });
+      this.allItems = allItems;
       this.readyToPay = true;
       this.step = 3;
     },
@@ -4401,49 +4501,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     pay: function pay() {
-      var _this6 = this;
+      var _this7 = this;
 
-      var pckg = this.pckgs.find(function (x) {
-        return x.name === _this6.selProdObject.name;
-      });
-      pckg.price = this.price; //package Price after discounts
-
-      pckg.notes = pckg.name;
-      this.basket.bookingItems.push(pckg); //package
-
-      if (this.overweight > 0 && this.editedItem.status == 1) {
-        this.owSurcharge[0].price = this.overweight;
-        this.owSurcharge[0].name = this.overweight > 35 ? "OW2" : "OW1";
-        this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
-      }
-
-      var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems;
-      var selectedMethod = this.editedItem.paymentMethod,
-          prepaidBooking = this.editedItem.prepaidBooking;
-      allItems.forEach(function (el) {
-        el.price = el.price !== "" ? parseFloat(el.price) : 0;
-        el.notes = el.notes ? el.notes : el.name;
-        el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
-        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
-      });
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
-        billItems: allItems
+        billItems: this.allItems
       }).then(function (response) {
-        if (_this6.editedItem.group == 0) {
-          _this6.editedItem.status = _this6.editedItem.status == 1 ? 2 : _this6.editedItem.status; //checkin if not checked in yet
+        if (_this7.editedItem.group == 0) {
+          _this7.editedItem.status = _this7.editedItem.status == 1 ? 2 : _this7.editedItem.status; //checkin if not checked in yet
 
-          _this6.jumps.splice(_this6.editedIndex, 1);
+          _this7.jumps.splice(_this7.editedIndex, 1);
         }
 
-        _this6.save();
+        _this7.save();
 
-        _this6.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
-
-
-        _this6.$store.dispatch('fetchData'); //}
+        _this7.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
 
 
-        _this6.close();
+        _this7.$store.dispatch('fetchData'); //}
+
+
+        _this7.close();
       })["catch"](function (err) {
         console.log(err);
       });
@@ -27013,6 +27090,118 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Purchased.vue?vue&type=template&id=41ea67b0&":
+/*!************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Purchased.vue?vue&type=template&id=41ea67b0& ***!
+  \************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    _vm._l(_vm.items, function(item) {
+      return _c(
+        "v-list",
+        { key: item.id },
+        [
+          item.category === "addons"
+            ? [
+                _c("v-list-item", [
+                  _vm._v(
+                    "\n\t                                         " +
+                      _vm._s(item.name) +
+                      " $" +
+                      _vm._s(item.price) +
+                      "\n\t                                       "
+                  )
+                ])
+              ]
+            : item.category === "merch"
+            ? [
+                _c(
+                  "v-list-item",
+                  [
+                    _vm._v(
+                      "\n\t                                           \n\t                                           " +
+                        _vm._s(item.name) +
+                        " | " +
+                        _vm._s(item.m_l) +
+                        " | " +
+                        _vm._s(item.colour) +
+                        " | " +
+                        _vm._s(item.size) +
+                        " $" +
+                        _vm._s(item.price) +
+                        "\n\t                                           "
+                    ),
+                    _c(
+                      "v-list-item-avatar",
+                      [
+                        _c(
+                          "v-avatar",
+                          {
+                            staticClass: "red--text",
+                            attrs: { small: "", tile: "" }
+                          },
+                          [_c("v-icon", [_vm._v("mdi-delete-forever")])],
+                          1
+                        )
+                      ],
+                      1
+                    )
+                  ],
+                  1
+                )
+              ]
+            : item.category === "tips"
+            ? [
+                _c("v-list-item", [
+                  _vm._v(
+                    "\n\t                                           \n\t                                           " +
+                      _vm._s(item.name) +
+                      " " +
+                      _vm._s(item.notes) +
+                      " $" +
+                      _vm._s(item.price) +
+                      "\n\t                                         "
+                  )
+                ])
+              ]
+            : item.category === "split"
+            ? [
+                _c("v-list-item", [
+                  _vm._v(
+                    "\n\t                                           \n\t                                           " +
+                      _vm._s(item.name) +
+                      " $" +
+                      _vm._s(item.price) +
+                      "\n\t                                         "
+                  )
+                ])
+              ]
+            : _vm._e()
+        ],
+        2
+      )
+    }),
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/RangePicker.vue?vue&type=template&id=0f130ce0&":
 /*!**************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/RangePicker.vue?vue&type=template&id=0f130ce0& ***!
@@ -29738,14 +29927,25 @@ var render = function() {
                                                 1
                                               ),
                                               _vm._v(" "),
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: { text: "" },
-                                                  on: { click: _vm.skipMerch }
-                                                },
-                                                [_vm._v("Skip")]
-                                              ),
+                                              _vm.editedItem.status == 1
+                                                ? _c(
+                                                    "v-btn",
+                                                    {
+                                                      attrs: { text: "" },
+                                                      on: {
+                                                        click: _vm.skipMerch
+                                                      }
+                                                    },
+                                                    [_vm._v("Skip")]
+                                                  )
+                                                : _c(
+                                                    "v-btn",
+                                                    {
+                                                      attrs: { text: "" },
+                                                      on: { click: _vm.close }
+                                                    },
+                                                    [_vm._v("Cancel")]
+                                                  ),
                                               _vm._v(" "),
                                               _c("v-spacer"),
                                               _vm._v(
@@ -29800,6 +30000,9 @@ var render = function() {
                                         { attrs: { step: "3" } },
                                         [
                                           _c("v-checkbox", {
+                                            class: {
+                                              hidden: _vm.editedItem.status == 2
+                                            },
                                             attrs: { label: "Prepaid Booking" },
                                             model: {
                                               value:
@@ -29818,6 +30021,9 @@ var render = function() {
                                           _vm._v(" "),
                                           _c("v-text-field", {
                                             ref: "price",
+                                            class: {
+                                              hidden: _vm.editedItem.status == 2
+                                            },
                                             attrs: {
                                               readonly: "",
                                               type: "number",
@@ -29833,28 +30039,37 @@ var render = function() {
                                               expression: "price"
                                             }
                                           }),
-                                          _vm._v(" "),
-                                          _c("v-text-field", {
-                                            class: {
-                                              hidden: _vm.overweight == 0
-                                            },
-                                            attrs: {
-                                              type: "number",
-                                              readonly: "",
-                                              label: _vm.owSurcharge.name
-                                            },
-                                            model: {
-                                              value: _vm.overweight,
-                                              callback: function($$v) {
-                                                _vm.overweight = $$v
-                                              },
-                                              expression: "overweight"
-                                            }
-                                          }),
+                                          _vm._v(
+                                            "\n                                    " +
+                                              _vm._s(_vm.owSurcharge.name) +
+                                              "\n                                        "
+                                          ),
+                                          _vm.editedItem.status == 1
+                                            ? _c("v-text-field", {
+                                                class: {
+                                                  hidden: _vm.overweight == 0
+                                                },
+                                                attrs: {
+                                                  type: "number",
+                                                  readonly: "",
+                                                  label: _vm.owSurcharge[0].name
+                                                },
+                                                model: {
+                                                  value: _vm.overweight,
+                                                  callback: function($$v) {
+                                                    _vm.overweight = $$v
+                                                  },
+                                                  expression: "overweight"
+                                                }
+                                              })
+                                            : _vm._e(),
                                           _vm._v(" "),
                                           _c("v-text-field", {
                                             ref: "discount",
                                             staticClass: "discount",
+                                            class: {
+                                              hidden: _vm.editedItem.status == 2
+                                            },
                                             attrs: {
                                               disabled:
                                                 _vm.editedItem.prepaidBooking,
@@ -29875,6 +30090,10 @@ var render = function() {
                                             }
                                           }),
                                           _vm._v(" "),
+                                          _c("Purchased", {
+                                            attrs: { items: _vm.allItems }
+                                          }),
+                                          _vm._v(" "),
                                           _c("v-text-field", {
                                             attrs: {
                                               type: "number",
@@ -29889,12 +30108,22 @@ var render = function() {
                                               expression: "merch_total"
                                             }
                                           }),
-                                          _vm._v(
-                                            "\n                                        Balance: "
+                                          _vm._v(" "),
+                                          _c(
+                                            "span",
+                                            {
+                                              class: {
+                                                hidden:
+                                                  _vm.editedItem.status == 2
+                                              }
+                                            },
+                                            [
+                                              _vm._v("Balance: "),
+                                              _c("strong", [
+                                                _vm._v(_vm._s(_vm.total))
+                                              ])
+                                            ]
                                           ),
-                                          _c("strong", [
-                                            _vm._v(_vm._s(_vm.total))
-                                          ]),
                                           _vm._v(" "),
                                           _c(
                                             "v-radio-group",
@@ -29982,28 +30211,36 @@ var render = function() {
                                                 1
                                               ),
                                               _vm._v(" "),
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: { text: "" },
-                                                  on: {
-                                                    click: function($event) {
-                                                      return _vm.groupPay()
-                                                    }
-                                                  }
-                                                },
-                                                [
-                                                  _c(
-                                                    "v-icon",
-                                                    { attrs: { left: "" } },
-                                                    [_vm._v("mdi-basket-plus")]
-                                                  ),
-                                                  _vm._v(
-                                                    " Group Payment\n                                    "
+                                              _vm.editedItem.status == 1
+                                                ? _c(
+                                                    "v-btn",
+                                                    {
+                                                      attrs: { text: "" },
+                                                      on: {
+                                                        click: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.groupPay()
+                                                        }
+                                                      }
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "v-icon",
+                                                        { attrs: { left: "" } },
+                                                        [
+                                                          _vm._v(
+                                                            "mdi-basket-plus"
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(
+                                                        " Group Payment\n                                    "
+                                                      )
+                                                    ],
+                                                    1
                                                   )
-                                                ],
-                                                1
-                                              )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -30060,24 +30297,26 @@ var render = function() {
                         fn: function(ref) {
                           var item = ref.item
                           return [
-                            _c(
-                              "v-btn",
-                              {
-                                staticClass: "mx-2",
-                                attrs: { icon: "", color: "green" },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.checkIn(item)
-                                  }
-                                }
-                              },
-                              [
-                                _c("v-icon", { attrs: { left: "" } }, [
-                                  _vm._v("mdi-book-check")
-                                ])
-                              ],
-                              1
-                            ),
+                            item.group == 0
+                              ? _c(
+                                  "v-btn",
+                                  {
+                                    staticClass: "mx-2",
+                                    attrs: { icon: "", color: "green" },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.checkIn(item)
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c("v-icon", { attrs: { left: "" } }, [
+                                      _vm._v("mdi-book-check")
+                                    ])
+                                  ],
+                                  1
+                                )
+                              : _vm._e(),
                             _vm._v(" "),
                             _c(
                               "v-btn",
@@ -31365,97 +31604,46 @@ var render = function() {
                                                                 }
                                                               },
                                                               [
-                                                                _c(
-                                                                  "span",
-                                                                  [
-                                                                    _c(
-                                                                      "strong",
-                                                                      [
-                                                                        _vm._v(
-                                                                          _vm._s(
-                                                                            assigned_jump.code
-                                                                          )
-                                                                        )
-                                                                      ]
-                                                                    ),
+                                                                _c("span", [
+                                                                  _c("strong", [
                                                                     _vm._v(
-                                                                      "\n                                " +
-                                                                        _vm._s(
-                                                                          assigned_jump.fullName
-                                                                        ) +
-                                                                        " "
-                                                                    ),
-                                                                    _c(
-                                                                      "small",
-                                                                      [
-                                                                        _vm._v(
-                                                                          _vm._s(
-                                                                            assigned_jump.customerW
-                                                                          )
-                                                                        )
-                                                                      ]
-                                                                    ),
-                                                                    _vm._v(" "),
-                                                                    _c("br"),
-                                                                    _vm._v(" "),
-                                                                    flight.status ==
-                                                                    4
-                                                                      ? _c(
-                                                                          "v-btn",
-                                                                          {
-                                                                            staticClass:
-                                                                              "ma-2",
-                                                                            attrs: {
-                                                                              icon:
-                                                                                "",
-                                                                              small:
-                                                                                "",
-                                                                              to:
-                                                                                /cart/ +
-                                                                                assigned_jump.customer_id,
-                                                                              link:
-                                                                                ""
-                                                                            }
-                                                                          },
-                                                                          [
-                                                                            _c(
-                                                                              "v-icon",
-                                                                              {
-                                                                                attrs: {
-                                                                                  left:
-                                                                                    ""
-                                                                                }
-                                                                              },
-                                                                              [
-                                                                                _vm._v(
-                                                                                  "mdi-basket-plus"
-                                                                                )
-                                                                              ]
-                                                                            )
-                                                                          ],
-                                                                          1
-                                                                        )
-                                                                      : _vm._e(),
-                                                                    _vm._v(
-                                                                      "\n                                  " +
-                                                                        _vm._s(
-                                                                          assigned_jump.instructorName
-                                                                        ) +
-                                                                        " "
-                                                                    ),
-                                                                    _c(
-                                                                      "small",
-                                                                      [
-                                                                        _vm._v(
-                                                                          _vm._s(
-                                                                            assigned_jump.instructorW
-                                                                          )
-                                                                        )
-                                                                      ]
+                                                                      _vm._s(
+                                                                        assigned_jump.code
+                                                                      )
                                                                     )
-                                                                  ],
-                                                                  1
-                                                                )
+                                                                  ]),
+                                                                  _vm._v(
+                                                                    "\n                                " +
+                                                                      _vm._s(
+                                                                        assigned_jump.fullName
+                                                                      ) +
+                                                                      " "
+                                                                  ),
+                                                                  _c("small", [
+                                                                    _vm._v(
+                                                                      _vm._s(
+                                                                        assigned_jump.customerW
+                                                                      )
+                                                                    )
+                                                                  ]),
+                                                                  _vm._v(" "),
+                                                                  _c("br"),
+                                                                  _vm._v(" "),
+                                                                  _vm._v(
+                                                                    "\n                                  " +
+                                                                      _vm._s(
+                                                                        assigned_jump.instructorName
+                                                                      ) +
+                                                                      " "
+                                                                  ),
+                                                                  _c("small", [
+                                                                    _vm._v(
+                                                                      _vm._s(
+                                                                        assigned_jump.instructorW
+                                                                      )
+                                                                    )
+                                                                  ])
+                                                                ])
                                                               ]
                                                             )
                                                           }
@@ -94251,6 +94439,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotFound_vue_vue_type_template_id_2ce50e5a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotFound_vue_vue_type_template_id_2ce50e5a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/Purchased.vue":
+/*!***********************************************!*\
+  !*** ./resources/js/components/Purchased.vue ***!
+  \***********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Purchased_vue_vue_type_template_id_41ea67b0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Purchased.vue?vue&type=template&id=41ea67b0& */ "./resources/js/components/Purchased.vue?vue&type=template&id=41ea67b0&");
+/* harmony import */ var _Purchased_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Purchased.vue?vue&type=script&lang=js& */ "./resources/js/components/Purchased.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Purchased_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Purchased_vue_vue_type_template_id_41ea67b0___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Purchased_vue_vue_type_template_id_41ea67b0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/Purchased.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/Purchased.vue?vue&type=script&lang=js&":
+/*!************************************************************************!*\
+  !*** ./resources/js/components/Purchased.vue?vue&type=script&lang=js& ***!
+  \************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Purchased_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Purchased.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Purchased.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Purchased_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/Purchased.vue?vue&type=template&id=41ea67b0&":
+/*!******************************************************************************!*\
+  !*** ./resources/js/components/Purchased.vue?vue&type=template&id=41ea67b0& ***!
+  \******************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Purchased_vue_vue_type_template_id_41ea67b0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Purchased.vue?vue&type=template&id=41ea67b0& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Purchased.vue?vue&type=template&id=41ea67b0&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Purchased_vue_vue_type_template_id_41ea67b0___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Purchased_vue_vue_type_template_id_41ea67b0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

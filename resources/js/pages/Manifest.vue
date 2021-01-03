@@ -295,7 +295,7 @@
                               >
                                 <span>  <strong>{{assigned_jump.code}}</strong>
                                   {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
-                                  <v-btn v-if="flight.status == 4" icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-basket-plus</v-icon></v-btn>
+                                  <!-- <v-btn v-if="flight.status == 4" icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-basket-plus</v-icon></v-btn> -->
                                     {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
                                 
                                 </span>

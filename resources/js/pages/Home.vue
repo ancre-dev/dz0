@@ -363,7 +363,8 @@
 
 <v-btn color="blue darken-1" :disabled="!validItems" type="Submit"><v-icon left>mdi-basket-plus</v-icon> Add</v-btn>
 
-                                  <v-btn text @click="skipMerch">Skip</v-btn>
+                                  <v-btn v-if="editedItem.status == 1" text @click="skipMerch">Skip</v-btn>
+                                  <v-btn v-else text @click="close">Cancel</v-btn>
                                   <v-spacer></v-spacer>
                               Total: <strong>{{merch_total}}</strong>
                               </v-card-actions>
@@ -385,28 +386,36 @@
                           
                                   <v-stepper-content step="3">
                           
-                                    <v-checkbox v-model="editedItem.prepaidBooking" label="Prepaid Booking" />
+                                    <v-checkbox
+                                    :class="{ hidden : editedItem.status == 2 }"
+                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking" />
                           
                           
-                                    <v-text-field ref="price" readonly type="number" v-model="price"
+                                    <v-text-field
+                                    :class="{ hidden : editedItem.status == 2 }"
+                                     ref="price" readonly type="number" v-model="price"
                                                      :label="editedItem.productName || 'Package Price'"
                                         ></v-text-field>
-                                    
-                                        <v-text-field :class="{ hidden : overweight == 0 }" type="number" readonly
+                                    {{owSurcharge.name}}
+                                        <v-text-field v-if="editedItem.status == 1"
+                                         :class="{ hidden : overweight == 0  }" type="number" readonly
                                         v-model="overweight"
-                                        :label="owSurcharge.name"
+                                        :label="owSurcharge[0].name"
                                         ></v-text-field>
                           
-                                        <v-text-field  :disabled="editedItem.prepaidBooking" class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
+                                        <v-text-field
+                                        :class="{ hidden : editedItem.status == 2 }"
+                                          :disabled="editedItem.prepaidBooking" class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
                                                      label="Discount"
                                         ></v-text-field>
                                     
+                                   <Purchased :items="allItems" />
                                        
                                         <v-text-field type="number" readonly
                                         v-model="merch_total"
                                         label="Merch & Addons"
                                         ></v-text-field>
-                                        Balance: <strong>{{total}}</strong>
+                                        <span :class="{ hidden : editedItem.status == 2 }">Balance: <strong>{{total}}</strong></span>
                           
 
                                   <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
@@ -429,7 +438,7 @@
                           
                                 <v-btn color="green" type="Submit" :disabled="!validPayment">
                                 <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                                <v-btn  text @click="groupPay()">
+                                <v-btn v-if="editedItem.status == 1" text @click="groupPay()">
                                       <v-icon left>mdi-basket-plus</v-icon> Group Payment
                                     </v-btn>
                               </v-card-actions>
@@ -460,7 +469,7 @@
 
         <template v-slot:item.actions="{ item }">
 
-            <v-btn icon color="green" class="mx-2" @click="checkIn(item)">
+            <v-btn v-if="item.group == 0" icon color="green" class="mx-2" @click="checkIn(item)">
               <v-icon left>mdi-book-check</v-icon>
             </v-btn>
             <v-btn icon small class="ma-2" @click="cancelJump(item)">
@@ -538,16 +547,18 @@ import { mapState } from 'vuex'
 import Search from '../components/Search.vue'
 import WithAddons from '../components/WithAddons.vue'
 import FilterMerch from '../components/FilterMerch.vue'
+import Purchased from '../components/Purchased.vue'
 
   export default {
     components: { 
          Search,
          WithAddons,
-         FilterMerch
+         FilterMerch,
+         Purchased
      },
         data() {
             return {
-                dialog: false,
+                dialog : false,
                 forLater : false,
 
                 headers: [
@@ -610,6 +621,8 @@ import FilterMerch from '../components/FilterMerch.vue'
                     billItems : [], //IDs
                     bookingItems : [] //IDs
                   },
+
+                  allItems : [],
 
                   validItems : false,
                   customItemsValues : [],
@@ -792,12 +805,12 @@ import FilterMerch from '../components/FilterMerch.vue'
 
                 if (  w >= 210 && w <= 230 ) {
 
-                  // this.owSurcharge[0].name = "OW1"
+                   this.owSurcharge[0].name = "WC1"
                   return this.$store.state.owc.wc1;
 
                 } else if ( w > 230 ) {
 
-                  // this.owSurcharge[0].name = "OW2"
+                   this.owSurcharge[0].name = "WC2"
                   return ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
                 }
                  else {
@@ -1034,7 +1047,49 @@ import FilterMerch from '../components/FilterMerch.vue'
             },
 
 
-            addToBasket() {                 
+            addToBasket() {  
+
+
+
+                var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
+
+                pckg.price = this.price //package Price after discounts
+                pckg.notes = pckg.name
+                this.basket.bookingItems.push(pckg) //package
+
+
+                  if ( this.overweight > 0 && this.editedItem.status == 1)  {
+
+
+                    this.owSurcharge[0].price = this.overweight
+                    this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1"
+
+
+                    this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
+
+                  }
+
+          
+                  var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
+
+                  var selectedMethod = this.editedItem.paymentMethod,
+                  prepaidBooking = this.editedItem.prepaidBooking
+
+                  allItems.forEach(function (el) {
+
+                      el.price = el.price !== "" ? parseFloat(el.price) : 0
+                      
+                      el.notes = el.notes ? el.notes : el.name
+                      el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
+                      el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
+
+
+                  })
+
+            this.allItems = allItems
+
+
+
                             this.readyToPay = true
                             this.step = 3
             },
@@ -1114,48 +1169,14 @@ import FilterMerch from '../components/FilterMerch.vue'
 
 
 
+
+
             pay () {
-
-
-                var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
-
-                pckg.price = this.price //package Price after discounts
-                pckg.notes = pckg.name
-                this.basket.bookingItems.push(pckg) //package
-
-
-                  if ( this.overweight > 0 && this.editedItem.status == 1)  {
-
-
-                    this.owSurcharge[0].price = this.overweight
-                    this.owSurcharge[0].name = this.overweight > 35 ? "OW2" : "OW1"
-
-
-                    this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
-
-                  }
-
-          
-                  var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
-
-                  var selectedMethod = this.editedItem.paymentMethod,
-                  prepaidBooking = this.editedItem.prepaidBooking
-
-                  allItems.forEach(function (el) {
-
-                      el.price = el.price !== "" ? parseFloat(el.price) : 0
-                      
-                      el.notes = el.notes ? el.notes : el.name
-                      el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
-                      el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
-
-
-                  })
 
 
 
                     axios.put('/api/customers/shop/' + this.basket.customer_id, 
-                      { billItems : allItems })
+                      { billItems : this.allItems })
                           .then( response => {
 
                         if ( this.editedItem.group == 0 ) {
