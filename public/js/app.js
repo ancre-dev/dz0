@@ -2260,6 +2260,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items']
 });
@@ -27123,12 +27124,17 @@ var render = function() {
           _c(
             "v-list-item",
             [
+              _vm._v(
+                "\n\t                                 \t" +
+                  _vm._s(item) +
+                  "\n\t                                 \t"
+              ),
               item.category === "addons"
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n\t                                 \t        " +
-                          _vm._s(item.name) +
+                          _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
                           " \n\t                                 \t      "
@@ -27140,7 +27146,7 @@ var render = function() {
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.name) +
+                          _vm._s(item.notes) +
                           " | " +
                           _vm._s(item.m_l) +
                           " | " +
@@ -27158,7 +27164,7 @@ var render = function() {
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.name) +
+                          _vm._s(item.notes) +
                           " " +
                           _vm._s(item.notes) +
                           " $" +
@@ -27172,7 +27178,7 @@ var render = function() {
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.name) +
+                          _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
                           "\n\t                                 \t        "
