@@ -130,7 +130,8 @@ class CustomerController extends Controller
                         foreach ($bookings as $b) {
 
 
-                            if( array_key_exists('participants', $b ) )  { 
+                            if( array_key_exists('participants', $b) ) { 
+            
 
                                 $bookeo_customers[] = $this->getparticipants($newc, $b, $uuid, $products);
 
@@ -161,45 +162,26 @@ class CustomerController extends Controller
 
                 $participants = [];
 
+                $bookeo_par = $booking['participants']['details'];
 
 
-                if( array_key_exists('details',$booking['participants']) ) {
+                
 
-                    $bookeo_par = $booking['participants']['details'];
-
-
-                    foreach ($bookeo_par as $participant) {
+                foreach ($bookeo_par as $participant) {
 
 
-                        if ( array_key_exists('personDetails', $participant) ){
+                    if ( array_key_exists('personDetails', $participant) ){
 
-                            $newc = $this->getdetails($newc, $participant['personDetails']);
+                        $newc = $this->getdetails($newc, $participant['personDetails']);
 
-                        } else {
-                            $newc['fullName'] = $participant['personId'] . " " . $participant['categoryIndex'];
-                        }
-
-                    
-                    
-                        $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
+                    } else {
+                        $newc['fullName'] = $participant['personId'] . " ".$participant['categoryIndex'];
                     }
 
-
-                } else {
-
-                    $newc['fullName'] = $booking['title'];
-                    $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
-
-                }
-
-
-
-
                     
-
-                
-
-                
+                    
+                    $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
+                }
 
                 return $participants;
     }
@@ -352,7 +334,6 @@ class CustomerController extends Controller
     }
 
 
-
     public function shop(Request $request, $id)
     {
 
@@ -393,18 +374,6 @@ class CustomerController extends Controller
 
 
 
-    public function payTogether(Request $request) {
-
-
-        $jumpers = collect($request->jumpers)->pluck('id');
-
-        return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
-
-
-    }
-
-
-
     public function withaddons()
     {
 
@@ -415,9 +384,13 @@ class CustomerController extends Controller
     $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
 
 
+    $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.merch_id, '"." ,  name : "."', merches.name, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , cat : "."', merches.category, '"." }'))";
+//return $billItems;
 
 
-     $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
+
+
+     $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, ". $billItems ." as billItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status > 1
     left JOIN bills ON bills.customer_id = customers.id
@@ -426,7 +399,7 @@ class CustomerController extends Controller
     GROUP BY bills.customer_id, jumps.id
     ORDER BY DATE(jumps.startTime) ASC)
     UNION
-    (SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
+    (SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
@@ -434,10 +407,35 @@ class CustomerController extends Controller
     GROUP BY jumps.id
      ORDER BY date(jumps.startTime) ASC)";
 
+
      //return $q1;
             $jumps = DB::select( DB::raw($q1));
-
             $jumps = collect($jumps)->unique('id');
+
+            $jumps->map(function ($c) {
+
+                $b = $c->billItems;
+
+
+
+                
+                $b = str_replace('{ ', '{ "', $b);
+                $b = str_replace(' : ', '" : "', $b);
+                $b = str_replace(', ', '", "', $b);
+                $b = str_replace(' }', '"}', $b);
+
+                $b ="[". $b . "]";
+                var_dump($b);   
+$b = json_decode($b);
+                
+
+
+                 $c->billItems = $b;
+
+            }); 
+
+
+
 
             return $jumps->values()->all();
             

@@ -28,7 +28,10 @@
               <v-icon left>mdi-basket-plus</v-icon>
             </v-btn>
             <StatusChip v-if="item.status != 2" :status="item.status" />
+        </template>
 
+        <template v-slot:item.billItems="{ item }">
+          <Purchased :items="item.billItems" />
         </template>
 
        
@@ -42,17 +45,19 @@
 <script>
 import { mapState } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'
+import Purchased from '../components/Purchased.vue'
 
 export default {
   components : {
-    StatusChip
+    StatusChip,
+    Purchased
   },
 
    data: () => ({
     headers : [
       { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
       { text: 'Jumper', align: 'start', sortable: true, value: 'fullName', },
-      { text: 'Addons', align: 'start', sortable: true, value: 'names', },
+      { text: 'Addons', align: 'start', sortable: true, value: 'billItems', },
       { text: '', value: 'actions', sortable: false },
     ]
    }),

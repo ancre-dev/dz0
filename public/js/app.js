@@ -2258,6 +2258,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items']
 });
@@ -2620,6 +2622,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/StatusChip.vue */ "./resources/js/components/StatusChip.vue");
+/* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -2667,11 +2670,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    Purchased: _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
     return {
@@ -2689,7 +2697,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: 'Addons',
         align: 'start',
         sortable: true,
-        value: 'names'
+        value: 'billItems'
       }, {
         text: '',
         value: 'actions',
@@ -27112,84 +27120,88 @@ var render = function() {
         "v-list",
         { key: item.id },
         [
-          item.category === "addons"
-            ? [
-                _c("v-list-item", [
-                  _vm._v(
-                    "\n\t                                         " +
-                      _vm._s(item.name) +
-                      " $" +
-                      _vm._s(item.price) +
-                      "\n\t                                       "
+          _c(
+            "v-list-item",
+            [
+              item.category === "addons"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t        " +
+                          _vm._s(item.name) +
+                          " $" +
+                          _vm._s(item.price) +
+                          " \n\t                                 \t      "
+                      )
+                    ])
+                  ]
+                : item.category === "merch"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t          \n\t                                 \t          " +
+                          _vm._s(item.name) +
+                          " | " +
+                          _vm._s(item.m_l) +
+                          " | " +
+                          _vm._s(item.colour) +
+                          " | " +
+                          _vm._s(item.size) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n\t                                 \t          \n\t                                 \t        "
+                      )
+                    ])
+                  ]
+                : item.category === "tips"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t          \n\t                                 \t          " +
+                          _vm._s(item.name) +
+                          " " +
+                          _vm._s(item.notes) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n\t                                 \t        "
+                      )
+                    ])
+                  ]
+                : item.category === "split"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t          \n\t                                 \t          " +
+                          _vm._s(item.name) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n\t                                 \t        "
+                      )
+                    ])
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _c(
+                "v-list-item-content-avatar",
+                [
+                  _c(
+                    "v-avatar",
+                    { attrs: { tile: "" } },
+                    [
+                      _c("v-icon", { staticClass: "red--text" }, [
+                        _vm._v("mdi-delete-forever")
+                      ])
+                    ],
+                    1
                   )
-                ])
-              ]
-            : item.category === "merch"
-            ? [
-                _c(
-                  "v-list-item",
-                  [
-                    _vm._v(
-                      "\n\t                                           \n\t                                           " +
-                        _vm._s(item.name) +
-                        " | " +
-                        _vm._s(item.m_l) +
-                        " | " +
-                        _vm._s(item.colour) +
-                        " | " +
-                        _vm._s(item.size) +
-                        " $" +
-                        _vm._s(item.price) +
-                        "\n\t                                           "
-                    ),
-                    _c(
-                      "v-list-item-avatar",
-                      [
-                        _c(
-                          "v-avatar",
-                          {
-                            staticClass: "red--text",
-                            attrs: { small: "", tile: "" }
-                          },
-                          [_c("v-icon", [_vm._v("mdi-delete-forever")])],
-                          1
-                        )
-                      ],
-                      1
-                    )
-                  ],
-                  1
-                )
-              ]
-            : item.category === "tips"
-            ? [
-                _c("v-list-item", [
-                  _vm._v(
-                    "\n\t                                           \n\t                                           " +
-                      _vm._s(item.name) +
-                      " " +
-                      _vm._s(item.notes) +
-                      " $" +
-                      _vm._s(item.price) +
-                      "\n\t                                         "
-                  )
-                ])
-              ]
-            : item.category === "split"
-            ? [
-                _c("v-list-item", [
-                  _vm._v(
-                    "\n\t                                           \n\t                                           " +
-                      _vm._s(item.name) +
-                      " $" +
-                      _vm._s(item.price) +
-                      "\n\t                                         "
-                  )
-                ])
-              ]
-            : _vm._e()
+                ],
+                1
+              )
+            ],
+            2
+          )
         ],
-        2
+        1
       )
     }),
     1
@@ -27773,6 +27785,13 @@ var render = function() {
                   ? _c("StatusChip", { attrs: { status: item.status } })
                   : _vm._e()
               ]
+            }
+          },
+          {
+            key: "item.billItems",
+            fn: function(ref) {
+              var item = ref.item
+              return [_c("Purchased", { attrs: { items: item.billItems } })]
             }
           }
         ])
