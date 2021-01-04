@@ -358,8 +358,7 @@ class CustomerController extends Controller
         if( $customer->merch()->attach($charges)) {
 
 
-            // $customer->merch()->updateExistingPivot($request->billItems, 
-            //     ['paymentMethod' => $request->paymentMethod]);
+            
 
              $stock = DB::table('merches')
               ->whereIn('id', $customer->merch->pluck('id'))
@@ -370,6 +369,31 @@ class CustomerController extends Controller
 
         return $customer->merch;
 
+    }
+
+    public function void(Request $request, $id)
+    {
+
+        $customer = Customer::find($id);
+
+            var_dump($request->item);
+
+            $affected = DB::table('bills')
+                    ->where('id', '=', [$request->item["id"]])
+              ->update(['paymentStatus' => $request->item["paymentStatus"]]);
+
+
+//IF im just removing from cart at checkin
+              $merch_id = $request->item["paymentStatus"] == 'deleted' ? $request->item["id"] : $request->item["merch_id"];
+
+            $stock = DB::table('merches')
+              ->whereIn('id', [$merch_id])
+              ->where('category','=','merch')
+              ->increment('qty');
+        
+
+        return $affected;
+         
     }
 
 
@@ -384,7 +408,7 @@ class CustomerController extends Controller
     $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
 
 
-    $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , category : "."', merches.category, '"." }'))";
+    $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }'))";
 
 
 
@@ -438,12 +462,10 @@ class CustomerController extends Controller
 
                         $trimed[trim($key)] = trim($value);
                     }
-                    
+
                     $purchased[] = $trimed;
                 }
                 
-
-
                  $c->billItems = $purchased;
 
             }); 

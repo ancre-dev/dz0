@@ -1,7 +1,7 @@
 <template>
      <div> 
      	<v-list v-for="item in items" :key="item.id" class="purchased">
-     	                                 <v-list-item :class="{ voided : item.paymentStatus !== 'paid' }">
+     	                                 <v-list-item :class="item.paymentStatus">
      	                                 	<!-- {{item}} -->
      	                                 	<template v-if="item.category === 'addons' || item.category === 'ow'">
      	                                 	      <v-list-item-content 
@@ -36,12 +36,19 @@
      	                                 	        </v-list-item-content>
      	                                 	    </template>
      	                                 	    
+
      	                                 	    <v-list-item-avatar>
 
-     	                                 	            <v-avatar  v-if="item.paymentStatus === 'paid'"
+     	                                 	            <v-avatar  v-if="item.paymentStatus === 'paid' && status >= 2"
      	                                 	              tile
-     	                                 	            >
-     	                                 	              <v-btn v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>
+     	                                 	            > 
+     	                                 	              <v-btn @click="voidItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>
+     	                                 	            </v-avatar>
+
+     	                                 	            <v-avatar  v-if="status == 1"
+     	                                 	              tile
+     	                                 	            > 
+     	                                 	              <v-btn @click="deleteItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>
      	                                 	            </v-avatar>
      	                                 	          </v-list-item-avatar>
      	                                 </v-list-item>
@@ -49,20 +56,66 @@
      </div>
 </template>
 <style> .purchased.v-list{ padding : 0 }
-.voided { text-decoration: line-through; }
+.voided, .canceled { text-decoration: line-through; }
+.deleted { display: none }
  </style>
+
 
 <script>
 
 export default {
-	props : ['items'],
+	props : ['items', 'customer_id', 'status'],
+
+	methods : {
+
+		voidItem(item) {
 
 
+              const index = this.items.indexOf(item)
+
+			item.paymentStatus = 'canceled'
+
+              confirm('Are you sure you want to cancel this item?') && 
+              axios.put('/api/customers/void/' + this.customer_id, { item : item })
+                        .then( response => {
+
+                          // console.log(response.data)
+
+                        
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+            
+		},
+
+		deleteItem(item) {
+
+			const index = this.items.indexOf(item)
+			item.paymentStatus = 'deleted'
 
 
+              axios.put('/api/customers/void/' + this.customer_id, { item : item })
+                        .then( response => {
 
+                          // console.log(response.data)
 
+                        this.items.splice(index, 1)
+                        this.$emit('removefromBasket', item)
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
 
+		},
+
+		// removefromBasket(item) {
+		// 	this.$emit('removefromBasket', item)
+		// }
+	}
 }
 </script>
 

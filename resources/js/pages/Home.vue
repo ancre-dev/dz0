@@ -9,12 +9,12 @@
      
           flat
         >
-          <!-- <v-toolbar-title tag="h1">Today</v-toolbar-title> -->
-    <v-btn :disabled="groupPayJumpers.length < 2" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>
-          <v-spacer></v-spacer>
-        
-
+          
           <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
+    
+          <v-spacer></v-spacer>
+    <v-btn :disabled="groupPayJumpers.length < 2" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>    
+
           <!-- <Search @edit-checkedIn="checkIn"/> -->
 
         </v-toolbar>
@@ -409,7 +409,7 @@
                                                      label="Discount"
                                         ></v-text-field>
                                     
-                                   <Purchased :items="allItems" />
+                                   <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id"/>
                                        
                                         <v-text-field type="number" readonly
                                         v-model="merch_total"
@@ -490,6 +490,7 @@
         md="6"
       >
         <WithAddons @edit-checkedIn="checkIn" @addMerchStep="addMerch" />
+        
       </v-col>
     </v-row>
 
@@ -675,8 +676,6 @@ import Purchased from '../components/Purchased.vue'
             this.$store.dispatch('fetchData')
             this.$store.dispatch('fetchAllMerch')
 
-
-            
         },
         
         computed : {
@@ -715,7 +714,6 @@ import Purchased from '../components/Purchased.vue'
 
 
               return this.$store.state.merch.filter((el) => { 
-              
                 return el.category == 'ow'
               })
 
@@ -725,7 +723,6 @@ import Purchased from '../components/Purchased.vue'
             groupPayJumpers() {
 
               return this.$store.state.jumps.filter((el) => { 
-              
                 return el.groupPayment == true
               })
 
@@ -734,15 +731,10 @@ import Purchased from '../components/Purchased.vue'
             merch() {
 
               return this.$store.state.merch.filter((el) => { 
-              
                 return el.category !== 'pckg' && el.category !== 'ow'
               })
 
             },
-
-
-             
-
 
             pckgs() {
               return this.$store.state.merch.filter((el) => { 
@@ -895,6 +887,14 @@ import Purchased from '../components/Purchased.vue'
         },
 
         methods: {
+
+            removeBillItem(item) {
+
+            const index = this.basket.billItems.indexOf(item)
+              this.basket.billItems.splice(index, 1)
+
+
+            },
 
 
             cancelJump(item) { 
@@ -1084,9 +1084,6 @@ import Purchased from '../components/Purchased.vue'
                   })
 
             this.allItems = allItems
-
-
-
                             this.readyToPay = true
                             this.step = 3
             },

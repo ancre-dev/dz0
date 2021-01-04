@@ -35,7 +35,7 @@
 <template v-slot:expanded-item="{ headers, item }">
 
       <td :colspan="headers.length" v-if="item.notes || item.billItems.length > 0">
-        <Purchased :items="item.billItems" />
+        <Purchased :items="item.billItems" :status="item.status" :customer_id="item.customer_id" @removefromBasket="removeBillItem"/>
         <p>Notes: {{item.notes}}</p>
       </td>
     </template>
@@ -107,23 +107,14 @@ export default {
              return items
            } 
 
-
-
       
     },
-
-
-
 
 
 	},
 
   watch : {
 
-    // expanded (val) {
-    //   console.log("expanded", val)
-    // },
-    
   },
 
   methods : {
@@ -133,7 +124,7 @@ export default {
         },
     addMerch(item) {
       this.$emit('addMerchStep', item)
-     // this.$emit('edit-checkedIn', item)
+
     }
   }
 
