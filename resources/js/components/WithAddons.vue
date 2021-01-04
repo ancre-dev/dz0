@@ -4,12 +4,13 @@
           
           
         >
-
-
     <v-data-table
+      
         :headers="headers"
         :items="customers"
         :items-per-page="30"
+        show-expand
+        :expanded.sync="expanded"
       >
      
         <template v-slot:item.actions="{ item }">
@@ -30,18 +31,37 @@
             <StatusChip v-if="item.status != 2" :status="item.status" />
         </template>
 
-        <template v-slot:item.billItems="{ item }">
-          <Purchased :items="item.billItems" />
-        </template>
 
-       
-    </v-data-table>
-  
+<template v-slot:expanded-item="{ headers, item }">
+
+      <td :colspan="headers.length" v-if="item.notes || item.billItems.length > 0">
+        <Purchased :items="item.billItems" />
+        <p>Notes: {{item.notes}}</p>
+      </td>
+    </template>
+
+<!-- <template
+        
+        v-slot:header="{ props: { headers } }"
+      >
+        <thead>
+          <tr>
+            <th v-for="h in headers">
+          <v-btn @click="!openExpand" icon v-if="h.value == 'ExpandAll'"> <v-icon>mdi-chevron-up</v-icon></v-btn>
+        <span v-else>{{h.text}}</span>
+           </th>
+          </tr>
+        </thead>
+      </template> -->
+
+  </v-data-table>
 
 
         </v-card>
 </template>
-
+<style>.v-data-table tbody tr.v-data-table__expanded__content { box-shadow: none }
+th { text-align: left; }
+</style>
 <script>
 import { mapState } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'
@@ -55,11 +75,14 @@ export default {
 
    data: () => ({
     headers : [
+       { text: '', align: 'start', value: 'ExpandAll',  },
       { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
       { text: 'Jumper', align: 'start', sortable: true, value: 'fullName', },
-      { text: 'Addons', align: 'start', sortable: true, value: 'billItems', },
+      // { text: 'Addons', align: 'start', sortable: true, value: 'billItems', },
       { text: '', value: 'actions', sortable: false },
-    ]
+    ],
+    openExpand : true
+   
    }),
 
 	mounted () {
@@ -70,9 +93,38 @@ export default {
 
 	computed : {
 
-		...mapState(['customers'])
+		...mapState(['customers']),
+
+    expanded : {
+
+      get(){
+             if (this.openExpand == true)
+              return this.customers;
+              else return []
+           },
+
+           set(items){
+             return items
+           } 
+
+
+
+      
+    },
+
+
+
+
 
 	},
+
+  watch : {
+
+    // expanded (val) {
+    //   console.log("expanded", val)
+    // },
+    
+  },
 
   methods : {
 

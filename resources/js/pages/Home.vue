@@ -682,8 +682,6 @@ import Purchased from '../components/Purchased.vue'
         computed : {
 
             ...mapState(['jumps']),
-            // ...mapState(['addons']),
-            // ...mapState(['merch']),
             ...mapState(['products']),
             ...mapState(['customers']),
             
@@ -711,7 +709,6 @@ import Purchased from '../components/Purchased.vue'
               this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
               return this.$store.state.agents;
             },
-
 
 
             owSurcharge() {

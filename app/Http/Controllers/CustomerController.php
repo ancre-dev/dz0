@@ -384,7 +384,7 @@ class CustomerController extends Controller
     $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
 
 
-    $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.merch_id, '"." ,  name : "."', merches.name, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , category : "."', merches.category, '"." }'))";
+    $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , category : "."', merches.category, '"." }'))";
 
 
 
@@ -419,18 +419,32 @@ class CustomerController extends Controller
 
 
                 
-                $b = str_replace('{ ', '{ "', $b);
-                $b = str_replace(' : ', '" : "', $b);
-                $b = str_replace(', ', '", "', $b);
+                $b = str_replace('{ ', '{"', $b);
+                $b = str_replace(' : ', '":"', $b);
+                $b = str_replace(', ', '","', $b);
                 $b = str_replace(' }', '"}', $b);
-
                 $b ="[". $b . "]";
               
-$b = json_decode($b);
+                $b = json_decode($b);
+                
+                $purchased = [];
+
+                foreach ($b as $item) {
+
+                    $trimed = [];
+
+
+                    foreach ($item as $key => $value) {
+
+                        $trimed[trim($key)] = trim($value);
+                    }
+                    
+                    $purchased[] = $trimed;
+                }
                 
 
 
-                 $c->billItems = $b;
+                 $c->billItems = $purchased;
 
             }); 
 

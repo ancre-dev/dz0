@@ -1,9 +1,9 @@
 <template>
      <div> 
-     	<v-list v-for="item in items" :key="item.id">
-     	                                 <v-list-item>
-     	                                 	{{item}}
-     	                                 	<template v-if="item.category === 'addons'">
+     	<v-list v-for="item in items" :key="item.id" class="purchased">
+     	                                 <v-list-item :class="{ voided : item.paymentStatus !== 'paid' }">
+     	                                 	<!-- {{item}} -->
+     	                                 	<template v-if="item.category === 'addons' || item.category === 'ow'">
      	                                 	      <v-list-item-content 
      	                                 	     	
      	                                 	      >
@@ -15,7 +15,7 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{item.notes}} | {{item.m_l}} | {{item.colour}} | {{item.size}} ${{item.price}}
+     	                                 	          {{item.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
      	                                 	          
      	                                 	        </v-list-item-content>
      	                                 	    </template>
@@ -24,7 +24,7 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{ item.notes }} {{ item.notes }} ${{item.price}}
+     	                                 	          {{ item.name }} {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
      	                                 	    </template>
      	                                 	     	
@@ -35,22 +35,30 @@
      	                                 	          {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
      	                                 	    </template>
-     	                                 	    <v-list-item-content-avatar>
-     	                                 	            <v-avatar  
+     	                                 	    
+     	                                 	    <v-list-item-avatar>
+
+     	                                 	            <v-avatar  v-if="item.paymentStatus === 'paid'"
      	                                 	              tile
      	                                 	            >
-     	                                 	              <v-icon class="red--text">mdi-delete-forever</v-icon>
+     	                                 	              <v-btn v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>
      	                                 	            </v-avatar>
-     	                                 	          </v-list-item-content-avatar>
+     	                                 	          </v-list-item-avatar>
      	                                 </v-list-item>
      	                               </v-list>
      </div>
 </template>
+<style> .purchased.v-list{ padding : 0 }
+.voided { text-decoration: line-through; }
+ </style>
 
 <script>
 
 export default {
 	props : ['items'],
+
+
+
 
 
 
