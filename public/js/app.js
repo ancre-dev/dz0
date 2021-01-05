@@ -2275,13 +2275,16 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
     voidItem: function voidItem(item) {
       var index = this.items.indexOf(item);
-      item.paymentStatus = 'canceled';
-      confirm('Are you sure you want to cancel this item?') && axios.put('/api/customers/void/' + this.customer_id, {
+      item.paymentStatus = 'canceled'; // confirm('Are you sure you want to cancel this item?') && 
+
+      axios.put('/api/customers/void/' + this.customer_id, {
         item: item
       }).then(function (response) {// console.log(response.data)
       })["catch"](function (err) {
@@ -2303,10 +2306,10 @@ __webpack_require__.r(__webpack_exports__);
       })["catch"](function (err) {
         console.log(err);
       });
-    } // removefromBasket(item) {
-    // 	this.$emit('removefromBasket', item)
-    // }
-
+    },
+    removefromBasket: function removefromBasket(item) {
+      this.$emit('removefromBasket', item);
+    }
   }
 });
 
@@ -2739,6 +2742,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -2792,6 +2796,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     addMerch: function addMerch(item) {
       this.$emit('addMerchStep', item);
+    },
+    refund: function refund(item) {
+      var index = this.items.indexOf(item);
+      item.paymentStatus = 'refund'; // confirm('Are you sure you want to cancel this item?') && 
+
+      axios.put('/api/customers/refund/' + this.customer_id, {
+        item: item
+      }).then(function (response) {// console.log(response.data)
+      })["catch"](function (err) {
+        console.log(err);
+      });
     }
   }
 });
@@ -3628,8 +3643,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/WithAddons.vue */ "./resources/js/components/WithAddons.vue");
 /* harmony import */ var _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/FilterMerch.vue */ "./resources/js/components/FilterMerch.vue");
 /* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
-var _methods;
-
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -4426,11 +4439,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     }
   },
-  methods: (_methods = {
-    removeBillItem: function removeBillItem(item) {
-      var index = this.basket.billItems.indexOf(item);
-      this.basket.billItems.splice(index, 1);
-    },
+  methods: {
     cancelJump: function cancelJump(item) {
       var _this3 = this;
 
@@ -4541,76 +4550,87 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.price = el.price !== "" ? parseFloat(el.price) : 0;
         el.notes = el.notes ? el.notes : el.name;
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
-        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid';
+        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'pending';
       });
       this.allItems = allItems;
       this.readyToPay = true;
       this.step = 3;
-    }
-  }, _defineProperty(_methods, "removeBillItem", function removeBillItem(item) {
-    var index = this.basket.billItems.indexOf(item),
-        customAmountIndex = this.customItemsValues.indexOf(item);
-    if (index >= 0) this.basket.billItems.splice(index, 1);
-    if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex, 1);
-  }), _defineProperty(_methods, "skipMerch", function skipMerch() {
-    this.basket.billItems = [];
-    this.readyToPay = true;
-    this.step = 3;
-  }), _defineProperty(_methods, "setItemValue", function setItemValue(val) {
-    //called on change
-    if (val.length > 0) {
-      this.customItemsValues = this.merch.filter(function (item) {
-        return val.includes(item) && (item.category == 'tips' || item.category == 'split');
+    },
+    removeBillItem: function removeBillItem(item) {
+      var index = this.basket.billItems.indexOf(item),
+          customAmountIndex = this.customItemsValues.indexOf(item);
+      if (index >= 0) this.basket.billItems.splice(index, 1);
+      if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex, 1);
+      if (this.basket.billItems.length == 0 && this.editedItem.status == 2) this.close();
+    },
+    skipMerch: function skipMerch() {
+      this.basket.billItems = [];
+      this.readyToPay = true;
+      this.step = 3;
+    },
+    setItemValue: function setItemValue(val) {
+      //called on change
+      if (val.length > 0) {
+        this.customItemsValues = this.merch.filter(function (item) {
+          return val.includes(item) && (item.category == 'tips' || item.category == 'split');
+        });
+      }
+    },
+    min_max: function min_max(val) {
+      //split Pay Validation
+      return val >= 20 && val <= parseFloat(this.editedItem.price) - 20;
+    },
+    groupPay: function groupPay() {
+      this.editedItem.group = 1;
+      this.pay();
+    },
+    payTogether: function payTogether() {
+      this.groupPayJumpers.forEach(function (el) {
+        el.status = 2;
+      });
+      axios.put('/api/customers/payTogether', {
+        jumpers: this.groupPayJumpers
+      }).then(function (response) {
+        // if ( this.editedItem.group == 0 ) {
+        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
+        //     this.jumps.splice(this.editedIndex, 1)
+        // }
+        // this.save()
+        // this.$store.dispatch('fetchCustomersWithAddons')
+        location.reload(); // this.close() 
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    pay: function pay() {
+      var _this7 = this;
+
+      this.allItems.forEach(function (el) {
+        el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
+      });
+      axios.put('/api/customers/shop/' + this.basket.customer_id, {
+        billItems: this.allItems
+      }).then(function (response) {
+        if (_this7.editedItem.group == 0) {
+          _this7.editedItem.status = _this7.editedItem.status == 1 ? 2 : _this7.editedItem.status; //checkin if not checked in yet
+
+          _this7.jumps.splice(_this7.editedIndex, 1);
+        }
+
+        _this7.save();
+
+        _this7.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
+
+
+        _this7.$store.dispatch('fetchData'); //}
+
+
+        _this7.close();
+      })["catch"](function (err) {
+        console.log(err);
       });
     }
-  }), _defineProperty(_methods, "min_max", function min_max(val) {
-    //split Pay Validation
-    return val >= 20 && val <= parseFloat(this.editedItem.price) - 20;
-  }), _defineProperty(_methods, "groupPay", function groupPay() {
-    this.editedItem.group = 1;
-    this.pay();
-  }), _defineProperty(_methods, "payTogether", function payTogether() {
-    this.groupPayJumpers.forEach(function (el) {
-      el.status = 2;
-    });
-    axios.put('/api/customers/payTogether', {
-      jumpers: this.groupPayJumpers
-    }).then(function (response) {
-      // if ( this.editedItem.group == 0 ) {
-      //     this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
-      //     this.jumps.splice(this.editedIndex, 1)
-      // }
-      // this.save()
-      // this.$store.dispatch('fetchCustomersWithAddons')
-      location.reload(); // this.close() 
-    })["catch"](function (err) {
-      console.log(err);
-    });
-  }), _defineProperty(_methods, "pay", function pay() {
-    var _this7 = this;
-
-    axios.put('/api/customers/shop/' + this.basket.customer_id, {
-      billItems: this.allItems
-    }).then(function (response) {
-      if (_this7.editedItem.group == 0) {
-        _this7.editedItem.status = _this7.editedItem.status == 1 ? 2 : _this7.editedItem.status; //checkin if not checked in yet
-
-        _this7.jumps.splice(_this7.editedIndex, 1);
-      }
-
-      _this7.save();
-
-      _this7.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
-
-
-      _this7.$store.dispatch('fetchData'); //}
-
-
-      _this7.close();
-    })["catch"](function (err) {
-      console.log(err);
-    });
-  }), _methods)
+  }
 });
 
 /***/ }),
@@ -4766,7 +4786,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
 //
 //
 //
@@ -7503,7 +7522,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.purchased.v-list{ padding : 0\n}\n.voided, .canceled { text-decoration: line-through;\n}\n.deleted { display: none\n}\n ", ""]);
+exports.push([module.i, "\n.purchased.v-list{ padding : 0;\n}\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%;\n}\n.voided, .canceled { text-decoration: line-through;\n}\n.deleted { display: none\n}\n ", ""]);
 
 // exports
 
@@ -27303,11 +27322,11 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\t                                 \t        " +
+                        "\n     \t                                 \t        " +
                           _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
-                          " \n\t                                 \t      "
+                          " \n     \t                                 \t      "
                       )
                     ])
                   ]
@@ -27315,7 +27334,7 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
+                        "\n     \t                                 \t          \n     \t                                 \t          " +
                           _vm._s(item.notes) +
                           "  " +
                           _vm._s(item.m_l) +
@@ -27325,7 +27344,7 @@ var render = function() {
                           _vm._s(item.size) +
                           " $" +
                           _vm._s(item.price) +
-                          "\n\t                                 \t          \n\t                                 \t        "
+                          "\n     \t                                 \t          \n     \t                                 \t        "
                       )
                     ])
                   ]
@@ -27333,13 +27352,13 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
+                        "\n     \t                                 \t          \n     \t                                 \t          " +
                           _vm._s(item.name) +
                           " " +
                           _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
-                          "\n\t                                 \t        "
+                          "\n     \t                                 \t        "
                       )
                     ])
                   ]
@@ -27347,11 +27366,11 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
+                        "\n     \t                                 \t          \n     \t                                 \t          " +
                           _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
-                          "\n\t                                 \t        "
+                          "\n     \t                                 \t        "
                       )
                     ])
                   ]
@@ -27371,7 +27390,6 @@ var render = function() {
                             ? _c(
                                 "v-btn",
                                 {
-                                  staticClass: "red--text",
                                   attrs: { icon: "" },
                                   on: {
                                     click: function($event) {
@@ -27379,7 +27397,7 @@ var render = function() {
                                     }
                                   }
                                 },
-                                [_c("v-icon", [_vm._v("mdi-delete-forever")])],
+                                [_c("v-icon", [_vm._v("mdi-cash-refund")])],
                                 1
                               )
                             : _vm._e()
@@ -27388,7 +27406,7 @@ var render = function() {
                       )
                     : _vm._e(),
                   _vm._v(" "),
-                  _vm.status == 1
+                  _vm.status == 1 || item.paymentStatus == "pending"
                     ? _c(
                         "v-avatar",
                         { attrs: { tile: "" } },
@@ -27952,6 +27970,25 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "ma-2",
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.addMerch(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { left: "" } }, [
+                      _vm._v("mdi-basket-plus")
+                    ])
+                  ],
+                  1
+                ),
+                _vm._v(" "),
                 item.status >= 1
                   ? _c(
                       "v-btn",
@@ -27974,11 +28011,10 @@ var render = function() {
                   : _c(
                       "v-btn",
                       {
-                        staticClass: "ma-2 red--text",
                         attrs: { icon: "", small: "" },
                         on: {
                           click: function($event) {
-                            return _vm.edit(item)
+                            return _vm.refund(item)
                           }
                         }
                       },
@@ -27989,25 +28025,6 @@ var render = function() {
                       ],
                       1
                     ),
-                _vm._v(" "),
-                _c(
-                  "v-btn",
-                  {
-                    staticClass: "ma-2",
-                    attrs: { icon: "", small: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.addMerch(item)
-                      }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { left: "" } }, [
-                      _vm._v("mdi-basket-plus")
-                    ])
-                  ],
-                  1
-                ),
                 _vm._v(" "),
                 item.status != 2
                   ? _c("StatusChip", { attrs: { status: item.status } })
@@ -28031,8 +28048,7 @@ var render = function() {
                             items: item.billItems,
                             status: item.status,
                             customer_id: item.customer_id
-                          },
-                          on: { removefromBasket: _vm.removeBillItem }
+                          }
                         }),
                         _vm._v(" "),
                         _c("p", [_vm._v("Notes: " + _vm._s(item.notes))])
@@ -30364,6 +30380,10 @@ var render = function() {
                                               status: _vm.editedItem.status,
                                               customer_id:
                                                 _vm.editedItem.customer_id
+                                            },
+                                            on: {
+                                              removefromBasket:
+                                                _vm.removeBillItem
                                             }
                                           }),
                                           _vm._v(" "),
@@ -31842,7 +31862,9 @@ var render = function() {
                                                         {
                                                           class: {
                                                             landed_group:
-                                                              flight.status == 4
+                                                              flight.status ==
+                                                                4 ||
+                                                              flight.status < 1
                                                           },
                                                           attrs: {
                                                             column: "",
@@ -31901,7 +31923,6 @@ var render = function() {
                                                                   ]),
                                                                   _vm._v(" "),
                                                                   _c("br"),
-                                                                  _vm._v(" "),
                                                                   _vm._v(
                                                                     "\n                                  " +
                                                                       _vm._s(

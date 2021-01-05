@@ -285,7 +285,7 @@
                   
                          <v-col @click="dropJump(flight)">
                              <v-chip-group 
-                              column :class="{ landed_group : flight.status == 4 }"
+                              column :class="{ landed_group : flight.status == 4 || flight.status < 1 }"
                               active-class="primary--text"
                               
                                                      >
@@ -295,7 +295,6 @@
                               >
                                 <span>  <strong>{{assigned_jump.code}}</strong>
                                   {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
-                                  <!-- <v-btn v-if="flight.status == 4" icon small class="ma-2" :to="/cart/ + assigned_jump.customer_id" link><v-icon left>mdi-basket-plus</v-icon></v-btn> -->
                                     {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
                                 
                                 </span>

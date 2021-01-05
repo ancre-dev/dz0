@@ -409,7 +409,7 @@
                                                      label="Discount"
                                         ></v-text-field>
                                     
-                                   <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id"/>
+                                   <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
                                        
                                         <v-text-field type="number" readonly
                                         v-model="merch_total"
@@ -490,7 +490,7 @@
         md="6"
       >
         <WithAddons @edit-checkedIn="checkIn" @addMerchStep="addMerch" />
-        
+
       </v-col>
     </v-row>
 
@@ -888,13 +888,6 @@ import Purchased from '../components/Purchased.vue'
 
         methods: {
 
-            removeBillItem(item) {
-
-            const index = this.basket.billItems.indexOf(item)
-              this.basket.billItems.splice(index, 1)
-
-
-            },
 
 
             cancelJump(item) { 
@@ -1078,7 +1071,7 @@ import Purchased from '../components/Purchased.vue'
                       
                       el.notes = el.notes ? el.notes : el.name
                       el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
-                      el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'paid'
+                      el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'pending'
 
 
                   })
@@ -1095,6 +1088,8 @@ import Purchased from '../components/Purchased.vue'
 
                         if (index >= 0) this.basket.billItems.splice(index, 1)
                         if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex,1)
+
+                          if( this.basket.billItems.length == 0 && this.editedItem.status == 2) this.close()
             },
 
 
@@ -1167,6 +1162,11 @@ import Purchased from '../components/Purchased.vue'
 
             pay () {
 
+
+              this.allItems.forEach(function (el) {
+
+                  el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus
+              })
 
 
                     axios.put('/api/customers/shop/' + this.basket.customer_id, 

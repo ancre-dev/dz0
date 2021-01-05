@@ -355,10 +355,7 @@ class CustomerController extends Controller
         
        // return $charges;
 
-        if( $customer->merch()->attach($charges)) {
-
-
-            
+        if( $customer->merch()->attach($charges) ) {
 
              $stock = DB::table('merches')
               ->whereIn('id', $customer->merch->pluck('id'))
@@ -376,14 +373,14 @@ class CustomerController extends Controller
 
         $customer = Customer::find($id);
 
-            var_dump($request->item);
+            
 
             $affected = DB::table('bills')
                     ->where('id', '=', [$request->item["id"]])
               ->update(['paymentStatus' => $request->item["paymentStatus"]]);
 
 
-//IF im just removing from cart at checkin
+            //IF im just removing from cart at checkin
               $merch_id = $request->item["paymentStatus"] == 'deleted' ? $request->item["id"] : $request->item["merch_id"];
 
             $stock = DB::table('merches')
@@ -394,6 +391,26 @@ class CustomerController extends Controller
 
         return $affected;
          
+    }
+
+
+    public function refund($id) {
+
+        $customer = Customer::find($id);
+
+
+        $purchased = DB::table('merches')
+              ->whereIn('id', $customer->merch->pluck('id'))
+              ->where('category','!=','merch')
+              ->pluck('id');
+
+              var_dump($purchased); 
+
+$purchased = collect($purchased)->unique('id');
+
+        return $customer->merch()->dettach($purchased);
+
+
     }
 
 

@@ -35,17 +35,18 @@
      	                                 	          {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
      	                                 	    </template>
-     	                                 	    
+
 
      	                                 	    <v-list-item-avatar>
 
+<!-- {{item.paymentStatus}} -->
      	                                 	            <v-avatar  v-if="item.paymentStatus === 'paid' && status >= 2"
      	                                 	              tile
      	                                 	            > 
-     	                                 	              <v-btn @click="voidItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>
+     	                                 	              <v-btn @click="voidItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon><v-icon>mdi-cash-refund</v-icon></v-btn>
      	                                 	            </v-avatar>
 
-     	                                 	            <v-avatar  v-if="status == 1"
+     	                                 	            <v-avatar  v-if="status == 1 || item.paymentStatus == 'pending'"
      	                                 	              tile
      	                                 	            > 
      	                                 	              <v-btn @click="deleteItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>
@@ -55,7 +56,8 @@
      	                               </v-list>
      </div>
 </template>
-<style> .purchased.v-list{ padding : 0 }
+<style> .purchased.v-list{ padding : 0;  }
+.v-data-table__expanded__content .purchased.v-list { max-width: 85%; }
 .voided, .canceled { text-decoration: line-through; }
 .deleted { display: none }
  </style>
@@ -75,7 +77,7 @@ export default {
 
 			item.paymentStatus = 'canceled'
 
-              confirm('Are you sure you want to cancel this item?') && 
+              // confirm('Are you sure you want to cancel this item?') && 
               axios.put('/api/customers/void/' + this.customer_id, { item : item })
                         .then( response => {
 
@@ -104,7 +106,7 @@ export default {
 
                         this.items.splice(index, 1)
                         this.$emit('removefromBasket', item)
-                            
+
                         })
                         .catch( err => {
                             console.log( err )
@@ -112,9 +114,9 @@ export default {
 
 		},
 
-		// removefromBasket(item) {
-		// 	this.$emit('removefromBasket', item)
-		// }
+		removefromBasket(item) {
+			this.$emit('removefromBasket', item)
+		}
 	}
 }
 </script>

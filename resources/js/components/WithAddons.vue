@@ -14,20 +14,21 @@
       >
      
         <template v-slot:item.actions="{ item }">
-
+          
+        <v-btn icon small class="ma-2" @click="addMerch(item)">
+              <v-icon left>mdi-basket-plus</v-icon>
+            </v-btn>
             <v-btn v-if="item.status >= 1" icon small class="ma-2" @click="edit(item)">
               <v-icon left>mdi-pencil</v-icon>
             </v-btn>
-            <v-btn v-else icon small class="ma-2 red--text" @click="edit(item)">
+            <v-btn v-else icon small @click="refund(item)">
               <v-icon left>mdi-cash-refund</v-icon>
             </v-btn>
 
            <!--  <v-btn icon small class="ma-2" :to="/cart/ + item.customer_id" link>
               <v-icon left>mdi-basket-plus</v-icon>
             </v-btn> -->
-            <v-btn icon small class="ma-2" @click="addMerch(item)">
-              <v-icon left>mdi-basket-plus</v-icon>
-            </v-btn>
+            
             <StatusChip v-if="item.status != 2" :status="item.status" />
         </template>
 
@@ -35,7 +36,7 @@
 <template v-slot:expanded-item="{ headers, item }">
 
       <td :colspan="headers.length" v-if="item.notes || item.billItems.length > 0">
-        <Purchased :items="item.billItems" :status="item.status" :customer_id="item.customer_id" @removefromBasket="removeBillItem"/>
+        <Purchased :items="item.billItems" :status="item.status" :customer_id="item.customer_id" />
         <p>Notes: {{item.notes}}</p>
       </td>
     </template>
@@ -125,7 +126,29 @@ export default {
     addMerch(item) {
       this.$emit('addMerchStep', item)
 
-    }
+    },
+    refund(item) {
+
+
+        const index = this.items.indexOf(item)
+
+        item.paymentStatus = 'refund'
+
+        // confirm('Are you sure you want to cancel this item?') && 
+        axios.put('/api/customers/refund/' + this.customer_id, { item : item })
+                        .then( response => {
+
+                          // console.log(response.data)
+
+                        
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+            
+    },
   }
 
 }
