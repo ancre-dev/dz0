@@ -18,6 +18,14 @@
               </template> -->
               
                   </v-data-table>
+          <h2>Loads</h2>
+               <v-data-table
+                  :headers="loadsHeaders"
+                  :items="flightsTotals"
+                  :items-per-page="10"
+                  class="elevation-1">
+              
+                  </v-data-table>
 
               
             </v-main>
@@ -38,12 +46,18 @@
             return {
 
               headers : [
-              {text : "Name", align: 'left', value: "name"},
-              {text : "Jumps", align: 'left', value: "jumps"},
-              {text : "WC1", align: 'left', value: "wc1"},
-              {text : "WC2", align: 'left', value: "wc2"},
+                { text : "Instructor Name", align: 'left', value: "name" },
+                { text : "Jumps", align: 'left', value: "jumps" },
+                { text : "WC1", align: 'left', value: "wc1" },
+                { text : "WC2", align: 'left', value: "wc2" },
               ],
+
+              loadsHeaders : [
+                { text : "Pilot Name", align: 'left', value: "name" },
+                { text : "Loads", align: 'left', value: "total" }
+              ]
              // dialog : false
+
              
             }
         },
@@ -57,11 +71,19 @@
             })
 
 
+          this.$store.dispatch('fetchLoadsbyRange', {
+               
+                range : this.getDefaultWeek()
+
+            })
+
+
         },
 
 
         computed: {
             ...mapState(['totals']),
+            ...mapState(['flightsTotals']),
 
 
             // headers() {

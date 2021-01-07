@@ -38,7 +38,8 @@ export default new Vuex.Store({
             size : []
         },
 
-        basket : []
+        basket : [],
+        flightsTotals : []
 
 
     },
@@ -83,6 +84,10 @@ export default new Vuex.Store({
 
         SET_TOTALS (state, totals) {
             state.totals = totals
+        },
+
+        SET_TOTAL_LOADS (state, totals) {
+            state.flightsTotals = totals
         },
 
         SET_DETAIL (state, detail) {
@@ -257,6 +262,22 @@ export default new Vuex.Store({
             const rTotals = await axios.get(`/api/jumps/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
+
+            
+        },
+
+
+        async fetchLoadsbyRange({ commit }, filter) {
+
+            let params = {
+                filter
+            };
+
+
+            
+            const rTotals = await axios.get(`/api/flights/totals`, {params})
+            const totals = rTotals.data
+            commit('SET_TOTAL_LOADS', totals)
 
             
         },

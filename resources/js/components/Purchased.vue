@@ -39,7 +39,6 @@
 
      	                                 	    <v-list-item-avatar>
 
-<!-- {{item.paymentStatus}} -->
      	                                 	            <v-avatar  v-if="item.paymentStatus === 'paid' && status >= 2"
      	                                 	              tile
      	                                 	            > 
@@ -57,7 +56,7 @@
      </div>
 </template>
 <style> .purchased.v-list{ padding : 0;  }
-.v-data-table__expanded__content .purchased.v-list { max-width: 85%; }
+.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto; }
 .voided, .canceled { text-decoration: line-through; }
 .deleted { display: none }
  </style>

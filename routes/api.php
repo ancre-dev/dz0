@@ -18,7 +18,10 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+
 Route::get('jumps/totals', 'JumpController@totals');
+Route::get('flights/totals', 'FlightController@totals');
+
 Route::get('jumps/search', 'JumpController@search');
 Route::get('jumps/canceled', 'JumpController@canceled');
 Route::put('jumps/cancel/{id}', 'JumpController@cancel');

@@ -140,10 +140,11 @@
                      
                 ],
       name: '',
+
       date_filter : {
         type : 'range',
         start: '',
-        end:''
+        end: ''
       },
 
       statusOpts : [
@@ -165,13 +166,19 @@
     }),
 
     mounted () {
-            this.$store.dispatch('fetchResults')
+
+
+            //this.$store.dispatch('fetchResults' )
+
+            this.changeRange(this.getDefaultWeek())
+
             
         },
 
     computed : {
 
             ...mapState(['results']),
+
 
             codes()  {
 
@@ -221,6 +228,8 @@
 
         this.date_filter.start = range[0]
         this.date_filter.end = range[1]
+
+
 
         this.$store.dispatch('fetchResults', this.date_filter)
 

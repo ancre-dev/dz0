@@ -43,6 +43,35 @@ class FlightController extends Controller
         
     }
 
+
+    public function totals(Request $request)
+    {
+        
+
+
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+        $flights = DB::table('flights')
+        ->select(DB::raw("pilot_id, plain_id, COUNT(flights.id) as total, pilots.name, pilots.weight as pilotWeight"))
+        ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
+        ->groupBy('pilots.id')
+        ->whereBetween('flights.created_at', $filter->range)
+            ->get();
+
+  
+        // collect($flights)->map(function ($c) {
+
+        //     if ($c->assigned_jumps ) {
+        //         //var_dump();
+        //             $c->assigned_jumps = $c->assigned_jumps ? json_decode($c->assigned_jumps, true) : array();
+        //     }   
+                
+        // });
+
+        return $flights;
+        
+    }
+
     /**
      * Store a newly created resource in storage.
      *
