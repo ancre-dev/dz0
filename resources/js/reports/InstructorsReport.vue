@@ -8,7 +8,7 @@
                   :headers="headers"
                   :items="totals"
                   :items-per-page="10"
-                  class="elevation-1">
+                  >
                   <!-- <template v-slot:item.detail="{ item }">
 
                   <v-btn icon color="green" class="mx-2" :to="/rangedetail/ + item.detail" link>
@@ -23,7 +23,7 @@
                   :headers="loadsHeaders"
                   :items="flightsTotals"
                   :items-per-page="10"
-                  class="elevation-1">
+                  >
               
                   </v-data-table>
 
@@ -120,6 +120,12 @@
 
               this.$store.dispatch('fetchJumpsbyRange', {
                type : 'instructors',
+                range : range
+
+            })
+
+            this.$store.dispatch('fetchLoadsbyRange', {
+               
                 range : range
 
             })

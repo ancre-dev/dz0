@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Pilot;
+
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+
 
 class PilotController extends Controller
 {
@@ -38,6 +41,28 @@ class PilotController extends Controller
     {
         //
     }
+
+
+    public function detail(Request $request)
+
+    {
+
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+        $query = 'SELECT date(f.created_at) as loadDate, p.id, p.name, COUNT(f.pilot_id) as completed
+        from flights f
+        INNER join pilots p ON p.id = f.pilot_id 
+        WHERE date(f.created_at) >= "'.$filter->range[0].'" AND date(f.created_at) <= "'.$filter->range[1].'" and f.status = 4
+        GROUP BY date(f.created_at), f.pilot_id
+        ORDER BY p.name, f.created_at DESC';
+
+        $detail = DB::select( DB::raw($query));
+
+        return $detail;
+
+    }
+
+
 
     /**
      * Update the specified resource in storage.

@@ -44,11 +44,47 @@
                       </tr>
                   </template>
               </v-data-table>
+
+            
+              <v-toolbar flat>
+
+                <v-select max-widh="30%" v-model="currentPilot"
+                                        :items="pilots"
+                                        
+                                        item-text="name"
+                                        item-value="id"
+                                        label="Select Pilot"
+                                        >
+                                        </v-select>
+              <v-spacer></v-spacer>
+              </v-toolbar>
+
+              <v-data-table 
+                  :headers="loadsHeaders" 
+                  :items="loadsByPilot" item-key="id">
+                   <template v-slot:item="{ item }">
+                      <tr>
+                          <td>
+                            {{new Date(item.loadDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                           </td>
+                          <td>{{item.completed}}</td>
+                      </tr>
+                  </template>
+                 <template slot="body.append">
+                      <tr class="pink--text">
+                          <th class="title">Totals</th>
+                          <th class="title">{{ sum(loadsByPilot, 'completed') }}</th>
+                          
+                      </tr>
+                  </template>
+              </v-data-table>
+
+              
             </v-main>
     
 </template>
 <style>.report_detail td { text-align: left; }
-.report_detail  .v-text-field__details { display: none; }
+.report_detail .v-text-field__details { display: none; }
 </style>
 <script>
     import { mapState } from 'vuex'
@@ -66,13 +102,20 @@
             return {
 
               headers : [
-              {text : "Date", align: 'left', value: "startTime"},
-              {text : "Jumps", align: 'left', value: "jumps"},
-              {text : "WC1", align: 'left', value: "wc1"},
-              {text : "WC2", align: 'left', value: "wc2"},
+                  {text : "Date", align: 'left', value: "startTime"},
+                  {text : "Jumps", align: 'left', value: "jumps"},
+                  {text : "WC1", align: 'left', value: "wc1"},
+                  {text : "WC2", align: 'left', value: "wc2"},
               ],
 
-              currentInstructor : null
+
+              loadsHeaders : [
+                {text : "Date", align: 'left', value: "loadDate"},
+                { text : "Loads", align: 'left', value: "total" }
+              ],
+
+              currentInstructor : null,
+              currentPilot : null
              // dialog : false
              
             }
@@ -81,8 +124,15 @@
         mounted () {
 
           this.$store.dispatch('fetchInstructors')
+          this.$store.dispatch('fetchPilots')
+
 
           this.$store.dispatch('fetchJumpsbyInstructor', {
+                range : this.getDefaultWeek()
+
+            })
+
+          this.$store.dispatch('fetchLoadsbyPilot', {
                 range : this.getDefaultWeek()
 
             })
@@ -94,7 +144,10 @@
         computed: {
 
             ...mapState(['detail']),
+            ...mapState(['pilots_detail']),
+
           ...mapState(['instructors']),
+          ...mapState(['pilots']),
 
           detailbyID () {
 
@@ -103,19 +156,19 @@
            return this.getDetailbyID(this.currentInstructor)
 
          else return []
-           // return this.$store.getters.getDetailById(this.intID)
           },
+
+
+          loadsByPilot() {
+
+            return this.pilots_detail.filter(detail => detail.id == this.currentPilot)
+          }
 
         },
 
 
         watch : { 
 
-          // currentInstructor(val) {
-          //   console.log("currentInstructor", val)
-
-          //   //this.detailbyID(val)
-          // }
 
       },
         
@@ -129,12 +182,18 @@
 
             })
 
+
+            this.$store.dispatch('fetchLoadsbyPilot', {
+                range : range
+
+            })
+
           },
 
           getDetailbyID (id) {
 
            return this.detail.filter(detail => detail.id == id)
-           // return this.$store.getters.getDetailById(this.intID)
+
           },
 
         

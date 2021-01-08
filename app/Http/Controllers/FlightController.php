@@ -51,12 +51,15 @@ class FlightController extends Controller
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
+        $filter->range[1] = $filter->range[1] . " 23:59:59";
+
         $flights = DB::table('flights')
         ->select(DB::raw("pilot_id, plain_id, COUNT(flights.id) as total, pilots.name, pilots.weight as pilotWeight"))
         ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
         ->groupBy('pilots.id')
+        ->where('flights.status','=',4)
         ->whereBetween('flights.created_at', $filter->range)
-            ->get();
+        ->get();
 
   
         // collect($flights)->map(function ($c) {

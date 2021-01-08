@@ -27,6 +27,7 @@ export default new Vuex.Store({
 
         range : [],
         detail : [],
+        pilots_detail : [],
 
         m_lOpts : ['Men','Ladies','Unisex'],
         colours :['Black','White','Blue','Turquoise','Gray','Light Blue'],
@@ -92,6 +93,10 @@ export default new Vuex.Store({
 
         SET_DETAIL (state, detail) {
             state.detail = detail
+        },
+
+        SET_PILOTS_DETAIL (state, detail) {
+            state.pilots_detail = detail
         },
 
         SET_CANCELED (state, canceled) {
@@ -203,6 +208,14 @@ export default new Vuex.Store({
             commit('SET_PLAIN', plains)
         },
 
+        async fetchPilots ({ commit }) {
+
+            const rPilot = await axios.get(`/api/pilots`)
+            const pilots = rPilot.data
+            commit('SET_PILOT', pilots)
+
+        },
+
         async reloadManifest ({ commit }) { //So it can just keep working the way it is
 
             const rflights = await axios.get(`/api/flights/today`)
@@ -296,6 +309,19 @@ export default new Vuex.Store({
             commit('SET_DETAIL', detail)
 
             
+        },
+
+
+        async fetchLoadsbyPilot({ commit }, filter) {
+
+            let params = {
+                filter 
+            };
+
+            const rDetail = await axios.get(`/api/pilots/detail`, {params})
+            const detail = rDetail.data
+
+            commit('SET_PILOTS_DETAIL', detail)
         },
 
 

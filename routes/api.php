@@ -54,8 +54,9 @@ Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::post('/merch/import/{uuid}', 'MerchController@importPackages');
 
 
-Route::get('instructors/select', 'InstructorController@select');
+// Route::get('instructors/select', 'InstructorController@select');
 Route::get('instructors/detail', 'InstructorController@detail');
+Route::get('pilots/detail', 'PilotController@detail');
 
 Route::post('products/import/{uuid}', 'ProductController@import');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
