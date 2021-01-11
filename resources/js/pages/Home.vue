@@ -861,6 +861,8 @@ import Purchased from '../components/Purchased.vue'
 
           saved (val) {
 
+
+
             this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
 
           },
@@ -1140,19 +1142,10 @@ import Purchased from '../components/Purchased.vue'
                       { jumpers : this.groupPayJumpers })
                           .then( response => {
 
-                        // if ( this.editedItem.group == 0 ) {
-                        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : status //checkin if not checked in yet
-                        //     this.jumps.splice(this.editedIndex, 1)
-                        // }
 
 
-                            this.save()
-                              
-                           
-                             // this.$store.dispatch('fetchCustomersWithAddons')
+                           // this.save()
                              location.reload();
-
-                             // this.close() 
                               
                           })
                           .catch( err => {
@@ -1183,13 +1176,14 @@ import Purchased from '../components/Purchased.vue'
                         }
                             this.save()
                               
-                           
-                              this.$store.dispatch('fetchCustomersWithAddons')
+                           location.reload();
+                             // this.$store.dispatch('fetchCustomersWithAddons')
 
                             // if ( this.editedItem.group == 1 ) {
-                              this.$store.dispatch('fetchData')
+                              //this.$store.dispatch('fetchData')
                             //}
-                              this.close() 
+                             // this.close() 
+                             
                               
                           })
                           .catch( err => {

@@ -392,7 +392,7 @@ GROUP BY jumps.id
 
 
         $d = date('Y-m-d H:i:s');
-        $jump = Jump::where('id', '=', $id);
+        $jump = Jump::find($id);
 
         $status = $jump->paymentMethod == 'refunded' ? 1 : 2;
 
@@ -400,6 +400,7 @@ GROUP BY jumps.id
         $jump->update([
             'startTime' => $d,
             'status' => $status,
+            'instructor_id' => null
         ]);
 
         // $f = DB::table('flights')

@@ -4601,28 +4601,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.pay();
     },
     payTogether: function payTogether() {
-      var _this7 = this;
-
       this.groupPayJumpers.forEach(function (el) {
         el.status = 2;
       });
       axios.put('/api/customers/payTogether', {
         jumpers: this.groupPayJumpers
       }).then(function (response) {
-        // if ( this.editedItem.group == 0 ) {
-        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : status //checkin if not checked in yet
-        //     this.jumps.splice(this.editedIndex, 1)
-        // }
-        _this7.save(); // this.$store.dispatch('fetchCustomersWithAddons')
-
-
-        location.reload(); // this.close() 
+        // this.save()
+        location.reload();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     pay: function pay() {
-      var _this8 = this;
+      var _this7 = this;
 
       this.allItems.forEach(function (el) {
         el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
@@ -4630,21 +4622,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: this.allItems
       }).then(function (response) {
-        if (_this8.editedItem.group == 0) {
-          _this8.editedItem.status = _this8.editedItem.status == 1 ? 2 : _this8.editedItem.status; //checkin if not checked in yet
+        if (_this7.editedItem.group == 0) {
+          _this7.editedItem.status = _this7.editedItem.status == 1 ? 2 : _this7.editedItem.status; //checkin if not checked in yet
 
-          _this8.jumps.splice(_this8.editedIndex, 1);
+          _this7.jumps.splice(_this7.editedIndex, 1);
         }
 
-        _this8.save();
+        _this7.save();
 
-        _this8.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
-
-
-        _this8.$store.dispatch('fetchData'); //}
-
-
-        _this8.close();
+        location.reload(); // this.$store.dispatch('fetchCustomersWithAddons')
+        // if ( this.editedItem.group == 1 ) {
+        //this.$store.dispatch('fetchData')
+        //}
+        // this.close() 
       })["catch"](function (err) {
         console.log(err);
       });

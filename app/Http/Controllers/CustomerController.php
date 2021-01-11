@@ -427,6 +427,15 @@ class CustomerController extends Controller
 
 
 
+    public function payTogether(Request $request) {
+
+    $jumpers = collect($request->jumpers)->pluck('id');
+    return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
+
+}
+
+
+
     public function withaddons()
     {
 
