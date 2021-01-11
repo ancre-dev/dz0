@@ -6,7 +6,7 @@
     <v-row>
       <v-col
         elevation="2"
-        cols="4" md="4" sm="12"
+        cols="12" md="4" sm="12"
         v-for="menu in menus"
               :key="menu.header"
               
@@ -79,8 +79,8 @@
            {
             header : "Reports", 
             items : [
-              { path: '/instructorsreport', title: 'Jumps per Instructor' },
-              { path: '/rangedetail', title: 'Reports by Day' },
+              { path: '/instructorsreport', title: 'Totals by Week' },
+              { path: '/rangedetail', title: 'Total Count by Day' },
               { path: '/canceled', title: 'Canceled' },
               //{ path: '/results', title: 'Search' },
             ]

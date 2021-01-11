@@ -2619,11 +2619,16 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['status'],
   data: function data() {
     return {
       options: [{
+        id: -2,
+        text: "Refunded",
+        color: "gray lighten-3"
+      }, {
         id: -1,
         text: "Taken off and Canceled",
         color: "red darken-3"
@@ -2677,6 +2682,12 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -2797,12 +2808,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.$emit('addMerchStep', item);
     },
     refund: function refund(item) {
-      var index = this.items.indexOf(item);
+      var _this = this;
+
+      var index = this.customers.indexOf(item);
       item.paymentStatus = 'refund'; // confirm('Are you sure you want to cancel this item?') && 
 
-      axios.put('/api/customers/refund/' + this.customer_id, {
+      axios.put('/api/customers/refund/' + item.customer_id, {
         item: item
-      }).then(function (response) {// console.log(response.data)
+      }).then(function (response) {
+        console.log(response.data);
+
+        _this.$store.dispatch('fetchCustomersWithAddons');
       })["catch"](function (err) {
         console.log(err);
       });
@@ -3605,10 +3621,10 @@ __webpack_require__.r(__webpack_exports__);
         header: "Reports",
         items: [{
           path: '/instructorsreport',
-          title: 'Jumps per Instructor'
+          title: 'Totals by Week'
         }, {
           path: '/rangedetail',
-          title: 'Reports by Day'
+          title: 'Total Count by Day'
         }, {
           path: '/canceled',
           title: 'Canceled'
@@ -4551,6 +4567,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
         el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'pending';
       });
+      this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
       this.allItems = allItems;
       this.readyToPay = true;
       this.step = 3;
@@ -4584,6 +4601,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.pay();
     },
     payTogether: function payTogether() {
+      var _this7 = this;
+
       this.groupPayJumpers.forEach(function (el) {
         el.status = 2;
       });
@@ -4591,18 +4610,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         jumpers: this.groupPayJumpers
       }).then(function (response) {
         // if ( this.editedItem.group == 0 ) {
-        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
+        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : status //checkin if not checked in yet
         //     this.jumps.splice(this.editedIndex, 1)
         // }
-        // this.save()
-        // this.$store.dispatch('fetchCustomersWithAddons')
+        _this7.save(); // this.$store.dispatch('fetchCustomersWithAddons')
+
+
         location.reload(); // this.close() 
       })["catch"](function (err) {
         console.log(err);
       });
     },
     pay: function pay() {
-      var _this7 = this;
+      var _this8 = this;
 
       this.allItems.forEach(function (el) {
         el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
@@ -4610,21 +4630,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: this.allItems
       }).then(function (response) {
-        if (_this7.editedItem.group == 0) {
-          _this7.editedItem.status = _this7.editedItem.status == 1 ? 2 : _this7.editedItem.status; //checkin if not checked in yet
+        if (_this8.editedItem.group == 0) {
+          _this8.editedItem.status = _this8.editedItem.status == 1 ? 2 : _this8.editedItem.status; //checkin if not checked in yet
 
-          _this7.jumps.splice(_this7.editedIndex, 1);
+          _this8.jumps.splice(_this8.editedIndex, 1);
         }
 
-        _this7.save();
+        _this8.save();
 
-        _this7.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
-
-
-        _this7.$store.dispatch('fetchData'); //}
+        _this8.$store.dispatch('fetchCustomersWithAddons'); // if ( this.editedItem.group == 1 ) {
 
 
-        _this7.close();
+        _this8.$store.dispatch('fetchData'); //}
+
+
+        _this8.close();
       })["catch"](function (err) {
         console.log(err);
       });
@@ -6921,7 +6941,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'transport'
       }, {
-        text: 'Payment Method',
+        text: 'Payment',
         align: 'start',
         sortable: true,
         value: 'paymentMethod'
@@ -6964,11 +6984,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Landed"
       }],
       transportOpts: ['Bus', 'Airplane', 'Self Drive'],
+      paymentMethodOpts: ['CC', 'Cash', 'prepaid', 'refunded'],
       filters: {
         selectedCodes: [],
         status: [],
-        transport: [] //     paymentMethod : []
-
+        transport: [],
+        paymentMethod: []
       }
     };
   },
@@ -6987,13 +7008,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           statusOpts = this.filters.status.length == 0 ? this.statusOpts.map(function (o) {
         return o.id;
       }) : this.filters.status,
-          transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport;
+          transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport,
+          paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod;
       return this.results.filter(function (r) {
         return codes.includes(r.code);
       }).filter(function (r) {
         return statusOpts.includes(r.status);
       }).filter(function (r) {
         return !r.transport || transportOpts.includes(r.transport);
+      }).filter(function (r) {
+        return paymentMethodOpts.includes(r.paymentMethod);
       });
     },
     selectStatusOpts: function selectStatusOpts() {
@@ -28049,24 +28073,26 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                _c(
-                  "v-btn",
-                  {
-                    staticClass: "ma-2",
-                    attrs: { icon: "", small: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.addMerch(item)
-                      }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { left: "" } }, [
-                      _vm._v("mdi-basket-plus")
-                    ])
-                  ],
-                  1
-                ),
+                item.paymentMethod != "refunded"
+                  ? _c(
+                      "v-btn",
+                      {
+                        staticClass: "ma-2",
+                        attrs: { icon: "", small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.addMerch(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { left: "" } }, [
+                          _vm._v("mdi-basket-plus")
+                        ])
+                      ],
+                      1
+                    )
+                  : _vm._e(),
                 _vm._v(" "),
                 item.status >= 1
                   ? _c(
@@ -28087,7 +28113,10 @@ var render = function() {
                       ],
                       1
                     )
-                  : _c(
+                  : _vm._e(),
+                _vm._v(" "),
+                item.status <= 0 && item.paymentMethod != "refunded"
+                  ? _c(
                       "v-btn",
                       {
                         attrs: { icon: "", small: "" },
@@ -28103,7 +28132,28 @@ var render = function() {
                         ])
                       ],
                       1
-                    ),
+                    )
+                  : _vm._e(),
+                _vm._v(" "),
+                item.paymentMethod == "refunded"
+                  ? _c(
+                      "div",
+                      [
+                        _c(
+                          "v-chip",
+                          {
+                            attrs: {
+                              label: "",
+                              color: "gray lighten-4",
+                              "text-color": "#999999"
+                            }
+                          },
+                          [_vm._v("\n              Refunded\n              ")]
+                        )
+                      ],
+                      1
+                    )
+                  : _vm._e(),
                 _vm._v(" "),
                 item.status != 2
                   ? _c("StatusChip", { attrs: { status: item.status } })
@@ -28964,7 +29014,7 @@ var render = function() {
             "v-col",
             {
               key: menu.header,
-              attrs: { elevation: "2", cols: "4", md: "4", sm: "12" }
+              attrs: { elevation: "2", cols: "12", md: "4", sm: "12" }
             },
             [
               _c(
@@ -30688,26 +30738,7 @@ var render = function() {
                                   ],
                                   1
                                 )
-                              : _vm._e(),
-                            _vm._v(" "),
-                            _c(
-                              "v-btn",
-                              {
-                                staticClass: "ma-2",
-                                attrs: { icon: "", small: "" },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.cancelJump(item)
-                                  }
-                                }
-                              },
-                              [
-                                _c("v-icon", { attrs: { left: "" } }, [
-                                  _vm._v("mdi-cancel")
-                                ])
-                              ],
-                              1
-                            )
+                              : _vm._e()
                           ]
                         }
                       }
@@ -33720,8 +33751,8 @@ var render = function() {
                   _vm._v(" "),
                   _c("v-select", {
                     attrs: {
-                      items: ["CC", "Cash", "prepaid"],
-                      label: "Payment Method",
+                      items: _vm.paymentMethodOpts,
+                      label: "Payment",
                       multiple: ""
                     },
                     model: {

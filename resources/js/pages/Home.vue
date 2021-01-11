@@ -472,9 +472,9 @@
             <v-btn v-if="item.group == 0" icon color="green" class="mx-2" @click="checkIn(item)">
               <v-icon left>mdi-book-check</v-icon>
             </v-btn>
-            <v-btn icon small class="ma-2" @click="cancelJump(item)">
+            <!-- <v-btn icon small class="ma-2" @click="cancelJump(item)">
               <v-icon left>mdi-cancel</v-icon>
-            </v-btn>
+            </v-btn> -->
         </template>
 
        
@@ -1076,6 +1076,8 @@ import Purchased from '../components/Purchased.vue'
 
                   })
 
+            this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
+
             this.allItems = allItems
                             this.readyToPay = true
                             this.step = 3
@@ -1139,10 +1141,12 @@ import Purchased from '../components/Purchased.vue'
                           .then( response => {
 
                         // if ( this.editedItem.group == 0 ) {
-                        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
+                        //     this.editedItem.status = this.editedItem.status == 1 ? 2 : status //checkin if not checked in yet
                         //     this.jumps.splice(this.editedIndex, 1)
                         // }
-                           // this.save()
+
+
+                            this.save()
                               
                            
                              // this.$store.dispatch('fetchCustomersWithAddons')

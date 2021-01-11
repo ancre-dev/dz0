@@ -48,10 +48,10 @@
                               >
                           </v-select> 
                           <v-select v-model="filters.paymentMethod"
-                            :items="['CC','Cash','prepaid']"
+                            :items="paymentMethodOpts"
                               
                               
-                              label="Payment Method"
+                              label="Payment"
                               multiple
                               >
                           </v-select> 
@@ -132,7 +132,7 @@
                     { text: 'Status', value: 'actions', sortable: false },
                     { text: 'Addons', align: 'start', sortable: true, value: 'names', },
                     { text: 'Transport', align: 'start', sortable: true, value: 'transport', },
-                    { text: 'Payment Method', align: 'start', sortable: true, value: 'paymentMethod', },
+                    { text: 'Payment', align: 'start', sortable: true, value: 'paymentMethod', },
                     { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent', },
                     { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
 
@@ -156,12 +156,15 @@
           { id : 4, text: "Landed"},
       ],
       transportOpts : ['Bus','Airplane','Self Drive'],
+      paymentMethodOpts : ['CC','Cash','prepaid','refunded'],
+
+
 
       filters : {
          selectedCodes : [],
-             status : [],
+            status : [],
             transport : [],
-        //     paymentMethod : []
+            paymentMethod : []
           }
     }),
 
@@ -194,7 +197,9 @@
 
               statusOpts = this.filters.status.length ==  0 ? this.statusOpts.map(o => o.id) : this.filters.status,
 
-              transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport
+              transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport,
+
+              paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod 
 
 
               return this.results.filter((r) => {
@@ -204,6 +209,10 @@
               }).filter((r) => {
                 
                 return !r.transport || transportOpts.includes(r.transport)
+
+              }).filter((r) => {
+                
+                return  paymentMethodOpts.includes(r.paymentMethod)
               })
 
 

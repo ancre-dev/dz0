@@ -399,16 +399,28 @@ class CustomerController extends Controller
         $customer = Customer::find($id);
 
 
-        $purchased = DB::table('merches')
+        // $purchased = DB::table('merches')
+        //       ->whereIn('id', $customer->merch->pluck('id'))
+        //       ->where('category','!=','merch')
+        //       ->pluck('id');
+
+        $jump = Jump::where('customer_id','=',$id);
+        $jump->update([
+            
+            'paymentMethod' => 'refunded'
+        ]);
+
+        $stock = DB::table('merches')
               ->whereIn('id', $customer->merch->pluck('id'))
-              ->where('category','!=','merch')
-              ->pluck('id');
+              ->where('category','=','merch')
+              ->increment('qty');
 
-              var_dump($purchased); 
 
-$purchased = collect($purchased)->unique('id');
+//var_dump($stock);
 
-        return $customer->merch()->dettach($purchased);
+//$purchased = collect($purchased)->unique('id');
+//return $stock;
+       return $customer->merch()->detach();
 
 
     }
@@ -433,7 +445,7 @@ $purchased = collect($purchased)->unique('id');
 
      $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, ". $billItems ." as billItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
     FROM `customers`
-    LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status > 1
+    LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status != 1
     left JOIN bills ON bills.customer_id = customers.id
     left join merches on merches.id = bills.merch_id AND merches.category != 'pckg'
     WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1

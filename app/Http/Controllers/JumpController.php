@@ -302,7 +302,7 @@ class JumpController extends Controller
                 $to = date($range->end . " 23:59:59");
 
 
-                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes
+                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
@@ -311,7 +311,7 @@ WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != C
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC)
 UNION
-(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes 
+(SELECT jumps.id,  jumps.startTime,jumps.status, jumps.paymentMethod, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id 
 WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
@@ -390,15 +390,29 @@ GROUP BY jumps.id
 
     public function reschedule($id) { 
 
-        //date_default_timezone_set('America/Phoenix');
 
         $d = date('Y-m-d H:i:s');
+        $jump = Jump::where('id', '=', $id);
 
-        $jump = Jump::find($id);
+        $status = $jump->paymentMethod == 'refunded' ? 1 : 2;
+
+
         $jump->update([
             'startTime' => $d,
-            'status' => 1
+            'status' => $status,
         ]);
+
+        // $f = DB::table('flights')
+        //             ->where('id', '=', $id)
+        // ->update(['assigned_jumps' => $jumps]);
+
+
+
+        // $jump->update([
+        //     'startTime' => $d,
+        //     'status' => 2,
+
+        // ]);
 
         return $jump;
     }

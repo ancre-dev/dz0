@@ -1,5 +1,6 @@
 <template>
     <div>
+        
         <v-chip label v-if="status == -1" color="red darken-4" text-color="#FFFFFF">
             Taken off and Canceled
             </v-chip>
@@ -30,6 +31,7 @@ export default {
 	data: () => ({
       
       options : [
+                { id : -2, text: "Refunded", color : "gray lighten-3" },
                 { id : -1, text: "Taken off and Canceled", color : "red darken-3" },
                 { id : 0, text: "Cancelled DZ/Weather", color : "red darken-3" },
                 { id : 2, text: "READY", color : "green"},
