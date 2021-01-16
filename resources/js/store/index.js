@@ -29,9 +29,9 @@ export default new Vuex.Store({
         detail : [],
         pilots_detail : [],
 
-        m_lOpts : ['Men','Ladies','Unisex'],
-        colours :['Black','White','Blue','Turquoise','Gray','Light Blue'],
-        sizes : ['XS','S','M','L','XL','XXL','XXXL','XXXXL','Uni Size'],
+        m_lOpts : [ null,'Men','Ladies','Unisex' ],
+        colours :[ null,'Black','White','Blue','Turquoise','Gray','Light Blue' ],
+        sizes : [ null,'XS','S','M','L','XL','XXL','XXXL','XXXXL','Uni Size' ],
 
         merch_filters : {
             m_l : [],
@@ -383,20 +383,15 @@ export default new Vuex.Store({
 
 
             return state.merch.filter(item => {
-                return !item.m_l || m_lOpts.includes(item.m_l)
+                return m_lOpts.includes(item.m_l)
               }).filter(item => {
-                return !item.colour || colours.includes(item.colour)
+                return colours.includes(item.colour)
               }).filter(item => {
-                return !item.size || sizes.includes(item.size)
+                return sizes.includes(item.size)
               })
 
 
         }
-
-      // getDetailById: (state) => (id) => {
-
-      //   return state.detail.filter(detail => detail.id == id)
-      // },
 
 
     }

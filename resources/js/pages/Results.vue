@@ -57,7 +57,7 @@
                           </v-select> 
                           <v-select 
                           v-model="filters.agent"
-                          :items="agents"
+                          :items="agentsNames"
                               label="Agent"
                               multiple
                               >
@@ -156,7 +156,7 @@
           { id : 3, text: "In Progress"},
           { id : 4, text: "Landed"},
       ],
-      transportOpts : ['Bus','Airplane','Self Drive'],
+      transportOpts : [null,'Bus','Airplane','Self Drive'],
       paymentMethodOpts : ['CC','Cash','prepaid','refunded'],
 
 
@@ -183,13 +183,30 @@
     computed : {
 
             ...mapState(['results']),
+            ...mapState(['agents']),
 
 
-            agents() {
+            //  {
 
-            return this.$store.state.agents.map(a => {
-                    return a.name
-                });
+            // return this.$store.state.agents.map(a => {
+            //         return a.name
+            //     });
+            // },
+
+
+            agentsNames() {
+
+               this.$store.state.agents.unshift(
+                {id: null, 
+                  name: null, 
+                  email: null,
+                  prepaid : false,
+                  phone : null,
+                  commission : 0,
+                })
+
+             return this.agents.map(a => a.name)
+
             },
 
 
@@ -211,7 +228,7 @@
 
               paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod,
 
-              agentOpts = this.filters.agent.length == 0 ? this.agents : this.filters.agent 
+              agentOpts = this.filters.agent.length == 0 ? this.agentsNames : this.filters.agent 
 
 
               return this.results.filter((r) => {
@@ -220,14 +237,15 @@
                 return statusOpts.includes(r.status)
               }).filter((r) => {
                 
-                return !r.transport || transportOpts.includes(r.transport)
+                return transportOpts.includes(r.transport)
 
               }).filter((r) => {
                 
                 return  paymentMethodOpts.includes(r.paymentMethod)
+
               }).filter((r) => {
                 
-                return !r.creationAgent || agentOpts.includes(r.creationAgent)
+                return agentOpts.includes(r.creationAgent)
               })
 
 

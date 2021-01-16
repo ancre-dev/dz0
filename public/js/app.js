@@ -7124,7 +7124,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         id: 4,
         text: "Landed"
       }],
-      transportOpts: ['Bus', 'Airplane', 'Self Drive'],
+      transportOpts: [null, 'Bus', 'Airplane', 'Self Drive'],
       paymentMethodOpts: ['CC', 'Cash', 'prepaid', 'refunded'],
       filters: {
         selectedCodes: [],
@@ -7139,9 +7139,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchAgents');
     this.changeRange(this.getDefaultWeek());
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])), {}, {
-    agents: function agents() {
-      return this.$store.state.agents.map(function (a) {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), {}, {
+    //  {
+    // return this.$store.state.agents.map(a => {
+    //         return a.name
+    //     });
+    // },
+    agentsNames: function agentsNames() {
+      this.$store.state.agents.unshift({
+        id: null,
+        name: null,
+        email: null,
+        prepaid: false,
+        phone: null,
+        commission: 0
+      });
+      return this.agents.map(function (a) {
         return a.name;
       });
     },
@@ -7157,17 +7170,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }) : this.filters.status,
           transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport,
           paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod,
-          agentOpts = this.filters.agent.length == 0 ? this.agents : this.filters.agent;
+          agentOpts = this.filters.agent.length == 0 ? this.agentsNames : this.filters.agent;
       return this.results.filter(function (r) {
         return codes.includes(r.code);
       }).filter(function (r) {
         return statusOpts.includes(r.status);
       }).filter(function (r) {
-        return !r.transport || transportOpts.includes(r.transport);
+        return transportOpts.includes(r.transport);
       }).filter(function (r) {
         return paymentMethodOpts.includes(r.paymentMethod);
       }).filter(function (r) {
-        return !r.creationAgent || agentOpts.includes(r.creationAgent);
+        return agentOpts.includes(r.creationAgent);
       });
     },
     selectStatusOpts: function selectStatusOpts() {
@@ -34264,7 +34277,11 @@ var render = function() {
                   }),
                   _vm._v(" "),
                   _c("v-select", {
-                    attrs: { items: _vm.agents, label: "Agent", multiple: "" },
+                    attrs: {
+                      items: _vm.agentsNames,
+                      label: "Agent",
+                      multiple: ""
+                    },
                     model: {
                       value: _vm.filters.agent,
                       callback: function($$v) {
@@ -97532,9 +97549,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     range: [],
     detail: [],
     pilots_detail: [],
-    m_lOpts: ['Men', 'Ladies', 'Unisex'],
-    colours: ['Black', 'White', 'Blue', 'Turquoise', 'Gray', 'Light Blue'],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL', 'Uni Size'],
+    m_lOpts: [null, 'Men', 'Ladies', 'Unisex'],
+    colours: [null, 'Black', 'White', 'Blue', 'Turquoise', 'Gray', 'Light Blue'],
+    sizes: [null, 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL', 'Uni Size'],
     merch_filters: {
       m_l: [],
       colour: [],
@@ -98140,16 +98157,13 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
           colours = state.merch_filters.colour.length == 0 ? state.colours : state.merch_filters.colour,
           sizes = state.merch_filters.size.length == 0 ? state.sizes : state.merch_filters.size;
       return state.merch.filter(function (item) {
-        return !item.m_l || m_lOpts.includes(item.m_l);
+        return m_lOpts.includes(item.m_l);
       }).filter(function (item) {
-        return !item.colour || colours.includes(item.colour);
+        return colours.includes(item.colour);
       }).filter(function (item) {
-        return !item.size || sizes.includes(item.size);
+        return sizes.includes(item.size);
       });
-    } // getDetailById: (state) => (id) => {
-    //   return state.detail.filter(detail => detail.id == id)
-    // },
-
+    }
   }
 }));
 
