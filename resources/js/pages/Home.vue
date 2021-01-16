@@ -699,7 +699,7 @@ import Purchased from '../components/Purchased.vue'
 
               this.$store.state.agents.unshift(
                 {id: null, 
-                  name: "", 
+                  name: null, 
                   email: null,
                   prepaid : false,
                   phone : null,
@@ -710,24 +710,6 @@ import Purchased from '../components/Purchased.vue'
 
             },
 
-            //   get() {
-
-            //     console.log(this.editedItem.creationAgent)
-
-                
-
-            //       return true
-            //     else 
-            //       return false
-
-            //   },
-            //   set(val) {
-            //     return val
-                
-            //   }
-
-            // },
-            
 
             min_dob () {
               var d = new Date();
@@ -746,12 +728,6 @@ import Purchased from '../components/Purchased.vue'
 
               return [year, month, day].join('-');
             },
-
-
-            // agents() {  
-            //   this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
-            //   return this.$store.state.agents;
-            // },
 
 
             owSurcharge() {

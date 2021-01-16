@@ -4462,7 +4462,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     allAgentsNames: function allAgentsNames() {
       this.$store.state.agents.unshift({
         id: null,
-        name: "",
+        name: null,
         email: null,
         prepaid: false,
         phone: null,
@@ -4472,16 +4472,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return a.name;
       });
     },
-    //   get() {
-    //     console.log(this.editedItem.creationAgent)
-    //       return true
-    //     else 
-    //       return false
-    //   },
-    //   set(val) {
-    //     return val
-    //   }
-    // },
     min_dob: function min_dob() {
       var d = new Date();
       d.setFullYear(d.getFullYear() - 18); // d.toLocaleString({timeZone: 'America/Phoenix'})
@@ -4493,10 +4483,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (day.length < 2) day = '0' + day;
       return [year, month, day].join('-');
     },
-    // agents() {  
-    //   this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
-    //   return this.$store.state.agents;
-    // },
     owSurcharge: function owSurcharge() {
       return this.$store.state.merch.filter(function (el) {
         return el.category == 'ow';
