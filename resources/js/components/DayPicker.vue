@@ -1,19 +1,5 @@
 <template>
- <div>
-   <!-- <v-toolbar flat> -->
-
-
-  <v-text-field
-            @click.stop="dialog = true"
-            label="Click here to change the date"
-            prepend-icon="mdi-calendar"
-            readonly
-            :value="day"
-          ></v-text-field>
-
-   <!-- <v-spacer></v-spacer> -->
-   <!-- </v-toolbar> -->
-   
+ <nav class="navDays">
    <v-dialog v-model="dialog">
     <v-date-picker
             v-model="day"
@@ -22,9 +8,40 @@
             :max="nowDate"
           ></v-date-picker>
    </v-dialog>
- </div>
-</template>
 
+   <v-bottom-navigation
+     
+     
+      color="primary" flat
+    >
+      <v-btn @click="prev()">
+        <span>Previous</span>
+
+        <v-icon>mdi-arrow-left</v-icon>
+      </v-btn>
+
+      <v-text-field
+            @click.stop="dialog = true"
+            prepend-icon="mdi-calendar"
+            readonly
+            :value="day"
+          ></v-text-field>
+      <v-btn :disabled="viewingToday" @click="next()">
+        <span>Next</span>
+
+        <v-icon>mdi-arrow-right</v-icon>
+      </v-btn>
+    </v-bottom-navigation>
+ </nav>
+</template>
+<style>.navDays { position: fixed;bottom: 40px; right: 4px;  }
+
+@media (max-width: 480px) {
+
+.navDays { right: 0; width: 100% }
+
+}
+</style>
 <script>
 import { mapState } from 'vuex'
   export default {
@@ -35,6 +52,10 @@ import { mapState } from 'vuex'
               day : new Date().toISOString().substr(0, 10),
               dialog : false,
               nowDate: new Date().toISOString().slice(0,10),
+
+              daysNav : false,
+
+              viewingToday : true
              
             }
         },
@@ -57,9 +78,15 @@ import { mapState } from 'vuex'
       },
 
 
+      
+
+
       watch: {
 
           day (val) {
+               const date = new Date(val + "T00:00:00")
+              this.viewingToday = date.isToday() ? true : false
+
               this.$emit('reloadData', val)
              this.dialog = false
 
@@ -70,7 +97,36 @@ import { mapState } from 'vuex'
 
         methods : {
 
-            loadData(day) { this.$emit('reloadData', day) }
+          prev() {
+
+          const d = new Date(this.day + "T00:00:00")
+                d.setDate(d.getDate() - 1);
+
+                this.day = this.formatDate(d);
+              },
+
+          next () {
+
+
+            const d = new Date(this.day + "T00:00:00")
+                d.setDate(d.getDate() + 1);
+
+                this.day = this.formatDate(d);
+
+
+
+          },
+
+
+
+            loadData(day) { 
+
+              const date = new Date(day + "T00:00:00")
+                
+              this.viewingToday = date.isToday() ? true : false
+
+              this.$emit('reloadData', day) 
+            }
         }
         
      

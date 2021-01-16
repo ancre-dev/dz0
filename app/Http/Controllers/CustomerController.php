@@ -477,9 +477,6 @@ class CustomerController extends Controller
             $jumps->map(function ($c) {
 
                 $b = $c->billItems;
-
-
-
                 
                 $b = str_replace('{ ', '{"', $b);
                 $b = str_replace(' : ', '":"', $b);

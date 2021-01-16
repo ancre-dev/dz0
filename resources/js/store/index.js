@@ -40,12 +40,15 @@ export default new Vuex.Store({
         },
 
         basket : [],
-        flightsTotals : []
-
+        flightsTotals : [],
 
     },
 
     mutations: {
+
+
+
+
         SET_BASKET (state, items) {
             state.merch_filters = filters
 
@@ -137,10 +140,18 @@ export default new Vuex.Store({
     },
 
     actions: {
+
+
         async fetchProducts ({ commit }) {
             const response = await axios.get(`/api/products`)
             const products = response.data
             commit('SET_PRODUCTS', products)
+        },
+
+        async fetchAgents ({ commit }) {
+            const response = await axios.get(`/api/agents`)
+            const agents = response.data
+            commit('SET_AGENTS', agents)
         },
 
         async fetchData ({ commit }) {
@@ -152,8 +163,6 @@ export default new Vuex.Store({
             const rJumps = await axios.get(`/api/jumps/booked`)
             const jumps = rJumps.data
             commit('SET_JUMPS', jumps)
-
-
             
 
         },

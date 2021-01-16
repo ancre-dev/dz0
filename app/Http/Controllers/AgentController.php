@@ -48,7 +48,14 @@ class AgentController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+
+        $agent = Agent::find($id);
+
+        
+
+        var_dump($request->all());
+
+        return $agent->update($request->all());
     }
 
     /**
@@ -59,7 +66,7 @@ class AgentController extends Controller
      */
     public function destroy($id)
     {
-        //
+         return Agent::destroy($id);
     }
 
    

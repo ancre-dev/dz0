@@ -13,7 +13,7 @@
           <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
     
           <v-spacer></v-spacer>
-    <v-btn :disabled="groupPayJumpers.length < 2" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>    
+    <v-btn :disabled="groupPayJumpers.length < 1" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>    
 
           <!-- <Search @edit-checkedIn="checkIn"/> -->
 
@@ -242,7 +242,7 @@
                                      </v-row>
 
                                        <v-card-actions>
-                                         <v-btn :href="waiver" color="green darken-3" >Get Waiver</v-btn>
+                                         <v-btn v-if="formTitle !=='New Jump' || saved" :class="{ hidden : !saved }" :href="waiver" color="green darken-3" >Get Waiver</v-btn>
                                             <v-spacer></v-spacer>
                                          
                                           <v-btn :class="{ hidden : saved }" text @click="close">Cancel</v-btn>
@@ -389,7 +389,6 @@
                                     <v-checkbox
                                     :class="{ hidden : editedItem.status == 2 }"
                                      v-model="editedItem.prepaidBooking" label="Prepaid Booking" />
-                          
                           
                                     <v-text-field
                                     :class="{ hidden : editedItem.status == 2 }"
@@ -854,14 +853,17 @@ import Purchased from '../components/Purchased.vue'
         watch: {
 
 
+          forLater (val) {
+            console.log(val)
+          },
+
+
           dialog (val) {
             val || this.close()
             },
   
 
           saved (val) {
-
-
 
             this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
 
@@ -1003,12 +1005,16 @@ import Purchased from '../components/Purchased.vue'
 
                         this.saved = true;
 
+console.log("forLater", this.forLater)
 
                         if(this.forLater == true) {
 
                           this.close()
 
-                        } else { this.step = 2 }
+                        } 
+
+
+                        // else { this.step = 2 }
 
                         
                      })

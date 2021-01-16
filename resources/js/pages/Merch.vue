@@ -232,7 +232,7 @@
               },
 
               deleteMerch(id) {
-                confirm('Are you sure you want to delete this Load? This action can not be undone') && 
+                confirm('Are you sure you want to delete this Item? This action can not be undone') && 
 
                 axios.delete('/api/merch/' + id)
                         .then( response => {

@@ -1,7 +1,5 @@
 <template>
   <v-container class="">
-   
-    <DayPicker @reloadData="loadData"/>
         <v-toolbar 
           color="white"
           flat class="fixed-bar"
@@ -344,6 +342,7 @@
         </v-card>
       </v-col>
     </v-row>
+    <DayPicker @reloadData="loadData"/>
   </v-container>
 
 </template>
@@ -366,6 +365,7 @@
     max-width: 1400px;
 }
 }
+
 
 .load_info {
   text-align: left;
