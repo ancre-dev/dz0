@@ -1,10 +1,7 @@
 <template>
     <v-main class="pa-2" fluid>
-        
-        
-        
         <v-row>
-
+{{prepaidAgents}}
             <v-btn @click="dialog = true" color="primary" dark>Add Agent</v-btn>
             
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
@@ -82,11 +79,15 @@
 
 
                 </template>
+
+                <template v-slot:item.prepaid="{ item }">
+                    <span v-if="item.prepaid">Yes</span>
+                </template>
             </v-data-table>
     </v-main>
 </template>
 
-<style>.short { width: 4em }</style>
+<style>.short { max-width: 8em }</style>
 
 <script>
     import { mapState } from 'vuex'
@@ -134,6 +135,20 @@
         computed: {
             ...mapState(['agents']),
 
+
+            prepaidAgents() {
+
+            return this.agents.filter((a) => { 
+
+                return a.prepaid
+
+              }).map(a => {
+                    
+                    return a.name
+                });
+            },
+
+
             formTitle () {
                 return this.editedIndex === -1 ? 'New Agent' : 'Edit Agent'
             },
@@ -141,7 +156,7 @@
 
         watch: {
             dialog (val) {
-              //  val || this.close()
+                val || this.close()
             },
         },
         

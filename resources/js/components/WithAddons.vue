@@ -81,6 +81,7 @@ export default {
   },
 
    data: () => ({
+
     headers : [
        { text: '', align: 'start', value: 'ExpandAll',  },
       { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
@@ -88,6 +89,7 @@ export default {
       // { text: 'Addons', align: 'start', sortable: true, value: 'billItems', },
       { text: '', value: 'actions', sortable: false },
     ],
+    
     openExpand : true
    
    }),
@@ -98,9 +100,11 @@ export default {
 
 	},
 
+
 	computed : {
 
 		...mapState(['customers']),
+
 
     expanded : {
 
@@ -113,8 +117,6 @@ export default {
            set(items){
              return items
            } 
-
-      
     },
 
 

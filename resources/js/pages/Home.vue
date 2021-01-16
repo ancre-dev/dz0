@@ -34,9 +34,11 @@
         >
 
         <v-dialog v-model="dialog">
-
+p: {{prepaidBooking}} -
+{{editedItem.prepaidBooking}} <
             <v-stepper vertical v-model="step">
                     <v-row>
+
                       <v-col cols=12 md="8">
 
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
@@ -377,7 +379,6 @@
                         
                       </v-col>
 
-
                       <v-col cols="12" md="4">
 
                         <v-form @submit.prevent="pay" v-model="validPayment">
@@ -597,8 +598,6 @@ import Purchased from '../components/Purchased.vue'
                     creationAgent : '',
                     
                     startTime: '',
-                    prepaidBooking : false,
-                    
 
                     overweight: 0,
                     instructor_id: null,
@@ -610,6 +609,7 @@ import Purchased from '../components/Purchased.vue'
                     tips: 0,
                     notes : '',
                     code :'',
+                    prepaidBooking : false,
 
                     groupPayment: false
 
@@ -673,6 +673,7 @@ import Purchased from '../components/Purchased.vue'
         mounted () {
 
             this.$store.dispatch('fetchData')
+            this.$store.dispatch('fetchAgents')
             this.$store.dispatch('fetchAllMerch')
 
         },
@@ -682,6 +683,45 @@ import Purchased from '../components/Purchased.vue'
             ...mapState(['jumps']),
             ...mapState(['products']),
             ...mapState(['customers']),
+            ...mapState(['agents']),
+
+
+            prepaidAgents() {
+
+            return this.agents.filter((a) => { 
+
+                return a.prepaid
+
+              }).map(a => {
+                    
+                    return a.name
+                });
+            },
+
+
+             prepaidBooking () {
+
+               return this.prepaidAgents.includes(this.editedItem.creationAgent) 
+
+             },
+
+            //   get() {
+
+            //     console.log(this.editedItem.creationAgent)
+
+                
+
+            //       return true
+            //     else 
+            //       return false
+
+            //   },
+            //   set(val) {
+            //     return val
+                
+            //   }
+
+            // },
             
 
             min_dob () {
@@ -703,10 +743,10 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
-            agents() {  
-              this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
-              return this.$store.state.agents;
-            },
+            // agents() {  
+            //   this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
+            //   return this.$store.state.agents;
+            // },
 
 
             owSurcharge() {
@@ -930,6 +970,7 @@ import Purchased from '../components/Purchased.vue'
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
                 this.basket.customer_id = this.editedItem.customer_id
                 this.editedItem.paymentMethod = 'CC'
+                this.editedItem.prepaidBooking = this.prepaidBooking
                 this.dialog = true
 
                 this.forLater = this.editedItem.status != 1 ? true : false;

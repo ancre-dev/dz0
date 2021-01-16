@@ -3110,6 +3110,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3174,12 +3175,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchAgents');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), {}, {
+    prepaidAgents: function prepaidAgents() {
+      return this.agents.filter(function (a) {
+        return a.prepaid;
+      }).map(function (a) {
+        return a.name;
+      });
+    },
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Agent' : 'Edit Agent';
     }
   }),
   watch: {
-    dialog: function dialog(val) {//  val || this.close()
+    dialog: function dialog(val) {
+      val || this.close();
     }
   },
   methods: {
@@ -4323,6 +4332,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -4388,7 +4398,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         emailAddress: '',
         creationAgent: '',
         startTime: '',
-        prepaidBooking: false,
         overweight: 0,
         instructor_id: null,
         agent_id: null,
@@ -4399,6 +4408,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         tips: 0,
         notes: '',
         code: '',
+        prepaidBooking: false,
         groupPayment: false
       },
       basket: {
@@ -4445,9 +4455,30 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchData');
+    this.$store.dispatch('fetchAgents');
     this.$store.dispatch('fetchAllMerch');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['customers'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['jumps'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['customers'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), {}, {
+    prepaidAgents: function prepaidAgents() {
+      return this.agents.filter(function (a) {
+        return a.prepaid;
+      }).map(function (a) {
+        return a.name;
+      });
+    },
+    prepaidBooking: function prepaidBooking() {
+      return this.prepaidAgents.includes(this.editedItem.creationAgent);
+    },
+    //   get() {
+    //     console.log(this.editedItem.creationAgent)
+    //       return true
+    //     else 
+    //       return false
+    //   },
+    //   set(val) {
+    //     return val
+    //   }
+    // },
     min_dob: function min_dob() {
       var d = new Date();
       d.setFullYear(d.getFullYear() - 18); // d.toLocaleString({timeZone: 'America/Phoenix'})
@@ -4459,14 +4490,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (day.length < 2) day = '0' + day;
       return [year, month, day].join('-');
     },
-    agents: function agents() {
-      this.$store.state.agents.unshift({
-        id: null,
-        name: "-- --",
-        email: null
-      });
-      return this.$store.state.agents;
-    },
+    // agents() {  
+    //   this.$store.state.agents.unshift({id: null, name: "-- --", email: null})
+    //   return this.$store.state.agents;
+    // },
     owSurcharge: function owSurcharge() {
       return this.$store.state.merch.filter(function (el) {
         return el.category == 'ow';
@@ -4594,6 +4621,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
       this.editedItem.paymentMethod = 'CC';
+      this.editedItem.prepaidBooking = this.prepaidBooking;
       this.dialog = true;
       this.forLater = this.editedItem.status != 1 ? true : false;
     },
@@ -7789,7 +7817,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.short { width: 4em\n}", ""]);
+exports.push([module.i, "\n.short { max-width: 8em\n}", ""]);
 
 // exports
 
@@ -28700,6 +28728,7 @@ var render = function() {
       _c(
         "v-row",
         [
+          _vm._v("\n" + _vm._s(_vm.prepaidAgents) + "\n            "),
           _c(
             "v-btn",
             {
@@ -28998,6 +29027,13 @@ var render = function() {
                   1
                 )
               ]
+            }
+          },
+          {
+            key: "item.prepaid",
+            fn: function(ref) {
+              var item = ref.item
+              return [item.prepaid ? _c("span", [_vm._v("Yes")]) : _vm._e()]
             }
           }
         ])
@@ -29589,6 +29625,13 @@ var render = function() {
                       }
                     },
                     [
+                      _vm._v(
+                        "\np: " +
+                          _vm._s(_vm.prepaidBooking) +
+                          " -\n" +
+                          _vm._s(_vm.editedItem.prepaidBooking) +
+                          " <\n            "
+                      ),
                       _c(
                         "v-stepper",
                         {
