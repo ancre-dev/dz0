@@ -1,7 +1,6 @@
 <template>
     <v-main class="pa-2" fluid>
         <v-row>
-{{prepaidAgents}}
             <v-btn @click="dialog = true" color="primary" dark>Add Agent</v-btn>
             
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
@@ -17,8 +16,17 @@
                                 <v-row>
                                     <v-form ref="form" v-model="valid" class="row">
                                         <v-col cols="12" md="12">
+
                                             <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
-                                              <fieldset class="inline-form">
+                                              
+                                            <p>Save the name exactly as it appears in bookeo, so the system can match the new bookings coming in. Example:</p>
+                                                <ul>
+                                                    <li>Viator <strong>is different of</strong> VIATOR</li>
+                                                    <li>kkday <strong>is different of</strong> Kkday</li>
+                                                </ul>
+                                        </v-col>        
+                                        <v-col cols="12" md="12">
+                                            <fieldset class="inline-form">
                                           <v-text-field
                                                                           v-model="editedItem.phone"
                                                                           label="Phone Number"
@@ -134,19 +142,6 @@
 
         computed: {
             ...mapState(['agents']),
-
-
-            prepaidAgents() {
-
-            return this.agents.filter((a) => { 
-
-                return a.prepaid
-
-              }).map(a => {
-                    
-                    return a.name
-                });
-            },
 
 
             formTitle () {

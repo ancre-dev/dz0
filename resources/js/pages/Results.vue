@@ -56,7 +56,8 @@
                               >
                           </v-select> 
                           <v-select 
-                          
+                          v-model="filters.agent"
+                          :items="agents"
                               label="Agent"
                               multiple
                               >
@@ -164,14 +165,15 @@
          selectedCodes : [],
             status : [],
             transport : [],
-            paymentMethod : []
+            paymentMethod : [],
+            agent : []
           }
     }),
 
     mounted () {
 
 
-            //this.$store.dispatch('fetchResults' )
+            this.$store.dispatch('fetchAgents' )
 
             this.changeRange(this.getDefaultWeek())
 
@@ -181,6 +183,14 @@
     computed : {
 
             ...mapState(['results']),
+
+
+            agents() {
+
+            return this.$store.state.agents.map(a => {
+                    return a.name
+                });
+            },
 
 
             codes()  {
@@ -199,7 +209,9 @@
 
               transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport,
 
-              paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod 
+              paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod,
+
+              agentOpts = this.filters.agent.length == 0 ? this.agents : this.filters.agent 
 
 
               return this.results.filter((r) => {
@@ -213,6 +225,9 @@
               }).filter((r) => {
                 
                 return  paymentMethodOpts.includes(r.paymentMethod)
+              }).filter((r) => {
+                
+                return !r.creationAgent || agentOpts.includes(r.creationAgent)
               })
 
 

@@ -3111,6 +3111,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3175,13 +3183,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchAgents');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), {}, {
-    prepaidAgents: function prepaidAgents() {
-      return this.agents.filter(function (a) {
-        return a.prepaid;
-      }).map(function (a) {
-        return a.name;
-      });
-    },
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Agent' : 'Edit Agent';
     }
@@ -4322,17 +4323,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -4469,6 +4459,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     prepaidBooking: function prepaidBooking() {
       return this.prepaidAgents.includes(this.editedItem.creationAgent);
     },
+    allAgentsNames: function allAgentsNames() {
+      this.$store.state.agents.unshift({
+        id: null,
+        name: "",
+        email: null,
+        prepaid: false,
+        phone: null,
+        commission: 0
+      });
+      return this.agents.map(function (a) {
+        return a.name;
+      });
+    },
     //   get() {
     //     console.log(this.editedItem.creationAgent)
     //       return true
@@ -4580,7 +4583,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   }),
   watch: {
     forLater: function forLater(val) {
-      console.log(val);
+      console.log("WHY", val);
     },
     dialog: function dialog(val) {
       val || this.close();
@@ -4623,7 +4626,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.paymentMethod = 'CC';
       this.editedItem.prepaidBooking = this.prepaidBooking;
       this.dialog = true;
-      this.forLater = this.editedItem.status != 1 ? true : false;
+    },
+    saveAndClose: function saveAndClose() {
+      this.forLater = true;
+      this.save();
     },
     close: function close() {
       var _this4 = this;
@@ -4666,7 +4672,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           _this5.checkIn(response.data[0]);
 
           _this5.saved = true;
-          console.log("forLater", _this5.forLater);
 
           if (_this5.forLater == true) {
             _this5.close();
@@ -7033,6 +7038,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -7124,15 +7130,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         selectedCodes: [],
         status: [],
         transport: [],
-        paymentMethod: []
+        paymentMethod: [],
+        agent: []
       }
     };
   },
   mounted: function mounted() {
-    //this.$store.dispatch('fetchResults' )
+    this.$store.dispatch('fetchAgents');
     this.changeRange(this.getDefaultWeek());
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])), {}, {
+    agents: function agents() {
+      return this.$store.state.agents.map(function (a) {
+        return a.name;
+      });
+    },
     codes: function codes() {
       return this.$store.state.products.map(function (p) {
         return p.code;
@@ -7144,7 +7156,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return o.id;
       }) : this.filters.status,
           transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport,
-          paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod;
+          paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod,
+          agentOpts = this.filters.agent.length == 0 ? this.agents : this.filters.agent;
       return this.results.filter(function (r) {
         return codes.includes(r.code);
       }).filter(function (r) {
@@ -7153,6 +7166,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return !r.transport || transportOpts.includes(r.transport);
       }).filter(function (r) {
         return paymentMethodOpts.includes(r.paymentMethod);
+      }).filter(function (r) {
+        return !r.creationAgent || agentOpts.includes(r.creationAgent);
       });
     },
     selectStatusOpts: function selectStatusOpts() {
@@ -28728,7 +28743,6 @@ var render = function() {
       _c(
         "v-row",
         [
-          _vm._v("\n" + _vm._s(_vm.prepaidAgents) + "\n            "),
           _c(
             "v-btn",
             {
@@ -28833,6 +28847,37 @@ var render = function() {
                                         }
                                       }),
                                       _vm._v(" "),
+                                      _c("p", [
+                                        _vm._v(
+                                          "Save the name exactly as it appears in bookeo, so the system can match the new bookings coming in. Example:"
+                                        )
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("ul", [
+                                        _c("li", [
+                                          _vm._v("Viator "),
+                                          _c("strong", [
+                                            _vm._v("is different of")
+                                          ]),
+                                          _vm._v(" VIATOR")
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("li", [
+                                          _vm._v("kkday "),
+                                          _c("strong", [
+                                            _vm._v("is different of")
+                                          ]),
+                                          _vm._v(" Kkday")
+                                        ])
+                                      ])
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12", md: "12" } },
+                                    [
                                       _c(
                                         "fieldset",
                                         { staticClass: "inline-form" },
@@ -28872,8 +28917,7 @@ var render = function() {
                                         ],
                                         1
                                       )
-                                    ],
-                                    1
+                                    ]
                                   ),
                                   _vm._v(" "),
                                   _c(
@@ -29625,13 +29669,6 @@ var render = function() {
                       }
                     },
                     [
-                      _vm._v(
-                        "\np: " +
-                          _vm._s(_vm.prepaidBooking) +
-                          " -\n" +
-                          _vm._s(_vm.editedItem.prepaidBooking) +
-                          " <\n            "
-                      ),
                       _c(
                         "v-stepper",
                         {
@@ -29795,8 +29832,21 @@ var render = function() {
                                                   attrs: { cols: "12", md: "6" }
                                                 },
                                                 [
-                                                  _c("v-text-field", {
-                                                    attrs: { label: "Agent" },
+                                                  _c("v-select", {
+                                                    ref: "agent",
+                                                    attrs: {
+                                                      items: _vm.allAgentsNames,
+                                                      label: "Agent",
+                                                      "item-text": "name",
+                                                      "item-value": "id",
+                                                      value:
+                                                        _vm.editedItem
+                                                          .creationAgent,
+                                                      "persistent-hint": "",
+                                                      dense: "",
+                                                      outlined: "",
+                                                      "hide-details": ""
+                                                    },
                                                     model: {
                                                       value:
                                                         _vm.editedItem
@@ -30262,38 +30312,9 @@ var render = function() {
                                                 1
                                               ),
                                               _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: { cols: "12", md: "6" }
-                                                },
-                                                [
-                                                  _vm.formTitle !== "Check-in"
-                                                    ? _c("v-checkbox", {
-                                                        class: {
-                                                          hidden: _vm.saved
-                                                        },
-                                                        attrs: {
-                                                          disabled:
-                                                            _vm.editedItem
-                                                              .status == 2,
-                                                          label:
-                                                            "Close after Save"
-                                                        },
-                                                        model: {
-                                                          value: _vm.forLater,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.forLater = $$v
-                                                          },
-                                                          expression: "forLater"
-                                                        }
-                                                      })
-                                                    : _vm._e()
-                                                ],
-                                                1
-                                              )
+                                              _c("v-col", {
+                                                attrs: { cols: "12", md: "6" }
+                                              })
                                             ],
                                             1
                                           ),
@@ -30342,6 +30363,26 @@ var render = function() {
                                                 },
                                                 [_vm._v("Save")]
                                               ),
+                                              _vm._v(" "),
+                                              _vm.formTitle === "New Jump"
+                                                ? _c(
+                                                    "v-btn",
+                                                    {
+                                                      attrs: {
+                                                        color: "blue darken-1",
+                                                        disabled: !_vm.valid
+                                                      },
+                                                      on: {
+                                                        click: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.saveAndClose()
+                                                        }
+                                                      }
+                                                    },
+                                                    [_vm._v("Save and Close")]
+                                                  )
+                                                : _vm._e(),
                                               _vm._v(" "),
                                               _c(
                                                 "v-btn",
@@ -34222,7 +34263,16 @@ var render = function() {
                     }
                   }),
                   _vm._v(" "),
-                  _c("v-select", { attrs: { label: "Agent", multiple: "" } })
+                  _c("v-select", {
+                    attrs: { items: _vm.agents, label: "Agent", multiple: "" },
+                    model: {
+                      value: _vm.filters.agent,
+                      callback: function($$v) {
+                        _vm.$set(_vm.filters, "agent", $$v)
+                      },
+                      expression: "filters.agent"
+                    }
+                  })
                 ],
                 1
               )

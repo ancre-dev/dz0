@@ -34,8 +34,6 @@
         >
 
         <v-dialog v-model="dialog">
-p: {{prepaidBooking}} -
-{{editedItem.prepaidBooking}} <
             <v-stepper vertical v-model="step">
                     <v-row>
 
@@ -78,26 +76,20 @@ p: {{prepaidBooking}} -
                                          </v-col>
                                         <v-col cols="12" md="6" class="inline-form">
                                          
-                                            
-                                            <v-text-field
-                                          v-model="editedItem.creationAgent"
-                                          label="Agent"
-                                          ></v-text-field>
-                                         
-                                            <!-- <v-select
-                                            v-model="editedItem.agent_id"
-                                            :items="agents"
+                                            <v-select
+                                            v-model="editedItem.creationAgent"
+                                            :items="allAgentsNames"
                                             ref="agent"
                                             label="Agent"
                                             item-text="name"
                                             item-value="id"
-                                            :value="editedItem.agent_id || null"
+                                            :value="editedItem.creationAgent"
                                             persistent-hint
                                             dense
                                             outlined
                                             hide-details
                                           ></v-select>
-                                          -->
+                                         
                                           <v-select v-model="editedItem.transport"
                                            :items="['Bus','Airplane','Self Drive']"
                                            required
@@ -231,14 +223,7 @@ p: {{prepaidBooking}} -
                                     </v-col>
                                     
 
-                                    <v-col cols="12" md="6">
-                                      <v-checkbox :disabled="editedItem.status == 2" v-if="formTitle !=='Check-in'" :class="{ hidden : saved }" v-model="forLater"
-                                      label="Close after Save"
-                                      >
-                                      
-                                    </v-checkbox> 
-                                
-                                                            
+                                    <v-col cols="12" md="6">                
                                     </v-col>
 
                                      </v-row>
@@ -250,6 +235,10 @@ p: {{prepaidBooking}} -
                                           <v-btn :class="{ hidden : saved }" text @click="close">Cancel</v-btn>
                                             <v-btn :class="{ hidden : saved }" color="blue darken-1" :disabled="!valid" type="Submit">Save</v-btn>
 
+                                            <v-btn
+                                            v-if="formTitle ==='New Jump'" @click="saveAndClose()"
+                                              color="blue darken-1" :disabled="!valid">Save and Close</v-btn>
+
                                           <v-btn  text :disabled="!saved" @click="nextStep">Continue</v-btn>
                                        </v-card-actions>
                 
@@ -260,7 +249,7 @@ p: {{prepaidBooking}} -
                     <v-form @submit.prevent="addToBasket" v-model="validItems">
                     <v-stepper-step :complete="readyToPay" v-model="forLater" step="2">Add to Basket</v-stepper-step>
 
-                        <v-stepper-content step="2" > <!-- :change="addToBasket" -->
+                        <v-stepper-content step="2" >
 
                         <FilterMerch />
 
@@ -705,6 +694,22 @@ import Purchased from '../components/Purchased.vue'
 
              },
 
+
+            allAgentsNames () {
+
+              this.$store.state.agents.unshift(
+                {id: null, 
+                  name: "", 
+                  email: null,
+                  prepaid : false,
+                  phone : null,
+                  commission : 0,
+                })
+
+              return  this.agents.map(a => a.name)
+
+            },
+
             //   get() {
 
             //     console.log(this.editedItem.creationAgent)
@@ -894,7 +899,7 @@ import Purchased from '../components/Purchased.vue'
 
 
           forLater (val) {
-            console.log(val)
+            console.log("WHY", val)
           },
 
 
@@ -973,11 +978,16 @@ import Purchased from '../components/Purchased.vue'
                 this.editedItem.prepaidBooking = this.prepaidBooking
                 this.dialog = true
 
-                this.forLater = this.editedItem.status != 1 ? true : false;
+                
 
             },
 
 
+            saveAndClose() {
+
+              this.forLater = true
+              this.save()
+            },
             
 
             close () {
@@ -996,10 +1006,9 @@ import Purchased from '../components/Purchased.vue'
                 })
               },
 
+
+
             save () {
-
-
-
 
               this.editedItem.overweight = this.overweight
               this.editedItem.price = this.price
@@ -1046,7 +1055,6 @@ import Purchased from '../components/Purchased.vue'
 
                         this.saved = true;
 
-console.log("forLater", this.forLater)
 
                         if(this.forLater == true) {
 
