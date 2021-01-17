@@ -86,7 +86,6 @@
                                             :value="editedItem.creationAgent"
                                             persistent-hint
                                             dense
-                                            outlined
                                             hide-details
                                           ></v-select>
                                          
@@ -229,7 +228,7 @@
                                      </v-row>
 
                                        <v-card-actions>
-                                         <v-btn v-if="formTitle !=='New Jump' || saved" :class="{ hidden : !saved }" :href="waiver" color="green darken-3" >Get Waiver</v-btn>
+                                         <v-btn v-if="formTitle !=='New Jump' || saved" :href="waiver" color="green darken-3" >Get Waiver</v-btn>
                                             <v-spacer></v-spacer>
                                          
                                           <v-btn :class="{ hidden : saved }" text @click="close">Cancel</v-btn>
@@ -1173,9 +1172,6 @@ import Purchased from '../components/Purchased.vue'
                       { jumpers : this.groupPayJumpers })
                           .then( response => {
 
-
-
-                           // this.save()
                              location.reload();
                               
                           })

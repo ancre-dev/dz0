@@ -16,7 +16,7 @@ class AddClientIdToMerchesTable extends Migration
         Schema::table('merches', function (Blueprint $table) {
 
             $table->uuid('client_id')->after('category');
-             $table->foreign('client_id')->references('id')->on('clients')->nullable();
+            $table->foreign('client_id')->references('id')->on('clients')->nullable();
         });
     }
 

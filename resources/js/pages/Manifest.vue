@@ -9,7 +9,7 @@
           :content="landedloads.length"
           :value="landedloads.length"
         >
-        <v-btn :disabled="landedloads.length == 0" @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon> Minified Loads</v-btn>
+        <v-btn :disabled="landedloads.length == 0" @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon> Minified</v-btn>
         </v-badge>
           <v-spacer></v-spacer>
     
@@ -933,7 +933,7 @@ import DayPicker from '../components/DayPicker.vue'
               hide(flight) {
 
                 flight.expand = false                
-                this.landedloads.push(flight)
+               // this.landedloads.push(flight)
 
               },
 

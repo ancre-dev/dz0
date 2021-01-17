@@ -4322,7 +4322,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -4743,7 +4742,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/payTogether', {
         jumpers: this.groupPayJumpers
       }).then(function (response) {
-        // this.save()
         location.reload();
       })["catch"](function (err) {
         console.log(err);
@@ -5677,8 +5675,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     hide: function hide(flight) {
-      flight.expand = false;
-      this.landedloads.push(flight);
+      flight.expand = false; // this.landedloads.push(flight)
     },
     maximize: function maximize(flightId) {
       var allIndex = this.flights.map(function (f) {
@@ -6913,9 +6910,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
 //
 //
 //
@@ -29843,7 +29837,6 @@ var render = function() {
                                                           .creationAgent,
                                                       "persistent-hint": "",
                                                       dense: "",
-                                                      outlined: "",
                                                       "hide-details": ""
                                                     },
                                                     model: {
@@ -30326,9 +30319,6 @@ var render = function() {
                                                 ? _c(
                                                     "v-btn",
                                                     {
-                                                      class: {
-                                                        hidden: !_vm.saved
-                                                      },
                                                       attrs: {
                                                         href: _vm.waiver,
                                                         color: "green darken-3"
@@ -31556,7 +31546,7 @@ var render = function() {
                 },
                 [
                   _c("v-icon", [_vm._v("mdi-window-minimize")]),
-                  _vm._v(" Minified Loads")
+                  _vm._v(" Minified")
                 ],
                 1
               )

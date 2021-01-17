@@ -73,11 +73,8 @@
              :headers="headers"
              :items="filteredResults"
              :items-per-page="30"
-             
              item-key="id"
-
             :search="name"
-            
            >
              <template v-slot:item.actions="{ item }">
                  <v-btn v-if="item.incomplete" small class="success ma-2" @click="reschedule(item)">
