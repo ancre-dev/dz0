@@ -9,8 +9,8 @@ class Plain extends Model
 
 	protected $fillable = ['name','spots'];
     
- //     public function loads()
-	// {
-	//     return $this->hasMany('Load');
-	// }
+  public function aircraft_log()
+	{
+	    return $this->hasMany('AircraftLogs');
+	}
 }

@@ -8,8 +8,5 @@ class Pilot extends Model
 {
     protected $fillable = ['name', 'weight'];
 
-     public function loads()
-	{
-	    return $this->hasMany('Load');
-	}
+    
 }

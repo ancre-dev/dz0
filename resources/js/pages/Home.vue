@@ -458,7 +458,7 @@
         <template v-slot:item.actions="{ item }">
 
             <v-btn v-if="item.group == 0" icon color="green" class="mx-2" @click="checkIn(item)">
-              <v-icon left>mdi-book-check</v-icon>
+              <v-icon>mdi-book-check</v-icon>
             </v-btn>
             <!-- <v-btn icon small class="ma-2" @click="cancelJump(item)">
               <v-icon left>mdi-cancel</v-icon>

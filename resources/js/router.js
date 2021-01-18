@@ -21,9 +21,10 @@ import Dashboard from './pages/Dashboard'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
 import WeeklyJumps from './pages/WeeklyJumps'
-//import JumpsbyRange from './reports/JumpsbyRange'
 import RangeDetail from './reports/RangeDetail'
 import InstructorsReport from './reports/InstructorsReport'
+import Resource from './pages/Resource'
+import DailyReport from './reports/DailyReport'
 
 
 Vue.use(VueRouter)
@@ -55,6 +56,9 @@ export default new VueRouter({
        
         { path: '/instructorsreport', component: InstructorsReport, name : 'rangereport' },
          { path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
+
+         { path: '/resources', component: Resource },
+         {path : '/dailyreport', component: DailyReport }
 
     ]
 })

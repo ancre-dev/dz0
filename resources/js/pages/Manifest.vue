@@ -646,13 +646,6 @@ import DayPicker from '../components/DayPicker.vue'
           },
 
 
-          // getStatus(val) {//para poner el color
-
-          //   const index = this.status.map(function (s) { return s.id; }).indexOf(val);
-          //   return this.status[index]
-
-          // },
-
 
           getColor(status) {
 
@@ -956,11 +949,11 @@ import DayPicker from '../components/DayPicker.vue'
 
                 const date = new Date(day + "T00:00:00")
                 
-              this.viewingToday = date.isToday() ? true : false
-              this.$store.dispatch('getFlightsbyDate', day)
-              
-              this.viewJumpersList = false
-              this.selectedJumps = null
+                this.viewingToday = date.isToday() ? true : false
+                this.$store.dispatch('getFlightsbyDate', day)
+                
+                this.viewJumpersList = false
+                this.selectedJumps = null
 
           }, 
 

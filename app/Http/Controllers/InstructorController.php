@@ -55,7 +55,7 @@ class InstructorController extends Controller
 
         $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps, 
         SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
-        SUM( IF(j.overweight >= 50,1, 0) ) as wc2
+        SUM( IF(j.overweight > 35,1, 0) ) as wc2
         from jumps j
         INNER join instructors i ON i.id = j.instructor_id 
         WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4

@@ -25,7 +25,7 @@
 		              <!-- <img
 		                :src="`https://cdn.vuetifyjs.com/images/bottom-sheets/${tile.img}`"
 		                :alt="tile.title"
-		              > -->dkdkdkd
+		              > -->
 		            </v-avatar>
 		          </v-list-item-avatar>
 		          <v-list-item-title>LOAD {{ f.number }}</v-list-item-title>

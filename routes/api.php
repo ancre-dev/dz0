@@ -32,6 +32,8 @@ Route::put('flights/land/{id}', 'FlightController@land');
 Route::put('flights/cancel/{id}', 'FlightController@cancel');
 Route::get('flights/{date}', 'FlightController@index');
 
+Route::get('aircraft_logs/{date}', 'AircraftLogController@index');
+
 
 Route::post('jumps/assign/{id}', 'JumpController@assign');
 Route::post('jumps/unassign/{id}', 'JumpController@unassign');
@@ -75,3 +77,7 @@ Route::apiResource('/plains', 'PlainController');
 Route::apiResource('/flights', 'FlightController');
 Route::apiResource('/clients', 'ClientController');
 Route::apiResource('/products', 'ProductController');
+
+Route::apiResource('/sales', 'SaleController');
+Route::apiResource('/resources', 'ResourceController');
+Route::apiResource('/aircraft_logs', 'AircraftLogController');

@@ -32,6 +32,7 @@ class CreateSalesTable extends Migration
             $table->float('cashDiscrepancy')->default(0);
             $table->String('cashNotes')->nullable();
             $table->float('deposited')->default(0);
+            $table->String('report')->nullable();
             $table->uuid('client_id');
             $table->foreign('client_id')->references('id')->on('clients')->nullable();
             $table->timestamps();

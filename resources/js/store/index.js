@@ -42,12 +42,17 @@ export default new Vuex.Store({
         basket : [],
         flightsTotals : [],
 
+        resources : [],
+        plain_logs : []
+
     },
 
-    mutations: {
+        mutations: {
 
+        SET_PLAINLOGS (state, logs) {
+            state.plain_logs = logs
 
-
+        },
 
         SET_BASKET (state, items) {
             state.merch_filters = filters
@@ -137,9 +142,26 @@ export default new Vuex.Store({
         SET_BILL (state, bill) {
             state.bill = bill
         },
+
+        SET_RESOURCE (state, resources) {
+            state.resources = resources
+        }
     },
 
     actions: {
+
+        async fetchReportsbyDate ({ commit }, filter) {
+
+
+             let params = {
+                filter
+            };
+
+            const rflights = await axios.get(`/api/aircraft_logs/` + params.filter )
+            const flights = rflights.data
+            commit('SET_PLAINLOGS', flights)
+
+        },
 
 
         async fetchProducts ({ commit }) {
@@ -363,7 +385,16 @@ export default new Vuex.Store({
             })
 
 
-        }
+        },
+
+        async fetchResources ({ commit }) {
+
+            const rResource = await axios.get(`/api/resources`)
+            const resources = rResource.data
+            commit('SET_RESOURCE', resources)
+
+        },
+
 
     },
 

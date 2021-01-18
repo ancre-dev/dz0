@@ -137,6 +137,8 @@
                 this.editedIndex = this.resources.indexOf(item);
                 this.editedItem = Object.assign({}, item)
 
+
+
                 this.dialog = true
             },
 
@@ -151,6 +153,8 @@
 
 
               save () {
+
+                this.editedItem.client_id = this.$store.state.uuid
 
                 if (this.editedIndex > -1) {
 

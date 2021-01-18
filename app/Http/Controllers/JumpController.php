@@ -328,14 +328,12 @@ GROUP BY jumps.id
             case "today" :
 
 
-            return DB::table('jumps')
-            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-            ->whereDate('startTime', '=', date('Y-m-d'))
-            ->where('status', '!=', 1)
-            ->orderBy('fullName','DESC')
-            ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
-            
-
+                return DB::table('jumps')
+                ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+                ->whereDate('startTime', '=', date('Y-m-d'))
+                ->where('status', '!=', 1)
+                ->orderBy('fullName','DESC')
+                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
             
             default:
 
@@ -458,7 +456,7 @@ GROUP BY jumps.id
 
         $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps, 
         SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
-        SUM( IF(j.overweight >= 50,1, 0) ) as wc2, i.id as detail
+        SUM( IF(j.overweight > 35,1, 0) ) as wc2, i.id as detail
         from jumps j
         INNER join instructors i ON i.id = j.instructor_id
         WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4

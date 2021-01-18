@@ -50,11 +50,6 @@ class AgentController extends Controller
     {
 
         $agent = Agent::find($id);
-
-        
-
-        var_dump($request->all());
-
         return $agent->update($request->all());
     }
 

@@ -2,23 +2,28 @@
     
         <v-main class="pa-2 report_detail" fluid>
           <h1>Daily Report</h1>
-          <h2>Sales</h2>
-          <h2>Staff</h2>
-          <h2>Aircraft</h2>
-          <h2>Packing</h2> 
+          <DailySales />
+          <v-subheader>Staff</v-subheader>
+          <AircraftLogs />
+          <v-subheader>Packing</v-subheader> 
+          <DayPicker />
         </v-main>
     
 </template>
 <style>.report_detail td { text-align: left; }
 /*.report_detail .v-text-field__details { display: none; }*/
+.report_detail .v-subheader { color: #000000; }
 </style>
 <script>
     import { mapState } from 'vuex'
+    import AircraftLogs from '../components/AircraftLogs.vue'
+    import DailySales from '../components/DailySales.vue'
+    import DayPicker from '../components/DayPicker.vue'
     
 
     export default {
 
-     // components : { RangePicker }, 
+      components : { AircraftLogs, DailySales, DayPicker }, 
 
       // props : { id : {type : String, default : "0" }},
       
@@ -82,6 +87,61 @@
         
 
         methods: {
+
+
+          edit(item) { 
+
+                this.editedIndex = this.plains.indexOf(item);
+                this.editedItem = Object.assign({}, item)
+
+                this.dialog = true
+            },
+
+            close () {
+                this.dialog = false
+                this.$nextTick(() => {
+                  this.editedItem = Object.assign({}, this.defaultItem)
+                  this.editedIndex = -1
+                  
+                })
+              },
+
+
+              save () {
+
+                if (this.editedIndex > -1) {
+
+
+                    axios.put('/api/plains/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            Object.assign(this.plains[this.editedIndex], this.editedItem)
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+                  
+                } else {
+
+
+                    axios.post('/api/plains', this.editedItem)
+                    .then( response => {
+
+                        this.plains.push(this.editedItem)
+
+                        this.close();
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+                  
+                }
+
+              }
 
       
         

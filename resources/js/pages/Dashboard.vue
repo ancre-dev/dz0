@@ -83,7 +83,7 @@
               { path: '/instructorsreport', title: 'Totals by Week' },
               { path: '/rangedetail', title: 'Total Count by Day' },
               { path: '/canceled', title: 'Canceled' },
-              //{ path: '/results', title: 'Search' },
+              { path: '/dailyreport', title: 'Daily Report' },
             ]
           },
           { 
