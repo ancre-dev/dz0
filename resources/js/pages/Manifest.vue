@@ -873,14 +873,12 @@ import DayPicker from '../components/DayPicker.vue'
                             
                             const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
-                            
-
                             this.$store.state.flights[index].status = 4
-                            //this.$store.state.flights[index].expand = false
+                            this.$store.state.flights[index].expand = false
 
                             this.$store.state.flights[index].land_time = response.data.land_time
 
-                            this.hide(this.$store.state.flights[index])
+                           // this.hide(this.$store.state.flights[index])
                         })
                         .catch( err => {
                             console.log( err )
@@ -932,8 +930,10 @@ import DayPicker from '../components/DayPicker.vue'
 
               hide(flight) {
 
-                flight.expand = false                
-               // this.landedloads.push(flight)
+                flight.expand = false
+
+                //if ("this.viewingToday")            
+                this.landedloads.push(flight)
 
               },
 
