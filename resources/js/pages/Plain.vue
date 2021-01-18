@@ -1,36 +1,38 @@
 <template>
     <v-main class="pa-2" fluid>
-        <h1>Aircrafts</h1>
+
         <v-row>
-            
-                <v-card color="lighten-1">
-                    <v-toolbar>
-                        <v-toolbar-title>
-                            <span class="headline">New Aircraft</span>
-                        </v-toolbar-title>
-                        <v-spacer></v-spacer>
-                    </v-toolbar>
-                    <v-card-text>
-                        <v-container>
-                            <v-row>
-                                <v-form ref="form" v-model="valid" class="row">
-                                    <v-col cols="12" md="12">
-                                        <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" md="12">
-                                        <v-text-field label="Spots" v-model="editedItem.spots" :rules="spotsRules" required type="number"
-                                        ></v-text-field>
-                                    </v-col>
-                                </v-form>
-                            </v-row>
-                        </v-container>
-                    </v-card-text>
-                    <v-card-actions>
-                        <v-spacer></v-spacer>
-                        <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                        <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
-                    </v-card-actions>
-                </v-card>
+            <v-btn @click="dialog = true" color="primary" dark>Add Aircraft</v-btn>
+                <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
+                    <v-card color="lighten-1">
+                        <v-toolbar>
+                                <v-toolbar-title>
+                                    <span class="headline">{{formTitle}}</span>
+                                </v-toolbar-title>
+                                <v-spacer></v-spacer>
+                            </v-toolbar>
+                        <v-card-text>
+                            <v-container>
+                                <v-row>
+                                    <v-form ref="form" v-model="valid" class="row">
+                                        <v-col cols="12" md="12">
+                                            <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
+                                        </v-col>
+                                        <v-col cols="12" md="12">
+                                            <v-text-field label="Spots" v-model="editedItem.spots" :rules="spotsRules" required type="number"
+                                            ></v-text-field>
+                                        </v-col>
+                                    </v-form>
+                                </v-row>
+                            </v-container>
+                        </v-card-text>
+                        <v-card-actions>
+                            <v-spacer></v-spacer>
+                            <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
+                            <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
+                        </v-card-actions>
+                    </v-card>
+                </v-dialog>
             
         </v-row>
 
@@ -81,7 +83,7 @@
             ...mapState(['plains']),
 
             formTitle () {
-                return this.editedIndex === -1 ? 'New Item' : 'Edit Item'
+                return this.editedIndex === -1 ? 'New Aircraft' : 'Edit Aircraft'
             },
         },
 
