@@ -6,7 +6,7 @@
           <v-subheader>Staff</v-subheader>
           <AircraftLogs />
           <v-subheader>Packing</v-subheader> 
-          <DayPicker />
+          <DayPicker @reloadData="loadData"/>
         </v-main>
     
 </template>
@@ -45,8 +45,7 @@
                 { text : "Loads", align: 'left', value: "total" }
               ],
 
-              currentInstructor : null,
-              currentPilot : null
+              viewingToday : true
              // dialog : false
              
             }
@@ -54,19 +53,7 @@
 
         mounted () {
 
-          // this.$store.dispatch('fetchInstructors')
-          // this.$store.dispatch('fetchPilots')
-
-
-          // this.$store.dispatch('fetchJumpsbyInstructor', {
-          //       range : this.getDefaultWeek()
-
-          //   })
-
-          // this.$store.dispatch('fetchLoadsbyPilot', {
-          //       range : this.getDefaultWeek()
-
-          //   })
+          this.$store.dispatch('fetchReportsbyDate', 'today')
 
 
         },
@@ -141,7 +128,21 @@
                   
                 }
 
-              }
+              },
+
+
+              loadData(day) {
+
+
+                const date = new Date(day + "T00:00:00")
+                
+                this.viewingToday = date.isToday() ? true : false
+                this.$store.dispatch('fetchReportsbyDate', day)
+                
+                this.viewJumpersList = false
+                this.selectedJumps = null
+
+          }, 
 
       
         

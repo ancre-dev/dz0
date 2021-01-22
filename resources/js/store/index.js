@@ -408,15 +408,22 @@ export default new Vuex.Store({
 
             let m_lOpts = state.merch_filters.m_l.length == 0 ? state.m_lOpts : state.merch_filters.m_l,
 
-            colours = state.merch_filters.colour.length == 0 ? state.colours : state.merch_filters.colour,
+                colours = state.merch_filters.colour.length == 0 ? state.colours : state.merch_filters.colour,
 
-            sizes = state.merch_filters.size.length == 0 ? state.sizes : state.merch_filters.size
+                sizes = state.merch_filters.size.length == 0 ? state.sizes : state.merch_filters.size
 
 
-            return state.merch.filter(item => {
+            return state.merch.filter((el) => { 
+
+                return el.category !== 'pckg' && el.category !== 'ow'
+                
+              }).filter(item => {
+
                 return m_lOpts.includes(item.m_l)
               }).filter(item => {
+
                 return colours.includes(item.colour)
+
               }).filter(item => {
                 return sizes.includes(item.size)
               })

@@ -65,9 +65,6 @@
 
         mounted () {
 
-           this.$store.dispatch('fetchReportsbyDate', 'today')
-
-
 
         },
 

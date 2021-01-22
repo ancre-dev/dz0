@@ -88,11 +88,9 @@ export default {
         clearFilter(){
 
             this.filters.size = this.filters.colour = this.filters.m_l = []
+            
 
             this.$store.commit('SET_MERCHFILTERS', this.filters)
-
-
-            
 
         }
 

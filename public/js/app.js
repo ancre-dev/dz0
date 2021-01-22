@@ -2130,9 +2130,7 @@ __webpack_require__.r(__webpack_exports__);
       methods: ['prepaid', 'CC', 'Cash']
     };
   },
-  mounted: function mounted() {
-    this.$store.dispatch('fetchReportsbyDate', 'today');
-  },
+  mounted: function mounted() {},
   computed: {},
   watch: {},
   methods: {}
@@ -4508,6 +4506,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 
@@ -4641,8 +4642,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return a.name;
       });
     },
+    // prepaidBooking () {
+    //   return this.prepaidAgents.includes(this.editedItem.creationAgent) 
+    // },
     prepaidBooking: function prepaidBooking() {
-      return this.prepaidAgents.includes(this.editedItem.creationAgent);
+      // get () {
+      return this.prepaidAgents.includes(this.editedItem.creationAgent); // },
+      // set (val) {
+      //   console.log("prepaidBooking",val)
+      //   this.editedItem.prepaidBooking =val
+      //   return val
+      // }
     },
     allAgentsNames: function allAgentsNames() {
       this.$store.state.agents.unshift({
@@ -4682,6 +4692,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.$store.state.merch.filter(function (el) {
         return el.category !== 'pckg' && el.category !== 'ow';
       });
+    },
+    filteredMerch: function filteredMerch() {
+      return this.$store.getters.filteredMerch;
     },
     pckgs: function pckgs() {
       return this.$store.state.merch.filter(function (el) {
@@ -4753,9 +4766,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    forLater: function forLater(val) {
-      console.log("WHY", val);
-    },
     dialog: function dialog(val) {
       val || this.close();
     },
@@ -4795,7 +4805,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
       this.editedItem.paymentMethod = 'CC';
-      this.editedItem.prepaidBooking = this.prepaidBooking;
+
+      if (this.prepaidBooking) {
+        this.editedItem.prepaidBooking = true;
+      }
+
       this.dialog = true;
     },
     saveAndClose: function saveAndClose() {
@@ -4863,33 +4877,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.checkIn(item); //DISPLAY PURCHASED ITEMS
     },
     addToBasket: function addToBasket() {
-      var _this6 = this;
-
-      var pckg = this.pckgs.find(function (x) {
-        return x.name === _this6.selProdObject.name;
-      });
-      pckg.price = this.price; //package Price after discounts
-
-      pckg.notes = pckg.name;
-      this.basket.bookingItems.push(pckg); //package
-
-      if (this.overweight > 0 && this.editedItem.status == 1) {
-        this.owSurcharge[0].price = this.overweight;
-        this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
-        this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
-      }
-
-      var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems;
-      var selectedMethod = this.editedItem.paymentMethod,
-          prepaidBooking = this.editedItem.prepaidBooking;
-      allItems.forEach(function (el) {
+      // var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
+      //var allItems = this.editedItem.status == 1 ?  :
+      this.allItems = this.basket.billItems.forEach(function (el) {
         el.price = el.price !== "" ? parseFloat(el.price) : 0;
+        el.paymentStatus = "pending";
         el.notes = el.notes ? el.notes : el.name;
-        el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
-        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'pending';
-      });
-      this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
-      this.allItems = allItems;
+      }); // = allItems
+
       this.readyToPay = true;
       this.step = 3;
     },
@@ -4934,27 +4929,53 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     pay: function pay() {
-      var _this7 = this;
+      var _this6 = this;
 
+      if (this.editedItem.status == 1) {
+        var pckg = this.pckgs.find(function (x) {
+          return x.name === _this6.selProdObject.name;
+        });
+        pckg.price = this.editedItem.price = this.price; //package Price after discounts
+
+        pckg.notes = pckg.name;
+        pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
+        this.basket.bookingItems.push(pckg); //package
+
+        if (this.overweight > 0) {
+          this.owSurcharge[0].price = this.overweight;
+          this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
+          this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
+        }
+
+        this.allItems.concat(this.basket.bookingItems);
+        console.log("this.editedItem.status", this.editedItem.status);
+      }
+
+      var selectedMethod = this.editedItem.paymentMethod,
+          prepaidBooking = this.editedItem.prepaidBooking;
+      this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
       this.allItems.forEach(function (el) {
-        el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
+        el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
+
+        if (this.editedItem.group == 0) {
+          el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
+        }
+
+        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus; //This is so I can query the same column from reports
+
+        el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
       });
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: this.allItems
       }).then(function (response) {
-        if (_this7.editedItem.group == 0) {
-          _this7.editedItem.status = _this7.editedItem.status == 1 ? 2 : _this7.editedItem.status; //checkin if not checked in yet
+        if (_this6.editedItem.group == 0) {
+          _this6.editedItem.status = _this6.editedItem.status == 1 ? 2 : _this6.editedItem.status; //checkin if not checked in yet
 
-          _this7.jumps.splice(_this7.editedIndex, 1);
+          _this6.jumps.splice(_this6.editedIndex, 1);
         }
 
-        _this7.save();
+        _this6.save(); // location.reload();
 
-        location.reload(); // this.$store.dispatch('fetchCustomersWithAddons')
-        // if ( this.editedItem.group == 1 ) {
-        //this.$store.dispatch('fetchData')
-        //}
-        // this.close() 
       })["catch"](function (err) {
         console.log(err);
       });
@@ -5115,6 +5136,7 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -7909,19 +7931,12 @@ __webpack_require__.r(__webpack_exports__);
         align: 'left',
         value: "total"
       }],
-      currentInstructor: null,
-      currentPilot: null // dialog : false
+      viewingToday: true // dialog : false
 
     };
   },
-  mounted: function mounted() {// this.$store.dispatch('fetchInstructors')
-    // this.$store.dispatch('fetchPilots')
-    // this.$store.dispatch('fetchJumpsbyInstructor', {
-    //       range : this.getDefaultWeek()
-    //   })
-    // this.$store.dispatch('fetchLoadsbyPilot', {
-    //       range : this.getDefaultWeek()
-    //   })
+  mounted: function mounted() {
+    this.$store.dispatch('fetchReportsbyDate', 'today');
   },
   computed: {//...mapState(['detail']),
   },
@@ -7961,6 +7976,13 @@ __webpack_require__.r(__webpack_exports__);
           console.log(err);
         });
       }
+    },
+    loadData: function loadData(day) {
+      var date = new Date(day + "T00:00:00");
+      this.viewingToday = date.isToday() ? true : false;
+      this.$store.dispatch('fetchReportsbyDate', day);
+      this.viewJumpersList = false;
+      this.selectedJumps = null;
     }
   }
 });
@@ -31108,9 +31130,16 @@ var render = function() {
                                         [
                                           _c("FilterMerch"),
                                           _vm._v(" "),
+                                          _c("small", [
+                                            _vm._v(
+                                              "Total Items " +
+                                                _vm._s(_vm.filteredMerch.length)
+                                            )
+                                          ]),
+                                          _vm._v(" "),
                                           _c("v-autocomplete", {
                                             attrs: {
-                                              items: _vm.merch,
+                                              items: _vm.filteredMerch,
                                               label:
                                                 "Search for Merch, Addons, Tips, or Split Payment",
                                               "item-text": "name",
@@ -31572,11 +31601,21 @@ var render = function() {
                                         "v-stepper-content",
                                         { attrs: { step: "3" } },
                                         [
+                                          _vm._v(
+                                            "\n                          -- " +
+                                              _vm._s(
+                                                _vm.editedItem.prepaidBooking
+                                              ) +
+                                              "\n                                    "
+                                          ),
                                           _c("v-checkbox", {
                                             class: {
                                               hidden: _vm.editedItem.status == 2
                                             },
-                                            attrs: { label: "Prepaid Booking" },
+                                            attrs: {
+                                              label: "Prepaid Booking",
+                                              value: true
+                                            },
                                             model: {
                                               value:
                                                 _vm.editedItem.prepaidBooking,
@@ -33008,6 +33047,7 @@ var render = function() {
                                                             "v-btn",
                                                             {
                                                               attrs: {
+                                                                disabled: !_vm.viewingToday,
                                                                 small: "",
                                                                 color: "green",
                                                                 "text-color":
@@ -33057,6 +33097,7 @@ var render = function() {
                                                             "v-btn",
                                                             {
                                                               attrs: {
+                                                                disabled: !_vm.viewingToday,
                                                                 small: "",
                                                                 color:
                                                                   "green lighten-5",
@@ -33148,6 +33189,7 @@ var render = function() {
                                                                 key:
                                                                   assigned_jump.jumpId,
                                                                 attrs: {
+                                                                  disabled: !_vm.viewingToday,
                                                                   close: ""
                                                                 },
                                                                 on: {
@@ -33236,6 +33278,7 @@ var render = function() {
                                                           "v-btn",
                                                           {
                                                             attrs: {
+                                                              disabled: !_vm.viewingToday,
                                                               icon: "",
                                                               depressed: "",
                                                               small: ""
@@ -35567,7 +35610,7 @@ var render = function() {
       _vm._v(" "),
       _c("v-subheader", [_vm._v("Packing")]),
       _vm._v(" "),
-      _c("DayPicker")
+      _c("DayPicker", { on: { reloadData: _vm.loadData } })
     ],
     1
   )
@@ -99550,7 +99593,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       var m_lOpts = state.merch_filters.m_l.length == 0 ? state.m_lOpts : state.merch_filters.m_l,
           colours = state.merch_filters.colour.length == 0 ? state.colours : state.merch_filters.colour,
           sizes = state.merch_filters.size.length == 0 ? state.sizes : state.merch_filters.size;
-      return state.merch.filter(function (item) {
+      return state.merch.filter(function (el) {
+        return el.category !== 'pckg' && el.category !== 'ow';
+      }).filter(function (item) {
         return m_lOpts.includes(item.m_l);
       }).filter(function (item) {
         return colours.includes(item.colour);

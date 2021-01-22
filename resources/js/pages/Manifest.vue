@@ -269,13 +269,14 @@
                   
                           <v-col cols="6" md="6">
                   
-                            <v-btn v-if="flight.status < 3 && flight.status > 0 && flight.assigned_jumps !== null && flight.assigned_jumps.length > 0" small color="green" text-color="white"
+                            <v-btn :disabled="!viewingToday" v-if="flight.status < 3 && flight.status > 0 && flight.assigned_jumps !== null && flight.assigned_jumps.length > 0" small color="green" text-color="white"
                             @click="depart(flight.id)"  
                             >
                               <v-icon>mdi-airplane-takeoff</v-icon> Depart
                             </v-btn>
                             <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
-                            <v-btn @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
+                            
+                            <v-btn :disabled="!viewingToday" @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
                               <v-icon>mdi-airplane-landing</v-icon> Land
                             </v-btn>
                             <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
@@ -287,7 +288,7 @@
                               active-class="primary--text"
                               
                                                      >
-                              <v-chip close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
+                              <v-chip :disabled="!viewingToday" close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
                   
                               @click:close="remove_jump(flight.id, assigned_jump.jumpId, f)"
                               >
@@ -305,7 +306,7 @@
                     <v-row>
                       <v-col>
                   
-                        <p><strong>Notes:</strong> {{flight.notes}} <v-btn icon depressed small @click="edit(flight)">
+                        <p><strong>Notes:</strong> {{flight.notes}} <v-btn :disabled="!viewingToday" icon depressed small @click="edit(flight)">
                               <v-icon center>mdi-pencil</v-icon> 
                             </v-btn ></p>
                       </v-col>

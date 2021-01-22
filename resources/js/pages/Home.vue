@@ -252,10 +252,12 @@
 
                         <FilterMerch />
 
+                        <small>Total Items {{ filteredMerch.length }}</small>
+
 
                           <v-autocomplete @change="setItemValue"
                                         v-model="basket.billItems"
-                                        :items="merch"
+                                        :items="filteredMerch"
                                         label="Search for Merch, Addons, Tips, or Split Payment"
                                         item-text="name"
                                         item-value="id"
@@ -264,6 +266,7 @@
                                         hide-no-data
                                         prepend-icon="mdi-magnify"
                                         return-object
+                                        
                                       >
                                         <template v-slot:selection="data">
                                           <template v-if="data.item.category === 'addons'">
@@ -374,10 +377,10 @@
                           <v-stepper-step step="3">Payment</v-stepper-step>
                           
                                   <v-stepper-content step="3">
-                          
-                                    <v-checkbox
+                          -- {{editedItem.prepaidBooking}}
+                                    <v-checkbox 
                                     :class="{ hidden : editedItem.status == 2 }"
-                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking" />
+                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking" :value="true"/>
                           
                                     <v-text-field
                                     :class="{ hidden : editedItem.status == 2 }"
@@ -687,9 +690,26 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
+             // prepaidBooking () {
+
+             //   return this.prepaidAgents.includes(this.editedItem.creationAgent) 
+
+             // },
+
              prepaidBooking () {
 
-               return this.prepaidAgents.includes(this.editedItem.creationAgent) 
+                // get () {
+                  return this.prepaidAgents.includes(this.editedItem.creationAgent) 
+                // },
+
+                // set (val) {
+
+                //   console.log("prepaidBooking",val)
+                //   this.editedItem.prepaidBooking =val
+
+                //   return val
+
+                // }
 
              },
 
@@ -754,6 +774,15 @@ import Purchased from '../components/Purchased.vue'
               })
 
             },
+
+
+            filteredMerch() {
+
+                return this.$store.getters.filteredMerch
+            },
+
+
+
 
             pckgs() {
               return this.$store.state.merch.filter((el) => { 
@@ -873,11 +902,6 @@ import Purchased from '../components/Purchased.vue'
         watch: {
 
 
-          forLater (val) {
-            console.log("WHY", val)
-          },
-
-
           dialog (val) {
             val || this.close()
             },
@@ -924,10 +948,8 @@ import Purchased from '../components/Purchased.vue'
               axios.put('/api/jumps/cancel/' + item.id)
                         .then( response => {
 
-                          // console.log(response.data)
-
+                        // console.log(response.data)
                         this.customers.push(response.data)
-
                         this.jumps.splice(index, 1)
                             
                         })
@@ -950,7 +972,14 @@ import Purchased from '../components/Purchased.vue'
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
                 this.basket.customer_id = this.editedItem.customer_id
                 this.editedItem.paymentMethod = 'CC'
-                this.editedItem.prepaidBooking = this.prepaidBooking
+
+                if ( this.prepaidBooking ) {
+
+                  this.editedItem.prepaidBooking =  true
+
+                }
+
+                
                 this.dialog = true
 
                 
@@ -1069,48 +1098,30 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
-            addToBasket() {  
+            addToBasket() {
+
+                  // var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
+
+                 //var allItems = this.editedItem.status == 1 ?  :
 
 
+                  
+                  
 
-                var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
-
-                pckg.price = this.price //package Price after discounts
-                pckg.notes = pckg.name
-                this.basket.bookingItems.push(pckg) //package
-
-
-                  if ( this.overweight > 0 && this.editedItem.status == 1)  {
-
-
-                    this.owSurcharge[0].price = this.overweight
-                    this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1"
-
-
-                    this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
-
-                  }
-
-          
-                  var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
-
-                  var selectedMethod = this.editedItem.paymentMethod,
-                  prepaidBooking = this.editedItem.prepaidBooking
-
-                  allItems.forEach(function (el) {
+                this.allItems = this.basket.billItems.forEach(function (el) {
 
                       el.price = el.price !== "" ? parseFloat(el.price) : 0
-                      
+
+                      el.paymentStatus =  "pending"
+
                       el.notes = el.notes ? el.notes : el.name
-                      el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
-                      el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : 'pending'
 
 
                   })
 
-            this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
+            
 
-            this.allItems = allItems
+            // = allItems
                             this.readyToPay = true
                             this.step = 3
             },
@@ -1156,7 +1167,7 @@ import Purchased from '../components/Purchased.vue'
 
             groupPay () {
 
-              this.editedItem.group = 1;
+              this.editedItem.group = 1
               this.pay()
 
             },
@@ -1166,6 +1177,7 @@ import Purchased from '../components/Purchased.vue'
 
               this.groupPayJumpers.forEach(function (el) {
                 el.status = 2
+
               })
 
                     axios.put('/api/customers/payTogether', 
@@ -1181,19 +1193,60 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
-
-
-
             pay () {
 
+              if ( this.editedItem.status == 1 )  {
+
+                
+                  var pckg = this.pckgs.find(x => x.name === this.selProdObject.name)
+
+                    pckg.price = this.editedItem.price = this.price //package Price after discounts
+                    pckg.notes = pckg.name
+                    pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
+
+
+                  this.basket.bookingItems.push(pckg) //package
+
+
+                  if ( this.overweight > 0)  {
+
+                    this.owSurcharge[0].price = this.overweight
+                    this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1"
+
+                    this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
+
+                  }
+
+                  this.allItems.concat(this.basket.bookingItems)
+
+
+                  console.log("this.editedItem.status", this.editedItem.status)
+              }
+
+
+              var selectedMethod = this.editedItem.paymentMethod,
+                  prepaidBooking = this.editedItem.prepaidBooking
+
+
+              this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
 
               this.allItems.forEach(function (el) {
+                  el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
 
-                  el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus
+
+                  if (this.editedItem.group == 0 ) {
+
+                      el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus
+                  }
+
+                  el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
+
+                  //This is so I can query the same column from reports
+                  el.paymentMethod =  prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod
               })
 
 
-                    axios.put('/api/customers/shop/' + this.basket.customer_id, 
+                axios.put('/api/customers/shop/' + this.basket.customer_id, 
                       { billItems : this.allItems })
                           .then( response => {
 
@@ -1203,13 +1256,8 @@ import Purchased from '../components/Purchased.vue'
                         }
                             this.save()
                               
-                           location.reload();
-                             // this.$store.dispatch('fetchCustomersWithAddons')
-
-                            // if ( this.editedItem.group == 1 ) {
-                              //this.$store.dispatch('fetchData')
-                            //}
-                             // this.close() 
+                          // location.reload();
+                         
                              
                               
                           })

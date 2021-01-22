@@ -416,10 +416,6 @@ class CustomerController extends Controller
               ->increment('qty');
 
 
-//var_dump($stock);
-
-//$purchased = collect($purchased)->unique('id');
-//return $stock;
        return $customer->merch()->detach();
 
 
@@ -428,11 +424,22 @@ class CustomerController extends Controller
 
 
     public function payTogether(Request $request) {
+        
 
-    $jumpers = collect($request->jumpers)->pluck('id');
-    return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
+        $jumpers = collect($request->jumpers);
 
-}
+        $jumpers = $jumpers->pluck('id');
+        $customers = $jumpers->pluck('customer_id');
+
+
+        $affected = DB::table('bills')
+                        ->whereIn('customer_id', $customers)
+                  ->update(['paymentStatus' => "paid"]);
+
+
+        return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
+
+    }
 
 
 
