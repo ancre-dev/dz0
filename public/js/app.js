@@ -4507,8 +4507,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 
 
@@ -4623,7 +4621,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       priceReq: [function (v) {
         return !!v || 'Required';
       }],
-      step: 1,
+      step: 3,
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -4645,14 +4643,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     // prepaidBooking () {
     //   return this.prepaidAgents.includes(this.editedItem.creationAgent) 
     // },
-    prepaidBooking: function prepaidBooking() {
-      // get () {
-      return this.prepaidAgents.includes(this.editedItem.creationAgent); // },
-      // set (val) {
-      //   console.log("prepaidBooking",val)
-      //   this.editedItem.prepaidBooking =val
-      //   return val
-      // }
+    prepaidBooking: {
+      get: function get() {
+        return this.prepaidAgents.includes(this.editedItem.creationAgent);
+      },
+      set: function set(val) {
+        console.log("pBooking val", val);
+        this.editedItem.prepaidBooking = val;
+        console.log("editedItem pB", this.editedItem.prepaidBooking);
+        return val;
+      }
     },
     allAgentsNames: function allAgentsNames() {
       this.$store.state.agents.unshift({
@@ -4719,11 +4719,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return x.code === _this.editedItem.code;
       }) : null;
     },
-    price: function price() {
-      var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
-      var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
-      pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
-      return discount !== 0 ? pckg_price - discount : pckg_price;
+    price: {
+      get: function get() {
+        var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
+        var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
+        pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
+        return discount !== 0 ? pckg_price - discount : pckg_price;
+      },
+      set: function set(val) {
+        this.editedItem.price = val;
+        return val;
+      }
     },
     splitPayBalance: function splitPayBalance() {
       return this.basket.billItems.length > 0 ? this.basket.billItems.find(function (m) {
@@ -4761,8 +4767,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return noCredit.length > 0 ? this.sum(noCredit, 'price') : 0;
     },
     total: function total() {
-      var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) || 0;
-      return p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0) + this.merch_total || 0;
+      console.log("TOTAL this", this.prepaidBooking);
+      console.log("TOTAL editedItem", this.editedItem.prepaidBooking);
+      console.log("prince in TOTAL", this.price);
+      console.log("editedItem price in TOTAL", this.editedItem.price);
+      var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0;
+      return p + parseFloat(this.overweight) + this.merch_total || 0;
     }
   }),
   watch: {
@@ -4804,12 +4814,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem = Object.assign({}, item);
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
-      this.editedItem.paymentMethod = 'CC';
+      this.editedItem.paymentMethod = 'CC'; // if ( this.prepaidBooking ) {
+      //   this.editedItem.prepaidBooking =  true
+      // }
 
-      if (this.prepaidBooking) {
-        this.editedItem.prepaidBooking = true;
-      }
-
+      this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
       this.dialog = true;
     },
     saveAndClose: function saveAndClose() {
@@ -30530,7 +30539,6 @@ var render = function() {
                                                         _vm.editedItem
                                                           .creationAgent,
                                                       "persistent-hint": "",
-                                                      dense: "",
                                                       "hide-details": ""
                                                     },
                                                     model: {
@@ -30557,7 +30565,6 @@ var render = function() {
                                                         "Self Drive"
                                                       ],
                                                       required: "",
-                                                      dense: "",
                                                       label: "Transport"
                                                     },
                                                     model: {
@@ -31601,33 +31608,17 @@ var render = function() {
                                         "v-stepper-content",
                                         { attrs: { step: "3" } },
                                         [
-                                          _vm._v(
-                                            "\n                          -- " +
-                                              _vm._s(
-                                                _vm.editedItem.prepaidBooking
-                                              ) +
-                                              "\n                                    "
-                                          ),
                                           _c("v-checkbox", {
                                             class: {
                                               hidden: _vm.editedItem.status == 2
                                             },
-                                            attrs: {
-                                              label: "Prepaid Booking",
-                                              value: true
-                                            },
+                                            attrs: { label: "Prepaid Booking" },
                                             model: {
-                                              value:
-                                                _vm.editedItem.prepaidBooking,
+                                              value: _vm.prepaidBooking,
                                               callback: function($$v) {
-                                                _vm.$set(
-                                                  _vm.editedItem,
-                                                  "prepaidBooking",
-                                                  $$v
-                                                )
+                                                _vm.prepaidBooking = $$v
                                               },
-                                              expression:
-                                                "editedItem.prepaidBooking"
+                                              expression: "prepaidBooking"
                                             }
                                           }),
                                           _vm._v(" "),

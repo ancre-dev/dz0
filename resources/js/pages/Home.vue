@@ -85,14 +85,12 @@
                                             item-value="id"
                                             :value="editedItem.creationAgent"
                                             persistent-hint
-                                            dense
                                             hide-details
                                           ></v-select>
                                          
                                           <v-select v-model="editedItem.transport"
                                            :items="['Bus','Airplane','Self Drive']"
                                            required
-                                           dense
                                            label="Transport"
                                            >
                                            </v-select>
@@ -266,7 +264,7 @@
                                         hide-no-data
                                         prepend-icon="mdi-magnify"
                                         return-object
-                                        
+
                                       >
                                         <template v-slot:selection="data">
                                           <template v-if="data.item.category === 'addons'">
@@ -377,10 +375,10 @@
                           <v-stepper-step step="3">Payment</v-stepper-step>
                           
                                   <v-stepper-content step="3">
-                          -- {{editedItem.prepaidBooking}}
+                          
                                     <v-checkbox 
                                     :class="{ hidden : editedItem.status == 2 }"
-                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking" :value="true"/>
+                                     v-model="prepaidBooking" label="Prepaid Booking"/>
                           
                                     <v-text-field
                                     :class="{ hidden : editedItem.status == 2 }"
@@ -651,7 +649,7 @@ import Purchased from '../components/Purchased.vue'
 
 
 
-                    step : 1,
+                    step : 3,
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -696,27 +694,30 @@ import Purchased from '../components/Purchased.vue'
 
              // },
 
-             prepaidBooking () {
+             prepaidBooking : {
 
-                // get () {
+                get () {
                   return this.prepaidAgents.includes(this.editedItem.creationAgent) 
-                // },
+                },
 
-                // set (val) {
+                set (val) {
 
-                //   console.log("prepaidBooking",val)
-                //   this.editedItem.prepaidBooking =val
+                   console.log("pBooking val",val)
 
-                //   return val
+                   this.editedItem.prepaidBooking = val
 
-                // }
+                   console.log("editedItem pB", this.editedItem.prepaidBooking)
+
+                  return val
+
+                }
 
              },
 
 
             allAgentsNames () {
 
-              this.$store.state.agents.unshift(
+              this.$store.state.agents.unshift (
                 {id: null, 
                   name: null, 
                   email: null,
@@ -815,18 +816,31 @@ import Purchased from '../components/Purchased.vue'
 
 
 
-            price() {
+            price : {
 
-
+              get() {
+            
+            
                 const discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
-
+            
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
-
-
+            
+            
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
-
+            
                 return discount !== 0 ? pckg_price - discount : pckg_price
-                  
+                              
+              },
+
+              set(val) {
+
+                this.editedItem.price = val
+
+                return val
+
+
+
+              }
             },
 
             splitPayBalance() {
@@ -892,10 +906,18 @@ import Purchased from '../components/Purchased.vue'
 
             total () {
 
-                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.editedItem.price) || 0;
+              console.log("TOTAL this", this.prepaidBooking)
+              console.log("TOTAL editedItem", this.editedItem.prepaidBooking)
 
-                return (( p + parseFloat(this.overweight) + (parseFloat(this.editedItem.tips) || 0)  +  this.merch_total ) ) || 0
+              console.log("prince in TOTAL", this.price)
+              console.log("editedItem price in TOTAL", this.editedItem.price)
+
+                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0;
+
+                return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
             },
+
+
 
         },
 
@@ -973,11 +995,13 @@ import Purchased from '../components/Purchased.vue'
                 this.basket.customer_id = this.editedItem.customer_id
                 this.editedItem.paymentMethod = 'CC'
 
-                if ( this.prepaidBooking ) {
+                // if ( this.prepaidBooking ) {
 
-                  this.editedItem.prepaidBooking =  true
+                //   this.editedItem.prepaidBooking =  true
 
-                }
+                // }
+
+                this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
                 
                 this.dialog = true
