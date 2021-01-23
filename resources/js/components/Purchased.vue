@@ -9,32 +9,32 @@
      	                                 	      >
      	                                 	        {{item.notes}} ${{item.price}} 
      	                                 	      </v-list-item-content>
-     	                                 	    </template>
+     	                                 	</template>
      	                                 	     	                     
-     	                                 	    <template v-else-if="item.category === 'merch'">
+     	                                 	<template v-else-if="item.category === 'merch'">
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
      	                                 	          {{item.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
      	                                 	          
      	                                 	        </v-list-item-content>
-     	                                 	    </template>
+     	                                 	</template>
      	                                 	     	
-     	                                 	    <template v-else-if="item.category === 'tips'">
+     	                                 	<template v-else-if="item.category === 'tips'">
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
      	                                 	          {{ item.name }} {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
-     	                                 	    </template>
+     	                                 	</template>
      	                                 	     	
-     	                                 	    <template v-else-if="item.category === 'split'">
+     	                                 	<template v-else-if="item.category === 'split'">
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
      	                                 	          {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
-     	                                 	    </template>
+     	                                 	</template>
 
 
      	                                 	    <v-list-item-avatar>
