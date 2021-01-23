@@ -4648,9 +4648,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return this.prepaidAgents.includes(this.editedItem.creationAgent);
       },
       set: function set(val) {
-        console.log("pBooking val", val);
+        this.price = val ? this.price : 0;
         this.editedItem.prepaidBooking = val;
-        console.log("editedItem pB", this.editedItem.prepaidBooking);
         return val;
       }
     },
@@ -31433,7 +31432,9 @@ var render = function() {
                                                                                 _vm.$set(
                                                                                   item,
                                                                                   "price",
-                                                                                  $$v
+                                                                                  _vm._n(
+                                                                                    $$v
+                                                                                  )
                                                                                 )
                                                                               },
                                                                               expression:

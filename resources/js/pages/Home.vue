@@ -329,7 +329,7 @@
                                       
                                       </v-list-item-content>
                                       <v-list-item-action>
-                                        <v-text-field v-model="item.price" type="number" :rules="priceReq" label="Amount $"></v-text-field>
+                                        <v-text-field v-model.number="item.price" type="number" :rules="priceReq" label="Amount $"></v-text-field>
                                       </v-list-item-action>
                                     </template>
 
@@ -697,16 +697,15 @@ import Purchased from '../components/Purchased.vue'
              prepaidBooking : {
 
                 get () {
+
                   return this.prepaidAgents.includes(this.editedItem.creationAgent) 
                 },
 
                 set (val) {
 
-                   console.log("pBooking val",val)
 
-                   this.editedItem.prepaidBooking = val
-
-                   console.log("editedItem pB", this.editedItem.prepaidBooking)
+                   this.price = val ? this.price : 0
+                    this.editedItem.prepaidBooking = val
 
                   return val
 
