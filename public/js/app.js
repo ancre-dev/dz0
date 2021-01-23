@@ -4507,6 +4507,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4544,8 +4551,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'fullName'
-      }, // { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
-      {
+      }, {
+        text: 'Agent',
+        align: 'start',
+        sortable: true,
+        value: 'creationAgent'
+      }, {
         text: '',
         value: 'actions',
         sortable: false
@@ -4621,7 +4632,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       priceReq: [function (v) {
         return !!v || 'Required';
       }],
-      step: 3,
+      step: 1,
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -4640,15 +4651,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return a.name;
       });
     },
-    // prepaidBooking () {
-    //   return this.prepaidAgents.includes(this.editedItem.creationAgent) 
-    // },
     prepaidBooking: {
       get: function get() {
         return this.prepaidAgents.includes(this.editedItem.creationAgent);
       },
       set: function set(val) {
-        this.price = val ? this.price : 0;
+        this.editedItem.discount = val ? this.price : 0;
         this.editedItem.prepaidBooking = val;
         return val;
       }
@@ -4668,8 +4676,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     min_dob: function min_dob() {
       var d = new Date();
-      d.setFullYear(d.getFullYear() - 18); // d.toLocaleString({timeZone: 'America/Phoenix'})
-
+      d.setFullYear(d.getFullYear() - 18);
       var month = '' + (d.getMonth() + 1),
           day = '' + d.getDate(),
           year = d.getFullYear();
@@ -4766,11 +4773,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return noCredit.length > 0 ? this.sum(noCredit, 'price') : 0;
     },
     total: function total() {
-      console.log("TOTAL this", this.prepaidBooking);
-      console.log("TOTAL editedItem", this.editedItem.prepaidBooking);
-      console.log("prince in TOTAL", this.price);
-      console.log("editedItem price in TOTAL", this.editedItem.price);
-      var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0;
+      var p = this.prepaidBooking ? 0 : this.price || 0;
+      console.log("TOTAL this", this.prepaidBooking) - console.log("TOTAL editedItem", this.editedItem.prepaidBooking);
       return p + parseFloat(this.overweight) + this.merch_total || 0;
     }
   }),
@@ -7900,6 +7904,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 
@@ -8423,7 +8429,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nhr { margin: 1em 0 1em 0\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -8480,7 +8486,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.report_detail td { text-align: left;\n}\n/*.report_detail .v-text-field__details { display: none; }*/\n.report_detail .v-subheader { color: #000000;\n}\n", ""]);
+exports.push([module.i, "\n.report_detail td { text-align: left;\n}\n.report_detail .v-subheader { color: #000000;\n}\n", ""]);
 
 // exports
 
@@ -30529,11 +30535,12 @@ var render = function() {
                                                 [
                                                   _c("v-select", {
                                                     ref: "agent",
+                                                    staticClass: "hasnull",
                                                     attrs: {
                                                       items: _vm.allAgentsNames,
                                                       label: "Agent",
                                                       "item-text": "name",
-                                                      "item-value": "id",
+                                                      "item-value": "name",
                                                       value:
                                                         _vm.editedItem
                                                           .creationAgent,
@@ -31643,33 +31650,8 @@ var render = function() {
                                               expression: "price"
                                             }
                                           }),
-                                          _vm._v(
-                                            "\n                                    " +
-                                              _vm._s(_vm.owSurcharge.name) +
-                                              "\n                                        "
-                                          ),
-                                          _vm.editedItem.status == 1
-                                            ? _c("v-text-field", {
-                                                class: {
-                                                  hidden: _vm.overweight == 0
-                                                },
-                                                attrs: {
-                                                  type: "number",
-                                                  readonly: "",
-                                                  label: _vm.owSurcharge[0].name
-                                                },
-                                                model: {
-                                                  value: _vm.overweight,
-                                                  callback: function($$v) {
-                                                    _vm.overweight = $$v
-                                                  },
-                                                  expression: "overweight"
-                                                }
-                                              })
-                                            : _vm._e(),
                                           _vm._v(" "),
                                           _c("v-text-field", {
-                                            ref: "discount",
                                             staticClass: "discount",
                                             class: {
                                               hidden: _vm.editedItem.status == 2
@@ -31693,6 +31675,26 @@ var render = function() {
                                               expression: "editedItem.discount"
                                             }
                                           }),
+                                          _vm._v(" "),
+                                          _vm.editedItem.status == 1
+                                            ? _c("v-text-field", {
+                                                class: {
+                                                  hidden: _vm.overweight == 0
+                                                },
+                                                attrs: {
+                                                  type: "number",
+                                                  readonly: "",
+                                                  label: _vm.owSurcharge[0].name
+                                                },
+                                                model: {
+                                                  value: _vm.overweight,
+                                                  callback: function($$v) {
+                                                    _vm.overweight = _vm._n($$v)
+                                                  },
+                                                  expression: "overweight"
+                                                }
+                                              })
+                                            : _vm._e(),
                                           _vm._v(" "),
                                           _c("Purchased", {
                                             attrs: {

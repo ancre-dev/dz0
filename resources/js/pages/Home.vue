@@ -82,10 +82,11 @@
                                             ref="agent"
                                             label="Agent"
                                             item-text="name"
-                                            item-value="id"
+                                            item-value="name"
                                             :value="editedItem.creationAgent"
                                             persistent-hint
                                             hide-details
+                                            class="hasnull"
                                           ></v-select>
                                          
                                           <v-select v-model="editedItem.transport"
@@ -385,18 +386,20 @@
                                      ref="price" readonly type="number" v-model="price"
                                                      :label="editedItem.productName || 'Package Price'"
                                         ></v-text-field>
-                                    {{owSurcharge.name}}
+
+                                      <v-text-field
+                                     :class="{ hidden : editedItem.status == 2 }"
+                                       :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" value="0"
+                                                  label="Discount"
+                                     ></v-text-field>
+                                    
                                         <v-text-field v-if="editedItem.status == 1"
                                          :class="{ hidden : overweight == 0  }" type="number" readonly
-                                        v-model="overweight"
+                                        v-model.number="overweight"
                                         :label="owSurcharge[0].name"
                                         ></v-text-field>
                           
-                                        <v-text-field
-                                        :class="{ hidden : editedItem.status == 2 }"
-                                          :disabled="editedItem.prepaidBooking" class="discount" ref="discount" type="number" v-model="editedItem.discount" value="0"
-                                                     label="Discount"
-                                        ></v-text-field>
+                                        
                                     
                                    <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
                                        
@@ -491,12 +494,16 @@
 
 </template>
 
-<style>hr { margin: 1em 0 1em 0  }
+<style>
 .v-input--radio-group--column .v-input--radio-group__input {
     flex-direction: row;
     justify-content: space-around;
 
     label { margin:0; }
+}
+
+.discount .v-input input:disabled {
+    color: transparent;
 }
 
 h3 { text-align: right; }
@@ -555,8 +562,8 @@ import Purchased from '../components/Purchased.vue'
                     { text: '', value: 'group', align: 'start', sortable: true },
                     { text: 'Date', align: 'start', sortable: false, value: 'startTime', dataType: "Date"},
                     { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
-                    { text: 'Jumper', align: 'start', sortable: true, value: 'fullName', },
-                   // { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
+                    { text: 'Jumper', align: 'start', sortable: true, value: 'fullName' },
+                    { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent' },
                     { text: '', value: 'actions', sortable: false },
                 ],
 
@@ -649,7 +656,7 @@ import Purchased from '../components/Purchased.vue'
 
 
 
-                    step : 3,
+                    step : 1,
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -688,12 +695,6 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
-             // prepaidBooking () {
-
-             //   return this.prepaidAgents.includes(this.editedItem.creationAgent) 
-
-             // },
-
              prepaidBooking : {
 
                 get () {
@@ -703,8 +704,7 @@ import Purchased from '../components/Purchased.vue'
 
                 set (val) {
 
-
-                   this.price = val ? this.price : 0
+                   this.editedItem.discount = val ? this.price : 0
                     this.editedItem.prepaidBooking = val
 
                   return val
@@ -734,8 +734,6 @@ import Purchased from '../components/Purchased.vue'
               var d = new Date();
 
               d.setFullYear(d.getFullYear() - 18)
-              // d.toLocaleString({timeZone: 'America/Phoenix'})
-
               var month = '' + (d.getMonth() + 1),
               day = '' + d.getDate(),
               year = d.getFullYear();
@@ -905,13 +903,10 @@ import Purchased from '../components/Purchased.vue'
 
             total () {
 
-              console.log("TOTAL this", this.prepaidBooking)
-              console.log("TOTAL editedItem", this.editedItem.prepaidBooking)
+                 var p = this.prepaidBooking ? 0 : this.price || 0;
 
-              console.log("prince in TOTAL", this.price)
-              console.log("editedItem price in TOTAL", this.editedItem.price)
-
-                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0;
+console.log("TOTAL this", this.prepaidBooking)
+-              console.log("TOTAL editedItem", this.editedItem.prepaidBooking)
 
                 return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
             },
@@ -1000,7 +995,7 @@ import Purchased from '../components/Purchased.vue'
 
                 // }
 
-                this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
+                 this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
                 
                 this.dialog = true

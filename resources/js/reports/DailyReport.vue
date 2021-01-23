@@ -10,8 +10,10 @@
         </v-main>
     
 </template>
-<style>.report_detail td { text-align: left; }
-/*.report_detail .v-text-field__details { display: none; }*/
+<style>
+
+.report_detail td { text-align: left; }
+
 .report_detail .v-subheader { color: #000000; }
 </style>
 <script>
