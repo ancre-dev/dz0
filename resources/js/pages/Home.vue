@@ -13,7 +13,7 @@
           <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
     
           <v-spacer></v-spacer>
-    <v-btn :disabled="groupPayJumpers.length < 1" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>    
+    <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>    
 
           <!-- <Search @edit-checkedIn="checkIn"/> -->
 
@@ -86,7 +86,7 @@
                                             :value="editedItem.creationAgent"
                                             persistent-hint
                                             hide-details
-                                            class="hasnull"
+                                            class="headersnull"
                                           ></v-select>
                                          
                                           <v-select v-model="editedItem.transport"
@@ -251,7 +251,7 @@
 
                         <FilterMerch />
 
-                        <small>Total Items {{ filteredMerch.length }}</small>
+                        <small>Total Items <b>{{ filteredMerch.length }}</b></small>
 
 
                           <v-autocomplete @change="setItemValue"
@@ -377,7 +377,7 @@
                           
                                   <v-stepper-content step="3">
                           
-                                    <v-checkbox 
+                                    <v-checkbox :disabled="splitPayBalance !== null && splitPayBalance !== undefined"
                                     :class="{ hidden : editedItem.status == 2 }"
                                      v-model="prepaidBooking" label="Prepaid Booking"/>
                           
@@ -427,8 +427,7 @@
                           ></v-text-field>
                           
                               <v-card-actions>
-                          
-                                <v-btn color="green" type="Submit" :disabled="!validPayment">
+                                <v-btn :loading="loading" color="green" type="Submit" :disabled="!validPayment">
                                 <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
                                 <v-btn v-if="editedItem.status == 1" text @click="groupPay()">
                                       <v-icon left>mdi-basket-plus</v-icon> Group Payment
@@ -449,7 +448,7 @@
         disable-pagination
         item-key="id"
 
-        :loading="loaded"
+        :loading="loading"
       >
     <template v-slot:item.group="{ item }">
         <v-simple-checkbox
@@ -495,6 +494,9 @@
 </template>
 
 <style>
+
+form .paid .v-list-item__content { display: none }
+
 .v-input--radio-group--column .v-input--radio-group__input {
     flex-direction: row;
     justify-content: space-around;
@@ -573,6 +575,7 @@ import Purchased from '../components/Purchased.vue'
                 editedIndex: -1,
                 saved: false,
                 loaded : false,
+                loading : false,
                 waiver : '/fillwaiver/',
                 
 
@@ -904,10 +907,6 @@ import Purchased from '../components/Purchased.vue'
             total () {
 
                  var p = this.prepaidBooking ? 0 : this.price || 0;
-
-console.log("TOTAL this", this.prepaidBooking)
--              console.log("TOTAL editedItem", this.editedItem.prepaidBooking)
-
                 return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
             },
 
@@ -1068,14 +1067,12 @@ console.log("TOTAL this", this.prepaidBooking)
                      .then( response => {
 
 
-                   
-
                           this.$store.dispatch('fetchData')
 
                           this.checkIn(response.data[0])
 
 
-                        this.saved = true;
+                        this.saved = true
 
 
                         if(this.forLater == true) {
@@ -1118,30 +1115,20 @@ console.log("TOTAL this", this.prepaidBooking)
 
             addToBasket() {
 
-                  // var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
-
-                 //var allItems = this.editedItem.status == 1 ?  :
 
 
-                  
-                  
-
-                this.allItems = this.basket.billItems.forEach(function (el) {
+                 this.basket.billItems.forEach(function (el) {
 
                       el.price = el.price !== "" ? parseFloat(el.price) : 0
-
                       el.paymentStatus =  "pending"
-
                       el.notes = el.notes ? el.notes : el.name
-
-
                   })
 
-            
+                 this.allItems = this.basket.billItems
 
-            // = allItems
-                            this.readyToPay = true
-                            this.step = 3
+                  this.readyToPay = true
+                  this.step = 3
+
             },
 
             removeBillItem(item){
@@ -1192,6 +1179,7 @@ console.log("TOTAL this", this.prepaidBooking)
 
             payTogether () {
 
+              this.loading = true
 
               this.groupPayJumpers.forEach(function (el) {
                 el.status = 2
@@ -1201,6 +1189,8 @@ console.log("TOTAL this", this.prepaidBooking)
                     axios.put('/api/customers/payTogether', 
                       { jumpers : this.groupPayJumpers })
                           .then( response => {
+
+                            
 
                              location.reload();
                               
@@ -1212,6 +1202,9 @@ console.log("TOTAL this", this.prepaidBooking)
 
 
             pay () {
+
+              this.loading = true
+              
 
               if ( this.editedItem.status == 1 )  {
 
@@ -1225,56 +1218,66 @@ console.log("TOTAL this", this.prepaidBooking)
 
                   this.basket.bookingItems.push(pckg) //package
 
-
                   if ( this.overweight > 0)  {
 
                     this.owSurcharge[0].price = this.overweight
                     this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1"
+                    this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
 
                     this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
 
+
+
                   }
 
-                  this.allItems.concat(this.basket.bookingItems)
+                  this.allItems = this.allItems.concat(this.basket.bookingItems)
 
-
-                  console.log("this.editedItem.status", this.editedItem.status)
+                  
               }
 
 
               var selectedMethod = this.editedItem.paymentMethod,
-                  prepaidBooking = this.editedItem.prepaidBooking
+                  prepaidBooking = this.editedItem.prepaidBooking,
+                  allItems = this.allItems,
+                  group = this.editedItem.group
 
 
               this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
 
-              this.allItems.forEach(function (el) {
+              allItems.forEach(function (el) {
                   el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
 
 
-                  if (this.editedItem.group == 0 ) {
+                  if ( group == 0 ) {
 
                       el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus
-                  }
+
+                  } 
 
                   el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
 
                   //This is so I can query the same column from reports
                   el.paymentMethod =  prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod
+
+                   el.notes = el.notes ? el.notes : el.name
               })
 
 
                 axios.put('/api/customers/shop/' + this.basket.customer_id, 
-                      { billItems : this.allItems })
+                      { billItems : allItems })
                           .then( response => {
 
                         if ( this.editedItem.group == 0 ) {
-                            this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
+
+                           this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
                             this.jumps.splice(this.editedIndex, 1)
                         }
                             this.save()
-                              
-                          // location.reload();
+                            //this.$store.dispatch('fetchCustomersWithAddons')
+
+                            //this.$store.dispatch('fetchData')
+                          this.close()
+                          location.reload();
                          
                              
                               

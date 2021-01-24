@@ -428,14 +428,13 @@ class CustomerController extends Controller
 
         $jumpers = collect($request->jumpers);
 
-        $jumpers = $jumpers->pluck('id');
-        $customers = $jumpers->pluck('customer_id');
 
+        $customers = $jumpers->pluck('customer_id');
+        $jumpers = $jumpers->pluck('id');
 
         $affected = DB::table('bills')
                         ->whereIn('customer_id', $customers)
                   ->update(['paymentStatus' => "paid"]);
-
 
         return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
 

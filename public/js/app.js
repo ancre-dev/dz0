@@ -4514,6 +4514,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -4566,6 +4568,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       editedIndex: -1,
       saved: false,
       loaded: false,
+      loading: false,
       waiver: '/fillwaiver/',
       //Placeholder :
       editedItem: {
@@ -4774,7 +4777,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     total: function total() {
       var p = this.prepaidBooking ? 0 : this.price || 0;
-      console.log("TOTAL this", this.prepaidBooking) - console.log("TOTAL editedItem", this.editedItem.prepaidBooking);
       return p + parseFloat(this.overweight) + this.merch_total || 0;
     }
   }),
@@ -4889,14 +4891,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.checkIn(item); //DISPLAY PURCHASED ITEMS
     },
     addToBasket: function addToBasket() {
-      // var allItems = this.editedItem.status == 1 ? this.basket.billItems.concat(this.basket.bookingItems) : this.basket.billItems
-      //var allItems = this.editedItem.status == 1 ?  :
-      this.allItems = this.basket.billItems.forEach(function (el) {
+      this.basket.billItems.forEach(function (el) {
         el.price = el.price !== "" ? parseFloat(el.price) : 0;
         el.paymentStatus = "pending";
         el.notes = el.notes ? el.notes : el.name;
-      }); // = allItems
-
+      });
+      this.allItems = this.basket.billItems;
       this.readyToPay = true;
       this.step = 3;
     },
@@ -4929,6 +4929,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.pay();
     },
     payTogether: function payTogether() {
+      this.loading = true;
       this.groupPayJumpers.forEach(function (el) {
         el.status = 2;
       });
@@ -4943,6 +4944,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     pay: function pay() {
       var _this6 = this;
 
+      this.loading = true;
+
       if (this.editedItem.status == 1) {
         var pckg = this.pckgs.find(function (x) {
           return x.name === _this6.selProdObject.name;
@@ -4956,29 +4959,32 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (this.overweight > 0) {
           this.owSurcharge[0].price = this.overweight;
           this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
+          this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
           this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
         }
 
-        this.allItems.concat(this.basket.bookingItems);
-        console.log("this.editedItem.status", this.editedItem.status);
+        this.allItems = this.allItems.concat(this.basket.bookingItems);
       }
 
       var selectedMethod = this.editedItem.paymentMethod,
-          prepaidBooking = this.editedItem.prepaidBooking;
+          prepaidBooking = this.editedItem.prepaidBooking,
+          allItems = this.allItems,
+          group = this.editedItem.group;
       this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
-      this.allItems.forEach(function (el) {
+      allItems.forEach(function (el) {
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
 
-        if (this.editedItem.group == 0) {
+        if (group == 0) {
           el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
         }
 
         el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus; //This is so I can query the same column from reports
 
         el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
+        el.notes = el.notes ? el.notes : el.name;
       });
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
-        billItems: this.allItems
+        billItems: allItems
       }).then(function (response) {
         if (_this6.editedItem.group == 0) {
           _this6.editedItem.status = _this6.editedItem.status == 1 ? 2 : _this6.editedItem.status; //checkin if not checked in yet
@@ -4986,8 +4992,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           _this6.jumps.splice(_this6.editedIndex, 1);
         }
 
-        _this6.save(); // location.reload();
+        _this6.save(); //this.$store.dispatch('fetchCustomersWithAddons')
+        //this.$store.dispatch('fetchData')
 
+
+        _this6.close();
+
+        location.reload();
       })["catch"](function (err) {
         console.log(err);
       });
@@ -8429,7 +8440,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -28420,7 +28431,7 @@ var render = function() {
                           _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
-                          " \n\t                                 \t      "
+                          "\n\t                                 \t      "
                       )
                     ])
                   ]
@@ -30322,6 +30333,7 @@ var render = function() {
                     {
                       attrs: {
                         disabled: _vm.groupPayJumpers.length < 1,
+                        loading: _vm.loading,
                         color: "green"
                       },
                       on: {
@@ -30535,7 +30547,7 @@ var render = function() {
                                                 [
                                                   _c("v-select", {
                                                     ref: "agent",
-                                                    staticClass: "hasnull",
+                                                    staticClass: "headersnull",
                                                     attrs: {
                                                       items: _vm.allAgentsNames,
                                                       label: "Agent",
@@ -31144,10 +31156,12 @@ var render = function() {
                                           _c("FilterMerch"),
                                           _vm._v(" "),
                                           _c("small", [
-                                            _vm._v(
-                                              "Total Items " +
+                                            _vm._v("Total Items "),
+                                            _c("b", [
+                                              _vm._v(
                                                 _vm._s(_vm.filteredMerch.length)
-                                            )
+                                              )
+                                            ])
                                           ]),
                                           _vm._v(" "),
                                           _c("v-autocomplete", {
@@ -31620,7 +31634,13 @@ var render = function() {
                                             class: {
                                               hidden: _vm.editedItem.status == 2
                                             },
-                                            attrs: { label: "Prepaid Booking" },
+                                            attrs: {
+                                              disabled:
+                                                _vm.splitPayBalance !== null &&
+                                                _vm.splitPayBalance !==
+                                                  undefined,
+                                              label: "Prepaid Booking"
+                                            },
                                             model: {
                                               value: _vm.prepaidBooking,
                                               callback: function($$v) {
@@ -31806,6 +31826,7 @@ var render = function() {
                                                 "v-btn",
                                                 {
                                                   attrs: {
+                                                    loading: _vm.loading,
                                                     color: "green",
                                                     type: "Submit",
                                                     disabled: !_vm.validPayment
@@ -31885,7 +31906,7 @@ var render = function() {
                       "items-per-page": 30,
                       "disable-pagination": "",
                       "item-key": "id",
-                      loading: _vm.loaded
+                      loading: _vm.loading
                     },
                     scopedSlots: _vm._u([
                       {
