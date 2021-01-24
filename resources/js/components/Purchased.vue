@@ -7,7 +7,7 @@
      	                                 	      <v-list-item-content 
      	                                 	     	
      	                                 	      >
-     	                                 	        {{item.notes}} ${{item.price}} 
+     	                                 	        {{item.notes}} ${{item.price}}
      	                                 	      </v-list-item-content>
      	                                 	</template>
      	                                 	     	                     
