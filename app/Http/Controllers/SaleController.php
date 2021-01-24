@@ -33,9 +33,13 @@ class SaleController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($date)
     {
-        //
+        $totalSalesQ = "SELECT SUM( IF(paymentMethod = 'CC', `price`,0)) as ccSales, 
+        SUM( IF(paymentMethod = 'prepaid', `price`,0)) as prepaidSales,
+        SUM( IF(paymentMethod = 'Cash', `price`,0)) as cashSales
+        FROM `bills` 
+        WHERE DATE(created_at) = '2021-01-23' AND paymentStatus = 'paid'";
     }
 
     /**

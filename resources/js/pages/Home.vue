@@ -1045,7 +1045,7 @@ import Purchased from '../components/Purchased.vue'
                         .then( response => {
                   
                         //this.basket.customer_id = response.data.id
-                        this.saved = true;
+                        this.saved = true
 
                         if(this.forLater == true) { this.close() }
                             
@@ -1190,8 +1190,6 @@ import Purchased from '../components/Purchased.vue'
                       { jumpers : this.groupPayJumpers })
                           .then( response => {
 
-                            
-
                              location.reload();
                               
                           })
@@ -1225,8 +1223,6 @@ import Purchased from '../components/Purchased.vue'
                     this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
 
                     this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
-
-
 
                   }
 

@@ -616,4 +616,35 @@ class CustomerController extends Controller
 
         return $p;
     }
+
+
+
+    public function setBillTimes() {
+
+
+
+        $customers = DB::table('customers')->whereDate('created_at', '<', '2021-01-23')->get();
+
+
+        
+
+        foreach ($customers as $c => $v) {
+
+            
+
+            $affected = DB::table('bills')
+                    ->where('customer_id', '=', [$v->id])
+              ->update(['created_at' => $v->created_at]);
+        
+            # code...
+        }
+
+
+        
+        return $customers;
+        
+
+
+
+    }
 }
