@@ -65,7 +65,7 @@ class SaleController extends Controller
         FROM `flights` j
         WHERE DATE(created_at) = '".$filter_date."'";
 
-// DB::enableQueryLog(); // Enable query log
+
         // dd(DB::getQueryLog());
         $totalSales = DB::select( DB::raw($totalSalesQ));
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));

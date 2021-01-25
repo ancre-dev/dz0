@@ -5,26 +5,17 @@
     
             <v-subheader>Sales</v-subheader>
   
-		<!-- <v-data-table
-		            :headers="headers"
-		            :items="plain_logs"
-		            :items-per-page="10"
-		            flat
-		            >
-		                 <template v-slot:item.actions="{ item }">
-		
-		                <v-btn v-if="!logID" icon small @click="edit(item)">
-		                 <v-icon left>mdi-book-check</v-icon>
-		                  Log Info
-		                  
-		                </v-btn>
+<v-row>
+  <v-col cols="12" md="4">
+    Prepaid <strong class="float-right">${{dailysales.totalSales.prepaidSales}}</strong>
+    <v-subheader>Credit Card</v-subheader>
 
-		                <v-btn v-else icon small @click="edit(item)">
-		                  <v-icon center>mdi-pencil</v-icon> Edit
-		                </v-btn>
-		
-		                </template>
-		            </v-data-table> -->
+  </v-col>
+  <v-col cols="12" md="8">
+    <v-subheader>Cash</v-subheader>
+  </v-col>
+  
+</v-row>
 	</section>
     
 </template>
@@ -39,7 +30,7 @@
 
     export default {
 
-      // props : { id : {type : String, default : "0" }},
+       // props : { dailysales },
       
         data() {
 
@@ -70,7 +61,7 @@
 
 
         computed: {
-          
+
           ...mapState(['dailysales']),
 
         },

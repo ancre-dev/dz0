@@ -1958,6 +1958,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   // props : { id : {type : String, default : "0" }},
@@ -1966,31 +1967,38 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       headers: [{
         text: "Aircraft",
         align: 'left',
-        value: "name"
+        value: "name",
+        sortable: false
       }, {
         text: "Hobbs",
         align: 'left',
-        value: "hobbs"
+        value: "hobbs",
+        sortable: false
       }, {
         text: "Tachtime",
         align: 'left',
-        value: "tachtime"
+        value: "tachtime",
+        sortable: false
       }, {
         text: "Oil",
         align: 'left',
-        value: "oil"
+        value: "oil",
+        sortable: false
       }, {
         text: "Fuel",
         align: 'left',
-        value: "fuel"
+        value: "fuel",
+        sortable: false
       }, {
         text: "Squacks",
         align: 'left',
-        value: "squacks"
+        value: "squacks",
+        sortable: false
       }, {
         text: "",
         align: 'left',
-        value: "actions"
+        value: "actions",
+        sortable: false
       }]
     };
   },
@@ -2091,18 +2099,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  // props : { id : {type : String, default : "0" }},
+  // props : { dailysales },
   data: function data() {
     return {
       headers: [{
@@ -7968,6 +7967,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -7984,27 +7985,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       countsHeaders: [{
         text: "",
         align: 'left',
-        value: "name"
+        value: "name",
+        sortable: false
       }, {
         text: "Total",
         align: 'left',
-        value: "Total"
+        value: "Total",
+        sortable: false
       }, {
         text: "Complete",
         align: 'left',
-        value: "Complete"
+        value: "Complete",
+        sortable: false
       }, {
         text: "Incomplete",
         align: 'left',
-        value: "Incomplete"
+        value: "Incomplete",
+        sortable: false
       }, {
         text: "Cancelled",
         align: 'left',
-        value: "Cancelled"
+        value: "Cancelled",
+        sortable: false
       }, {
         text: "Taken Off and Cancelled",
         align: 'left',
-        value: "TakenOffandCancelled"
+        value: "TakenOffandCancelled",
+        sortable: false
       }],
       viewingToday: true // dialog : false
 
@@ -8565,7 +8572,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.report_detail td { text-align: left;\n}\n/*.report_detail .v-subheader { color: #000000; }*/\n", ""]);
+exports.push([module.i, "\n.report_detail td { text-align: left;\n}\n/*.report_detail .v-subheader { color: #000000; }*/\n.no-footer-table .v-data-footer { display: none;\n}\n", ""]);
 
 // exports
 
@@ -27930,6 +27937,7 @@ var render = function() {
       _c("v-subheader", [_vm._v("Aircraft Info")]),
       _vm._v(" "),
       _c("v-data-table", {
+        staticClass: "no-footer-table",
         attrs: {
           headers: _vm.headers,
           items: _vm.plain_logs,
@@ -27958,7 +27966,7 @@ var render = function() {
                           _vm._v("mdi-book-check")
                         ]),
                         _vm._v(
-                          "\n\t                  Log Info\n\t                  \n\t                "
+                          "\n\t\t                  Log Info\n\t\t                  \n\t\t                "
                         )
                       ],
                       1
@@ -27977,7 +27985,7 @@ var render = function() {
                         _c("v-icon", { attrs: { center: "" } }, [
                           _vm._v("mdi-pencil")
                         ]),
-                        _vm._v(" Edit\n\t                ")
+                        _vm._v(" Edit\n\t\t                ")
                       ],
                       1
                     )
@@ -28073,7 +28081,40 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("section", [_c("v-subheader", [_vm._v("Sales")])], 1)
+  return _c(
+    "section",
+    [
+      _c("v-subheader", [_vm._v("Sales")]),
+      _vm._v(" "),
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "4" } },
+            [
+              _vm._v("\n    Prepaid "),
+              _c("strong", { staticClass: "float-right" }, [
+                _vm._v("$" + _vm._s(_vm.dailysales.totalSales.prepaidSales))
+              ]),
+              _vm._v(" "),
+              _c("v-subheader", [_vm._v("Credit Card")])
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "8" } },
+            [_c("v-subheader", [_vm._v("Cash")])],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
 }
 var staticRenderFns = []
 render._withStripped = true
@@ -35698,11 +35739,8 @@ var render = function() {
                   _c("v-subheader", [_vm._v("Day Status")]),
                   _vm._v(" "),
                   _c("v-data-table", {
-                    attrs: {
-                      "hide-actions": "",
-                      headers: _vm.countsHeaders,
-                      items: _vm.dayTotals
-                    }
+                    staticClass: "no-footer-table",
+                    attrs: { headers: _vm.countsHeaders, items: _vm.dayTotals }
                   })
                 ],
                 1

@@ -8,8 +8,9 @@
             <v-row>
               <v-col cols="12" md="8">
               <v-subheader>Day Status</v-subheader>
+
               <v-data-table 
-              hide-actions
+              class="no-footer-table"
                 :headers="countsHeaders"
                 :items="dayTotals">
                 <!-- <template v-slot:item="{ item }">
@@ -54,6 +55,7 @@
 <style>
 .report_detail td { text-align: left; }
 /*.report_detail .v-subheader { color: #000000; }*/
+.no-footer-table .v-data-footer { display: none; }
 </style>
 <script>
     import { mapState } from 'vuex'
@@ -74,12 +76,12 @@
             return {
 
               countsHeaders : [
-                {text : "", align: 'left', value: "name"},
-                {text : "Total", align: 'left', value: "Total"},
-                {text : "Complete", align: 'left', value: "Complete"},
-                { text : "Incomplete", align: 'left', value: "Incomplete" },
-                { text : "Cancelled", align: 'left', value: "Cancelled" },
-                { text : "Taken Off and Cancelled", align: 'left', value: "TakenOffandCancelled" }
+                {text : "", align: 'left', value: "name", sortable : false},
+                {text : "Total", align: 'left', value: "Total", sortable : false},
+                {text : "Complete", align: 'left', value: "Complete", sortable : false},
+                { text : "Incomplete", align: 'left', value: "Incomplete", sortable : false },
+                { text : "Cancelled", align: 'left', value: "Cancelled", sortable : false },
+                { text : "Taken Off and Cancelled", align: 'left', value: "TakenOffandCancelled", sortable : false }
               ],
 
               viewingToday : true

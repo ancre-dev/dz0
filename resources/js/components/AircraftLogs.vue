@@ -3,6 +3,7 @@
 	<section>
 		<v-subheader>Aircraft Info</v-subheader>
 		<v-data-table
+        class="no-footer-table"
 		            :headers="headers"
 		            :items="plain_logs"
 		            :items-per-page="10"
@@ -44,13 +45,13 @@
             return {
 
               headers : [
-                  {text : "Aircraft", align: 'left', value: "name"},
-                  {text : "Hobbs", align: 'left', value: "hobbs"},
-                  {text : "Tachtime", align: 'left', value: "tachtime"},
-                  {text : "Oil", align: 'left', value: "oil"},
-                  {text : "Fuel", align: 'left', value: "fuel"},
-                  {text : "Squacks", align: 'left', value: "squacks"},
-                  {text : "", align: 'left', value: "actions"},
+                  {text : "Aircraft", align: 'left', value: "name", sortable : false},
+                  {text : "Hobbs", align: 'left', value: "hobbs", sortable : false},
+                  {text : "Tachtime", align: 'left', value: "tachtime", sortable : false},
+                  {text : "Oil", align: 'left', value: "oil", sortable : false},
+                  {text : "Fuel", align: 'left', value: "fuel", sortable : false},
+                  {text : "Squacks", align: 'left', value: "squacks", sortable : false},
+                  {text : "", align: 'left', value: "actions", sortable : false},
               ],
 
               
