@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Customer;
+use App\Sale;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -40,37 +40,45 @@ class SaleController extends Controller
     {
 
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d');
-        
+
         $totalSalesQ = "SELECT SUM( IF(paymentMethod = 'CC', `price`,0)) as ccSales, 
-        SUM( IF(paymentMethod = 'prepaid', `price`,0)) as prepaidSales,
-        SUM( IF(paymentMethod = 'Cash', `price`,0)) as cashSales
-        FROM `bills` 
-        WHERE DATE(created_at) = '".$filter_date."' AND paymentStatus = 'paid'";
+            SUM( IF(paymentMethod = 'prepaid', `price`,0)) as prepaidSales,
+            SUM( IF(paymentMethod = 'Cash', `price`,0)) as cashSales
+            FROM `bills` 
+            WHERE DATE(created_at) = '".$filter_date."' AND paymentStatus = 'paid'";
 
 
-        $dailyJumpsCountQ = "SELECT SUM(IF(status = -1, 1, 0)) as 'TakenOffandCancelled',
-    SUM(IF(status = 0, 1, 0)) as 'Cancelled',
-    SUM(IF(status >= 1 && status < 4, 1, 0)) as 'Incomplete',
-    SUM(IF(status = 4, 1, 0)) as 'Complete'
+        $dailyJumpsCountQ = "SELECT 'Jumps' as name,
+            SUM(IF(status = -1, 1, 0)) as 'TakenOffandCancelled',
+            SUM(IF(status = 0, 1, 0)) as 'Cancelled',
+            SUM(IF(status >= 1 && status < 4, 1, 0)) as 'Incomplete', count(1) as Total,
+            SUM(IF(status = 4, 1, 0)) as 'Complete'
         FROM `jumps` j
         WHERE DATE(startTime) = '".$filter_date."'";
 
 
-        $dailyLoadsCountQ = "SELECT SUM(IF(status = -1, 1, 0)) as 'TakenOffandCancelled',
-    SUM(IF(status = 0, 1, 0)) as 'Cancelled',
-    SUM(IF(status >= 1 && status < 4, 1, 0)) as 'Incomplete',
-    SUM(IF(status = 4, 1, 0)) as 'Complete'
+        $dailyLoadsCountQ = "SELECT 'Loads' as name,
+            SUM(IF(status = -1, 1, 0)) as 'TakenOffandCancelled',
+            SUM(IF(status = 0, 1, 0)) as 'Cancelled',
+            SUM(IF(status >= 1 && status < 4, 1, 0)) as 'Incomplete', count(1) as Total,
+            SUM(IF(status = 4, 1, 0)) as 'Complete'
         FROM `flights` j
         WHERE DATE(created_at) = '".$filter_date."'";
 
-
+// DB::enableQueryLog(); // Enable query log
+        // dd(DB::getQueryLog());
         $totalSales = DB::select( DB::raw($totalSalesQ));
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
 
-        $meta['totalSales'] = collect($totalSales);
-        $meta['totalJumps'] = collect($dailyJumpsCount);
-        $meta['totalLoads'] = collect($dailyLoadsCount);
+
+        $meta['totalSales'] = $totalSales[0];
+        $meta['totalJumps'] = $dailyJumpsCount[0];
+        $meta['totalLoads'] = $dailyLoadsCount[0];
+
+
+        $meta['salesReport'] = Sale::whereRaw("DATE(created_at) between SUBDATE('".$filter_date."',1) and '".$filter_date."'")
+        ->get();
 
 
         return $meta;

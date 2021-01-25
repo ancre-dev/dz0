@@ -1,7 +1,48 @@
 <template>
     
         <v-main class="pa-2 report_detail" fluid>
+
           <h1>Daily Report</h1>
+
+          <section>
+            <v-row>
+              <v-col cols="12" md="8">
+              <v-subheader>Day Status</v-subheader>
+              <v-data-table 
+              hide-actions
+                :headers="countsHeaders"
+                :items="dayTotals">
+                <!-- <template v-slot:item="{ item }">
+                    <tr>
+                        <th v-if="item.Complete">Complete</th>
+                        <th v-if="item.Icomplete">Incomplete</th>
+                        <th v-if="item.Cancelled">Cancelled</th>
+                        <th v-if="item.TakenOffandCancelled">Taken Off and Cancelled</th>
+                        
+                    </tr>
+                </template>
+                <template slot="body.append">
+                    <tr class="pink--text">
+                        <td>{{item.Complete}}</td>
+                        <td>{{item.Incomplete}}</td>
+                        <td>{{item.Cancelled}}</td>
+                        <td>{{item.TakenOffandCancelled}}</td>
+                        
+                    </tr>
+                </template> -->
+            </v-data-table>
+
+              </v-col>
+
+              <v-col cols="12" md="4">
+                <v-subheader>Notes</v-subheader>
+                <hr />
+                <v-subheader>From day before</v-subheader>
+              </v-col>
+
+            </v-row>
+          </section>
+
           <DailySales />
           <v-subheader>Staff</v-subheader>
           <AircraftLogs />
@@ -11,10 +52,8 @@
     
 </template>
 <style>
-
 .report_detail td { text-align: left; }
-
-.report_detail .v-subheader { color: #000000; }
+/*.report_detail .v-subheader { color: #000000; }*/
 </style>
 <script>
     import { mapState } from 'vuex'
@@ -34,17 +73,13 @@
 
             return {
 
-              headers : [
-                  {text : "Date", align: 'left', value: "startTime"},
-                  {text : "Jumps", align: 'left', value: "jumps"},
-                  {text : "WC1", align: 'left', value: "wc1"},
-                  {text : "WC2", align: 'left', value: "wc2"},
-              ],
-
-
-              loadsHeaders : [
-                {text : "Date", align: 'left', value: "loadDate"},
-                { text : "Loads", align: 'left', value: "total" }
+              countsHeaders : [
+                {text : "", align: 'left', value: "name"},
+                {text : "Total", align: 'left', value: "Total"},
+                {text : "Complete", align: 'left', value: "Complete"},
+                { text : "Incomplete", align: 'left', value: "Incomplete" },
+                { text : "Cancelled", align: 'left', value: "Cancelled" },
+                { text : "Taken Off and Cancelled", align: 'left', value: "TakenOffandCancelled" }
               ],
 
               viewingToday : true
@@ -54,16 +89,43 @@
         },
 
         mounted () {
-
-          this.$store.dispatch('fetchReportsbyDate', 'today')
-
-
+          this.$store.dispatch('fetchSalesReportbyDate', '2021-01-23')
+          this.$store.dispatch('fetchPlainReportbyDate', '2021-01-23')
+          
         },
 
 
         computed: {
 
-            //...mapState(['detail']),
+            ...mapState(['dailysales']),
+
+
+            dayTotals () {
+
+              return [this.dailysales.totalJumps, this.dailysales.totalLoads]
+            },
+
+             headers() {
+              let s = new Set();
+              var f;
+
+
+              this.dayTotals.forEach(item => {
+                for (f in item) {
+                  s.add(f)
+                }
+              });
+
+              return Array.from(s).map(a => {
+                
+                return {
+
+                  text: a.toUpperCase(),
+                  value: a
+                }
+              });
+                
+            }, 
             
 
         },
@@ -139,11 +201,8 @@
                 const date = new Date(day + "T00:00:00")
                 
                 this.viewingToday = date.isToday() ? true : false
-                this.$store.dispatch('fetchReportsbyDate', day)
-                
-                this.viewJumpersList = false
-                this.selectedJumps = null
-
+                this.$store.dispatch('fetchSalesReportbyDate', day)
+                this.$store.dispatch('fetchPlainReportbyDate', day)
           }, 
 
       

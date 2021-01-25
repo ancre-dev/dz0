@@ -43,7 +43,8 @@ export default new Vuex.Store({
         flightsTotals : [],
 
         resources : [],
-        plain_logs : []
+        plain_logs : [],
+        dailysales : []
 
     },
 
@@ -145,13 +146,31 @@ export default new Vuex.Store({
 
         SET_RESOURCE (state, resources) {
             state.resources = resources
+        },
+
+        SET_DAILYREPORT (state, meta) {
+            state.dailysales = meta
         }
     },
 
     actions: {
 
-        async fetchReportsbyDate ({ commit }, filter) {
+        async fetchSalesReportbyDate ({ commit }, filter) {
 
+             let params = {
+                filter
+            };
+
+
+            const rsales = await axios.get(`/api/sales/` + params.filter )
+            const dailysales = rsales.data 
+
+            commit('SET_DAILYREPORT', dailysales)
+//console.log(meta)
+        },
+
+
+        async fetchPlainReportbyDate ({ commit }, filter) {
 
              let params = {
                 filter
@@ -161,10 +180,16 @@ export default new Vuex.Store({
             const flights = rflights.data
             commit('SET_PLAINLOGS', flights)
 
+
+            const rResource = await axios.get(`/api/resources`)
+            const resources = rResource.data
+            commit('SET_RESOURCE', resources)
+
         },
 
 
         async fetchProducts ({ commit }) {
+
             const response = await axios.get(`/api/products`)
             const products = response.data
             commit('SET_PRODUCTS', products)
@@ -416,7 +441,7 @@ export default new Vuex.Store({
             return state.merch.filter((el) => { 
 
                 return el.category !== 'pckg' && el.category !== 'ow'
-                
+
               }).filter(item => {
 
                 return m_lOpts.includes(item.m_l)
