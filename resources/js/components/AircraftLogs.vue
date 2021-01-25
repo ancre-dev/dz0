@@ -60,21 +60,13 @@
 
         mounted () {
 
-           
-
-
-
         },
 
 
         computed: {
 
-            //...mapState(['']),
-            plain_logs () {
-
-            	return this.$store.state.plain_logs
-
-            }
+            ...mapState(['plain_logs']),
+            ...mapState(['resources']),
             
 
         },

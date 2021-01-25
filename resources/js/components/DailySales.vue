@@ -70,9 +70,8 @@
 
 
         computed: {
-
-            
-            
+          
+          ...mapState(['dailysales']),
 
         },
 
