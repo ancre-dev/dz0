@@ -2005,7 +2005,43 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {},
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plain_logs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['resources'])),
   watch: {},
-  methods: {}
+  methods: {
+    edit: function edit(item) {
+      this.editedIndex = this.plains.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    close: function close() {
+      var _this = this;
+
+      this.dialog = false;
+      this.$nextTick(function () {
+        _this.editedItem = Object.assign({}, _this.defaultItem);
+        _this.editedIndex = -1;
+      });
+    },
+    save: function save() {
+      var _this2 = this;
+
+      if (this.editedIndex > -1) {
+        axios.put('/api/plains/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.plains[_this2.editedIndex], _this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        axios.post('/api/plains', this.editedItem).then(function (response) {
+          _this2.plains.push(_this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
+    }
+  }
 });
 
 /***/ }),
@@ -2068,12 +2104,33 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -2101,43 +2158,74 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  // props : { dailysales },
+  // props : ['dailysales'],
   data: function data() {
     return {
-      headers: [{
-        text: "Aircraft",
+      ccHeaders: [{
+        text: "Calculated",
         align: 'left',
-        value: "name"
+        value: "ccSales",
+        sortable: false
       }, {
-        text: "Hobbs",
+        text: "CC Terminal",
         align: 'left',
-        value: "hobbs"
+        value: "ccTerminal",
+        sortable: false
       }, {
-        text: "Tachtime",
+        text: "Discrepancy",
         align: 'left',
-        value: "tachtime"
-      }, {
-        text: "Oil",
-        align: 'left',
-        value: "oil"
-      }, {
-        text: "Fuel",
-        align: 'left',
-        value: "fuel"
-      }, {
-        text: "Squacks",
-        align: 'left',
-        value: "squacks"
-      }, {
-        text: "",
-        align: 'left',
-        value: "actions"
+        value: "ccDiscrepancy",
+        sortable: false
       }],
-      methods: ['prepaid', 'CC', 'Cash']
+      cashHeaders: [{
+        text: "Start",
+        align: 'left',
+        value: "Start",
+        sortable: false
+      }, {
+        text: "On Hand",
+        align: 'left',
+        value: "onHand",
+        sortable: false
+      }, {
+        text: "Calculated",
+        align: 'left',
+        value: "cashSales",
+        sortable: false
+      }, {
+        text: "Discrepancy",
+        align: 'left',
+        value: "cashDiscrepancy",
+        sortable: false
+      }]
     };
   },
   mounted: function mounted() {},
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])),
+  computed: {
+    calculatedDailySales: function calculatedDailySales() {
+      return this.$store.getters.calculatedDailySales;
+    },
+    dailySalesReport: function dailySalesReport() {
+      return this.$store.getters.dailySalesReport;
+    },
+    ccItems: function ccItems() {
+      var ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0;
+      return [{
+        "ccSales": ccSales,
+        "ccTerminal": 0,
+        "ccDiscrepancy": 0
+      }];
+    },
+    cashItems: function cashItems() {
+      var cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0;
+      return [{
+        "Start": 50,
+        "onHand": 0,
+        "cashSales": cashSales,
+        "cashDiscrepancy": 0
+      }];
+    }
+  },
   watch: {},
   methods: {}
 });
@@ -7956,19 +8044,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -8024,22 +8099,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
     dayTotals: function dayTotals() {
       return [this.dailysales.totalJumps, this.dailysales.totalLoads];
-    },
-    headers: function headers() {
-      var s = new Set();
-      var f;
-      this.dayTotals.forEach(function (item) {
-        for (f in item) {
-          s.add(f);
-        }
-      });
-      return Array.from(s).map(function (a) {
-        return {
-          text: a.toUpperCase(),
-          value: a
-        };
-      });
-    }
+    } //  headers() {
+    //   let s = new Set();
+    //   var f;
+    //   this.dayTotals.forEach(item => {
+    //     for (f in item) {
+    //       s.add(f)
+    //     }
+    //   });
+    //   return Array.from(s).map(a => {
+    //     return {
+    //       text: a.toUpperCase(),
+    //       value: a
+    //     }
+    //   });
+    // }, 
+
   }),
   watch: {},
   methods: {
@@ -28032,20 +28107,7 @@ var render = function() {
           _c(
             "v-container",
             { attrs: { fluid: "" } },
-            [
-              _c(
-                "v-row",
-                [
-                  _c(
-                    "v-col",
-                    { staticClass: "text-center" },
-                    [_c("router-view")],
-                    1
-                  )
-                ],
-                1
-              )
-            ],
+            [_c("v-row", [_c("v-col", [_c("router-view")], 1)], 1)],
             1
           )
         ],
@@ -28089,24 +28151,54 @@ var render = function() {
       _c(
         "v-row",
         [
+          _c("v-col", { attrs: { cols: "12", md: "6" } }, [
+            _c("p", [
+              _vm._v("Prepaid "),
+              _vm.calculatedDailySales
+                ? _c("strong", { staticClass: "float-right" }, [
+                    _vm._v("$ " + _vm._s(_vm.calculatedDailySales.prepaidSales))
+                  ])
+                : _vm._e()
+            ]),
+            _vm._v(" "),
+            _c("hr")
+          ])
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-row",
+        [
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "4" } },
+            { attrs: { cols: "12", md: "6" } },
             [
-              _vm._v("\n    Prepaid "),
-              _c("strong", { staticClass: "float-right" }, [
-                _vm._v("$" + _vm._s(_vm.dailysales.totalSales.prepaidSales))
-              ]),
+              _c("v-subheader", [_vm._v("Credit Card")]),
               _vm._v(" "),
-              _c("v-subheader", [_vm._v("Credit Card")])
+              _c("v-data-table", {
+                staticClass: "no-footer-table",
+                attrs: { headers: _vm.ccHeaders, items: _vm.ccItems }
+              }),
+              _vm._v(" "),
+              _c("p", [_vm._v("Reason")])
             ],
             1
           ),
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "8" } },
-            [_c("v-subheader", [_vm._v("Cash")])],
+            { attrs: { cols: "12", md: "6" } },
+            [
+              _c("v-subheader", [_vm._v("Cash")]),
+              _vm._v(" "),
+              _c("v-data-table", {
+                staticClass: "no-footer-table",
+                attrs: { headers: _vm.cashHeaders, items: _vm.cashItems }
+              }),
+              _vm._v(" "),
+              _c("p", [_vm._v("Reason")])
+            ],
             1
           )
         ],
@@ -35734,6 +35826,19 @@ var render = function() {
             [
               _c(
                 "v-col",
+                { attrs: { cols: "12", md: "4" } },
+                [
+                  _c("v-subheader", [_vm._v("Notes")]),
+                  _vm._v(" "),
+                  _c("hr"),
+                  _vm._v(" "),
+                  _c("v-subheader", [_vm._v("From day before")])
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
                 { attrs: { cols: "12", md: "8" } },
                 [
                   _c("v-subheader", [_vm._v("Day Status")]),
@@ -35742,19 +35847,6 @@ var render = function() {
                     staticClass: "no-footer-table",
                     attrs: { headers: _vm.countsHeaders, items: _vm.dayTotals }
                   })
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-col",
-                { attrs: { cols: "12", md: "4" } },
-                [
-                  _c("v-subheader", [_vm._v("Notes")]),
-                  _vm._v(" "),
-                  _c("hr"),
-                  _vm._v(" "),
-                  _c("v-subheader", [_vm._v("From day before")])
                 ],
                 1
               )
@@ -35768,11 +35860,11 @@ var render = function() {
       _c("DailySales"),
       _vm._v(" "),
       _c("v-subheader", [_vm._v("Staff")]),
-      _vm._v(" "),
+      _vm._v("\n  Under Construction\n  "),
       _c("AircraftLogs"),
       _vm._v(" "),
       _c("v-subheader", [_vm._v("Packing")]),
-      _vm._v(" "),
+      _vm._v(" \n  Under Construction\n  "),
       _c("DayPicker", { on: { reloadData: _vm.loadData } })
     ],
     1
@@ -99803,6 +99895,12 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       }).filter(function (item) {
         return sizes.includes(item.size);
       });
+    },
+    calculatedDailySales: function calculatedDailySales(state) {
+      return state.dailysales.totalSales;
+    },
+    dailySalesReport: function dailySalesReport(state) {
+      return state.dailysales.salesReport;
     }
   }
 }));

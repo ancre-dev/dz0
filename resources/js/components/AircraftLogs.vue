@@ -80,6 +80,60 @@
         
 
         methods: {
+
+          edit(item) { 
+
+                this.editedIndex = this.plains.indexOf(item);
+                this.editedItem = Object.assign({}, item)
+
+                this.dialog = true
+            },
+
+            close () {
+                this.dialog = false
+                this.$nextTick(() => {
+                  this.editedItem = Object.assign({}, this.defaultItem)
+                  this.editedIndex = -1
+                  
+                })
+              },
+
+
+              save () {
+
+                if (this.editedIndex > -1) {
+
+
+                    axios.put('/api/plains/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            Object.assign(this.plains[this.editedIndex], this.editedItem)
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+                  
+                } else {
+
+
+                    axios.post('/api/plains', this.editedItem)
+                    .then( response => {
+
+                        this.plains.push(this.editedItem)
+
+                        this.close();
+                        
+                    })
+                    .catch( err => {
+                        console.log( err )
+                    })
+                  
+                }
+
+              },
       
         
         }

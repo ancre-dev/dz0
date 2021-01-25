@@ -453,9 +453,16 @@ export default new Vuex.Store({
                 return sizes.includes(item.size)
               })
 
+        },
 
-        }
 
+        calculatedDailySales : state => {
+            return state.dailysales.totalSales
+        },
+
+        dailySalesReport : state => {
+            return state.dailysales.salesReport
+        },
 
     }
 })

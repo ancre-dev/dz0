@@ -6,6 +6,12 @@
 
           <section>
             <v-row>
+              <v-col cols="12" md="4">
+                <v-subheader>Notes</v-subheader>
+                <hr />
+                <v-subheader>From day before</v-subheader>
+              </v-col>
+              
               <v-col cols="12" md="8">
               <v-subheader>Day Status</v-subheader>
 
@@ -13,41 +19,22 @@
               class="no-footer-table"
                 :headers="countsHeaders"
                 :items="dayTotals">
-                <!-- <template v-slot:item="{ item }">
-                    <tr>
-                        <th v-if="item.Complete">Complete</th>
-                        <th v-if="item.Icomplete">Incomplete</th>
-                        <th v-if="item.Cancelled">Cancelled</th>
-                        <th v-if="item.TakenOffandCancelled">Taken Off and Cancelled</th>
-                        
-                    </tr>
-                </template>
-                <template slot="body.append">
-                    <tr class="pink--text">
-                        <td>{{item.Complete}}</td>
-                        <td>{{item.Incomplete}}</td>
-                        <td>{{item.Cancelled}}</td>
-                        <td>{{item.TakenOffandCancelled}}</td>
-                        
-                    </tr>
-                </template> -->
             </v-data-table>
 
               </v-col>
 
-              <v-col cols="12" md="4">
-                <v-subheader>Notes</v-subheader>
-                <hr />
-                <v-subheader>From day before</v-subheader>
-              </v-col>
 
             </v-row>
           </section>
 
-          <DailySales />
+
+          <!-- <DailySales :dailysales="dailysales"/> -->
+          <DailySales/>
           <v-subheader>Staff</v-subheader>
+          Under Construction
           <AircraftLogs />
           <v-subheader>Packing</v-subheader> 
+          Under Construction
           <DayPicker @reloadData="loadData"/>
         </v-main>
     
@@ -107,27 +94,27 @@
               return [this.dailysales.totalJumps, this.dailysales.totalLoads]
             },
 
-             headers() {
-              let s = new Set();
-              var f;
+            //  headers() {
+            //   let s = new Set();
+            //   var f;
 
 
-              this.dayTotals.forEach(item => {
-                for (f in item) {
-                  s.add(f)
-                }
-              });
+            //   this.dayTotals.forEach(item => {
+            //     for (f in item) {
+            //       s.add(f)
+            //     }
+            //   });
 
-              return Array.from(s).map(a => {
+            //   return Array.from(s).map(a => {
                 
-                return {
+            //     return {
 
-                  text: a.toUpperCase(),
-                  value: a
-                }
-              });
+            //       text: a.toUpperCase(),
+            //       value: a
+            //     }
+            //   });
                 
-            }, 
+            // }, 
             
 
         },
