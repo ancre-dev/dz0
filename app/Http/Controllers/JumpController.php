@@ -536,7 +536,6 @@ GROUP BY jumps.id
          foreach ($totals as $t ) {
              
             $w = $t->week + 1;
-            //$w = $t->week;
 
              $range = $this->getStartAndEndDate($w, $filter->year);
 
