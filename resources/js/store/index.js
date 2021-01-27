@@ -44,11 +44,17 @@ export default new Vuex.Store({
 
         resources : [],
         plain_logs : [],
-        dailysales : []
+        dailysales : [],
+
+        currentDate : 'today'
 
     },
 
         mutations: {
+
+        SET_CURRENTDATE (state, date) {
+            state.currentDate = date
+        },
 
         SET_PLAINLOGS (state, logs) {
             state.plain_logs = logs
@@ -176,7 +182,7 @@ export default new Vuex.Store({
                 filter
             };
 
-            const rflights = await axios.get(`/api/aircraft_logs/` + params.filter )
+            const rflights = await axios.get(`/api/aircraft_logs/byDate/` + params.filter )
             const flights = rflights.data
             commit('SET_PLAINLOGS', flights)
 

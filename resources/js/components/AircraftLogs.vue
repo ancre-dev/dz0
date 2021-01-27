@@ -13,7 +13,7 @@
                     flat
                     >
                          <template v-slot:item.actions="{ item }">
-                        <v-btn class="blue--text" v-if="!item.logID" small @click.stop="dialog = true">
+                        <v-btn class="blue--text" v-if="!item.logID" small @click="logInfo(item)">
                          <v-icon left>mdi-book-check</v-icon>
                           Log Info
                         </v-btn>
@@ -57,16 +57,16 @@
                                         <!-- <v-col cols="12" md="12"> -->
 
                           <fieldset class="inline-form input-4">
-                            <v-text-field label="Hobbs" v-model="editedItem.hobbs" :rules="req" required type="number"
+                            <v-text-field label="Hobbs" v-model="editedItem.hobbs" :rules="req" type="number"
                                               ></v-text-field>
-                            <v-text-field label="Tachtime" v-model.number="editedItem.tachtime" :rules="req" required type="number"
+                            <v-text-field label="Tachtime" v-model="editedItem.tachtime" :rules="req" required type="number"
                                               ></v-text-field>
-                            <v-text-field label="Oil" v-model.number="editedItem.oil" :rules="req" required type="number"
+                            <v-text-field label="Oil" v-model="editedItem.oil" :rules="req" required type="number"
                                               ></v-text-field>
-                            <v-text-field label="Fuel" v-model.number="editedItem.fuel" :rules="req" required type="number"
+                            <v-text-field label="Fuel" v-model="editedItem.fuel" :rules="req" required type="number"
                                               ></v-text-field>
                           </fieldset>
-                          <v-text-field label="Squacks" v-model="editedItem.squaks"></v-text-field>
+                          <v-text-field label="Squacks" v-model="editedItem.squacks"></v-text-field>
                                         <!-- </v-col> -->
                                     
                                 <!-- </v-row> -->
@@ -122,7 +122,8 @@
                 tachtime : 0,
                 oil : 0,
                 fuel : 0,
-                squacks : ''
+                squacks : '',
+                plain_id : null,
               }
 
             }
@@ -142,6 +143,10 @@
             formTitle () {
                 return this.editedIndex === -1 ? 'Log Aircraft Info' : 'Edit Aircraft Info'
             },
+
+            currentDate () {
+              return this.$store.state.currentDate
+            }
         },
 
 
@@ -156,11 +161,18 @@
 
           edit(item) { 
 
-                this.editedIndex = this.plains.indexOf(item);
+                this.editedIndex = this.plain_logs.indexOf(item);
                 this.editedItem = Object.assign({}, item)
 
                 this.dialog = true
             },
+
+          logInfo(item) {
+
+            this.editedItem.plain_id = item.plainID
+            this.dialog = true
+
+          },
 
             close () {
                 this.dialog = false
@@ -177,10 +189,10 @@
                 if (this.editedIndex > -1) {
 
 
-                    axios.put('/api/plains/' + this.editedItem.id, this.editedItem)
+                    axios.put('/api/aircraft_logs/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.plains[this.editedIndex], this.editedItem)
+                            Object.assign(this.plain_logs[this.editedIndex], this.editedItem)
                             this.close();
                             
                         })
@@ -191,11 +203,15 @@
                   
                 } else {
 
+// console.log(this.editedItem)
+// console.log(this.currentDate) 
+// return false
 
-                    axios.post('/api/plains', this.editedItem)
+                    axios.post('/api/aircraft_logs', this.editedItem)
                     .then( response => {
 
-                        this.plains.push(this.editedItem)
+console.log(this.currentDate)
+                        this.$store.dispatch('fetchPlainReportbyDate', this.currentDate)
 
                         this.close();
                         

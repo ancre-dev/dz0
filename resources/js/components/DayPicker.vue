@@ -55,14 +55,12 @@ import { mapState } from 'vuex'
 
               daysNav : false,
 
-              viewingToday : true
+              viewingToday : true,
              
             }
         },
 
     mounted ()  {
-
-      
 
 
     },
@@ -88,6 +86,7 @@ import { mapState } from 'vuex'
               this.viewingToday = date.isToday() ? true : false
 
               this.$emit('reloadData', val)
+
              this.dialog = false
 
           }
@@ -102,6 +101,7 @@ import { mapState } from 'vuex'
           const d = new Date(this.day + "T00:00:00")
                 d.setDate(d.getDate() - 1);
 
+                this.$store.commit('SET_CURRENTDATE', day)
                 this.day = this.formatDate(d);
               },
 

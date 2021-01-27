@@ -2068,7 +2068,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         tachtime: 0,
         oil: 0,
         fuel: 0,
-        squacks: ''
+        squacks: '',
+        plain_id: null
       }
     };
   },
@@ -2076,6 +2077,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plain_logs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['resources'])), {}, {
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'Log Aircraft Info' : 'Edit Aircraft Info';
+    },
+    currentDate: function currentDate() {
+      return this.$store.state.currentDate;
     }
   }),
   watch: {
@@ -2085,8 +2089,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: {
     edit: function edit(item) {
-      this.editedIndex = this.plains.indexOf(item);
+      this.editedIndex = this.plain_logs.indexOf(item);
       this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    logInfo: function logInfo(item) {
+      this.editedItem.plain_id = item.plainID;
       this.dialog = true;
     },
     close: function close() {
@@ -2102,16 +2110,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       if (this.editedIndex > -1) {
-        axios.put('/api/plains/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.plains[_this2.editedIndex], _this2.editedItem);
+        axios.put('/api/aircraft_logs/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.plain_logs[_this2.editedIndex], _this2.editedItem);
 
           _this2.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
-        axios.post('/api/plains', this.editedItem).then(function (response) {
-          _this2.plains.push(_this2.editedItem);
+        // console.log(this.editedItem)
+        // console.log(this.currentDate) 
+        // return false
+        axios.post('/api/aircraft_logs', this.editedItem).then(function (response) {
+          console.log(_this2.currentDate);
+
+          _this2.$store.dispatch('fetchPlainReportbyDate', _this2.currentDate);
 
           _this2.close();
         })["catch"](function (err) {
@@ -2467,6 +2480,7 @@ __webpack_require__.r(__webpack_exports__);
     prev: function prev() {
       var d = new Date(this.day + "T00:00:00");
       d.setDate(d.getDate() - 1);
+      this.$store.commit('SET_CURRENTDATE', day);
       this.day = this.formatDate(d);
     },
     next: function next() {
@@ -4775,7 +4789,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   data: function data() {
     return {
-      dialog: true,
+      dialog: false,
       forLater: false,
       headers: [{
         text: '',
@@ -8220,11 +8234,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: "name",
         sortable: false
       }, {
-        text: "Total",
-        align: 'left',
-        value: "Total",
-        sortable: false
-      }, {
         text: "Complete",
         align: 'left',
         value: "Complete",
@@ -8244,14 +8253,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'left',
         value: "TakenOffandCancelled",
         sortable: false
+      }, {
+        text: "Total",
+        align: 'left',
+        value: "Total",
+        sortable: false
       }],
       viewingToday: true // dialog : false
 
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchSalesReportbyDate', '2021-01-23');
-    this.$store.dispatch('fetchPlainReportbyDate', '2021-01-23');
+    this.$store.dispatch('fetchSalesReportbyDate', 'today');
+    this.$store.dispatch('fetchPlainReportbyDate', 'today');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
     dayTotals: function dayTotals() {
@@ -28246,8 +28260,7 @@ var render = function() {
                                 attrs: { small: "" },
                                 on: {
                                   click: function($event) {
-                                    $event.stopPropagation()
-                                    _vm.dialog = true
+                                    return _vm.logInfo(item)
                                   }
                                 }
                               },
@@ -28392,7 +28405,6 @@ var render = function() {
                             attrs: {
                               label: "Hobbs",
                               rules: _vm.req,
-                              required: "",
                               type: "number"
                             },
                             model: {
@@ -28414,11 +28426,7 @@ var render = function() {
                             model: {
                               value: _vm.editedItem.tachtime,
                               callback: function($$v) {
-                                _vm.$set(
-                                  _vm.editedItem,
-                                  "tachtime",
-                                  _vm._n($$v)
-                                )
+                                _vm.$set(_vm.editedItem, "tachtime", $$v)
                               },
                               expression: "editedItem.tachtime"
                             }
@@ -28434,7 +28442,7 @@ var render = function() {
                             model: {
                               value: _vm.editedItem.oil,
                               callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "oil", _vm._n($$v))
+                                _vm.$set(_vm.editedItem, "oil", $$v)
                               },
                               expression: "editedItem.oil"
                             }
@@ -28450,7 +28458,7 @@ var render = function() {
                             model: {
                               value: _vm.editedItem.fuel,
                               callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "fuel", _vm._n($$v))
+                                _vm.$set(_vm.editedItem, "fuel", $$v)
                               },
                               expression: "editedItem.fuel"
                             }
@@ -28462,11 +28470,11 @@ var render = function() {
                       _c("v-text-field", {
                         attrs: { label: "Squacks" },
                         model: {
-                          value: _vm.editedItem.squaks,
+                          value: _vm.editedItem.squacks,
                           callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "squaks", $$v)
+                            _vm.$set(_vm.editedItem, "squacks", $$v)
                           },
-                          expression: "editedItem.squaks"
+                          expression: "editedItem.squacks"
                         }
                       })
                     ],
@@ -99684,9 +99692,13 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     flightsTotals: [],
     resources: [],
     plain_logs: [],
-    dailysales: []
+    dailysales: [],
+    currentDate: 'today'
   },
   mutations: {
+    SET_CURRENTDATE: function SET_CURRENTDATE(state, date) {
+      state.currentDate = date;
+    },
     SET_PLAINLOGS: function SET_PLAINLOGS(state, logs) {
       state.plain_logs = logs;
     },
@@ -99800,7 +99812,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context2.next = 4;
-                return axios.get("/api/aircraft_logs/" + params.filter);
+                return axios.get("/api/aircraft_logs/byDate/" + params.filter);
 
               case 4:
                 rflights = _context2.sent;

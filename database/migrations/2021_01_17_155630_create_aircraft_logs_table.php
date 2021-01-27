@@ -16,8 +16,8 @@ class CreateAircraftLogsTable extends Migration
         Schema::create('aircraft_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('plain_id')->nullable()->constrained();
-            $table->integer('hobbs')->default(0);
-            $table->integer('tachtime')->default(0);
+            $table->float('hobbs')->default(0);
+            $table->float('tachtime')->default(0);
             $table->integer('oil')->default(0);
             $table->integer('fuel')->default(0);
             $table->String('squacks')->nullable();

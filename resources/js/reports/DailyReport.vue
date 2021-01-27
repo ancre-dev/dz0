@@ -11,7 +11,7 @@
                 <hr />
                 <v-subheader>From day before</v-subheader>
               </v-col>
-              
+
               <v-col cols="12" md="8">
               <v-subheader>Day Status</v-subheader>
 
@@ -64,11 +64,12 @@
 
               countsHeaders : [
                 {text : "", align: 'left', value: "name", sortable : false},
-                {text : "Total", align: 'left', value: "Total", sortable : false},
                 {text : "Complete", align: 'left', value: "Complete", sortable : false},
                 { text : "Incomplete", align: 'left', value: "Incomplete", sortable : false },
                 { text : "Cancelled", align: 'left', value: "Cancelled", sortable : false },
-                { text : "Taken Off and Cancelled", align: 'left', value: "TakenOffandCancelled", sortable : false }
+                { text : "Taken Off and Cancelled", align: 'left', value: "TakenOffandCancelled", 
+                sortable : false },
+                {text : "Total", align: 'left', value: "Total", sortable : false},
               ],
 
               viewingToday : true
@@ -78,8 +79,8 @@
         },
 
         mounted () {
-          this.$store.dispatch('fetchSalesReportbyDate', '2021-01-23')
-          this.$store.dispatch('fetchPlainReportbyDate', '2021-01-23')
+          this.$store.dispatch('fetchSalesReportbyDate', 'today')
+          this.$store.dispatch('fetchPlainReportbyDate', 'today')
           
         },
 
