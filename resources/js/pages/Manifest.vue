@@ -957,9 +957,6 @@ import DayPicker from '../components/DayPicker.vue'
                 this.selectedJumps = null
 
           }, 
-
-
-
             
         }
     }

@@ -1,22 +1,13 @@
 <template>
 
 	<section>
-
-    
-            <v-subheader>Sales</v-subheader>
-  
 <v-row>
-
   <v-col cols="12" md="6">
-    <p>Prepaid <strong v-if="calculatedDailySales" class="float-right">$ {{calculatedDailySales.prepaidSales }}</strong></p>
-    <hr />
-  </v-col>
+<!-- PREPIAD -->
+    <v-subheader>Sales</v-subheader>
+    <p>Prepaid <span v-if="calculatedDailySales" class="float-right">$ {{calculatedDailySales.prepaidSales || 0 }}</span></p>
+    <hr class="spacer" />
 
-</v-row>
-
-<v-row>
-
-  <v-col cols="12" md="6">
     <v-subheader>Credit Card</v-subheader>
 
     <v-data-table 
@@ -26,10 +17,11 @@
                   >                
               </v-data-table>
 
-    <p>Reason</p>
-
+    <p class="reason">Reason</p>
   </v-col>
+
   <v-col cols="12" md="6">
+
     <v-subheader>Cash</v-subheader>
 
     <v-data-table 
@@ -39,16 +31,43 @@
                   >                
               </v-data-table>
 
-    <p>Reason</p>
+    <p class="reason">Reason</p>
+
+    <v-data-table 
+    class="no-footer-table"
+                  :headers="onHandHeaders" 
+                  :items="onHandItems"
+                  hide-default-header
+                  :mobile-breakpoint="0"
+                  >
+                 <template slot="body.append">
+                      <tr class="blue--text">
+                          <th>$1</th>
+                          <th>$5</th>
+                          <th>$10</th>
+                          <th>$20</th>
+                          <th>$50</th>
+                          <th>$100</th>
+                      </tr>
+                  </template>
+              </v-data-table>
+    <v-data-table 
+      class="no-footer-table"
+                  :headers="cashOutHeaders" 
+                  :items="cashOutItems"
+                  >                
+              </v-data-table>
   </v-col>
   
-</v-row>
+</v-row>         
 	</section>
     
 </template>
 
 <style>
+p.reason { margin-bottom: 2em; text-align: right; }
 
+hr.spacer { margin-bottom: 4em }
 </style>
 <script>
     import { mapState } from 'vuex'
@@ -72,12 +91,31 @@
               ],
 
               cashHeaders : [
+
+                  { text : "Calculated", align: 'left', value: "cashSales", sortable: false },
                   { text : "Start", align: 'left', value: "Start", sortable: false },
                   { text : "On Hand", align: 'left', value: "onHand", sortable: false },
-                  { text : "Calculated", align: 'left', value: "cashSales", sortable: false },
                   { text : "Discrepancy", align: 'left', value: "cashDiscrepancy", sortable: false },
                   
               ],
+
+              onHandHeaders : [
+
+                { text : "$1", align: 'left', value: "ones", sortable: false },
+                { text : "$5", align: 'left', value: "fives", sortable: false },
+                { text : "$10", align: 'left', value: "tens", sortable: false },
+                { text : "$20", align: 'left', value: "twenties", sortable: false },
+                { text : "$50", align: 'left', value: "fifties", sortable: false },
+                { text : "$100", align: 'left', value: "hundreds", sortable: false },
+
+              ],
+
+              cashOutHeaders : [
+
+                  { text : "Deposited", align: 'left', value: "cashSales", sortable: false },
+                  { text : "Tomorrow Start", align: 'left', value: "tomoStart", sortable: false },
+              ],
+
              
             }
         },
@@ -104,7 +142,7 @@
 
             const ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0
 
-            return [{"ccSales": ccSales, "ccTerminal": 0, "ccDiscrepancy" : 0}]
+            return [{ "ccSales": ccSales, "ccTerminal": 0, "ccDiscrepancy" : 0} ]
           },
 
           cashItems() {
@@ -113,6 +151,25 @@
 
             return [{"Start" : 50,"onHand": 0, "cashSales": cashSales, "cashDiscrepancy" : 0}]
 
+          },
+
+          cashOutItems() {
+
+            return []
+
+          },
+
+
+          onHandItems() {
+
+            return [
+            {ones : 0,
+                        fives : 0,
+                        tens : 0,
+                        twenties : 0,
+                        fifties : 0,
+                        hundreds : 0}
+            ]
           }
 
 

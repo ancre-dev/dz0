@@ -2156,6 +2156,25 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   // props : ['dailysales'],
@@ -2178,6 +2197,11 @@ __webpack_require__.r(__webpack_exports__);
         sortable: false
       }],
       cashHeaders: [{
+        text: "Calculated",
+        align: 'left',
+        value: "cashSales",
+        sortable: false
+      }, {
         text: "Start",
         align: 'left',
         value: "Start",
@@ -2188,14 +2212,51 @@ __webpack_require__.r(__webpack_exports__);
         value: "onHand",
         sortable: false
       }, {
-        text: "Calculated",
+        text: "Discrepancy",
+        align: 'left',
+        value: "cashDiscrepancy",
+        sortable: false
+      }],
+      onHandHeaders: [{
+        text: "$1",
+        align: 'left',
+        value: "ones",
+        sortable: false
+      }, {
+        text: "$5",
+        align: 'left',
+        value: "fives",
+        sortable: false
+      }, {
+        text: "$10",
+        align: 'left',
+        value: "tens",
+        sortable: false
+      }, {
+        text: "$20",
+        align: 'left',
+        value: "twenties",
+        sortable: false
+      }, {
+        text: "$50",
+        align: 'left',
+        value: "fifties",
+        sortable: false
+      }, {
+        text: "$100",
+        align: 'left',
+        value: "hundreds",
+        sortable: false
+      }],
+      cashOutHeaders: [{
+        text: "Deposited",
         align: 'left',
         value: "cashSales",
         sortable: false
       }, {
-        text: "Discrepancy",
+        text: "Tomorrow Start",
         align: 'left',
-        value: "cashDiscrepancy",
+        value: "tomoStart",
         sortable: false
       }]
     };
@@ -2223,6 +2284,19 @@ __webpack_require__.r(__webpack_exports__);
         "onHand": 0,
         "cashSales": cashSales,
         "cashDiscrepancy": 0
+      }];
+    },
+    cashOutItems: function cashOutItems() {
+      return [];
+    },
+    onHandItems: function onHandItems() {
+      return [{
+        ones: 0,
+        fives: 0,
+        tens: 0,
+        twenties: 0,
+        fifties: 0,
+        hundreds: 0
       }];
     }
   },
@@ -8461,6 +8535,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }
 });
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\np.reason { margin-bottom: 2em; text-align: right;\n}\nhr.spacer { margin-bottom: 4em\n}\n", ""]);
+
+// exports
+
 
 /***/ }),
 
@@ -27077,6 +27170,36 @@ try {
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./DailySales.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DayPicker.vue?vue&type=style&index=0&lang=css&":
 /*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DayPicker.vue?vue&type=style&index=0&lang=css& ***!
@@ -28146,27 +28269,6 @@ var render = function() {
   return _c(
     "section",
     [
-      _c("v-subheader", [_vm._v("Sales")]),
-      _vm._v(" "),
-      _c(
-        "v-row",
-        [
-          _c("v-col", { attrs: { cols: "12", md: "6" } }, [
-            _c("p", [
-              _vm._v("Prepaid "),
-              _vm.calculatedDailySales
-                ? _c("strong", { staticClass: "float-right" }, [
-                    _vm._v("$ " + _vm._s(_vm.calculatedDailySales.prepaidSales))
-                  ])
-                : _vm._e()
-            ]),
-            _vm._v(" "),
-            _c("hr")
-          ])
-        ],
-        1
-      ),
-      _vm._v(" "),
       _c(
         "v-row",
         [
@@ -28174,6 +28276,22 @@ var render = function() {
             "v-col",
             { attrs: { cols: "12", md: "6" } },
             [
+              _c("v-subheader", [_vm._v("Sales")]),
+              _vm._v(" "),
+              _c("p", [
+                _vm._v("Prepaid "),
+                _vm.calculatedDailySales
+                  ? _c("span", { staticClass: "float-right" }, [
+                      _vm._v(
+                        "$ " +
+                          _vm._s(_vm.calculatedDailySales.prepaidSales || 0)
+                      )
+                    ])
+                  : _vm._e()
+              ]),
+              _vm._v(" "),
+              _c("hr", { staticClass: "spacer" }),
+              _vm._v(" "),
               _c("v-subheader", [_vm._v("Credit Card")]),
               _vm._v(" "),
               _c("v-data-table", {
@@ -28181,7 +28299,7 @@ var render = function() {
                 attrs: { headers: _vm.ccHeaders, items: _vm.ccItems }
               }),
               _vm._v(" "),
-              _c("p", [_vm._v("Reason")])
+              _c("p", { staticClass: "reason" }, [_vm._v("Reason")])
             ],
             1
           ),
@@ -28197,7 +28315,43 @@ var render = function() {
                 attrs: { headers: _vm.cashHeaders, items: _vm.cashItems }
               }),
               _vm._v(" "),
-              _c("p", [_vm._v("Reason")])
+              _c("p", { staticClass: "reason" }, [_vm._v("Reason")]),
+              _vm._v(" "),
+              _c(
+                "v-data-table",
+                {
+                  staticClass: "no-footer-table",
+                  attrs: {
+                    headers: _vm.onHandHeaders,
+                    items: _vm.onHandItems,
+                    "hide-default-header": "",
+                    "mobile-breakpoint": 0
+                  }
+                },
+                [
+                  _c("template", { slot: "body.append" }, [
+                    _c("tr", { staticClass: "blue--text" }, [
+                      _c("th", [_vm._v("$1")]),
+                      _vm._v(" "),
+                      _c("th", [_vm._v("$5")]),
+                      _vm._v(" "),
+                      _c("th", [_vm._v("$10")]),
+                      _vm._v(" "),
+                      _c("th", [_vm._v("$20")]),
+                      _vm._v(" "),
+                      _c("th", [_vm._v("$50")]),
+                      _vm._v(" "),
+                      _c("th", [_vm._v("$100")])
+                    ])
+                  ])
+                ],
+                2
+              ),
+              _vm._v(" "),
+              _c("v-data-table", {
+                staticClass: "no-footer-table",
+                attrs: { headers: _vm.cashOutHeaders, items: _vm.cashOutItems }
+              })
             ],
             1
           )
@@ -96604,7 +96758,9 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _DailySales_vue_vue_type_template_id_07719d9e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DailySales.vue?vue&type=template&id=07719d9e& */ "./resources/js/components/DailySales.vue?vue&type=template&id=07719d9e&");
 /* harmony import */ var _DailySales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DailySales.vue?vue&type=script&lang=js& */ "./resources/js/components/DailySales.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _DailySales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./DailySales.vue?vue&type=style&index=0&lang=css& */ "./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -96612,7 +96768,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _DailySales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
   _DailySales_vue_vue_type_template_id_07719d9e___WEBPACK_IMPORTED_MODULE_0__["render"],
   _DailySales_vue_vue_type_template_id_07719d9e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
@@ -96641,6 +96797,22 @@ component.options.__file = "resources/js/components/DailySales.vue"
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./DailySales.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DailySales.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css&":
+/*!*********************************************************************************!*\
+  !*** ./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css& ***!
+  \*********************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader!../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./DailySales.vue?vue&type=style&index=0&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DailySales.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DailySales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
 
 /***/ }),
 
