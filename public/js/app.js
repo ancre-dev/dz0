@@ -1959,6 +1959,63 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   // props : { id : {type : String, default : "0" }},
@@ -1999,12 +2056,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'left',
         value: "actions",
         sortable: false
-      }]
+      }],
+      req: [function (v) {
+        return !!(v && v.length) || 'Item is required';
+      }],
+      dialog: false,
+      valid: false,
+      editedIndex: -1,
+      editedItem: {
+        hobbs: 0,
+        tachtime: 0,
+        oil: 0,
+        fuel: 0,
+        squacks: ''
+      }
     };
   },
   mounted: function mounted() {},
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plain_logs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['resources'])),
-  watch: {},
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plain_logs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['resources'])), {}, {
+    formTitle: function formTitle() {
+      return this.editedIndex === -1 ? 'Log Aircraft Info' : 'Edit Aircraft Info';
+    }
+  }),
+  watch: {
+    dialog: function dialog(val) {
+      val || this.close();
+    }
+  },
   methods: {
     edit: function edit(item) {
       this.editedIndex = this.plains.indexOf(item);
@@ -4697,7 +4775,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   data: function data() {
     return {
-      dialog: false,
+      dialog: true,
       forLater: false,
       headers: [{
         text: '',
@@ -6610,7 +6688,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    dialog: function dialog(val) {//  val || this.close()
+    dialog: function dialog(val) {
+      val || this.close();
     }
   },
   methods: {
@@ -7507,6 +7586,10 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
 //
 //
 //
@@ -8721,7 +8804,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
+exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\nfieldset.inline-form.input-4 .v-input { max-width: 20%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
 
 // exports
 
@@ -28132,66 +28215,301 @@ var render = function() {
   return _c(
     "section",
     [
-      _c("v-subheader", [_vm._v("Aircraft Info")]),
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "8" } },
+            [
+              _c("v-subheader", [_vm._v("Aircraft Info")]),
+              _vm._v(" "),
+              _c("v-data-table", {
+                staticClass: "no-footer-table",
+                attrs: {
+                  headers: _vm.headers,
+                  items: _vm.plain_logs,
+                  "items-per-page": 10,
+                  flat: ""
+                },
+                scopedSlots: _vm._u([
+                  {
+                    key: "item.actions",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        !item.logID
+                          ? _c(
+                              "v-btn",
+                              {
+                                staticClass: "blue--text",
+                                attrs: { small: "" },
+                                on: {
+                                  click: function($event) {
+                                    $event.stopPropagation()
+                                    _vm.dialog = true
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { left: "" } }, [
+                                  _vm._v("mdi-book-check")
+                                ]),
+                                _vm._v(
+                                  "\n                          Log Info\n                        "
+                                )
+                              ],
+                              1
+                            )
+                          : _c(
+                              "v-btn",
+                              {
+                                staticClass: "blue--text",
+                                attrs: { small: "" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.edit(item)
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { center: "" } }, [
+                                  _vm._v("mdi-pencil")
+                                ]),
+                                _vm._v(" Edit\n                        ")
+                              ],
+                              1
+                            )
+                      ]
+                    }
+                  }
+                ])
+              })
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "4" } },
+            [
+              _c(
+                "v-list",
+                [
+                  _c("v-subheader", [_vm._v("Stock")]),
+                  _vm._v(" "),
+                  _vm._l(_vm.resources, function(r) {
+                    return _c(
+                      "v-list-item",
+                      { key: r.id },
+                      [
+                        _c("v-list-item-content", [
+                          _vm._v(_vm._s(r.name) + " " + _vm._s(r.qty))
+                        ])
+                      ],
+                      1
+                    )
+                  })
+                ],
+                2
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
       _vm._v(" "),
-      _c("v-data-table", {
-        staticClass: "no-footer-table",
-        attrs: {
-          headers: _vm.headers,
-          items: _vm.plain_logs,
-          "items-per-page": 10,
-          flat: ""
-        },
-        scopedSlots: _vm._u([
-          {
-            key: "item.actions",
-            fn: function(ref) {
-              var item = ref.item
-              return [
-                !item.logID
-                  ? _c(
-                      "v-btn",
-                      {
-                        attrs: { icon: "", small: "" },
-                        on: {
-                          click: function($event) {
-                            return _vm.edit(item)
-                          }
-                        }
-                      },
-                      [
-                        _c("v-icon", { attrs: { left: "" } }, [
-                          _vm._v("mdi-book-check")
-                        ]),
-                        _vm._v(
-                          "\n\t\t                  Log Info\n\t\t                  \n\t\t                "
-                        )
-                      ],
-                      1
-                    )
-                  : _c(
-                      "v-btn",
-                      {
-                        attrs: { icon: "", small: "" },
-                        on: {
-                          click: function($event) {
-                            return _vm.edit(item)
-                          }
-                        }
-                      },
-                      [
-                        _c("v-icon", { attrs: { center: "" } }, [
-                          _vm._v("mdi-pencil")
-                        ]),
-                        _vm._v(" Edit\n\t\t                ")
-                      ],
-                      1
-                    )
-              ]
+      _c(
+        "v-dialog",
+        {
+          attrs: { persistent: "", "max-width": "600px" },
+          on: {
+            keydown: function($event) {
+              if (
+                !$event.type.indexOf("key") &&
+                _vm._k($event.keyCode, "esc", 27, $event.key, ["Esc", "Escape"])
+              ) {
+                return null
+              }
+              _vm.dialog = false
             }
+          },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
           }
-        ])
-      })
+        },
+        [
+          _c(
+            "v-form",
+            {
+              ref: "form",
+              on: {
+                submit: function($event) {
+                  $event.preventDefault()
+                  return _vm.save($event)
+                }
+              },
+              model: {
+                value: _vm.valid,
+                callback: function($$v) {
+                  _vm.valid = $$v
+                },
+                expression: "valid"
+              }
+            },
+            [
+              _c(
+                "v-card",
+                { attrs: { color: "lighten-1" } },
+                [
+                  _c(
+                    "v-toolbar",
+                    [
+                      _c("v-toolbar-title", [
+                        _c("span", { staticClass: "headline" }, [
+                          _vm._v(_vm._s(_vm.formTitle))
+                        ])
+                      ]),
+                      _vm._v(" "),
+                      _c("v-spacer")
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-text",
+                    [
+                      _c(
+                        "fieldset",
+                        { staticClass: "inline-form input-4" },
+                        [
+                          _c("v-text-field", {
+                            attrs: {
+                              label: "Hobbs",
+                              rules: _vm.req,
+                              required: "",
+                              type: "number"
+                            },
+                            model: {
+                              value: _vm.editedItem.hobbs,
+                              callback: function($$v) {
+                                _vm.$set(_vm.editedItem, "hobbs", $$v)
+                              },
+                              expression: "editedItem.hobbs"
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c("v-text-field", {
+                            attrs: {
+                              label: "Tachtime",
+                              rules: _vm.req,
+                              required: "",
+                              type: "number"
+                            },
+                            model: {
+                              value: _vm.editedItem.tachtime,
+                              callback: function($$v) {
+                                _vm.$set(
+                                  _vm.editedItem,
+                                  "tachtime",
+                                  _vm._n($$v)
+                                )
+                              },
+                              expression: "editedItem.tachtime"
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c("v-text-field", {
+                            attrs: {
+                              label: "Oil",
+                              rules: _vm.req,
+                              required: "",
+                              type: "number"
+                            },
+                            model: {
+                              value: _vm.editedItem.oil,
+                              callback: function($$v) {
+                                _vm.$set(_vm.editedItem, "oil", _vm._n($$v))
+                              },
+                              expression: "editedItem.oil"
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c("v-text-field", {
+                            attrs: {
+                              label: "Fuel",
+                              rules: _vm.req,
+                              required: "",
+                              type: "number"
+                            },
+                            model: {
+                              value: _vm.editedItem.fuel,
+                              callback: function($$v) {
+                                _vm.$set(_vm.editedItem, "fuel", _vm._n($$v))
+                              },
+                              expression: "editedItem.fuel"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c("v-text-field", {
+                        attrs: { label: "Squacks" },
+                        model: {
+                          value: _vm.editedItem.squaks,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "squaks", $$v)
+                          },
+                          expression: "editedItem.squaks"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-actions",
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "blue darken-1", text: "" },
+                          on: { click: _vm.close }
+                        },
+                        [_vm._v("Cancel")]
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: {
+                            color: "blue darken-1",
+                            type: "submit",
+                            disabled: !_vm.valid
+                          }
+                        },
+                        [_vm._v("Save")]
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
     ],
     1
   )

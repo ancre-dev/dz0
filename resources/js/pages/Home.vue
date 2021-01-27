@@ -556,7 +556,7 @@ import Purchased from '../components/Purchased.vue'
      },
         data() {
             return {
-                dialog : false,
+                dialog : true,
                 forLater : false,
 
                 headers: [

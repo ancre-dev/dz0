@@ -95,7 +95,11 @@
 .v-card__actions.inline-form { display: block; }
 
 @media (min-width: 768px) {
- .range-picker, .inline-form { display: flex; justify-content: space-around; }
+
+ .inline-form { display: flex; justify-content: space-around; }
+
+ fieldset.inline-form .v-input { max-width: 47% }
+ fieldset.inline-form.input-4 .v-input { max-width: 20% }
 
  .range-picker { min-width: 58% }
 /*.inline-form .v-input {max-width: 27%}*/
