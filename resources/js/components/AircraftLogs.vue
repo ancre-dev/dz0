@@ -1,7 +1,6 @@
 <template>
 
 	<section>
-		viewingToday {{viewingToday}}
 		<v-row>
       <v-col cols="12" md="10">
         <v-subheader>Aircraft Info</v-subheader>
@@ -12,6 +11,11 @@
                     :items-per-page="10"
                     flat
                     >
+                  <template v-slot:item.oil="{ item }">
+                    <span v-if="item.oil">{{item.oil}} qts</span></template>
+                  <template v-slot:item.fuel="{ item }">
+                    <span v-if="item.fuel">{{item.fuel}} gal</span></template>
+
                       <template v-slot:item.actions="{ item }">
                         <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
                          <v-icon left>mdi-book-check</v-icon></v-btn>
@@ -22,14 +26,14 @@
               
           </v-col>
           <v-col cols="12" md="2">
-                <v-list>
+                <v-list class="stock">
                     
                       <v-subheader>Stock</v-subheader>
                       <v-list-item 
                         v-for="r in resources"
                         :key="r.id"
                       >
-                        <v-list-item-content>{{r.name}} {{r.qty}}</v-list-item-content>
+                        <v-list-item-content><em>{{r.name}}:</em> {{r.qty}} {{r.unit}}</v-list-item-content>
                       </v-list-item>
                 </v-list>
                     </v-col>
@@ -47,7 +51,6 @@
                                 <v-spacer></v-spacer>
                             </v-toolbar>
                         <v-card-text>
-
                           <fieldset class="inline-form input-4">
                             <v-text-field label="Hobbs" v-model="editedItem.hobbs" type="number"
                                               ></v-text-field>
@@ -74,7 +77,7 @@
 </template>
 
 <style>
-
+.stock em { text-transform: capitalize }
 </style>
 <script>
     import { mapState } from 'vuex'
@@ -190,22 +193,21 @@
                         .then( response => {
 
 
-                            console.log("r d o", response.data.oil)
-
+                            
                             Object.assign(this.plain_logs[this.editedIndex], this.editedItem)
 
-                            this.resources.forEach(function (r) {
+                            // this.resources.forEach(function (r) {
 
-                                if (r.name == "oil") {
+                            //     if (r.name == "oil") {
 
-                                  r.qty = response.data.oil
+                            //       r.qty = response.data.oil
 
-                                } else if ( r.name == "fuel" ) {
+                            //     } else if ( r.name == "fuel" ) {
 
-                                  r.qty = response.data.fuel
-                                }
+                            //       r.qty = response.data.fuel
+                            //     }
                                 
-                            })
+                            // })
 
                             this.close();
                             
@@ -221,7 +223,6 @@
                     axios.post('/api/aircraft_logs', this.editedItem)
                     .then( response => {
 
-console.log("state currentDate",this.currentDate)
                         this.$store.dispatch('fetchPlainReportbyDate', this.currentDate)
 
                         this.close();
