@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\AircraftLogs;
+use App\Resource;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -26,10 +27,11 @@ class AircraftLogController extends Controller
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d'); 
 
 
-        $q ='SELECT p.id plainID, p.name, l.id as logID, hobbs, tachtime, oil, fuel, squacks
+        $q ='SELECT p.id plainID, p.name, l.id as logID, hobbs, tachtime, oil, fuel, squawks
         FROM plains p 
         INNER JOIN flights f ON f.plain_id = p.id AND DATE(f.created_at) = "'.$filter_date.'"
-        LEFT JOIN aircraft_logs l ON l.plain_id = p.id AND DATE(l.created_at) = "'.$filter_date.'"';
+        LEFT JOIN aircraft_logs l ON l.plain_id = p.id AND DATE(l.created_at) = "'.$filter_date.'" 
+        GROUP BY f.plain_id';
 
             //DB::enableQueryLog(); // Enable query log
             $logs = DB::select( DB::raw($q));
@@ -46,7 +48,39 @@ class AircraftLogController extends Controller
      */
     public function store(Request $request)
     {
-        return AircraftLogs::create($request->all());
+
+        
+        $new =  AircraftLogs::create($request->all());
+
+         $resources = Resource::where('category','=','Aircrafts')->get();  
+
+
+        $oilStock = $fuelStock = 0;
+
+        foreach ($resources as $r) {
+
+            $qty = $r->qty;
+
+            if ($r->name == "oil") {
+                $oilStock = $qty - $request->oil;
+            }
+
+            if ($r->name == "fuel") {
+                $fuelStock = $qty - $request->fuel;
+            }
+        }
+
+
+        $oil = DB::table('resources')->where('name', "=", 'oil')
+              ->update(['qty' =>  $oilStock]);
+
+        $fuel = DB::table('resources')
+                    ->where('name' , "=",'fuel')
+              ->update(['qty' =>  $fuelStock]);
+
+
+//return $resources;
+        return ["oil" => $oilStock, "fuel" => $fuelStock];
     }
 
     /**
@@ -81,9 +115,8 @@ class AircraftLogController extends Controller
     public function update(Request $request, $id)
     {
         $plain = AircraftLogs::find($id);
-        $plain->update($request->all());
-
-        return $plain;
+        return $plain->update($request->all());
+        
     }
 
     /**

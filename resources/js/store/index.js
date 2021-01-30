@@ -46,14 +46,14 @@ export default new Vuex.Store({
         plain_logs : [],
         dailysales : [],
 
-        currentDate : 'today'
+        isToday : true
 
     },
 
         mutations: {
 
-        SET_CURRENTDATE (state, date) {
-            state.currentDate = date
+        SET_CURRENTDATE (state, viewingToday) {
+            state.isToday = viewingToday
         },
 
         SET_PLAINLOGS (state, logs) {

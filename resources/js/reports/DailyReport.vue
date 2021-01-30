@@ -20,10 +20,7 @@
                 :headers="countsHeaders"
                 :items="dayTotals">
             </v-data-table>
-
               </v-col>
-
-
             </v-row>
           </section>
 

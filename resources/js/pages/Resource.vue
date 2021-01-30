@@ -16,19 +16,19 @@
                                 <v-row>
                                     <v-form ref="form" v-model="valid" class="row">
                                         <v-col cols="12" md="12">
-                                            <v-text-field label="Name" v-model="editedItem.name" :rules="req" required></v-text-field>
+                                            <v-text-field readonly label="Name" v-model="editedItem.name" required></v-text-field>
                                         </v-col>
 
                                         <v-col cols="12" md="12">
-                                            <v-text-field label="Qty" v-model="editedItem.qty" :rules="req" required type="number"
+                                            <v-text-field label="Qty" v-model="editedItem.qty" required type="number"
                                             ></v-text-field>
 
                                             <v-select v-model="editedItem.unit"
-                                            :items="['lt','gal']"
+                                            :items="['qts','gal','lt']"
                                             item-text="unit"
                                               :value="editedItem.unit"
                                             label="Unit"
-                                            :rules="req"
+                                            
                                             >
                                             </v-select>
                                         </v-col>

@@ -96,7 +96,7 @@
 
 @media (min-width: 768px) {
 
- .inline-form { display: flex; justify-content: space-around; }
+ .range-picker, .inline-form { display: flex; justify-content: space-around; }
 
  fieldset.inline-form .v-input { max-width: 47% }
  fieldset.inline-form.input-4 .v-input { max-width: 20% }

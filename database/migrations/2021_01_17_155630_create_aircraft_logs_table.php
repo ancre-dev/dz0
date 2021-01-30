@@ -20,7 +20,8 @@ class CreateAircraftLogsTable extends Migration
             $table->float('tachtime')->default(0);
             $table->integer('oil')->default(0);
             $table->integer('fuel')->default(0);
-            $table->String('squacks')->nullable();
+            $table->String('squawks')->nullable();
+            $table->date('loadDate')->nullable();
             $table->timestamps();
 
 

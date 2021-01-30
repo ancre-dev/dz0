@@ -1,9 +1,9 @@
 <template>
 
 	<section>
-		
+		viewingToday {{viewingToday}}
 		<v-row>
-      <v-col cols="12" md="8">
+      <v-col cols="12" md="10">
         <v-subheader>Aircraft Info</v-subheader>
         <v-data-table
                 class="no-footer-table"
@@ -12,19 +12,16 @@
                     :items-per-page="10"
                     flat
                     >
-                         <template v-slot:item.actions="{ item }">
-                        <v-btn class="blue--text" v-if="!item.logID" small @click="logInfo(item)">
-                         <v-icon left>mdi-book-check</v-icon>
-                          Log Info
-                        </v-btn>
-                        <v-btn class="blue--text" v-else small @click="edit(item)">
-                          <v-icon center>mdi-pencil</v-icon> Edit
-                        </v-btn>
-                        </template>
+                      <template v-slot:item.actions="{ item }">
+                        <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
+                         <v-icon left>mdi-book-check</v-icon></v-btn>
+                        <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-else icon small @click="edit(item)">
+                          <v-icon center>mdi-pencil</v-icon></v-btn>
+                      </template>
                     </v-data-table>
               
           </v-col>
-          <v-col cols="12" md="4">
+          <v-col cols="12" md="2">
                 <v-list>
                     
                       <v-subheader>Stock</v-subheader>
@@ -50,27 +47,19 @@
                                 <v-spacer></v-spacer>
                             </v-toolbar>
                         <v-card-text>
-                            <!-- <v-container> -->
-                                <!-- <v-row> -->
-                                    
-                                        
-                                        <!-- <v-col cols="12" md="12"> -->
 
                           <fieldset class="inline-form input-4">
-                            <v-text-field label="Hobbs" v-model="editedItem.hobbs" :rules="req" type="number"
+                            <v-text-field label="Hobbs" v-model="editedItem.hobbs" type="number"
                                               ></v-text-field>
-                            <v-text-field label="Tachtime" v-model="editedItem.tachtime" :rules="req" required type="number"
+                            <v-text-field label="Tachtime" v-model="editedItem.tachtime" type="number"
                                               ></v-text-field>
-                            <v-text-field label="Oil" v-model="editedItem.oil" :rules="req" required type="number"
+                            <v-text-field :disabled="editedIndex > -1 || !viewingToday" label="Oil" v-model="editedItem.oil" type="number"
                                               ></v-text-field>
-                            <v-text-field label="Fuel" v-model="editedItem.fuel" :rules="req" required type="number"
+                            <v-text-field :disabled="editedIndex > -1 || !viewingToday" label="Fuel" v-model="editedItem.fuel" type="number"
                                               ></v-text-field>
                           </fieldset>
-                          <v-text-field label="Squacks" v-model="editedItem.squacks"></v-text-field>
-                                        <!-- </v-col> -->
-                                    
-                                <!-- </v-row> -->
-                            <!-- </v-container> -->
+                          <v-text-field label="Squawks" v-model="editedItem.squawks"></v-text-field>
+                                        
                         </v-card-text>
                         <v-card-actions>
                             <v-spacer></v-spacer>
@@ -107,7 +96,7 @@
                   {text : "Tachtime", align: 'left', value: "tachtime", sortable : false},
                   {text : "Oil", align: 'left', value: "oil", sortable : false},
                   {text : "Fuel", align: 'left', value: "fuel", sortable : false},
-                  {text : "Squacks", align: 'left', value: "squacks", sortable : false},
+                  {text : "Squawks", align: 'left', value: "squawks", sortable : false},
                   {text : "", align: 'left', value: "actions", sortable : false},
               ],
 
@@ -122,9 +111,13 @@
                 tachtime : 0,
                 oil : 0,
                 fuel : 0,
-                squacks : '',
-                plain_id : null,
-              }
+                squawks : '',
+                plain_id : null
+              },
+
+
+              
+               
 
             }
         },
@@ -144,9 +137,12 @@
                 return this.editedIndex === -1 ? 'Log Aircraft Info' : 'Edit Aircraft Info'
             },
 
-            currentDate () {
-              return this.$store.state.currentDate
+            viewingToday () {
+
+              return this.$store.state.isToday
+
             }
+
         },
 
 
@@ -169,6 +165,8 @@
 
           logInfo(item) {
 
+
+
             this.editedItem.plain_id = item.plainID
             this.dialog = true
 
@@ -188,11 +186,27 @@
 
                 if (this.editedIndex > -1) {
 
-
-                    axios.put('/api/aircraft_logs/' + this.editedItem.id, this.editedItem)
+                    axios.put('/api/aircraft_logs/' + this.editedItem.logID, this.editedItem)
                         .then( response => {
 
+
+                            console.log("r d o", response.data.oil)
+
                             Object.assign(this.plain_logs[this.editedIndex], this.editedItem)
+
+                            this.resources.forEach(function (r) {
+
+                                if (r.name == "oil") {
+
+                                  r.qty = response.data.oil
+
+                                } else if ( r.name == "fuel" ) {
+
+                                  r.qty = response.data.fuel
+                                }
+                                
+                            })
+
                             this.close();
                             
                         })
@@ -203,14 +217,11 @@
                   
                 } else {
 
-// console.log(this.editedItem)
-// console.log(this.currentDate) 
-// return false
 
                     axios.post('/api/aircraft_logs', this.editedItem)
                     .then( response => {
 
-console.log(this.currentDate)
+console.log("state currentDate",this.currentDate)
                         this.$store.dispatch('fetchPlainReportbyDate', this.currentDate)
 
                         this.close();

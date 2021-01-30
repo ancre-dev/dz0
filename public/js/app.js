@@ -2005,17 +2005,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   // props : { id : {type : String, default : "0" }},
@@ -2047,9 +2036,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: "fuel",
         sortable: false
       }, {
-        text: "Squacks",
+        text: "Squawks",
         align: 'left',
-        value: "squacks",
+        value: "squawks",
         sortable: false
       }, {
         text: "",
@@ -2068,7 +2057,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         tachtime: 0,
         oil: 0,
         fuel: 0,
-        squacks: '',
+        squawks: '',
         plain_id: null
       }
     };
@@ -2078,8 +2067,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'Log Aircraft Info' : 'Edit Aircraft Info';
     },
-    currentDate: function currentDate() {
-      return this.$store.state.currentDate;
+    viewingToday: function viewingToday() {
+      return this.$store.state.isToday;
     }
   }),
   watch: {
@@ -2110,19 +2099,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       if (this.editedIndex > -1) {
-        axios.put('/api/aircraft_logs/' + this.editedItem.id, this.editedItem).then(function (response) {
+        axios.put('/api/aircraft_logs/' + this.editedItem.logID, this.editedItem).then(function (response) {
+          console.log("r d o", response.data.oil);
           Object.assign(_this2.plain_logs[_this2.editedIndex], _this2.editedItem);
+
+          _this2.resources.forEach(function (r) {
+            if (r.name == "oil") {
+              r.qty = response.data.oil;
+            } else if (r.name == "fuel") {
+              r.qty = response.data.fuel;
+            }
+          });
 
           _this2.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
-        // console.log(this.editedItem)
-        // console.log(this.currentDate) 
-        // return false
         axios.post('/api/aircraft_logs', this.editedItem).then(function (response) {
-          console.log(_this2.currentDate);
+          console.log("state currentDate", _this2.currentDate);
 
           _this2.$store.dispatch('fetchPlainReportbyDate', _this2.currentDate);
 
@@ -2472,6 +2467,7 @@ __webpack_require__.r(__webpack_exports__);
     day: function day(val) {
       var date = new Date(val + "T00:00:00");
       this.viewingToday = date.isToday() ? true : false;
+      this.$store.commit('SET_CURRENTDATE', this.viewingToday);
       this.$emit('reloadData', val);
       this.dialog = false;
     }
@@ -2480,7 +2476,6 @@ __webpack_require__.r(__webpack_exports__);
     prev: function prev() {
       var d = new Date(this.day + "T00:00:00");
       d.setDate(d.getDate() - 1);
-      this.$store.commit('SET_CURRENTDATE', day);
       this.day = this.formatDate(d);
     },
     next: function next() {
@@ -8212,9 +8207,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 
 
@@ -8818,7 +8810,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\nfieldset.inline-form.input-4 .v-input { max-width: 20%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
+exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\nfieldset.inline-form.input-4 .v-input { max-width: 20%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
 
 // exports
 
@@ -28229,12 +28221,13 @@ var render = function() {
   return _c(
     "section",
     [
+      _vm._v("\n\t\tviewingToday " + _vm._s(_vm.viewingToday) + "\n\t\t"),
       _c(
         "v-row",
         [
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "8" } },
+            { attrs: { cols: "12", md: "10" } },
             [
               _c("v-subheader", [_vm._v("Aircraft Info")]),
               _vm._v(" "),
@@ -28257,7 +28250,8 @@ var render = function() {
                               "v-btn",
                               {
                                 staticClass: "blue--text",
-                                attrs: { small: "" },
+                                class: { hidden: !_vm.viewingToday },
+                                attrs: { icon: "", small: "" },
                                 on: {
                                   click: function($event) {
                                     return _vm.logInfo(item)
@@ -28267,10 +28261,7 @@ var render = function() {
                               [
                                 _c("v-icon", { attrs: { left: "" } }, [
                                   _vm._v("mdi-book-check")
-                                ]),
-                                _vm._v(
-                                  "\n                          Log Info\n                        "
-                                )
+                                ])
                               ],
                               1
                             )
@@ -28278,7 +28269,8 @@ var render = function() {
                               "v-btn",
                               {
                                 staticClass: "blue--text",
-                                attrs: { small: "" },
+                                class: { hidden: !_vm.viewingToday },
+                                attrs: { icon: "", small: "" },
                                 on: {
                                   click: function($event) {
                                     return _vm.edit(item)
@@ -28288,8 +28280,7 @@ var render = function() {
                               [
                                 _c("v-icon", { attrs: { center: "" } }, [
                                   _vm._v("mdi-pencil")
-                                ]),
-                                _vm._v(" Edit\n                        ")
+                                ])
                               ],
                               1
                             )
@@ -28304,7 +28295,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "4" } },
+            { attrs: { cols: "12", md: "2" } },
             [
               _c(
                 "v-list",
@@ -28402,11 +28393,7 @@ var render = function() {
                         { staticClass: "inline-form input-4" },
                         [
                           _c("v-text-field", {
-                            attrs: {
-                              label: "Hobbs",
-                              rules: _vm.req,
-                              type: "number"
-                            },
+                            attrs: { label: "Hobbs", type: "number" },
                             model: {
                               value: _vm.editedItem.hobbs,
                               callback: function($$v) {
@@ -28417,12 +28404,7 @@ var render = function() {
                           }),
                           _vm._v(" "),
                           _c("v-text-field", {
-                            attrs: {
-                              label: "Tachtime",
-                              rules: _vm.req,
-                              required: "",
-                              type: "number"
-                            },
+                            attrs: { label: "Tachtime", type: "number" },
                             model: {
                               value: _vm.editedItem.tachtime,
                               callback: function($$v) {
@@ -28434,9 +28416,9 @@ var render = function() {
                           _vm._v(" "),
                           _c("v-text-field", {
                             attrs: {
+                              disabled:
+                                _vm.editedIndex > -1 || !_vm.viewingToday,
                               label: "Oil",
-                              rules: _vm.req,
-                              required: "",
                               type: "number"
                             },
                             model: {
@@ -28450,9 +28432,9 @@ var render = function() {
                           _vm._v(" "),
                           _c("v-text-field", {
                             attrs: {
+                              disabled:
+                                _vm.editedIndex > -1 || !_vm.viewingToday,
                               label: "Fuel",
-                              rules: _vm.req,
-                              required: "",
                               type: "number"
                             },
                             model: {
@@ -28468,13 +28450,13 @@ var render = function() {
                       ),
                       _vm._v(" "),
                       _c("v-text-field", {
-                        attrs: { label: "Squacks" },
+                        attrs: { label: "Squawks" },
                         model: {
-                          value: _vm.editedItem.squacks,
+                          value: _vm.editedItem.squawks,
                           callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "squacks", $$v)
+                            _vm.$set(_vm.editedItem, "squawks", $$v)
                           },
-                          expression: "editedItem.squacks"
+                          expression: "editedItem.squawks"
                         }
                       })
                     ],
@@ -35673,8 +35655,8 @@ var render = function() {
                                     [
                                       _c("v-text-field", {
                                         attrs: {
+                                          readonly: "",
                                           label: "Name",
-                                          rules: _vm.req,
                                           required: ""
                                         },
                                         model: {
@@ -35700,7 +35682,6 @@ var render = function() {
                                       _c("v-text-field", {
                                         attrs: {
                                           label: "Qty",
-                                          rules: _vm.req,
                                           required: "",
                                           type: "number"
                                         },
@@ -35715,11 +35696,10 @@ var render = function() {
                                       _vm._v(" "),
                                       _c("v-select", {
                                         attrs: {
-                                          items: ["lt", "gal"],
+                                          items: ["qts", "gal", "lt"],
                                           "item-text": "unit",
                                           value: _vm.editedItem.unit,
-                                          label: "Unit",
-                                          rules: _vm.req
+                                          label: "Unit"
                                         },
                                         model: {
                                           value: _vm.editedItem.unit,
@@ -99693,11 +99673,11 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     resources: [],
     plain_logs: [],
     dailysales: [],
-    currentDate: 'today'
+    isToday: true
   },
   mutations: {
-    SET_CURRENTDATE: function SET_CURRENTDATE(state, date) {
-      state.currentDate = date;
+    SET_CURRENTDATE: function SET_CURRENTDATE(state, viewingToday) {
+      state.isToday = viewingToday;
     },
     SET_PLAINLOGS: function SET_PLAINLOGS(state, logs) {
       state.plain_logs = logs;

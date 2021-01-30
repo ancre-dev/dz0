@@ -541,8 +541,6 @@ import DayPicker from '../components/DayPicker.vue'
 
                   if ( (f.status != 4 && viewingToday) || !viewingToday )
                   f.expand = true
-
-
                 
                 })
 
