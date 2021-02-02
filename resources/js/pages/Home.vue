@@ -608,6 +608,7 @@ import Purchased from '../components/Purchased.vue'
                     notes : '',
                     code :'',
                     prepaidBooking : false,
+                    tips : 0,
 
                     groupPayment: false
 
@@ -823,6 +824,8 @@ import Purchased from '../components/Purchased.vue'
                 const discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
             
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
+
+                pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
             
             
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price

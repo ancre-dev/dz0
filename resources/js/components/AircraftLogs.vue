@@ -15,12 +15,11 @@
                     <span v-if="item.oil">{{item.oil}} qts</span></template>
                   <template v-slot:item.fuel="{ item }">
                     <span v-if="item.fuel">{{item.fuel}} gal</span></template>
-
                       <template v-slot:item.actions="{ item }">
                         <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
-                         <v-icon left>mdi-book-check</v-icon></v-btn>
+                         <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
                         <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-else icon small @click="edit(item)">
-                          <v-icon center>mdi-pencil</v-icon></v-btn>
+                          <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
                       </template>
                     </v-data-table>
               
@@ -56,9 +55,12 @@
                                               ></v-text-field>
                             <v-text-field label="Tachtime" v-model="editedItem.tachtime" type="number"
                                               ></v-text-field>
-                            <v-text-field :disabled="editedIndex > -1 || !viewingToday" label="Oil" v-model="editedItem.oil" type="number"
+                            <v-text-field :disabled="editedIndex > -1 || !viewingToday" label="Oil" v-model="editedItem.oil" 
+                              type="number"
+                              suffix="qts"
                                               ></v-text-field>
                             <v-text-field :disabled="editedIndex > -1 || !viewingToday" label="Fuel" v-model="editedItem.fuel" type="number"
+                              suffix="gal"
                                               ></v-text-field>
                           </fieldset>
                           <v-text-field label="Squawks" v-model="editedItem.squawks"></v-text-field>
@@ -140,10 +142,12 @@
                 return this.editedIndex === -1 ? 'Log Aircraft Info' : 'Edit Aircraft Info'
             },
 
+            currentDate () {
+              return this.$store.state.currentDate
+            }, 
+
             viewingToday () {
-
               return this.$store.state.isToday
-
             }
 
         },
@@ -197,16 +201,11 @@
                             Object.assign(this.plain_logs[this.editedIndex], this.editedItem)
 
                             // this.resources.forEach(function (r) {
-
                             //     if (r.name == "oil") {
-
                             //       r.qty = response.data.oil
-
                             //     } else if ( r.name == "fuel" ) {
-
                             //       r.qty = response.data.fuel
                             //     }
-                                
                             // })
 
                             this.close();

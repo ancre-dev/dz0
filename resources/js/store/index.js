@@ -46,15 +46,19 @@ export default new Vuex.Store({
         plain_logs : [],
         dailysales : [],
 
-        isToday : true
+        isToday : true,
+        currentDate : 'today',
 
     },
 
         mutations: {
 
-        SET_CURRENTDATE (state, viewingToday) {
-            state.isToday = viewingToday
+        SET_CURRENTDATE (state, currentDateObj) {
+            
+             state.isToday = currentDateObj.isToday() ? true : false
+             state.currentDate = currentDateObj
         },
+
 
         SET_PLAINLOGS (state, logs) {
             state.plain_logs = logs
@@ -167,12 +171,11 @@ export default new Vuex.Store({
                 filter
             };
 
-
             const rsales = await axios.get(`/api/sales/` + params.filter )
             const dailysales = rsales.data 
 
             commit('SET_DAILYREPORT', dailysales)
-//console.log(meta)
+
         },
 
 
@@ -456,7 +459,9 @@ export default new Vuex.Store({
                 return colours.includes(item.colour)
 
               }).filter(item => {
+
                 return sizes.includes(item.size)
+
               })
 
         },
@@ -467,8 +472,22 @@ export default new Vuex.Store({
         },
 
         dailySalesReport : state => {
+
             return state.dailysales.salesReport
         },
+
+        onHandItems : state => {
+
+            return [
+
+                  {ones : 1},
+                  {fives : 5},
+                  {tens : 10},
+                  {twenties : 20},
+                  {fifties : 50},
+                  {hundreds : 100}
+                ]
+          }
 
     }
 })

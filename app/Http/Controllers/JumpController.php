@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
 class JumpController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the cource.
      *
      * @return \Illuminate\Http\Response
      */
@@ -392,7 +392,22 @@ GROUP BY jumps.id
         $d = date('Y-m-d H:i:s');
         $jump = Jump::find($id);
 
-        $status = $jump->paymentMethod == 'refunded' ? 1 : 2;
+        $status =  1;
+
+        if ( $jump->paymentMethod !== 'refunded' ) {
+
+        $getBillItemsQ = "SELECT bills.id FROM `bills`
+        LEFT JOIN merches m ON m.id = bills.merch_id 
+        WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid' AND (m.category = 'pckg' OR m.category = 'ow')";
+
+            $bookingItems = DB::select( DB::raw($getBillItemsQ));
+            $bookingItemIDs = collect($bookingItems)->pluck('id');
+
+                $affected = DB::table('bills')
+                    ->whereIn('id', $bookingItemIDs)
+                    ->update(['paymentStatus' => "credit"]);
+        }
+
 
 
         $jump->update([

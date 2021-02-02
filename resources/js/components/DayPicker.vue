@@ -85,7 +85,7 @@ import { mapState } from 'vuex'
                const date = new Date(val + "T00:00:00")
               this.viewingToday = date.isToday() ? true : false
 
-              this.$store.commit('SET_CURRENTDATE', this.viewingToday)
+              this.$store.commit('SET_CURRENTDATE', date)
 
               this.$emit('reloadData', val)
 
@@ -102,21 +102,16 @@ import { mapState } from 'vuex'
 
           const d = new Date(this.day + "T00:00:00")
                 d.setDate(d.getDate() - 1);
-
                 
                 this.day = this.formatDate(d);
               },
 
           next () {
 
-
             const d = new Date(this.day + "T00:00:00")
                 d.setDate(d.getDate() + 1);
 
                 this.day = this.formatDate(d);
-
-
-
           },
 
 
@@ -124,10 +119,8 @@ import { mapState } from 'vuex'
             loadData(day) { 
 
               const date = new Date(day + "T00:00:00")
-                
               this.viewingToday = date.isToday() ? true : false
-
-              this.$emit('reloadData', day) 
+              this.$emit('reloadData', day)
             }
         }
         

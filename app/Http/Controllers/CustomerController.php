@@ -462,8 +462,8 @@ class CustomerController extends Controller
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status != 1
     left JOIN bills ON bills.customer_id = customers.id
-    left join merches on merches.id = bills.merch_id AND merches.category != 'pckg'
-    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1
+    left join merches on merches.id = bills.merch_id 
+    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1 AND (merches.category != 'pckg' AND bills.paymentStatus = 'paid') OR bills.paymentStatus = 'credit' 
     GROUP BY bills.customer_id, jumps.id
     ORDER BY DATE(jumps.startTime) ASC)
     UNION

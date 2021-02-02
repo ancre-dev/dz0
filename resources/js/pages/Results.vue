@@ -100,6 +100,7 @@
 
  fieldset.inline-form .v-input { max-width: 47% }
  fieldset.inline-form.input-4 .v-input { max-width: 20% }
+ fieldset.inline-form.input-6 .v-input { max-width: 15% }
 
  .range-picker { min-width: 58% }
 /*.inline-form .v-input {max-width: 27%}*/

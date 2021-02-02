@@ -1,10 +1,27 @@
 <template>
 
-	<section>
+<section>
+<v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
+    <v-toolbar-title class="blue--text">
+            Sales
+          </v-toolbar-title>
+          <v-btn
+              fab
+              color="accent-2"
+              class="blue--text"
+              
+              right
+              absolute
+              @click="openlogSales()"
+            >
+              <v-icon>mdi-clipboard-edit-outline</v-icon>
+            </v-btn>
+        </v-toolbar>
+
 <v-row>
+
   <v-col cols="12" md="6">
-<!-- PREPIAD -->
-    <v-subheader>Sales</v-subheader>
+<br />
     <p>Prepaid <span v-if="calculatedDailySales" class="float-right">$ {{calculatedDailySales.prepaidSales || 0 }}</span></p>
     <hr class="spacer" />
 
@@ -14,10 +31,21 @@
       class="no-footer-table"
                   :headers="ccHeaders" 
                   :items="ccItems"
-                  >                
+                  >
+
+ <template v-slot:item.ccSales="{item}">
+       <span>$ {{item.ccSales || 0}} </span>
+   </template>
+   <template v-slot:item.ccTerminal="{item}">
+       <span>$ {{item.ccTerminal || 0}} </span>
+   </template>
+   <template v-slot:item.ccDiscrepancy="{item}">
+       <span>$ {{item.ccDiscrepancy || 0}} </span>
+   </template>
               </v-data-table>
 
     <p class="reason">Reason</p>
+
   </v-col>
 
   <v-col cols="12" md="6">
@@ -68,6 +96,7 @@
 p.reason { margin-bottom: 2em; text-align: right; }
 
 hr.spacer { margin-bottom: 4em }
+.report_bar { margin-top: 2em }
 </style>
 <script>
     import { mapState } from 'vuex'
@@ -115,7 +144,6 @@ hr.spacer { margin-bottom: 4em }
                   { text : "Deposited", align: 'left', value: "cashSales", sortable: false },
                   { text : "Tomorrow Start", align: 'left', value: "tomoStart", sortable: false },
               ],
-
              
             }
         },
@@ -163,12 +191,14 @@ hr.spacer { margin-bottom: 4em }
           onHandItems() {
 
             return [
-            {ones : 0,
-                        fives : 0,
-                        tens : 0,
-                        twenties : 0,
-                        fifties : 0,
-                        hundreds : 0}
+            {
+              ones : 0,
+              fives : 0,
+              tens : 0,
+              twenties : 0,
+              fifties : 0,
+              hundreds : 0
+            }
             ]
           }
 
@@ -184,6 +214,11 @@ hr.spacer { margin-bottom: 4em }
         
 
         methods: {
+
+
+          openlogSales() {
+            this.$emit('logSales')
+          }
       
         
         }
