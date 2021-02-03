@@ -456,8 +456,6 @@ class CustomerController extends Controller
 
 
 
-
-
      $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, ". $billItems ." as billItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
     FROM `customers`
     LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status != 1
@@ -474,6 +472,7 @@ class CustomerController extends Controller
     WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1
     GROUP BY jumps.id
      ORDER BY date(jumps.startTime) ASC)";
+
 
 
      //return $q1;

@@ -380,33 +380,33 @@
                                     :class="{ hidden : editedItem.status == 2 }"
                                      v-model="prepaidBooking" label="Prepaid Booking"/>
                           
-                                    <v-text-field
+                                    <v-text-field prefix="$"
                                     :class="{ hidden : editedItem.status == 2 }"
                                      ref="price" readonly type="number" v-model="price"
                                                      :label="editedItem.productName || 'Package Price'"
                                         ></v-text-field>
 
                                       <v-text-field
-                                     :class="{ hidden : editedItem.status == 2 }"
+                                     :class="{ hidden : editedItem.status == 2 }" prefix="$"
                                        :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" value="0"
                                                   label="Discount"
                                      ></v-text-field>
                                     
-                                        <v-text-field v-if="editedItem.status == 1"
+                                        <v-text-field v-if="editedItem.status == 1" prefix="$"
                                          :class="{ hidden : overweight == 0  }" type="number" readonly
                                         v-model.number="overweight"
                                         :label="owSurcharge[0].name"
                                         ></v-text-field>
                           
                                         
-                                    
+                                   <Purchased :items="editedItem.creditedItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
                                    <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
                                        
                                         <v-text-field type="number" readonly
-                                        v-model="merch_total"
+                                        v-model="merch_total" prefix="$"
                                         label="Merch & Addons"
                                         ></v-text-field>
-                                        <span :class="{ hidden : editedItem.status == 2 }">Balance: <strong>{{total}}</strong></span>
+                                        <span :class="{ hidden : editedItem.status == 2 }">Balance: <strong>$ {{total}}</strong></span>
                           
 
                                   <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
@@ -610,7 +610,8 @@ import Purchased from '../components/Purchased.vue'
                     prepaidBooking : false,
                     tips : 0,
 
-                    groupPayment: false
+                    groupPayment: false,
+                    creditedItems : [],
 
                   },
 
@@ -620,6 +621,7 @@ import Purchased from '../components/Purchased.vue'
                     billItems : [], //IDs
                     bookingItems : [] //IDs
                   },
+
 
                   allItems : [],
 
@@ -815,6 +817,21 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
+            creditedPckg () {
+
+              return this.editedItem.creditedItems.length > 0 ? 
+              this.editedItem.creditedItems.find(x => x.category === 'pckg') : null
+
+            },
+
+            creditedOW () {
+
+              return this.editedItem.creditedItems.length > 0 ? 
+              this.editedItem.creditedItems.find(x => x.category === 'ow') : null
+
+            },
+
+
 
             price : {
 
@@ -826,6 +843,10 @@ import Purchased from '../components/Purchased.vue'
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
                 pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
+
+                pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price
+
+
             
             
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
@@ -854,17 +875,20 @@ import Purchased from '../components/Purchased.vue'
 
             overweight () {
 
-                var w = parseFloat(this.editedItem.weight); 
+                var w = parseFloat(this.editedItem.weight),
+                creditOW = this.creditedOW ? this.creditedOW.price : 0
 
                 if (  w >= 210 && w <= 230 ) {
 
                    this.owSurcharge[0].name = "WC1"
-                  return this.$store.state.owc.wc1;
+                  return this.$store.state.owc.wc1 - creditOW;
+                 
 
                 } else if ( w > 230 ) {
 
                    this.owSurcharge[0].name = "WC2"
-                  return ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
+                   var ow = ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
+                  return ow - creditOW
                 }
                  else {
                   return 0;
@@ -986,22 +1010,16 @@ import Purchased from '../components/Purchased.vue'
                 this.editedIndex = this.jumps.indexOf(item)
                 this.editedItem = Object.assign({}, item)
 
+
+
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
                 this.basket.customer_id = this.editedItem.customer_id
                 this.editedItem.paymentMethod = 'CC'
-
-                // if ( this.prepaidBooking ) {
-
-                //   this.editedItem.prepaidBooking =  true
-
-                // }
 
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
                 
                 this.dialog = true
-
-                
 
             },
 
@@ -1025,6 +1043,7 @@ import Purchased from '../components/Purchased.vue'
                   this.step = 1
                   this.forLater = false
                   this.basket.billItems = []
+                  this.editedItem.creditedItems = []
 
                 })
               },

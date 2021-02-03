@@ -2779,6 +2779,25 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -4889,7 +4908,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         notes: '',
         code: '',
         prepaidBooking: false
-      }, _defineProperty(_editedItem, "tips", 0), _defineProperty(_editedItem, "groupPayment", false), _editedItem),
+      }, _defineProperty(_editedItem, "tips", 0), _defineProperty(_editedItem, "groupPayment", false), _defineProperty(_editedItem, "creditedItems", []), _editedItem),
       basket: {
         customer_id: null,
         billItems: [],
@@ -5019,11 +5038,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return x.code === _this.editedItem.code;
       }) : null;
     },
+    creditedPckg: function creditedPckg() {
+      return this.editedItem.creditedItems.length > 0 ? this.editedItem.creditedItems.find(function (x) {
+        return x.category === 'pckg';
+      }) : null;
+    },
+    creditedOW: function creditedOW() {
+      return this.editedItem.creditedItems.length > 0 ? this.editedItem.creditedItems.find(function (x) {
+        return x.category === 'ow';
+      }) : null;
+    },
     price: {
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
         var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
         pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price;
+        pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price;
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
         return discount !== 0 ? pckg_price - discount : pckg_price;
       },
@@ -5038,14 +5068,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }) : null;
     },
     overweight: function overweight() {
-      var w = parseFloat(this.editedItem.weight);
+      var w = parseFloat(this.editedItem.weight),
+          creditOW = this.creditedOW ? this.creditedOW.price : 0;
 
       if (w >= 210 && w <= 230) {
         this.owSurcharge[0].name = "WC1";
-        return this.$store.state.owc.wc1;
+        return this.$store.state.owc.wc1 - creditOW;
       } else if (w > 230) {
         this.owSurcharge[0].name = "WC2";
-        return (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
+        var ow = (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
+        return ow - creditOW;
       } else {
         return 0;
       }
@@ -5111,10 +5143,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem = Object.assign({}, item);
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
-      this.editedItem.paymentMethod = 'CC'; // if ( this.prepaidBooking ) {
-      //   this.editedItem.prepaidBooking =  true
-      // }
-
+      this.editedItem.paymentMethod = 'CC';
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
       this.dialog = true;
     },
@@ -5133,6 +5162,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this4.step = 1;
         _this4.forLater = false;
         _this4.basket.billItems = [];
+        _this4.editedItem.creditedItems = [];
       });
     },
     save: function save() {
@@ -8862,7 +8892,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.purchased.v-list{ padding : 0;\n}\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided, .canceled { text-decoration: line-through;\n}\n.deleted { display: none\n}\n ", ""]);
+exports.push([module.i, "\n.purchased.v-list{ padding : 0;\n}\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided, .canceled { text-decoration: line-through;\n}\n.deleted { display: none\n}\n.credit .v-list-item__content { display: inline;\n}\n.v-list-item .credit span { display: inline;\n}\n\n ", ""]);
 
 // exports
 
@@ -29390,7 +29420,8 @@ var render = function() {
             "v-list-item",
             { class: item.paymentStatus },
             [
-              item.category === "addons" || item.category === "ow"
+              (item.paymentStatus === "paid" && item.category === "addons") ||
+              (item.paymentStatus === "paid" && item.category === "ow")
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
@@ -29444,6 +29475,31 @@ var render = function() {
                           _vm._s(item.price) +
                           "\n\t                                 \t        "
                       )
+                    ])
+                  ]
+                : item.category === "split"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n                                                 \n                                                 " +
+                          _vm._s(item.notes) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n                                               "
+                      )
+                    ])
+                  ]
+                : item.paymentStatus === "credit"
+                ? [
+                    _c("v-list-item-content", { staticClass: "credit" }, [
+                      _vm._v(
+                        "\n                                                 \n                                                 Credit: " +
+                          _vm._s(item.notes) +
+                          " "
+                      ),
+                      _c("span", { staticClass: "green--text" }, [
+                        _vm._v("$" + _vm._s(item.price))
+                      ])
                     ])
                   ]
                 : _vm._e(),
@@ -32623,6 +32679,7 @@ var render = function() {
                                               hidden: _vm.editedItem.status == 2
                                             },
                                             attrs: {
+                                              prefix: "$",
                                               readonly: "",
                                               type: "number",
                                               label:
@@ -32644,6 +32701,7 @@ var render = function() {
                                               hidden: _vm.editedItem.status == 2
                                             },
                                             attrs: {
+                                              prefix: "$",
                                               disabled:
                                                 _vm.editedItem.prepaidBooking,
                                               type: "number",
@@ -32669,6 +32727,7 @@ var render = function() {
                                                   hidden: _vm.overweight == 0
                                                 },
                                                 attrs: {
+                                                  prefix: "$",
                                                   type: "number",
                                                   readonly: "",
                                                   label: _vm.owSurcharge[0].name
@@ -32682,6 +32741,20 @@ var render = function() {
                                                 }
                                               })
                                             : _vm._e(),
+                                          _vm._v(" "),
+                                          _c("Purchased", {
+                                            attrs: {
+                                              items:
+                                                _vm.editedItem.creditedItems,
+                                              status: _vm.editedItem.status,
+                                              customer_id:
+                                                _vm.editedItem.customer_id
+                                            },
+                                            on: {
+                                              removefromBasket:
+                                                _vm.removeBillItem
+                                            }
+                                          }),
                                           _vm._v(" "),
                                           _c("Purchased", {
                                             attrs: {
@@ -32700,6 +32773,7 @@ var render = function() {
                                             attrs: {
                                               type: "number",
                                               readonly: "",
+                                              prefix: "$",
                                               label: "Merch & Addons"
                                             },
                                             model: {
@@ -32722,7 +32796,7 @@ var render = function() {
                                             [
                                               _vm._v("Balance: "),
                                               _c("strong", [
-                                                _vm._v(_vm._s(_vm.total))
+                                                _vm._v("$ " + _vm._s(_vm.total))
                                               ])
                                             ]
                                           ),

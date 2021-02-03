@@ -44,16 +44,20 @@ class JumpController extends Controller
 
          } else {
 
+//DB::enableQueryLog(); // Enable query log
+            // $customers = DB::table('jumps')
+            //     ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
+            //     ->leftJoin('bills', 'customers.id', '=', 'bills.customer_id')
+            //     ->whereDate('startTime', '=', date('Y-m-d'))
+            //     //->whereDate('startTime', '=', date('2020-12-31'))
+            //     ->where('status', '=', 1)
+            //     //->
+            //     ->orderBy('startTime','ASC')
+            //     ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*','bills.*']);
+                //->toSql();
+//dd(DB::getQueryLog()); 
 
-            $customers = DB::table('jumps')
-                ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
-                ->whereDate('startTime', '=', date('Y-m-d'))
-                //->whereDate('startTime', '=', date('2020-12-31'))
-                ->where('status', '=', 1)
-                //->
-                ->orderBy('startTime','ASC')
-                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
-
+            $customers = $this->withcredit();
 
             collect($customers)->map(function ($c) {
                 $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
@@ -398,7 +402,7 @@ GROUP BY jumps.id
 
         $getBillItemsQ = "SELECT bills.id FROM `bills`
         LEFT JOIN merches m ON m.id = bills.merch_id 
-        WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid' AND (m.category = 'pckg' OR m.category = 'ow')";
+        WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid'";
 
             $bookingItems = DB::select( DB::raw($getBillItemsQ));
             $bookingItemIDs = collect($bookingItems)->pluck('id');
@@ -412,8 +416,9 @@ GROUP BY jumps.id
 
         $jump->update([
             'startTime' => $d,
-            'status' => $status,
-            'instructor_id' => null
+            'status' => 1,
+            'instructor_id' => null,
+            'group' => 0
         ]);
 
         // $f = DB::table('flights')
@@ -590,7 +595,7 @@ GROUP BY jumps.id
 
     private function getStartAndEndDate($week, $year) {
 
-        date_default_timezone_set('America/Phoenix');
+        //date_default_timezone_set('America/Phoenix');
 
       $dto = new \DateTime();
       $dto->setISODate($year, $week);
@@ -599,4 +604,81 @@ GROUP BY jumps.id
       $ret['week_end'] = $dto->format('d M Y');
       return $ret;
     }
+
+    private function withcredit()
+    {
+
+      
+    $customer_fields = ['fullName', 'emailAddress', 'phoneNumber', 'gender', 'dateOfBirth','address1', "city","countryCode","state","postcode", 'weight','height'];
+
+
+    $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
+
+
+    $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }'))";
+
+
+
+     $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, ". $billItems ." as creditedItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
+    FROM `customers`
+    LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status = 1
+    left JOIN bills ON bills.customer_id = customers.id
+    left join merches on merches.id = bills.merch_id 
+    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status = 1 AND (merches.category != 'pckg' AND bills.paymentStatus = 'paid') OR bills.paymentStatus = 'credit' 
+    GROUP BY bills.customer_id, jumps.id
+    ORDER BY DATE(jumps.startTime) ASC)
+    UNION
+    (SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as creditedItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
+    FROM `customers`
+    LEFT JOIN jumps ON  jumps.customer_id = customers.id
+
+    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status = 1
+    GROUP BY jumps.id
+     ORDER BY date(jumps.startTime) ASC)";
+
+
+
+     //return $q1;
+            $jumps = DB::select( DB::raw($q1));
+            $jumps = collect($jumps)->unique('id');
+
+            $jumps->map(function ($c) {
+
+                $b = $c->creditedItems;
+                
+                $b = str_replace('{ ', '{"', $b);
+                $b = str_replace(' : ', '":"', $b);
+                $b = str_replace(', ', '","', $b);
+                $b = str_replace(' }', '"}', $b);
+                $b ="[". $b . "]";
+              
+                $b = json_decode($b);
+                
+                $purchased = [];
+
+                foreach ($b as $item) {
+
+                    $trimed = [];
+
+
+                    foreach ($item as $key => $value) {
+
+                        $trimed[trim($key)] = trim($value);
+                    }
+
+                    $purchased[] = $trimed;
+                }
+                
+                 $c->creditedItems = $purchased;
+
+            }); 
+
+
+
+
+            return $jumps->values()->all();
+            
+
+    }
+
 }

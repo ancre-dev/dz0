@@ -3,7 +3,8 @@
      	<v-list v-for="item in items" :key="item.id" class="purchased">
      	                                 <v-list-item :class="item.paymentStatus">
      	                                 	<!-- {{item}} -->
-     	                                 	<template v-if="item.category === 'addons' || item.category === 'ow'">
+
+     	                                 	<template v-if="(item.paymentStatus === 'paid' && item.category === 'addons') || (item.paymentStatus === 'paid' && item.category === 'ow')">
      	                                 	      <v-list-item-content 
      	                                 	     	
      	                                 	      >
@@ -35,6 +36,20 @@
      	                                 	          {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
      	                                 	</template>
+                                            <template v-else-if="item.category === 'split'">
+                                                  <v-list-item-content 
+                                                    >
+                                                      
+                                                      {{ item.notes }} ${{item.price}}
+                                                    </v-list-item-content>
+                                            </template>
+                                            <template v-else-if="item.paymentStatus === 'credit'">
+                                                  <v-list-item-content class="credit"
+                                                    >
+                                                      
+                                                      Credit: {{ item.notes }} <span class="green--text">${{item.price}}</span>
+                                                    </v-list-item-content>
+                                            </template>
 
 
      	                                 	    <v-list-item-avatar>
@@ -59,7 +74,11 @@
 .v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto; }
 .voided, .canceled { text-decoration: line-through; }
 .deleted { display: none }
+.credit .v-list-item__content { display: inline; }
+ .v-list-item .credit span { display: inline; }
+
  </style>
+}
 
 
 <script>
