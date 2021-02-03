@@ -32637,7 +32637,9 @@ var render = function() {
                                                 "\n                              Total: "
                                               ),
                                               _c("strong", [
-                                                _vm._v(_vm._s(_vm.merch_total))
+                                                _vm._v(
+                                                  "$ " + _vm._s(_vm.merch_total)
+                                                )
                                               ])
                                             ],
                                             1

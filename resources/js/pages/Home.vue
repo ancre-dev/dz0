@@ -357,7 +357,7 @@
                                   <v-btn v-if="editedItem.status == 1" text @click="skipMerch">Skip</v-btn>
                                   <v-btn v-else text @click="close">Cancel</v-btn>
                                   <v-spacer></v-spacer>
-                              Total: <strong>{{merch_total}}</strong>
+                              Total: <strong>$ {{merch_total}}</strong>
                               </v-card-actions>
                               
                         </v-stepper-content>

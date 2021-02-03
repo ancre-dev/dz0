@@ -44,17 +44,24 @@ class JumpController extends Controller
 
          } else {
 
-
+            $credit = "credit";
+            DB::enableQueryLog(); // Enable query log
             $customers = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
+                ->leftJoin('bills', function($join) use ($credit){
+                    $join->on('customers.id','=','bills.customer_id');
+                    $join->on('bills.paymentStatus','=', DB::raw("'".$credit."'"));
+
+                })
+
                 ->whereDate('startTime', '=', date('Y-m-d'))
                 //->whereDate('startTime', '=', date('2020-12-31'))
                 ->where('status', '=', 1)
                 //->
                 ->orderBy('startTime','ASC')
-                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',]);
+                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
 
-
+            dd(DB::getQueryLog());
             collect($customers)->map(function ($c) {
                 $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
             });
