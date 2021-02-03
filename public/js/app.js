@@ -5052,8 +5052,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
         var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
-        pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price;
-        pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price;
+        pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price; //pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price
+
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
         return discount !== 0 ? pckg_price - discount : pckg_price;
       },
@@ -5068,8 +5068,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }) : null;
     },
     overweight: function overweight() {
-      var w = parseFloat(this.editedItem.weight),
-          creditOW = this.creditedOW ? this.creditedOW.price : 0;
+      var w = parseFloat(this.editedItem.weight); //creditOW = this.creditedOW ? this.creditedOW.price : 0
 
       if (w >= 210 && w <= 230) {
         this.owSurcharge[0].name = "WC1";
@@ -5077,7 +5076,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else if (w > 230) {
         this.owSurcharge[0].name = "WC2";
         var ow = (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
-        return ow - creditOW;
+        return ow; //- creditOW
       } else {
         return 0;
       }
@@ -7657,6 +7656,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/StatusChip.vue */ "./resources/js/components/StatusChip.vue");
 /* harmony import */ var _components_SearchRangePicker_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/SearchRangePicker.vue */ "./resources/js/components/SearchRangePicker.vue");
+/* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -7777,13 +7777,36 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     StatusChip: _components_StatusChip_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    SearchRangePicker: _components_SearchRangePicker_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+    SearchRangePicker: _components_SearchRangePicker_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    Purchased: _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
   data: function data() {
     return {
@@ -7813,7 +7836,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: 'Addons',
         align: 'start',
         sortable: true,
-        value: 'names'
+        value: 'billItems'
       }, {
         text: 'Transport',
         align: 'start',
@@ -7883,6 +7906,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     //         return a.name
     //     });
     // },
+    expanded: {
+      get: function get() {
+        return this.resuts; //else return []
+      },
+      set: function set(items) {
+        return items;
+      }
+    },
     agentsNames: function agentsNames() {
       this.$store.state.agents.unshift({
         id: null,
@@ -36448,6 +36479,46 @@ var render = function() {
                     )
                   )
                 ])
+              ]
+            }
+          },
+          {
+            key: "item.billItems",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                (item.paymentStatus === "paid" && item.category === "addons") ||
+                (item.paymentStatus === "paid" && item.category === "ow")
+                  ? [
+                      _c("v-list-item-content", [
+                        _vm._v(
+                          "\n                                                " +
+                            _vm._s(item.notes) +
+                            " $" +
+                            _vm._s(item.price) +
+                            "\n                                              "
+                        )
+                      ])
+                    ]
+                  : item.category === "merch"
+                  ? [
+                      _c("v-list-item-content", [
+                        _vm._v(
+                          "\n                                                  \n                                                  " +
+                            _vm._s(item.notes) +
+                            "  " +
+                            _vm._s(item.m_l) +
+                            "  " +
+                            _vm._s(item.colour) +
+                            "  " +
+                            _vm._s(item.size) +
+                            " $" +
+                            _vm._s(item.price) +
+                            "\n                                                  \n                                                "
+                        )
+                      ])
+                    ]
+                  : _vm._e()
               ]
             }
           }

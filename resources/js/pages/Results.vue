@@ -88,6 +88,27 @@
              <template v-slot:item.startTime="{ item }">
                <span>{{new Date(item.startTime).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</span>
              </template>
+
+
+             <template v-slot:item.billItems="{ item }">
+
+               <template v-if="(item.paymentStatus === 'paid' && item.category === 'addons') || (item.paymentStatus === 'paid' && item.category === 'ow')">
+                                              <v-list-item-content 
+                                              
+                                              >
+                                                {{item.notes}} ${{item.price}}
+                                              </v-list-item-content>
+                                        </template>
+                                                                   
+                                        <template v-else-if="item.category === 'merch'">
+                                              <v-list-item-content 
+                                                >
+                                                  
+                                                  {{item.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
+                                                  
+                                                </v-list-item-content>
+                                        </template>
+             </template>
            </v-data-table>
    </v-main>
 </template>
@@ -116,10 +137,12 @@
   import { mapState } from 'vuex'
   import StatusChip from '../components/StatusChip.vue'
   import SearchRangePicker from '../components/SearchRangePicker.vue'
+  import Purchased from '../components/Purchased.vue'
+
   export default {
 
     components : {
-      StatusChip, SearchRangePicker
+      StatusChip, SearchRangePicker, Purchased
     },
 
     data: () => ({
@@ -127,20 +150,17 @@
       
       valid: true,
 
-                headers: [
-                  //  { text: '', value: 'data-table-expand' },
-                    { text: 'Date', align: 'start', sortable: true, value: 'startTime', dataType: "Date" },
-                    { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
-                    { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
-                    { text: 'Status', value: 'actions', sortable: false },
-                    { text: 'Addons', align: 'start', sortable: true, value: 'names', },
-                    { text: 'Transport', align: 'start', sortable: true, value: 'transport', },
-                    { text: 'Payment', align: 'start', sortable: true, value: 'paymentMethod', },
-                    { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent', },
-                    { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
-
-
-                     
+          headers: [
+            //  { text: '', value: 'data-table-expand' },
+            { text: 'Date', align: 'start', sortable: true, value: 'startTime', dataType: "Date" },
+            { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
+            { text: 'Customer', align: 'start', sortable: true, value: 'fullName', },
+            { text: 'Status', value: 'actions', sortable: false },
+            { text: 'Addons', align: 'start', sortable: true, value: 'billItems', },
+            { text: 'Transport', align: 'start', sortable: true, value: 'transport', },
+            { text: 'Payment', align: 'start', sortable: true, value: 'paymentMethod', },
+            { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent', },
+            { text: 'Notes', align: 'start', sortable: true, value: 'notes', },
                 ],
       name: '',
 
@@ -194,6 +214,19 @@
             //         return a.name
             //     });
             // },
+
+            expanded : {
+
+              get(){
+                     
+                      return this.resuts
+                      //else return []
+                   },
+
+                   set(items){
+                     return items
+                   } 
+            },
 
 
             agentsNames() {

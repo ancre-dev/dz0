@@ -844,7 +844,7 @@ import Purchased from '../components/Purchased.vue'
 
                 pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
 
-                pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price
+                //pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price
 
 
             
@@ -875,8 +875,8 @@ import Purchased from '../components/Purchased.vue'
 
             overweight () {
 
-                var w = parseFloat(this.editedItem.weight),
-                creditOW = this.creditedOW ? this.creditedOW.price : 0
+                var w = parseFloat(this.editedItem.weight)
+                //creditOW = this.creditedOW ? this.creditedOW.price : 0
 
                 if (  w >= 210 && w <= 230 ) {
 
@@ -888,7 +888,7 @@ import Purchased from '../components/Purchased.vue'
 
                    this.owSurcharge[0].name = "WC2"
                    var ow = ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
-                  return ow - creditOW
+                  return ow //- creditOW
                 }
                  else {
                   return 0;

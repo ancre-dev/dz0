@@ -28,7 +28,8 @@ class CustomerController extends Controller
     {
 
         return Customer::with(['jumps' => function ($query) {
-            return $query->where('status', '=', 1);
+            return $query->where('status', '=', 1)
+            ->whereDate('jumps.startTime', '=', date('Y-m-d'));
             
         }])->get();
  
@@ -461,7 +462,7 @@ class CustomerController extends Controller
     LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status != 1
     left JOIN bills ON bills.customer_id = customers.id
     left join merches on merches.id = bills.merch_id 
-    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1 AND (merches.category != 'pckg' AND bills.paymentStatus = 'paid') OR bills.paymentStatus = 'credit' 
+    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1 AND ((merches.category != 'pckg' AND bills.paymentStatus = 'paid') OR bills.paymentStatus = 'credit')
     GROUP BY bills.customer_id, jumps.id
     ORDER BY DATE(jumps.startTime) ASC)
     UNION
@@ -475,8 +476,12 @@ class CustomerController extends Controller
 
 
 
+            
+            
      //return $q1;
-            $jumps = DB::select( DB::raw($q1));
+      //DB::enableQueryLog(); // Enable query log
+      $jumps = DB::select( DB::raw($q1));
+      //dd(DB::getQueryLog()); 
             $jumps = collect($jumps)->unique('id');
 
             $jumps->map(function ($c) {

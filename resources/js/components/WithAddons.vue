@@ -131,10 +131,12 @@ export default {
     edit(item) {
               this.$emit('edit-checkedIn', item)
         },
+
     addMerch(item) {
       this.$emit('addMerchStep', item)
 
     },
+
     refund(item) {
 
         const index = this.customers.indexOf(item)
@@ -143,20 +145,15 @@ export default {
 
         // confirm('Are you sure you want to cancel this item?') && 
         axios.put('/api/customers/refund/' + item.customer_id, { item : item })
-                        .then( response => {
+        .then( response => {
 
-                           console.log(response.data)
+          console.log(response.data)
+          this.$store.dispatch('fetchCustomersWithAddons')
 
-                           this.$store.dispatch('fetchCustomersWithAddons')
-
-                        
-                            
-                        })
-                        .catch( err => {
-                            console.log( err )
-                        })
-
+          }).catch( err => {
             
+            console.log( err )
+        })
     },
   }
 
