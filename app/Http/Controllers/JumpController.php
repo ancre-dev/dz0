@@ -45,7 +45,7 @@ class JumpController extends Controller
          } else {
 
             $credit = "credit";
-            DB::enableQueryLog(); // Enable query log
+            //DB::enableQueryLog(); // Enable query log
             $customers = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
                 ->leftJoin('bills', function($join) use ($credit){
@@ -61,7 +61,7 @@ class JumpController extends Controller
                 ->orderBy('startTime','ASC')
                 ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
 
-            dd(DB::getQueryLog());
+            //dd(DB::getQueryLog());
             collect($customers)->map(function ($c) {
                 $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
             });
