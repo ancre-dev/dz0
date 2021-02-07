@@ -27,12 +27,16 @@ class CustomerController extends Controller
     public function index()
     {
 
+
+DB::enableQueryLog(); // Enable query log
+
         return Customer::with(['jumps' => function ($query) {
             return $query->where('status', '=', 1)
             ->whereDate('jumps.startTime', '=', date('Y-m-d'));
             
         }])->get();
  
+dd(DB::getQueryLog());
 
            // Customer::with('jumps','merch')
            //->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
@@ -514,9 +518,6 @@ class CustomerController extends Controller
                  $c->billItems = $purchased;
 
             }); 
-
-
-
 
             return $jumps->values()->all();
             

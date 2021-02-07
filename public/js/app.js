@@ -4824,7 +4824,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -5072,7 +5071,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (w >= 210 && w <= 230) {
         this.owSurcharge[0].name = "WC1";
-        return this.$store.state.owc.wc1 - creditOW;
+        return this.$store.state.owc.wc1;
       } else if (w > 230) {
         this.owSurcharge[0].name = "WC2";
         var ow = (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
@@ -31484,23 +31483,16 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _vm._v(_vm._s(_vm.formTitle) + " "),
-                                          _vm.editedItem.bookingNumber
-                                            ? _c("span", [
-                                                _vm._v(
-                                                  "\n                                     " +
-                                                    _vm._s(
-                                                      _vm.editedItem.code
-                                                    ) +
-                                                    " - " +
-                                                    _vm._s(
-                                                      _vm.editedItem.fullName
-                                                    ) +
-                                                    "\n                                     "
-                                                )
-                                              ])
-                                            : _vm._e(),
-                                          _vm._v(" "),
+                                          _vm._v(
+                                            _vm._s(_vm.formTitle) +
+                                              " \n                            "
+                                          ),
+                                          _vm._v(
+                                            _vm._s(_vm.editedItem.code) +
+                                              " - " +
+                                              _vm._s(_vm.editedItem.fullName) +
+                                              "\n                            \n                         \n                       \n                         "
+                                          ),
                                           _vm.editedItem.bookingNumber
                                             ? _c("small", [
                                                 _c("strong", [

@@ -40,9 +40,8 @@
 
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
                         
-                          <v-stepper-step  :complete="saved" step="1">{{ formTitle }} <span v-if="editedItem.bookingNumber">
-                                     {{ editedItem.code }} - {{ editedItem.fullName }}
-                                     </span>
+                          <v-stepper-step  :complete="saved" step="1">{{ formTitle }} 
+                            <!-- <span v-if="editedItem.bookingNumber"></span> -->{{ editedItem.code }} - {{ editedItem.fullName }}
                             
                          
                        
@@ -881,7 +880,7 @@ import Purchased from '../components/Purchased.vue'
                 if (  w >= 210 && w <= 230 ) {
 
                    this.owSurcharge[0].name = "WC1"
-                  return this.$store.state.owc.wc1 - creditOW;
+                  return this.$store.state.owc.wc1;
                  
 
                 } else if ( w > 230 ) {

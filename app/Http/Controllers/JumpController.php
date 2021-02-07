@@ -45,7 +45,12 @@ class JumpController extends Controller
          } else {
 
             $credit = "credit";
-            //DB::enableQueryLog(); // Enable query log
+
+            $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
+
+            
+//DB::enableQueryLog(); // Enable query log
+            
             $customers = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
                 ->leftJoin('bills', function($join) use ($credit){
@@ -53,23 +58,73 @@ class JumpController extends Controller
                     $join->on('bills.paymentStatus','=', DB::raw("'".$credit."'"));
 
                 })
-
+                ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
                 ->whereDate('startTime', '=', date('Y-m-d'))
-                //->whereDate('startTime', '=', date('2020-12-31'))
                 ->where('status', '=', 1)
-                //->
+                ->groupBy('bills.customer_id','jumps.id')
                 ->orderBy('startTime','ASC')
-                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
+                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',DB::raw($billItems)]);
 
             //dd(DB::getQueryLog());
+
             collect($customers)->map(function ($c) {
                 $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
             });
+
+            $customers = $this->fixItemsJson($customers, 'creditedItems');
 
         }
  
 
         return $customers;
+    }
+
+
+
+    private function fixItemsJson($jumps, $fieldname) {
+
+
+
+
+
+        $jumps->map(function ($c) use ($fieldname) {
+
+                $b = $c->billItems;
+                
+                $b = str_replace('{ ', '{"', $b);
+                $b = str_replace(' : ', '":"', $b);
+                $b = str_replace(', ', '","', $b);
+                $b = str_replace(' }', '"}', $b);
+                $b ="[". $b . "]";
+              
+                $b = json_decode($b);
+                
+                $purchased = [];
+
+                foreach ($b as $item) {
+
+                    $trimed = [];
+
+
+                    foreach ($item as $key => $value) {
+
+                        $trimed[trim($key)] = trim($value);
+                    }
+
+                    $purchased[] = $trimed;
+                }
+                
+                if( $fieldname == 'billItems') {
+                 $c->billItems = $purchased;
+                } else  if ( $fieldname == 'creditedItems') {
+                    $c->creditedItems = $purchased;
+
+                }
+
+            }); 
+            
+            return $jumps->values()->all();
+
     }
 
      /**
@@ -400,8 +455,9 @@ GROUP BY jumps.id
         $jump = Jump::find($id);
 
         $status =  1;
+        $paymentMethod = $jump->paymentMethod;
 
-        if ( $jump->paymentMethod !== 'refunded' ) {
+        if ( $paymentMethod !== 'refunded' ) {
 
         $getBillItemsQ = "SELECT bills.id FROM `bills`
         LEFT JOIN merches m ON m.id = bills.merch_id 
@@ -413,6 +469,9 @@ GROUP BY jumps.id
                 $affected = DB::table('bills')
                     ->whereIn('id', $bookingItemIDs)
                     ->update(['paymentStatus' => "credit"]);
+
+        $paymentMethod = 'credited';
+
         }
 
 
@@ -420,7 +479,8 @@ GROUP BY jumps.id
         $jump->update([
             'startTime' => $d,
             'status' => $status,
-            'instructor_id' => null
+            'instructor_id' => null,
+            'paymentMethod' => $paymentMethod
         ]);
 
         // $f = DB::table('flights')
