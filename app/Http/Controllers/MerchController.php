@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use App\Merch;
 use App\Client;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 
 
 class MerchController extends Controller
@@ -43,6 +44,7 @@ class MerchController extends Controller
                 if ($c == 'merch' || $c == 'addons' ) {
 
                     if ($i !== 0 ) { 
+
                         array_push($all, ['divider' => true]); 
                     }
                          array_push($all, ['header' => $c]);
@@ -125,6 +127,52 @@ class MerchController extends Controller
 
                 
             }
+    }
+
+
+    public function addProductIds ($uuid) {
+
+
+        $client = Client::find($uuid);
+
+            if (!$client) {
+                return response('Invalid URL', 403);
+
+            } else {
+
+                $q = "SELECT merches.id, products.productId, products.code FROM `merches` 
+                LEFT JOIN products ON products.name = merches.name
+                WHERE `category` = 'pckg'";
+
+                $pckgs = DB::select( DB::raw($q));
+
+                collect($pckgs)->map(function ($p) {
+
+                    //$merch = Merch::find($p->id);
+
+                   // $merch->update();
+
+var_dump($p->id);
+
+                    $affected = DB::table('merches')
+                    ->where('id', '=', $p->id)
+              ->update(['productId' => $p->productId,
+                        'code' => $p->code
+                    ]);
+
+var_dump($affected);
+               // $c->startTime = date("h:i A", strtotime($c->startTime));
+                });
+
+                return $pckgs;
+            }
+       // $pckgs = collect($pckgs)->pluck('id');
+
+
+        
+
+        
+
     }
 
     /**

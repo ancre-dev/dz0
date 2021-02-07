@@ -303,7 +303,7 @@ class JumpController extends Controller
         // if( $jump->status == 1) {
 
         //    // $jump->status = 2; //checked-in
-        //     $customer->merch()->attach($request->billItems);
+                
 
 
             
@@ -464,13 +464,26 @@ GROUP BY jumps.id
         WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid'";
 
             $bookingItems = DB::select( DB::raw($getBillItemsQ));
-            $bookingItemIDs = collect($bookingItems)->pluck('id');
+            //$bookingItemIDs = collect($bookingItems)->pluck('id');
 
-                $affected = DB::table('bills')
-                    ->whereIn('id', $bookingItemIDs)
-                    ->update(['paymentStatus' => "credit"]);
 
-        $paymentMethod = 'credited';
+            // if( empty($bookingItems) ) {
+
+            //     $bookigCharges = [];
+
+            //     $pckg = array();
+
+            //     $customer = Customer::find($jump->customer_id);
+                
+
+            //     $customer->merch()->attach($request->billItems);
+            // }
+
+                // $affected = DB::table('bills')
+                //     ->whereIn('id', $bookingItemIDs)
+                //     ->update(['paymentStatus' => "credit"]);
+
+        
 
         }
 
@@ -478,9 +491,10 @@ GROUP BY jumps.id
 
         $jump->update([
             'startTime' => $d,
-            'status' => $status,
+            //'status' => $status,
             'instructor_id' => null,
-            'paymentMethod' => $paymentMethod
+            'flight_id' => null
+            //'paymentMethod' => $paymentMethod
         ]);
 
         // $f = DB::table('flights')
@@ -495,7 +509,7 @@ GROUP BY jumps.id
 
         // ]);
 
-        return $jump;
+        return $bookingItems;
     }
 
 

@@ -41,7 +41,7 @@
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
                         
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} 
-                            <!-- <span v-if="editedItem.bookingNumber"></span> -->{{ editedItem.code }} - {{ editedItem.fullName }}
+                            {{ editedItem.code }} - {{ editedItem.fullName }}
                             
                          
                        
@@ -931,7 +931,10 @@ import Purchased from '../components/Purchased.vue'
 
             total () {
 
-                 var p = this.prepaidBooking ? 0 : this.price || 0;
+                 var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
+                 console.log("p",typeof p)
+                 console.log("ov",typeof parseFloat(this.overweight))
+                 parseFloat("this.merch_total",this.merch_total)
                 return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
             },
 
@@ -1052,7 +1055,7 @@ import Purchased from '../components/Purchased.vue'
             save () {
 
               this.editedItem.overweight = this.overweight
-              this.editedItem.price = this.price
+              this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price
 
 
                   if( this.formTitle !=='New Jump' ) {

@@ -4277,6 +4277,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/WithAddons.vue */ "./resources/js/components/WithAddons.vue");
 /* harmony import */ var _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/FilterMerch.vue */ "./resources/js/components/FilterMerch.vue");
 /* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
+function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { _typeof = function _typeof(obj) { return typeof obj; }; } else { _typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return _typeof(obj); }
+
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -5098,7 +5100,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return noCredit.length > 0 ? this.sum(noCredit, 'price') : 0;
     },
     total: function total() {
-      var p = this.prepaidBooking ? 0 : this.price || 0;
+      var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
+      console.log("p", _typeof(p));
+      console.log("ov", _typeof(parseFloat(this.overweight)));
+      parseFloat("this.merch_total", this.merch_total);
       return p + parseFloat(this.overweight) + this.merch_total || 0;
     }
   }),
@@ -5167,7 +5172,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this5 = this;
 
       this.editedItem.overweight = this.overweight;
-      this.editedItem.price = this.price;
+      this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price;
 
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
@@ -31485,10 +31490,8 @@ var render = function() {
                                         [
                                           _vm._v(
                                             _vm._s(_vm.formTitle) +
-                                              " \n                            "
-                                          ),
-                                          _vm._v(
-                                            _vm._s(_vm.editedItem.code) +
+                                              " \n                            " +
+                                              _vm._s(_vm.editedItem.code) +
                                               " - " +
                                               _vm._s(_vm.editedItem.fullName) +
                                               "\n                            \n                         \n                       \n                         "

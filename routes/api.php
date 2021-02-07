@@ -43,6 +43,7 @@ Route::post('customers/{uuid}', 'CustomerController@store');
 
 Route::get('customers/setBillTimes', 'CustomerController@setBillTimes');
 
+
 Route::get('/customers/withaddons', 'CustomerController@withaddons');
 Route::get('/merch/{by}', 'MerchController@index');
 Route::get('customers/search', 'CustomerController@search');
@@ -54,6 +55,8 @@ Route::put('customers/payTogether', 'CustomerController@payTogether');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
 
 Route::post('/merch/import/{uuid}', 'MerchController@importPackages');
+Route::post('merch/addProductIds/{uuid}', 'MerchController@addProductIds');
+
 
 
 // Route::get('instructors/select', 'InstructorController@select');
@@ -61,8 +64,11 @@ Route::get('instructors/detail', 'InstructorController@detail');
 Route::get('pilots/detail', 'PilotController@detail');
 
 Route::post('products/import/{uuid}', 'ProductController@import');
+
 Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::get('aircraft_logs/byDate/{date}', 'AircraftLogController@byDate');
+
+
 
 Route::apiResource('/agents', 'AgentController');
 Route::apiResource('/addons', 'AddonController');
