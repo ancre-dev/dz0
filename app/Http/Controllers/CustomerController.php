@@ -344,7 +344,8 @@ dd(DB::getQueryLog());
 
         $customer = Customer::find($id);
 
-        $extra_fields = ['id' => null,'name' => null, 'm_l' => null, 'colour'=> null, 'size'=> null, 'qty'=> null, 'category' => null, 'client_id' => null, 'created_at' => null, 'updated_at' => null];
+        $extra_fields = ['id' => null,'name' => null, 'm_l' => null, 'colour'=> null, 'size'=> null, 'qty'=> null, 'category' => null, 'client_id' => null, 'created_at' => null, 'updated_at' => null,
+        'code' => null, 'productId' => null];
 
 
         $items = collect($request->billItems)->keyBy('id');
@@ -358,7 +359,7 @@ dd(DB::getQueryLog());
         }
 
         
-       // return $charges;
+        //return $charges;
 
         if( $customer->merch()->attach($charges) ) {
 
@@ -454,7 +455,7 @@ dd(DB::getQueryLog());
     $customer_fields = ['fullName', 'emailAddress', 'phoneNumber', 'gender', 'dateOfBirth','address1', "city","countryCode","state","postcode", 'weight','height'];
 
 
-    $jump_fields = ['status', 'discount', 'productId', 'productName', 'code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
+    $jump_fields = ['status', 'discount', 'productName', 'jumps.code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
 
 
     $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }'))";

@@ -44,7 +44,7 @@ class JumpController extends Controller
 
          } else {
 
-            $credit = "credit";
+            $credit = "paid";
 
             $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
 
@@ -55,7 +55,7 @@ class JumpController extends Controller
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
                 ->leftJoin('bills', function($join) use ($credit){
                     $join->on('customers.id','=','bills.customer_id');
-                    $join->on('bills.paymentStatus','=', DB::raw("'".$credit."'"));
+                    //$join->on('bills.paymentStatus','=', DB::raw("'".$credit."'"));
 
                 })
                 ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
@@ -463,27 +463,49 @@ GROUP BY jumps.id
         LEFT JOIN merches m ON m.id = bills.merch_id 
         WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid'";
 
-            $bookingItems = DB::select( DB::raw($getBillItemsQ));
-            //$bookingItemIDs = collect($bookingItems)->pluck('id');
+        $bookingItems = DB::select( DB::raw($getBillItemsQ));
+        //$bookingItemIDs = collect($bookingItems)->pluck('id');
+
+            if( empty($bookingItems) ) {
+
+              $bookingCharges = [];
+
+              $pckg = Merch::where('code','=', $jump->code)->first();
 
 
-            // if( empty($bookingItems) ) {
+              $bookingCharges[$pckg->id] = array('price' => $jump->price,
+                'notes' => $pckg->name
+            );
 
-            //     $bookigCharges = [];
 
-            //     $pckg = array();
+              if ($jump->overweight != 0 && $jump->overweight != null) {
 
-            //     $customer = Customer::find($jump->customer_id);
-                
+                  $ow = Merch::where('category','=', 'ow')->first();
 
-            //     $customer->merch()->attach($request->billItems);
-            // }
+                  $bookingCharges[$ow->id] = array('price' => $jump->overweight,
+                    'notes' => $ow->name
+                  );
 
-                // $affected = DB::table('bills')
-                //     ->whereIn('id', $bookingItemIDs)
-                //     ->update(['paymentStatus' => "credit"]);
+              }
 
+
+              foreach ($bookingCharges as $key => $c) {
+
+                $c['paymentStatus'] = 'paid';
+                $c['paymentMethod'] = $jump->paymentMethod;
+                $c['created_at'] = $jump->created_at;
+                $bookingCharges[$key] = $c;
+
+              }
+
+              $bookingItems = collect($bookingCharges);
+
+                $customer = Customer::find($jump->customer_id);
+               $customer->merch()->attach($bookingItems);
+
+            }
         
+                //return $bookingItems;
 
         }
 
@@ -491,24 +513,13 @@ GROUP BY jumps.id
 
         $jump->update([
             'startTime' => $d,
-            //'status' => $status,
+            'status' => $status,
             'instructor_id' => null,
-            'flight_id' => null
+            'flight_id' => null,
             //'paymentMethod' => $paymentMethod
         ]);
 
-        // $f = DB::table('flights')
-        //             ->where('id', '=', $id)
-        // ->update(['assigned_jumps' => $jumps]);
-
-
-
-        // $jump->update([
-        //     'startTime' => $d,
-        //     'status' => 2,
-
-        // ]);
-
+               
         return $bookingItems;
     }
 
@@ -560,8 +571,6 @@ GROUP BY jumps.id
         ORDER BY i.name ASC';
 
         $totals = DB::select( DB::raw($query));
-
-
 
         return $totals;
 

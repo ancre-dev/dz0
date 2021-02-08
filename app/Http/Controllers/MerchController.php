@@ -148,11 +148,6 @@ class MerchController extends Controller
 
                 collect($pckgs)->map(function ($p) {
 
-                    //$merch = Merch::find($p->id);
-
-                   // $merch->update();
-
-var_dump($p->id);
 
                     $affected = DB::table('merches')
                     ->where('id', '=', $p->id)
@@ -160,17 +155,12 @@ var_dump($p->id);
                         'code' => $p->code
                     ]);
 
-var_dump($affected);
                // $c->startTime = date("h:i A", strtotime($c->startTime));
                 });
 
                 return $pckgs;
             }
        // $pckgs = collect($pckgs)->pluck('id');
-
-
-        
-
         
 
     }

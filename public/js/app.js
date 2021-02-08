@@ -4277,8 +4277,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/WithAddons.vue */ "./resources/js/components/WithAddons.vue");
 /* harmony import */ var _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/FilterMerch.vue */ "./resources/js/components/FilterMerch.vue");
 /* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
-function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { _typeof = function _typeof(obj) { return typeof obj; }; } else { _typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return _typeof(obj); }
-
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -5101,8 +5099,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     total: function total() {
       var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
-      console.log("p", _typeof(p));
-      console.log("ov", _typeof(parseFloat(this.overweight)));
       parseFloat("this.merch_total", this.merch_total);
       return p + parseFloat(this.overweight) + this.merch_total || 0;
     }
@@ -5148,6 +5144,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.basket.customer_id = this.editedItem.customer_id;
       this.editedItem.paymentMethod = 'CC';
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
+
+      if (this.editedItem.creditedItems.length > 0) {
+        this.editedItem.creditedItems.forEach(function (el) {
+          el.paymentMethod = 'credit';
+        });
+      }
+
       this.dialog = true;
     },
     saveAndClose: function saveAndClose() {
@@ -5321,9 +5324,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         //this.$store.dispatch('fetchData')
 
 
-        _this6.close();
+        _this6.close(); //location.reload();
 
-        location.reload();
       })["catch"](function (err) {
         console.log(err);
       });

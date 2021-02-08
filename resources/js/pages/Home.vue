@@ -932,8 +932,7 @@ import Purchased from '../components/Purchased.vue'
             total () {
 
                  var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
-                 console.log("p",typeof p)
-                 console.log("ov",typeof parseFloat(this.overweight))
+                 
                  parseFloat("this.merch_total",this.merch_total)
                 return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
             },
@@ -1013,12 +1012,21 @@ import Purchased from '../components/Purchased.vue'
                 this.editedItem = Object.assign({}, item)
 
 
-
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
                 this.basket.customer_id = this.editedItem.customer_id
                 this.editedItem.paymentMethod = 'CC'
 
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
+
+                 if (this.editedItem.creditedItems.length > 0) {
+
+                    this.editedItem.creditedItems.forEach(function (el) {
+
+                      el.paymentMethod = 'credit'
+
+                    })
+
+                 }
 
                 
                 this.dialog = true
@@ -1293,13 +1301,9 @@ import Purchased from '../components/Purchased.vue'
                         }
                             this.save()
                             //this.$store.dispatch('fetchCustomersWithAddons')
-
                             //this.$store.dispatch('fetchData')
                           this.close()
-                          location.reload();
-                         
-                             
-                              
+                          //location.reload();
                           })
                           .catch( err => {
                               console.log( err )
