@@ -1017,12 +1017,12 @@ import Purchased from '../components/Purchased.vue'
                 this.editedItem.paymentMethod = 'CC'
 
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
-
+//console.log("creditedItems:", this.editedItem.creditedItems)
                  if (this.editedItem.creditedItems.length > 0) {
 
                     this.editedItem.creditedItems.forEach(function (el) {
 
-                      el.paymentMethod = 'credit'
+                      el.paymentStatus = 'credit'
 
                     })
 
