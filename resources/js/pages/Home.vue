@@ -247,10 +247,7 @@
 
                         <v-stepper-content step="2" >
 
-                        <FilterMerch />
-
                         <small>Total Items <b>{{ filteredMerch.length }}</b></small>
-
 
                           <v-autocomplete @change="setItemValue"
                                         v-model="basket.billItems"
@@ -312,6 +309,7 @@
                                           </template>
                                         </template>
                                       </v-autocomplete>
+                                      <FilterMerch />
                           
                               
                               <v-list v-for="item in customItemsValues" :key="item.id">
@@ -375,7 +373,7 @@
                           
                                   <v-stepper-content step="3">
                           
-                                    <v-checkbox :disabled="splitPayBalance !== null && splitPayBalance !== undefined"
+                                    <v-checkbox :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || editedItem.creditedItems.length > 0"
                                     :class="{ hidden : editedItem.status == 2 }"
                                      v-model="prepaidBooking" label="Prepaid Booking"/>
                           
@@ -387,8 +385,8 @@
 
                                       <v-text-field
                                      :class="{ hidden : editedItem.status == 2 }" prefix="$"
-                                       :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" value="0"
-                                                  label="Discount"
+                                       :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" :value="0"
+                                                  label="Package Discount"
                                      ></v-text-field>
                                     
                                         <v-text-field v-if="editedItem.status == 1" prefix="$"
@@ -842,11 +840,6 @@ import Purchased from '../components/Purchased.vue'
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
                 pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
-
-                //pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price
-
-
-            
             
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
             
@@ -880,7 +873,7 @@ import Purchased from '../components/Purchased.vue'
                 if (  w >= 210 && w <= 230 ) {
 
                    this.owSurcharge[0].name = "WC1"
-                  return this.$store.state.owc.wc1;
+                  return this.$store.state.owc.wc1
                  
 
                 } else if ( w > 230 ) {
@@ -931,9 +924,14 @@ import Purchased from '../components/Purchased.vue'
 
             total () {
 
-                 var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
-                 
-                 parseFloat("this.merch_total",this.merch_total)
+                 var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0
+
+                 if ( this.editedItem.creditedItems.length > 0 )
+
+                  return this.merch_total
+                      //this.sum(this.editedItem.creditedItems ,'price')
+                 else 
+                
                 return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
             },
 
@@ -968,7 +966,7 @@ import Purchased from '../components/Purchased.vue'
             if (!valid) 
               {
                 this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
-                this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
+                 this.editedItem.tips = !("tips" in this.editedItem) ? 0 : this.editedItem.tips;
               }
           }
 
@@ -1017,7 +1015,7 @@ import Purchased from '../components/Purchased.vue'
                 this.editedItem.paymentMethod = 'CC'
 
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
-//console.log("creditedItems:", this.editedItem.creditedItems)
+
                  if (this.editedItem.creditedItems.length > 0) {
 
                     this.editedItem.creditedItems.forEach(function (el) {
@@ -1140,7 +1138,6 @@ import Purchased from '../components/Purchased.vue'
               this.nextStep()
                 this.checkIn(item)
 
-                //DISPLAY PURCHASED ITEMS
             },
 
 
@@ -1245,7 +1242,9 @@ import Purchased from '../components/Purchased.vue'
                     pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
 
 
-                  this.basket.bookingItems.push(pckg) //package
+                    if (this.editedItem.creditedItems.length == 0) // Don't charge for pckg if credit
+                    this.basket.bookingItems.push(pckg) //package
+
 
                   if ( this.overweight > 0)  {
 
@@ -1253,6 +1252,7 @@ import Purchased from '../components/Purchased.vue'
                     this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1"
                     this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
 
+                    if (this.editedItem.creditedItems.length == 0)
                     this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
 
                   }
@@ -1281,7 +1281,7 @@ import Purchased from '../components/Purchased.vue'
 
                   } 
 
-                  el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
+                  //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
 
                   //This is so I can query the same column from reports
                   el.paymentMethod =  prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod

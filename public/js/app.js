@@ -4822,8 +4822,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 
 
@@ -5051,8 +5049,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
         var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
-        pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price; //pckg_price = this.creditedPckg ? pckg_price - this.creditedPckg.price : pckg_price
-
+        pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price;
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
         return discount !== 0 ? pckg_price - discount : pckg_price;
       },
@@ -5099,8 +5096,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     total: function total() {
       var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
-      parseFloat("this.merch_total", this.merch_total);
-      return p + parseFloat(this.overweight) + this.merch_total || 0;
+      if (this.editedItem.creditedItems.length > 0) return this.merch_total; //this.sum(this.editedItem.creditedItems ,'price')
+      else return p + parseFloat(this.overweight) + this.merch_total || 0;
     }
   }),
   watch: {
@@ -5143,7 +5140,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
       this.editedItem.paymentMethod = 'CC';
-      this.editedItem.prepaidBooking = this.prepaidBooking ? true : false; //console.log("creditedItems:", this.editedItem.creditedItems)
+      this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
 
       if (this.editedItem.creditedItems.length > 0) {
         this.editedItem.creditedItems.forEach(function (el) {
@@ -5216,7 +5213,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     addMerch: function addMerch(item) {
       this.nextStep();
-      this.checkIn(item); //DISPLAY PURCHASED ITEMS
+      this.checkIn(item);
     },
     addToBasket: function addToBasket() {
       this.basket.billItems.forEach(function (el) {
@@ -5282,13 +5279,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         pckg.notes = pckg.name;
         pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
-        this.basket.bookingItems.push(pckg); //package
+        if (this.editedItem.creditedItems.length == 0) // Don't charge for pckg if credit
+          this.basket.bookingItems.push(pckg); //package
 
         if (this.overweight > 0) {
           this.owSurcharge[0].price = this.overweight;
           this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
           this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
-          this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
+          if (this.editedItem.creditedItems.length == 0) this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
         }
 
         this.allItems = this.allItems.concat(this.basket.bookingItems);
@@ -5304,9 +5302,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         if (group == 0) {
           el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
-        }
+        } //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
+        //This is so I can query the same column from reports
 
-        el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus; //This is so I can query the same column from reports
 
         el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
         el.notes = el.notes ? el.notes : el.name;
@@ -32204,8 +32202,6 @@ var render = function() {
                                         "v-stepper-content",
                                         { attrs: { step: "2" } },
                                         [
-                                          _c("FilterMerch"),
-                                          _vm._v(" "),
                                           _c("small", [
                                             _vm._v("Total Items "),
                                             _c("b", [
@@ -32420,6 +32416,8 @@ var render = function() {
                                               expression: "basket.billItems"
                                             }
                                           }),
+                                          _vm._v(" "),
+                                          _c("FilterMerch"),
                                           _vm._v(" "),
                                           _vm._l(
                                             _vm.customItemsValues,
@@ -32689,9 +32687,11 @@ var render = function() {
                                             },
                                             attrs: {
                                               disabled:
-                                                _vm.splitPayBalance !== null &&
-                                                _vm.splitPayBalance !==
-                                                  undefined,
+                                                (_vm.splitPayBalance !== null &&
+                                                  _vm.splitPayBalance !==
+                                                    undefined) ||
+                                                _vm.editedItem.creditedItems
+                                                  .length > 0,
                                               label: "Prepaid Booking"
                                             },
                                             model: {
@@ -32735,8 +32735,8 @@ var render = function() {
                                               disabled:
                                                 _vm.editedItem.prepaidBooking,
                                               type: "number",
-                                              value: "0",
-                                              label: "Discount"
+                                              value: 0,
+                                              label: "Package Discount"
                                             },
                                             model: {
                                               value: _vm.editedItem.discount,
