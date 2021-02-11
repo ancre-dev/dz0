@@ -4824,9 +4824,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 
 
@@ -4969,11 +4966,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     prepaidBooking: {
       get: function get() {
+        this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent);
         return this.prepaidAgents.includes(this.editedItem.creationAgent);
       },
       set: function set(val) {
         this.editedItem.discount = val ? this.price : 0;
         this.editedItem.prepaidBooking = val;
+        console.log(" val in computed prepaid", val);
         return val;
       }
     },
@@ -5145,7 +5144,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
       this.editedItem.paymentMethod = 'CC';
+      console.log("this prepaidBooking", this.prepaidBooking);
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
+      console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking);
       this.newJump = false;
 
       if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
@@ -5310,6 +5311,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           prepaidBooking = this.editedItem.prepaidBooking,
           allItems = this.allItems,
           group = this.editedItem.group;
+      console.log("prepaidBooking:", prepaidBooking);
       this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
       allItems.forEach(function (el) {
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
@@ -5317,8 +5319,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (group == 0) {
           el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
         } //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
-        //This is so I can query the same column from reports
 
+
+        console.log("prepaidBooking", prepaidBooking); //This is so I can query the same column from reports
 
         el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
         el.notes = el.notes ? el.notes : el.name;
@@ -31500,11 +31503,6 @@ var render = function() {
                                       }
                                     },
                                     [
-                                      _vm._v(
-                                        "\n                        " +
-                                          _vm._s(_vm.price) +
-                                          "\n                          "
-                                      ),
                                       _c(
                                         "v-stepper-step",
                                         {
@@ -31520,7 +31518,7 @@ var render = function() {
                                               _vm._s(_vm.editedItem.code) +
                                               " - " +
                                               _vm._s(_vm.editedItem.fullName) +
-                                              "\n                            \n                         \n                       \n                         "
+                                              "\n                            \n                         "
                                           ),
                                           _vm.editedItem.bookingNumber
                                             ? _c("small", [

@@ -39,12 +39,9 @@
                       <v-col cols=12 md="8">
 
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
-                        {{price}}
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} 
                             {{ editedItem.code }} - {{ editedItem.fullName }}
                             
-                         
-                       
                          <small v-if="editedItem.bookingNumber">
 
                                     <strong>Booking No.:</strong> {{ editedItem.bookingNumber }} </small>
@@ -701,13 +698,17 @@ import Purchased from '../components/Purchased.vue'
 
                 get () {
 
-                  return this.prepaidAgents.includes(this.editedItem.creationAgent) 
+                this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent)
+
+                  return this.prepaidAgents.includes(this.editedItem.creationAgent)
                 },
 
                 set (val) {
 
                    this.editedItem.discount = val ? this.price : 0
                     this.editedItem.prepaidBooking = val
+
+                    console.log(" val in computed prepaid",val)
 
                   return val
 
@@ -1011,8 +1012,11 @@ import Purchased from '../components/Purchased.vue'
                 this.basket.customer_id = this.editedItem.customer_id
                 this.editedItem.paymentMethod = 'CC'
 
+console.log("this prepaidBooking", this.prepaidBooking)
+
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
+console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking)
                  this.newJump = false
 
                  if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
@@ -1259,14 +1263,6 @@ import Purchased from '../components/Purchased.vue'
                     this.basket.bookingItems.push(pckg) //package
 
 
-  
-
-
-
-
-
-
-
                   if ( this.overweight > 0)  {
 
                     this.owSurcharge[0].price = this.overweight
@@ -1290,6 +1286,7 @@ import Purchased from '../components/Purchased.vue'
                   allItems = this.allItems,
                   group = this.editedItem.group
 
+console.log("prepaidBooking:", prepaidBooking)
 
               this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
 
@@ -1304,7 +1301,7 @@ import Purchased from '../components/Purchased.vue'
                   } 
 
                   //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
-
+console.log("prepaidBooking", prepaidBooking)
                   //This is so I can query the same column from reports
                   el.paymentMethod =  prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod
 
@@ -1325,7 +1322,7 @@ import Purchased from '../components/Purchased.vue'
                             //this.$store.dispatch('fetchCustomersWithAddons')
                             //this.$store.dispatch('fetchData')
                           this.close()
-                          //location.reload();
+                            //location.reload();
                           })
                           .catch( err => {
                               console.log( err )
