@@ -6,6 +6,7 @@ use App\Product;
 use App\Client;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 
 class ProductController extends Controller
@@ -101,6 +102,11 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
         $product->update($request->all());
+
+
+        $pckgs = DB::table('merches')
+                    ->where('productId','=', $request->prductId)
+              ->update(['price' => $request->price]);
 
         return $product;
     }

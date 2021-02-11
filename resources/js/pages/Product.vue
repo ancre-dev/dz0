@@ -1,6 +1,6 @@
 <template>
     <v-main class="pa-2" fluid>
-        <h1>Products</h1>
+        <h1>Packages</h1>
         <v-row>
             <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                 <!-- <template v-slot:activator="{ on }">
@@ -21,12 +21,15 @@
                                         <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="Internal Code" v-model="editedItem.code" :rules="codeRules" required
-                                        ></v-text-field>
-
+                                        <fieldset class="inline-form">
+                                            <v-text-field label="Internal Code" v-model="editedItem.code" :rules="codeRules" required
+                                            ></v-text-field>
+                                            
+                                            <v-text-field label="Price" v-model="editedItem.price" :rules="codeRules" required prefix="$"
+                                            ></v-text-field>
+                                        </fieldset>
 
                                     </v-col>
-
 
                                     <v-col cols="12" md="12">
                                         <p><strong>Bookeo ID</strong> {{editedItem.productId}}</p>
@@ -73,6 +76,7 @@
                     
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
                     { text: 'Internal Code', align: 'start', sortable: true, value: 'code', },
+                    { text: 'Price', align: 'start', sortable: true, value: 'price', },
                     { text: '', align: 'start', sortable: false, value: 'actions', },
                 ],
 
@@ -103,7 +107,7 @@
             ...mapState(['products']),
 
             formTitle () {
-                return this.editedIndex === -1 ? 'New Product' : 'Edit Product'
+                return this.editedIndex === -1 ? 'New Package' : 'Edit Package'
             },
         },
 

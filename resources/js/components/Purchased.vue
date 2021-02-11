@@ -4,7 +4,11 @@
      	                                 <v-list-item :class="item.paymentStatus">
      	                                 	<!-- {{item}} -->
 
-     	                                 	<template v-if="(item.paymentStatus === 'paid' && item.category === 'addons') || (item.paymentStatus === 'paid' && item.category === 'ow')">
+     	                                 	<!-- 
+                                                I think this was wrong
+                                                <template v-if="(item.paymentStatus !== 'credit' && item.category === 'addons') || (item.paymentStatus === 'paid' && item.category === 'ow')"> -->
+
+                                            <template v-if="(item.category === 'addons') || ( item.category === 'ow')">
      	                                 	      <v-list-item-content 
      	                                 	     	
      	                                 	      >

@@ -2798,6 +2798,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -4252,7 +4256,7 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         header: "Bookeo",
         items: [{
-          title: 'Products',
+          title: 'Packages',
           path: 'Products'
         }]
       }],
@@ -5028,6 +5032,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return 'New Jump';
       }
     },
+    creditedItems: function creditedItems() {
+      return this.editedItem.creditedItems || [];
+    },
     selProdObject: function selProdObject() {
       var _this = this;
 
@@ -5035,21 +5042,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return x.code === _this.editedItem.code;
       }) : null;
     },
-    creditedPckg: function creditedPckg() {
-      return this.editedItem.creditedItems.length > 0 ? this.editedItem.creditedItems.find(function (x) {
-        return x.category === 'pckg';
-      }) : null;
-    },
-    creditedOW: function creditedOW() {
-      return this.editedItem.creditedItems.length > 0 ? this.editedItem.creditedItems.find(function (x) {
-        return x.category === 'ow';
-      }) : null;
-    },
+    // creditedPckg () {
+    //   return this.editedItem.creditedItems.length > 0 ? 
+    //   this.editedItem.creditedItems.find(x => x.category === 'pckg') : null
+    // },
+    // creditedOW () {
+    //   return this.editedItem.creditedItems.length > 0 ? 
+    //   this.editedItem.creditedItems.find(x => x.category === 'ow') : null
+    // },
     price: {
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
-        var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
-        pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price;
+        var pckg_price = this.editedItem.code ? this.selProdObject.price : 0; //pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
+
+        pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price;
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
         return discount !== 0 ? pckg_price - discount : pckg_price;
       },
@@ -5096,7 +5102,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     total: function total() {
       var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
-      if (this.editedItem.creditedItems.length > 0) return this.merch_total; //this.sum(this.editedItem.creditedItems ,'price')
+      if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) return this.merch_total; //this.sum(this.editedItem.creditedItems ,'price')
       else return p + parseFloat(this.overweight) + this.merch_total || 0;
     }
   }),
@@ -5131,9 +5137,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log(err);
       });
     },
-    finish: function finish(item) {
-      this.close();
-    },
     checkIn: function checkIn(item) {
       this.editedIndex = this.jumps.indexOf(item);
       this.editedItem = Object.assign({}, item);
@@ -5142,7 +5145,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.paymentMethod = 'CC';
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
 
-      if (this.editedItem.creditedItems.length > 0) {
+      if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
         this.editedItem.creditedItems.forEach(function (el) {
           el.paymentStatus = 'credit';
         });
@@ -5165,7 +5168,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this4.step = 1;
         _this4.forLater = false;
         _this4.basket.billItems = [];
-        _this4.editedItem.creditedItems = [];
       });
     },
     save: function save() {
@@ -5279,14 +5281,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         pckg.notes = pckg.name;
         pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
-        if (this.editedItem.creditedItems.length == 0) // Don't charge for pckg if credit
+        if (this.editedItem.creditedItems && this.editedItem.creditedItems.length == 0 || this.formTitle == 'New Jump') // Don't charge for pckg if credit
           this.basket.bookingItems.push(pckg); //package
 
         if (this.overweight > 0) {
           this.owSurcharge[0].price = this.overweight;
           this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
           this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
-          if (this.editedItem.creditedItems.length == 0) this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
+          if (this.editedItem.creditedItems && this.editedItem.creditedItems.length == 0 || this.formTitle == 'New Jump') this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
         }
 
         this.allItems = this.allItems.concat(this.basket.bookingItems);
@@ -6892,6 +6894,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -6914,6 +6919,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'code'
+      }, {
+        text: 'Price',
+        align: 'start',
+        sortable: true,
+        value: 'price'
       }, {
         text: '',
         align: 'start',
@@ -6942,7 +6952,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   // },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), {}, {
     formTitle: function formTitle() {
-      return this.editedIndex === -1 ? 'New Product' : 'Edit Product';
+      return this.editedIndex === -1 ? 'New Package' : 'Edit Package';
     }
   }),
   watch: {
@@ -29455,8 +29465,7 @@ var render = function() {
             "v-list-item",
             { class: item.paymentStatus },
             [
-              (item.paymentStatus === "paid" && item.category === "addons") ||
-              (item.paymentStatus === "paid" && item.category === "ow")
+              item.category === "addons" || item.category === "ow"
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
@@ -32491,7 +32500,9 @@ var render = function() {
                                                                               rules:
                                                                                 _vm.priceReq,
                                                                               label:
-                                                                                "Amount $"
+                                                                                "Amount",
+                                                                              prefix:
+                                                                                "$"
                                                                             },
                                                                             model: {
                                                                               value:
@@ -32546,7 +32557,9 @@ var render = function() {
                                                                                 _vm.min_max
                                                                               ],
                                                                               label:
-                                                                                "Amount $"
+                                                                                "Amount",
+                                                                              prefix:
+                                                                                "$"
                                                                             },
                                                                             model: {
                                                                               value:
@@ -32681,6 +32694,13 @@ var render = function() {
                                         "v-stepper-content",
                                         { attrs: { step: "3" } },
                                         [
+                                          _vm._v(
+                                            "\n                          editedItem.creditedItems" +
+                                              _vm._s(
+                                                _vm.editedItem.creditedItems
+                                              ) +
+                                              "\n                                    "
+                                          ),
                                           _c("v-checkbox", {
                                             class: {
                                               hidden: _vm.editedItem.status == 2
@@ -32690,8 +32710,9 @@ var render = function() {
                                                 (_vm.splitPayBalance !== null &&
                                                   _vm.splitPayBalance !==
                                                     undefined) ||
-                                                _vm.editedItem.creditedItems
-                                                  .length > 0,
+                                                (_vm.editedItem.creditedItems &&
+                                                  _vm.editedItem.creditedItems
+                                                    .length > 0),
                                               label: "Prepaid Booking"
                                             },
                                             model: {
@@ -32771,7 +32792,13 @@ var render = function() {
                                                 }
                                               })
                                             : _vm._e(),
-                                          _vm._v(" "),
+                                          _vm._v(
+                                            "\n                          \n                                        " +
+                                              _vm._s(
+                                                _vm.editedItem.creditedItems
+                                              ) +
+                                              "\n                                   "
+                                          ),
                                           _c("Purchased", {
                                             attrs: {
                                               items:
@@ -35331,7 +35358,7 @@ var render = function() {
     "v-main",
     { staticClass: "pa-2", attrs: { fluid: "" } },
     [
-      _c("h1", [_vm._v("Products")]),
+      _c("h1", [_vm._v("Packages")]),
       _vm._v(" "),
       _c(
         "v-row",
@@ -35434,26 +35461,52 @@ var render = function() {
                                     "v-col",
                                     { attrs: { cols: "12", md: "12" } },
                                     [
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          label: "Internal Code",
-                                          rules: _vm.codeRules,
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.code,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "code",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.code"
-                                        }
-                                      })
-                                    ],
-                                    1
+                                      _c(
+                                        "fieldset",
+                                        { staticClass: "inline-form" },
+                                        [
+                                          _c("v-text-field", {
+                                            attrs: {
+                                              label: "Internal Code",
+                                              rules: _vm.codeRules,
+                                              required: ""
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.code,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "code",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.code"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("v-text-field", {
+                                            attrs: {
+                                              label: "Price",
+                                              rules: _vm.codeRules,
+                                              required: "",
+                                              prefix: "$"
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.price,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "price",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.price"
+                                            }
+                                          })
+                                        ],
+                                        1
+                                      )
+                                    ]
                                   ),
                                   _vm._v(" "),
                                   _c(

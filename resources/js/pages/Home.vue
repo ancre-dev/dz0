@@ -326,7 +326,7 @@
                                       
                                       </v-list-item-content>
                                       <v-list-item-action>
-                                        <v-text-field v-model.number="item.price" type="number" :rules="priceReq" label="Amount $"></v-text-field>
+                                        <v-text-field v-model.number="item.price" type="number" :rules="priceReq" label="Amount" prefix="$"></v-text-field>
                                       </v-list-item-action>
                                     </template>
 
@@ -336,7 +336,7 @@
                                         
                                         </v-list-item-content>
                                         <v-list-item-action>
-                                          <v-text-field v-model="item.price" type="number" :rules="[min_max]" label="Amount $"></v-text-field>
+                                          <v-text-field v-model="item.price" type="number" :rules="[min_max]" label="Amount" prefix="$"></v-text-field>
                                         </v-list-item-action>
                                     </template>
                                   </template>
@@ -372,8 +372,8 @@
                           <v-stepper-step step="3">Payment</v-stepper-step>
                           
                                   <v-stepper-content step="3">
-                          
-                                    <v-checkbox :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || editedItem.creditedItems.length > 0"
+                          editedItem.creditedItems{{editedItem.creditedItems}}
+                                    <v-checkbox :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0)"
                                     :class="{ hidden : editedItem.status == 2 }"
                                      v-model="prepaidBooking" label="Prepaid Booking"/>
                           
@@ -395,7 +395,7 @@
                                         :label="owSurcharge[0].name"
                                         ></v-text-field>
                           
-                                        
+                                        {{editedItem.creditedItems}}
                                    <Purchased :items="editedItem.creditedItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
                                    <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
                                        
@@ -751,7 +751,6 @@ import Purchased from '../components/Purchased.vue'
 
             owSurcharge() {
 
-
               return this.$store.state.merch.filter((el) => { 
                 return el.category == 'ow'
               })
@@ -806,6 +805,12 @@ import Purchased from '../components/Purchased.vue'
 
             },
 
+            creditedItems () {
+
+              return this.editedItem.creditedItems || []
+
+            },
+
 
             selProdObject() {
 
@@ -814,32 +819,32 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
-            creditedPckg () {
+            // creditedPckg () {
 
-              return this.editedItem.creditedItems.length > 0 ? 
-              this.editedItem.creditedItems.find(x => x.category === 'pckg') : null
+            //   return this.editedItem.creditedItems.length > 0 ? 
+            //   this.editedItem.creditedItems.find(x => x.category === 'pckg') : null
 
-            },
+            // },
 
-            creditedOW () {
+            // creditedOW () {
 
-              return this.editedItem.creditedItems.length > 0 ? 
-              this.editedItem.creditedItems.find(x => x.category === 'ow') : null
+            //   return this.editedItem.creditedItems.length > 0 ? 
+            //   this.editedItem.creditedItems.find(x => x.category === 'ow') : null
 
-            },
+            // },
 
 
 
             price : {
 
               get() {
-            
-            
+
                 const discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
             
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
-                pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
+                //pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
+                pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price
             
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
             
@@ -850,11 +855,7 @@ import Purchased from '../components/Purchased.vue'
               set(val) {
 
                 this.editedItem.price = val
-
                 return val
-
-
-
               }
             },
 
@@ -926,7 +927,7 @@ import Purchased from '../components/Purchased.vue'
 
                  var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0
 
-                 if ( this.editedItem.creditedItems.length > 0 )
+                 if ( this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0 )
 
                   return this.merch_total
                       //this.sum(this.editedItem.creditedItems ,'price')
@@ -976,8 +977,6 @@ import Purchased from '../components/Purchased.vue'
 
         methods: {
 
-
-
             cancelJump(item) { 
 
 
@@ -999,9 +998,6 @@ import Purchased from '../components/Purchased.vue'
 
             },
 
-            finish(item) {
-              this.close();
-            },
 
             checkIn(item) { 
 
@@ -1016,7 +1012,7 @@ import Purchased from '../components/Purchased.vue'
 
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
-                 if (this.editedItem.creditedItems.length > 0) {
+                 if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
 
                     this.editedItem.creditedItems.forEach(function (el) {
 
@@ -1051,7 +1047,6 @@ import Purchased from '../components/Purchased.vue'
                   this.step = 1
                   this.forLater = false
                   this.basket.billItems = []
-                  this.editedItem.creditedItems = []
 
                 })
               },
@@ -1242,7 +1237,8 @@ import Purchased from '../components/Purchased.vue'
                     pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
 
 
-                    if (this.editedItem.creditedItems.length == 0) // Don't charge for pckg if credit
+
+                    if ((this.editedItem.creditedItems && this.editedItem.creditedItems.length == 0) || this.formTitle == 'New Jump') // Don't charge for pckg if credit
                     this.basket.bookingItems.push(pckg) //package
 
 
@@ -1252,7 +1248,7 @@ import Purchased from '../components/Purchased.vue'
                     this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1"
                     this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
 
-                    if (this.editedItem.creditedItems.length == 0)
+                    if ((this.editedItem.creditedItems && this.editedItem.creditedItems.length == 0) || this.formTitle == 'New Jump')
                     this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge)
 
                   }

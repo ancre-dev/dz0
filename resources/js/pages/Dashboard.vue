@@ -89,7 +89,7 @@
           { 
             header : "Bookeo", 
             items : [
-              { title: 'Products',  path : 'Products' },
+              { title: 'Packages',  path : 'Products' },
               ]
             }
         ],

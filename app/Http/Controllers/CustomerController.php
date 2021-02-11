@@ -386,8 +386,8 @@ dd(DB::getQueryLog());
               ->update(['paymentStatus' => $request->item["paymentStatus"]]);
 
 
-            //IF im just removing from cart at checkin
-              $merch_id = $request->item["paymentStatus"] == 'deleted' ? $request->item["id"] : $request->item["merch_id"];
+        //IF im just removing from cart at checkin
+        $merch_id = $request->item["paymentStatus"] == 'deleted' ? $request->item["id"] : $request->item["merch_id"];
 
             $stock = DB::table('merches')
               ->whereIn('id', [$merch_id])
