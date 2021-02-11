@@ -4281,13 +4281,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/WithAddons.vue */ "./resources/js/components/WithAddons.vue");
 /* harmony import */ var _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/FilterMerch.vue */ "./resources/js/components/FilterMerch.vue");
 /* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
+function _readOnlyError(name) { throw new Error("\"" + name + "\" is read-only"); }
+
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
 //
 //
 //
@@ -4922,6 +4923,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       customItemsValues: [],
       readyToPay: false,
       validPayment: false,
+      newJump: true,
       addon: null,
       discount: 0,
       transport: '',
@@ -5144,6 +5146,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.basket.customer_id = this.editedItem.customer_id;
       this.editedItem.paymentMethod = 'CC';
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
+      this.newJump = false;
 
       if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
         this.editedItem.creditedItems.forEach(function (el) {
@@ -5173,8 +5176,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this5 = this;
 
-      this.editedItem.overweight = this.overweight;
-      this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price;
+      this.editedItem.overweight = this.overweight; //console.log("p",this.price)              
+
+      this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price; //console.log("editedItem p",this.editedItem.price)
 
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
@@ -5281,14 +5285,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         pckg.notes = pckg.name;
         pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
-        if (this.editedItem.creditedItems && this.editedItem.creditedItems.length == 0 || this.formTitle == 'New Jump') // Don't charge for pckg if credit
+        var addBookingCharges = true;
+
+        if (!this.newJump) {
+          if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
+            addBookingCharges = (_readOnlyError("addBookingCharges"), false);
+          }
+        }
+
+        if (addBookingCharges) // Don't charge for pckg if credit
           this.basket.bookingItems.push(pckg); //package
 
         if (this.overweight > 0) {
           this.owSurcharge[0].price = this.overweight;
           this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
           this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
-          if (this.editedItem.creditedItems && this.editedItem.creditedItems.length == 0 || this.formTitle == 'New Jump') this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
+          if (addBookingCharges) this.basket.bookingItems = this.basket.bookingItems.concat(this.owSurcharge);
         }
 
         this.allItems = this.allItems.concat(this.basket.bookingItems);
@@ -31488,6 +31500,11 @@ var render = function() {
                                       }
                                     },
                                     [
+                                      _vm._v(
+                                        "\n                        " +
+                                          _vm._s(_vm.price) +
+                                          "\n                          "
+                                      ),
                                       _c(
                                         "v-stepper-step",
                                         {
@@ -31676,7 +31693,8 @@ var render = function() {
                                                 [
                                                   _c("v-text-field", {
                                                     attrs: {
-                                                      label: "Full Name"
+                                                      label: "Full Name",
+                                                      rules: _vm.req
                                                     },
                                                     model: {
                                                       value:
@@ -32694,13 +32712,6 @@ var render = function() {
                                         "v-stepper-content",
                                         { attrs: { step: "3" } },
                                         [
-                                          _vm._v(
-                                            "\n                          editedItem.creditedItems" +
-                                              _vm._s(
-                                                _vm.editedItem.creditedItems
-                                              ) +
-                                              "\n                                    "
-                                          ),
                                           _c("v-checkbox", {
                                             class: {
                                               hidden: _vm.editedItem.status == 2
@@ -32792,13 +32803,7 @@ var render = function() {
                                                 }
                                               })
                                             : _vm._e(),
-                                          _vm._v(
-                                            "\n                          \n                                        " +
-                                              _vm._s(
-                                                _vm.editedItem.creditedItems
-                                              ) +
-                                              "\n                                   "
-                                          ),
+                                          _vm._v(" "),
                                           _c("Purchased", {
                                             attrs: {
                                               items:
