@@ -104,11 +104,12 @@ class ProductController extends Controller
         $product->update($request->all());
 
 
-        $pckgs = DB::table('merches')
-                    ->where('productId','=', $request->prductId)
-              ->update(['price' => $request->price]);
 
-        return $product;
+        $pckgs = DB::table('merches')
+            ->where('productId','=', $request->productId)
+            ->update(['price' => $request->price]);
+
+        return $pckgs;
     }
 
     /**

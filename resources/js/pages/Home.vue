@@ -243,8 +243,15 @@
                     <v-stepper-step :complete="readyToPay" v-model="forLater" step="2">Add to Basket</v-stepper-step>
 
                         <v-stepper-content step="2" >
+<v-card-actions>
+<v-btn color="blue darken-1" :disabled="!validItems" type="Submit"><v-icon left>mdi-basket-plus</v-icon> Add</v-btn>
 
-                        <small>Total Items <b>{{ filteredMerch.length }}</b></small>
+                                  <v-btn v-if="editedItem.status == 1" text @click="skipMerch">Skip</v-btn>
+                                  <v-btn v-else text @click="close">Cancel</v-btn>
+                                  <v-spacer></v-spacer>
+                              Total: <strong>$ {{merch_total}}</strong>
+                                  </v-card-actions>
+              
 
                           <v-autocomplete @change="setItemValue"
                                         v-model="basket.billItems"
@@ -253,6 +260,7 @@
                                         item-text="name"
                                         item-value="id"
                                         multiple
+                                        class="basket"
                                         :rules="req"
                                         hide-no-data
                                         prepend-icon="mdi-magnify"
@@ -306,9 +314,7 @@
                                           </template>
                                         </template>
                                       </v-autocomplete>
-                                      <FilterMerch />
-                          
-                              
+                              <small>Total Items <b>{{ filteredMerch.length }}</b></small>
                               <v-list v-for="item in customItemsValues" :key="item.id">
                                 <v-list-item>
                                   <template v-slot:default="">
@@ -339,21 +345,7 @@
                                   </template>
                                 </v-list-item>
                               </v-list>
-
-                               <v-card-actions>
-                                        
-                                    <!-- <v-btn color="primary" type="Submit" :disabled="!validItems">
-                                    <v-icon left>mdi-basket-plus</v-icon> Add
-                                  </v-btn> -->
-
-<v-btn color="blue darken-1" :disabled="!validItems" type="Submit"><v-icon left>mdi-basket-plus</v-icon> Add</v-btn>
-
-                                  <v-btn v-if="editedItem.status == 1" text @click="skipMerch">Skip</v-btn>
-                                  <v-btn v-else text @click="close">Cancel</v-btn>
-                                  <v-spacer></v-spacer>
-                              Total: <strong>$ {{merch_total}}</strong>
-                              </v-card-actions>
-                              
+                            <FilterMerch />  
                         </v-stepper-content>
 
                         </v-form>
@@ -487,6 +479,7 @@
 
 <style>
 
+.basket { margin-bottom: 5em }
 form .paid .v-list-item__content { display: none }
 
 .v-input--radio-group--column .v-input--radio-group__input {
@@ -707,8 +700,6 @@ import Purchased from '../components/Purchased.vue'
 
                    this.editedItem.discount = val ? this.price : 0
                     this.editedItem.prepaidBooking = val
-
-                    console.log(" val in computed prepaid",val)
 
                   return val
 
@@ -1286,7 +1277,6 @@ console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking)
                   allItems = this.allItems,
                   group = this.editedItem.group
 
-console.log("prepaidBooking:", prepaidBooking)
 
               this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
 
@@ -1301,7 +1291,6 @@ console.log("prepaidBooking:", prepaidBooking)
                   } 
 
                   //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
-console.log("prepaidBooking", prepaidBooking)
                   //This is so I can query the same column from reports
                   el.paymentMethod =  prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod
 
@@ -1322,7 +1311,8 @@ console.log("prepaidBooking", prepaidBooking)
                             //this.$store.dispatch('fetchCustomersWithAddons')
                             //this.$store.dispatch('fetchData')
                           this.close()
-                            //location.reload();
+                          location.reload()
+
                           })
                           .catch( err => {
                               console.log( err )

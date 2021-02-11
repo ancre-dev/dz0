@@ -4817,13 +4817,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -4972,7 +4965,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       set: function set(val) {
         this.editedItem.discount = val ? this.price : 0;
         this.editedItem.prepaidBooking = val;
-        console.log(" val in computed prepaid", val);
         return val;
       }
     },
@@ -5311,7 +5303,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           prepaidBooking = this.editedItem.prepaidBooking,
           allItems = this.allItems,
           group = this.editedItem.group;
-      console.log("prepaidBooking:", prepaidBooking);
       this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
       allItems.forEach(function (el) {
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
@@ -5319,9 +5310,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (group == 0) {
           el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
         } //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
+        //This is so I can query the same column from reports
 
-
-        console.log("prepaidBooking", prepaidBooking); //This is so I can query the same column from reports
 
         el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
         el.notes = el.notes ? el.notes : el.name;
@@ -5339,8 +5329,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         //this.$store.dispatch('fetchData')
 
 
-        _this6.close(); //location.reload();
+        _this6.close();
 
+        location.reload();
       })["catch"](function (err) {
         console.log(err);
       });
@@ -9047,7 +9038,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -32227,16 +32218,64 @@ var render = function() {
                                         "v-stepper-content",
                                         { attrs: { step: "2" } },
                                         [
-                                          _c("small", [
-                                            _vm._v("Total Items "),
-                                            _c("b", [
+                                          _c(
+                                            "v-card-actions",
+                                            [
+                                              _c(
+                                                "v-btn",
+                                                {
+                                                  attrs: {
+                                                    color: "blue darken-1",
+                                                    disabled: !_vm.validItems,
+                                                    type: "Submit"
+                                                  }
+                                                },
+                                                [
+                                                  _c(
+                                                    "v-icon",
+                                                    { attrs: { left: "" } },
+                                                    [_vm._v("mdi-basket-plus")]
+                                                  ),
+                                                  _vm._v(" Add")
+                                                ],
+                                                1
+                                              ),
+                                              _vm._v(" "),
+                                              _vm.editedItem.status == 1
+                                                ? _c(
+                                                    "v-btn",
+                                                    {
+                                                      attrs: { text: "" },
+                                                      on: {
+                                                        click: _vm.skipMerch
+                                                      }
+                                                    },
+                                                    [_vm._v("Skip")]
+                                                  )
+                                                : _c(
+                                                    "v-btn",
+                                                    {
+                                                      attrs: { text: "" },
+                                                      on: { click: _vm.close }
+                                                    },
+                                                    [_vm._v("Cancel")]
+                                                  ),
+                                              _vm._v(" "),
+                                              _c("v-spacer"),
                                               _vm._v(
-                                                _vm._s(_vm.filteredMerch.length)
-                                              )
-                                            ])
-                                          ]),
+                                                "\n                              Total: "
+                                              ),
+                                              _c("strong", [
+                                                _vm._v(
+                                                  "$ " + _vm._s(_vm.merch_total)
+                                                )
+                                              ])
+                                            ],
+                                            1
+                                          ),
                                           _vm._v(" "),
                                           _c("v-autocomplete", {
+                                            staticClass: "basket",
                                             attrs: {
                                               items: _vm.filteredMerch,
                                               label:
@@ -32442,7 +32481,14 @@ var render = function() {
                                             }
                                           }),
                                           _vm._v(" "),
-                                          _c("FilterMerch"),
+                                          _c("small", [
+                                            _vm._v("Total Items "),
+                                            _c("b", [
+                                              _vm._v(
+                                                _vm._s(_vm.filteredMerch.length)
+                                              )
+                                            ])
+                                          ]),
                                           _vm._v(" "),
                                           _vm._l(
                                             _vm.customItemsValues,
@@ -32613,61 +32659,7 @@ var render = function() {
                                             }
                                           ),
                                           _vm._v(" "),
-                                          _c(
-                                            "v-card-actions",
-                                            [
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: {
-                                                    color: "blue darken-1",
-                                                    disabled: !_vm.validItems,
-                                                    type: "Submit"
-                                                  }
-                                                },
-                                                [
-                                                  _c(
-                                                    "v-icon",
-                                                    { attrs: { left: "" } },
-                                                    [_vm._v("mdi-basket-plus")]
-                                                  ),
-                                                  _vm._v(" Add")
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _vm.editedItem.status == 1
-                                                ? _c(
-                                                    "v-btn",
-                                                    {
-                                                      attrs: { text: "" },
-                                                      on: {
-                                                        click: _vm.skipMerch
-                                                      }
-                                                    },
-                                                    [_vm._v("Skip")]
-                                                  )
-                                                : _c(
-                                                    "v-btn",
-                                                    {
-                                                      attrs: { text: "" },
-                                                      on: { click: _vm.close }
-                                                    },
-                                                    [_vm._v("Cancel")]
-                                                  ),
-                                              _vm._v(" "),
-                                              _c("v-spacer"),
-                                              _vm._v(
-                                                "\n                              Total: "
-                                              ),
-                                              _c("strong", [
-                                                _vm._v(
-                                                  "$ " + _vm._s(_vm.merch_total)
-                                                )
-                                              ])
-                                            ],
-                                            1
-                                          )
+                                          _c("FilterMerch")
                                         ],
                                         2
                                       )
