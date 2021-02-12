@@ -48,7 +48,6 @@ class JumpController extends Controller
 
             $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
 
-            
 //DB::enableQueryLog(); // Enable query log
             
             $customers = DB::table('jumps')

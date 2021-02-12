@@ -27,7 +27,7 @@ class SaleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return Sale::create($request->all());
     }
 
     /**
@@ -40,6 +40,8 @@ class SaleController extends Controller
     {
 
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d');
+
+       
 
         $totalSalesQ = "SELECT SUM( IF(paymentMethod = 'CC', `price`,0)) as ccSales, 
             SUM( IF(paymentMethod = 'prepaid', `price`,0)) as prepaidSales,
@@ -65,8 +67,7 @@ class SaleController extends Controller
         FROM `flights` j
         WHERE DATE(created_at) = '".$filter_date."'";
 
-
-        // dd(DB::getQueryLog());
+        
         $totalSales = DB::select( DB::raw($totalSalesQ));
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
@@ -76,10 +77,15 @@ class SaleController extends Controller
         $meta['totalJumps'] = $dailyJumpsCount[0];
         $meta['totalLoads'] = $dailyLoadsCount[0];
 
+        //DB::enableQueryLog(); // Enable query log
 
-        $meta['salesReport'] = Sale::whereRaw("DATE(created_at) between SUBDATE('".$filter_date."',1) and '".$filter_date."'")
-        ->get();
+         $salesReportsFlag = "IF(DATE(created_at) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
 
+         $saleReports = Sale::whereRaw("DATE(created_at) between SUBDATE('".$filter_date."',1) and '".$filter_date."'")
+        ->get(["*", DB::raw($salesReportsFlag)]); 
+
+        $meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');
+       // dd(DB::getQueryLog());
 
         return $meta;
 

@@ -3,7 +3,6 @@
         <v-main class="pa-2 report_detail" fluid>
 
           <h1>Daily Report</h1>
-
           <section>
             <v-row>
               <v-col cols="12" md="4">
@@ -52,7 +51,7 @@
                 </v-dialog>
 
  -->
-                <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
+  <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
       <v-form v-model="valid" @submit.prevent="save">
                     <v-card>
                         <v-card-text>
@@ -75,18 +74,21 @@
                            
                           </fieldset>
 
-                          <fieldset class="inline-form">
+                          <fieldset class="inline-form input-3">
                             <v-text-field
                             prefix="$" readonly
                              type="number" label="Cash on Hand" v-model="onHand"></v-text-field>
 
                              <v-text-field   
                                 prefix="$" readonly
-                                 type="number" label="Cash Discrepancy" v-model="editedItem.cashDiscrepancy"></v-text-field>
+                                 type="number" label="Cash Discrepancy" v-model="cashDiscrepancy"></v-text-field>
                              <v-text-field
                             prefix="$"
                              type="number" label="Cash Deposited" v-model="editedItem.deposited"></v-text-field>
+
                           </fieldset>
+
+                          <v-text-field label="Reason for Discrepancy"  v-model="editedItem.cashNotes"></v-text-field> 
                          
                           <fieldset class="inline-form">
 
@@ -96,7 +98,7 @@
                           prefix="$"
                           type="number" label="CC Terminal" v-model="editedItem.ccTerminal"></v-text-field>
                             <v-text-field   
-                                prefix="$" readonly error
+                                prefix="$" readonly
                                  type="number" label="CC Discrepancy" v-model="ccDiscrepancy"></v-text-field>
                            
                           </fieldset>
@@ -157,7 +159,7 @@
 
               viewingToday : true,
 
-              dialog: true,
+              dialog: false,
               // dialogNotes :false,
               editedIndex: -1,
               valid: true,
@@ -171,11 +173,13 @@
                 hundreds : 0,
                 deposited : 0,
                 ccTerminal : 0,
-                ccDiscrepancy : 0
-                //client_id : this.$store.state.uuid
+                ccDiscrepancy : 0,
+                cashNotes : "",
+                ccNotes : "",
+                client_id : this.$store.state.uuid
               },
 
-              onlyNotes : false,
+              //onlyNotes : false,
 
               req: [
                         v => !!v || 'Required',
@@ -215,7 +219,10 @@
                return (this.editedItem.ones * 1) + (this.editedItem.fives * 5) + (this.editedItem.tens *10) + (this.editedItem.twenties * 20) + (this.editedItem.fifties * 50) + (this.editedItem.hundreds * 100) || 0
           },
 
+          dailySalesReport() {
+            return this.$store.getters.dailySalesReport
 
+          },
           calculatedDailySales() {
                 return this.$store.getters.calculatedDailySales
           },
@@ -225,6 +232,13 @@
                         return (this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0) - this.editedItem.ccTerminal || 0
                        } else { return 0 }
           },
+
+
+          cashDiscrepancy () {
+
+            return this.onHand != 0 ? this.calculatedDailySales.cashSales - this.onHand : 0
+
+          }
 
 
             //  headers() {
@@ -256,6 +270,11 @@
         watch : { 
 
 
+          valid(val) {
+            console.log("val", val)
+          }
+
+
       },
         
 
@@ -269,7 +288,7 @@
 
           edit(item) { 
 
-                this.editedIndex = this.plains.indexOf(item);
+                this.editedIndex = this.sales.indexOf(item);
                 this.editedItem = Object.assign({}, item)
 
                 this.dialog = true
@@ -290,10 +309,10 @@
                 if (this.editedIndex > -1) {
 
 
-                    axios.put('/api/plains/' + this.editedItem.id, this.editedItem)
+                    axios.put('/api/sales/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.plains[this.editedIndex], this.editedItem)
+                            Object.assign(this.sales[this.editedIndex], this.editedItem)
                             this.close();
                             
                         })
@@ -305,11 +324,11 @@
                 } else {
 
 
-                    axios.post('/api/plains', this.editedItem)
+                    axios.post('/api/sales', this.editedItem)
                     .then( response => {
 
-                        this.plains.push(this.editedItem)
-
+                        //this.sales.push(this.editedItem)
+                      this.$store.dispatch('fetchSalesReportbyDate', 'today')
                         this.close();
                         
                     })
@@ -328,6 +347,9 @@
                 const date = new Date(day + "T00:00:00")
                 
                 this.viewingToday = date.isToday() ? true : false
+
+
+                this.$store.commit('SET_CURRENTDATE', date)
                 this.$store.dispatch('fetchSalesReportbyDate', day)
                 this.$store.dispatch('fetchPlainReportbyDate', day)
           }, 

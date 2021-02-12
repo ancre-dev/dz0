@@ -2381,6 +2381,9 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {},
   computed: {
+    isToday: function isToday() {
+      return this.$store.state.isToday;
+    },
     calculatedDailySales: function calculatedDailySales() {
       return this.$store.getters.calculatedDailySales;
     },
@@ -7818,6 +7821,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -8413,6 +8417,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -8458,7 +8464,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: false
       }],
       viewingToday: true,
-      dialog: true,
+      dialog: false,
       // dialogNotes :false,
       editedIndex: -1,
       valid: true,
@@ -8471,10 +8477,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         hundreds: 0,
         deposited: 0,
         ccTerminal: 0,
-        ccDiscrepancy: 0 //client_id : this.$store.state.uuid
-
+        ccDiscrepancy: 0,
+        cashNotes: "",
+        ccNotes: "",
+        client_id: this.$store.state.uuid
       },
-      onlyNotes: false,
+      //onlyNotes : false,
       req: [function (v) {
         return !!v || 'Required';
       }]
@@ -8497,6 +8505,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     onHand: function onHand() {
       return this.editedItem.ones * 1 + this.editedItem.fives * 5 + this.editedItem.tens * 10 + this.editedItem.twenties * 20 + this.editedItem.fifties * 50 + this.editedItem.hundreds * 100 || 0;
     },
+    dailySalesReport: function dailySalesReport() {
+      return this.$store.getters.dailySalesReport;
+    },
     calculatedDailySales: function calculatedDailySales() {
       return this.$store.getters.calculatedDailySales;
     },
@@ -8506,6 +8517,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         return 0;
       }
+    },
+    cashDiscrepancy: function cashDiscrepancy() {
+      return this.onHand != 0 ? this.calculatedDailySales.cashSales - this.onHand : 0;
     } //  headers() {
     //   let s = new Set();
     //   var f;
@@ -8523,13 +8537,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     // }, 
 
   }),
-  watch: {},
+  watch: {
+    valid: function valid(val) {
+      console.log("val", val);
+    }
+  },
   methods: {
     openDialog: function openDialog() {
       this.dialog = true;
     },
     edit: function edit(item) {
-      this.editedIndex = this.plains.indexOf(item);
+      this.editedIndex = this.sales.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
     },
@@ -8546,16 +8564,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       if (this.editedIndex > -1) {
-        axios.put('/api/plains/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.plains[_this2.editedIndex], _this2.editedItem);
+        axios.put('/api/sales/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.sales[_this2.editedIndex], _this2.editedItem);
 
           _this2.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
-        axios.post('/api/plains', this.editedItem).then(function (response) {
-          _this2.plains.push(_this2.editedItem);
+        axios.post('/api/sales', this.editedItem).then(function (response) {
+          //this.sales.push(this.editedItem)
+          _this2.$store.dispatch('fetchSalesReportbyDate', 'today');
 
           _this2.close();
         })["catch"](function (err) {
@@ -8566,6 +8585,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     loadData: function loadData(day) {
       var date = new Date(day + "T00:00:00");
       this.viewingToday = date.isToday() ? true : false;
+      this.$store.commit('SET_CURRENTDATE', date);
       this.$store.dispatch('fetchSalesReportbyDate', day);
       this.$store.dispatch('fetchPlainReportbyDate', day);
     }
@@ -9076,7 +9096,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\nfieldset.inline-form.input-4 .v-input { max-width: 20%\n}\nfieldset.inline-form.input-6 .v-input { max-width: 15%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
+exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\nfieldset.inline-form.input-4 .v-input { max-width: 20%\n}\nfieldset.inline-form.input-6 .v-input { max-width: 15%\n}\nfieldset.inline-form.input-3 .v-input { max-width: 30%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
 
 // exports
 
@@ -28906,23 +28926,31 @@ var render = function() {
         },
         [
           _c("v-toolbar-title", { staticClass: "blue--text" }, [
-            _vm._v("\n            Sales\n          ")
+            _vm._v("\n      Sales\n          ")
           ]),
           _vm._v(" "),
-          _c(
-            "v-btn",
-            {
-              staticClass: "blue--text",
-              attrs: { fab: "", color: "accent-2", right: "", absolute: "" },
-              on: {
-                click: function($event) {
-                  return _vm.openlogSales()
-                }
-              }
-            },
-            [_c("v-icon", [_vm._v("mdi-clipboard-edit-outline")])],
-            1
-          )
+          _vm.isToday &&
+          _vm.dailySalesReport && _vm.dailySalesReport.length == 0
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "blue--text",
+                  attrs: {
+                    fab: "",
+                    color: "accent-2",
+                    right: "",
+                    absolute: ""
+                  },
+                  on: {
+                    click: function($event) {
+                      return _vm.openlogSales()
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-clipboard-edit-outline")])],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -36954,7 +36982,7 @@ var render = function() {
                       _vm._v(" "),
                       _c(
                         "fieldset",
-                        { staticClass: "inline-form" },
+                        { staticClass: "inline-form input-3" },
                         [
                           _c("v-text-field", {
                             attrs: {
@@ -36980,11 +37008,11 @@ var render = function() {
                               label: "Cash Discrepancy"
                             },
                             model: {
-                              value: _vm.editedItem.cashDiscrepancy,
+                              value: _vm.cashDiscrepancy,
                               callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "cashDiscrepancy", $$v)
+                                _vm.cashDiscrepancy = $$v
                               },
-                              expression: "editedItem.cashDiscrepancy"
+                              expression: "cashDiscrepancy"
                             }
                           }),
                           _vm._v(" "),
@@ -37005,6 +37033,17 @@ var render = function() {
                         ],
                         1
                       ),
+                      _vm._v(" "),
+                      _c("v-text-field", {
+                        attrs: { label: "Reason for Discrepancy" },
+                        model: {
+                          value: _vm.editedItem.cashNotes,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "cashNotes", $$v)
+                          },
+                          expression: "editedItem.cashNotes"
+                        }
+                      }),
                       _vm._v(" "),
                       _c(
                         "fieldset",
@@ -37031,7 +37070,6 @@ var render = function() {
                             attrs: {
                               prefix: "$",
                               readonly: "",
-                              error: "",
                               type: "number",
                               label: "CC Discrepancy"
                             },
