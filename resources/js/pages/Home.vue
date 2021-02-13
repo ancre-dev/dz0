@@ -40,7 +40,7 @@
 
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} 
-                            {{ editedItem.code }} - {{ editedItem.fullName }} -{{price}}
+                            {{ editedItem.code }} - {{ editedItem.fullName }} - {{price}}
                             
                          <small v-if="editedItem.bookingNumber">
 
@@ -240,16 +240,18 @@
 
 
                     <v-form @submit.prevent="addToBasket" v-model="validItems">
-                    <v-stepper-step :complete="readyToPay" v-model="forLater" step="2">Add to Basket</v-stepper-step>
+        <v-stepper-step :complete="readyToPay" v-model="forLater" step="2">Add to Basket</v-stepper-step>
 
-                        <v-stepper-content step="2" >
-<v-card-actions>
-<v-btn color="blue darken-1" :disabled="!validItems" type="Submit"><v-icon left>mdi-basket-plus</v-icon> Add</v-btn>
+        <v-stepper-content step="2" >
+                <v-card-actions>
+                  Total: <strong>$ {{merch_total}}</strong>
+                    <v-spacer></v-spacer>
+                <v-btn color="blue darken-1" :disabled="!validItems" type="Submit"><v-icon left>mdi-basket-plus</v-icon> Add</v-btn>
 
                                   <v-btn v-if="editedItem.status == 1" text @click="skipMerch">Skip</v-btn>
                                   <v-btn v-else text @click="close">Cancel</v-btn>
-                                  <v-spacer></v-spacer>
-                              Total: <strong>$ {{merch_total}}</strong>
+
+                              
                                   </v-card-actions>
               
 
@@ -693,13 +695,21 @@ import Purchased from '../components/Purchased.vue'
 
                 this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent)
 
+                console.log("pp GETTER", this.editedItem.prepaidBooking)
+
                   return this.prepaidAgents.includes(this.editedItem.creationAgent)
                 },
 
                 set (val) {
 
-                  // this.editedItem.discount = val ? this.price : 0
+
+
+
+                  //this.editedItem.discount = val ? this.price : 0
+
                     this.editedItem.prepaidBooking = val
+
+console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBooking)
 
                   return val
 
@@ -833,11 +843,6 @@ import Purchased from '../components/Purchased.vue'
               get() {
 
                 const discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
-
-
-console.log("discount price getter", discount)  
-
-console.log("editedItem.code",this.editedItem.code)
             
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
@@ -846,9 +851,6 @@ console.log("editedItem.code",this.editedItem.code)
 
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
             
-
-console.log("editedItem.price",this.editedItem.price)
-console.log("pckg_price",pckg_price)
                 return discount != 0 ? pckg_price - discount : pckg_price
                               
               },
@@ -924,18 +926,25 @@ console.log("pckg_price",pckg_price)
             },
 
 
-            total () {
+            total : {
+              get () {
+            
+                var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0
+            
+                if ( this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0 )
+            
+                      return this.merch_total
+                else 
+                            
+                  return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
+                        },
 
-                 var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0
+              set(val) {
 
-                 if ( this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0 )
+                return val
+              }
 
-                  return this.merch_total
-                      //this.sum(this.editedItem.creditedItems ,'price')
-                 else 
-                
-                return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
-            },
+          }
 
 
 

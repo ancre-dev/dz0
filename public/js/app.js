@@ -4825,6 +4825,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -4968,11 +4970,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     prepaidBooking: {
       get: function get() {
         this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent);
+        console.log("pp GETTER", this.editedItem.prepaidBooking);
         return this.prepaidAgents.includes(this.editedItem.creationAgent);
       },
       set: function set(val) {
-        // this.editedItem.discount = val ? this.price : 0
+        //this.editedItem.discount = val ? this.price : 0
         this.editedItem.prepaidBooking = val;
+        console.log("pp setter this.editedItem.prepaidBooking", this.editedItem.prepaidBooking);
         return val;
       }
     },
@@ -5054,14 +5058,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     price: {
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
-        console.log("discount price getter", discount);
-        console.log("editedItem.code", this.editedItem.code);
         var pckg_price = this.editedItem.code ? this.selProdObject.price : 0; //pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
 
         pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price;
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
-        console.log("editedItem.price", this.editedItem.price);
-        console.log("pckg_price", pckg_price);
         return discount != 0 ? pckg_price - discount : pckg_price;
       },
       set: function set(val) {
@@ -5105,10 +5105,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
       return noCredit.length > 0 ? this.sum(noCredit, 'price') : 0;
     },
-    total: function total() {
-      var p = this.prepaidBooking ? 0 : parseFloat(this.price) || 0;
-      if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) return this.merch_total; //this.sum(this.editedItem.creditedItems ,'price')
-      else return p + parseFloat(this.overweight) + this.merch_total || 0;
+    total: {
+      get: function get() {
+        var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0;
+        if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) return this.merch_total;else return p + parseFloat(this.overweight) + this.merch_total || 0;
+      },
+      set: function set(val) {
+        return val;
+      }
     }
   }),
   watch: {
@@ -31526,7 +31530,7 @@ var render = function() {
                                               _vm._s(_vm.editedItem.code) +
                                               " - " +
                                               _vm._s(_vm.editedItem.fullName) +
-                                              " -" +
+                                              " - " +
                                               _vm._s(_vm.price) +
                                               "\n                            \n                         "
                                           ),
@@ -32240,6 +32244,17 @@ var render = function() {
                                           _c(
                                             "v-card-actions",
                                             [
+                                              _vm._v(
+                                                "\n                  Total: "
+                                              ),
+                                              _c("strong", [
+                                                _vm._v(
+                                                  "$ " + _vm._s(_vm.merch_total)
+                                                )
+                                              ]),
+                                              _vm._v(" "),
+                                              _c("v-spacer"),
+                                              _vm._v(" "),
                                               _c(
                                                 "v-btn",
                                                 {
@@ -32278,17 +32293,7 @@ var render = function() {
                                                       on: { click: _vm.close }
                                                     },
                                                     [_vm._v("Cancel")]
-                                                  ),
-                                              _vm._v(" "),
-                                              _c("v-spacer"),
-                                              _vm._v(
-                                                "\n                              Total: "
-                                              ),
-                                              _c("strong", [
-                                                _vm._v(
-                                                  "$ " + _vm._s(_vm.merch_total)
-                                                )
-                                              ])
+                                                  )
                                             ],
                                             1
                                           ),
