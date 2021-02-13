@@ -3,19 +3,20 @@
 <section>
 <v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
     <v-toolbar-title class="blue--text">
+
       Sales
           </v-toolbar-title>
-          <v-btn
+          <!-- <v-btn
               fab
               color="accent-2"
               class="blue--text"
-              v-if="isToday && (dailySalesReport && dailySalesReport.length == 0)"
+              v-if="isToday && (dailySalesReport && currentDateSales.length == 0)"
               right
               absolute
               @click="openlogSales()"
             >
               <v-icon>mdi-clipboard-edit-outline</v-icon>
-            </v-btn>
+            </v-btn> -->
         </v-toolbar>
 
 <v-row>
@@ -44,7 +45,7 @@
    </template>
               </v-data-table>
 
-    <p class="reason">Reason</p>
+    <p v-if="currentDateSales" class="reason">{{currentDateSales.ccNotes}}</p>
 
   </v-col>
 
@@ -59,7 +60,7 @@
                   >                
               </v-data-table>
 
-    <p class="reason">Reason</p>
+    <p v-if="currentDateSales" class="reason">{{currentDateSales.cashNotes}}</p>
 
     <v-data-table 
     class="no-footer-table"
@@ -170,6 +171,14 @@ hr.spacer { margin-bottom: 4em }
           dailySalesReport() {
                 return this.$store.getters.dailySalesReport
           },
+
+          currentDateSales() {
+              return this.dailySalesReport ? this.dailySalesReport.currentDate : null
+          },
+
+          // prevDateSales() {
+          //     return this.dailySalesReport ? this.dailySalesReport.prevDate : null
+          // },
 
           ccItems() {
 

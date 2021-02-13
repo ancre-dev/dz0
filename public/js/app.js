@@ -2293,6 +2293,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   // props : ['dailysales'],
@@ -2390,6 +2391,12 @@ __webpack_require__.r(__webpack_exports__);
     dailySalesReport: function dailySalesReport() {
       return this.$store.getters.dailySalesReport;
     },
+    currentDateSales: function currentDateSales() {
+      return this.dailySalesReport ? this.dailySalesReport.currentDate : null;
+    },
+    // prevDateSales() {
+    //     return this.dailySalesReport ? this.dailySalesReport.prevDate : null
+    // },
     ccItems: function ccItems() {
       var ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0;
       return [{
@@ -4284,8 +4291,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/WithAddons.vue */ "./resources/js/components/WithAddons.vue");
 /* harmony import */ var _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/FilterMerch.vue */ "./resources/js/components/FilterMerch.vue");
 /* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
-function _readOnlyError(name) { throw new Error("\"" + name + "\" is read-only"); }
-
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -4966,7 +4971,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return this.prepaidAgents.includes(this.editedItem.creationAgent);
       },
       set: function set(val) {
-        this.editedItem.discount = val ? this.price : 0;
+        // this.editedItem.discount = val ? this.price : 0
         this.editedItem.prepaidBooking = val;
         return val;
       }
@@ -5049,11 +5054,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     price: {
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
+        console.log("discount price getter", discount);
+        console.log("editedItem.code", this.editedItem.code);
         var pckg_price = this.editedItem.code ? this.selProdObject.price : 0; //pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
 
         pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price;
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
-        return discount !== 0 ? pckg_price - discount : pckg_price;
+        console.log("editedItem.price", this.editedItem.price);
+        console.log("pckg_price", pckg_price);
+        return discount != 0 ? pckg_price - discount : pckg_price;
       },
       set: function set(val) {
         this.editedItem.price = val;
@@ -5139,9 +5148,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
       this.basket.customer_id = this.editedItem.customer_id;
       this.editedItem.paymentMethod = 'CC';
-      console.log("this prepaidBooking", this.prepaidBooking);
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
-      console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking);
       this.newJump = false;
 
       if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
@@ -5284,11 +5291,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         var addBookingCharges = true;
 
         if (!this.newJump) {
+          console.log("this.editedItem.creditedItems", this.editedItem.creditedItems);
+
           if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
-            addBookingCharges = (_readOnlyError("addBookingCharges"), false);
+            addBookingCharges = false;
           }
         }
 
+        console.log(addBookingCharges);
         if (addBookingCharges) // Don't charge for pckg if credit
           this.basket.bookingItems.push(pckg); //package
 
@@ -5307,6 +5317,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           allItems = this.allItems,
           group = this.editedItem.group;
       this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
+      console.log("allItems", allItems);
       allItems.forEach(function (el) {
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
 
@@ -5319,6 +5330,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
         el.notes = el.notes ? el.notes : el.name;
       });
+      return;
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
@@ -8401,24 +8413,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -8480,6 +8474,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         ccDiscrepancy: 0,
         cashNotes: "",
         ccNotes: "",
+        report: "",
         client_id: this.$store.state.uuid
       },
       //onlyNotes : false,
@@ -8511,12 +8506,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     calculatedDailySales: function calculatedDailySales() {
       return this.$store.getters.calculatedDailySales;
     },
+    currentDateSales: function currentDateSales() {
+      return this.dailySalesReport ? this.dailySalesReport.currentDate : null;
+    },
+    prevDateSales: function prevDateSales() {
+      return this.dailySalesReport ? this.dailySalesReport.prevDate : null;
+    },
     ccDiscrepancy: function ccDiscrepancy() {
-      if (this.editedItem.ccTerminal) {
-        return (this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0) - this.editedItem.ccTerminal || 0;
-      } else {
-        return 0;
-      }
+      var ccDiscrepancy = 0; // if (this.editedItem.ccTerminal ) {
+
+      if (this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
+        this.editedItem.ccDiscrepancy = ccDiscrepancy = currentDateSales.ccSales - this.editedItem.ccTerminal;
+      } // return (this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0) - this.editedItem.ccTerminal || 0
+
+
+      return ccDiscrepancy; //} else { return 0 }
     },
     cashDiscrepancy: function cashDiscrepancy() {
       return this.onHand != 0 ? this.calculatedDailySales.cashSales - this.onHand : 0;
@@ -28926,31 +28930,8 @@ var render = function() {
         },
         [
           _c("v-toolbar-title", { staticClass: "blue--text" }, [
-            _vm._v("\n      Sales\n          ")
-          ]),
-          _vm._v(" "),
-          _vm.isToday &&
-          _vm.dailySalesReport && _vm.dailySalesReport.length == 0
-            ? _c(
-                "v-btn",
-                {
-                  staticClass: "blue--text",
-                  attrs: {
-                    fab: "",
-                    color: "accent-2",
-                    right: "",
-                    absolute: ""
-                  },
-                  on: {
-                    click: function($event) {
-                      return _vm.openlogSales()
-                    }
-                  }
-                },
-                [_c("v-icon", [_vm._v("mdi-clipboard-edit-outline")])],
-                1
-              )
-            : _vm._e()
+            _vm._v("\n\n      Sales\n          ")
+          ])
         ],
         1
       ),
@@ -29020,7 +29001,11 @@ var render = function() {
                 ])
               }),
               _vm._v(" "),
-              _c("p", { staticClass: "reason" }, [_vm._v("Reason")])
+              _vm.currentDateSales
+                ? _c("p", { staticClass: "reason" }, [
+                    _vm._v(_vm._s(_vm.currentDateSales.ccNotes))
+                  ])
+                : _vm._e()
             ],
             1
           ),
@@ -29036,7 +29021,11 @@ var render = function() {
                 attrs: { headers: _vm.cashHeaders, items: _vm.cashItems }
               }),
               _vm._v(" "),
-              _c("p", { staticClass: "reason" }, [_vm._v("Reason")]),
+              _vm.currentDateSales
+                ? _c("p", { staticClass: "reason" }, [
+                    _vm._v(_vm._s(_vm.currentDateSales.cashNotes))
+                  ])
+                : _vm._e(),
               _vm._v(" "),
               _c(
                 "v-data-table",
@@ -31537,6 +31526,8 @@ var render = function() {
                                               _vm._s(_vm.editedItem.code) +
                                               " - " +
                                               _vm._s(_vm.editedItem.fullName) +
+                                              " -" +
+                                              _vm._s(_vm.price) +
                                               "\n                            \n                         "
                                           ),
                                           _vm.editedItem.bookingNumber
@@ -36814,9 +36805,15 @@ var render = function() {
                 [
                   _c("v-subheader", [_vm._v("Notes")]),
                   _vm._v(" "),
-                  _c("p"),
+                  _vm.currentDateSales
+                    ? _c("p", [_vm._v(_vm._s(_vm.currentDateSales.report))])
+                    : _vm._e(),
                   _vm._v(" "),
-                  _c("v-subheader", [_vm._v("From day before")])
+                  _c("v-subheader", [_vm._v("From day before")]),
+                  _vm._v(" "),
+                  _vm.prevDateSales
+                    ? _c("p", [_vm._v(_vm._s(_vm.prevDateSales.report))])
+                    : _vm._e()
                 ],
                 1
               ),
@@ -36844,11 +36841,11 @@ var render = function() {
       _c("DailySales", { on: { logSales: _vm.openDialog } }),
       _vm._v(" "),
       _c("v-subheader", [_vm._v("Staff")]),
-      _vm._v("\n          Under Construction\n          "),
+      _vm._v("\n        Under Construction\n        "),
       _c("AircraftLogs"),
       _vm._v(" "),
       _c("v-subheader", [_vm._v("Packing")]),
-      _vm._v(" \n          Under Construction\n          "),
+      _vm._v(" \n        Under Construction\n        "),
       _c("DayPicker", { on: { reloadData: _vm.loadData } }),
       _vm._v(" "),
       _c(
@@ -37101,11 +37098,11 @@ var render = function() {
                       _c("v-text-field", {
                         attrs: { label: "Notes" },
                         model: {
-                          value: _vm.editedItem.notes,
+                          value: _vm.editedItem.report,
                           callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "notes", $$v)
+                            _vm.$set(_vm.editedItem, "report", $$v)
                           },
-                          expression: "editedItem.notes"
+                          expression: "editedItem.report"
                         }
                       })
                     ],

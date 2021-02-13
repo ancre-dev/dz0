@@ -40,7 +40,7 @@
 
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} 
-                            {{ editedItem.code }} - {{ editedItem.fullName }}
+                            {{ editedItem.code }} - {{ editedItem.fullName }} -{{price}}
                             
                          <small v-if="editedItem.bookingNumber">
 
@@ -698,7 +698,7 @@ import Purchased from '../components/Purchased.vue'
 
                 set (val) {
 
-                   this.editedItem.discount = val ? this.price : 0
+                  // this.editedItem.discount = val ? this.price : 0
                     this.editedItem.prepaidBooking = val
 
                   return val
@@ -833,15 +833,23 @@ import Purchased from '../components/Purchased.vue'
               get() {
 
                 const discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
+
+
+console.log("discount price getter", discount)  
+
+console.log("editedItem.code",this.editedItem.code)
             
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
                 //pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
                 pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price
-            
+
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
             
-                return discount !== 0 ? pckg_price - discount : pckg_price
+
+console.log("editedItem.price",this.editedItem.price)
+console.log("pckg_price",pckg_price)
+                return discount != 0 ? pckg_price - discount : pckg_price
                               
               },
 
@@ -1003,11 +1011,8 @@ import Purchased from '../components/Purchased.vue'
                 this.basket.customer_id = this.editedItem.customer_id
                 this.editedItem.paymentMethod = 'CC'
 
-console.log("this prepaidBooking", this.prepaidBooking)
-
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
-console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking)
                  this.newJump = false
 
                  if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
@@ -1237,18 +1242,20 @@ console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking)
                     pckg.paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid'
 
 
-
-
-                    const addBookingCharges = true
+                    var addBookingCharges = true
 
                     if (!this.newJump ) {
+
+
+                      console.log("this.editedItem.creditedItems", this.editedItem.creditedItems)
                        
+
                          if(this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0){ 
 
                           addBookingCharges = false
                        }
                      }
-
+console.log(addBookingCharges)
 
                     if (addBookingCharges) // Don't charge for pckg if credit
                     this.basket.bookingItems.push(pckg) //package
@@ -1280,6 +1287,8 @@ console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking)
 
               this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
 
+console.log("allItems", allItems)
+
               allItems.forEach(function (el) {
                   el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
 
@@ -1297,7 +1306,7 @@ console.log("editedItem prepaidBooking", this.editedItem.prepaidBooking)
                    el.notes = el.notes ? el.notes : el.name
               })
 
-
+return
                 axios.put('/api/customers/shop/' + this.basket.customer_id, 
                       { billItems : allItems })
                           .then( response => {

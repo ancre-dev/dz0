@@ -7,10 +7,10 @@
             <v-row>
               <v-col cols="12" md="4">
                 <v-subheader>Notes</v-subheader>
-                <p>
-                </v-btn>
-                </p>
+                <p v-if="currentDateSales">{{currentDateSales.report}}</p>
                 <v-subheader>From day before</v-subheader>
+
+                <p v-if="prevDateSales">{{prevDateSales.report}}</p>
               </v-col>
 
               <v-col cols="12" md="8">
@@ -33,24 +33,6 @@
           Under Construction
           <DayPicker @reloadData="loadData"/>
 
-<!-- 
-          <v-dialog v-model="dialogNotes" @keydown.esc="dialogNotes = false" persistent max-width="600px">
-      <v-form @submit.prevent="save">
-                    <v-card>
-                        <v-card-text>
-                          
-          
-                        </v-card-text>
-                        <v-card-actions>
-                            <v-spacer></v-spacer>
-                            <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                            <v-btn color="blue darken-1" type="submit">Save</v-btn>
-                        </v-card-actions>
-                    </v-card>
-                    </v-form>
-                </v-dialog>
-
- -->
   <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
       <v-form v-model="valid" @submit.prevent="save">
                     <v-card>
@@ -108,7 +90,7 @@
       
                           <hr/>
 
-                                   <v-text-field label="Notes" v-model="editedItem.notes"></v-text-field>     
+                                   <v-text-field label="Notes" v-model="editedItem.report"></v-text-field>     
                         </v-card-text>
 
                         <v-card-actions>
@@ -176,6 +158,7 @@
                 ccDiscrepancy : 0,
                 cashNotes : "",
                 ccNotes : "",
+                report : "",
                 client_id : this.$store.state.uuid
               },
 
@@ -227,10 +210,28 @@
                 return this.$store.getters.calculatedDailySales
           },
 
+          currentDateSales() {
+              return this.dailySalesReport ? this.dailySalesReport.currentDate : null
+          },
+
+          prevDateSales() {
+              return this.dailySalesReport ? this.dailySalesReport.prevDate : null
+          },
+
           ccDiscrepancy () {
-            if (this.editedItem.ccTerminal ) {
-                        return (this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0) - this.editedItem.ccTerminal || 0
-                       } else { return 0 }
+              var ccDiscrepancy = 0
+
+            // if (this.editedItem.ccTerminal ) {
+
+              if(this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
+
+                this.editedItem.ccDiscrepancy = ccDiscrepancy = currentDateSales.ccSales - this.editedItem.ccTerminal
+              }
+                        // return (this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0) - this.editedItem.ccTerminal || 0
+
+          return ccDiscrepancy
+
+                       //} else { return 0 }
           },
 
 
