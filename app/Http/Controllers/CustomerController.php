@@ -165,14 +165,17 @@ dd(DB::getQueryLog());
 
     private function getparticipants($newc, $booking, $uuid, $products) {
 
-                $participants = [];
-
-                $bookeo_par = $booking['participants']['details'];
+        $participants = [];
 
 
-                
+        $num_participants = $booking['participants']['numbers'][0]['number'];
 
-                foreach ($bookeo_par as $participant) {
+        if ( array_key_exists('details', $booking['participants']) )  {
+
+            $bookeo_par = $booking['participants']['details'];
+
+
+                  foreach ($bookeo_par as $participant) {
 
 
                     if ( array_key_exists('personDetails', $participant) ){
@@ -182,11 +185,25 @@ dd(DB::getQueryLog());
                     } else {
                         $newc['fullName'] = $participant['personId'] . " ".$participant['categoryIndex'];
                     }
-
-                    
                     
                     $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
                 }
+
+              } else {
+
+                 $bookingtitle = $booking['title'];
+
+                  if($num_participants > 1) {
+
+                    $bookingtitle = $bookingtitle ." (". $num_participants .") pax";
+
+                  }
+
+                  $newc['fullName'] = $bookingtitle;
+
+                $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
+
+              }
 
                 return $participants;
     }
@@ -235,9 +252,11 @@ dd(DB::getQueryLog());
             date_default_timezone_set('America/Phoenix');
              $jump->startTime = date("Y-m-d H:i:s", strtotime($booking['startTime']));
 
-
-            $jump->price = $booking['price']['totalGross']['amount'];
-
+            
+            $group_total = $booking['price']['totalGross']['amount'];
+            $num_participants = $booking['participants']['numbers'][0]['number'];
+      
+            $jump->price = $group_total / $num_participants;
 
             $bookeo_fields = ['productId', 'productName', 'bookingNumber','paymentMethod', 'transport', 'creationAgent'];
 
