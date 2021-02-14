@@ -4834,19 +4834,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -4988,6 +4975,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return a.name;
       });
     },
+    isPrepaidAgent: function isPrepaidAgent() {
+      return this.prepaidAgents.includes(this.editedItem.creationAgent);
+    },
     // prepaidBooking : {
     //    get () {
     //   // this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent)
@@ -5122,8 +5112,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     total: {
       get: function get() {
-        console.log("total() .editedItem.prepaidBooking", this.editedItem.prepaidBooking);
-        console.log("total() .prepaidBooking", this.prepaidBooking);
         var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0;
         if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) return this.merch_total;else return p + parseFloat(this.overweight) + this.merch_total || 0;
       },
@@ -5154,8 +5142,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       console.log("method WTF editedItem.prepaidBooking", this.editedItem.prepaidBooking);
 
       if (this.editedItem.prepaidBooking) {
-        console.log("total deductPckg()", this.total);
-        console.log("price deductPckg()", this.price);
         this.prepaidBooking = true;
       } else {
         this.prepaidBooking = false;
@@ -5211,12 +5197,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this5 = this;
 
-      this.editedItem.overweight = this.overweight; // this.editedItem.prepaidBooking = this.prepaidBooking
-
-      console.log("save this.prepaidBooking", this.prepaidBooking);
-      console.log("save this.editedItem.prepaidBooking", this.editedItem.prepaidBooking); //console.log("p",this.price)
-
-      this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price; //console.log("editedItem p",this.editedItem.price)
+      this.editedItem.overweight = this.overweight;
+      this.editedItem.prepaidBooking = this.isPrepaidAgent ? true : false;
+      this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price;
 
       if (this.formTitle !== 'New Jump') {
         //Im not sure how to do this correctly
@@ -32764,7 +32747,8 @@ var render = function() {
                                                     undefined) ||
                                                 (_vm.editedItem.creditedItems &&
                                                   _vm.editedItem.creditedItems
-                                                    .length > 0),
+                                                    .length > 0) ||
+                                                _vm.isPrepaidAgent,
                                               label: "Prepaid Booking"
                                             },
                                             on: {

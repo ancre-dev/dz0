@@ -364,23 +364,10 @@
                           
                                   <v-stepper-content step="3">
                           
-                                    <v-checkbox @change="deductPckg()" :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0)"
+                                    <v-checkbox @change="deductPckg()" :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0) || isPrepaidAgent"
                                     :class="{ hidden : editedItem.status == 2 }"
                                      v-model="editedItem.prepaidBooking" label="Prepaid Booking"/>
 
-                                     <!-- <v-radio-group :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0)"
-                                    :class="{ hidden : editedItem.status == 2 }"
-                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking" flex>
-                                        <v-radio 
-                                          label="Yes"
-                                          :value="1"
-                                        ></v-radio>
-                                        <v-radio 
-                                          label="No"
-                                          :value="0"
-                                        ></v-radio>
-                                     
-                                      </v-radio-group> -->
                           
                                     <v-text-field prefix="$"
                                     :class="{ hidden : editedItem.status == 2 }"
@@ -711,6 +698,12 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
+            isPrepaidAgent() {
+
+                  return this.prepaidAgents.includes(this.editedItem.creationAgent)
+                },
+
+
              // prepaidBooking : {
 
              //    get () {
@@ -932,9 +925,6 @@ import Purchased from '../components/Purchased.vue'
             total : {
 
               get () {
-
-console.log("total() .editedItem.prepaidBooking",this.editedItem.prepaidBooking)
-console.log("total() .prepaidBooking",this.prepaidBooking)
             
                 var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0
             
@@ -999,8 +989,6 @@ console.log("total() .prepaidBooking",this.prepaidBooking)
 
               if ( this.editedItem.prepaidBooking ) {
 
-console.log("total deductPckg()", this.total)
-console.log("price deductPckg()",this.price)
                     this.prepaidBooking = true
               } else {
                 this.prepaidBooking = false
@@ -1088,16 +1076,12 @@ console.log("price deductPckg()",this.price)
 
             save () {
 
-              this.editedItem.overweight = this.overweight
-             // this.editedItem.prepaidBooking = this.prepaidBooking
-
-              console.log("save this.prepaidBooking",this.prepaidBooking)
-              console.log("save this.editedItem.prepaidBooking",this.editedItem.prepaidBooking)
-//console.log("p",this.price)
+            this.editedItem.overweight = this.overweight
+             this.editedItem.prepaidBooking = this.isPrepaidAgent ? true : false
+             
 
               this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price
 
-//console.log("editedItem p",this.editedItem.price)
                   if( this.formTitle !=='New Jump' ) {
 
 
@@ -1144,9 +1128,7 @@ console.log("price deductPckg()",this.price)
 
                         } 
 
-
                         // else { this.step = 2 }
-
                         
                      })
                      .catch( err => {
@@ -1155,9 +1137,7 @@ console.log("price deductPckg()",this.price)
                   
                 }
 
-
                 this.basket.customer_id = this.editedItem.customer_id
-
 
             },
 
