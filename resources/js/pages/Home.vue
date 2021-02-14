@@ -40,7 +40,7 @@
 
                         <v-form @submit.prevent="save" v-model="valid" ref="customerDataForm">
                           <v-stepper-step  :complete="saved" step="1">{{ formTitle }} 
-                            {{ editedItem.code }} - {{ editedItem.fullName }} - {{price}}
+                            {{ editedItem.code }} - {{ editedItem.fullName }}
                             
                          <small v-if="editedItem.bookingNumber">
 
@@ -364,9 +364,23 @@
                           
                                   <v-stepper-content step="3">
                           
-                                    <v-checkbox :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0)"
+                                    <v-checkbox @change="deductPckg()" :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0)"
                                     :class="{ hidden : editedItem.status == 2 }"
-                                     v-model="prepaidBooking" label="Prepaid Booking"/>
+                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking"/>
+
+                                     <!-- <v-radio-group :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0)"
+                                    :class="{ hidden : editedItem.status == 2 }"
+                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking" flex>
+                                        <v-radio 
+                                          label="Yes"
+                                          :value="1"
+                                        ></v-radio>
+                                        <v-radio 
+                                          label="No"
+                                          :value="0"
+                                        ></v-radio>
+                                     
+                                      </v-radio-group> -->
                           
                                     <v-text-field prefix="$"
                                     :class="{ hidden : editedItem.status == 2 }"
@@ -393,7 +407,13 @@
                                         v-model="merch_total" prefix="$"
                                         label="Merch & Addons"
                                         ></v-text-field>
-                                        <span :class="{ hidden : editedItem.status == 2 }">Balance: <strong>$ {{total}}</strong></span>
+
+             <b>edited PP {{editedItem.prepaidBooking}}</b>
+             <b> prop {{prepaidBooking}}</b>
+
+                  <span :class="{ hidden : editedItem.status == 2 }">Balance: <!-- <strong v-if="editedItem.prepaidBooking">$ {{total - price}}</strong> -->
+                    <strong>$ {{total}}</strong>
+                    </span>
                           
 
                                   <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
@@ -611,6 +631,8 @@ import Purchased from '../components/Purchased.vue'
                   },
 
 
+                  prepaidBooking : false,
+
                   allItems : [],
 
                   validItems : false,
@@ -689,33 +711,25 @@ import Purchased from '../components/Purchased.vue'
             },
 
 
-             prepaidBooking : {
+             // prepaidBooking : {
 
-                get () {
+             //    get () {
 
-                this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent)
+             //   // this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent)
 
-                console.log("pp GETTER", this.editedItem.prepaidBooking)
+             //      return this.prepaidAgents.includes(this.editedItem.creationAgent)
+             //    },
 
-                  return this.prepaidAgents.includes(this.editedItem.creationAgent)
-                },
-
-                set (val) {
+             //    set (val) {
 
 
+             //        //this.editedItem.prepaidBooking = val
 
+             //      return val
 
-                  //this.editedItem.discount = val ? this.price : 0
+             //    }
 
-                    this.editedItem.prepaidBooking = val
-
-console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBooking)
-
-                  return val
-
-                }
-
-             },
+             // },
 
 
             allAgentsNames () {
@@ -822,22 +836,6 @@ console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBo
             },
 
 
-            // creditedPckg () {
-
-            //   return this.editedItem.creditedItems.length > 0 ? 
-            //   this.editedItem.creditedItems.find(x => x.category === 'pckg') : null
-
-            // },
-
-            // creditedOW () {
-
-            //   return this.editedItem.creditedItems.length > 0 ? 
-            //   this.editedItem.creditedItems.find(x => x.category === 'ow') : null
-
-            // },
-
-
-
             price : {
 
               get() {
@@ -869,27 +867,32 @@ console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBo
 
             },
 
-            overweight () {
+            overweight : {
+              get() {
+            
+                            var w = parseFloat(this.editedItem.weight)
+            
+                            if (  w >= 210 && w <= 230 ) {
+            
+                               this.owSurcharge[0].name = "WC1"
+                              return this.$store.state.owc.wc1
+                             
+            
+                            } else if ( w > 230 ) {
+            
+                               this.owSurcharge[0].name = "WC2"
+                               var ow = ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
+                              return ow
+                            }
+                             else {
+                              return 0;
+                              }
+                            
+                        },
 
-                var w = parseFloat(this.editedItem.weight)
-                //creditOW = this.creditedOW ? this.creditedOW.price : 0
-
-                if (  w >= 210 && w <= 230 ) {
-
-                   this.owSurcharge[0].name = "WC1"
-                  return this.$store.state.owc.wc1
-                 
-
-                } else if ( w > 230 ) {
-
-                   this.owSurcharge[0].name = "WC2"
-                   var ow = ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
-                  return ow //- creditOW
-                }
-                 else {
-                  return 0;
-                  }
-                
+              set(val) {
+                return val
+              }
             },
 
             selectedMerch() {
@@ -927,7 +930,11 @@ console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBo
 
 
             total : {
+
               get () {
+
+console.log("total() .editedItem.prepaidBooking",this.editedItem.prepaidBooking)
+console.log("total() .prepaidBooking",this.prepaidBooking)
             
                 var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0
             
@@ -982,10 +989,24 @@ console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBo
           }
 
 
-
         },
 
         methods: {
+
+            deductPckg() {
+
+              console.log("method WTF editedItem.prepaidBooking",this.editedItem.prepaidBooking)
+
+              if ( this.editedItem.prepaidBooking ) {
+
+console.log("total deductPckg()", this.total)
+console.log("price deductPckg()",this.price)
+                    this.prepaidBooking = true
+              } else {
+                this.prepaidBooking = false
+              }
+
+            },
 
             cancelJump(item) { 
 
@@ -1068,7 +1089,11 @@ console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBo
             save () {
 
               this.editedItem.overweight = this.overweight
-//console.log("p",this.price)              
+             // this.editedItem.prepaidBooking = this.prepaidBooking
+
+              console.log("save this.prepaidBooking",this.prepaidBooking)
+              console.log("save this.editedItem.prepaidBooking",this.editedItem.prepaidBooking)
+//console.log("p",this.price)
 
               this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price
 
@@ -1256,7 +1281,7 @@ console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBo
                     if (!this.newJump ) {
 
 
-                      console.log("this.editedItem.creditedItems", this.editedItem.creditedItems)
+                      //console.log("this.editedItem.creditedItems", this.editedItem.creditedItems)
                        
 
                          if(this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0){ 
@@ -1264,7 +1289,7 @@ console.log("pp setter this.editedItem.prepaidBooking",this.editedItem.prepaidBo
                           addBookingCharges = false
                        }
                      }
-console.log(addBookingCharges)
+//console.log(addBookingCharges)
 
                     if (addBookingCharges) // Don't charge for pckg if credit
                     this.basket.bookingItems.push(pckg) //package
@@ -1296,7 +1321,7 @@ console.log(addBookingCharges)
 
               this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod
 
-console.log("allItems", allItems)
+//console.log("allItems", allItems)
 
               allItems.forEach(function (el) {
                   el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
@@ -1315,7 +1340,7 @@ console.log("allItems", allItems)
                    el.notes = el.notes ? el.notes : el.name
               })
 
-return
+
                 axios.put('/api/customers/shop/' + this.basket.customer_id, 
                       { billItems : allItems })
                           .then( response => {

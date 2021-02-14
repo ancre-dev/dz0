@@ -4827,6 +4827,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4918,6 +4938,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         bookingItems: [] //IDs
 
       },
+      prepaidBooking: false,
       allItems: [],
       validItems: false,
       customItemsValues: [],
@@ -4967,19 +4988,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return a.name;
       });
     },
-    prepaidBooking: {
-      get: function get() {
-        this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent);
-        console.log("pp GETTER", this.editedItem.prepaidBooking);
-        return this.prepaidAgents.includes(this.editedItem.creationAgent);
-      },
-      set: function set(val) {
-        //this.editedItem.discount = val ? this.price : 0
-        this.editedItem.prepaidBooking = val;
-        console.log("pp setter this.editedItem.prepaidBooking", this.editedItem.prepaidBooking);
-        return val;
-      }
-    },
+    // prepaidBooking : {
+    //    get () {
+    //   // this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent)
+    //      return this.prepaidAgents.includes(this.editedItem.creationAgent)
+    //    },
+    //    set (val) {
+    //        //this.editedItem.prepaidBooking = val
+    //      return val
+    //    }
+    // },
     allAgentsNames: function allAgentsNames() {
       this.$store.state.agents.unshift({
         id: null,
@@ -5047,14 +5065,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return x.code === _this.editedItem.code;
       }) : null;
     },
-    // creditedPckg () {
-    //   return this.editedItem.creditedItems.length > 0 ? 
-    //   this.editedItem.creditedItems.find(x => x.category === 'pckg') : null
-    // },
-    // creditedOW () {
-    //   return this.editedItem.creditedItems.length > 0 ? 
-    //   this.editedItem.creditedItems.find(x => x.category === 'ow') : null
-    // },
     price: {
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
@@ -5074,18 +5084,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return m.category === 'split';
       }) : null;
     },
-    overweight: function overweight() {
-      var w = parseFloat(this.editedItem.weight); //creditOW = this.creditedOW ? this.creditedOW.price : 0
+    overweight: {
+      get: function get() {
+        var w = parseFloat(this.editedItem.weight);
 
-      if (w >= 210 && w <= 230) {
-        this.owSurcharge[0].name = "WC1";
-        return this.$store.state.owc.wc1;
-      } else if (w > 230) {
-        this.owSurcharge[0].name = "WC2";
-        var ow = (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
-        return ow; //- creditOW
-      } else {
-        return 0;
+        if (w >= 210 && w <= 230) {
+          this.owSurcharge[0].name = "WC1";
+          return this.$store.state.owc.wc1;
+        } else if (w > 230) {
+          this.owSurcharge[0].name = "WC2";
+          var ow = (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
+          return ow;
+        } else {
+          return 0;
+        }
+      },
+      set: function set(val) {
+        return val;
       }
     },
     selectedMerch: function selectedMerch() {
@@ -5107,6 +5122,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     total: {
       get: function get() {
+        console.log("total() .editedItem.prepaidBooking", this.editedItem.prepaidBooking);
+        console.log("total() .prepaidBooking", this.prepaidBooking);
         var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0;
         if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) return this.merch_total;else return p + parseFloat(this.overweight) + this.merch_total || 0;
       },
@@ -5133,6 +5150,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    deductPckg: function deductPckg() {
+      console.log("method WTF editedItem.prepaidBooking", this.editedItem.prepaidBooking);
+
+      if (this.editedItem.prepaidBooking) {
+        console.log("total deductPckg()", this.total);
+        console.log("price deductPckg()", this.price);
+        this.prepaidBooking = true;
+      } else {
+        this.prepaidBooking = false;
+      }
+    },
     cancelJump: function cancelJump(item) {
       var _this3 = this;
 
@@ -5183,7 +5211,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this5 = this;
 
-      this.editedItem.overweight = this.overweight; //console.log("p",this.price)              
+      this.editedItem.overweight = this.overweight; // this.editedItem.prepaidBooking = this.prepaidBooking
+
+      console.log("save this.prepaidBooking", this.prepaidBooking);
+      console.log("save this.editedItem.prepaidBooking", this.editedItem.prepaidBooking); //console.log("p",this.price)
 
       this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price; //console.log("editedItem p",this.editedItem.price)
 
@@ -5295,14 +5326,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         var addBookingCharges = true;
 
         if (!this.newJump) {
-          console.log("this.editedItem.creditedItems", this.editedItem.creditedItems);
-
+          //console.log("this.editedItem.creditedItems", this.editedItem.creditedItems)
           if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
             addBookingCharges = false;
           }
-        }
+        } //console.log(addBookingCharges)
 
-        console.log(addBookingCharges);
+
         if (addBookingCharges) // Don't charge for pckg if credit
           this.basket.bookingItems.push(pckg); //package
 
@@ -5320,8 +5350,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           prepaidBooking = this.editedItem.prepaidBooking,
           allItems = this.allItems,
           group = this.editedItem.group;
-      this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
-      console.log("allItems", allItems);
+      this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod; //console.log("allItems", allItems)
+
       allItems.forEach(function (el) {
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
 
@@ -5334,7 +5364,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
         el.notes = el.notes ? el.notes : el.name;
       });
-      return;
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
@@ -31530,8 +31559,6 @@ var render = function() {
                                               _vm._s(_vm.editedItem.code) +
                                               " - " +
                                               _vm._s(_vm.editedItem.fullName) +
-                                              " - " +
-                                              _vm._s(_vm.price) +
                                               "\n                            \n                         "
                                           ),
                                           _vm.editedItem.bookingNumber
@@ -32740,12 +32767,23 @@ var render = function() {
                                                     .length > 0),
                                               label: "Prepaid Booking"
                                             },
+                                            on: {
+                                              change: function($event) {
+                                                return _vm.deductPckg()
+                                              }
+                                            },
                                             model: {
-                                              value: _vm.prepaidBooking,
+                                              value:
+                                                _vm.editedItem.prepaidBooking,
                                               callback: function($$v) {
-                                                _vm.prepaidBooking = $$v
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "prepaidBooking",
+                                                  $$v
+                                                )
                                               },
-                                              expression: "prepaidBooking"
+                                              expression:
+                                                "editedItem.prepaidBooking"
                                             }
                                           }),
                                           _vm._v(" "),
@@ -32861,6 +32899,22 @@ var render = function() {
                                             }
                                           }),
                                           _vm._v(" "),
+                                          _c("b", [
+                                            _vm._v(
+                                              "edited PP " +
+                                                _vm._s(
+                                                  _vm.editedItem.prepaidBooking
+                                                )
+                                            )
+                                          ]),
+                                          _vm._v(" "),
+                                          _c("b", [
+                                            _vm._v(
+                                              " prop " +
+                                                _vm._s(_vm.prepaidBooking)
+                                            )
+                                          ]),
+                                          _vm._v(" "),
                                           _c(
                                             "span",
                                             {
@@ -32871,6 +32925,7 @@ var render = function() {
                                             },
                                             [
                                               _vm._v("Balance: "),
+                                              _vm._v(" "),
                                               _c("strong", [
                                                 _vm._v("$ " + _vm._s(_vm.total))
                                               ])
