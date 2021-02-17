@@ -27,7 +27,9 @@ class SaleController extends Controller
      */
     public function store(Request $request)
     {
-        return Sale::create($request->all());
+
+        return $request->tomoStart;
+        //return Sale::create($request->all());
     }
 
     /**

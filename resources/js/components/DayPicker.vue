@@ -1,6 +1,6 @@
 <template>
  <nav class="navDays">
-   <v-dialog v-model="dialog">
+   <v-dialog @keydown.esc="dialog = false" v-model="dialog">
     <v-date-picker
             v-model="day"
             :first-day-of-week="4"
@@ -9,9 +9,7 @@
           ></v-date-picker>
    </v-dialog>
 
-   <v-bottom-navigation
-     
-     
+   <v-bottom-navigation 
       color="primary" flat
     >
       <v-btn @click="prev()">

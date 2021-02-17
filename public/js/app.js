@@ -2406,9 +2406,10 @@ __webpack_require__.r(__webpack_exports__);
       }];
     },
     cashItems: function cashItems() {
-      var cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0;
+      var cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
+          cashStart = this.calculatedDailySales ? this.calculatedDailySales.cashStart : 0;
       return [{
-        "Start": 50,
+        "Start": 0,
         "onHand": 0,
         "cashSales": cashSales,
         "cashDiscrepancy": 0
@@ -2448,8 +2449,6 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-//
-//
 //
 //
 //
@@ -2860,7 +2859,6 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-//
 //
 //
 //
@@ -4831,9 +4829,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 
 
@@ -5139,8 +5134,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: {
     deductPckg: function deductPckg() {
-      console.log("method WTF editedItem.prepaidBooking", this.editedItem.prepaidBooking);
-
       if (this.editedItem.prepaidBooking) {
         this.prepaidBooking = true;
       } else {
@@ -8429,6 +8422,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 
@@ -8488,9 +8486,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         deposited: 0,
         ccTerminal: 0,
         ccDiscrepancy: 0,
+        cashDiscrepancy: 0,
         cashNotes: "",
         ccNotes: "",
         report: "",
+        tomoStart: 0,
         client_id: this.$store.state.uuid
       },
       //onlyNotes : false,
@@ -8529,33 +8529,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.dailySalesReport ? this.dailySalesReport.prevDate : null;
     },
     ccDiscrepancy: function ccDiscrepancy() {
-      var ccDiscrepancy = 0; // if (this.editedItem.ccTerminal ) {
+      var ccDiscrepancy = 0;
 
       if (this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
         this.editedItem.ccDiscrepancy = ccDiscrepancy = currentDateSales.ccSales - this.editedItem.ccTerminal;
-      } // return (this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0) - this.editedItem.ccTerminal || 0
+      }
 
-
-      return ccDiscrepancy; //} else { return 0 }
+      return ccDiscrepancy;
     },
     cashDiscrepancy: function cashDiscrepancy() {
-      return this.onHand != 0 ? this.calculatedDailySales.cashSales - this.onHand : 0;
-    } //  headers() {
-    //   let s = new Set();
-    //   var f;
-    //   this.dayTotals.forEach(item => {
-    //     for (f in item) {
-    //       s.add(f)
-    //     }
-    //   });
-    //   return Array.from(s).map(a => {
-    //     return {
-    //       text: a.toUpperCase(),
-    //       value: a
-    //     }
-    //   });
-    // }, 
+      this.editedItem.cashDiscrepancy = this.onHand != 0 ? this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart - this.onHand : 0;
+      return this.editedItem.cashDiscrepancy;
+    },
+    tomoStart: function tomoStart() {
+      if (this.calculatedDailySales) {
+        this.editedItem.tomoStart = this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart - this.editedItem.deposited;
+      } else {
+        this.editedItem.tomoStart = 0;
+      }
 
+      return this.editedItem.tomoStart;
+    }
   }),
   watch: {
     valid: function valid(val) {
@@ -28946,8 +28940,37 @@ var render = function() {
         },
         [
           _c("v-toolbar-title", { staticClass: "blue--text" }, [
-            _vm._v("\n\n      Sales\n          ")
-          ])
+            _vm._v("\n\n      Sales "),
+            _vm.currentDateSales
+              ? _c("p", { staticClass: "reason" }, [
+                  _vm._v(_vm._s(_vm.currentDateSales))
+                ])
+              : _vm._e()
+          ]),
+          _vm._v(" "),
+          _vm.isToday &&
+          ((_vm.currentDateSales && _vm.currentDateSales.length == 0) ||
+            !_vm.currentDateSales)
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "blue--text",
+                  attrs: {
+                    fab: "",
+                    color: "accent-2",
+                    right: "",
+                    absolute: ""
+                  },
+                  on: {
+                    click: function($event) {
+                      return _vm.openlogSales()
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-clipboard-edit-outline")])],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -28977,45 +29000,56 @@ var render = function() {
               _vm._v(" "),
               _c("v-subheader", [_vm._v("Credit Card")]),
               _vm._v(" "),
-              _c("v-data-table", {
-                staticClass: "no-footer-table",
-                attrs: { headers: _vm.ccHeaders, items: _vm.ccItems },
-                scopedSlots: _vm._u([
-                  {
-                    key: "item.ccSales",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c("span", [
-                          _vm._v("$ " + _vm._s(item.ccSales || 0) + " ")
-                        ])
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.ccTerminal",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c("span", [
-                          _vm._v("$ " + _vm._s(item.ccTerminal || 0) + " ")
-                        ])
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.ccDiscrepancy",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c("span", [
-                          _vm._v("$ " + _vm._s(item.ccDiscrepancy || 0) + " ")
-                        ])
-                      ]
-                    }
-                  }
-                ])
-              }),
+              _vm.calculatedDailySales && _vm.dailySalesReport
+                ? _c("v-data-table", {
+                    staticClass: "no-footer-table",
+                    attrs: { headers: _vm.ccHeaders, items: _vm.ccItems },
+                    scopedSlots: _vm._u(
+                      [
+                        {
+                          key: "item.ccSales",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _c("span", [
+                                _vm._v("$ " + _vm._s(item.ccSales || 0) + " ")
+                              ])
+                            ]
+                          }
+                        },
+                        {
+                          key: "item.ccTerminal",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _c("span", [
+                                _vm._v(
+                                  "$ " + _vm._s(item.ccTerminal || 0) + " "
+                                )
+                              ])
+                            ]
+                          }
+                        },
+                        {
+                          key: "item.ccDiscrepancy",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _c("span", [
+                                _vm._v(
+                                  "$ " + _vm._s(item.ccDiscrepancy || 0) + " "
+                                )
+                              ])
+                            ]
+                          }
+                        }
+                      ],
+                      null,
+                      false,
+                      3477403520
+                    )
+                  })
+                : _vm._e(),
               _vm._v(" "),
               _vm.currentDateSales
                 ? _c("p", { staticClass: "reason" }, [
@@ -29032,10 +29066,12 @@ var render = function() {
             [
               _c("v-subheader", [_vm._v("Cash")]),
               _vm._v(" "),
-              _c("v-data-table", {
-                staticClass: "no-footer-table",
-                attrs: { headers: _vm.cashHeaders, items: _vm.cashItems }
-              }),
+              _vm.calculatedDailySales && _vm.dailySalesReport
+                ? _c("v-data-table", {
+                    staticClass: "no-footer-table",
+                    attrs: { headers: _vm.cashHeaders, items: _vm.cashItems }
+                  })
+                : _vm._e(),
               _vm._v(" "),
               _vm.currentDateSales
                 ? _c("p", { staticClass: "reason" }, [
@@ -29117,6 +29153,17 @@ var render = function() {
       _c(
         "v-dialog",
         {
+          on: {
+            keydown: function($event) {
+              if (
+                !$event.type.indexOf("key") &&
+                _vm._k($event.keyCode, "esc", 27, $event.key, ["Esc", "Escape"])
+              ) {
+                return null
+              }
+              _vm.dialog = false
+            }
+          },
           model: {
             value: _vm.dialog,
             callback: function($$v) {
@@ -29752,6 +29799,17 @@ var render = function() {
       _c(
         "v-dialog",
         {
+          on: {
+            keydown: function($event) {
+              if (
+                !$event.type.indexOf("key") &&
+                _vm._k($event.keyCode, "esc", 27, $event.key, ["Esc", "Escape"])
+              ) {
+                return null
+              }
+              _vm.dialog = false
+            }
+          },
           model: {
             value: _vm.dialog,
             callback: function($$v) {
@@ -32883,22 +32941,6 @@ var render = function() {
                                             }
                                           }),
                                           _vm._v(" "),
-                                          _c("b", [
-                                            _vm._v(
-                                              "edited PP " +
-                                                _vm._s(
-                                                  _vm.editedItem.prepaidBooking
-                                                )
-                                            )
-                                          ]),
-                                          _vm._v(" "),
-                                          _c("b", [
-                                            _vm._v(
-                                              " prop " +
-                                                _vm._s(_vm.prepaidBooking)
-                                            )
-                                          ]),
-                                          _vm._v(" "),
                                           _c(
                                             "span",
                                             {
@@ -32908,8 +32950,9 @@ var render = function() {
                                               }
                                             },
                                             [
-                                              _vm._v("Balance: "),
-                                              _vm._v(" "),
+                                              _vm._v(
+                                                "Balance:\n                    "
+                                              ),
                                               _c("strong", [
                                                 _vm._v("$ " + _vm._s(_vm.total))
                                               ])
@@ -37023,7 +37066,7 @@ var render = function() {
                       _vm._v(" "),
                       _c(
                         "fieldset",
-                        { staticClass: "inline-form input-3" },
+                        { staticClass: "inline-form input-4" },
                         [
                           _c("v-text-field", {
                             attrs: {
@@ -37069,6 +37112,22 @@ var render = function() {
                                 _vm.$set(_vm.editedItem, "deposited", $$v)
                               },
                               expression: "editedItem.deposited"
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c("v-text-field", {
+                            attrs: {
+                              readonly: "",
+                              prefix: "$",
+                              type: "number",
+                              label: "Tomorrow Start"
+                            },
+                            model: {
+                              value: _vm.tomoStart,
+                              callback: function($$v) {
+                                _vm.tomoStart = $$v
+                              },
+                              expression: "tomoStart"
                             }
                           })
                         ],

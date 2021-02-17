@@ -395,10 +395,7 @@
                                         label="Merch & Addons"
                                         ></v-text-field>
 
-             <b>edited PP {{editedItem.prepaidBooking}}</b>
-             <b> prop {{prepaidBooking}}</b>
-
-                  <span :class="{ hidden : editedItem.status == 2 }">Balance: <!-- <strong v-if="editedItem.prepaidBooking">$ {{total - price}}</strong> -->
+                  <span :class="{ hidden : editedItem.status == 2 }">Balance:
                     <strong>$ {{total}}</strong>
                     </span>
                           
@@ -984,9 +981,6 @@ import Purchased from '../components/Purchased.vue'
         methods: {
 
             deductPckg() {
-
-              console.log("method WTF editedItem.prepaidBooking",this.editedItem.prepaidBooking)
-
               if ( this.editedItem.prepaidBooking ) {
 
                     this.prepaidBooking = true

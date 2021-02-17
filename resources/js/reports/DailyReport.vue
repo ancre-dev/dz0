@@ -56,7 +56,7 @@
                            
                           </fieldset>
 
-                          <fieldset class="inline-form input-3">
+                          <fieldset class="inline-form input-4">
                             <v-text-field
                             prefix="$" readonly
                              type="number" label="Cash on Hand" v-model="onHand"></v-text-field>
@@ -67,6 +67,11 @@
                              <v-text-field
                             prefix="$"
                              type="number" label="Cash Deposited" v-model="editedItem.deposited"></v-text-field>
+
+                            <v-text-field readonly
+                            prefix="$"
+                             type="number" label="Tomorrow Start" v-model="tomoStart"></v-text-field>
+
 
                           </fieldset>
 
@@ -156,9 +161,11 @@
                 deposited : 0,
                 ccTerminal : 0,
                 ccDiscrepancy : 0,
+                cashDiscrepancy : 0,
                 cashNotes : "",
                 ccNotes : "",
                 report : "",
+                tomoStart : 0,
                 client_id : this.$store.state.uuid
               },
 
@@ -221,49 +228,40 @@
           ccDiscrepancy () {
               var ccDiscrepancy = 0
 
-            // if (this.editedItem.ccTerminal ) {
+
 
               if(this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
 
                 this.editedItem.ccDiscrepancy = ccDiscrepancy = currentDateSales.ccSales - this.editedItem.ccTerminal
               }
-                        // return (this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0) - this.editedItem.ccTerminal || 0
+                        
 
           return ccDiscrepancy
 
-                       //} else { return 0 }
           },
 
 
           cashDiscrepancy () {
 
-            return this.onHand != 0 ? this.calculatedDailySales.cashSales - this.onHand : 0
+            this.editedItem.cashDiscrepancy = this.onHand != 0 ? (this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart ) - this.onHand : 0
 
+            return this.editedItem.cashDiscrepancy
+
+          },
+
+
+          tomoStart () {
+
+            if (this.calculatedDailySales) {
+
+            this.editedItem.tomoStart = (this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart ) - this.editedItem.deposited
+          } else {
+            this.editedItem.tomoStart = 0
           }
+             return this.editedItem.tomoStart
 
+          },
 
-            //  headers() {
-            //   let s = new Set();
-            //   var f;
-
-
-            //   this.dayTotals.forEach(item => {
-            //     for (f in item) {
-            //       s.add(f)
-            //     }
-            //   });
-
-            //   return Array.from(s).map(a => {
-                
-            //     return {
-
-            //       text: a.toUpperCase(),
-            //       value: a
-            //     }
-            //   });
-                
-            // }, 
-            
 
         },
 

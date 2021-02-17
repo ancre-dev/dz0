@@ -18,10 +18,9 @@
     <v-btn v-else color="green" class="mx-2" to="/rangedetail" link>
     <v-icon left>mdi-account-details</v-icon> View By Day
     </v-btn>
-
    </v-toolbar>
    
-   <v-dialog v-model="dialog">
+   <v-dialog @keydown.esc="dialog = false" v-model="dialog">
     <v-date-picker
             v-model="range"
             range

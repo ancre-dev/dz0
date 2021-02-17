@@ -4,19 +4,19 @@
 <v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
     <v-toolbar-title class="blue--text">
 
-      Sales
+      Sales <p v-if="currentDateSales" class="reason">{{currentDateSales}}</p>
           </v-toolbar-title>
-          <!-- <v-btn
+          <v-btn
               fab
               color="accent-2"
               class="blue--text"
-              v-if="isToday && (dailySalesReport && currentDateSales.length == 0)"
+              v-if="isToday && ((currentDateSales && currentDateSales.length == 0) || !currentDateSales)"
               right
               absolute
               @click="openlogSales()"
             >
               <v-icon>mdi-clipboard-edit-outline</v-icon>
-            </v-btn> -->
+            </v-btn>
         </v-toolbar>
 
 <v-row>
@@ -28,7 +28,7 @@
 
     <v-subheader>Credit Card</v-subheader>
 
-    <v-data-table 
+    <v-data-table v-if="calculatedDailySales && dailySalesReport"
       class="no-footer-table"
                   :headers="ccHeaders" 
                   :items="ccItems"
@@ -53,7 +53,7 @@
 
     <v-subheader>Cash</v-subheader>
 
-    <v-data-table 
+    <v-data-table v-if="calculatedDailySales && dailySalesReport"
       class="no-footer-table"
                   :headers="cashHeaders" 
                   :items="cashItems"
@@ -189,9 +189,10 @@ hr.spacer { margin-bottom: 4em }
 
           cashItems() {
 
-            const cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0
+            const cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
+              cashStart = this.calculatedDailySales ? this.calculatedDailySales.cashStart : 0
 
-            return [{"Start" : 50,"onHand": 0, "cashSales": cashSales, "cashDiscrepancy" : 0}]
+            return [{"Start" : 0,"onHand": 0, "cashSales": cashSales, "cashDiscrepancy" : 0}]
 
           },
 
