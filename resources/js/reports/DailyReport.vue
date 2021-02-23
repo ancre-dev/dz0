@@ -39,7 +39,7 @@
                         <v-card-text>
                           
                           <fieldset class="inline-form input-6">
-                            <legend>Cash</legend>
+                            <legend>Cash : ${{cashTotal}}</legend>
                             
                             <v-text-field ref="ones" label="$1" v-model="editedItem.ones" type="number"
                                               ></v-text-field>
@@ -226,39 +226,67 @@
           },
 
           ccDiscrepancy () {
+
               var ccDiscrepancy = 0
-
-
-
               if(this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
 
                 this.editedItem.ccDiscrepancy = ccDiscrepancy = currentDateSales.ccSales - this.editedItem.ccTerminal
-              }
-                        
+              }         
 
           return ccDiscrepancy
 
           },
 
 
+          cashTotal(){
+
+
+            const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+            cashStart = (this.dailySalesReport && this.dailySalesReport.length > 0) ? parseFloat(this.dailySalesReport.cashStart) : 0
+             return  cashSales + cashStart
+            
+                     },
+
+
           cashDiscrepancy () {
 
-            this.editedItem.cashDiscrepancy = this.onHand != 0 ? (this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart ) - this.onHand : 0
 
-            return this.editedItem.cashDiscrepancy
+            const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+            cashStart = (this.dailySalesReport && this.dailySalesReport.length > 0) ? parseFloat(this.dailySalesReport.cashStart) : 0,
+             cashTotal = cashSales + cashStart
+
+console.log("this.dailySalesReport", this.dailySalesReport)
+//console.log(cashSales)
+console.log("cashStart",cashStart)
+
+            const cashDiscrepancy = this.onHand != 0 ? cashTotal - this.onHand : 0
+
+console.log("cashDiscrepancy",cashDiscrepancy)
+
+            this.editedItem.cashDiscrepancy = cashDiscrepancy
+            return cashDiscrepancy
 
           },
 
 
           tomoStart () {
 
-            if (this.calculatedDailySales) {
+console.log("this.dailySalesReport", this.dailySalesReport)
 
-            this.editedItem.tomoStart = (this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart ) - this.editedItem.deposited
-          } else {
-            this.editedItem.tomoStart = 0
-          }
-             return this.editedItem.tomoStart
+            var tomoStart = 0,
+
+             cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+            cashStart = this.dailySalesReport && this.dailySalesReport.length ? parseFloat(this.dailySalesReport.cashStart) : 0,
+            cashTotal = cashSales + cashStart
+            
+console.log("tomoStart cashSales", cashSales)
+console.log("tomoStart cashStart", cashStart)
+
+             tomoStart = cashTotal - this.editedItem.deposited
+
+            this.editedItem.tomoStart = tomoStart
+
+             return tomoStart
 
           },
 

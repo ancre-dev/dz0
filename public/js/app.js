@@ -2407,12 +2407,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     cashItems: function cashItems() {
       var cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
-          cashStart = this.calculatedDailySales ? this.calculatedDailySales.cashStart : 0;
+          cashStart = this.dailySalesReport ? this.dailySalesReport.cashStart : 0,
+          onHand = this.dailySalesReport ? this.dailySalesReport.onHand : 0,
+          cashDiscrepancy = this.dailySalesReport ? this.dailySalesReport.cashDiscrepancy : 0;
       return [{
-        "Start": 0,
-        "onHand": 0,
+        "Start": cashStart,
+        "onHand": onHand,
         "cashSales": cashSales,
-        "cashDiscrepancy": 0
+        "cashDiscrepancy": cashDiscrepancy
       }];
     },
     cashOutItems: function cashOutItems() {
@@ -8537,18 +8539,34 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       return ccDiscrepancy;
     },
+    cashTotal: function cashTotal() {
+      var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+          cashStart = this.dailySalesReport && this.dailySalesReport.length > 0 ? parseFloat(this.dailySalesReport.cashStart) : 0;
+      return cashSales + cashStart;
+    },
     cashDiscrepancy: function cashDiscrepancy() {
-      this.editedItem.cashDiscrepancy = this.onHand != 0 ? this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart - this.onHand : 0;
-      return this.editedItem.cashDiscrepancy;
+      var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+          cashStart = this.dailySalesReport && this.dailySalesReport.length > 0 ? parseFloat(this.dailySalesReport.cashStart) : 0,
+          cashTotal = cashSales + cashStart;
+      console.log("this.dailySalesReport", this.dailySalesReport); //console.log(cashSales)
+
+      console.log("cashStart", cashStart);
+      var cashDiscrepancy = this.onHand != 0 ? cashTotal - this.onHand : 0;
+      console.log("cashDiscrepancy", cashDiscrepancy);
+      this.editedItem.cashDiscrepancy = cashDiscrepancy;
+      return cashDiscrepancy;
     },
     tomoStart: function tomoStart() {
-      if (this.calculatedDailySales) {
-        this.editedItem.tomoStart = this.calculatedDailySales.cashSales + this.calculatedDailySales.cashStart - this.editedItem.deposited;
-      } else {
-        this.editedItem.tomoStart = 0;
-      }
-
-      return this.editedItem.tomoStart;
+      console.log("this.dailySalesReport", this.dailySalesReport);
+      var tomoStart = 0,
+          cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+          cashStart = this.dailySalesReport && this.dailySalesReport.length ? parseFloat(this.dailySalesReport.cashStart) : 0,
+          cashTotal = cashSales + cashStart;
+      console.log("tomoStart cashSales", cashSales);
+      console.log("tomoStart cashStart", cashStart);
+      tomoStart = cashTotal - this.editedItem.deposited;
+      this.editedItem.tomoStart = tomoStart;
+      return tomoStart;
     }
   }),
   watch: {
@@ -36987,7 +37005,9 @@ var render = function() {
                         "fieldset",
                         { staticClass: "inline-form input-6" },
                         [
-                          _c("legend", [_vm._v("Cash")]),
+                          _c("legend", [
+                            _vm._v("Cash : $" + _vm._s(_vm.cashTotal))
+                          ]),
                           _vm._v(" "),
                           _c("v-text-field", {
                             ref: "ones",

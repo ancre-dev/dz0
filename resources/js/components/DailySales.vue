@@ -190,9 +190,12 @@ hr.spacer { margin-bottom: 4em }
           cashItems() {
 
             const cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
-              cashStart = this.calculatedDailySales ? this.calculatedDailySales.cashStart : 0
+              cashStart = this.dailySalesReport ? this.dailySalesReport.cashStart : 0,
+              onHand = this.dailySalesReport ? this.dailySalesReport.onHand : 0,
+              cashDiscrepancy = this.dailySalesReport ? this.dailySalesReport.cashDiscrepancy : 0
 
-            return [{"Start" : 0,"onHand": 0, "cashSales": cashSales, "cashDiscrepancy" : 0}]
+
+            return [{"Start" : cashStart,"onHand": onHand, "cashSales": cashSales, "cashDiscrepancy" : cashDiscrepancy}]
 
           },
 
