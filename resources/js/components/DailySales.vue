@@ -142,8 +142,8 @@ hr.spacer { margin-bottom: 4em }
 
               cashOutHeaders : [
 
-                  { text : "Deposited", align: 'left', value: "cashSales", sortable: false },
-                  { text : "Tomorrow Start", align: 'left', value: "tomoStart", sortable: false },
+                  { text : "Deposited", align: 'left', value: "deposited", sortable: false },
+                  { text : "Tomorrow Start", align: 'left', value: "cashTomoStart", sortable: false },
               ],
 
              
@@ -176,48 +176,78 @@ hr.spacer { margin-bottom: 4em }
               return this.dailySalesReport ? this.dailySalesReport.currentDate : null
           },
 
-          // prevDateSales() {
-          //     return this.dailySalesReport ? this.dailySalesReport.prevDate : null
-          // },
+          prevDateSales() {
+              return this.dailySalesReport ? this.dailySalesReport.prevDate : null
+          },
 
           ccItems() {
 
-            const ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0
+            const ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0,
 
-            return [{ "ccSales": ccSales, "ccTerminal": 0, "ccDiscrepancy" : 0} ]
+            ccTerminal = this.currentDateSales ? this.currentDateSales.ccTerminal : 0,
+            ccDiscrepancy = this.currentDateSales ? this.currentDateSales.ccDiscrepancy : 0
+
+
+            return [{ "ccSales": ccSales, "ccTerminal": ccTerminal, "ccDiscrepancy" : ccDiscrepancy} ]
+          },
+
+          onHand () {
+
+               return (this.currentDateSales.ones * 1) + (this.currentDateSales.fives * 5) + (this.currentDateSales.tens *10) + (this.currentDateSales.twenties * 20) + (this.currentDateSales.fifties * 50) + (this.currentDateSales.hundreds * 100) || 0
           },
 
           cashItems() {
 
             const cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
-              cashStart = this.dailySalesReport ? this.dailySalesReport.cashStart : 0,
-              onHand = this.dailySalesReport ? this.dailySalesReport.onHand : 0,
-              cashDiscrepancy = this.dailySalesReport ? this.dailySalesReport.cashDiscrepancy : 0
+
+              cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0,
+              cashDiscrepancy = this.currentDateSales ? this.currentDateSales.cashDiscrepancy : 0
 
 
-            return [{"Start" : cashStart,"onHand": onHand, "cashSales": cashSales, "cashDiscrepancy" : cashDiscrepancy}]
+            return [{"Start" : cashStart,"onHand": this.onHand, "cashSales": cashSales, "cashDiscrepancy" : cashDiscrepancy}]
 
           },
 
           cashOutItems() {
 
-            return []
+            const deposited = this.currentDateSales ? this.currentDateSales.deposited : 0,
+            cashTomoStart = this.currentDateSales ? this.currentDateSales.cashTomoStart : 0
+
+            return [{"deposited" : deposited, "cashTomoStart" : cashTomoStart
+             }]
 
           },
 
+          
 
           onHandItems() {
 
-            return [
-            {
-              ones : 0,
-              fives : 0,
-              tens : 0,
-              twenties : 0,
-              fifties : 0,
-              hundreds : 0
-            }
-            ]
+            if (this.currentDateSales) {
+
+              return [
+                {
+                  ones : this.currentDateSales.ones,
+                  fives : this.currentDateSales.fives,
+                  tens : this.currentDateSales.tens,
+                  twenties : this.currentDateSales.twenties,
+                  fifties : this.currentDateSales.fifties,
+                  hundreds : this.currentDateSales.hundreds
+                }
+                ]
+            } else {
+            
+                        return [
+                        {
+                          ones : 0,
+                          fives : 0,
+                          tens : 0,
+                          twenties : 0,
+                          fifties : 0,
+                          hundreds : 0
+                        }
+                        ]
+
+                }
           }
 
         },
