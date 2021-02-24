@@ -8531,14 +8531,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.dailySalesReport ? this.dailySalesReport.prevDate : null;
     },
     ccDiscrepancy: function ccDiscrepancy() {
-      var ccDiscrepancy = 0;
-
-      if (this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
-        this.editedItem.ccDiscrepancy = ccDiscrepancy = currentDateSales.ccSales - this.editedItem.ccTerminal;
-      }
-
+      var ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0,
+          ccDiscrepancy = this.editedItem.ccTerminal != 0 ? ccSales - this.editedItem.ccTerminal : 0;
+      this.editedItem.ccDiscrepancy = ccDiscrepancy;
       return ccDiscrepancy;
     },
+    //           ccDiscrepancy () {
+    //           const currentDateSales = this.dailySalesReport.currentDate
+    //               var ccDiscrepancy = 0
+    //               if(this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
+    //                 if (currentDateSales) {
+    // console.log("this.currentDateSales", currentDateSales)                  
+    //                                 this.editedItem.ccDiscrepancy = ccDiscrepancy = this.currentDateSales.ccSales - this.editedItem.ccTerminal
+    //                               }
+    //               }         
+    //           return ccDiscrepancy
+    //           },
     cashTotal: function cashTotal() {
       var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
           cashStart = this.dailySalesReport && this.dailySalesReport.length > 0 ? parseFloat(this.dailySalesReport.cashStart) : 0;
@@ -8548,24 +8556,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
           cashStart = this.dailySalesReport && this.dailySalesReport.length > 0 ? parseFloat(this.dailySalesReport.cashStart) : 0,
           cashTotal = cashSales + cashStart;
-      console.log("this.dailySalesReport", this.dailySalesReport); //console.log(cashSales)
-
-      console.log("cashStart", cashStart);
       var cashDiscrepancy = this.onHand != 0 ? cashTotal - this.onHand : 0;
-      console.log("cashDiscrepancy", cashDiscrepancy);
       this.editedItem.cashDiscrepancy = cashDiscrepancy;
       return cashDiscrepancy;
     },
     tomoStart: function tomoStart() {
-      console.log("this.dailySalesReport", this.dailySalesReport);
       var tomoStart = 0,
           cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
           cashStart = this.dailySalesReport && this.dailySalesReport.length ? parseFloat(this.dailySalesReport.cashStart) : 0,
-          cashTotal = cashSales + cashStart;
-      console.log("tomoStart cashSales", cashSales);
-      console.log("tomoStart cashStart", cashStart);
+          cashTotal = cashSales + cashStart; // console.log("tomoStart cashSales", cashSales)
+      // console.log("tomoStart cashStart", cashStart)
+
       tomoStart = cashTotal - this.editedItem.deposited;
-      this.editedItem.tomoStart = tomoStart;
+      this.editedItem.cashTomoStart = tomoStart;
       return tomoStart;
     }
   }),

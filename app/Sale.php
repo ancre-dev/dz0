@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Sale extends Model
 {
-    protected $fillable = ['ccSales', 'ccTerminal', 'ccDiscrepancy', 'ccNotes', 'ones', 'fives', 'tens', 'twenties', 'fifties', 'hundreds', 'cashStart', 'cashSales', 'cashDiscrepancy', 'cashNotes', 'deposited', 'client_id'];
+    protected $fillable = ['ccSales', 'ccTerminal', 'ccDiscrepancy', 'ccNotes', 'ones', 'fives', 'tens', 'twenties', 'fifties', 'hundreds', 'cashTomoStart', 'cashSales', 'cashDiscrepancy', 'cashNotes', 'deposited', 'client_id'];
 
     public function client()
 	{
