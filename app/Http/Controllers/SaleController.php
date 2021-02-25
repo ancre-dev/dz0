@@ -102,7 +102,8 @@ class SaleController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+         $sale = Sale::find($id);
+        return $sale->update($request->all());
     }
 
     /**

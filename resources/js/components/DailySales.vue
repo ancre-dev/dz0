@@ -4,10 +4,10 @@
 <v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
     <v-toolbar-title class="blue--text">
 
-      Sales <p v-if="currentDateSales" class="reason">{{currentDateSales}}</p>
+      Sales
           </v-toolbar-title>
           <v-btn
-              fab
+              icon
               color="accent-2"
               class="blue--text"
               v-if="isToday && ((currentDateSales && currentDateSales.length == 0) || !currentDateSales)"
@@ -17,6 +17,18 @@
             >
               <v-icon>mdi-clipboard-edit-outline</v-icon>
             </v-btn>
+
+      <v-btn
+              icon
+              class="blue--text"
+              v-else-if="isToday && currentDateSales"
+              right
+              absolute
+              @click="editSalesReport(currentDateSales)"
+            >
+              <v-icon>mdi-clipboard-edit</v-icon>
+            </v-btn>
+
         </v-toolbar>
 
 <v-row>
@@ -57,7 +69,17 @@
       class="no-footer-table"
                   :headers="cashHeaders" 
                   :items="cashItems"
-                  >                
+                  >    
+
+  <template v-slot:item.cashSales="{item}">
+       <span>$ {{item.cashSales || 0}} </span>
+   </template>
+   <template v-slot:item.onHand="{item}">
+       <span>$ {{item.onHand || 0}} </span>
+   </template>
+   <template v-slot:item.cashDiscrepancy="{item}">
+       <span>$ {{item.cashDiscrepancy || 0}} </span>
+   </template>
               </v-data-table>
 
     <p v-if="currentDateSales" class="reason">{{currentDateSales.cashNotes}}</p>
@@ -84,7 +106,13 @@
       class="no-footer-table"
                   :headers="cashOutHeaders" 
                   :items="cashOutItems"
-                  >                
+                  >
+                 <template v-slot:item.deposited="{item}">
+       <span>$ {{item.deposited || 0}} </span>
+   </template>
+   <template v-slot:item.cashTomoStart="{item}">
+       <span>$ {{item.cashTomoStart || 0}} </span>
+   </template>
               </v-data-table>
   </v-col>
   
@@ -193,7 +221,7 @@ hr.spacer { margin-bottom: 4em }
 
           onHand () {
 
-               return (this.currentDateSales.ones * 1) + (this.currentDateSales.fives * 5) + (this.currentDateSales.tens *10) + (this.currentDateSales.twenties * 20) + (this.currentDateSales.fifties * 50) + (this.currentDateSales.hundreds * 100) || 0
+               return this.currentDateSales ? (this.currentDateSales.ones * 1) + (this.currentDateSales.fives * 5) + (this.currentDateSales.tens *10) + (this.currentDateSales.twenties * 20) + (this.currentDateSales.fifties * 50) + (this.currentDateSales.hundreds * 100) : 0
           },
 
           cashItems() {
@@ -264,6 +292,14 @@ hr.spacer { margin-bottom: 4em }
 
           openlogSales() {
             this.$emit('logSales')
+          },
+
+
+          editSalesReport(currentDateItem) {
+
+            this.$emit('editSalesReport',currentDateItem)
+
+
           }
       
         

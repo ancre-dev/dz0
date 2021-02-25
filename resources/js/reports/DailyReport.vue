@@ -8,8 +8,8 @@
               <v-col cols="12" md="4">
                 <v-subheader>Notes</v-subheader>
                 <p v-if="currentDateSales">{{currentDateSales.report}}</p>
-                <v-subheader>From day before</v-subheader>
 
+                <v-subheader>From day before</v-subheader>
                 <p v-if="prevDateSales">{{prevDateSales.report}}</p>
               </v-col>
 
@@ -25,7 +25,7 @@
             </v-row>
           </section>
 
-          <DailySales @logSales="openDialog"/>
+          <DailySales @logSales="openDialog" @editSalesReport="edit"/>
           <v-subheader>Staff</v-subheader>
           Under Construction
           <AircraftLogs />
@@ -228,13 +228,13 @@
 
           ccDiscrepancy () {
 
-        const ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0,
+            const ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0,
 
-        ccDiscrepancy = this.editedItem.ccTerminal != 0 ? ccSales - this.editedItem.ccTerminal : 0
+            ccDiscrepancy = this.editedItem.ccTerminal != 0 ? ccSales - this.editedItem.ccTerminal : 0
 
-        this.editedItem.ccDiscrepancy = ccDiscrepancy
+            this.editedItem.ccDiscrepancy = ccDiscrepancy
 
-        return ccDiscrepancy
+            return ccDiscrepancy
 
           },
 
@@ -256,7 +256,7 @@
 //           },
 
 
-          cashTotal(){
+          cashTotal() {
 
 
             const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
@@ -264,7 +264,7 @@
 
              return  cashSales + cashStart
             
-                     },
+          },
 
 
           cashDiscrepancy () {
@@ -327,7 +327,10 @@
 
           edit(item) { 
 
-                this.editedIndex = this.sales.indexOf(item);
+            console.log(item)
+
+                //this.editedIndex = this.sales.indexOf(item);
+                this.editedIndex = 0
                 this.editedItem = Object.assign({}, item)
 
                 this.dialog = true
@@ -345,13 +348,16 @@
 
               save () {
 
+                this.editedItem.ccTerminal = this.editedItem.ccTerminal == "" ? 0 : this.editedItem.ccTerminal
+                  this.editedItem.deposited = this.editedItem.deposited == "" ? 0 : this.editedItem.deposited
+
                 if (this.editedIndex > -1) {
 
 
                     axios.put('/api/sales/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.sales[this.editedIndex], this.editedItem)
+                            this.$store.dispatch('fetchSalesReportbyDate', 'today')
                             this.close();
                             
                         })

@@ -2294,6 +2294,34 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   // props : ['dailysales'],
@@ -2408,7 +2436,7 @@ __webpack_require__.r(__webpack_exports__);
       }];
     },
     onHand: function onHand() {
-      return this.currentDateSales.ones * 1 + this.currentDateSales.fives * 5 + this.currentDateSales.tens * 10 + this.currentDateSales.twenties * 20 + this.currentDateSales.fifties * 50 + this.currentDateSales.hundreds * 100 || 0;
+      return this.currentDateSales ? this.currentDateSales.ones * 1 + this.currentDateSales.fives * 5 + this.currentDateSales.tens * 10 + this.currentDateSales.twenties * 20 + this.currentDateSales.fifties * 50 + this.currentDateSales.hundreds * 100 : 0;
     },
     cashItems: function cashItems() {
       var cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
@@ -2455,6 +2483,9 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     openlogSales: function openlogSales() {
       this.$emit('logSales');
+    },
+    editSalesReport: function editSalesReport(currentDateItem) {
+      this.$emit('editSalesReport', currentDateItem);
     }
   }
 });
@@ -8602,7 +8633,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.dialog = true;
     },
     edit: function edit(item) {
-      this.editedIndex = this.sales.indexOf(item);
+      console.log(item); //this.editedIndex = this.sales.indexOf(item);
+
+      this.editedIndex = 0;
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
     },
@@ -8618,9 +8651,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this2 = this;
 
+      this.editedItem.ccTerminal = this.editedItem.ccTerminal == "" ? 0 : this.editedItem.ccTerminal;
+      this.editedItem.deposited = this.editedItem.deposited == "" ? 0 : this.editedItem.deposited;
+
       if (this.editedIndex > -1) {
         axios.put('/api/sales/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.sales[_this2.editedIndex], _this2.editedItem);
+          _this2.$store.dispatch('fetchSalesReportbyDate', 'today');
 
           _this2.close();
         })["catch"](function (err) {
@@ -28981,12 +29017,7 @@ var render = function() {
         },
         [
           _c("v-toolbar-title", { staticClass: "blue--text" }, [
-            _vm._v("\n\n      Sales "),
-            _vm.currentDateSales
-              ? _c("p", { staticClass: "reason" }, [
-                  _vm._v(_vm._s(_vm.currentDateSales))
-                ])
-              : _vm._e()
+            _vm._v("\n\n      Sales\n          ")
           ]),
           _vm._v(" "),
           _vm.isToday &&
@@ -28997,7 +29028,7 @@ var render = function() {
                 {
                   staticClass: "blue--text",
                   attrs: {
-                    fab: "",
+                    icon: "",
                     color: "accent-2",
                     right: "",
                     absolute: ""
@@ -29009,6 +29040,21 @@ var render = function() {
                   }
                 },
                 [_c("v-icon", [_vm._v("mdi-clipboard-edit-outline")])],
+                1
+              )
+            : _vm.isToday && _vm.currentDateSales
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "blue--text",
+                  attrs: { icon: "", right: "", absolute: "" },
+                  on: {
+                    click: function($event) {
+                      return _vm.editSalesReport(_vm.currentDateSales)
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-clipboard-edit")])],
                 1
               )
             : _vm._e()
@@ -29110,7 +29156,49 @@ var render = function() {
               _vm.calculatedDailySales && _vm.dailySalesReport
                 ? _c("v-data-table", {
                     staticClass: "no-footer-table",
-                    attrs: { headers: _vm.cashHeaders, items: _vm.cashItems }
+                    attrs: { headers: _vm.cashHeaders, items: _vm.cashItems },
+                    scopedSlots: _vm._u(
+                      [
+                        {
+                          key: "item.cashSales",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _c("span", [
+                                _vm._v("$ " + _vm._s(item.cashSales || 0) + " ")
+                              ])
+                            ]
+                          }
+                        },
+                        {
+                          key: "item.onHand",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _c("span", [
+                                _vm._v("$ " + _vm._s(item.onHand || 0) + " ")
+                              ])
+                            ]
+                          }
+                        },
+                        {
+                          key: "item.cashDiscrepancy",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _c("span", [
+                                _vm._v(
+                                  "$ " + _vm._s(item.cashDiscrepancy || 0) + " "
+                                )
+                              ])
+                            ]
+                          }
+                        }
+                      ],
+                      null,
+                      false,
+                      1587924736
+                    )
                   })
                 : _vm._e(),
               _vm._v(" "),
@@ -29153,7 +29241,31 @@ var render = function() {
               _vm._v(" "),
               _c("v-data-table", {
                 staticClass: "no-footer-table",
-                attrs: { headers: _vm.cashOutHeaders, items: _vm.cashOutItems }
+                attrs: { headers: _vm.cashOutHeaders, items: _vm.cashOutItems },
+                scopedSlots: _vm._u([
+                  {
+                    key: "item.deposited",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [
+                          _vm._v("$ " + _vm._s(item.deposited || 0) + " ")
+                        ])
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.cashTomoStart",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [
+                          _vm._v("$ " + _vm._s(item.cashTomoStart || 0) + " ")
+                        ])
+                      ]
+                    }
+                  }
+                ])
               })
             ],
             1
@@ -36966,7 +37078,9 @@ var render = function() {
         1
       ),
       _vm._v(" "),
-      _c("DailySales", { on: { logSales: _vm.openDialog } }),
+      _c("DailySales", {
+        on: { logSales: _vm.openDialog, editSalesReport: _vm.edit }
+      }),
       _vm._v(" "),
       _c("v-subheader", [_vm._v("Staff")]),
       _vm._v("\n        Under Construction\n        "),

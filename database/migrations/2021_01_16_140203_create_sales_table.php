@@ -26,7 +26,6 @@ class CreateSalesTable extends Migration
             $table->integer('twenties')->default(0);
             $table->integer('fifties')->default(0);
             $table->integer('hundreds')->default(0);
-
             $table->float('cashTomoStart')->default(0);
             $table->float('cashSales')->default(0);
             $table->float('cashDiscrepancy')->default(0);
