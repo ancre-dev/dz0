@@ -135,13 +135,13 @@
             return {
 
               countsHeaders : [
-                {text : "", align: 'left', value: "name", sortable : false},
-                {text : "Complete", align: 'left', value: "Complete", sortable : false},
+                { text : "", align: 'left', value: "name", sortable : false },
+                { text : "Complete", align: 'left', value: "Complete", sortable : false},
                 { text : "Incomplete", align: 'left', value: "Incomplete", sortable : false },
                 { text : "Cancelled", align: 'left', value: "Cancelled", sortable : false },
                 { text : "Taken Off and Cancelled", align: 'left', value: "TakenOffandCancelled", 
                 sortable : false },
-                {text : "Total", align: 'left', value: "Total", sortable : false},
+                { text : "Total", align: 'left', value: "Total", sortable : false },
               ],
 
               viewingToday : true,
@@ -260,7 +260,9 @@
 
 
             const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
-            cashStart = (this.dailySalesReport && this.dailySalesReport.length > 0) ? parseFloat(this.dailySalesReport.cashStart) : 0
+            // cashStart = (this.dailySalesReport && this.dailySalesReport.length > 0) ? parseFloat(this.dailySalesReport.cashStart) : 0
+              cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0
+
 
              return  cashSales + cashStart
             
@@ -270,11 +272,12 @@
           cashDiscrepancy () {
 
 
-            const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
-            cashStart = (this.dailySalesReport && this.dailySalesReport.length > 0) ? parseFloat(this.dailySalesReport.cashStart) : 0,
-             cashTotal = cashSales + cashStart
+            // const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+            // cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0,
 
-            const cashDiscrepancy = this.onHand != 0 ? cashTotal - this.onHand : 0
+            //  cashTotal = cashSales + cashStart,
+
+            const cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0
 
             this.editedItem.cashDiscrepancy = cashDiscrepancy
             return cashDiscrepancy
@@ -344,12 +347,11 @@
 
                 this.editedItem.ccTerminal = this.editedItem.ccTerminal == "" ? 0 : this.editedItem.ccTerminal
                 this.editedItem.deposited = this.editedItem.deposited == "" ? 0 : this.editedItem.deposited
-
                 this.editedItem.cashOnHand = this.onHand
-
 
                 this.editedItem.cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0
                 this.editedItem.saleDate = this.$store.state.currentDate
+
 
                 if (this.editedIndex > -1) {
 

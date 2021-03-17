@@ -35,7 +35,9 @@ class SaleController extends Controller
     {
 
         //return $request->tomoStart;
-        return Sale::create($request->all());
+        if (Sale::create($request->all())) {
+                return $request->all();
+            }
     }
 
     /**

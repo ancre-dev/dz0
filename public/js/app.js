@@ -8679,14 +8679,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     //           },
     cashTotal: function cashTotal() {
       var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
-          cashStart = this.dailySalesReport && this.dailySalesReport.length > 0 ? parseFloat(this.dailySalesReport.cashStart) : 0;
+          // cashStart = (this.dailySalesReport && this.dailySalesReport.length > 0) ? parseFloat(this.dailySalesReport.cashStart) : 0
+      cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0;
       return cashSales + cashStart;
     },
     cashDiscrepancy: function cashDiscrepancy() {
-      var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
-          cashStart = this.dailySalesReport && this.dailySalesReport.length > 0 ? parseFloat(this.dailySalesReport.cashStart) : 0,
-          cashTotal = cashSales + cashStart;
-      var cashDiscrepancy = this.onHand != 0 ? cashTotal - this.onHand : 0;
+      // const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
+      // cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0,
+      //  cashTotal = cashSales + cashStart,
+      var cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0;
       this.editedItem.cashDiscrepancy = cashDiscrepancy;
       return cashDiscrepancy;
     },
@@ -28879,7 +28880,6 @@ var render = function() {
                               "v-btn",
                               {
                                 staticClass: "blue--text",
-                                class: { hidden: !_vm.viewingToday },
                                 attrs: { icon: "", small: "" },
                                 on: {
                                   click: function($event) {
@@ -101311,7 +101311,6 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
   },
   mutations: {
     SET_CURRENTDATE: function SET_CURRENTDATE(state, currentDateStr) {
-      console.log("BUT WHY", currentDateStr);
       state.currentDate = currentDateStr;
       var currentDateObj = new Date(currentDateStr + "T00:00:00");
       state.isToday = currentDateObj.isToday() ? true : false;

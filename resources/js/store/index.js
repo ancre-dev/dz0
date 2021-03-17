@@ -58,10 +58,6 @@ export default new Vuex.Store({
 
         SET_CURRENTDATE (state, currentDateStr) {
 
-
-            console.log("BUT WHY",currentDateStr)
-
-
                 state.currentDate = currentDateStr
 
              const currentDateObj = new Date(currentDateStr + "T00:00:00")

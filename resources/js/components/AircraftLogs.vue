@@ -16,7 +16,7 @@
                   <template v-slot:item.fuel="{ item }">
                     <span v-if="item.fuel">{{item.fuel}} gal</span></template>
                       <template v-slot:item.actions="{ item }">
-                        <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
+                        <v-btn class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
                          <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
                         <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
