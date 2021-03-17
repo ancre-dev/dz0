@@ -5,7 +5,7 @@
         
           <v-data-table
               :headers="headers"
-              :items="totals"
+              :items="salesreport"
               :items-per-page="10"
               class="elevation-1">
                 <template v-slot:item.detail="{ item }">
@@ -43,18 +43,17 @@
             }
         },
 
-        props : {
+        // props : {
 
 
-          type :  { type : String, default : 'instructors' },
+        //   type :  { type : String, default : 'instructors' },
        
-        },
+        // },
 
         mounted () {
 
 
-            this.$store.dispatch('fetchJumpsbyRange', {
-               type : this.type,
+            this.$store.dispatch('fetchSalesReportbyRange', {
                 range : this.getDefaultWeek()
 
             })
@@ -62,7 +61,7 @@
 
 
         computed: {
-            ...mapState(['totals']),
+            ...mapState(['salesreport']),
             
 
 
@@ -71,7 +70,7 @@
               var f;
 
 
-              this.totals.forEach(item => {
+              this.salesreport.forEach(item => {
                 for (f in item) {
                   s.add(f)
                 }
@@ -114,12 +113,15 @@
         methods: {
 
 
-          getdetail(item) {
+          loadData(range) {
 
+            this.$store.dispatch('fetchSalesReportbyRange', {
+               
+                range : range
 
-            this.$store.dispatch('fetchJumpsbyInstructor')
+            })
 
-          }
+          },
 
           
 

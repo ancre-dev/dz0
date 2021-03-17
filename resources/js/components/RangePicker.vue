@@ -16,7 +16,7 @@
     <v-icon left>mdi-calendar-range</v-icon> View All
     </v-btn>
     <v-btn v-else color="green" class="mx-2" to="/rangedetail" link>
-    <v-icon left>mdi-account-details</v-icon> View By Day
+    <v-icon left>mdi-account-details</v-icon> View By Person
     </v-btn>
    </v-toolbar>
    

@@ -294,7 +294,8 @@
 // console.log("tomoStart cashSales", cashSales)
 // console.log("tomoStart cashStart", cashStart)
 
-             tomoStart = cashTotal - this.editedItem.deposited
+             //tomoStart = cashTotal - this.editedItem.deposited
+             tomoStart = this.onHand - this.editedItem.deposited
 
             this.editedItem.cashTomoStart = tomoStart
 
@@ -305,20 +306,13 @@
 
         },
 
-
-        watch : { 
-
-
-          valid(val) {
-            console.log("val", val)
-          }
-
-
-      },
-        
+      //   watch : { 
+      //     valid(val) {
+      //       console.log("val", val)
+      //     }
+      // },
 
         methods: {
-
 
           openDialog() {
             this.dialog = true
@@ -327,7 +321,7 @@
 
           edit(item) { 
 
-            console.log(item)
+           // console.log(item)
 
                 //this.editedIndex = this.sales.indexOf(item);
                 this.editedIndex = 0
@@ -349,7 +343,13 @@
               save () {
 
                 this.editedItem.ccTerminal = this.editedItem.ccTerminal == "" ? 0 : this.editedItem.ccTerminal
-                  this.editedItem.deposited = this.editedItem.deposited == "" ? 0 : this.editedItem.deposited
+                this.editedItem.deposited = this.editedItem.deposited == "" ? 0 : this.editedItem.deposited
+
+                this.editedItem.cashOnHand = this.onHand
+
+
+                this.editedItem.cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0
+                this.editedItem.saleDate = this.$store.state.currentDate
 
                 if (this.editedIndex > -1) {
 
@@ -357,7 +357,7 @@
                     axios.put('/api/sales/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            this.$store.dispatch('fetchSalesReportbyDate', 'today')
+                            this.$store.dispatch('fetchSalesReportbyDate', this.$store.state.currentDate)
                             this.close();
                             
                         })
@@ -373,7 +373,7 @@
                     .then( response => {
 
                         //this.sales.push(this.editedItem)
-                      this.$store.dispatch('fetchSalesReportbyDate', 'today')
+                      this.$store.dispatch('fetchSalesReportbyDate', this.$store.state.currentDate)
                         this.close();
                         
                     })
@@ -393,8 +393,6 @@
                 
                 this.viewingToday = date.isToday() ? true : false
 
-
-                this.$store.commit('SET_CURRENTDATE', date)
                 this.$store.dispatch('fetchSalesReportbyDate', day)
                 this.$store.dispatch('fetchPlainReportbyDate', day)
           }, 

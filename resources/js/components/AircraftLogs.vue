@@ -18,7 +18,7 @@
                       <template v-slot:item.actions="{ item }">
                         <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
                          <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
-                        <v-btn :class="{ hidden : !viewingToday }" class="blue--text" v-else icon small @click="edit(item)">
+                        <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
                       </template>
                     </v-data-table>
@@ -193,10 +193,11 @@
 
                 if (this.editedIndex > -1) {
 
+                    this.editedItem.loadDate = this.currentDate
+
                     axios.put('/api/aircraft_logs/' + this.editedItem.logID, this.editedItem)
+
                         .then( response => {
-
-
                             
                             Object.assign(this.plain_logs[this.editedIndex], this.editedItem)
 

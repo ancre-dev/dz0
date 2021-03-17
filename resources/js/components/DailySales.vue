@@ -21,7 +21,7 @@
       <v-btn
               icon
               class="blue--text"
-              v-else-if="isToday && currentDateSales"
+              v-else-if="currentDateSales"
               right
               absolute
               @click="editSalesReport(currentDateSales)"

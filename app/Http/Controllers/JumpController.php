@@ -342,17 +342,11 @@ class JumpController extends Controller
     public function search(Request $request) {
 
         //date_default_timezone_set('America/Phoenix');
-        
-
 
      if($request->filter) {
 
-
-
         $filter = json_decode($request->filter);
         $type = $filter->type;
-
-
 
         switch ($type) {
 
@@ -379,9 +373,11 @@ WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != C
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) ASC)';
 
-
+//DB::enableQueryLog(); // Enable query log
+ 
             $jumps = DB::select( DB::raw($q));
             $jumps = collect($jumps)->unique('id');
+//dd(DB::getQueryLog());
             return $jumps->values()->all();
 
                 break;
@@ -434,11 +430,11 @@ LEFT JOIN jumps ON  jumps.customer_id = customers.id
 WHERE date(startTime) < CURDATE()
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) ASC) LIMIT 30';
-
+//DB::enableQueryLog(); // Enable query log
             $jumps = DB::select( DB::raw($q));
 
              $jumps = collect($jumps)->unique('id');
-
+ //dd(DB::getQueryLog());
             return $jumps->values()->all();
 
 

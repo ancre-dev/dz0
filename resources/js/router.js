@@ -25,6 +25,7 @@ import RangeDetail from './reports/RangeDetail'
 import InstructorsReport from './reports/InstructorsReport'
 import Resource from './pages/Resource'
 import DailyReport from './reports/DailyReport'
+import ReportbyDateRange from './reports/ReportbyDateRange'
 
 
 Vue.use(VueRouter)
@@ -55,10 +56,10 @@ export default new VueRouter({
         //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
        
         { path: '/instructorsreport', component: InstructorsReport, name : 'rangereport' },
-         { path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
+        { path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
 
-         { path: '/resources', component: Resource },
-         {path : '/dailyreport', component: DailyReport }
-
+        { path: '/resources', component: Resource },
+        {path : '/dailyreport', component: DailyReport },
+        {path : '/dailyreportrange', component: ReportbyDateRange}
     ]
 })

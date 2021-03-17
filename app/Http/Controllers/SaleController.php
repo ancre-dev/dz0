@@ -14,9 +14,15 @@ class SaleController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+        return  Sale::whereRaw("DATE(created_at) between '".$filter->range[0]."' and '".$filter->range[1]."'")
+        ->get(["*"]); 
+        
+        
     }
 
     /**

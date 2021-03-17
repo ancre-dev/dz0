@@ -59,7 +59,7 @@ import { mapState } from 'vuex'
         },
 
     mounted ()  {
-
+     // this.$store.commit('SET_CURRENTDATE', day)
 
     },
 
@@ -83,7 +83,10 @@ import { mapState } from 'vuex'
                const date = new Date(val + "T00:00:00")
               this.viewingToday = date.isToday() ? true : false
 
-              this.$store.commit('SET_CURRENTDATE', date)
+//console.log("day val ", val)
+
+
+             this.$store.commit('SET_CURRENTDATE', val)
 
               this.$emit('reloadData', val)
 

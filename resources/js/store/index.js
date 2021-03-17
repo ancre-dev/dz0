@@ -47,16 +47,27 @@ export default new Vuex.Store({
         dailysales : [],
 
         isToday : true,
-        currentDate : 'today',
+        currentDate : new Date().toISOString().substr(0, 10),
+        currentDateObj: null,
+
+        salesreport : []
 
     },
 
         mutations: {
 
-        SET_CURRENTDATE (state, currentDateObj) {
-            
+        SET_CURRENTDATE (state, currentDateStr) {
+
+
+            console.log("BUT WHY",currentDateStr)
+
+
+                state.currentDate = currentDateStr
+
+             const currentDateObj = new Date(currentDateStr + "T00:00:00")
              state.isToday = currentDateObj.isToday() ? true : false
-             state.currentDate = currentDateObj
+             
+             state.currentDateObj = currentDateObj
         },
 
 
@@ -160,10 +171,28 @@ export default new Vuex.Store({
 
         SET_DAILYREPORT (state, meta) {
             state.dailysales = meta
+        },
+
+        SET_SALESREPORT (state, meta) {
+            state.salesreport = meta
         }
+
     },
 
     actions: {
+
+        async fetchSalesReportbyRange ({ commit }, filter) {
+
+             let params = {
+                filter
+            };
+
+            const rsales = await axios.get(`/api/sales/`, {params} )
+            const salesbyrange = rsales.data 
+
+            commit('SET_SALESREPORT', salesbyrange)
+
+        },
 
         async fetchSalesReportbyDate ({ commit }, filter) {
 
@@ -177,6 +206,7 @@ export default new Vuex.Store({
             commit('SET_DAILYREPORT', dailysales)
 
         },
+
 
 
         async fetchPlainReportbyDate ({ commit }, filter) {

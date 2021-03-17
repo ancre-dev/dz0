@@ -126,7 +126,6 @@
 
  .range-picker { min-width: 58% }
 /*.inline-form .v-input {max-width: 27%}*/
-
  /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/
  .filters .v-input { max-width: 19% }
 }

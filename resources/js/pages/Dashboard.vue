@@ -80,10 +80,11 @@
            {
             header : "Reports", 
             items : [
-              { path: '/instructorsreport', title: 'Totals by Week' },
-              { path: '/rangedetail', title: 'Total Count by Day' },
-              { path: '/canceled', title: 'Canceled' },
+              { path: '/instructorsreport', title: 'Loads and Jumps by Date Range' },
+              // { path: '/rangedetail', title: 'Total Count by Day' },
+              // { path: '/canceled', title: 'Canceled' },
               { path: '/dailyreport', title: 'Daily Report' },
+              { path: '/dailyreportrange', title: 'Report by Date Range'},
             ]
           },
           { 

@@ -16,7 +16,15 @@
                   </v-btn>
 
               </template> -->
-              
+              <template slot="body.append">
+                      <tr class="pink--text">
+                          <th class="title">Totals</th>
+                          <th class="title">{{ sum(totals, 'jumps') }}</th>
+                          <th class="title">{{ sum(totals, 'wc1') }}</th>
+                          <th class="title">{{ sum(totals, 'wc2') }}</th>
+                          
+                      </tr>
+                  </template>
                   </v-data-table>
           <h2>Loads</h2>
                <v-data-table
@@ -24,6 +32,14 @@
                   :items="flightsTotals"
                   :items-per-page="10"
                   >
+
+                   <template slot="body.append">
+                      <tr class="pink--text">
+                          <th class="title">Totals</th>
+                          <th class="title">{{ sum(flightsTotals, 'total') }}</th>
+                          
+                      </tr>
+                  </template>
               
                   </v-data-table>
 
