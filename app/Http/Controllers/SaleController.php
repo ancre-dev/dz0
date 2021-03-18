@@ -19,24 +19,18 @@ class SaleController extends Controller
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-        $q = 'SELECT date(bills.created_at) as transactionDate,  SUM( IF(paymentMethod = "CC", `price`,0)) as ccSales, 
-            SUM( IF(paymentMethod = "prepaid", `price`,0)) as prepaidSales,
-            SUM( IF(paymentMethod = "Cash", `price`,0)) as cashSales, sales.*
-            FROM `bills` 
-            
-            LEFT JOIN sales ON sales.saleDate = date(bills.created_at)
-            
-WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'"
-             AND paymentStatus = "paid"
-             
-GROUP BY date(created_at)';
+        $q = 'SELECT date(bills.created_at) as T_Date, SUM( IF(paymentMethod = "prepaid", `price`,0)) as PP_Sales, SUM( IF(paymentMethod = "CC", `price`,0)) as calcCCSales, IFNULL(ccTerminal, 0 ) AS ccTerminal, 
 
-        return DB::select( DB::raw($q));
+        IFNULL(ccDiscrepancy, 0) as ccDiscrepancy, sales.ccNotes, SUM( IF(paymentMethod = "Cash", `price`,0)) as calcCashSales, SUM( IF(paymentMethod = "Cash", `price`,0)) + IFNULL(cashStart, 0) as cashTotal, IFNULL(cashOnHand,0) AS cashOnHand, IFNULL(cashDiscrepancy,0) AS cashDiscrepancy, IFNULL(deposited,0) AS deposited, 
 
+
+        sales.cashNotes, sales.report as Notes FROM `bills` LEFT JOIN sales ON sales.saleDate = date(bills.created_at) WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'" AND paymentStatus = "paid" GROUP BY date(created_at)';
+
+        $sales = DB::select( DB::raw($q));
+
+return $sales;
         // return  Sale::whereRaw("DATE(created_at) between '".$filter->range[0]."' and '".$filter->range[1]."'")
         // ->get(["*"]); 
-        
-        
     }
 
     /**

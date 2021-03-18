@@ -3,7 +3,7 @@
             <v-main class="pa-2" fluid>
 
             <RangePicker @reloadData="loadData"/>
-
+            <v-subheader>Instructors</v-subheader>
               <v-data-table
                   :headers="headers"
                   :items="totals"
@@ -26,7 +26,7 @@
                       </tr>
                   </template>
                   </v-data-table>
-          <h2>Loads</h2>
+          <v-subheader>Loads</v-subheader>
                <v-data-table
                   :headers="loadsHeaders"
                   :items="flightsTotals"

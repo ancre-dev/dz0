@@ -238,29 +238,13 @@
 
           },
 
-//           ccDiscrepancy () {
-
-//           const currentDateSales = this.dailySalesReport.currentDate
-//               var ccDiscrepancy = 0
-//               if(this.calculatedDailySales && this.editedItem.ccTerminal != 0) {
-
-//                 if (currentDateSales) {
-
-// console.log("this.currentDateSales", currentDateSales)                  
-//                                 this.editedItem.ccDiscrepancy = ccDiscrepancy = this.currentDateSales.ccSales - this.editedItem.ccTerminal
-//                               }
-//               }         
-
-//           return ccDiscrepancy
-
-//           },
 
 
           cashTotal() {
 
 
             const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
-            // cashStart = (this.dailySalesReport && this.dailySalesReport.length > 0) ? parseFloat(this.dailySalesReport.cashStart) : 0
+
               cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0
 
 
