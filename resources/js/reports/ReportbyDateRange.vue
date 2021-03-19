@@ -4,7 +4,7 @@
 
 <v-subheader>Sales</v-subheader>        
           <v-data-table
-              :headers="headers"
+              :headers="salesHeaders"
               :items="salesreport"
               :items-per-page="31"
               class="elevation-1">
@@ -17,9 +17,9 @@
             <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
-                          <th class="title">${{ sum(salesreport, 'PP_Sales') || 0 }}</th>
-                          <th class="title">${{ sum(salesreport, 'calcCCSales') || 0 }}</th>
-                    <th class="title">${{ sum(salesreport, 'ccTerminal') || 0 }}</th>
+                          <th class="title">${{ sum(salesreport, 'PP_Sales') }}</th>
+                          <th class="title">${{ sum(salesreport, 'calcCCSales')}}</th>
+                    <th class="title">${{ sum(salesreport, 'ccTerminal') }}</th>
                     <th class="title">${{ sum(salesreport, 'ccDiscrepancy') }}</th>
                           <th class="title"> -- </th>
                           <th class="title">${{ sum(salesreport, 'calcCashSales') }}</th>
@@ -32,6 +32,25 @@
                       </tr>
                   </template>
           </v-data-table>
+
+<sub-header>Aicrafts Log</sub-header>
+           <v-data-table
+                    :headers="headers"
+                    :items="plain_logs"
+                    :items-per-page="10"
+                    flat
+                    >
+                  <template v-slot:item.oil="{ item }">
+                    <span v-if="item.oil">{{item.oil}} qts</span></template>
+                  <template v-slot:item.fuel="{ item }">
+                    <span v-if="item.fuel">{{item.fuel}} gal</span></template>
+                      <template v-slot:item.actions="{ item }">
+                        <v-btn class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
+                         <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
+                        <v-btn class="blue--text" v-else icon small @click="edit(item)">
+                          <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
+                      </template>
+                    </v-data-table>
 
     </v-main>
 </template>
@@ -47,24 +66,15 @@
       
         data() {
 
-
             return {
 
               dialog : false
-              
              
             }
         },
 
-        // props : {
-
-
-        //   type :  { type : String, default : 'instructors' },
-       
-        // },
 
         mounted () {
-
 
             this.$store.dispatch('fetchSalesReportbyRange', {
                 range : this.getDefaultWeek()
@@ -75,29 +85,9 @@
         computed: {
             ...mapState(['salesreport']),
             
-
-
-            headers() {
-              let s = new Set();
-              var f;
-
-
-              this.salesreport.forEach(item => {
-                for (f in item) {
-                  s.add(f)
-                }
-              });
-
-              return Array.from(s).map(a => {
-                
-                return {
-
-                  text: a.toUpperCase(),
-                  value: a
-                }
-              });
-                
-            },            
+            salesHeaders () {
+              return this.headers(this.salesreport)
+            }
 
 
         },
@@ -128,14 +118,32 @@
           loadData(range) {
 
             this.$store.dispatch('fetchSalesReportbyRange', {
-               
                 range : range
-
             })
 
           },
 
-          
+          headers(items) {
+              let s = new Set();
+              var f;
+
+
+              items.forEach(item => {
+                for (f in item) {
+                  s.add(f)
+                }
+              });
+
+              return Array.from(s).map(a => {
+                
+                return {
+
+                  text: a.toUpperCase(),
+                  value: a
+                }
+              });
+                
+            },  
 
         
         }

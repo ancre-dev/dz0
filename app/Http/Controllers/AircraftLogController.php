@@ -16,7 +16,11 @@ class AircraftLogController extends Controller
      */
     public function index() {
 
-        return AircraftLogs::all();
+    $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+    return AircraftLogs::whereRaw("DATE(loadDate) between '".$filter->range[0]."' and '".$filter->range[1]."'")
+             ->get(); 
+        //return AircraftLogs::all();
     }
 
 
@@ -30,7 +34,7 @@ class AircraftLogController extends Controller
         $q ='SELECT p.id plainID, p.name, l.id as logID, hobbs, tachtime, oil, fuel, squawks
         FROM plains p 
         INNER JOIN flights f ON f.plain_id = p.id AND DATE(f.created_at) = "'.$filter_date.'"
-        LEFT JOIN aircraft_logs l ON l.plain_id = p.id AND DATE(l.created_at) = "'.$filter_date.'" 
+        LEFT JOIN aircraft_logs l ON l.plain_id = p.id AND DATE(l.loadDate) = "'.$filter_date.'" 
         GROUP BY f.plain_id';
 
             //DB::enableQueryLog(); // Enable query log
@@ -52,7 +56,7 @@ class AircraftLogController extends Controller
         
         $new =  AircraftLogs::create($request->all());
 
-         $resources = Resource::where('category','=','Aircrafts')->get();  
+        $resources = Resource::where('category','=','Aircrafts')->get();  
 
 
         $oilStock = $fuelStock = 0;
@@ -88,6 +92,7 @@ class AircraftLogController extends Controller
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
+     * Aircraf ID not LOG id
      */
     public function show($id)
     {

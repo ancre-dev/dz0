@@ -2106,16 +2106,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this2 = this;
 
+      this.editedItem.loadDate = this.currentDate;
+
       if (this.editedIndex > -1) {
-        this.editedItem.loadDate = this.currentDate;
         axios.put('/api/aircraft_logs/' + this.editedItem.logID, this.editedItem).then(function (response) {
-          Object.assign(_this2.plain_logs[_this2.editedIndex], _this2.editedItem); // this.resources.forEach(function (r) {
-          //     if (r.name == "oil") {
-          //       r.qty = response.data.oil
-          //     } else if ( r.name == "fuel" ) {
-          //       r.qty = response.data.fuel
-          //     }
-          // })
+          Object.assign(_this2.plain_logs[_this2.editedIndex], _this2.editedItem);
 
           _this2.close();
         })["catch"](function (err) {
@@ -9048,6 +9043,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
  //import RangeDetailsTable from '../components/RangeDetailsTable.vue'
 
@@ -9060,29 +9074,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       dialog: false
     };
   },
-  // props : {
-  //   type :  { type : String, default : 'instructors' },
-  // },
   mounted: function mounted() {
     this.$store.dispatch('fetchSalesReportbyRange', {
       range: this.getDefaultWeek()
     });
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), {}, {
-    headers: function headers() {
-      var s = new Set();
-      var f;
-      this.salesreport.forEach(function (item) {
-        for (f in item) {
-          s.add(f);
-        }
-      });
-      return Array.from(s).map(function (a) {
-        return {
-          text: a.toUpperCase(),
-          value: a
-        };
-      });
+    salesHeaders: function salesHeaders() {
+      return this.headers(this.salesreport);
     }
   }),
   // watch: {
@@ -9100,6 +9099,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     loadData: function loadData(range) {
       this.$store.dispatch('fetchSalesReportbyRange', {
         range: range
+      });
+    },
+    headers: function headers(items) {
+      var s = new Set();
+      var f;
+      items.forEach(function (item) {
+        for (f in item) {
+          s.add(f);
+        }
+      });
+      return Array.from(s).map(function (a) {
+        return {
+          text: a.toUpperCase(),
+          value: a
+        };
       });
     }
   }
@@ -30061,7 +30075,7 @@ var render = function() {
                   _c("v-icon", { attrs: { left: "" } }, [
                     _vm._v("mdi-account-details")
                   ]),
-                  _vm._v(" View By Person\n    ")
+                  _vm._v(" Detail by Day\n    ")
                 ],
                 1
               )
@@ -37864,7 +37878,7 @@ var render = function() {
         {
           staticClass: "elevation-1",
           attrs: {
-            headers: _vm.headers,
+            headers: _vm.salesHeaders,
             items: _vm.salesreport,
             "items-per-page": 31
           },
@@ -37899,19 +37913,15 @@ var render = function() {
               _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "PP_Sales") || 0))
+                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "PP_Sales")))
               ]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v(
-                  "$" + _vm._s(_vm.sum(_vm.salesreport, "calcCCSales") || 0)
-                )
+                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "calcCCSales")))
               ]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v(
-                  "$" + _vm._s(_vm.sum(_vm.salesreport, "ccTerminal") || 0)
-                )
+                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "ccTerminal")))
               ]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
@@ -37949,7 +37959,87 @@ var render = function() {
           ])
         ],
         2
-      )
+      ),
+      _vm._v(" "),
+      _c("sub-header", [_vm._v("Aicrafts Log")]),
+      _vm._v(" "),
+      _c("v-data-table", {
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.plain_logs,
+          "items-per-page": 10,
+          flat: ""
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.oil",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                item.oil
+                  ? _c("span", [_vm._v(_vm._s(item.oil) + " qts")])
+                  : _vm._e()
+              ]
+            }
+          },
+          {
+            key: "item.fuel",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                item.fuel
+                  ? _c("span", [_vm._v(_vm._s(item.fuel) + " gal")])
+                  : _vm._e()
+              ]
+            }
+          },
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                !item.logID
+                  ? _c(
+                      "v-btn",
+                      {
+                        staticClass: "blue--text",
+                        attrs: { icon: "", small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.logInfo(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { left: "" } }, [
+                          _vm._v("mdi-clipboard-edit-outline")
+                        ])
+                      ],
+                      1
+                    )
+                  : _c(
+                      "v-btn",
+                      {
+                        staticClass: "blue--text",
+                        attrs: { icon: "", small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.edit(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-clipboard-edit")
+                        ])
+                      ],
+                      1
+                    )
+              ]
+            }
+          }
+        ])
+      })
     ],
     1
   )

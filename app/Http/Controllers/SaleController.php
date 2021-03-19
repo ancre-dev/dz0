@@ -97,9 +97,9 @@ return $sales;
 
         //DB::enableQueryLog(); // Enable query log
 
-         $salesReportsFlag = "IF(DATE(created_at) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
+         $salesReportsFlag = "IF(DATE(saleDate) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
 
-         $saleReports = Sale::whereRaw("DATE(created_at) between SUBDATE('".$filter_date."',1) and '".$filter_date."'")
+         $saleReports = Sale::whereRaw("DATE(saleDate) between SUBDATE('".$filter_date."',1) and '".$filter_date."'")
         ->get(["*", DB::raw($salesReportsFlag)]); 
 
         $meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');

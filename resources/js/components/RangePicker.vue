@@ -16,7 +16,7 @@
     <v-icon left>mdi-calendar-range</v-icon> View All
     </v-btn>
     <v-btn v-else color="green" class="mx-2" to="/rangedetail" link>
-    <v-icon left>mdi-account-details</v-icon> View By Person
+    <v-icon left>mdi-account-details</v-icon> Detail by Day
     </v-btn>
    </v-toolbar>
    
@@ -61,8 +61,6 @@ import { mapState } from 'vuex'
       },
 
 
-
-
       dateRangeText () {
         return this.range.join(' ~ ')
 
@@ -81,8 +79,6 @@ import { mapState } from 'vuex'
             
                 this.$emit('reloadData', val)
               //this.reloadData(val)
-
-
               this.dialog = false
 
             }

@@ -119,9 +119,6 @@
                 squawks : '',
                 plain_id : null
               },
-
-
-              
                
 
             }
@@ -191,23 +188,14 @@
 
               save () {
 
+                this.editedItem.loadDate = this.currentDate
+
                 if (this.editedIndex > -1) {
-
-                    this.editedItem.loadDate = this.currentDate
-
                     axios.put('/api/aircraft_logs/' + this.editedItem.logID, this.editedItem)
 
                         .then( response => {
                             
                             Object.assign(this.plain_logs[this.editedIndex], this.editedItem)
-
-                            // this.resources.forEach(function (r) {
-                            //     if (r.name == "oil") {
-                            //       r.qty = response.data.oil
-                            //     } else if ( r.name == "fuel" ) {
-                            //       r.qty = response.data.fuel
-                            //     }
-                            // })
 
                             this.close();
                             
