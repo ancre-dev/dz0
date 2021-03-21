@@ -57,7 +57,7 @@ Vue.mixin({
     sum (items, prop){
 
                 return items.reduce( function(a, b){
-                      return a + parseInt(b[prop]);
+                      return a + parseFloat(b[prop]);
                   }, 0);
 
               },

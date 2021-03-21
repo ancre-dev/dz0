@@ -50,15 +50,21 @@ export default new Vuex.Store({
         currentDate : new Date().toISOString().substr(0, 10),
         currentDateObj: null,
 
-        salesreport : []
+        salesreport : [],
+        logsbyplainrange : [],
 
     },
 
         mutations: {
 
+            SET_LOGSBYPLAIN (state, logs) {
+            state.logsbyplainrange = logs
+
+            },
+
         SET_CURRENTDATE (state, currentDateStr) {
 
-                state.currentDate = currentDateStr
+            state.currentDate = currentDateStr
 
              const currentDateObj = new Date(currentDateStr + "T00:00:00")
              state.isToday = currentDateObj.isToday() ? true : false
@@ -299,6 +305,13 @@ export default new Vuex.Store({
             commit('SET_PLAIN', plains)
         },
 
+        async fetchPlains ({ commit }) {
+
+            const rPlain = await axios.get(`/api/plains`)
+            const plains = rPlain.data
+            commit('SET_PLAIN', plains)
+        },
+
         async fetchPilots ({ commit }) {
 
             const rPilot = await axios.get(`/api/pilots`)
@@ -375,10 +388,8 @@ export default new Vuex.Store({
 
             let params = {
                 filter
-            };
+            }
 
-
-            
             const rTotals = await axios.get(`/api/flights/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTAL_LOADS', totals)
@@ -413,6 +424,19 @@ export default new Vuex.Store({
             const detail = rDetail.data
 
             commit('SET_PILOTS_DETAIL', detail)
+        },
+
+
+        async fetchLogsbyPlain({ commit }, filter) {
+
+            let params = {
+                filter 
+            };
+
+            const rDetail = await axios.get(`/api/aircraft_logs`, {params})
+            const logsbyplainrange = rDetail.data
+
+            commit('SET_LOGSBYPLAIN', logsbyplainrange)
         },
 
 

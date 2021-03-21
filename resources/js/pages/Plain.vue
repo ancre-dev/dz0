@@ -75,7 +75,7 @@
         },
 
         mounted () {
-            this.$store.dispatch('fetchManifestData')
+            this.$store.dispatch('fetchPlains')
         },
 
 

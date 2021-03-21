@@ -14,7 +14,7 @@ class AircraftLogController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index() {
+    public function index(Request $request) {
 
     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
@@ -25,8 +25,6 @@ class AircraftLogController extends Controller
 
 
     public function byDate($date) { 
-
-
 
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d'); 
 

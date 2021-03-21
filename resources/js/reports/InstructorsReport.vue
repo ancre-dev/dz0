@@ -127,7 +127,6 @@
 
         },
 
-
         
 
         methods: {
@@ -141,15 +140,10 @@
             })
 
             this.$store.dispatch('fetchLoadsbyRange', {
-               
                 range : range
-
             })
 
           }, 
-
-
-
 
         
         }

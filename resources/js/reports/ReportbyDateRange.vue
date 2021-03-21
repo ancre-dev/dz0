@@ -10,9 +10,7 @@
               class="elevation-1">
 
               <template v-slot:item.T_Date="{ item }">
-
                 {{new Date(item.T_Date).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
-
             </template>
             <template slot="body.append">
                       <tr class="pink--text">
@@ -33,13 +31,24 @@
                   </template>
           </v-data-table>
 
-<sub-header>Aicrafts Log</sub-header>
+  <v-subheader>Aicrafts Log</v-subheader>
+  <v-select max-widh="30%" v-model="currentPlain"
+                                      :items="plains"
+                                      
+                                      item-text="name"
+                                      item-value="id"
+                                      label="Select Aircraft"
+                                      >
+                                      </v-select>
            <v-data-table
-                    :headers="headers"
-                    :items="plain_logs"
+                    :headers="logHeaders"
+                    :items="logsByPlain"
                     :items-per-page="10"
                     flat
                     >
+                <template v-slot:item.loadDate="{ item }">
+                {{new Date(item.loadDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+            </template>
                   <template v-slot:item.oil="{ item }">
                     <span v-if="item.oil">{{item.oil}} qts</span></template>
                   <template v-slot:item.fuel="{ item }">
@@ -50,6 +59,17 @@
                         <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
                       </template>
+                      
+                      <template slot="body.append">
+                      <tr class="pink--text">
+                          <th class="title">Totals</th>
+                          <th class="title">{{ sum(logsByPlain, 'hobbs') }}</th>
+                          <th class="title">{{ sum(logsByPlain, 'tachtime') }}</th>
+                          <th class="title">{{ sum(logsByPlain, 'oil') }} qts</th>
+                          <th class="title">{{ sum(logsByPlain, 'fuel') }} gal</th>
+                          
+                      </tr>
+                  </template>
                     </v-data-table>
 
     </v-main>
@@ -67,8 +87,17 @@
         data() {
 
             return {
+              logHeaders : [
+                  {text : "Date", align: 'left', value: "loadDate", sortable : false},
+                  {text : "Hobbs", align: 'left', value: "hobbs", sortable : false},
+                  {text : "Tachtime", align: 'left', value: "tachtime", sortable : false},
+                  {text : "Oil", align: 'left', value: "oil", sortable : false},
+                  {text : "Fuel", align: 'left', value: "fuel", sortable : false},
+                  {text : "Squawks", align: 'left', value: "squawks", sortable : false},
+              ],
 
-              dialog : false
+              dialog : false,
+              currentPlain : null
              
             }
         },
@@ -79,38 +108,31 @@
             this.$store.dispatch('fetchSalesReportbyRange', {
                 range : this.getDefaultWeek()
             })
+            this.$store.dispatch('fetchPlains')
+            this.$store.dispatch('fetchLogsbyPlain', {
+                range : this.getDefaultWeek()
+            })
         },
 
 
         computed: {
             ...mapState(['salesreport']),
+            ...mapState(['logsbyplainrange']),
+            ...mapState(['plains']),
+            
             
             salesHeaders () {
               return this.headers(this.salesreport)
-            }
+            },
+
+            logsByPlain() {
+
+            return this.logsbyplainrange.filter(detail => detail.plain_id == this.currentPlain)
+          }
 
 
         },
 
-        // watch: {
-
-        //   range (val) {
-
-            
-        //     if (val.length == 2) { //if the two dates have been selected
-
-        //       this.$store.dispatch('fetchJumpsbyRange', {
-        //        type : this.type,
-        //         range : val
-
-        //     })
-
-        //       this.dialog = false
-
-        //     }
-        //   }
-            
-        // },
         
         methods: {
 
@@ -121,7 +143,13 @@
                 range : range
             })
 
+
+            this.$store.dispatch('fetchLogsbyPlain', {
+                range : range
+            })
+
           },
+
 
           headers(items) {
               let s = new Set();
