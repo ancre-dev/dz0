@@ -19,7 +19,7 @@ class SaleController extends Controller
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-        $q = 'SELECT date(bills.created_at) as T_Date, SUM( IF(paymentMethod = "prepaid", `price`,0)) as PP_Sales, SUM( IF(paymentMethod = "CC", `price`,0)) as calcCCSales, IFNULL(ccTerminal, 0 ) AS ccTerminal, 
+        $q = 'SELECT date(bills.created_at) as T_Date, SUM(`price`) as totalSales,  SUM( IF(paymentMethod = "prepaid", `price`,0)) as PP_Sales, SUM( IF(paymentMethod = "CC", `price`,0)) as calcCCSales, IFNULL(ccTerminal, 0 ) AS ccTerminal, 
 
         IFNULL(ccDiscrepancy, 0) as ccDiscrepancy, sales.ccNotes, SUM( IF(paymentMethod = "Cash", `price`,0)) as calcCashSales, SUM( IF(paymentMethod = "Cash", `price`,0)) + IFNULL(cashStart, 0) as cashTotal, IFNULL(cashOnHand,0) AS cashOnHand, IFNULL(cashDiscrepancy,0) AS cashDiscrepancy, IFNULL(deposited,0) AS deposited, 
 

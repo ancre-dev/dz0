@@ -4,7 +4,7 @@
 <v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
     <v-toolbar-title class="blue--text">
 
-      Sales
+      Total Sales: ${{totalSales}}
           </v-toolbar-title>
           <v-btn
               icon
@@ -276,6 +276,17 @@ hr.spacer { margin-bottom: 4em }
                         ]
 
                 }
+          },
+
+          totalSales () {
+            if(this.calculatedDailySales) {
+
+                const c = this.calculatedDailySales
+
+                return parseFloat(c.cashSales) + parseFloat(c.ccSales) + parseFloat(c.prepaidSales)
+
+            }
+            
           }
 
         },

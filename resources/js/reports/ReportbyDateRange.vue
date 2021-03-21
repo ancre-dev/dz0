@@ -7,7 +7,7 @@
               :headers="salesHeaders"
               :items="salesreport"
               :items-per-page="31"
-              class="elevation-1">
+              class="elevation-1 align-right">
 
               <template v-slot:item.T_Date="{ item }">
                 {{new Date(item.T_Date).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
@@ -15,6 +15,7 @@
             <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
+                          <th class="title">${{ sum(salesreport, 'totalSales') }}</th>
                           <th class="title">${{ sum(salesreport, 'PP_Sales') }}</th>
                           <th class="title">${{ sum(salesreport, 'calcCCSales')}}</th>
                     <th class="title">${{ sum(salesreport, 'ccTerminal') }}</th>
@@ -59,7 +60,7 @@
                         <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
                       </template>
-                      
+
                       <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
@@ -74,6 +75,13 @@
 
     </v-main>
 </template>
+
+<style>
+  .v-application .align-right .text-start,
+  .v-application .align-right th.title
+   {
+      text-align: right !important  }
+</style>
 
 <script>
     import { mapState } from 'vuex'
