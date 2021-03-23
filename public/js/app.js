@@ -4259,9 +4259,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -4281,8 +4278,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'SN'
-      }, // { text: 'Qty', align: 'start', sortable: true, value: 'qty', }, 
-      {
+      }, {
         text: 'Jumps',
         align: 'start',
         sortable: true,
@@ -4309,8 +4305,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       lazy: true,
       isEditing: null,
       editedItem: {
-        name: '',
-        qty: '',
+        name: "",
+        qty: 1,
         type: '',
         SN: "",
         madeDate: null,
@@ -4366,8 +4362,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       } else {
+        this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
         axios.post('/api/components', this.editedItem).then(function (response) {
-          _this2.components.push(_this2.editedItem);
+          if (_this2.editedItem.qty == 1) {
+            _this2.components.push(_this2.editedItem);
+          } else {
+            _this2.$store.dispatch('fetchComponents');
+          }
 
           _this2.close();
         })["catch"](function (err) {
@@ -9329,6 +9330,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
  //import RangeDetailsTable from '../components/RangeDetailsTable.vue'
 
@@ -9682,7 +9685,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-application .align-right .text-start,\n.v-application .align-right th.title\n {\n    text-align: right !important\n}\n", ""]);
+exports.push([module.i, "\n.v-application .align-right .text-start,\n.v-application .align-right th.title\n {\n    text-align: right !important\n}\n.range-report a.v-btn { display: none;\n} /*hide Detail by day button*/\n", ""]);
 
 // exports
 
@@ -32127,6 +32130,9 @@ var render = function() {
                                           }),
                                           _vm._v(" "),
                                           _c("v-text-field", {
+                                            class: {
+                                              hidden: _vm.editedIndex > -1
+                                            },
                                             attrs: {
                                               label: "Qty",
                                               type: "number"
@@ -32137,7 +32143,7 @@ var render = function() {
                                                 _vm.$set(
                                                   _vm.editedItem,
                                                   "qty",
-                                                  $$v
+                                                  _vm._n($$v)
                                                 )
                                               },
                                               expression: "editedItem.qty"
@@ -32365,6 +32371,20 @@ var render = function() {
                     ])
                   ],
                   1
+                )
+              ]
+            }
+          },
+          {
+            key: "item.intervalType",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm._v(
+                  "\n            " +
+                    _vm._s(item.interval) +
+                    " " +
+                    _vm._s(item.intervalType)
                 )
               ]
             }
@@ -38649,7 +38669,7 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "v-main",
-    { staticClass: "pa-2", attrs: { fluid: "" } },
+    { staticClass: "pa-2 range-report", attrs: { fluid: "" } },
     [
       _c("RangePicker", { on: { reloadData: _vm.loadData } }),
       _vm._v(" "),

@@ -25,7 +25,17 @@ class ComponentController extends Controller
      */
     public function store(Request $request)
     {
-        return Component::create($request->all());
+        
+        for($i = 1; $i <= $request->qty; $i++){
+
+            $tmp = $request->all();
+            $tmp["name"] = $tmp["name"] ?  $tmp["name"] + " " + $i : $i;
+
+            Component::create($tmp);
+
+        }
+
+        return $request->all();
     }
 
     /**

@@ -1,5 +1,5 @@
 <template>
-    <v-main class="pa-2" fluid>
+    <v-main class="pa-2 range-report" fluid>
 <RangePicker @reloadData="loadData"/>
 
 <v-subheader>Sales</v-subheader>        
@@ -81,6 +81,8 @@
   .v-application .align-right th.title
    {
       text-align: right !important  }
+
+  .range-report a.v-btn { display: none; } /*hide Detail by day button*/
 </style>
 
 <script>

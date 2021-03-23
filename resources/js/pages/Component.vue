@@ -27,7 +27,7 @@
                                         <fieldset class="inline-form input-3">
                                                 <v-text-field label="Name/Alias" v-model="editedItem.name" required></v-text-field>
 
-                                                <v-text-field label="Qty" v-model="editedItem.qty" type="number"
+                                                <v-text-field :class="{ hidden : editedIndex > -1 }" label="Qty" v-model.number="editedItem.qty" type="number"
                                             ></v-text-field>
 
                                             <v-text-field label="jumps Number Check" v-model="editedItem.jumpNumCheck" required type="number"
@@ -86,14 +86,11 @@
 
                 <v-btn icon small @click="edit(item)">
                   <v-icon center>mdi-pencil</v-icon> 
-                </v-btn><!-- 
-
-                <v-btn icon small color="red" @click="deleteAgent(item.id)">
-                  <v-icon center>mdi-delete-forever</v-icon> 
                 </v-btn>
-
- -->
                 </template>
+
+                <template v-slot:item.intervalType="{ item }">
+                {{item.interval}} {{item.intervalType}}</template>
             </v-data-table>
     </v-main>
 </template>
@@ -108,7 +105,6 @@
                     { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
                     { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
                     { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
-                    // { text: 'Qty', align: 'start', sortable: true, value: 'qty', }, 
                     { text: 'Jumps', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
                     { text: 'Time Check', align: 'start', sortable: true, value: 'intervalType', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
@@ -122,8 +118,8 @@
                 isEditing: null,
 
                 editedItem: {
-                    name: '',
-                    qty: '',
+                    name: "",
+                    qty: 1,
                     
                     type : '',
 
@@ -191,7 +187,8 @@
                     axios.put('/api/components/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.components[this.editedIndex], this.editedItem)
+                                Object.assign(this.components[this.editedIndex], this.editedItem)
+                            
                             this.close();
                             
                         })
@@ -202,11 +199,22 @@
                   
                 } else {
 
+                    this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
+
 
                     axios.post('/api/components', this.editedItem)
                     .then( response => {
 
-                        this.components.push(this.editedItem)
+                        
+
+                        if (this.editedItem.qty == 1)
+                            {
+
+                            this.components.push(this.editedItem)
+
+                            } else { 
+                                this.$store.dispatch('fetchComponents') 
+                            }
 
                         this.close();
                         
