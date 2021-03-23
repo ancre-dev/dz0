@@ -8,14 +8,11 @@
     <v-toolbar
           flat
         >
-          
           <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
     
           <v-spacer></v-spacer>
-    <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>    
-
+    <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>
           <!-- <Search @edit-checkedIn="checkIn"/> -->
-
         </v-toolbar>
   </v-col>
 </v-row>

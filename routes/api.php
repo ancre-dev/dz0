@@ -88,4 +88,6 @@ Route::apiResource('/sales', 'SaleController');
 Route::apiResource('/resources', 'ResourceController');
 Route::apiResource('/aircraft_logs', 'AircraftLogController');
 
+Route::apiResource('/components', 'ComponentController');
+
 

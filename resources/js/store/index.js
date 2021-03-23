@@ -52,6 +52,7 @@ export default new Vuex.Store({
 
         salesreport : [],
         logsbyplainrange : [],
+        components : []
 
     },
 
@@ -177,6 +178,11 @@ export default new Vuex.Store({
 
         SET_SALESREPORT (state, meta) {
             state.salesreport = meta
+        },
+
+
+        SET_COMPONENTS (state, components) {
+            state.components = components
         }
 
     },
@@ -479,6 +485,13 @@ export default new Vuex.Store({
 
         },
 
+        async fetchComponents ({ commit }) {
+
+            const rComponents = await axios.get(`/api/components`)
+            const components = rComponents.data
+            commit('SET_COMPONENTS', components)
+
+        },
 
     },
 

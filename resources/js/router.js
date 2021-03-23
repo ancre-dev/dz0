@@ -26,6 +26,7 @@ import InstructorsReport from './reports/InstructorsReport'
 import Resource from './pages/Resource'
 import DailyReport from './reports/DailyReport'
 import ReportbyDateRange from './reports/ReportbyDateRange'
+import rigComponent from './pages/Component'
 
 
 Vue.use(VueRouter)
@@ -60,6 +61,7 @@ export default new VueRouter({
 
         { path: '/resources', component: Resource },
         {path : '/dailyreport', component: DailyReport },
-        {path : '/dailyreportrange', component: ReportbyDateRange}
+        {path : '/dailyreportrange', component: ReportbyDateRange},
+        {path : '/components', component: rigComponent }
     ]
 })

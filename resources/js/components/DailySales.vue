@@ -283,7 +283,7 @@ hr.spacer { margin-bottom: 4em }
 
                 const c = this.calculatedDailySales
 
-                return parseFloat(c.cashSales) + parseFloat(c.ccSales) + parseFloat(c.prepaidSales)
+                return parseFloat(c.cashSales) + parseFloat(c.ccSales) + parseFloat(c.prepaidSales) || 0
 
             }
             

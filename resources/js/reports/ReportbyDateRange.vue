@@ -105,7 +105,7 @@
               ],
 
               dialog : false,
-              currentPlain : null
+              currentPlain : 1
              
             }
         },

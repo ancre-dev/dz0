@@ -1,6 +1,5 @@
 <template>
     <v-main class="pa-2" fluid>
-
         <v-row>
             <v-btn @click="dialog = true" color="primary" dark>Add Resource</v-btn>
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
