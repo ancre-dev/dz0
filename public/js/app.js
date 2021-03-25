@@ -8219,7 +8219,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Landed"
       }],
       transportOpts: [null, 'Bus', 'Airplane', 'Self Drive'],
-      paymentMethodOpts: ['CC', 'Cash', 'prepaid', 'refunded'],
+      paymentMethodOpts: [null, 'CC', 'Cash', 'prepaid', 'refunded'],
       filters: {
         selectedCodes: [],
         status: [],
@@ -8231,7 +8231,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchAgents');
-    this.changeRange(this.getDefaultWeek());
+    this.changeRange(this.getDefaultWeek()); //this.changeRange(["2021-03-25", "2021-03-31"])
   },
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['results'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), {}, {
     //  {
@@ -8280,9 +8280,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }).filter(function (r) {
         return transportOpts.includes(r.transport);
       }).filter(function (r) {
-        return paymentMethodOpts.includes(r.paymentMethod);
-      }).filter(function (r) {
         return agentOpts.includes(r.creationAgent);
+      }).filter(function (r) {
+        return paymentMethodOpts.includes(r.paymentMethod);
       });
     },
     selectStatusOpts: function selectStatusOpts() {

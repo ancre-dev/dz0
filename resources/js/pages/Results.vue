@@ -179,7 +179,7 @@
           { id : 4, text: "Landed"},
       ],
       transportOpts : [null,'Bus','Airplane','Self Drive'],
-      paymentMethodOpts : ['CC','Cash','prepaid','refunded'],
+      paymentMethodOpts : [null,'CC','Cash','prepaid','refunded'],
 
 
 
@@ -198,6 +198,8 @@
             this.$store.dispatch('fetchAgents' )
 
             this.changeRange(this.getDefaultWeek())
+            
+            //this.changeRange(["2021-03-25", "2021-03-31"])
 
             
         },
@@ -268,7 +270,7 @@
 
               return this.results.filter((r) => {
                 return codes.includes(r.code)
-              }).filter((r) => {
+                }).filter((r) => {
                 return statusOpts.includes(r.status)
               }).filter((r) => {
                 
@@ -276,11 +278,11 @@
 
               }).filter((r) => {
                 
+                return agentOpts.includes(r.creationAgent)
+               }).filter((r) => {
+                
                 return  paymentMethodOpts.includes(r.paymentMethod)
 
-              }).filter((r) => {
-                
-                return agentOpts.includes(r.creationAgent)
               })
 
 
