@@ -66,6 +66,8 @@
               { path: '/agents', title: 'Agents' },
               { path: '/addons', title: 'Addons' },
               { path: '/merch', title: 'Merch Stock' },
+              { path: '/rigs', title: 'Rigs' },
+              { path: '/components', title: 'Rig Components' },
             ]
            },
            {
@@ -75,7 +77,6 @@
               { path: '/pilots', title: 'Pilots' },
               { path: '/aircrafts', title: 'Aircrafts' },
               { path: '/resources', title: 'Resources' },
-              { path: '/components', title: 'Rig Components' },
               ]
            },
            {

@@ -16,10 +16,17 @@
                                     <v-form ref="form" v-model="valid" class="row">
                                         <v-col cols="12" md="12">
                                         
-                                            <v-select v-model="editedItem.type"
+                                           <!--  <v-select v-model="editedItem.type"
                                             :items="['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']"
                                             item-text="type"
                                               :value="editedItem.type"
+                                            label="Type"
+                                            >
+                                            </v-select> -->
+                                            <v-select v-model="editedItem.component_type_id"
+                                            :items="componentTypes"
+                                              item-text="name"
+                                            item-value="id"
                                             label="Type"
                                             >
                                             </v-select>
@@ -89,6 +96,9 @@
                 </v-btn>
                 </template>
 
+                <template v-slot:item.type="{ item }">
+                {{item.component_type.name}}</template>
+
                 <template v-slot:item.intervalType="{ item }">
                 {{item.interval}} {{item.intervalType}}</template>
             </v-data-table>
@@ -105,13 +115,13 @@
                     { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
                     { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
                     { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
-                    { text: 'Jumps', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
+                    { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
                     { text: 'Time Check', align: 'start', sortable: true, value: 'intervalType', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
 
-                dialog: false,
+                dialog: true,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -121,7 +131,7 @@
                     name: "",
                     qty: 1,
                     
-                    type : '',
+                    component_type_id : null,
 
                     SN : "", 
                     madeDate : null, 
@@ -138,11 +148,15 @@
 
         mounted () {
             this.$store.dispatch('fetchComponents')
+             this.$store.dispatch('fetchComponentTypes')
+        
+           
         },
 
 
         computed: {
             ...mapState(['components']),
+            ...mapState(['componentTypes']),
 
             formTitle () {
                 return this.editedIndex === -1 ? 'New Rig Component' : 'Edit Component'
@@ -180,8 +194,8 @@
               save () {
 
                 this.editedItem.client_id = this.$store.state.uuid
-
-                if (this.editedIndex > -1) {
+                this.editedItem.description = this.editedItem.description ? this.editedItem.description : " -- "
+                if (this.editedIndex > -1) { 
 
 
                     axios.put('/api/components/' + this.editedItem.id, this.editedItem)

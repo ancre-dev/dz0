@@ -14,7 +14,8 @@ class ComponentController extends Controller
      */
     public function index()
     {
-        return Component::all();
+         return Component::all()->load('component_type');
+
     }
 
     /**
@@ -29,7 +30,7 @@ class ComponentController extends Controller
         for($i = 1; $i <= $request->qty; $i++){
 
             $tmp = $request->all();
-            $tmp["name"] = $tmp["name"] ?  $tmp["name"] + " " + $i : $i;
+            $tmp["name"] = $tmp["name"] ?  $tmp["name"] . " " . $i : $i;
 
             Component::create($tmp);
 

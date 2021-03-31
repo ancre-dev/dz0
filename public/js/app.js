@@ -2179,6 +2179,245 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ComponentForm.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/ComponentForm.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      headers: [{
+        text: 'Type',
+        align: 'start',
+        sortable: true,
+        value: 'type'
+      }, {
+        text: 'Name/Alias',
+        align: 'start',
+        sortable: true,
+        value: 'name'
+      }, {
+        text: 'SN',
+        align: 'start',
+        sortable: true,
+        value: 'SN'
+      }, {
+        text: 'Jumps Check',
+        align: 'start',
+        sortable: true,
+        value: 'jumpNumCheck'
+      }, {
+        text: 'Date Check',
+        align: 'start',
+        sortable: true,
+        value: 'intervalType'
+      }, {
+        text: 'Description',
+        align: 'start',
+        sortable: true,
+        value: 'description'
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'actions'
+      }],
+      dialog: false,
+      editedIndex: -1,
+      valid: true,
+      lazy: true,
+      isEditing: null,
+      editedItem: {
+        name: "",
+        qty: 1,
+        component_type_id: null,
+        SN: "",
+        madeDate: null,
+        jumpNumCheck: 0,
+        interval: "",
+        intervalType: "",
+        description: "",
+        client_id: this.$store.state.uuid
+      },
+      req: [function (v) {
+        return !!(v && v.length) || 'Item is required';
+      }]
+    };
+  },
+  mounted: function mounted() {
+    this.$store.dispatch('fetchComponents'); //this.$store.dispatch('fetchComponentTypes')
+  },
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
+    formTitle: function formTitle() {
+      return this.editedIndex === -1 ? 'New Rig Component' : 'Edit Component';
+    }
+  }),
+  watch: {
+    dialog: function dialog(val) {//  val || this.close()
+    }
+  },
+  methods: {
+    edit: function edit(item) {
+      this.editedIndex = this.components.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    close: function close() {
+      var _this = this;
+
+      this.dialog = false;
+      this.$nextTick(function () {
+        _this.editedItem = Object.assign({}, _this.defaultItem);
+        _this.editedIndex = -1;
+      });
+    },
+    save: function save() {
+      var _this2 = this;
+
+      this.editedItem.client_id = this.$store.state.uuid;
+      this.editedItem.description = this.editedItem.description ? this.editedItem.description : " -- ";
+
+      if (this.editedIndex > -1) {
+        axios.put('/api/components/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.components[_this2.editedIndex], _this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
+        axios.post('/api/components', this.editedItem).then(function (response) {
+          if (_this2.editedItem.qty == 1) {
+            _this2.components.push(_this2.editedItem);
+          } else {
+            _this2.$store.dispatch('fetchComponents');
+          }
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DailySales.vue?vue&type=script&lang=js&":
 /*!*********************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DailySales.vue?vue&type=script&lang=js& ***!
@@ -4259,6 +4498,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -4279,7 +4528,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'SN'
       }, {
-        text: 'Jumps',
+        text: 'Jumps Check',
         align: 'start',
         sortable: true,
         value: 'jumpNumCheck'
@@ -4299,7 +4548,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
-      dialog: false,
+      dialog: true,
       editedIndex: -1,
       valid: true,
       lazy: true,
@@ -4307,7 +4556,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       editedItem: {
         name: "",
         qty: 1,
-        type: '',
+        component_type_id: null,
         SN: "",
         madeDate: null,
         jumpNumCheck: 0,
@@ -4323,8 +4572,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchComponents');
+    this.$store.dispatch('fetchComponentTypes');
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Rig Component' : 'Edit Component';
     }
@@ -4352,6 +4602,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       this.editedItem.client_id = this.$store.state.uuid;
+      this.editedItem.description = this.editedItem.description ? this.editedItem.description : " -- ";
 
       if (this.editedIndex > -1) {
         axios.put('/api/components/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -4521,6 +4772,12 @@ __webpack_require__.r(__webpack_exports__);
         }, {
           path: '/merch',
           title: 'Merch Stock'
+        }, {
+          path: '/rigs',
+          title: 'Rigs'
+        }, {
+          path: '/components',
+          title: 'Rig Components'
         }]
       }, {
         header: "Manifest",
@@ -4536,9 +4793,6 @@ __webpack_require__.r(__webpack_exports__);
         }, {
           path: '/resources',
           title: 'Resources'
-        }, {
-          path: '/components',
-          title: 'Rig Components'
         }]
       }, {
         header: "Reports",
@@ -4588,7 +4842,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
 //
 //
 //
@@ -8309,6 +8562,229 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       })["catch"](function (err) {
         console.log(err);
       });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Rig.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/Rig.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_ComponentForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/ComponentForm.vue */ "./resources/js/components/ComponentForm.vue");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    ComponentForm: _components_ComponentForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    var _editedItem, _defaultItem;
+
+    return {
+      headers: [// { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
+      {
+        text: 'Name/Alias',
+        align: 'start',
+        sortable: true,
+        value: 'name'
+      }, {
+        text: 'Upcoming Inspection',
+        align: 'start',
+        sortable: true,
+        value: 'upcoming_inspection'
+      }, // { text: 'Description', align: 'start', sortable: true, value: 'description', },
+      {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'actions'
+      }],
+      dialog: false,
+      editedIndex: -1,
+      valid: true,
+      lazy: true,
+      isEditing: null,
+      editedItem: (_editedItem = {
+        name: "",
+        mainParachute_id: null,
+        reserveParachute_id: null,
+        AAD_id: null,
+        mainLineset_id: null,
+        Dbag_id: null,
+        Drogue_id: null,
+        killLane_id: null
+      }, _defineProperty(_editedItem, "killLane_id", null), _defineProperty(_editedItem, "drogueBridleUpper_id", null), _defineProperty(_editedItem, "drogueBridleLower_id", null), _defineProperty(_editedItem, "closingLoop_id", null), _defineProperty(_editedItem, "risers_id", null), _defineProperty(_editedItem, "toggles_id", null), _defineProperty(_editedItem, "reserveHandle_id", null), _defineProperty(_editedItem, "cutawayHandle_id", null), _defineProperty(_editedItem, "freebag_id", null), _defineProperty(_editedItem, "reservePilotChute_id", null), _defineProperty(_editedItem, "slider_id", null), _defineProperty(_editedItem, "disk_id", null), _defineProperty(_editedItem, "diskCover_id", null), _defineProperty(_editedItem, "recoilRipcord_id", null), _defineProperty(_editedItem, "skyhook_id", null), _defineProperty(_editedItem, "sliderBumpers_id", null), _defineProperty(_editedItem, "client_id", this.$store.state.uuid), _editedItem),
+      defaultItem: (_defaultItem = {
+        name: "",
+        mainParachute_id: null,
+        reserveParachute_id: null,
+        AAD_id: null,
+        mainLineset_id: null,
+        Dbag_id: null,
+        Drogue_id: null,
+        killLane_id: null
+      }, _defineProperty(_defaultItem, "killLane_id", null), _defineProperty(_defaultItem, "drogueBridleUpper_id", null), _defineProperty(_defaultItem, "drogueBridleLower_id", null), _defineProperty(_defaultItem, "closingLoop_id", null), _defineProperty(_defaultItem, "risers_id", null), _defineProperty(_defaultItem, "toggles_id", null), _defineProperty(_defaultItem, "reserveHandle_id", null), _defineProperty(_defaultItem, "cutawayHandle_id", null), _defineProperty(_defaultItem, "freebag_id", null), _defineProperty(_defaultItem, "reservePilotChute_id", null), _defineProperty(_defaultItem, "slider_id", null), _defineProperty(_defaultItem, "disk_id", null), _defineProperty(_defaultItem, "diskCover_id", null), _defineProperty(_defaultItem, "recoilRipcord_id", null), _defineProperty(_defaultItem, "skyhook_id", null), _defineProperty(_defaultItem, "sliderBumpers_id", null), _defineProperty(_defaultItem, "client_id", this.$store.state.uuid), _defaultItem),
+      req: [function (v) {
+        return !!(v && v.length) || 'Item is required';
+      }]
+    };
+  },
+  mounted: function mounted() {
+    this.$store.dispatch('fetchRigs'); // this.$store.dispatch('fetchComponents')
+
+    this.$store.dispatch('fetchComponentTypes');
+  },
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
+    formTitle: function formTitle() {
+      return this.editedIndex === -1 ? 'New Rig' : 'Edit Rig';
+    },
+    fields: function fields() {
+      return Object.keys(this.editedItem);
+    }
+  }),
+  watch: {
+    dialog: function dialog(val) {//  val || this.close()
+    }
+  },
+  methods: {
+    getComponentsByType: function getComponentsByType(field) {
+      // console.log('field',field)
+      return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook'];
+    },
+    edit: function edit(item) {
+      this.editedIndex = this.components.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    close: function close() {
+      var _this = this;
+
+      this.dialog = false;
+      this.$nextTick(function () {
+        _this.editedItem = Object.assign({}, _this.defaultItem);
+        _this.editedIndex = -1;
+      });
+    },
+    save: function save() {
+      var _this2 = this;
+
+      this.editedItem.client_id = this.$store.state.uuid;
+      console.log("this.editedItem", this.editedItem);
+
+      if (this.editedIndex > -1) {
+        axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.components[_this2.editedIndex], _this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
+        axios.post('/api/rigs', this.editedItem).then(function (response) {
+          if (_this2.editedItem.qty == 1) {
+            _this2.components.push(_this2.editedItem);
+          } else {
+            _this2.$store.dispatch('fetchRigs');
+          }
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
     }
   }
 });
@@ -29479,6 +29955,407 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ComponentForm.vue?vue&type=template&id=7bd54af4&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/ComponentForm.vue?vue&type=template&id=7bd54af4& ***!
+  \****************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "v-btn",
+        {
+          attrs: { color: "primary", dark: "" },
+          on: {
+            click: function($event) {
+              _vm.dialog = true
+            }
+          }
+        },
+        [_vm._v("Add Rig Component")]
+      ),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          attrs: { persistent: "", "max-width": "600px" },
+          on: {
+            keydown: function($event) {
+              if (
+                !$event.type.indexOf("key") &&
+                _vm._k($event.keyCode, "esc", 27, $event.key, ["Esc", "Escape"])
+              ) {
+                return null
+              }
+              _vm.dialog = false
+            }
+          },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            { attrs: { color: "lighten-1" } },
+            [
+              _c(
+                "v-toolbar",
+                [
+                  _c("v-toolbar-title", [
+                    _c("span", { staticClass: "headline" }, [
+                      _vm._v(_vm._s(_vm.formTitle))
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("v-spacer")
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-text",
+                [
+                  _c(
+                    "v-container",
+                    [
+                      _c(
+                        "v-row",
+                        [
+                          _c(
+                            "v-form",
+                            {
+                              ref: "form",
+                              staticClass: "row",
+                              model: {
+                                value: _vm.valid,
+                                callback: function($$v) {
+                                  _vm.valid = $$v
+                                },
+                                expression: "valid"
+                              }
+                            },
+                            [
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "12", md: "12" } },
+                                [
+                                  _c("v-select", {
+                                    attrs: {
+                                      items: _vm.componentTypes,
+                                      "item-text": "name",
+                                      "item-value": "id",
+                                      label: "Type"
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.component_type_id,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.editedItem,
+                                          "component_type_id",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "editedItem.component_type_id"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _c(
+                                    "fieldset",
+                                    { staticClass: "inline-form input-3" },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          label: "Name/Alias",
+                                          required: ""
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.name,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "name",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.name"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        class: { hidden: _vm.editedIndex > -1 },
+                                        attrs: { label: "Qty", type: "number" },
+                                        model: {
+                                          value: _vm.editedItem.qty,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "qty",
+                                              _vm._n($$v)
+                                            )
+                                          },
+                                          expression: "editedItem.qty"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          label: "jumps Number Check",
+                                          required: "",
+                                          type: "number"
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.jumpNumCheck,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "jumpNumCheck",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.jumpNumCheck"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "fieldset",
+                                    { staticClass: "inline-form" },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: { label: "SN" },
+                                        model: {
+                                          value: _vm.editedItem.SN,
+                                          callback: function($$v) {
+                                            _vm.$set(_vm.editedItem, "SN", $$v)
+                                          },
+                                          expression: "editedItem.SN"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      !_vm.editedItem.bookingNumber
+                                        ? _c("v-text-field", {
+                                            staticClass: "date-time-field",
+                                            attrs: {
+                                              type: "date",
+                                              label: "Date of Manufacture"
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.madeDate,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "madeDate",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.madeDate"
+                                            }
+                                          })
+                                        : _vm._e()
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "fieldset",
+                                    { staticClass: "inline-form" },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          label: "Qty Date Check",
+                                          required: "",
+                                          type: "number"
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.interval,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "interval",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.interval"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-select", {
+                                        attrs: {
+                                          items: ["days", "months", "years"],
+                                          "item-text": "Interval",
+                                          "item-value": "interval",
+                                          value: _vm.editedItem.intervalType,
+                                          label: "Interval"
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.intervalType,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "intervalType",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.intervalType"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c("v-text-field", {
+                                    attrs: { label: "Description" },
+                                    model: {
+                                      value: _vm.editedItem.description,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.editedItem,
+                                          "description",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "editedItem.description"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "blue darken-1", text: "" },
+                      on: { click: _vm.close }
+                    },
+                    [_vm._v("Cancel")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: {
+                        color: "blue darken-1",
+                        type: "submit",
+                        disabled: !_vm.valid
+                      },
+                      on: { click: _vm.save }
+                    },
+                    [_vm._v("Save")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("v-data-table", {
+        staticClass: "elevation-1",
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.components,
+          "items-per-page": 10
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.edit(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-pencil")
+                    ])
+                  ],
+                  1
+                )
+              ]
+            }
+          },
+          {
+            key: "item.type",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm._v("\n                " + _vm._s(item.component_type.name))
+              ]
+            }
+          },
+          {
+            key: "item.intervalType",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm._v(
+                  "\n                " +
+                    _vm._s(item.interval) +
+                    " " +
+                    _vm._s(item.intervalType)
+                )
+              ]
+            }
+          }
+        ])
+      })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DailySales.vue?vue&type=template&id=07719d9e&":
 /*!*************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DailySales.vue?vue&type=template&id=07719d9e& ***!
@@ -32067,43 +32944,23 @@ var render = function() {
                                     [
                                       _c("v-select", {
                                         attrs: {
-                                          items: [
-                                            "Main Parachute",
-                                            "Reserve Parachute",
-                                            "AAD",
-                                            "Main Lineset",
-                                            "D Bag",
-                                            "Drogue",
-                                            "Kill line",
-                                            "Drogue Bridle upper",
-                                            "Drogue Bridle lower",
-                                            "Closing loop",
-                                            "Risers",
-                                            "Toggles",
-                                            "reserve handle",
-                                            "cutaway handle",
-                                            "Freebag",
-                                            "Reserve Pilot Chute",
-                                            "Slider",
-                                            "Disk",
-                                            "Disk Cover",
-                                            "Recoil ripcord",
-                                            "Skyhook"
-                                          ],
-                                          "item-text": "type",
-                                          value: _vm.editedItem.type,
+                                          items: _vm.componentTypes,
+                                          "item-text": "name",
+                                          "item-value": "id",
                                           label: "Type"
                                         },
                                         model: {
-                                          value: _vm.editedItem.type,
+                                          value:
+                                            _vm.editedItem.component_type_id,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.editedItem,
-                                              "type",
+                                              "component_type_id",
                                               $$v
                                             )
                                           },
-                                          expression: "editedItem.type"
+                                          expression:
+                                            "editedItem.component_type_id"
                                         }
                                       }),
                                       _vm._v(" "),
@@ -32372,6 +33229,15 @@ var render = function() {
                   ],
                   1
                 )
+              ]
+            }
+          },
+          {
+            key: "item.type",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm._v("\n            " + _vm._s(item.component_type.name))
               ]
             }
           },
@@ -32791,7 +33657,6 @@ var render = function() {
                                                 [
                                                   _c("v-select", {
                                                     ref: "agent",
-                                                    staticClass: "headersnull",
                                                     attrs: {
                                                       items: _vm.allAgentsNames,
                                                       label: "Agent",
@@ -37766,6 +38631,246 @@ var render = function() {
           }
         ])
       })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Rig.vue?vue&type=template&id=56031917&":
+/*!*************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/Rig.vue?vue&type=template&id=56031917& ***!
+  \*************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-main",
+    { staticClass: "pa-2", attrs: { fluid: "" } },
+    [
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "4", lg: "4" } },
+            [
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "primary", dark: "" },
+                  on: {
+                    click: function($event) {
+                      _vm.dialog = true
+                    }
+                  }
+                },
+                [_vm._v("Add Rig")]
+              ),
+              _vm._v(" "),
+              _c("v-data-table", {
+                staticClass: "elevation-1",
+                attrs: {
+                  headers: _vm.headers,
+                  items: _vm.rigs,
+                  "items-per-page": 10
+                },
+                scopedSlots: _vm._u([
+                  {
+                    key: "item.actions",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c(
+                          "v-btn",
+                          {
+                            attrs: { icon: "", small: "" },
+                            on: {
+                              click: function($event) {
+                                return _vm.edit(item)
+                              }
+                            }
+                          },
+                          [
+                            _c("v-icon", { attrs: { center: "" } }, [
+                              _vm._v("mdi-pencil")
+                            ])
+                          ],
+                          1
+                        )
+                      ]
+                    }
+                  }
+                ])
+              })
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "8", lg: "8" } },
+            [_c("ComponentForm")],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-dialog",
+            {
+              attrs: { persistent: "", "max-width": "98%" },
+              on: {
+                keydown: function($event) {
+                  if (
+                    !$event.type.indexOf("key") &&
+                    _vm._k($event.keyCode, "esc", 27, $event.key, [
+                      "Esc",
+                      "Escape"
+                    ])
+                  ) {
+                    return null
+                  }
+                  _vm.dialog = false
+                }
+              },
+              model: {
+                value: _vm.dialog,
+                callback: function($$v) {
+                  _vm.dialog = $$v
+                },
+                expression: "dialog"
+              }
+            },
+            [
+              _c(
+                "v-card",
+                { attrs: { color: "lighten-1" } },
+                [
+                  _c(
+                    "v-toolbar",
+                    [
+                      _c("v-toolbar-title", [
+                        _c("span", { staticClass: "headline" }, [
+                          _vm._v(_vm._s(_vm.formTitle))
+                        ])
+                      ]),
+                      _vm._v(" "),
+                      _c("v-spacer")
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-text",
+                    [
+                      _c(
+                        "v-form",
+                        {
+                          ref: "form",
+                          staticClass: "row",
+                          model: {
+                            value: _vm.valid,
+                            callback: function($$v) {
+                              _vm.valid = $$v
+                            },
+                            expression: "valid"
+                          }
+                        },
+                        _vm._l(_vm.fields, function(field) {
+                          return _c(
+                            "v-col",
+                            { key: field.id, attrs: { cols: "3", md: "3" } },
+                            [
+                              field != "name" && field != "client_id"
+                                ? _c("v-select", {
+                                    attrs: {
+                                      items: _vm.getComponentsByType(field),
+                                      "item-text": field,
+                                      label: field
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.field,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "field", $$v)
+                                      },
+                                      expression: "editedItem.field"
+                                    }
+                                  })
+                                : field == "name"
+                                ? _c("v-text-field", {
+                                    attrs: {
+                                      label: "Name/Alias",
+                                      required: ""
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.name,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "name", $$v)
+                                      },
+                                      expression: "editedItem.name"
+                                    }
+                                  })
+                                : _vm._e()
+                            ],
+                            1
+                          )
+                        }),
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-actions",
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "blue darken-1", text: "" },
+                          on: { click: _vm.close }
+                        },
+                        [_vm._v("Cancel")]
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: {
+                            color: "blue darken-1",
+                            type: "submit",
+                            disabled: !_vm.valid
+                          },
+                          on: { click: _vm.save }
+                        },
+                        [_vm._v("Save")]
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
     ],
     1
   )
@@ -99405,6 +100510,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/ComponentForm.vue":
+/*!***************************************************!*\
+  !*** ./resources/js/components/ComponentForm.vue ***!
+  \***************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ComponentForm_vue_vue_type_template_id_7bd54af4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ComponentForm.vue?vue&type=template&id=7bd54af4& */ "./resources/js/components/ComponentForm.vue?vue&type=template&id=7bd54af4&");
+/* harmony import */ var _ComponentForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ComponentForm.vue?vue&type=script&lang=js& */ "./resources/js/components/ComponentForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ComponentForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ComponentForm_vue_vue_type_template_id_7bd54af4___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ComponentForm_vue_vue_type_template_id_7bd54af4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/ComponentForm.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/ComponentForm.vue?vue&type=script&lang=js&":
+/*!****************************************************************************!*\
+  !*** ./resources/js/components/ComponentForm.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./ComponentForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ComponentForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/ComponentForm.vue?vue&type=template&id=7bd54af4&":
+/*!**********************************************************************************!*\
+  !*** ./resources/js/components/ComponentForm.vue?vue&type=template&id=7bd54af4& ***!
+  \**********************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentForm_vue_vue_type_template_id_7bd54af4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./ComponentForm.vue?vue&type=template&id=7bd54af4& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ComponentForm.vue?vue&type=template&id=7bd54af4&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentForm_vue_vue_type_template_id_7bd54af4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentForm_vue_vue_type_template_id_7bd54af4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/DailySales.vue":
 /*!************************************************!*\
   !*** ./resources/js/components/DailySales.vue ***!
@@ -101517,6 +102691,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/pages/Rig.vue":
+/*!************************************!*\
+  !*** ./resources/js/pages/Rig.vue ***!
+  \************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Rig_vue_vue_type_template_id_56031917___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Rig.vue?vue&type=template&id=56031917& */ "./resources/js/pages/Rig.vue?vue&type=template&id=56031917&");
+/* harmony import */ var _Rig_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Rig.vue?vue&type=script&lang=js& */ "./resources/js/pages/Rig.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Rig_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Rig_vue_vue_type_template_id_56031917___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Rig_vue_vue_type_template_id_56031917___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/pages/Rig.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/pages/Rig.vue?vue&type=script&lang=js&":
+/*!*************************************************************!*\
+  !*** ./resources/js/pages/Rig.vue?vue&type=script&lang=js& ***!
+  \*************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Rig_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Rig.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Rig.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Rig_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/pages/Rig.vue?vue&type=template&id=56031917&":
+/*!*******************************************************************!*\
+  !*** ./resources/js/pages/Rig.vue?vue&type=template&id=56031917& ***!
+  \*******************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Rig_vue_vue_type_template_id_56031917___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Rig.vue?vue&type=template&id=56031917& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Rig.vue?vue&type=template&id=56031917&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Rig_vue_vue_type_template_id_56031917___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Rig_vue_vue_type_template_id_56031917___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/pages/Totals.vue":
 /*!***************************************!*\
   !*** ./resources/js/pages/Totals.vue ***!
@@ -102021,8 +103264,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _reports_DailyReport__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./reports/DailyReport */ "./resources/js/reports/DailyReport.vue");
 /* harmony import */ var _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./reports/ReportbyDateRange */ "./resources/js/reports/ReportbyDateRange.vue");
 /* harmony import */ var _pages_Component__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./pages/Component */ "./resources/js/pages/Component.vue");
+/* harmony import */ var _pages_Rig__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./pages/Rig */ "./resources/js/pages/Rig.vue");
 
  //Views
+
 
 
 
@@ -102124,6 +103369,9 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
   }, {
     path: '/components',
     component: _pages_Component__WEBPACK_IMPORTED_MODULE_25__["default"]
+  }, {
+    path: '/rigs',
+    component: _pages_Rig__WEBPACK_IMPORTED_MODULE_26__["default"]
   }]
 }));
 
@@ -102196,7 +103444,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     currentDateObj: null,
     salesreport: [],
     logsbyplainrange: [],
-    components: []
+    components: [],
+    componentTypes: [],
+    rigs: []
   },
   mutations: {
     SET_LOGSBYPLAIN: function SET_LOGSBYPLAIN(state, logs) {
@@ -102285,6 +103535,12 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     SET_COMPONENTS: function SET_COMPONENTS(state, components) {
       state.components = components;
+    },
+    SET_COMPONENT_TYPES: function SET_COMPONENT_TYPES(state, componentTypes) {
+      state.componentTypes = componentTypes;
+    },
+    SET_RIGS: function SET_RIGS(state, rigs) {
+      state.rigs = rigs;
     }
   },
   actions: {
@@ -103000,6 +104256,54 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
             }
           }
         }, _callee27);
+      }))();
+    },
+    fetchComponentTypes: function fetchComponentTypes(_ref28) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee28() {
+        var commit, rComponents, componentTypes;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee28$(_context28) {
+          while (1) {
+            switch (_context28.prev = _context28.next) {
+              case 0:
+                commit = _ref28.commit;
+                _context28.next = 3;
+                return axios.get("/api/componentTypes");
+
+              case 3:
+                rComponents = _context28.sent;
+                componentTypes = rComponents.data;
+                commit('SET_COMPONENT_TYPES', componentTypes);
+
+              case 6:
+              case "end":
+                return _context28.stop();
+            }
+          }
+        }, _callee28);
+      }))();
+    },
+    fetchRigs: function fetchRigs(_ref29) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee29() {
+        var commit, rRigs, rigs;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee29$(_context29) {
+          while (1) {
+            switch (_context29.prev = _context29.next) {
+              case 0:
+                commit = _ref29.commit;
+                _context29.next = 3;
+                return axios.get("/api/rigs");
+
+              case 3:
+                rRigs = _context29.sent;
+                rigs = rRigs.data;
+                commit('SET_RIGS', rigs);
+
+              case 6:
+              case "end":
+                return _context29.stop();
+            }
+          }
+        }, _callee29);
       }))();
     }
   },

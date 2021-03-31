@@ -78,7 +78,6 @@
                                             :value="editedItem.creationAgent"
                                             persistent-hint
                                             hide-details
-                                            class="headersnull"
                                           ></v-select>
                                          
                                           <v-select v-model="editedItem.transport"

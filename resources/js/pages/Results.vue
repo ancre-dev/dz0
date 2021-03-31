@@ -198,7 +198,6 @@
             this.$store.dispatch('fetchAgents' )
 
             this.changeRange(this.getDefaultWeek())
-            
             //this.changeRange(["2021-03-25", "2021-03-31"])
 
             

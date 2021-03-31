@@ -32,7 +32,6 @@ class CreateCustomersTable extends Migration
             $table->string('phoneNumber')->nullable();            
             $table->uuid('client_id');
             $table->foreign('client_id')->references('id')->on('clients')->nullable();
-            
 
             $table->timestamps();
         });

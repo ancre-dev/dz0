@@ -52,7 +52,9 @@ export default new Vuex.Store({
 
         salesreport : [],
         logsbyplainrange : [],
-        components : []
+        components : [],
+        componentTypes : [],
+        rigs : []
 
     },
 
@@ -67,10 +69,10 @@ export default new Vuex.Store({
 
             state.currentDate = currentDateStr
 
-             const currentDateObj = new Date(currentDateStr + "T00:00:00")
-             state.isToday = currentDateObj.isToday() ? true : false
+            const currentDateObj = new Date(currentDateStr + "T00:00:00")
+            state.isToday = currentDateObj.isToday() ? true : false
              
-             state.currentDateObj = currentDateObj
+            state.currentDateObj = currentDateObj
         },
 
 
@@ -183,7 +185,15 @@ export default new Vuex.Store({
 
         SET_COMPONENTS (state, components) {
             state.components = components
-        }
+        },
+
+        SET_COMPONENT_TYPES (state, componentTypes) {
+            state.componentTypes = componentTypes
+        },
+
+        SET_RIGS (state, rigs) {
+            state.rigs = rigs
+        },
 
     },
 
@@ -490,6 +500,23 @@ export default new Vuex.Store({
             const rComponents = await axios.get(`/api/components`)
             const components = rComponents.data
             commit('SET_COMPONENTS', components)
+
+        },
+
+        async fetchComponentTypes ({ commit }) {
+
+            const rComponents = await axios.get(`/api/componentTypes`)
+            const componentTypes = rComponents.data
+            commit('SET_COMPONENT_TYPES', componentTypes)
+
+        },
+
+
+        async fetchRigs ({ commit }) {
+
+            const rRigs = await axios.get(`/api/rigs`)
+            const rigs = rRigs.data
+            commit('SET_RIGS', rigs)
 
         },
 

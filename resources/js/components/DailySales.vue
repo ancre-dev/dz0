@@ -129,8 +129,6 @@ hr.spacer { margin-bottom: 4em }
 </style>
 <script>
     import { mapState } from 'vuex'
-    
-    
 
     export default {
 

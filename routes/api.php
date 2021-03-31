@@ -57,8 +57,6 @@ Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::post('/merch/import/{uuid}', 'MerchController@importPackages');
 Route::post('merch/addProductIds/{uuid}', 'MerchController@addProductIds');
 
-
-
 // Route::get('instructors/select', 'InstructorController@select');
 Route::get('instructors/detail', 'InstructorController@detail');
 Route::get('pilots/detail', 'PilotController@detail');
@@ -68,6 +66,7 @@ Route::post('products/import/{uuid}', 'ProductController@import');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::get('aircraft_logs/byDate/{date}', 'AircraftLogController@byDate');
 
+//Route::post('componentTypes/{uuid}', 'ComponentTypeController@store');
 
 
 Route::apiResource('/agents', 'AgentController');
@@ -88,6 +87,8 @@ Route::apiResource('/sales', 'SaleController');
 Route::apiResource('/resources', 'ResourceController');
 Route::apiResource('/aircraft_logs', 'AircraftLogController');
 
+Route::apiResource('/componentTypes', 'ComponentTypeController');
 Route::apiResource('/components', 'ComponentController');
+Route::apiResource('/rigs','RigController');
 
 
