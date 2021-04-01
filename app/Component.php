@@ -9,10 +9,10 @@ class Component extends Model
     protected $fillable = ["name", "component_type_id","type", "SN", "madeDate", "jumpNumCheck", "interval", "intervalType","description","status","lastInspectionDate","nextInspectionDate","rig_id"];
 
 
-	public function rig()
-	{
-		return $this->belongsTo('App\Rig');
-	}
+	public function rigs()
+    {
+        return $this->belongsToMany('App\Rig')->withTimestamps();
+    }
 
 
 	public function component_type()

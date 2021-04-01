@@ -18,8 +18,6 @@ class AddComponentTypeIdToComponentsTable extends Migration
             $table->date('lastInspectionDate')->nullable()->after('status');
             $table->date('nextInspectionDate')->nullable()->after('lastInspectionDate');
             $table->foreignId('component_type_id')->constrained()->after('nextInspectionDate');
-            $table->foreignId('rig_id')->nullable()->after('component_type_id');
-            
         });
     }
 
@@ -34,8 +32,6 @@ class AddComponentTypeIdToComponentsTable extends Migration
             $table->dropColumn('lastInspectionDate');
             $table->dropColumn('nextInspectionDate');
             $table->dropForeign(['component_type_id']);
-            $table->dropForeign(['rig_id']);
-            
         });
     }
 }

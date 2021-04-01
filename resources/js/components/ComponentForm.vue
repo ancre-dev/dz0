@@ -37,7 +37,7 @@
                                             <fieldset class="inline-form">
                                                 <v-text-field label="SN" v-model="editedItem.SN"></v-text-field>
 
-                                                 <v-text-field v-if="!editedItem.bookingNumber" class="date-time-field" type="date"
+                                                 <v-text-field class="date-time-field" type="date"
                                      v-model="editedItem.madeDate"
                                      label="Date of Manufacture" 
                                    ></v-text-field>
@@ -90,7 +90,7 @@
                 </template>
 
                 <template v-slot:item.type="{ item }">
-                {{item.component_type.name}}</template>
+                {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} </template>
 
                 <template v-slot:item.intervalType="{ item }">
                 {{item.interval}} {{item.intervalType}}</template>
@@ -105,9 +105,9 @@
         data() {
             return {
                 headers: [
-                    { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
-                    { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
-                    { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
+                    { text: ' ', align: 'start', sortable: true, value: 'type', }, 
+                    // { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
+                    // { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
                      { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
                     { text: 'Date Check', align: 'start', sortable: true, value: 'intervalType', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },

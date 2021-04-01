@@ -2300,21 +2300,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   data: function data() {
     return {
       headers: [{
-        text: 'Type',
+        text: ' ',
         align: 'start',
         sortable: true,
         value: 'type'
-      }, {
-        text: 'Name/Alias',
-        align: 'start',
-        sortable: true,
-        value: 'name'
-      }, {
-        text: 'SN',
-        align: 'start',
-        sortable: true,
-        value: 'SN'
-      }, {
+      }, // { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
+      // { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
+      {
         text: 'Jumps Check',
         align: 'start',
         sortable: true,
@@ -8663,6 +8655,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -8670,8 +8663,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     ComponentForm: _components_ComponentForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
-    var _editedItem, _defaultItem;
-
     return {
       headers: [// { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
       {
@@ -8691,31 +8682,64 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
-      dialog: false,
+      dialog: true,
       editedIndex: -1,
       valid: true,
       lazy: true,
       isEditing: null,
-      editedItem: (_editedItem = {
+      editedItem: {
         name: "",
+        components: [],
+        // mainParachute_id : null,
+        // reserveParachute_id : null,
+        // AAD_id : null,
+        // mainLineset_id : null,
+        // Dbag_id : null,
+        // Drogue_id : null,
+        // killLane_id : null,
+        // killLane_id : null,
+        // drogueBridleUpper_id : null,
+        // drogueBridleLower_id : null,
+        // closingLoop_id : null,
+        // risers_id : null,
+        // toggles_id : null,
+        // reserveHandle_id : null,
+        // cutawayHandle_id : null,
+        // freebag_id : null,
+        // reservePilotChute_id : null,
+        // slider_id : null,
+        // disk_id : null,
+        // diskCover_id : null,
+        // recoilRipcord_id : null,
+        // skyhook_id : null,
+        // sliderBumpers_id : null,
+        client_id: this.$store.state.uuid
+      },
+      selComponents: {
         mainParachute_id: null,
         reserveParachute_id: null,
-        AAD_id: null,
-        mainLineset_id: null,
-        Dbag_id: null,
-        Drogue_id: null,
-        killLane_id: null
-      }, _defineProperty(_editedItem, "killLane_id", null), _defineProperty(_editedItem, "drogueBridleUpper_id", null), _defineProperty(_editedItem, "drogueBridleLower_id", null), _defineProperty(_editedItem, "closingLoop_id", null), _defineProperty(_editedItem, "risers_id", null), _defineProperty(_editedItem, "toggles_id", null), _defineProperty(_editedItem, "reserveHandle_id", null), _defineProperty(_editedItem, "cutawayHandle_id", null), _defineProperty(_editedItem, "freebag_id", null), _defineProperty(_editedItem, "reservePilotChute_id", null), _defineProperty(_editedItem, "slider_id", null), _defineProperty(_editedItem, "disk_id", null), _defineProperty(_editedItem, "diskCover_id", null), _defineProperty(_editedItem, "recoilRipcord_id", null), _defineProperty(_editedItem, "skyhook_id", null), _defineProperty(_editedItem, "sliderBumpers_id", null), _defineProperty(_editedItem, "client_id", this.$store.state.uuid), _editedItem),
-      defaultItem: (_defaultItem = {
-        name: "",
-        mainParachute_id: null,
-        reserveParachute_id: null,
-        AAD_id: null,
-        mainLineset_id: null,
-        Dbag_id: null,
-        Drogue_id: null,
-        killLane_id: null
-      }, _defineProperty(_defaultItem, "killLane_id", null), _defineProperty(_defaultItem, "drogueBridleUpper_id", null), _defineProperty(_defaultItem, "drogueBridleLower_id", null), _defineProperty(_defaultItem, "closingLoop_id", null), _defineProperty(_defaultItem, "risers_id", null), _defineProperty(_defaultItem, "toggles_id", null), _defineProperty(_defaultItem, "reserveHandle_id", null), _defineProperty(_defaultItem, "cutawayHandle_id", null), _defineProperty(_defaultItem, "freebag_id", null), _defineProperty(_defaultItem, "reservePilotChute_id", null), _defineProperty(_defaultItem, "slider_id", null), _defineProperty(_defaultItem, "disk_id", null), _defineProperty(_defaultItem, "diskCover_id", null), _defineProperty(_defaultItem, "recoilRipcord_id", null), _defineProperty(_defaultItem, "skyhook_id", null), _defineProperty(_defaultItem, "sliderBumpers_id", null), _defineProperty(_defaultItem, "client_id", this.$store.state.uuid), _defaultItem),
+        AAD_id: null // mainLineset_id : null,
+        // Dbag_id : null,
+        // Drogue_id : null,
+        // killLane_id : null,
+        // killLane_id : null,
+        // drogueBridleUpper_id : null,
+        // drogueBridleLower_id : null,
+        // closingLoop_id : null,
+        // risers_id : null,
+        // toggles_id : null,
+        // reserveHandle_id : null,
+        // cutawayHandle_id : null,
+        // freebag_id : null,
+        // reservePilotChute_id : null,
+        // slider_id : null,
+        // disk_id : null,
+        // diskCover_id : null,
+        // recoilRipcord_id : null,
+        // skyhook_id : null,
+        // sliderBumpers_id : null
+
+      },
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -8726,22 +8750,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
     this.$store.dispatch('fetchComponentTypes');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Rig' : 'Edit Rig';
-    },
-    fields: function fields() {
-      return Object.keys(this.editedItem);
     }
   }),
   watch: {
     dialog: function dialog(val) {//  val || this.close()
-    }
+    } // selComponents (val) {
+    //   //  this.updateSelected(val)
+    // }
+
   },
   methods: {
-    getComponentsByType: function getComponentsByType(field) {
-      // console.log('field',field)
-      return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook'];
+    // updateSelected(component_id) {
+    //     console.log("updateSelected(component_id)", component_id)
+    // },
+    getComponentsByType: function getComponentsByType(id) {
+      return this.components.filter(function (c) {
+        return c.component_type_id == id;
+      }); //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
     },
     edit: function edit(item) {
       this.editedIndex = this.components.indexOf(item);
@@ -8773,12 +8801,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
+        this.editedItem.components = Object.values(this.selComponents);
         axios.post('/api/rigs', this.editedItem).then(function (response) {
-          if (_this2.editedItem.qty == 1) {
-            _this2.components.push(_this2.editedItem);
-          } else {
-            _this2.$store.dispatch('fetchRigs');
-          }
+          _this2.rigs.push(_this2.editedItem); //this.$store.dispatch('fetchRigs') 
+
 
           _this2.close();
         })["catch"](function (err) {
@@ -30150,26 +30176,24 @@ var render = function() {
                                         }
                                       }),
                                       _vm._v(" "),
-                                      !_vm.editedItem.bookingNumber
-                                        ? _c("v-text-field", {
-                                            staticClass: "date-time-field",
-                                            attrs: {
-                                              type: "date",
-                                              label: "Date of Manufacture"
-                                            },
-                                            model: {
-                                              value: _vm.editedItem.madeDate,
-                                              callback: function($$v) {
-                                                _vm.$set(
-                                                  _vm.editedItem,
-                                                  "madeDate",
-                                                  $$v
-                                                )
-                                              },
-                                              expression: "editedItem.madeDate"
-                                            }
-                                          })
-                                        : _vm._e()
+                                      _c("v-text-field", {
+                                        staticClass: "date-time-field",
+                                        attrs: {
+                                          type: "date",
+                                          label: "Date of Manufacture"
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.madeDate,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "madeDate",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.madeDate"
+                                        }
+                                      })
                                     ],
                                     1
                                   ),
@@ -30325,7 +30349,17 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                _vm._v("\n                " + _vm._s(item.component_type.name))
+                _vm._v(
+                  "\n                " +
+                    _vm._s(item.component_type.name) +
+                    " - " +
+                    _vm._s(item.name) +
+                    " "
+                ),
+                _c("br"),
+                _vm._v(" "),
+                _c("small", [_vm._v("SN:")]),
+                _vm._v(" " + _vm._s(item.SN) + " ")
               ]
             }
           },
@@ -38666,7 +38700,7 @@ var render = function() {
         [
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "4", lg: "4" } },
+            { attrs: { cols: "12", md: "6", lg: "6" } },
             [
               _c(
                 "v-btn",
@@ -38722,7 +38756,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "8", lg: "8" } },
+            { attrs: { cols: "12", md: "6", lg: "6" } },
             [_c("ComponentForm")],
             1
           ),
@@ -38788,46 +38822,59 @@ var render = function() {
                             expression: "valid"
                           }
                         },
-                        _vm._l(_vm.fields, function(field) {
-                          return _c(
+                        [
+                          _c(
                             "v-col",
-                            { key: field.id, attrs: { cols: "3", md: "3" } },
+                            { attrs: { cols: "3", md: "3" } },
                             [
-                              field != "name" && field != "client_id"
-                                ? _c("v-select", {
-                                    attrs: {
-                                      items: _vm.getComponentsByType(field),
-                                      "item-text": field,
-                                      label: field
-                                    },
-                                    model: {
-                                      value: _vm.editedItem.field,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.editedItem, "field", $$v)
-                                      },
-                                      expression: "editedItem.field"
-                                    }
-                                  })
-                                : field == "name"
-                                ? _c("v-text-field", {
-                                    attrs: {
-                                      label: "Name/Alias",
-                                      required: ""
-                                    },
-                                    model: {
-                                      value: _vm.editedItem.name,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.editedItem, "name", $$v)
-                                      },
-                                      expression: "editedItem.name"
-                                    }
-                                  })
-                                : _vm._e()
+                              _c("v-text-field", {
+                                attrs: {
+                                  rules: _vm.req,
+                                  label: "Name/Alias",
+                                  required: ""
+                                },
+                                model: {
+                                  value: _vm.editedItem.name,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.editedItem, "name", $$v)
+                                  },
+                                  expression: "editedItem.name"
+                                }
+                              })
                             ],
                             1
-                          )
-                        }),
-                        1
+                          ),
+                          _vm._v(" "),
+                          _vm._l(_vm.componentTypes, function(type) {
+                            return _c(
+                              "v-col",
+                              { key: type.id, attrs: { cols: "3", md: "3" } },
+                              [
+                                _c("v-select", {
+                                  attrs: {
+                                    items: _vm.getComponentsByType(type.id),
+                                    "item-text": "name",
+                                    "item-value": "id",
+                                    label: type.name
+                                  },
+                                  model: {
+                                    value: _vm.selComponents[type.fieldName],
+                                    callback: function($$v) {
+                                      _vm.$set(
+                                        _vm.selComponents,
+                                        type.fieldName,
+                                        $$v
+                                      )
+                                    },
+                                    expression: "selComponents[type.fieldName]"
+                                  }
+                                })
+                              ],
+                              1
+                            )
+                          })
+                        ],
+                        2
                       )
                     ],
                     1

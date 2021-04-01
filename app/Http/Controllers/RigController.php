@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Rig;
+use App\Component;
 
+use Illuminate\Support\Facades\DB; 
 use Illuminate\Http\Request;
 
 class RigController extends Controller
@@ -26,7 +28,17 @@ class RigController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        $rig = Rig::create($request->all());
+
+        // $components =  DB::table('components') 
+        // ->whereIn("id",)->get();
+
+         $rig->components()->attach($request->components);
+
+        // $rig->refresh();
+        //return $rig->components();
+        return $rig;
     }
 
     /**

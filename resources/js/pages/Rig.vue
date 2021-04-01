@@ -4,8 +4,8 @@
         <v-row>
         <v-col
             cols="12"
-            md="4"
-            lg="4"
+            md="6"
+            lg="6"
         >
         <v-btn @click="dialog = true" color="primary" dark>Add Rig</v-btn>
             <v-data-table
@@ -26,8 +26,8 @@
                 </v-col>
             <v-col
         cols="12"
-        md="8"
-        lg="8"
+        md="6"
+        lg="6"
       >
 
       <ComponentForm />
@@ -43,20 +43,21 @@
                             </v-toolbar>
                         <v-card-text>
                             
+                        <v-form ref="form" v-model="valid" class="row">
 
-                            <v-form ref="form" v-model="valid" class="row">
-                                    
-                                <v-col cols="3" md="3" v-for="field in fields" :key="field.id">
+                            <v-col cols="3" md="3">
+                                <v-text-field :rules="req" label="Name/Alias" v-model="editedItem.name" required></v-text-field>
+                            </v-col>
 
-                                    <v-select v-if="field != 'name' && field != 'client_id'"  v-model="editedItem.field"
-                                            :items="getComponentsByType(field)"
-                                            :item-text="field"
-                                            
-                                            :label="field"
+                        <v-col cols="3" md="3" v-for="type in componentTypes" :key="type.id">
+
+                                <v-select v-model="selComponents[type.fieldName]"
+                                :items="getComponentsByType(type.id)"
+                                            item-text="name"
+                                            item-value="id"
+                                            :label="type.name"
                                             >
                                             </v-select>
-                                    <v-text-field v-else-if="field == 'name'" label="Name/Alias" v-model="editedItem.name" required></v-text-field>
-
                                 </v-col>
 
                             </v-form>
@@ -95,7 +96,7 @@
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
 
-                dialog: false,
+                dialog: true,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -103,58 +104,57 @@
 
                 editedItem : {
                     name : "",
-                    mainParachute_id : null,
-                    reserveParachute_id : null,
-                    AAD_id : null,
-                    mainLineset_id : null,
-                    Dbag_id : null,
-                    Drogue_id : null,
-                    killLane_id : null,
-                    killLane_id : null,
-                    drogueBridleUpper_id : null,
-                    drogueBridleLower_id : null,
-                    closingLoop_id : null,
-                    risers_id : null,
-                    toggles_id : null,
-                    reserveHandle_id : null,
-                    cutawayHandle_id : null,
-                    freebag_id : null,
-                    reservePilotChute_id : null,
-                    slider_id : null,
-                    disk_id : null,
-                    diskCover_id : null,
-                    recoilRipcord_id : null,
-                    skyhook_id : null,
-                    sliderBumpers_id : null,
+                    components : [],
+                    // mainParachute_id : null,
+                    // reserveParachute_id : null,
+                    // AAD_id : null,
+                    // mainLineset_id : null,
+                    // Dbag_id : null,
+                    // Drogue_id : null,
+                    // killLane_id : null,
+                    // killLane_id : null,
+                    // drogueBridleUpper_id : null,
+                    // drogueBridleLower_id : null,
+                    // closingLoop_id : null,
+                    // risers_id : null,
+                    // toggles_id : null,
+                    // reserveHandle_id : null,
+                    // cutawayHandle_id : null,
+                    // freebag_id : null,
+                    // reservePilotChute_id : null,
+                    // slider_id : null,
+                    // disk_id : null,
+                    // diskCover_id : null,
+                    // recoilRipcord_id : null,
+                    // skyhook_id : null,
+                    // sliderBumpers_id : null,
                     client_id : this.$store.state.uuid
                 },
 
-                defaultItem : {
-                    name : "",
+                selComponents : {
                     mainParachute_id : null,
                     reserveParachute_id : null,
                     AAD_id : null,
-                    mainLineset_id : null,
-                    Dbag_id : null,
-                    Drogue_id : null,
-                    killLane_id : null,
-                    killLane_id : null,
-                    drogueBridleUpper_id : null,
-                    drogueBridleLower_id : null,
-                    closingLoop_id : null,
-                    risers_id : null,
-                    toggles_id : null,
-                    reserveHandle_id : null,
-                    cutawayHandle_id : null,
-                    freebag_id : null,
-                    reservePilotChute_id : null,
-                    slider_id : null,
-                    disk_id : null,
-                    diskCover_id : null,
-                    recoilRipcord_id : null,
-                    skyhook_id : null,
-                    sliderBumpers_id : null,
-                    client_id : this.$store.state.uuid
+                    // mainLineset_id : null,
+                    // Dbag_id : null,
+                    // Drogue_id : null,
+                    // killLane_id : null,
+                    // killLane_id : null,
+                    // drogueBridleUpper_id : null,
+                    // drogueBridleLower_id : null,
+                    // closingLoop_id : null,
+                    // risers_id : null,
+                    // toggles_id : null,
+                    // reserveHandle_id : null,
+                    // cutawayHandle_id : null,
+                    // freebag_id : null,
+                    // reservePilotChute_id : null,
+                    // slider_id : null,
+                    // disk_id : null,
+                    // diskCover_id : null,
+                    // recoilRipcord_id : null,
+                    // skyhook_id : null,
+                    // sliderBumpers_id : null
                 },
 
                 req: [ v => !!(v && v.length) || 'Item is required'],
@@ -172,7 +172,7 @@
 
         computed: {
             ...mapState(['rigs']),
-           // ...mapState(['components']),
+            ...mapState(['components']),
             ...mapState(['componentTypes']),
 
             formTitle () {
@@ -180,24 +180,39 @@
             },
 
 
-            fields () {
-                return Object.keys(this.editedItem)
-            }
         },
 
         watch: {
             dialog (val) {
               //  val || this.close()
             },
+
+            // selComponents (val) {
+
+
+            //   //  this.updateSelected(val)
+
+            // }
         },
         
         methods: {
 
-            getComponentsByType(field) {
+            // updateSelected(component_id) {
 
-               // console.log('field',field)
 
-                return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
+
+            //     console.log("updateSelected(component_id)", component_id)
+
+            // },
+
+
+            getComponentsByType(id) {
+
+            return this.components.filter(function(c) {
+                return c.component_type_id == id
+              }) 
+
+                //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
             },
 
             edit(item) { 
@@ -232,7 +247,7 @@
                     axios.put('/api/rigs/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                                Object.assign(this.components[this.editedIndex], this.editedItem)
+                            Object.assign(this.components[this.editedIndex], this.editedItem)
                             
                             this.close();
                             
@@ -246,20 +261,14 @@
 
                     this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
 
+                    this.editedItem.components = Object.values(this.selComponents)
 
                     axios.post('/api/rigs', this.editedItem)
                     .then( response => {
 
-                        
+                            this.rigs.push(this.editedItem)
+                            //this.$store.dispatch('fetchRigs') 
 
-                        if (this.editedItem.qty == 1)
-                            {
-
-                            this.components.push(this.editedItem)
-
-                            } else { 
-                                this.$store.dispatch('fetchRigs') 
-                            }
 
                         this.close();
                         
