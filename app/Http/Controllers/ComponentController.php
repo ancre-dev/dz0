@@ -14,7 +14,7 @@ class ComponentController extends Controller
      */
     public function index()
     {
-         return Component::all()->load('component_type');
+         return Component::all()->load('component_type','rigs');
 
     }
 

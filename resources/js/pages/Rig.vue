@@ -8,6 +8,7 @@
             lg="6"
         >
         <v-btn @click="dialog = true" color="primary" dark>Add Rig</v-btn>
+
             <v-data-table
                 :headers="headers"
                 :items="rigs"
@@ -44,13 +45,11 @@
                         <v-card-text>
                             
                         <v-form ref="form" v-model="valid" class="row">
-
                             <v-col cols="3" md="3">
                                 <v-text-field :rules="req" label="Name/Alias" v-model="editedItem.name" required></v-text-field>
                             </v-col>
 
                         <v-col cols="3" md="3" v-for="type in componentTypes" :key="type.id">
-
                                 <v-select v-model="selComponents[type.fieldName]"
                                 :items="getComponentsByType(type.id)"
                                             item-text="name"
@@ -91,12 +90,13 @@
                 headers: [
                     // { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
                     { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
+                    { text: 'Jumps until Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                     { text: 'Upcoming Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                     // { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
 
-                dialog: true,
+                dialog: false,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -107,7 +107,7 @@
                     components : [],
                     // mainParachute_id : null,
                     // reserveParachute_id : null,
-                    // AAD_id : null,
+                    // aad_id : null,
                     // mainLineset_id : null,
                     // Dbag_id : null,
                     // Drogue_id : null,
@@ -134,7 +134,7 @@
                 selComponents : {
                     mainParachute_id : null,
                     reserveParachute_id : null,
-                    AAD_id : null,
+                    aad_id : null,
                     // mainLineset_id : null,
                     // Dbag_id : null,
                     // Drogue_id : null,
@@ -163,8 +163,8 @@
 
         mounted () {
             this.$store.dispatch('fetchRigs')
-            // this.$store.dispatch('fetchComponents')
             this.$store.dispatch('fetchComponentTypes')
+
 
 
         },
@@ -175,6 +175,16 @@
             ...mapState(['components']),
             ...mapState(['componentTypes']),
 
+
+            available() {
+
+            return this.components.filter(function(c) {
+                return c.rigs.length == 0
+              }) 
+
+
+            },
+
             formTitle () {
                 return this.editedIndex === -1 ? 'New Rig' : 'Edit Rig'
             },
@@ -184,31 +194,18 @@
 
         watch: {
             dialog (val) {
-              //  val || this.close()
+                val || this.close()
             },
 
-            // selComponents (val) {
 
-
-            //   //  this.updateSelected(val)
-
-            // }
         },
         
         methods: {
 
-            // updateSelected(component_id) {
-
-
-
-            //     console.log("updateSelected(component_id)", component_id)
-
-            // },
-
 
             getComponentsByType(id) {
 
-            return this.components.filter(function(c) {
+            return this.available.filter(function(c) {
                 return c.component_type_id == id
               }) 
 
@@ -261,18 +258,25 @@
 
                     this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
 
+console.log("this.selComponents", this.selComponents)
+
                     this.editedItem.components = Object.values(this.selComponents)
 
-                    axios.post('/api/rigs', this.editedItem)
-                    .then( response => {
-
-                            this.rigs.push(this.editedItem)
-                            //this.$store.dispatch('fetchRigs') 
+                    console.log("this.editedItem.components", this.editedItem.components)
 
 
-                        this.close();
+
+
+                    // axios.post('/api/rigs', this.editedItem)
+                    // .then( response => {
+
+                    //         this.rigs.push(this.editedItem)
+                    //         //this.$store.dispatch('fetchRigs') 
+
+
+                    //     this.close();
                         
-                    })
+                    // })
                     .catch( err => {
                         console.log( err )
                     })

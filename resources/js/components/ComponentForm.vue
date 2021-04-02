@@ -1,7 +1,20 @@
 <template>
     <div>
-<!--         <v-row> -->
-            <v-btn @click="dialog = true" color="primary" dark>Add Rig Component</v-btn>
+
+            <v-toolbar color="white"
+          flat class="fixed-bar">
+                <v-select
+                            v-model="selectedRig"
+                            :items="rigsDropBox"
+                            :menu-props="{ maxHeight: '400' }"
+                            label="Select Rig"
+                            item-text="name"
+                            item-value="id"
+                          ></v-select>
+                <v-btn @click="dialog = true" color="primary" dark>Add Component</v-btn>
+            </v-toolbar>
+
+
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                     <v-card color="lighten-1">
                         <v-toolbar>
@@ -75,11 +88,10 @@
                     </v-card>
                 </v-dialog>
             
-        <!-- </v-row> -->
 
         <v-data-table
             :headers="headers"
-            :items="components"
+            :items="componentsByRig"
             :items-per-page="10"
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
@@ -90,7 +102,7 @@
                 </template>
 
                 <template v-slot:item.type="{ item }">
-                {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} </template>
+                {{item.id}} - {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} </template>
 
                 <template v-slot:item.intervalType="{ item }">
                 {{item.interval}} {{item.intervalType}}</template>
@@ -119,6 +131,7 @@
                 valid: true,
                 lazy: true,
                 isEditing: null,
+                selectedRig : null,
 
                 editedItem: {
                     name: "",
@@ -141,8 +154,6 @@
 
         mounted () {
             this.$store.dispatch('fetchComponents')
-            //this.$store.dispatch('fetchComponentTypes')
-        
            
         },
 
@@ -151,25 +162,64 @@
             ...mapState(['components']),
             ...mapState(['componentTypes']),
 
+            rigsDropBox() {
+                
+                const allItems = [{id: null, 
+                                  name: "Available Components (no Rig)", 
+                                  
+                                }]
+
+                 return allItems.concat(this.$store.state.rigs)
+            },
+
+            componentsByRig() {
+
+                if( !this.selectedRig ) {
+
+                return this.components.filter(function(c) {
+                    return c.rigs.length == 0
+                  })
+
+                } else {
+
+                    const selectedRig = this.selectedRig
+                
+                    return this.components.filter(function(c) {
+
+                        const ID = c.rigs.length > 0 ? c.rigs[0].id : 0
+
+                        return ID == selectedRig
+                      })
+                }
+
+            },
+
             formTitle () {
-                return this.editedIndex === -1 ? 'New Rig Component' : 'Edit Component'
+                return this.editedIndex === -1 ? 'New Component' : 'Edit Component'
             },
         },
 
         watch: {
             dialog (val) {
-              //  val || this.close()
+                val || this.close()
             },
+
+            selectedRig(val) {
+
+
+            }
         },
         
         methods: {
 
+            // getCompsbyRig() {
+
+            // },
+
             edit(item) { 
 
-                this.editedIndex = this.components.indexOf(item);
+                this.editedIndex = this.components.indexOf(item)
                 this.editedItem = Object.assign({}, item)
-
-
 
                 this.dialog = true
             },

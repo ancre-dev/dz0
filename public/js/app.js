@@ -2295,6 +2295,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2332,6 +2344,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       valid: true,
       lazy: true,
       isEditing: null,
+      selectedRig: null,
       editedItem: {
         name: "",
         qty: 1,
@@ -2350,18 +2363,42 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchComponents'); //this.$store.dispatch('fetchComponentTypes')
+    this.$store.dispatch('fetchComponents');
   },
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
+    rigsDropBox: function rigsDropBox() {
+      var allItems = [{
+        id: null,
+        name: "Available Components (no Rig)"
+      }];
+      return allItems.concat(this.$store.state.rigs);
+    },
+    componentsByRig: function componentsByRig() {
+      if (!this.selectedRig) {
+        return this.components.filter(function (c) {
+          return c.rigs.length == 0;
+        });
+      } else {
+        var selectedRig = this.selectedRig;
+        return this.components.filter(function (c) {
+          var ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+          return ID == selectedRig;
+        });
+      }
+    },
     formTitle: function formTitle() {
-      return this.editedIndex === -1 ? 'New Rig Component' : 'Edit Component';
+      return this.editedIndex === -1 ? 'New Component' : 'Edit Component';
     }
   }),
   watch: {
-    dialog: function dialog(val) {//  val || this.close()
-    }
+    dialog: function dialog(val) {
+      val || this.close();
+    },
+    selectedRig: function selectedRig(val) {}
   },
   methods: {
+    // getCompsbyRig() {
+    // },
     edit: function edit(item) {
       this.editedIndex = this.components.indexOf(item);
       this.editedItem = Object.assign({}, item);
@@ -8655,7 +8692,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -8671,6 +8707,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'name'
       }, {
+        text: 'Jumps until Inspection',
+        align: 'start',
+        sortable: true,
+        value: 'upcoming_inspection'
+      }, {
         text: 'Upcoming Inspection',
         align: 'start',
         sortable: true,
@@ -8682,7 +8723,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
-      dialog: true,
+      dialog: false,
       editedIndex: -1,
       valid: true,
       lazy: true,
@@ -8692,7 +8733,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         components: [],
         // mainParachute_id : null,
         // reserveParachute_id : null,
-        // AAD_id : null,
+        // aad_id : null,
         // mainLineset_id : null,
         // Dbag_id : null,
         // Drogue_id : null,
@@ -8718,7 +8759,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       selComponents: {
         mainParachute_id: null,
         reserveParachute_id: null,
-        AAD_id: null // mainLineset_id : null,
+        aad_id: null // mainLineset_id : null,
         // Dbag_id : null,
         // Drogue_id : null,
         // killLane_id : null,
@@ -8746,28 +8787,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchRigs'); // this.$store.dispatch('fetchComponents')
-
+    this.$store.dispatch('fetchRigs');
     this.$store.dispatch('fetchComponentTypes');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
+    available: function available() {
+      return this.components.filter(function (c) {
+        return c.rigs.length == 0;
+      });
+    },
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Rig' : 'Edit Rig';
     }
   }),
   watch: {
-    dialog: function dialog(val) {//  val || this.close()
-    } // selComponents (val) {
-    //   //  this.updateSelected(val)
-    // }
-
+    dialog: function dialog(val) {
+      val || this.close();
+    }
   },
   methods: {
-    // updateSelected(component_id) {
-    //     console.log("updateSelected(component_id)", component_id)
-    // },
     getComponentsByType: function getComponentsByType(id) {
-      return this.components.filter(function (c) {
+      return this.available.filter(function (c) {
         return c.component_type_id == id;
       }); //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
     },
@@ -8801,13 +8841,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
+        console.log("this.selComponents", this.selComponents);
         this.editedItem.components = Object.values(this.selComponents);
-        axios.post('/api/rigs', this.editedItem).then(function (response) {
-          _this2.rigs.push(_this2.editedItem); //this.$store.dispatch('fetchRigs') 
-
-
-          _this2.close();
-        })["catch"](function (err) {
+        console.log("this.editedItem.components", this.editedItem.components) // axios.post('/api/rigs', this.editedItem)
+        // .then( response => {
+        //         this.rigs.push(this.editedItem)
+        //         //this.$store.dispatch('fetchRigs') 
+        //     this.close();
+        // })
+        ["catch"](function (err) {
           console.log(err);
         });
       }
@@ -30000,16 +30042,40 @@ var render = function() {
     "div",
     [
       _c(
-        "v-btn",
-        {
-          attrs: { color: "primary", dark: "" },
-          on: {
-            click: function($event) {
-              _vm.dialog = true
+        "v-toolbar",
+        { staticClass: "fixed-bar", attrs: { color: "white", flat: "" } },
+        [
+          _c("v-select", {
+            attrs: {
+              items: _vm.rigsDropBox,
+              "menu-props": { maxHeight: "400" },
+              label: "Select Rig",
+              "item-text": "name",
+              "item-value": "id"
+            },
+            model: {
+              value: _vm.selectedRig,
+              callback: function($$v) {
+                _vm.selectedRig = $$v
+              },
+              expression: "selectedRig"
             }
-          }
-        },
-        [_vm._v("Add Rig Component")]
+          }),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              attrs: { color: "primary", dark: "" },
+              on: {
+                click: function($event) {
+                  _vm.dialog = true
+                }
+              }
+            },
+            [_vm._v("Add Component")]
+          )
+        ],
+        1
       ),
       _vm._v(" "),
       _c(
@@ -30315,7 +30381,7 @@ var render = function() {
         staticClass: "elevation-1",
         attrs: {
           headers: _vm.headers,
-          items: _vm.components,
+          items: _vm.componentsByRig,
           "items-per-page": 10
         },
         scopedSlots: _vm._u([
@@ -30350,7 +30416,9 @@ var render = function() {
               var item = ref.item
               return [
                 _vm._v(
-                  "\n                " +
+                  "\n            " +
+                    _vm._s(item.id) +
+                    " - " +
                     _vm._s(item.component_type.name) +
                     " - " +
                     _vm._s(item.name) +
@@ -30369,7 +30437,7 @@ var render = function() {
               var item = ref.item
               return [
                 _vm._v(
-                  "\n                " +
+                  "\n            " +
                     _vm._s(item.interval) +
                     " " +
                     _vm._s(item.intervalType)

@@ -54,13 +54,13 @@ export default new Vuex.Store({
         logsbyplainrange : [],
         components : [],
         componentTypes : [],
-        rigs : []
+        rigs : [],
 
     },
 
         mutations: {
 
-            SET_LOGSBYPLAIN (state, logs) {
+        SET_LOGSBYPLAIN (state, logs) {
             state.logsbyplainrange = logs
 
             },
@@ -193,7 +193,7 @@ export default new Vuex.Store({
 
         SET_RIGS (state, rigs) {
             state.rigs = rigs
-        },
+        }
 
     },
 
@@ -558,6 +558,7 @@ export default new Vuex.Store({
 
 
         calculatedDailySales : state => {
+
             return state.dailysales.totalSales
         },
 
@@ -565,6 +566,7 @@ export default new Vuex.Store({
 
             return state.dailysales.salesReport
         },
+
 
         onHandItems : state => {
 

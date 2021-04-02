@@ -34,7 +34,7 @@ class RigController extends Controller
         // $components =  DB::table('components') 
         // ->whereIn("id",)->get();
 
-         $rig->components()->attach($request->components);
+         $rig->components()->attach($request->components); 
 
         // $rig->refresh();
         //return $rig->components();
