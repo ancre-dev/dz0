@@ -38,7 +38,7 @@
                                             </v-select>
                                         
                                         <fieldset class="inline-form input-3">
-                                                <v-text-field label="Name/Alias" v-model="editedItem.name" required></v-text-field>
+                                                <v-text-field label="Name/Alias" v-model="editedItem.name"></v-text-field>
 
                                                 <v-text-field :class="{ hidden : editedIndex > -1 }" label="Qty" v-model.number="editedItem.qty" type="number"
                                             ></v-text-field>
@@ -50,7 +50,7 @@
                                             <fieldset class="inline-form">
                                                 <v-text-field label="SN" v-model="editedItem.SN"></v-text-field>
 
-                                                 <v-text-field class="date-time-field" type="date"
+                                                 <v-text-field class="date-time-field" type="date" :rules="req"
                                      v-model="editedItem.madeDate"
                                      label="Date of Manufacture" 
                                    ></v-text-field>
@@ -59,14 +59,14 @@
 
 
                                 <fieldset class="inline-form">
-                                    <v-text-field label="Qty Date Check" v-model="editedItem.interval" required type="number"
+                                    <v-text-field label="Qty Date Check" v-model="editedItem.interval" required type="number" :rules="req"
                                                 ></v-text-field>
                                     
-                                    <v-select v-model="editedItem.intervalType"
+                                    <v-select v-model="editedItem.intervalType" :rules="req"
                                                 :items="['days','months','years']"
                                                 item-text="Interval"
                                                 item-value="interval"
-                                                  :value="editedItem.intervalType"
+                                                :value="editedItem.intervalType"
                                                 label="Interval"
                                                 >
                                                 </v-select>
@@ -120,8 +120,9 @@
                     { text: ' ', align: 'start', sortable: true, value: 'type', }, 
                     // { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
                     // { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
-                     { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
+                     // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
                     { text: 'Date Check', align: 'start', sortable: true, value: 'intervalType', },
+                    { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
@@ -204,17 +205,9 @@
                 val || this.close()
             },
 
-            selectedRig(val) {
-
-
-            }
         },
         
         methods: {
-
-            // getCompsbyRig() {
-
-            // },
 
             edit(item) { 
 

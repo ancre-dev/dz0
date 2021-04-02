@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Component;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class ComponentController extends Controller
 {
@@ -26,11 +27,32 @@ class ComponentController extends Controller
      */
     public function store(Request $request)
     {
+
+
         
         for($i = 1; $i <= $request->qty; $i++){
 
             $tmp = $request->all();
             $tmp["name"] = $tmp["name"] ?  $tmp["name"] . " " . $i : $i;
+
+            $madeDate = new Carbon($tmp['madeDate']);
+
+
+            switch ($tmp['intervalType']) {
+
+                case 'days':
+                    $tmp["nextInspectionDate"] = $madeDate->addDays($tmp['interval']);
+                break;
+
+                case 'months':
+                    $tmp["nextInspectionDate"] = $madeDate->addMonths($tmp['interval']);
+                break;
+
+                case 'years':
+                $tmp["nextInspectionDate"] = $madeDate->addYears($tmp['interval']);
+
+                break;
+            }
 
             Component::create($tmp);
 

@@ -4,8 +4,8 @@
         <v-row>
         <v-col
             cols="12"
-            md="6"
-            lg="6"
+            md="4"
+            lg="4"
         >
         <v-btn @click="dialog = true" color="primary" dark>Add Rig</v-btn>
 
@@ -27,8 +27,8 @@
                 </v-col>
             <v-col
         cols="12"
-        md="6"
-        lg="6"
+        md="8"
+        lg="8"
       >
 
       <ComponentForm />
@@ -88,9 +88,9 @@
         data() {
             return {
                 headers: [
-                    // { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
-                    { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
-                    { text: 'Jumps until Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
+                    { text: 'ID', align: 'start', sortable: true, value: 'id', }, 
+                    { text: 'Rig', align: 'start', sortable: true, value: 'name', },
+                    // { text: 'Jumps until Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                     { text: 'Upcoming Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                     // { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
@@ -164,11 +164,7 @@
         mounted () {
             this.$store.dispatch('fetchRigs')
             this.$store.dispatch('fetchComponentTypes')
-
-
-
         },
-
 
         computed: {
             ...mapState(['rigs']),
@@ -258,25 +254,19 @@
 
                     this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
 
-console.log("this.selComponents", this.selComponents)
-
                     this.editedItem.components = Object.values(this.selComponents)
 
-                    console.log("this.editedItem.components", this.editedItem.components)
+//                    console.log("this.editedItem.components", this.editedItem.components)
 
+                    axios.post('/api/rigs', this.editedItem)
+                    .then( response => {
 
+                            this.rigs.push(this.editedItem)
+                            //this.$store.dispatch('fetchRigs') 
 
-
-                    // axios.post('/api/rigs', this.editedItem)
-                    // .then( response => {
-
-                    //         this.rigs.push(this.editedItem)
-                    //         //this.$store.dispatch('fetchRigs') 
-
-
-                    //     this.close();
+                        this.close();
                         
-                    // })
+                    })
                     .catch( err => {
                         console.log( err )
                     })

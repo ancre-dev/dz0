@@ -2318,16 +2318,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: 'type'
       }, // { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
       // { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
+      // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
       {
-        text: 'Jumps Check',
-        align: 'start',
-        sortable: true,
-        value: 'jumpNumCheck'
-      }, {
         text: 'Date Check',
         align: 'start',
         sortable: true,
         value: 'intervalType'
+      }, {
+        text: 'Next Inspection',
+        align: 'start',
+        sortable: true,
+        value: 'nextInspectionDate'
       }, {
         text: 'Description',
         align: 'start',
@@ -2393,12 +2394,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   watch: {
     dialog: function dialog(val) {
       val || this.close();
-    },
-    selectedRig: function selectedRig(val) {}
+    }
   },
   methods: {
-    // getCompsbyRig() {
-    // },
     edit: function edit(item) {
       this.editedIndex = this.components.indexOf(item);
       this.editedItem = Object.assign({}, item);
@@ -8700,18 +8698,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   data: function data() {
     return {
-      headers: [// { text: 'Type', align: 'start', sortable: true, value: 'type', }, 
-      {
-        text: 'Name/Alias',
+      headers: [{
+        text: 'ID',
+        align: 'start',
+        sortable: true,
+        value: 'id'
+      }, {
+        text: 'Rig',
         align: 'start',
         sortable: true,
         value: 'name'
-      }, {
-        text: 'Jumps until Inspection',
-        align: 'start',
-        sortable: true,
-        value: 'upcoming_inspection'
-      }, {
+      }, // { text: 'Jumps until Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
+      {
         text: 'Upcoming Inspection',
         align: 'start',
         sortable: true,
@@ -8841,15 +8839,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
-        console.log("this.selComponents", this.selComponents);
-        this.editedItem.components = Object.values(this.selComponents);
-        console.log("this.editedItem.components", this.editedItem.components) // axios.post('/api/rigs', this.editedItem)
-        // .then( response => {
-        //         this.rigs.push(this.editedItem)
-        //         //this.$store.dispatch('fetchRigs') 
-        //     this.close();
-        // })
-        ["catch"](function (err) {
+        this.editedItem.components = Object.values(this.selComponents); //                    console.log("this.editedItem.components", this.editedItem.components)
+
+        axios.post('/api/rigs', this.editedItem).then(function (response) {
+          _this2.rigs.push(_this2.editedItem); //this.$store.dispatch('fetchRigs') 
+
+
+          _this2.close();
+        })["catch"](function (err) {
           console.log(err);
         });
       }
@@ -30172,10 +30169,7 @@ var render = function() {
                                     { staticClass: "inline-form input-3" },
                                     [
                                       _c("v-text-field", {
-                                        attrs: {
-                                          label: "Name/Alias",
-                                          required: ""
-                                        },
+                                        attrs: { label: "Name/Alias" },
                                         model: {
                                           value: _vm.editedItem.name,
                                           callback: function($$v) {
@@ -30246,6 +30240,7 @@ var render = function() {
                                         staticClass: "date-time-field",
                                         attrs: {
                                           type: "date",
+                                          rules: _vm.req,
                                           label: "Date of Manufacture"
                                         },
                                         model: {
@@ -30272,7 +30267,8 @@ var render = function() {
                                         attrs: {
                                           label: "Qty Date Check",
                                           required: "",
-                                          type: "number"
+                                          type: "number",
+                                          rules: _vm.req
                                         },
                                         model: {
                                           value: _vm.editedItem.interval,
@@ -30289,6 +30285,7 @@ var render = function() {
                                       _vm._v(" "),
                                       _c("v-select", {
                                         attrs: {
+                                          rules: _vm.req,
                                           items: ["days", "months", "years"],
                                           "item-text": "Interval",
                                           "item-value": "interval",
@@ -38768,7 +38765,7 @@ var render = function() {
         [
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "6", lg: "6" } },
+            { attrs: { cols: "12", md: "4", lg: "4" } },
             [
               _c(
                 "v-btn",
@@ -38824,7 +38821,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "6", lg: "6" } },
+            { attrs: { cols: "12", md: "8", lg: "8" } },
             [_c("ComponentForm")],
             1
           ),
