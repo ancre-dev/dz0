@@ -8690,6 +8690,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -8721,7 +8735,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
-      dialog: false,
+      dialog: true,
       editedIndex: -1,
       valid: true,
       lazy: true,
@@ -8729,29 +8743,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       editedItem: {
         name: "",
         components: [],
-        // mainParachute_id : null,
-        // reserveParachute_id : null,
-        // aad_id : null,
-        // mainLineset_id : null,
-        // Dbag_id : null,
-        // Drogue_id : null,
-        // killLane_id : null,
-        // killLane_id : null,
-        // drogueBridleUpper_id : null,
-        // drogueBridleLower_id : null,
-        // closingLoop_id : null,
-        // risers_id : null,
-        // toggles_id : null,
-        // reserveHandle_id : null,
-        // cutawayHandle_id : null,
-        // freebag_id : null,
-        // reservePilotChute_id : null,
-        // slider_id : null,
-        // disk_id : null,
-        // diskCover_id : null,
-        // recoilRipcord_id : null,
-        // skyhook_id : null,
-        // sliderBumpers_id : null,
         client_id: this.$store.state.uuid
       },
       selComponents: {
@@ -8794,6 +8785,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return c.rigs.length == 0;
       });
     },
+    componentsByRig: function componentsByRig() {
+      var rig_id = this.editedItem.id;
+      return this.components.filter(function (c) {
+        var ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+        return ID == rig_id;
+      });
+    },
+    allSelectBoxes: function allSelectBoxes() {
+      return this.editedIndex === -1 ? this.componentTypes : this.componentsByRig;
+    },
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New Rig' : 'Edit Rig';
     }
@@ -8804,13 +8805,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
-    getComponentsByType: function getComponentsByType(id) {
+    getAvailableByType: function getAvailableByType(id) {
       return this.available.filter(function (c) {
         return c.component_type_id == id;
       }); //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
     },
+    getChangeComponentOptions: function getChangeComponentOptions(item) {
+      //add the Component that is currently selected
+      var allItems = this.getAvailableByType(item.component_type.id);
+      allItems.unshift(item);
+      this.selComponents[item.component_type.fieldName] = item.id;
+      return allItems;
+    },
     edit: function edit(item) {
-      this.editedIndex = this.components.indexOf(item);
+      this.editedIndex = this.rigs.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
     },
@@ -8826,8 +8834,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this2 = this;
 
-      this.editedItem.client_id = this.$store.state.uuid;
-      console.log("this.editedItem", this.editedItem);
+      this.editedItem.client_id = this.$store.state.uuid; //console.log("this.editedItem",this.editedItem)
 
       if (this.editedIndex > -1) {
         axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -38910,30 +38917,58 @@ var render = function() {
                             1
                           ),
                           _vm._v(" "),
-                          _vm._l(_vm.componentTypes, function(type) {
+                          _vm._l(_vm.allSelectBoxes, function(type) {
                             return _c(
                               "v-col",
                               { key: type.id, attrs: { cols: "3", md: "3" } },
                               [
-                                _c("v-select", {
-                                  attrs: {
-                                    items: _vm.getComponentsByType(type.id),
-                                    "item-text": "name",
-                                    "item-value": "id",
-                                    label: type.name
-                                  },
-                                  model: {
-                                    value: _vm.selComponents[type.fieldName],
-                                    callback: function($$v) {
-                                      _vm.$set(
-                                        _vm.selComponents,
-                                        type.fieldName,
-                                        $$v
-                                      )
-                                    },
-                                    expression: "selComponents[type.fieldName]"
-                                  }
-                                })
+                                _vm.editedIndex === -1
+                                  ? _c("v-select", {
+                                      attrs: {
+                                        items: _vm.getAvailableByType(type.id),
+                                        "item-text": "name",
+                                        "item-value": "id",
+                                        label: type.name
+                                      },
+                                      model: {
+                                        value:
+                                          _vm.selComponents[type.fieldName],
+                                        callback: function($$v) {
+                                          _vm.$set(
+                                            _vm.selComponents,
+                                            type.fieldName,
+                                            $$v
+                                          )
+                                        },
+                                        expression:
+                                          "selComponents[type.fieldName]"
+                                      }
+                                    })
+                                  : _c("v-select", {
+                                      attrs: {
+                                        items: _vm.getChangeComponentOptions(
+                                          type
+                                        ),
+                                        "item-text": "name",
+                                        "item-value": "id",
+                                        label: type.component_type.name
+                                      },
+                                      model: {
+                                        value:
+                                          _vm.selComponents[
+                                            type.component_type.fieldName
+                                          ],
+                                        callback: function($$v) {
+                                          _vm.$set(
+                                            _vm.selComponents,
+                                            type.component_type.fieldName,
+                                            $$v
+                                          )
+                                        },
+                                        expression:
+                                          "selComponents[type.component_type.fieldName]"
+                                      }
+                                    })
                               ],
                               1
                             )

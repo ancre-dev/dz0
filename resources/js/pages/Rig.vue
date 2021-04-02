@@ -43,21 +43,35 @@
                                 <v-spacer></v-spacer>
                             </v-toolbar>
                         <v-card-text>
-                            
+
+
                         <v-form ref="form" v-model="valid" class="row">
                             <v-col cols="3" md="3">
                                 <v-text-field :rules="req" label="Name/Alias" v-model="editedItem.name" required></v-text-field>
                             </v-col>
 
-                        <v-col cols="3" md="3" v-for="type in componentTypes" :key="type.id">
-                                <v-select v-model="selComponents[type.fieldName]"
-                                :items="getComponentsByType(type.id)"
-                                            item-text="name"
-                                            item-value="id"
-                                            :label="type.name"
-                                            >
-                                            </v-select>
-                                </v-col>
+                        
+                            <v-col cols="3" md="3" v-for="type in allSelectBoxes" :key="type.id">
+
+                                     <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]"
+                                    :items="getAvailableByType(type.id)"
+                                                item-text="name"
+                                                item-value="id"
+                                                :label="type.name"
+                                                >
+                                    </v-select>
+
+                                    <v-select v-else v-model="selComponents[type.component_type.fieldName]"
+                                    :items="getChangeComponentOptions(type)"
+                                                item-text="name"
+                                                item-value="id"
+                                                :label="type.component_type.name"
+                                                >
+                                    </v-select>
+
+
+                                    </v-col>
+                        
 
                             </v-form>
 
@@ -96,7 +110,7 @@
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
 
-                dialog: false,
+                dialog: true,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -105,29 +119,6 @@
                 editedItem : {
                     name : "",
                     components : [],
-                    // mainParachute_id : null,
-                    // reserveParachute_id : null,
-                    // aad_id : null,
-                    // mainLineset_id : null,
-                    // Dbag_id : null,
-                    // Drogue_id : null,
-                    // killLane_id : null,
-                    // killLane_id : null,
-                    // drogueBridleUpper_id : null,
-                    // drogueBridleLower_id : null,
-                    // closingLoop_id : null,
-                    // risers_id : null,
-                    // toggles_id : null,
-                    // reserveHandle_id : null,
-                    // cutawayHandle_id : null,
-                    // freebag_id : null,
-                    // reservePilotChute_id : null,
-                    // slider_id : null,
-                    // disk_id : null,
-                    // diskCover_id : null,
-                    // recoilRipcord_id : null,
-                    // skyhook_id : null,
-                    // sliderBumpers_id : null,
                     client_id : this.$store.state.uuid
                 },
 
@@ -181,6 +172,25 @@
 
             },
 
+            componentsByRig() {
+
+
+                const rig_id = this.editedItem.id
+                
+                return this.components.filter(function(c) {
+
+                    const ID = c.rigs.length > 0 ? c.rigs[0].id : 0
+
+                    return ID == rig_id
+                })
+
+            },
+
+            allSelectBoxes() {
+
+                return this.editedIndex === -1 ? this.componentTypes : this.componentsByRig
+            },
+
             formTitle () {
                 return this.editedIndex === -1 ? 'New Rig' : 'Edit Rig'
             },
@@ -199,7 +209,8 @@
         methods: {
 
 
-            getComponentsByType(id) {
+
+            getAvailableByType(id) {
 
             return this.available.filter(function(c) {
                 return c.component_type_id == id
@@ -208,14 +219,26 @@
                 //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
             },
 
+            getChangeComponentOptions (item) { //add the Component that is currently selected
+
+
+                const allItems = this.getAvailableByType(item.component_type.id) 
+                allItems.unshift(item)
+
+
+                this.selComponents[item.component_type.fieldName] = item.id
+
+                return allItems
+
+            },
+
+
             edit(item) { 
 
-                this.editedIndex = this.components.indexOf(item);
+                this.editedIndex = this.rigs.indexOf(item);
                 this.editedItem = Object.assign({}, item)
-
-
-
                 this.dialog = true
+
             },
 
             close () {
@@ -232,7 +255,7 @@
 
                 this.editedItem.client_id = this.$store.state.uuid
 
-                console.log("this.editedItem",this.editedItem)
+                //console.log("this.editedItem",this.editedItem)
 
                 if (this.editedIndex > -1) {
 
