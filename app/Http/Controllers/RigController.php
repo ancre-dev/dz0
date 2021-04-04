@@ -24,7 +24,7 @@ class RigController extends Controller
         ->leftJoin('component_rig','rigs.id','=','component_rig.rig_id')
         ->leftJoin('components','component_rig.component_id','=','components.id')
         ->groupBy('rigs.id')
-        ->get(['rigs.id', DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 'rigs.name']);
+        ->get(['rigs.id', 'rigs.status', DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 'rigs.name']);
 
 
        // dd(DB::getQueryLog());
@@ -71,8 +71,21 @@ class RigController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $rig = Rig::find($id);
+        $rig->update($request->all());
+        $rig->components()->sync($request->components);
+
+        return $rig;
     }
+
+
+    // public function updateStatus(Request $request, $id)
+    // {
+    //     $rig = Rig::find($id);
+    //     $rig->components()->sync($request->components);
+
+    //     return $rig;
+    // }
 
     /**
      * Remove the specified resource from storage.

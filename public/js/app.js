@@ -8704,6 +8704,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -8728,14 +8731,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'upcoming_inspection'
-      }, // { text: 'Description', align: 'start', sortable: true, value: 'description', },
-      {
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'status'
+      }, {
         text: '',
         align: 'start',
         sortable: true,
         value: 'actions'
       }],
-      dialog: true,
+      dialog: false,
       editedIndex: -1,
       valid: true,
       lazy: true,
@@ -8770,6 +8777,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         // sliderBumpers_id : null
 
       },
+      rigSwitches: [],
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }]
@@ -8805,6 +8813,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    updateRigStatus: function updateRigStatus(item) {
+      var _this = this;
+
+      console.log(item);
+      this.editedIndex = this.rigs.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
+        //Object.assign(this.components[this.editedIndex], this.editedItem)
+        //this.$store.dispatch('fetchRigs')
+        //this.$store.dispatch('fetchComponents')
+        _this.close();
+      })["catch"](function (err) {
+        console.log(err);
+      }); // this.save()
+    },
+    getSwitchLabel: function getSwitchLabel(val) {
+      return val ? 'Online' : 'Offline';
+    },
     getAvailableByType: function getAvailableByType(id) {
       return this.available.filter(function (c) {
         return c.component_type_id == id;
@@ -8813,8 +8839,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     getChangeComponentOptions: function getChangeComponentOptions(item) {
       //add the Component that is currently selected
       var allItems = this.getAvailableByType(item.component_type.id);
-      allItems.unshift(item);
-      this.selComponents[item.component_type.fieldName] = item.id;
+      allItems.unshift(item); //this.selComponents[item.component_type.fieldName] = item.id
+
       return allItems;
     },
     edit: function edit(item) {
@@ -8823,36 +8849,42 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.dialog = true;
     },
     close: function close() {
-      var _this = this;
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
-      this.editedItem.client_id = this.$store.state.uuid; //console.log("this.editedItem",this.editedItem)
+      //                 console.log("editedItem",this.editedItem)
+      //                 console.log("Index",this.editedIndex)
+      // return
+      this.editedItem.client_id = this.$store.state.uuid;
+      this.editedItem.components = Object.values(this.selComponents); //console.log("this.editedItem",this.editedItem)
 
       if (this.editedIndex > -1) {
         axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.components[_this2.editedIndex], _this2.editedItem);
+          //Object.assign(this.components[this.editedIndex], this.editedItem)
+          _this3.$store.dispatch('fetchRigs');
 
-          _this2.close();
+          _this3.$store.dispatch('fetchComponents');
+
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
-        this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
-        this.editedItem.components = Object.values(this.selComponents); //                    console.log("this.editedItem.components", this.editedItem.components)
+        this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "; //                    console.log("this.editedItem.components", this.editedItem.components)
 
         axios.post('/api/rigs', this.editedItem).then(function (response) {
-          _this2.rigs.push(_this2.editedItem); //this.$store.dispatch('fetchRigs') 
+          _this3.rigs.push(_this3.editedItem); //this.$store.dispatch('fetchRigs')
 
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -38819,6 +38851,33 @@ var render = function() {
                         )
                       ]
                     }
+                  },
+                  {
+                    key: "item.status",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("v-switch", {
+                          attrs: {
+                            success: item.status,
+                            inset: "",
+                            label: _vm.getSwitchLabel(item.status)
+                          },
+                          on: {
+                            change: function($event) {
+                              return _vm.updateRigStatus(item)
+                            }
+                          },
+                          model: {
+                            value: item.status,
+                            callback: function($$v) {
+                              _vm.$set(item, "status", $$v)
+                            },
+                            expression: "item.status"
+                          }
+                        })
+                      ]
+                    }
                   }
                 ])
               })
@@ -38944,31 +39003,43 @@ var render = function() {
                                           "selComponents[type.fieldName]"
                                       }
                                     })
-                                  : _c("v-select", {
-                                      attrs: {
-                                        items: _vm.getChangeComponentOptions(
-                                          type
-                                        ),
-                                        "item-text": "name",
-                                        "item-value": "id",
-                                        label: type.component_type.name
-                                      },
-                                      model: {
-                                        value:
-                                          _vm.selComponents[
-                                            type.component_type.fieldName
-                                          ],
-                                        callback: function($$v) {
-                                          _vm.$set(
-                                            _vm.selComponents,
-                                            type.component_type.fieldName,
-                                            $$v
+                                  : _c(
+                                      "div",
+                                      [
+                                        _c("label", [
+                                          _vm._v(
+                                            _vm._s(type.component_type.name)
                                           )
-                                        },
-                                        expression:
-                                          "selComponents[type.component_type.fieldName]"
-                                      }
-                                    })
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("v-select", {
+                                          attrs: {
+                                            items: _vm.getChangeComponentOptions(
+                                              type
+                                            ),
+                                            "item-text": "name",
+                                            "item-value": "id",
+                                            label: type.name
+                                          },
+                                          model: {
+                                            value:
+                                              _vm.selComponents[
+                                                type.component_type.fieldName
+                                              ],
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                _vm.selComponents,
+                                                type.component_type.fieldName,
+                                                $$v
+                                              )
+                                            },
+                                            expression:
+                                              "selComponents[type.component_type.fieldName]"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    )
                               ],
                               1
                             )

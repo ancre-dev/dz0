@@ -14,15 +14,20 @@
                 :items="rigs"
                 :items-per-page="10"
                 class="elevation-1">
-                    <template v-slot:item.actions="{ item }">
+                <template v-slot:item.actions="{ item }">
             
                     <v-btn icon small @click="edit(item)">
                       <v-icon center>mdi-pencil</v-icon> 
                     </v-btn>
-                    </template>
+                </template>
             
-                    <!-- <template v-slot:item.intervalType="{ item }">
-                    {{item.interval}} {{item.intervalType}}</template> -->
+                    <template v-slot:item.status="{ item }">
+                        <v-switch :success="item.status" @change="updateRigStatus(item)"
+                              v-model="item.status"
+                              inset
+                              :label="getSwitchLabel(item.status)"
+                            ></v-switch>
+                    </template>
                 </v-data-table>
                 </v-col>
             <v-col
@@ -53,28 +58,26 @@
                         
                             <v-col cols="3" md="3" v-for="type in allSelectBoxes" :key="type.id">
 
-                                     <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]"
+                                <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]"
                                     :items="getAvailableByType(type.id)"
                                                 item-text="name"
                                                 item-value="id"
                                                 :label="type.name"
                                                 >
-                                    </v-select>
+                                </v-select>
 
-                                    <v-select v-else v-model="selComponents[type.component_type.fieldName]"
-                                    :items="getChangeComponentOptions(type)"
-                                                item-text="name"
-                                                item-value="id"
-                                                :label="type.component_type.name"
-                                                >
-                                    </v-select>
-
-
+                                <div v-else>
+                                    <label >{{type.component_type.name}}</label>
+                                        <v-select v-model="selComponents[type.component_type.fieldName]"
+                                        :items="getChangeComponentOptions(type)"
+                                                    item-text="name"
+                                                    item-value="id"
+                                                    :label="type.name"
+                                                    >
+                                        </v-select>
+                                </div>
                                     </v-col>
-                        
-
                             </v-form>
-
                             
                         </v-card-text>
                         <v-card-actions>
@@ -106,11 +109,11 @@
                     { text: 'Rig', align: 'start', sortable: true, value: 'name', },
                     // { text: 'Jumps until Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                     { text: 'Upcoming Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
-                    // { text: 'Description', align: 'start', sortable: true, value: 'description', },
+                     { text: '', align: 'start', sortable: true, value: 'status', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
 
-                dialog: true,
+                dialog: false,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -147,6 +150,8 @@
                     // skyhook_id : null,
                     // sliderBumpers_id : null
                 },
+
+                rigSwitches : [],
 
                 req: [ v => !!(v && v.length) || 'Item is required'],
             }
@@ -196,6 +201,9 @@
             },
 
 
+            
+
+
         },
 
         watch: {
@@ -209,6 +217,39 @@
         methods: {
 
 
+            updateRigStatus(item) {
+
+
+                console.log(item)
+
+                this.editedIndex = this.rigs.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+
+                axios.put('/api/rigs/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            //Object.assign(this.components[this.editedIndex], this.editedItem)
+                            //this.$store.dispatch('fetchRigs')
+                            //this.$store.dispatch('fetchComponents')
+                            
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+                // this.save()
+
+
+            },
+
+            getSwitchLabel(val) {
+
+                return val ? 'Online' : 'Offline'
+            },
+
 
             getAvailableByType(id) {
 
@@ -220,22 +261,16 @@
             },
 
             getChangeComponentOptions (item) { //add the Component that is currently selected
-
-
                 const allItems = this.getAvailableByType(item.component_type.id) 
                 allItems.unshift(item)
-
-
-                this.selComponents[item.component_type.fieldName] = item.id
-
+                //this.selComponents[item.component_type.fieldName] = item.id
                 return allItems
-
             },
 
 
             edit(item) { 
 
-                this.editedIndex = this.rigs.indexOf(item);
+                this.editedIndex = this.rigs.indexOf(item)
                 this.editedItem = Object.assign({}, item)
                 this.dialog = true
 
@@ -253,8 +288,12 @@
 
               save () {
 
-                this.editedItem.client_id = this.$store.state.uuid
+//                 console.log("editedItem",this.editedItem)
+//                 console.log("Index",this.editedIndex)
 
+// return
+                this.editedItem.client_id = this.$store.state.uuid
+                this.editedItem.components = Object.values(this.selComponents)  
                 //console.log("this.editedItem",this.editedItem)
 
                 if (this.editedIndex > -1) {
@@ -263,7 +302,9 @@
                     axios.put('/api/rigs/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.components[this.editedIndex], this.editedItem)
+                            //Object.assign(this.components[this.editedIndex], this.editedItem)
+                            this.$store.dispatch('fetchRigs')
+                            this.$store.dispatch('fetchComponents')
                             
                             this.close();
                             
@@ -277,7 +318,7 @@
 
                     this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
 
-                    this.editedItem.components = Object.values(this.selComponents)
+                    
 
 //                    console.log("this.editedItem.components", this.editedItem.components)
 
@@ -285,7 +326,7 @@
                     .then( response => {
 
                             this.rigs.push(this.editedItem)
-                            //this.$store.dispatch('fetchRigs') 
+                            //this.$store.dispatch('fetchRigs')
 
                         this.close();
                         
