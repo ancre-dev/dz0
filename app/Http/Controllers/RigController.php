@@ -79,6 +79,15 @@ class RigController extends Controller
     }
 
 
+    public function updateStatus(Request $request, $id)
+    {
+        $rig = Rig::find($id);
+        $rig->update(['status' => $request->status]);
+
+        return $rig;
+    }
+
+
     // public function updateStatus(Request $request, $id)
     // {
     //     $rig = Rig::find($id);

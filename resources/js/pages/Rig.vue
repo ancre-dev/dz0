@@ -22,7 +22,7 @@
                 </template>
             
                     <template v-slot:item.status="{ item }">
-                        <v-switch :success="item.status" @change="updateRigStatus(item)"
+                        <v-switch :success="item.status == 1 ? true : false" @change="updateRigStatus(item)"
                               v-model="item.status"
                               inset
                               :label="getSwitchLabel(item.status)"
@@ -52,23 +52,28 @@
 
                         <v-form ref="form" v-model="valid" class="row">
                             <v-col cols="3" md="3">
-                                <v-text-field :rules="req" label="Name/Alias" v-model="editedItem.name" required></v-text-field>
+                                <v-text-field v-if="editedIndex === -1" :rules="req" label="Number/Reference" v-model="editedItem.name" required></v-text-field>
+
+                                <div v-else>
+                                    <label>Number/Reference</label>
+                                    <v-text-field :rules="req" v-model="editedItem.name" required></v-text-field>
+                                </div>
                             </v-col>
 
                         
                             <v-col cols="3" md="3" v-for="type in allSelectBoxes" :key="type.id">
-
-                                <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]"
+                                <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]" :rules="req"
                                     :items="getAvailableByType(type.id)"
                                                 item-text="name"
                                                 item-value="id"
                                                 :label="type.name"
+                                                :value="selComponents[type.fieldName]"
                                                 >
                                 </v-select>
 
                                 <div v-else>
                                     <label >{{type.component_type.name}}</label>
-                                        <v-select v-model="selComponents[type.component_type.fieldName]"
+                                        <v-select v-model="selComponents[type.component_type.fieldName]" :rules="req"
                                         :items="getChangeComponentOptions(type)"
                                                     item-text="name"
                                                     item-value="id"
@@ -105,7 +110,7 @@
         data() {
             return {
                 headers: [
-                    { text: 'ID', align: 'start', sortable: true, value: 'id', }, 
+                    //  
                     { text: 'Rig', align: 'start', sortable: true, value: 'name', },
                     // { text: 'Jumps until Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                     { text: 'Upcoming Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
@@ -153,7 +158,8 @@
 
                 rigSwitches : [],
 
-                req: [ v => !!(v && v.length) || 'Item is required'],
+                //req: [ v => !!(v && v.length) || 'Item is required'],
+                req: [(v) => !!v || "Item is required"],
             }
         },
 
@@ -219,19 +225,12 @@
 
             updateRigStatus(item) {
 
-
-                console.log(item)
-
                 this.editedIndex = this.rigs.indexOf(item)
                 this.editedItem = Object.assign({}, item)
 
 
-                axios.put('/api/rigs/' + this.editedItem.id, this.editedItem)
+                axios.put('/api/rigs/updateStatus/' + this.editedItem.id, this.editedItem)
                         .then( response => {
-
-                            //Object.assign(this.components[this.editedIndex], this.editedItem)
-                            //this.$store.dispatch('fetchRigs')
-                            //this.$store.dispatch('fetchComponents')
                             
                             this.close();
                             
@@ -239,9 +238,6 @@
                         .catch( err => {
                             console.log( err )
                         })
-
-                // this.save()
-
 
             },
 
@@ -318,15 +314,16 @@
 
                     this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
 
-                    
+                    this.editedItem.status = 1                    
 
 //                    console.log("this.editedItem.components", this.editedItem.components)
 
                     axios.post('/api/rigs', this.editedItem)
                     .then( response => {
 
-                            this.rigs.push(this.editedItem)
-                            //this.$store.dispatch('fetchRigs')
+                            //this.rigs.push(this.editedItem)
+                            this.$store.dispatch('fetchComponents')
+                            this.$store.dispatch('fetchRigs')
 
                         this.close();
                         

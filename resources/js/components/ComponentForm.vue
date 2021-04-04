@@ -14,7 +14,6 @@
                 <v-btn @click="dialog = true" color="primary" dark>Add Component</v-btn>
             </v-toolbar>
 
-
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                     <v-card color="lighten-1">
                         <v-toolbar>
@@ -106,6 +105,15 @@
 
                 <template v-slot:item.intervalType="{ item }">
                 {{item.interval}} {{item.intervalType}}</template>
+
+
+                <template v-slot:item.status="{ item }">
+                        <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
+                              v-model="item.status"
+                              inset
+                              :label="getSwitchLabel(item.status)"
+                            ></v-switch>
+                    </template>
             </v-data-table>
     </div>
 </template>
@@ -124,6 +132,7 @@
                     { text: 'Date Check', align: 'start', sortable: true, value: 'intervalType', },
                     { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
+                    { text: '', align: 'start', sortable: true, value: 'status', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
 
@@ -162,6 +171,7 @@
         computed: {
             ...mapState(['components']),
             ...mapState(['componentTypes']),
+            ...mapState(['rigs']),
 
             rigsDropBox() {
                 
@@ -170,7 +180,7 @@
                                   
                                 }]
 
-                 return allItems.concat(this.$store.state.rigs)
+                 return allItems.concat(this.rigs)
             },
 
             componentsByRig() {
@@ -208,6 +218,38 @@
         },
         
         methods: {
+
+            updateStatus(item) {
+
+                this.editedIndex = this.components.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+                axios.put('/api/components/updateStatus/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+                            
+
+                            const selectedRig = this.selectedRig,
+                            newStatus = this.editedItem.status
+
+                           this.rigs.forEach( function(r) {
+
+                            r.status = r.id == selectedRig ? newStatus : r.status
+
+                           })
+
+                        this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+            },
+
+            getSwitchLabel(val) {
+
+                return val ? 'Online' : 'Offline'
+            },
 
             edit(item) { 
 

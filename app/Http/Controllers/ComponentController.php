@@ -85,6 +85,17 @@ class ComponentController extends Controller
         return $component->update($request->all());
     }
 
+
+    public function updateStatus(Request $request, $id)
+    {
+        $component = Component::find($id);
+         $component->update(['status' => $request->status]);
+
+         $component->rigs()->update(['status' => $request->status]);
+
+         return $component;
+    }
+
     /**
      * Remove the specified component from storage.
      *

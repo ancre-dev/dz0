@@ -171,6 +171,29 @@
         
         methods: {
 
+            updateStatus(item) {
+
+                this.editedIndex = this.rigs.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+
+                axios.put('/api/components/updateStatus' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+                            
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+            },
+
+            getSwitchLabel(val) {
+
+                return val ? 'Online' : 'Offline'
+            },
+
             edit(item) { 
 
                 this.editedIndex = this.components.indexOf(item);

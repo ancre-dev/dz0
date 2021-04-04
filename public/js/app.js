@@ -2307,6 +2307,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2334,6 +2342,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'description'
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'status'
       }, {
         text: '',
         align: 'start',
@@ -2366,13 +2379,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('fetchComponents');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs'])), {}, {
     rigsDropBox: function rigsDropBox() {
       var allItems = [{
         id: null,
         name: "Available Components (no Rig)"
       }];
-      return allItems.concat(this.$store.state.rigs);
+      return allItems.concat(this.rigs);
     },
     componentsByRig: function componentsByRig() {
       if (!this.selectedRig) {
@@ -2397,44 +2410,65 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    updateStatus: function updateStatus(item) {
+      var _this = this;
+
+      this.editedIndex = this.components.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      axios.put('/api/components/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
+        var selectedRig = _this.selectedRig,
+            newStatus = _this.editedItem.status;
+
+        _this.rigs.forEach(function (r) {
+          r.status = r.id == selectedRig ? newStatus : r.status;
+        });
+
+        _this.close();
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    getSwitchLabel: function getSwitchLabel(val) {
+      return val ? 'Online' : 'Offline';
+    },
     edit: function edit(item) {
       this.editedIndex = this.components.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
     },
     close: function close() {
-      var _this = this;
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.editedItem.client_id = this.$store.state.uuid;
       this.editedItem.description = this.editedItem.description ? this.editedItem.description : " -- ";
 
       if (this.editedIndex > -1) {
         axios.put('/api/components/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.components[_this2.editedIndex], _this2.editedItem);
+          Object.assign(_this3.components[_this3.editedIndex], _this3.editedItem);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
         axios.post('/api/components', this.editedItem).then(function (response) {
-          if (_this2.editedItem.qty == 1) {
-            _this2.components.push(_this2.editedItem);
+          if (_this3.editedItem.qty == 1) {
+            _this3.components.push(_this3.editedItem);
           } else {
-            _this2.$store.dispatch('fetchComponents');
+            _this3.$store.dispatch('fetchComponents');
           }
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -4611,44 +4645,58 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    updateStatus: function updateStatus(item) {
+      var _this = this;
+
+      this.editedIndex = this.rigs.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      axios.put('/api/components/updateStatus' + this.editedItem.id, this.editedItem).then(function (response) {
+        _this.close();
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    getSwitchLabel: function getSwitchLabel(val) {
+      return val ? 'Online' : 'Offline';
+    },
     edit: function edit(item) {
       this.editedIndex = this.components.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
     },
     close: function close() {
-      var _this = this;
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.editedItem.client_id = this.$store.state.uuid;
       this.editedItem.description = this.editedItem.description ? this.editedItem.description : " -- ";
 
       if (this.editedIndex > -1) {
         axios.put('/api/components/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.components[_this2.editedIndex], _this2.editedItem);
+          Object.assign(_this3.components[_this3.editedIndex], _this3.editedItem);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
         axios.post('/api/components', this.editedItem).then(function (response) {
-          if (_this2.editedItem.qty == 1) {
-            _this2.components.push(_this2.editedItem);
+          if (_this3.editedItem.qty == 1) {
+            _this3.components.push(_this3.editedItem);
           } else {
-            _this2.$store.dispatch('fetchComponents');
+            _this3.$store.dispatch('fetchComponents');
           }
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -8707,6 +8755,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -8715,12 +8768,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   data: function data() {
     return {
-      headers: [{
-        text: 'ID',
-        align: 'start',
-        sortable: true,
-        value: 'id'
-      }, {
+      headers: [//  
+      {
         text: 'Rig',
         align: 'start',
         sortable: true,
@@ -8778,8 +8827,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       },
       rigSwitches: [],
+      //req: [ v => !!(v && v.length) || 'Item is required'],
       req: [function (v) {
-        return !!(v && v.length) || 'Item is required';
+        return !!v || "Item is required";
       }]
     };
   },
@@ -8816,17 +8866,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     updateRigStatus: function updateRigStatus(item) {
       var _this = this;
 
-      console.log(item);
       this.editedIndex = this.rigs.indexOf(item);
       this.editedItem = Object.assign({}, item);
-      axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
-        //Object.assign(this.components[this.editedIndex], this.editedItem)
-        //this.$store.dispatch('fetchRigs')
-        //this.$store.dispatch('fetchComponents')
+      axios.put('/api/rigs/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
         _this.close();
       })["catch"](function (err) {
         console.log(err);
-      }); // this.save()
+      });
     },
     getSwitchLabel: function getSwitchLabel(val) {
       return val ? 'Online' : 'Offline';
@@ -8878,11 +8924,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       } else {
-        this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "; //                    console.log("this.editedItem.components", this.editedItem.components)
+        this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
+        this.editedItem.status = 1; //                    console.log("this.editedItem.components", this.editedItem.components)
 
         axios.post('/api/rigs', this.editedItem).then(function (response) {
-          _this3.rigs.push(_this3.editedItem); //this.$store.dispatch('fetchRigs')
+          //this.rigs.push(this.editedItem)
+          _this3.$store.dispatch('fetchComponents');
 
+          _this3.$store.dispatch('fetchRigs');
 
           _this3.close();
         })["catch"](function (err) {
@@ -30480,6 +30529,33 @@ var render = function() {
                 )
               ]
             }
+          },
+          {
+            key: "item.status",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c("v-switch", {
+                  attrs: {
+                    success: item.status == 1 ? true : false,
+                    inset: "",
+                    label: _vm.getSwitchLabel(item.status)
+                  },
+                  on: {
+                    change: function($event) {
+                      return _vm.updateStatus(item)
+                    }
+                  },
+                  model: {
+                    value: item.status,
+                    callback: function($$v) {
+                      _vm.$set(item, "status", $$v)
+                    },
+                    expression: "item.status"
+                  }
+                })
+              ]
+            }
           }
         ])
       })
@@ -38859,7 +38935,7 @@ var render = function() {
                       return [
                         _c("v-switch", {
                           attrs: {
-                            success: item.status,
+                            success: item.status == 1 ? true : false,
                             inset: "",
                             label: _vm.getSwitchLabel(item.status)
                           },
@@ -38958,20 +39034,43 @@ var render = function() {
                             "v-col",
                             { attrs: { cols: "3", md: "3" } },
                             [
-                              _c("v-text-field", {
-                                attrs: {
-                                  rules: _vm.req,
-                                  label: "Name/Alias",
-                                  required: ""
-                                },
-                                model: {
-                                  value: _vm.editedItem.name,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.editedItem, "name", $$v)
-                                  },
-                                  expression: "editedItem.name"
-                                }
-                              })
+                              _vm.editedIndex === -1
+                                ? _c("v-text-field", {
+                                    attrs: {
+                                      rules: _vm.req,
+                                      label: "Number/Reference",
+                                      required: ""
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.name,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "name", $$v)
+                                      },
+                                      expression: "editedItem.name"
+                                    }
+                                  })
+                                : _c(
+                                    "div",
+                                    [
+                                      _c("label", [_vm._v("Number/Reference")]),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        attrs: { rules: _vm.req, required: "" },
+                                        model: {
+                                          value: _vm.editedItem.name,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "name",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.name"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  )
                             ],
                             1
                           ),
@@ -38984,10 +39083,12 @@ var render = function() {
                                 _vm.editedIndex === -1
                                   ? _c("v-select", {
                                       attrs: {
+                                        rules: _vm.req,
                                         items: _vm.getAvailableByType(type.id),
                                         "item-text": "name",
                                         "item-value": "id",
-                                        label: type.name
+                                        label: type.name,
+                                        value: _vm.selComponents[type.fieldName]
                                       },
                                       model: {
                                         value:
@@ -39014,6 +39115,7 @@ var render = function() {
                                         _vm._v(" "),
                                         _c("v-select", {
                                           attrs: {
+                                            rules: _vm.req,
                                             items: _vm.getChangeComponentOptions(
                                               type
                                             ),
