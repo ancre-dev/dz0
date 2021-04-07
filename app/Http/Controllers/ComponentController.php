@@ -91,9 +91,11 @@ class ComponentController extends Controller
         $component = Component::find($id);
          $component->update(['status' => $request->status]);
 
-         $component->rigs()->update(['status' => $request->status]);
+         if ($request->updateRig ){
+                  $component->rigs()->update(['status' => $request->status]);
+              }
 
-         return $component;
+         return $component->updateRig;
     }
 
     /**

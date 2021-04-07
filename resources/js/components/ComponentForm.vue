@@ -219,10 +219,42 @@
         
         methods: {
 
+            showSnack(item) {
+                  this.$emit('showSnack', item)
+
+                },
+
             updateStatus(item) {
 
                 this.editedIndex = this.components.indexOf(item)
                 this.editedItem = Object.assign({}, item)
+
+
+                const rid_id = item.rigs.length > 0 ? item.rigs[0].id : 0,
+
+                offline = this.components.filter(function(c) {
+
+
+                        const rig_ID = c.rigs.length > 0 ? c.rigs[0].id : 0
+
+                        return rig_ID == rid_id && c.status == 0
+                      })
+
+
+
+                console.log("offline", offline)
+
+                console.log(item.status)
+
+                this.editedItem.updateRig = true
+
+                if ( offline.length > 0 && item.status ) {
+
+                     //this.$emit('showSnack')
+
+                     this.editedItem.updateRig = false
+
+                } 
 
                 axios.put('/api/components/updateStatus/' + this.editedItem.id, this.editedItem)
                         .then( response => {
@@ -231,18 +263,24 @@
                             const selectedRig = this.selectedRig,
                             newStatus = this.editedItem.status
 
-                           this.rigs.forEach( function(r) {
+                            if (this.editedItem.updateRig )
 
-                            r.status = r.id == selectedRig ? newStatus : r.status
-
-                           })
-
+                               {
+                                this.rigs.forEach( function(r) {
+                               
+                                    r.status = r.id == selectedRig ? newStatus : r.status
+                               
+                                })
+                               }
                         this.close();
                             
                         })
                         .catch( err => {
                             console.log( err )
                         })
+                    
+
+
 
             },
 

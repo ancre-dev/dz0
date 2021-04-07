@@ -464,9 +464,11 @@ GROUP BY jumps.id
             if( empty($bookingItems) ) {
 
               $bookingCharges = [];
-
+DB::enableQueryLog(); // Enable query log
               $pckg = Merch::where('code','=', $jump->code)->first();
 
+            //dd(DB::getQueryLog());
+              return DB::getQueryLog();
 
               $bookingCharges[$pckg->id] = array('price' => $jump->price,
                 'notes' => $pckg->name

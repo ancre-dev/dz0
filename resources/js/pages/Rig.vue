@@ -36,7 +36,7 @@
         lg="8"
       >
 
-      <ComponentForm />
+      <ComponentForm @showSnack="showSnack" />
 
             </v-col>
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="98%">
@@ -95,6 +95,23 @@
                 
         </v-row>
 
+
+<v-snackbar
+                v-model="snackbar"
+              >
+                {{ snackbartext }} 
+
+                <template v-slot:action="{ attrs }">
+                  <v-btn
+                    color="orange"
+                    text
+                    v-bind="attrs"
+                    @click="snackbar = false"
+                  >
+                    Close
+                  </v-btn>
+                </template>
+              </v-snackbar>
     </v-main>
 </template>
 
@@ -117,6 +134,9 @@
                      { text: '', align: 'start', sortable: true, value: 'status', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
+
+                snackbar : false,
+                snackbartext : "This Rig has Offline Components",
 
                 dialog: false,
                 editedIndex: -1,
@@ -155,8 +175,6 @@
                     // skyhook_id : null,
                     // sliderBumpers_id : null
                 },
-
-                rigSwitches : [],
 
                 //req: [ v => !!(v && v.length) || 'Item is required'],
                 req: [(v) => !!v || "Item is required"],
@@ -222,22 +240,46 @@
         
         methods: {
 
+            showSnack(){
+                this.snackbar = true
+            },
+
 
             updateRigStatus(item) {
 
-                this.editedIndex = this.rigs.indexOf(item)
-                this.editedItem = Object.assign({}, item)
+
+                const offline = this.components.filter(function(c) {
+
+                    const ID = c.rigs.length > 0 ? c.rigs[0].id : 0
+
+                    return ID == item.id && c.status == 0
+                })
+ 
+
+                if ( offline.length > 0 && item.status ) {
+
+                    this.snackbar = true
+                    item.status = false
 
 
-                axios.put('/api/rigs/updateStatus/' + this.editedItem.id, this.editedItem)
+                    } else {
+
+                        this.editedIndex = this.rigs.indexOf(item)
+                        this.editedItem = Object.assign({}, item)
+                
+                
+                    axios.put('/api/rigs/updateStatus/' + this.editedItem.id, this.editedItem)
                         .then( response => {
-                            
-                            this.close();
-                            
+                                            
+                                this.close();
+                                            
                         })
                         .catch( err => {
                             console.log( err )
-                        })
+                    })
+
+
+                }
 
             },
 
@@ -250,7 +292,7 @@
             getAvailableByType(id) {
 
             return this.available.filter(function(c) {
-                return c.component_type_id == id
+                return c.component_type_id == id && c.status == 1
               }) 
 
                 //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']

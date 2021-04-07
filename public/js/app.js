@@ -2410,18 +2410,37 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    showSnack: function showSnack(item) {
+      this.$emit('showSnack', item);
+    },
     updateStatus: function updateStatus(item) {
       var _this = this;
 
       this.editedIndex = this.components.indexOf(item);
       this.editedItem = Object.assign({}, item);
+      var rid_id = item.rigs.length > 0 ? item.rigs[0].id : 0,
+          offline = this.components.filter(function (c) {
+        var rig_ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+        return rig_ID == rid_id && c.status == 0;
+      });
+      console.log("offline", offline);
+      console.log(item.status);
+      this.editedItem.updateRig = true;
+
+      if (offline.length > 0 && item.status) {
+        //this.$emit('showSnack')
+        this.editedItem.updateRig = false;
+      }
+
       axios.put('/api/components/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
         var selectedRig = _this.selectedRig,
             newStatus = _this.editedItem.status;
 
-        _this.rigs.forEach(function (r) {
-          r.status = r.id == selectedRig ? newStatus : r.status;
-        });
+        if (_this.editedItem.updateRig) {
+          _this.rigs.forEach(function (r) {
+            r.status = r.id == selectedRig ? newStatus : r.status;
+          });
+        }
 
         _this.close();
       })["catch"](function (err) {
@@ -3780,10 +3799,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
-    return {
+    var _ref;
+
+    return _ref = {
       headers: [{
         text: '',
         value: 'data-table-expand'
@@ -3797,24 +3828,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'price'
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'actions'
       }],
       dialog: false,
       editedIndex: -1,
       valid: true,
       lazy: true,
-      isEditing: null,
-      addon_data: {
-        'name': '',
-        'price': '',
-        'category': 'addons'
-      },
-      nameRules: [function (v) {
-        return !!v || 'Name is required';
-      }],
-      priceRules: [function (v) {
-        return !!v || 'Price is required';
-      }]
-    };
+      isEditing: null
+    }, _defineProperty(_ref, "editedIndex", -1), _defineProperty(_ref, "editedItem", {
+      'name': '',
+      'price': '',
+      'category': 'addons'
+    }), _defineProperty(_ref, "nameRules", [function (v) {
+      return !!v || 'Name is required';
+    }]), _defineProperty(_ref, "priceRules", [function (v) {
+      return !!v || 'Price is required';
+    }]), _ref;
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchAddons');
@@ -3839,19 +3872,57 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this.editedIndex = -1;
       });
     },
-    createAddon: function createAddon() {
+    edit: function edit(item) {
+      this.editedIndex = this.addons.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    // createAddon() {
+    // axios.post('/api/merch', this.editedItem)
+    //     .then( response => {
+    //          var new_row = {
+    //         'name': response.data.name,
+    //         'price': response.data.price,
+    //         }
+    //         this.dialog = false;
+    //         this.addons.push(new_row);
+    //         this.$refs.form.reset();
+    //     })
+    //     .catch( err => {
+    //         console.log( err )
+    //     })
+    // },
+    save: function save() {
       var _this2 = this;
 
-      axios.post('/api/merch', this.addon_data).then(function (response) {
-        var new_row = {
-          'name': response.data.name,
-          'price': response.data.price
-        };
-        _this2.dialog = false;
+      if (this.editedIndex > -1) {
+        axios.put('/api/merch/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.addons[_this2.editedIndex], _this2.editedItem);
 
-        _this2.addons.push(new_row);
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        axios.post('/api/merch', this.editedItem).then(function (response) {
+          _this2.addons.push(_this2.editedItem);
 
-        _this2.$refs.form.reset();
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
+    },
+    deleteMerch: function deleteMerch(id) {
+      var _this3 = this;
+
+      confirm('Are you sure you want to delete this Item? This action can not be undone') && axios["delete"]('/api/merch/' + id).then(function (response) {
+        var index = _this3.addons.map(function (f) {
+          return f.id;
+        }).indexOf(id); // this.$store.state.merch.splice(index, 1)
+
+
+        _this3.addons.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -8760,6 +8831,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -8791,6 +8879,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
+      snackbar: false,
+      snackbartext: "This Rig has Offline Components",
       dialog: false,
       editedIndex: -1,
       valid: true,
@@ -8826,7 +8916,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         // sliderBumpers_id : null
 
       },
-      rigSwitches: [],
       //req: [ v => !!(v && v.length) || 'Item is required'],
       req: [function (v) {
         return !!v || "Item is required";
@@ -8863,23 +8952,36 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    showSnack: function showSnack() {
+      this.snackbar = true;
+    },
     updateRigStatus: function updateRigStatus(item) {
       var _this = this;
 
-      this.editedIndex = this.rigs.indexOf(item);
-      this.editedItem = Object.assign({}, item);
-      axios.put('/api/rigs/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this.close();
-      })["catch"](function (err) {
-        console.log(err);
+      var offline = this.components.filter(function (c) {
+        var ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+        return ID == item.id && c.status == 0;
       });
+
+      if (offline.length > 0 && item.status) {
+        this.snackbar = true;
+        item.status = false;
+      } else {
+        this.editedIndex = this.rigs.indexOf(item);
+        this.editedItem = Object.assign({}, item);
+        axios.put('/api/rigs/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
+          _this.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
     },
     getSwitchLabel: function getSwitchLabel(val) {
       return val ? 'Online' : 'Offline';
     },
     getAvailableByType: function getAvailableByType(id) {
       return this.available.filter(function (c) {
-        return c.component_type_id == id;
+        return c.component_type_id == id && c.status == 1;
       }); //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
     },
     getChangeComponentOptions: function getChangeComponentOptions(item) {
@@ -32222,15 +32324,15 @@ var render = function() {
                                           required: ""
                                         },
                                         model: {
-                                          value: _vm.addon_data.name,
+                                          value: _vm.editedItem.name,
                                           callback: function($$v) {
                                             _vm.$set(
-                                              _vm.addon_data,
+                                              _vm.editedItem,
                                               "name",
                                               $$v
                                             )
                                           },
-                                          expression: "addon_data.name"
+                                          expression: "editedItem.name"
                                         }
                                       })
                                     ],
@@ -32248,15 +32350,15 @@ var render = function() {
                                           required: ""
                                         },
                                         model: {
-                                          value: _vm.addon_data.price,
+                                          value: _vm.editedItem.price,
                                           callback: function($$v) {
                                             _vm.$set(
-                                              _vm.addon_data,
+                                              _vm.editedItem,
                                               "price",
                                               $$v
                                             )
                                           },
-                                          expression: "addon_data.price"
+                                          expression: "editedItem.price"
                                         }
                                       })
                                     ],
@@ -32301,9 +32403,9 @@ var render = function() {
                             type: "submit",
                             disabled: !_vm.valid
                           },
-                          on: { click: _vm.createAddon }
+                          on: { click: _vm.save }
                         },
-                        [_vm._v("Create Addon")]
+                        [_vm._v("Save")]
                       )
                     ],
                     1
@@ -32320,7 +32422,38 @@ var render = function() {
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
-        attrs: { headers: _vm.headers, items: _vm.addons, "items-per-page": 20 }
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.addons,
+          "items-per-page": 20
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.edit(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-pencil")
+                    ])
+                  ],
+                  1
+                )
+              ]
+            }
+          }
+        ])
       })
     ],
     1
@@ -38964,7 +39097,7 @@ var render = function() {
           _c(
             "v-col",
             { attrs: { cols: "12", md: "8", lg: "8" } },
-            [_c("ComponentForm")],
+            [_c("ComponentForm", { on: { showSnack: _vm.showSnack } })],
             1
           ),
           _vm._v(" "),
@@ -39190,6 +39323,53 @@ var render = function() {
           )
         ],
         1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-snackbar",
+        {
+          scopedSlots: _vm._u([
+            {
+              key: "action",
+              fn: function(ref) {
+                var attrs = ref.attrs
+                return [
+                  _c(
+                    "v-btn",
+                    _vm._b(
+                      {
+                        attrs: { color: "orange", text: "" },
+                        on: {
+                          click: function($event) {
+                            _vm.snackbar = false
+                          }
+                        }
+                      },
+                      "v-btn",
+                      attrs,
+                      false
+                    ),
+                    [_vm._v("\n                    Close\n                  ")]
+                  )
+                ]
+              }
+            }
+          ]),
+          model: {
+            value: _vm.snackbar,
+            callback: function($$v) {
+              _vm.snackbar = $$v
+            },
+            expression: "snackbar"
+          }
+        },
+        [
+          _vm._v(
+            "\n                " +
+              _vm._s(_vm.snackbartext) +
+              " \n\n                "
+          )
+        ]
       )
     ],
     1
