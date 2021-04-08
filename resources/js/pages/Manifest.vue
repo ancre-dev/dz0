@@ -785,21 +785,24 @@ import DayPicker from '../components/DayPicker.vue'
                   
                 } else {
 
-                     //const lastIndex = Object.keys(this.flights).length;
-                     const lastIndex = this.flights.length;
 
-                     this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1;
+                     this.$store.dispatch('getFlightsbyDate','today').then(() => {
 
-                    axios.post('/api/flights', this.editedItem)
-                    .then( response => {
+                         const lastIndex = this.flights.length
 
-                        this.$store.dispatch('getFlightsbyDate','today').then(() => {
-                              this.close()
-                            });
-                        
-                    })
-                    .catch( err => {
-                        console.log( err )
+                         this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1
+
+                        axios.post('/api/flights', this.editedItem)
+                        .then( response => {
+
+                            this.$store.dispatch('getFlightsbyDate','today').then(() => {
+                                  this.close()
+                                })
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
                     })
                   
                 }

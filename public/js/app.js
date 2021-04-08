@@ -6847,15 +6847,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       } else {
-        //const lastIndex = Object.keys(this.flights).length;
-        var lastIndex = this.flights.length;
-        this.editedItem.number = lastIndex > 0 ? this.flights[lastIndex - 1].number + 1 : 1;
-        axios.post('/api/flights', this.editedItem).then(function (response) {
-          _this6.$store.dispatch('getFlightsbyDate', 'today').then(function () {
-            _this6.close();
+        this.$store.dispatch('getFlightsbyDate', 'today').then(function () {
+          var lastIndex = _this6.flights.length;
+          _this6.editedItem.number = lastIndex > 0 ? _this6.flights[lastIndex - 1].number + 1 : 1;
+          axios.post('/api/flights', _this6.editedItem).then(function (response) {
+            _this6.$store.dispatch('getFlightsbyDate', 'today').then(function () {
+              _this6.close();
+            });
+          })["catch"](function (err) {
+            console.log(err);
           });
-        })["catch"](function (err) {
-          console.log(err);
         });
       }
     },
