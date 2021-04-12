@@ -358,68 +358,74 @@
 
                           <v-stepper-step step="3">Payment</v-stepper-step>
                           
-                                  <v-stepper-content step="3">
-                          
-                                    <v-checkbox @change="deductPckg()" :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0) || isPrepaidAgent"
-                                    :class="{ hidden : editedItem.status == 2 }"
-                                     v-model="editedItem.prepaidBooking" label="Prepaid Booking"/>
-
-                          
-                                    <v-text-field prefix="$"
-                                    :class="{ hidden : editedItem.status == 2 }"
-                                     ref="price" readonly type="number" v-model="price"
-                                                     :label="editedItem.productName || 'Package Price'"
-                                        ></v-text-field>
-
-                                      <v-text-field
-                                     :class="{ hidden : editedItem.status == 2 }" prefix="$"
-                                       :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" :value="0"
-                                                  label="Package Discount"
-                                     ></v-text-field>
+                                  <div class="payment">
+                                    <v-stepper-content step="3">
+                                                              
+                                      <v-checkbox @change="deductPckg()" :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0) || isPrepaidAgent"
+                                      :class="{ hidden : editedItem.status == 2 }"
+                                       v-model="editedItem.prepaidBooking" label="Prepaid Booking"/>
                                     
-                                        <v-text-field v-if="editedItem.status == 1" prefix="$"
-                                         :class="{ hidden : overweight == 0  }" type="number" readonly
-                                        v-model.number="overweight"
-                                        :label="owSurcharge[0].name"
-                                        ></v-text-field>
-                          
-                                   <Purchased :items="editedItem.creditedItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
-                                   <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
+                                                              
+                                      <v-text-field prefix="$"
+                                      :class="{ hidden : editedItem.status == 2 }"
+                                       ref="price" readonly type="number" v-model="price"
+                                                       :label="editedItem.productName || 'Package Price'"
+                                          ></v-text-field>
+                                    
+                                        <v-text-field
+                                       :class="{ hidden : editedItem.status == 2 }" prefix="$"
+                                         :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" :value="0"
+                                                    label="Package Discount"
+                                       ></v-text-field>
+                                      
+                                          <v-text-field v-if="editedItem.status == 1" prefix="$"
+                                           :class="{ hidden : overweight == 0  }" type="number" readonly
+                                          v-model.number="overweight"
+                                          :label="owSurcharge[0].name"
+                                          ></v-text-field>
+                                                              
+                                     <Purchased :items="editedItem.creditedItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
+                                     <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
+                                         
+                                          <v-text-field type="number" readonly
+                                          v-model="merch_total" prefix="$"
+                                          label="Merch & Addons"
+                                          ></v-text-field>
+                                    
+                                                      <span :class="{ hidden : editedItem.status == 2 }">Balance:
+                                                        <strong>$ {{total}}</strong>
+                                                        </span>
+                                                              
+                                    
+                                    <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
+                                          <v-radio 
+                                            label="CC"
+                                            value="CC"
+                                          ></v-radio>
+                                          <v-radio 
+                                            label="Cash"
+                                            value="Cash"
+                                          ></v-radio>
                                        
-                                        <v-text-field type="number" readonly
-                                        v-model="merch_total" prefix="$"
-                                        label="Merch & Addons"
-                                        ></v-text-field>
-
-                  <span :class="{ hidden : editedItem.status == 2 }">Balance:
-                    <strong>$ {{total}}</strong>
-                    </span>
-                          
-
-                                  <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
-                                        <v-radio 
-                                          label="CC"
-                                          value="CC"
-                                        ></v-radio>
-                                        <v-radio 
-                                          label="Cash"
-                                          value="Cash"
-                                        ></v-radio>
-                                     
-                                      </v-radio-group>
-                          <v-text-field 
-                              v-model="editedItem.notes"
-                              label="Notes"
-                          ></v-text-field>
-                          
-                              <v-card-actions>
-                                <v-btn :loading="loading" color="green" type="Submit" :disabled="!validPayment">
-                                <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                                <v-btn v-if="editedItem.status == 1" text @click="groupPay()">
-                                      <v-icon left>mdi-basket-plus</v-icon> Group Payment
-                                    </v-btn>
-                              </v-card-actions>
-                                  </v-stepper-content>
+                                        </v-radio-group>
+                                                              <v-text-field 
+                                                                  v-model="editedItem.notes"
+                                                                  label="Notes"
+                                                              ></v-text-field>
+                                                              
+                                                                  <v-card-actions>
+                                                                    <v-btn  :loading="loading" color="green" type="Submit" :disabled="step <3"
+                                                                    
+                                                                    >
+                                                                    <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
+                                                                    <v-btn v-if="editedItem.status == 1" text @click="groupPay()"
+                                                                    :disabled="step <3"
+                                                                    >
+                                        <v-icon left>mdi-basket-plus</v-icon> Group Payment
+                                      </v-btn>
+                                                                  </v-card-actions>
+                                    </v-stepper-content>
+                                  </div>
                         </v-form>
 
                             </v-col>
@@ -481,6 +487,7 @@
 
 <style>
 
+.payment .v-stepper__wrapper { height: auto !important;}
 .basket { margin-bottom: 5em }
 form .paid .v-list-item__content { display: none }
 
@@ -801,10 +808,10 @@ import Purchased from '../components/Purchased.vue'
 
 
                 if( this.editedItem.status === 1 ) 
-                  { return 'Check-in'; } 
-                else { return 'Edit'; }
+                  { return 'Check-in' } 
+                else { return 'Edit' }
 
-              } else { return 'New Jump'; }
+              } else { return 'New Jump' }
 
             },
 
@@ -814,10 +821,36 @@ import Purchased from '../components/Purchased.vue'
 
             },
 
+            noPckgCredit () {
+
+              const noPckgCredit = this.creditedItems.filter((c) => {
+
+                  return c.category != 'pckg'
+
+              })
+
+              return noPckgCredit.length > 0 ? this.sum(noPckgCredit,"price") : 0 
+            },
+
+
+            pckgCredit() {
+
+              const pckgCredit = this.creditedItems.filter((c) => {
+
+                  return c.category == 'pckg'
+
+              })
+
+              return pckgCredit.length > 0 ? pckgCredit[0].price : 0 
+            },
 
             selProdObject() {
 
-              return this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null
+               const selProduct = this.editedItem.code ? this.products.find(x => x.code === this.editedItem.code) : null
+
+
+                this.editedItem.productName = selProduct ? selProduct.name : this.editedItem.productName
+               return selProduct
 
             },
 
@@ -828,12 +861,15 @@ import Purchased from '../components/Purchased.vue'
 
                 const discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0
             
+            
                 var pckg_price =  this.editedItem.code ? this.selProdObject.price : 0;
 
                 //pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
-                pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price
+                //pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price
 
                 pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price
+
+                pckg_price = this.pckgCredit > 0 ? pckg_price - this.pckgCredit : pckg_price
             
                 return discount != 0 ? pckg_price - discount : pckg_price
                               
@@ -900,9 +936,11 @@ import Purchased from '../components/Purchased.vue'
 
             },
 
+
             
 
             merch_total () {
+
 
 
               const noCredit = this.basket.billItems.filter((el) => { 
@@ -921,12 +959,11 @@ import Purchased from '../components/Purchased.vue'
             
                 var p = this.editedItem.prepaidBooking ? 0 : parseFloat(this.price) || 0
             
-                if ( this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0 )
-            
-                      return this.merch_total
-                else 
+                // if ( this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0 )
+                //       return this.merch_total
+                // else 
                             
-                  return (( p + parseFloat(this.overweight)  +  this.merch_total ) ) || 0
+                  return ( p + parseFloat(this.overweight)  +  this.merch_total ) - this.noPckgCredit || 0
                         },
 
               set(val) {
@@ -975,6 +1012,7 @@ import Purchased from '../components/Purchased.vue'
         },
 
         methods: {
+
 
             deductPckg() {
               if ( this.editedItem.prepaidBooking ) {

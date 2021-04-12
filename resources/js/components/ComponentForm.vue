@@ -101,7 +101,7 @@
                 </template>
 
                 <template v-slot:item.type="{ item }">
-                {{item.id}} - {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} </template>
+                {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} </template>
 
                 <template v-slot:item.intervalType="{ item }">
                 {{item.interval}} {{item.intervalType}}</template>
@@ -242,9 +242,9 @@
 
 
 
-                console.log("offline", offline)
+                // console.log("offline", offline)
 
-                console.log(item.status)
+                // console.log(item.status)
 
                 this.editedItem.updateRig = true
 

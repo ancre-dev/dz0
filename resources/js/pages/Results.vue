@@ -75,13 +75,17 @@
              :items-per-page="30"
              item-key="id"
             :search="name"
+            sort-by="startTime"
            >
              <template v-slot:item.actions="{ item }">
-                 <v-btn v-if="item.incomplete" small class="success ma-2" @click="reschedule(item)">
+
+              
+
+                 <v-btn v-if="item.incomplete || item.future" small class="success ma-2" @click="reschedule(item)">
                    <v-icon left>mdi-book-check</v-icon> Reschedule
                  </v-btn>
 
-                 <StatusChip v-if="!item.incomplete" :status="item.status" />
+                 <StatusChip v-if="!item.incomplete && !item.future" :status="item.status" />
      
              </template>
 

@@ -357,26 +357,27 @@ class JumpController extends Controller
                 $to = date($range->end . " 23:59:59");
 
 
-                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes
+                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
 left join merches on merches.id = bills.merch_id AND merches.category != "pckg" 
 WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
 GROUP BY bills.customer_id
-ORDER BY DATE(jumps.startTime) ASC)
+ORDER BY DATE(jumps.startTime) DESC)
 UNION
-(SELECT jumps.id,  jumps.startTime,jumps.status, jumps.paymentMethod, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes 
+(SELECT jumps.id,  jumps.startTime,jumps.status, jumps.paymentMethod, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future 
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id 
 WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
 GROUP BY jumps.id
- ORDER BY date(jumps.startTime) ASC)';
+ ORDER BY date(jumps.startTime) DESC)';
 
 //DB::enableQueryLog(); // Enable query log
  
             $jumps = DB::select( DB::raw($q));
             $jumps = collect($jumps)->unique('id');
+
 //dd(DB::getQueryLog());
             return $jumps->values()->all();
 
@@ -464,11 +465,10 @@ GROUP BY jumps.id
             if( empty($bookingItems) ) {
 
               $bookingCharges = [];
-DB::enableQueryLog(); // Enable query log
+
               $pckg = Merch::where('code','=', $jump->code)->first();
 
-            //dd(DB::getQueryLog());
-              return DB::getQueryLog();
+              //return DB::getQueryLog();
 
               $bookingCharges[$pckg->id] = array('price' => $jump->price,
                 'notes' => $pckg->name

@@ -85,15 +85,27 @@ return $sales;
         FROM `flights` j
         WHERE DATE(created_at) = '".$filter_date."'";
 
+
+        $allTransactionsQ = "SELECT bills.id, bills.paymentMethod, bills.paymentStatus, m.name as itemName, bills.notes, c.fullName , m.category, m.code, j.creationAgent, bills.price 
+        FROM `bills` 
+        LEFT JOIN merches m ON m.id = bills.merch_id
+        LEFT JOIN customers c ON c.id = bills.customer_id
+        LEFT JOIN jumps j ON j.customer_id = c.id
+        
+                WHERE DATE(bills.created_at) = '" . $filter_date."'";
+
         
         $totalSales = DB::select( DB::raw($totalSalesQ));
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
 
+        $allTransactions = DB::select( DB::raw($allTransactionsQ));
+
 
         $meta['totalSales'] = $totalSales[0];
         $meta['totalJumps'] = $dailyJumpsCount[0];
         $meta['totalLoads'] = $dailyLoadsCount[0];
+        $meta['allTransactions'] = $allTransactions[0];
 
         //DB::enableQueryLog(); // Enable query log
 

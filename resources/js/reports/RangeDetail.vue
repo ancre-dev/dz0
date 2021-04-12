@@ -21,6 +21,7 @@
               </v-row>
                           
               <v-data-table 
+                  no-data-text="Select an Instructor from the list above"
                   :headers="headers" 
                   :items="detailbyID" item-key="id">
                    <template v-slot:item="{ item }">
@@ -61,6 +62,7 @@
 
               <v-data-table 
                   :headers="loadsHeaders" 
+                  no-data-text="Select a Pilot from the list above"
                   :items="loadsByPilot" item-key="id">
                    <template v-slot:item="{ item }">
                       <tr>
