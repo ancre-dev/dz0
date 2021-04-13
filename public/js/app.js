@@ -9032,27 +9032,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       selComponents: {
         mainParachute_id: null,
         reserveParachute_id: null,
-        aad_id: null // mainLineset_id : null,
-        // Dbag_id : null,
-        // Drogue_id : null,
+        aad_id: null,
+        mainLineset_id: null,
+        Dbag_id: null,
+        Drogue_id: null,
+        killLane_id: null,
         // killLane_id : null,
-        // killLane_id : null,
-        // drogueBridleUpper_id : null,
-        // drogueBridleLower_id : null,
-        // closingLoop_id : null,
-        // risers_id : null,
-        // toggles_id : null,
-        // reserveHandle_id : null,
-        // cutawayHandle_id : null,
-        // freebag_id : null,
-        // reservePilotChute_id : null,
-        // slider_id : null,
-        // disk_id : null,
-        // diskCover_id : null,
-        // recoilRipcord_id : null,
-        // skyhook_id : null,
-        // sliderBumpers_id : null
-
+        drogueBridleUpper_id: null,
+        drogueBridleLower_id: null,
+        closingLoop_id: null,
+        risers_id: null,
+        toggles_id: null,
+        reserveHandle_id: null,
+        cutawayHandle_id: null,
+        freebag_id: null,
+        reservePilotChute_id: null,
+        slider_id: null,
+        disk_id: null,
+        diskCover_id: null,
+        recoilRipcord_id: null,
+        skyhook_id: null,
+        sliderBumpers_id: null
       },
       //req: [ v => !!(v && v.length) || 'Item is required'],
       req: [function (v) {
@@ -39379,7 +39379,10 @@ var render = function() {
               _c(
                 "v-btn",
                 {
-                  attrs: { color: "primary", dark: "" },
+                  attrs: {
+                    disabled: _vm.components.length == 0,
+                    color: "primary"
+                  },
                   on: {
                     click: function($event) {
                       _vm.dialog = true

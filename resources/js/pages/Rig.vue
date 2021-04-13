@@ -7,7 +7,7 @@
             md="4"
             lg="4"
         >
-        <v-btn @click="dialog = true" color="primary" dark>Add Rig</v-btn>
+        <v-btn :disabled="components.length == 0" @click="dialog = true" color="primary">Add Rig</v-btn>
 
             <v-data-table
                 :headers="headers"
@@ -154,26 +154,26 @@
                     mainParachute_id : null,
                     reserveParachute_id : null,
                     aad_id : null,
-                    // mainLineset_id : null,
-                    // Dbag_id : null,
-                    // Drogue_id : null,
+                    mainLineset_id : null,
+                    Dbag_id : null,
+                    Drogue_id : null,
+                    killLane_id : null,
                     // killLane_id : null,
-                    // killLane_id : null,
-                    // drogueBridleUpper_id : null,
-                    // drogueBridleLower_id : null,
-                    // closingLoop_id : null,
-                    // risers_id : null,
-                    // toggles_id : null,
-                    // reserveHandle_id : null,
-                    // cutawayHandle_id : null,
-                    // freebag_id : null,
-                    // reservePilotChute_id : null,
-                    // slider_id : null,
-                    // disk_id : null,
-                    // diskCover_id : null,
-                    // recoilRipcord_id : null,
-                    // skyhook_id : null,
-                    // sliderBumpers_id : null
+                    drogueBridleUpper_id : null,
+                    drogueBridleLower_id : null,
+                    closingLoop_id : null,
+                    risers_id : null,
+                    toggles_id : null,
+                    reserveHandle_id : null,
+                    cutawayHandle_id : null,
+                    freebag_id : null,
+                    reservePilotChute_id : null,
+                    slider_id : null,
+                    disk_id : null,
+                    diskCover_id : null,
+                    recoilRipcord_id : null,
+                    skyhook_id : null,
+                    sliderBumpers_id : null
                 },
 
                 //req: [ v => !!(v && v.length) || 'Item is required'],
