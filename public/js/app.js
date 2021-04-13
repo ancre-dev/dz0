@@ -2508,6 +2508,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_allTransactionsByDate_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/allTransactionsByDate.vue */ "./resources/js/components/allTransactionsByDate.vue");
+//
 //
 //
 //
@@ -2638,7 +2640,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    allTransactionsByDate: _components_allTransactionsByDate_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
   // props : ['dailysales'],
   data: function data() {
     return {
@@ -3731,6 +3737,110 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       })["catch"](function (err) {
         console.log(err);
       });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/allTransactionsByDate.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/allTransactionsByDate.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      dialog: false,
+      filter: '',
+      total: 0
+    };
+  },
+  computed: {
+    allTransactionsByDate: function allTransactionsByDate() {
+      return this.$store.getters.allTransactionsByDate;
+    },
+    filtered: function filtered() {
+      return this.getFiltered();
+    },
+    headers: function headers() {
+      var s = new Set();
+      var f;
+      this.allTransactionsByDate.forEach(function (item) {
+        for (f in item) {
+          s.add(f);
+        }
+      });
+      return Array.from(s).map(function (a) {
+        return {
+          text: a.toUpperCase(),
+          value: a
+        };
+      });
+    }
+  },
+  methods: {
+    getFiltered: function getFiltered(e) {
+      this.total = this.sum(e, 'price');
     }
   }
 });
@@ -9474,6 +9584,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 
@@ -9969,7 +10082,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     }
   }),
-  watch: {},
+  //   watch : { 
+  // },
   methods: {
     loadData: function loadData(range) {
       this.$store.dispatch('fetchJumpsbyInstructor', {
@@ -10351,7 +10465,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.payment .v-stepper__wrapper { height: auto !important;}\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -30725,13 +30839,15 @@ var render = function() {
           attrs: { flat: "", dense: "", color: "blue-grey lighten-5" }
         },
         [
-          _c("v-toolbar-title", { staticClass: "blue--text" }, [
+          _c("v-toolbar-title", [
             _vm._v(
               "\n\n      Total Sales: $" +
                 _vm._s(_vm.totalSales) +
                 "\n          "
             )
           ]),
+          _vm._v(" "),
+          _c("v-spacer"),
           _vm._v(" "),
           _vm.isToday &&
           ((_vm.currentDateSales && _vm.currentDateSales.length == 0) ||
@@ -30760,7 +30876,7 @@ var render = function() {
                 "v-btn",
                 {
                   staticClass: "blue--text",
-                  attrs: { icon: "", right: "", absolute: "" },
+                  attrs: { icon: "" },
                   on: {
                     click: function($event) {
                       return _vm.editSalesReport(_vm.currentDateSales)
@@ -30770,7 +30886,9 @@ var render = function() {
                 [_c("v-icon", [_vm._v("mdi-clipboard-edit")])],
                 1
               )
-            : _vm._e()
+            : _vm._e(),
+          _vm._v(" "),
+          _c("allTransactionsByDate")
         ],
         1
       ),
@@ -32222,6 +32340,186 @@ var render = function() {
           }
         ])
       })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/allTransactionsByDate.vue?vue&type=template&id=4aae3720&":
+/*!************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/allTransactionsByDate.vue?vue&type=template&id=4aae3720& ***!
+  \************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "v-btn",
+        {
+          staticClass: "blue--text",
+          attrs: { color: "accent-2" },
+          on: {
+            click: function($event) {
+              _vm.dialog = true
+            }
+          }
+        },
+        [_vm._v("\n                All Transactions\n              ")]
+      ),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          attrs: { scrollable: "" },
+          on: {
+            keydown: function($event) {
+              if (
+                !$event.type.indexOf("key") &&
+                _vm._k($event.keyCode, "esc", 27, $event.key, ["Esc", "Escape"])
+              ) {
+                return null
+              }
+              _vm.dialog = false
+            }
+          },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c(
+                "v-card-title",
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      "append-icon": "mdi-filter",
+                      label: "Type to filter table"
+                    },
+                    model: {
+                      value: _vm.filter,
+                      callback: function($$v) {
+                        _vm.filter = $$v
+                      },
+                      expression: "filter"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-text",
+                { staticStyle: { "min-height": "69vh" } },
+                [
+                  _vm.allTransactionsByDate
+                    ? _c(
+                        "v-data-table",
+                        {
+                          attrs: {
+                            search: _vm.filter,
+                            headers: _vm.headers,
+                            items: _vm.allTransactionsByDate,
+                            "item-key": "id"
+                          },
+                          on: { "current-items": _vm.getFiltered },
+                          scopedSlots: _vm._u(
+                            [
+                              {
+                                key: "item.price",
+                                fn: function(ref) {
+                                  var item = ref.item
+                                  return [
+                                    _c("span", [
+                                      _vm._v("$" + _vm._s(item.price) + " ")
+                                    ])
+                                  ]
+                                }
+                              }
+                            ],
+                            null,
+                            false,
+                            3148874288
+                          )
+                        },
+                        [
+                          _vm._v(" "),
+                          _c("template", { slot: "body.append" }, [
+                            _c("tr", { staticClass: "pink--text" }, [
+                              _c("th", { staticClass: "title" }, [
+                                _vm._v("Total")
+                              ]),
+                              _vm._v(" "),
+                              _c("th", { staticClass: "title" }, [
+                                _vm._v("$" + _vm._s(_vm.total))
+                              ])
+                            ])
+                          ])
+                        ],
+                        2
+                      )
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c(
+                    "p",
+                    [
+                      _vm._v("Press the "),
+                      _c("v-icon", [_vm._v("mdi-keyboard-esc")]),
+                      _vm._v(" key to close this card")
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      on: {
+                        click: function($event) {
+                          _vm.dialog = false
+                        }
+                      }
+                    },
+                    [_vm._v("Close")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
     ],
     1
   )
@@ -101975,6 +102273,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/allTransactionsByDate.vue":
+/*!***********************************************************!*\
+  !*** ./resources/js/components/allTransactionsByDate.vue ***!
+  \***********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _allTransactionsByDate_vue_vue_type_template_id_4aae3720___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./allTransactionsByDate.vue?vue&type=template&id=4aae3720& */ "./resources/js/components/allTransactionsByDate.vue?vue&type=template&id=4aae3720&");
+/* harmony import */ var _allTransactionsByDate_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./allTransactionsByDate.vue?vue&type=script&lang=js& */ "./resources/js/components/allTransactionsByDate.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _allTransactionsByDate_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _allTransactionsByDate_vue_vue_type_template_id_4aae3720___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _allTransactionsByDate_vue_vue_type_template_id_4aae3720___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/allTransactionsByDate.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/allTransactionsByDate.vue?vue&type=script&lang=js&":
+/*!************************************************************************************!*\
+  !*** ./resources/js/components/allTransactionsByDate.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_allTransactionsByDate_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./allTransactionsByDate.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/allTransactionsByDate.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_allTransactionsByDate_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/allTransactionsByDate.vue?vue&type=template&id=4aae3720&":
+/*!******************************************************************************************!*\
+  !*** ./resources/js/components/allTransactionsByDate.vue?vue&type=template&id=4aae3720& ***!
+  \******************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_allTransactionsByDate_vue_vue_type_template_id_4aae3720___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./allTransactionsByDate.vue?vue&type=template&id=4aae3720& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/allTransactionsByDate.vue?vue&type=template&id=4aae3720&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_allTransactionsByDate_vue_vue_type_template_id_4aae3720___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_allTransactionsByDate_vue_vue_type_template_id_4aae3720___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/pages/Addons.vue":
 /*!***************************************!*\
   !*** ./resources/js/pages/Addons.vue ***!
@@ -104893,6 +105260,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     dailySalesReport: function dailySalesReport(state) {
       return state.dailysales.salesReport;
+    },
+    allTransactionsByDate: function allTransactionsByDate(state) {
+      return state.dailysales.allTransactions;
     },
     onHandItems: function onHandItems(state) {
       return [{

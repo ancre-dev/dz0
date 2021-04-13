@@ -112,9 +112,9 @@
                               v-model="item.status"
                               inset
                               :label="getSwitchLabel(item.status)"
-                            ></v-switch>
-                    </template>
-            </v-data-table>
+                        ></v-switch>
+                </template>
+        </v-data-table>
     </div>
 </template>
 

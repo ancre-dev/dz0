@@ -11,6 +11,9 @@
 
                 <v-subheader>From day before</v-subheader>
                 <p v-if="prevDateSales">{{prevDateSales.report}}</p>
+
+
+
               </v-col>
 
               <v-col cols="12" md="8">
@@ -121,6 +124,7 @@
     import AircraftLogs from '../components/AircraftLogs.vue'
     import DailySales from '../components/DailySales.vue'
     import DayPicker from '../components/DayPicker.vue'
+    
     
 
     export default {

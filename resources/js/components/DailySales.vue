@@ -2,10 +2,12 @@
 
 <section>
 <v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
-    <v-toolbar-title class="blue--text">
+    <v-toolbar-title>
 
       Total Sales: ${{totalSales}}
           </v-toolbar-title>
+          <v-spacer></v-spacer>
+          
           <v-btn
               icon
               color="accent-2"
@@ -22,13 +24,12 @@
               icon
               class="blue--text"
               v-else-if="currentDateSales"
-              right
-              absolute
+              
               @click="editSalesReport(currentDateSales)"
             >
               <v-icon>mdi-clipboard-edit</v-icon>
             </v-btn>
-
+          <allTransactionsByDate />
         </v-toolbar>
 
 <v-row>
@@ -129,8 +130,11 @@ hr.spacer { margin-bottom: 4em }
 </style>
 <script>
     import { mapState } from 'vuex'
+    import allTransactionsByDate from '../components/allTransactionsByDate.vue'
 
     export default {
+
+      components : { allTransactionsByDate },
 
        // props : ['dailysales'],
       

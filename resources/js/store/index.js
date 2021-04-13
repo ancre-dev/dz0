@@ -567,6 +567,10 @@ export default new Vuex.Store({
             return state.dailysales.salesReport
         },
 
+        allTransactionsByDate : state => {
+
+            return state.dailysales.allTransactions
+        },
 
         onHandItems : state => {
 

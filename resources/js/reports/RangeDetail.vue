@@ -169,10 +169,10 @@
         },
 
 
-        watch : { 
+      //   watch : { 
 
 
-      },
+      // },
         
 
         methods: {

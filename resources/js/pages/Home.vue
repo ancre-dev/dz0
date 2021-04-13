@@ -487,7 +487,7 @@
 
 <style>
 
-.payment .v-stepper__wrapper { height: auto !important;}
+/*.payment .v-stepper__wrapper { height: auto !important;}*/
 .basket { margin-bottom: 5em }
 form .paid .v-list-item__content { display: none }
 

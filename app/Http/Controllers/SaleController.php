@@ -67,7 +67,6 @@ return $sales;
             FROM `bills` 
             WHERE DATE(created_at) = '".$filter_date."' AND paymentStatus = 'paid'";
 
-
         $dailyJumpsCountQ = "SELECT 'Jumps' as name,
             SUM(IF(status = -1, 1, 0)) as 'TakenOffandCancelled',
             SUM(IF(status = 0, 1, 0)) as 'Cancelled',
@@ -86,7 +85,8 @@ return $sales;
         WHERE DATE(created_at) = '".$filter_date."'";
 
 
-        $allTransactionsQ = "SELECT bills.id, bills.paymentMethod, bills.paymentStatus, m.name as itemName, bills.notes, c.fullName , m.category, m.code, j.creationAgent, bills.price 
+        $allTransactionsQ = "SELECT IF(bills.notes IS NULL, m.name, bills.notes) as itemName, bills.price, bills.paymentMethod, bills.paymentStatus, 
+c.fullName , m.category, m.code, j.creationAgent as agent
         FROM `bills` 
         LEFT JOIN merches m ON m.id = bills.merch_id
         LEFT JOIN customers c ON c.id = bills.customer_id
@@ -98,16 +98,16 @@ return $sales;
         $totalSales = DB::select( DB::raw($totalSalesQ));
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
-
+        //DB::enableQueryLog(); // Enable query log
         $allTransactions = DB::select( DB::raw($allTransactionsQ));
-
+        // dd(DB::getQueryLog()); 
 
         $meta['totalSales'] = $totalSales[0];
         $meta['totalJumps'] = $dailyJumpsCount[0];
         $meta['totalLoads'] = $dailyLoadsCount[0];
-        $meta['allTransactions'] = $allTransactions[0];
+        $meta['allTransactions'] = $allTransactions;
 
-        //DB::enableQueryLog(); // Enable query log
+        
 
          $salesReportsFlag = "IF(DATE(saleDate) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
 
@@ -115,7 +115,7 @@ return $sales;
         ->get(["*", DB::raw($salesReportsFlag)]); 
 
         $meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');
-       // dd(DB::getQueryLog());
+       
 
         return $meta;
 
