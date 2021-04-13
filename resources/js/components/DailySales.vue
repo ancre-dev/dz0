@@ -13,8 +13,6 @@
               color="accent-2"
               class="blue--text"
               v-if="isToday && ((currentDateSales && currentDateSales.length == 0) || !currentDateSales)"
-              right
-              absolute
               @click="openlogSales()"
             >
               <v-icon>mdi-clipboard-edit-outline</v-icon>

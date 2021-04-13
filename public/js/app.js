@@ -2637,8 +2637,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -8869,6 +8867,7 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -30856,12 +30855,7 @@ var render = function() {
                 "v-btn",
                 {
                   staticClass: "blue--text",
-                  attrs: {
-                    icon: "",
-                    color: "accent-2",
-                    right: "",
-                    absolute: ""
-                  },
+                  attrs: { icon: "", color: "accent-2" },
                   on: {
                     click: function($event) {
                       return _vm.openlogSales()
@@ -39380,7 +39374,7 @@ var render = function() {
                 "v-btn",
                 {
                   attrs: {
-                    disabled: _vm.components.length == 0,
+                    disabled: _vm.components.length < 30,
                     color: "primary"
                   },
                   on: {

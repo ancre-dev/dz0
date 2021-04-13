@@ -7,7 +7,8 @@
             md="4"
             lg="4"
         >
-        <v-btn :disabled="components.length == 0" @click="dialog = true" color="primary">Add Rig</v-btn>
+        <v-btn :disabled="components.length < 30" @click="dialog = true" color="primary">Add Rig</v-btn>
+        
 
             <v-data-table
                 :headers="headers"
