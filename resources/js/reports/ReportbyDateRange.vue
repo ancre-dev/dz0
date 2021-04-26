@@ -12,23 +12,32 @@
               <template v-slot:item.T_Date="{ item }">
                 {{new Date(item.T_Date).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
             </template>
+
+            <template v-slot:expanded-item="{ headers, item }">
+
+              <td :colspan="headers.length" v-if="item.ccNotes || item.notes">
+                <Purchased :items="item.billItems" :status="item.status" :customer_id="item.customer_id" />
+                <p>Notes: {{item.notes}}</p>
+              </td>
+            </template>
+
             <template slot="body.append">
                       <tr class="pink--text">
-                          <th class="title">Totals</th>
-                          <th class="title">${{ sum(salesreport, 'totalSales') }}</th>
-                          <th class="title">${{ sum(salesreport, 'PP_Sales') }}</th>
-                          <th class="title">${{ sum(salesreport, 'calcCCSales')}}</th>
-                    <th class="title">${{ sum(salesreport, 'ccTerminal') }}</th>
-                    <th class="title">${{ sum(salesreport, 'ccDiscrepancy') }}</th>
-                          <th class="title"> -- </th>
-                          <th class="title">${{ sum(salesreport, 'calcCashSales') }}</th>
-                          <th class="title">${{ sum(salesreport, 'cashTotal') }}</th>
-                          <th class="title">${{ sum(salesreport, 'cashOnHand') }}</th>
-                          <th class="title">${{ sum(salesreport, 'cashDiscrepancy') }}</th>
-                          <th class="title">${{ sum(salesreport, 'deposited') }}</th>
-                          <th class="title"> -- </th>
-                          <th class="title"> -- </th>
-                      </tr>
+                        <th class="title">Totals</th>
+                        <th class="title">${{ sum(salesreport, 'totalSales') }}</th>
+                        <th class="title">${{ sum(salesreport, 'PP_Sales') }}</th>
+                        <th class="title">${{ sum(salesreport, 'calcCCSales')}}</th>
+                        <th class="title">${{ sum(salesreport, 'ccTerminal') }}</th>
+                        <th class="title">${{ sum(salesreport, 'ccDiscrepancy') }}</th>
+                        <th class="title"> -- </th>
+                        <th class="title">${{ sum(salesreport, 'calcCashSales') }}</th>
+                        <th class="title">${{ sum(salesreport, 'cashTotal') }}</th>
+                        <th class="title">${{ sum(salesreport, 'cashOnHand') }}</th>
+                        <th class="title">${{ sum(salesreport, 'cashDiscrepancy') }}</th>
+                        <th class="title">${{ sum(salesreport, 'deposited') }}</th>
+                        <th class="title"> -- </th>
+                        <th class="title"> -- </th>
+                    </tr>
                   </template>
           </v-data-table>
 
@@ -132,7 +141,7 @@
             
             
             salesHeaders () {
-              return this.headers(this.salesreport)
+              return this.getHeaders(this.salesreport)
             },
 
             logsByPlain() {
@@ -161,27 +170,7 @@
           },
 
 
-          headers(items) {
-              let s = new Set();
-              var f;
-
-
-              items.forEach(item => {
-                for (f in item) {
-                  s.add(f)
-                }
-              });
-
-              return Array.from(s).map(a => {
-                
-                return {
-
-                  text: a.toUpperCase(),
-                  value: a
-                }
-              });
-                
-            },  
+           
 
         
         }

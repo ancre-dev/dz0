@@ -40,6 +40,29 @@ Date.prototype.isToday = function () {
 Vue.mixin({
   methods: {
 
+        getHeaders(items) {
+              let s = new Set();
+              var f;
+
+
+              items.forEach(item => {
+                for (f in item) {
+                  s.add(f)
+                }
+              });
+
+              return Array.from(s).map(a => {
+                
+                return {
+
+                  text: a.toUpperCase(),
+                  value: a
+                }
+              });
+                
+            },  
+
+
     getDefaultWeek() {
       //
               var now = new Date();
@@ -75,7 +98,8 @@ Vue.mixin({
             day = '0' + day;
 
         return [year, month, day].join('-');
-    }
+    },
+
 
   },
 })

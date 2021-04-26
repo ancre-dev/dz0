@@ -26,6 +26,7 @@
 
         <v-data-table  v-if="allTransactionsByDate"
         :search="filter"
+        :items-per-page="50"
         @current-items="getFiltered"
                         :headers="headers" 
                         :items="allTransactionsByDate" item-key="id">
@@ -39,7 +40,7 @@
                             </tr>
                         </template>
                     </v-data-table>
-<p>Press the <v-icon>mdi-keyboard-esc</v-icon> key to close this card</p>
+<p>Press  <v-icon>mdi-keyboard-esc</v-icon> to close this card</p>
       </v-card-text> 
 <v-card-actions>
   <v-spacer></v-spacer>
@@ -81,32 +82,13 @@
           },
 
             headers() {
-              let s = new Set();
-              var f;
 
-
-              this.allTransactionsByDate.forEach(item => {
-                for (f in item) {
-                  s.add(f)
-                }
-              });
-
-              return Array.from(s).map(a => {
-                
-                return {
-
-                  text: a.toUpperCase(),
-                  value: a
-                }
-              });
-                
+              return this.getHeaders(this.allTransactionsByDate)
             },            
 
 
         },
 
-
-        
 
         methods: {
 

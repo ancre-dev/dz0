@@ -91,7 +91,7 @@
         <v-data-table
             :headers="headers"
             :items="componentsByRig"
-            :items-per-page="10"
+            :items-per-page="25"
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
@@ -126,10 +126,10 @@
             return {
                 headers: [
                     { text: ' ', align: 'start', sortable: true, value: 'type', }, 
-                    // { text: 'Name/Alias', align: 'start', sortable: true, value: 'name', },
-                    // { text: 'SN', align: 'start', sortable: true, value: 'SN', }, 
+                    
                      // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
-                    { text: 'Date Check', align: 'start', sortable: true, value: 'intervalType', },
+                     { text: 'Date Check', align: 'start', sortable: true, value: 'intervalType', },
+                    { text: 'Date of Manufacture', align: 'start', sortable: true, value: 'madeDate', },
                     { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: '', align: 'start', sortable: true, value: 'status', },

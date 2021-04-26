@@ -69,7 +69,11 @@ class ComponentController extends Controller
      */
     public function show($id)
     {
-        //
+        $component = Component::find($id);
+
+        $interval = new DateInterval('P180D');
+        $start = new DateTime($component->madeDate);
+
     }
 
     /**

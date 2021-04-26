@@ -7,13 +7,13 @@
             md="4"
             lg="4"
         >
-        <v-btn :disabled="components.length < 30" @click="dialog = true" color="primary">Add Rig</v-btn>
-        
+        <v-btn :disabled="components.length < 27" @click="dialog = true" color="primary">Add Rig</v-btn>
+        <small v-if="components.length < 27">Please Enter enough components to make a Rig</small>
 
             <v-data-table
                 :headers="headers"
                 :items="rigs"
-                :items-per-page="10"
+                :items-per-page="20"
                 class="elevation-1">
                 <template v-slot:item.actions="{ item }">
             
@@ -38,7 +38,6 @@
       >
 
       <ComponentForm @showSnack="showSnack" />
-
             </v-col>
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="98%">
                     <v-card color="lighten-1">

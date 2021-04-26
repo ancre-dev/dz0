@@ -11,8 +11,9 @@
           <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
     
           <v-spacer></v-spacer>
-    <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>
-          <!-- <Search @edit-checkedIn="checkIn"/> -->
+    <!-- <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn> -->
+    <GroupPayment @pay="payTogether" />
+
         </v-toolbar>
   </v-col>
 </v-row>
@@ -439,7 +440,6 @@
         :items-per-page="30"
         disable-pagination
         item-key="id"
-
         :loading="loading"
       >
     <template v-slot:item.group="{ item }">
@@ -541,13 +541,15 @@ import Search from '../components/Search.vue'
 import WithAddons from '../components/WithAddons.vue'
 import FilterMerch from '../components/FilterMerch.vue'
 import Purchased from '../components/Purchased.vue'
+import GroupPayment from '../components/GroupPayment.vue'
 
   export default {
     components: { 
          Search,
          WithAddons,
          FilterMerch,
-         Purchased
+         Purchased,
+         GroupPayment
      },
         data() {
             return {
@@ -663,8 +665,6 @@ import Purchased from '../components/Purchased.vue'
 
                     req: [ v => !!(v && v.length) || 'Item is required'],
 
-
-                      
 
             }
         },
