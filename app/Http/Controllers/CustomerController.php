@@ -240,6 +240,28 @@ dd(DB::getQueryLog());
     }
 
 
+public function storeWalkin($uuid)
+    {
+
+        $client = Client::find($uuid);
+            
+ 
+
+        if (!$client) {
+
+            return response('Invalid URL', 404);
+        } else {
+
+           $newcustomer['fullName'] = 'Walk In';
+           $newcustomer['client_id'] = $uuid;
+           $customer = Customer::create($newcustomer);
+          $customer->customer_id = $customer->id;
+          
+         return $customer;
+
+        }
+    }
+
     private function savetodb($newcustomer, $booking, $uuid, $products) {
 
             $customer = Customer::create($newcustomer);

@@ -8,10 +8,11 @@
     <v-toolbar
           flat
         >
-          <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> Add Jump</v-btn>
+          <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> <span class="text">Add Jump</span></v-btn>
     
+          <v-btn  @click.stop="newWalkIn()"><v-icon>mdi-basket-plus</v-icon> <span class="text">Walk In</span></v-btn>
           <v-spacer></v-spacer>
-    <!-- <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="payTogether()"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn> -->
+    
     <GroupPayment @pay="payTogether" />
 
         </v-toolbar>
@@ -362,28 +363,30 @@
                                   <div class="payment">
                                     <v-stepper-content step="3">
                                                               
-                                      <v-checkbox @change="deductPckg()" :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0) || isPrepaidAgent"
-                                      :class="{ hidden : editedItem.status == 2 }"
-                                       v-model="editedItem.prepaidBooking" label="Prepaid Booking"/>
-                                    
-                                                              
-                                      <v-text-field prefix="$"
-                                      :class="{ hidden : editedItem.status == 2 }"
-                                       ref="price" readonly type="number" v-model="price"
-                                                       :label="editedItem.productName || 'Package Price'"
-                                          ></v-text-field>
-                                    
-                                        <v-text-field
-                                       :class="{ hidden : editedItem.status == 2 }" prefix="$"
-                                         :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" :value="0"
-                                                    label="Package Discount"
-                                       ></v-text-field>
-                                      
-                                          <v-text-field v-if="editedItem.status == 1" prefix="$"
-                                           :class="{ hidden : overweight == 0  }" type="number" readonly
-                                          v-model.number="overweight"
-                                          :label="owSurcharge[0].name"
-                                          ></v-text-field>
+                                      <div v-if="editedItem.code">
+                                        <v-checkbox @change="deductPckg()" :disabled="(splitPayBalance !== null && splitPayBalance !== undefined) || (editedItem.creditedItems && editedItem.creditedItems.length > 0) || isPrepaidAgent"
+                                        :class="{ hidden : editedItem.status == 2 }"
+                                         v-model="editedItem.prepaidBooking" label="Prepaid Booking"/>
+                                                                            
+                                                                
+                                        <v-text-field prefix="$"
+                                        :class="{ hidden : editedItem.status == 2 }"
+                                         ref="price" readonly type="number" v-model="price"
+                                                         :label="editedItem.productName || 'Package Price'"
+                                            ></v-text-field>
+                                                                            
+                                          <v-text-field
+                                         :class="{ hidden : editedItem.status == 2 }" prefix="$"
+                                           :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" :value="0"
+                                                      label="Package Discount"
+                                         ></v-text-field>
+                                        
+                                            <v-text-field v-if="editedItem.status == 1" prefix="$"
+                                             :class="{ hidden : overweight == 0  }" type="number" readonly
+                                            v-model.number="overweight"
+                                            :label="owSurcharge[0].name"
+                                            ></v-text-field>
+                                      </div>
                                                               
                                      <Purchased :items="editedItem.creditedItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
                                      <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
@@ -414,17 +417,20 @@
                                                                   label="Notes"
                                                               ></v-text-field>
                                                               
-                                                                  <v-card-actions>
-                                                                    <v-btn  :loading="loading" color="green" type="Submit" :disabled="step <3"
-                                                                    
-                                                                    >
-                                                                    <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
-                                                                    <v-btn v-if="editedItem.status == 1" text @click="groupPay()"
+                                        <v-card-actions v-if="editedItem.code">
+                                            <v-btn  :loading="loading" color="green" type="Submit" :disabled="step <3">
+                                              <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
+                                            <v-btn v-if="editedItem.status == 1" text @click="groupPay()"
                                                                     :disabled="step <3"
                                                                     >
-                                        <v-icon left>mdi-basket-plus</v-icon> Group Payment
-                                      </v-btn>
-                                                                  </v-card-actions>
+                                        <v-icon left>mdi-basket-plus</v-icon> Group Payment</v-btn>
+                                      </v-card-actions>
+
+                                      <v-card-actions v-else>
+                                        <v-btn color="green" @click="walkInPay()">
+                                          <v-icon left>mdi-cash-check</v-icon> Paid</v-btn>
+                                      </v-card-actions>
+
                                     </v-stepper-content>
                                   </div>
                         </v-form>
@@ -510,7 +516,6 @@ a:hover, a:focus { text-decoration: none; }
 input[type=datetime-local], .date-time-field { width: 80% }
 
 
-
 .method.v-input--radio-group--column .v-input--radio-group__input {
  flex-direction: column;
 }
@@ -527,6 +532,13 @@ form .v-card__actions .v-input--radio-group--column .v-input--radio-group__input
 
 }
 
+.v-toolbar__content .v-btn { margin-right: 1% }
+
+@media only screen 
+and (max-width : 480px) {
+
+  .v-toolbar__content .v-btn span.text { display: none }
+}
 
 .formactions {    display: flex;
     align-items: flex-end;
@@ -803,15 +815,23 @@ import GroupPayment from '../components/GroupPayment.vue'
             formTitle () {
 
               
-
               if(this.editedItem.id) {
 
 
-                if( this.editedItem.status === 1 ) 
-                  { return 'Check-in' } 
-                else { return 'Edit' }
+                  if( this.editedItem.status === 1 ) 
 
-              } else { return 'New Jump' }
+                    { return 'Check-in' } 
+
+                  else { 
+
+                      if( !this.editedItem.code ) 
+                        return "Shop Customer"
+                      else
+                        return 'Edit' 
+                  }
+
+              } 
+            else { return 'New Jump' }
 
             },
 
@@ -1183,9 +1203,29 @@ import GroupPayment from '../components/GroupPayment.vue'
             },
 
 
+            newWalkIn() {
+
+              
+
+              axios.post('/api/customers/storeWalkin/' +this.$store.state.uuid )
+                     .then( response => {
+                        
+                        this.nextStep()
+                          
+                          this.editedItem = Object.assign({}, response.data)
+
+                      this.editedItem.status = 2 //Para que lo marque los cargos como pagados
+                      
+                      this.basket.customer_id = this.editedItem.customer_id
+                      this.editedItem.paymentMethod = 'CC'
+                       this.newJump = false
+                        this.dialog = true
+
+                     })
+            },
+
+
             addToBasket() {
-
-
 
                  this.basket.billItems.forEach(function (el) {
 
@@ -1266,6 +1306,35 @@ import GroupPayment from '../components/GroupPayment.vue'
                           .catch( err => {
                               console.log( err )
                           })
+            },
+
+
+            walkInPay() {
+
+              this.loading = true
+
+              var selectedMethod = this.editedItem.paymentMethod,
+                  allItems = this.allItems
+
+              allItems.forEach(function (el) {
+
+                  el.paymentMethod = selectedMethod
+                  el.paymentStatus = "paid"
+                  el.notes = el.notes ? el.notes : el.name
+              })
+
+              axios.put('/api/customers/shop/' + this.basket.customer_id, 
+                      { billItems : allItems })
+                          .then( response => {
+
+                          this.close()
+                          location.reload()
+
+                          })
+                          .catch( err => {
+                              console.log( err )
+                          })
+
             },
 
 

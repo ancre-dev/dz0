@@ -53,6 +53,8 @@ Route::put('customers/void/{id}', 'CustomerController@void');
 Route::put('customers/refund/{id}', 'CustomerController@refund');
 Route::put('customers/payTogether', 'CustomerController@payTogether');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
+Route::post('customers/storeWalkin/{uuid}', 'CustomerController@storeWalkin');
+
 
 Route::post('/merch/import/{uuid}', 'MerchController@importPackages');
 Route::post('merch/addProductIds/{uuid}', 'MerchController@addProductIds');

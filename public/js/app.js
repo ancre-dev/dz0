@@ -5759,6 +5759,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -5966,7 +5978,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (this.editedItem.status === 1) {
           return 'Check-in';
         } else {
-          return 'Edit';
+          if (!this.editedItem.code) return "Shop Customer";else return 'Edit';
         }
       } else {
         return 'New Jump';
@@ -6185,6 +6197,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.nextStep();
       this.checkIn(item);
     },
+    newWalkIn: function newWalkIn() {
+      var _this6 = this;
+
+      axios.post('/api/customers/storeWalkin/' + this.$store.state.uuid).then(function (response) {
+        _this6.nextStep();
+
+        _this6.editedItem = Object.assign({}, response.data);
+        _this6.editedItem.status = 2; //Para que lo marque los cargos como pagados
+
+        _this6.basket.customer_id = _this6.editedItem.customer_id;
+        _this6.editedItem.paymentMethod = 'CC';
+        _this6.newJump = false;
+        _this6.dialog = true;
+      });
+    },
     addToBasket: function addToBasket() {
       this.basket.billItems.forEach(function (el) {
         el.price = el.price !== "" ? parseFloat(el.price) : 0;
@@ -6236,14 +6263,35 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log(err);
       });
     },
+    walkInPay: function walkInPay() {
+      var _this7 = this;
+
+      this.loading = true;
+      var selectedMethod = this.editedItem.paymentMethod,
+          allItems = this.allItems;
+      allItems.forEach(function (el) {
+        el.paymentMethod = selectedMethod;
+        el.paymentStatus = "paid";
+        el.notes = el.notes ? el.notes : el.name;
+      });
+      axios.put('/api/customers/shop/' + this.basket.customer_id, {
+        billItems: allItems
+      }).then(function (response) {
+        _this7.close();
+
+        location.reload();
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
     pay: function pay() {
-      var _this6 = this;
+      var _this8 = this;
 
       this.loading = true;
 
       if (this.editedItem.status == 1) {
         var pckg = this.pckgs.find(function (x) {
-          return x.name === _this6.selProdObject.name;
+          return x.name === _this8.selProdObject.name;
         });
         pckg.price = this.editedItem.price = this.price; //package Price after discounts
 
@@ -6293,17 +6341,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        if (_this6.editedItem.group == 0) {
-          _this6.editedItem.status = _this6.editedItem.status == 1 ? 2 : _this6.editedItem.status; //checkin if not checked in yet
+        if (_this8.editedItem.group == 0) {
+          _this8.editedItem.status = _this8.editedItem.status == 1 ? 2 : _this8.editedItem.status; //checkin if not checked in yet
 
-          _this6.jumps.splice(_this6.editedIndex, 1);
+          _this8.jumps.splice(_this8.editedIndex, 1);
         }
 
-        _this6.save(); //this.$store.dispatch('fetchCustomersWithAddons')
+        _this8.save(); //this.$store.dispatch('fetchCustomersWithAddons')
         //this.$store.dispatch('fetchData')
 
 
-        _this6.close();
+        _this8.close();
 
         location.reload();
       })["catch"](function (err) {
@@ -10587,7 +10635,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\n.v-toolbar__content .v-btn span.text { display: none\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -31485,7 +31533,11 @@ var render = function() {
             }
           }
         },
-        [_c("v-icon", [_vm._v("mdi-playlist-check")]), _vm._v(" Pay Together")],
+        [
+          _c("v-icon", [_vm._v("mdi-playlist-check")]),
+          _vm._v(" "),
+          _c("span", { staticClass: "text" }, [_vm._v("Pay Together")])
+        ],
         1
       ),
       _vm._v(" "),
@@ -34420,7 +34472,29 @@ var render = function() {
                         }
                       }
                     },
-                    [_c("v-icon", [_vm._v("mdi-plus")]), _vm._v(" Add Jump")],
+                    [
+                      _c("v-icon", [_vm._v("mdi-plus")]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "text" }, [_vm._v("Add Jump")])
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      on: {
+                        click: function($event) {
+                          $event.stopPropagation()
+                          return _vm.newWalkIn()
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", [_vm._v("mdi-basket-plus")]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "text" }, [_vm._v("Walk In")])
+                    ],
                     1
                   ),
                   _vm._v(" "),
@@ -35711,123 +35785,152 @@ var render = function() {
                                             "v-stepper-content",
                                             { attrs: { step: "3" } },
                                             [
-                                              _c("v-checkbox", {
-                                                class: {
-                                                  hidden:
-                                                    _vm.editedItem.status == 2
-                                                },
-                                                attrs: {
-                                                  disabled:
-                                                    (_vm.splitPayBalance !==
-                                                      null &&
-                                                      _vm.splitPayBalance !==
-                                                        undefined) ||
-                                                    (_vm.editedItem
-                                                      .creditedItems &&
-                                                      _vm.editedItem
-                                                        .creditedItems.length >
-                                                        0) ||
-                                                    _vm.isPrepaidAgent,
-                                                  label: "Prepaid Booking"
-                                                },
-                                                on: {
-                                                  change: function($event) {
-                                                    return _vm.deductPckg()
-                                                  }
-                                                },
-                                                model: {
-                                                  value:
-                                                    _vm.editedItem
-                                                      .prepaidBooking,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.editedItem,
-                                                      "prepaidBooking",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "editedItem.prepaidBooking"
-                                                }
-                                              }),
-                                              _vm._v(" "),
-                                              _c("v-text-field", {
-                                                ref: "price",
-                                                class: {
-                                                  hidden:
-                                                    _vm.editedItem.status == 2
-                                                },
-                                                attrs: {
-                                                  prefix: "$",
-                                                  readonly: "",
-                                                  type: "number",
-                                                  label:
-                                                    _vm.editedItem
-                                                      .productName ||
-                                                    "Package Price"
-                                                },
-                                                model: {
-                                                  value: _vm.price,
-                                                  callback: function($$v) {
-                                                    _vm.price = $$v
-                                                  },
-                                                  expression: "price"
-                                                }
-                                              }),
-                                              _vm._v(" "),
-                                              _c("v-text-field", {
-                                                staticClass: "discount",
-                                                class: {
-                                                  hidden:
-                                                    _vm.editedItem.status == 2
-                                                },
-                                                attrs: {
-                                                  prefix: "$",
-                                                  disabled:
-                                                    _vm.editedItem
-                                                      .prepaidBooking,
-                                                  type: "number",
-                                                  value: 0,
-                                                  label: "Package Discount"
-                                                },
-                                                model: {
-                                                  value:
-                                                    _vm.editedItem.discount,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.editedItem,
-                                                      "discount",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "editedItem.discount"
-                                                }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.editedItem.status == 1
-                                                ? _c("v-text-field", {
-                                                    class: {
-                                                      hidden:
-                                                        _vm.overweight == 0
-                                                    },
-                                                    attrs: {
-                                                      prefix: "$",
-                                                      type: "number",
-                                                      readonly: "",
-                                                      label:
-                                                        _vm.owSurcharge[0].name
-                                                    },
-                                                    model: {
-                                                      value: _vm.overweight,
-                                                      callback: function($$v) {
-                                                        _vm.overweight = _vm._n(
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "overweight"
-                                                    }
-                                                  })
+                                              _vm.editedItem.code
+                                                ? _c(
+                                                    "div",
+                                                    [
+                                                      _c("v-checkbox", {
+                                                        class: {
+                                                          hidden:
+                                                            _vm.editedItem
+                                                              .status == 2
+                                                        },
+                                                        attrs: {
+                                                          disabled:
+                                                            (_vm.splitPayBalance !==
+                                                              null &&
+                                                              _vm.splitPayBalance !==
+                                                                undefined) ||
+                                                            (_vm.editedItem
+                                                              .creditedItems &&
+                                                              _vm.editedItem
+                                                                .creditedItems
+                                                                .length > 0) ||
+                                                            _vm.isPrepaidAgent,
+                                                          label:
+                                                            "Prepaid Booking"
+                                                        },
+                                                        on: {
+                                                          change: function(
+                                                            $event
+                                                          ) {
+                                                            return _vm.deductPckg()
+                                                          }
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .prepaidBooking,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "prepaidBooking",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.prepaidBooking"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _c("v-text-field", {
+                                                        ref: "price",
+                                                        class: {
+                                                          hidden:
+                                                            _vm.editedItem
+                                                              .status == 2
+                                                        },
+                                                        attrs: {
+                                                          prefix: "$",
+                                                          readonly: "",
+                                                          type: "number",
+                                                          label:
+                                                            _vm.editedItem
+                                                              .productName ||
+                                                            "Package Price"
+                                                        },
+                                                        model: {
+                                                          value: _vm.price,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.price = $$v
+                                                          },
+                                                          expression: "price"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _c("v-text-field", {
+                                                        staticClass: "discount",
+                                                        class: {
+                                                          hidden:
+                                                            _vm.editedItem
+                                                              .status == 2
+                                                        },
+                                                        attrs: {
+                                                          prefix: "$",
+                                                          disabled:
+                                                            _vm.editedItem
+                                                              .prepaidBooking,
+                                                          type: "number",
+                                                          value: 0,
+                                                          label:
+                                                            "Package Discount"
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .discount,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "discount",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.discount"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _vm.editedItem.status == 1
+                                                        ? _c("v-text-field", {
+                                                            class: {
+                                                              hidden:
+                                                                _vm.overweight ==
+                                                                0
+                                                            },
+                                                            attrs: {
+                                                              prefix: "$",
+                                                              type: "number",
+                                                              readonly: "",
+                                                              label:
+                                                                _vm
+                                                                  .owSurcharge[0]
+                                                                  .name
+                                                            },
+                                                            model: {
+                                                              value:
+                                                                _vm.overweight,
+                                                              callback: function(
+                                                                $$v
+                                                              ) {
+                                                                _vm.overweight = _vm._n(
+                                                                  $$v
+                                                                )
+                                                              },
+                                                              expression:
+                                                                "overweight"
+                                                            }
+                                                          })
+                                                        : _vm._e()
+                                                    ],
+                                                    1
+                                                  )
                                                 : _vm._e(),
                                               _vm._v(" "),
                                               _c("Purchased", {
@@ -35954,48 +36057,96 @@ var render = function() {
                                                 }
                                               }),
                                               _vm._v(" "),
-                                              _c(
-                                                "v-card-actions",
-                                                [
-                                                  _c(
-                                                    "v-btn",
-                                                    {
-                                                      attrs: {
-                                                        loading: _vm.loading,
-                                                        color: "green",
-                                                        type: "Submit",
-                                                        disabled: _vm.step < 3
-                                                      }
-                                                    },
+                                              _vm.editedItem.code
+                                                ? _c(
+                                                    "v-card-actions",
                                                     [
                                                       _c(
-                                                        "v-icon",
-                                                        { attrs: { left: "" } },
-                                                        [
-                                                          _vm._v(
-                                                            "mdi-account-check"
-                                                          )
-                                                        ]
-                                                      ),
-                                                      _vm._v("Paid ")
-                                                    ],
-                                                    1
-                                                  ),
-                                                  _vm._v(" "),
-                                                  _vm.editedItem.status == 1
-                                                    ? _c(
                                                         "v-btn",
                                                         {
                                                           attrs: {
-                                                            text: "",
+                                                            loading:
+                                                              _vm.loading,
+                                                            color: "green",
+                                                            type: "Submit",
                                                             disabled:
                                                               _vm.step < 3
+                                                          }
+                                                        },
+                                                        [
+                                                          _c(
+                                                            "v-icon",
+                                                            {
+                                                              attrs: {
+                                                                left: ""
+                                                              }
+                                                            },
+                                                            [
+                                                              _vm._v(
+                                                                "mdi-account-check"
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v("Paid ")
+                                                        ],
+                                                        1
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _vm.editedItem.status == 1
+                                                        ? _c(
+                                                            "v-btn",
+                                                            {
+                                                              attrs: {
+                                                                text: "",
+                                                                disabled:
+                                                                  _vm.step < 3
+                                                              },
+                                                              on: {
+                                                                click: function(
+                                                                  $event
+                                                                ) {
+                                                                  return _vm.groupPay()
+                                                                }
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "v-icon",
+                                                                {
+                                                                  attrs: {
+                                                                    left: ""
+                                                                  }
+                                                                },
+                                                                [
+                                                                  _vm._v(
+                                                                    "mdi-basket-plus"
+                                                                  )
+                                                                ]
+                                                              ),
+                                                              _vm._v(
+                                                                " Group Payment"
+                                                              )
+                                                            ],
+                                                            1
+                                                          )
+                                                        : _vm._e()
+                                                    ],
+                                                    1
+                                                  )
+                                                : _c(
+                                                    "v-card-actions",
+                                                    [
+                                                      _c(
+                                                        "v-btn",
+                                                        {
+                                                          attrs: {
+                                                            color: "green"
                                                           },
                                                           on: {
                                                             click: function(
                                                               $event
                                                             ) {
-                                                              return _vm.groupPay()
+                                                              return _vm.walkInPay()
                                                             }
                                                           }
                                                         },
@@ -36009,20 +36160,17 @@ var render = function() {
                                                             },
                                                             [
                                                               _vm._v(
-                                                                "mdi-basket-plus"
+                                                                "mdi-cash-check"
                                                               )
                                                             ]
                                                           ),
-                                                          _vm._v(
-                                                            " Group Payment\n                                      "
-                                                          )
+                                                          _vm._v(" Paid")
                                                         ],
                                                         1
                                                       )
-                                                    : _vm._e()
-                                                ],
-                                                1
-                                              )
+                                                    ],
+                                                    1
+                                                  )
                                             ],
                                             1
                                           )

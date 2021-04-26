@@ -10,7 +10,7 @@
 
               
 
-<v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="dialog = true"><v-icon>mdi-playlist-check</v-icon> Pay Together</v-btn>
+<v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="dialog = true"><v-icon>mdi-playlist-check</v-icon> <span class="text">Pay Together</span></v-btn>
 
   <v-dialog v-model="dialog" 
   @keydown.esc="dialog = false"
