@@ -3,15 +3,23 @@
 
             <v-toolbar color="white"
           flat class="fixed-bar">
-                <v-select
-                            v-model="selectedRig"
-                            :items="rigsDropBox"
-                            :menu-props="{ maxHeight: '400' }"
-                            label="Select Rig"
-                            item-text="name"
-                            item-value="id"
-                          ></v-select>
-                <v-btn @click="dialog = true" color="primary" dark>Add Component</v-btn>
+          <fieldset class="inline-form input-38">
+              <v-text-field
+                           v-model="filter"
+                           append-icon="mdi-filter"
+                           label="Type to filter"
+                           
+                         ></v-text-field>
+              <v-select
+                                v-model="selectedRig"
+                                :items="rigsDropBox"
+                                :menu-props="{ maxHeight: '400' }"
+                                label="Select Rig"
+                                item-text="name"
+                                item-value="id"
+                              ></v-select>
+                    <v-btn @click="dialog = true" color="primary" dark>Add Component</v-btn>
+          </fieldset>
             </v-toolbar>
 
                 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
@@ -89,6 +97,7 @@
             
 
         <v-data-table
+            :search="filter"
             :headers="headers"
             :items="componentsByRig"
             :items-per-page="25"
@@ -99,16 +108,22 @@
                       <v-icon center>mdi-pencil</v-icon> 
                     </v-btn>
 
-                    <v-btn :disabled="item.status == 0" icon small color="red" @click="deleteComponent(item.id)">
+                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteComponent(item.id)">
                       <v-icon center>mdi-delete-forever</v-icon> 
                     </v-btn>
                 </template>
 
                 <template v-slot:item.type="{ item }">
-                {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} </template>
+                    {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} 
+                </template>
 
-                <template v-slot:item.intervalType="{ item }">
-                {{item.interval}} {{item.intervalType}}</template>
+                <template v-slot:item.intervalType="{ item }">                
+                    {{new Date(item.nextInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
+                    <br />
+                    <small>{{item.interval}} {{item.intervalType}}</small> <br />
+
+                    <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small>
+                </template>
 
                 <template v-slot:item.status="{ item }">
                         <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
@@ -131,17 +146,19 @@
             return {
                 headers: [
                 { text: 'ID', align: 'start', sortable: true, value: 'id', }, 
-                    { text: ' ', align: 'start', sortable: true, value: 'type', }, 
-                    
+                    // { text: ' ', align: 'start', sortable: true, value: 'type', }, 
+                    { text: 'Type', align: 'start', sortable: true, value: 'component_type.name', }, 
+                    { text: 'Number', align: 'start', sortable: true, value: 'name', },
+                    { text: 'SN', align: 'start', sortable: true, value: 'SN', },
                      // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
-                     { text: 'Date Check', align: 'start', sortable: true, value: 'intervalType', },
-                    { text: 'Date of Manufacture', align: 'start', sortable: true, value: 'madeDate', },
-                    { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
+                     { text: 'Next Inspection', align: 'start', sortable: true, value: 'intervalType', },
+                    // { text: 'Date of Manufacture', align: 'start', sortable: true, value: 'madeDate', },
+                    // { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: '', align: 'start', sortable: true, value: 'status', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
-
+                filter: "",
                 dialog: false,
                 editedIndex: -1,
                 valid: true,
@@ -165,6 +182,13 @@
                 },
 
                 req: [ v => !!(v && v.length) || 'Item is required'],
+
+                // statusOptions : [
+                //     { -2 : "Retired" },
+                //     { -1 : "Sold" },
+                //     { 0 : "Offline" },
+                //     { 1 : "Online" }
+                // ]
             }
         },
 

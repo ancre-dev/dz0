@@ -124,9 +124,12 @@
  .range-picker, .inline-form { display: flex; justify-content: space-around; }
 
  fieldset.inline-form .v-input { max-width: 47% }
- fieldset.inline-form.input-4 .v-input { max-width: 20% }
- fieldset.inline-form.input-6 .v-input { max-width: 15% }
- fieldset.inline-form.input-3 .v-input { max-width: 30% }
+ .inline-form.input-4 .v-input { max-width: 20% }
+ .inline-form.input-6 .v-input { max-width: 15% }
+ .inline-form.input-3 .v-input { max-width: 30% }
+ .inline-form.input-38 .v-input { max-width: 38% }
+
+ .fixed-bar .inline-form { width: 100% }
 
  .range-picker { min-width: 58% }
 /*.inline-form .v-input {max-width: 27%}*/

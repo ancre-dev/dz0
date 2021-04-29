@@ -31,85 +31,95 @@ class ComponentController extends Controller
     public function store(Request $request)
     {
 
-        for($i = 1; $i <= $request->qty; $i++){
+        $tmp = $request->all();
+
+        $nextInspectionDate = $this->getnextInspectionDate($request->madeDate, $request->interval, $request->intervalType);
+
+        for($i = 1; $i <= $request->qty; $i++) {
 
             $tmp = $request->all();
+
+            
             $tmp["name"] = $tmp["name"] ?  $tmp["name"] . " " . $i : $i;
-
-
-            $madeDate = new Carbon($tmp['madeDate']);
-            $interval = false;
-
-
-            switch ($tmp['intervalType']) {
-
-                case 'days':
-                    $interval = 'P'.$tmp['interval'].'D';
-
-                break;
-
-                case 'months':
-                    $interval = 'P'.$tmp['interval'].'M';
-
-                break;
-
-                case 'years':
-                    $interval = 'P'.$tmp['interval'].'Y';
-                break;
-            }
-
-
-
-    if ($interval) {
-
-        $start = new DateTime($tmp['madeDate']);
-        $end = new DateTime();
-        $interval = new DateInterval($interval);
-
-        $days = new DatePeriod($start, $interval, $end);
-            
-        foreach ($days as $day) {
-            
-                $lastOcurrance = $day->format("Y-m-d");
-            }
-            
-        $last = new Carbon($lastOcurrance);
-        $today = new Carbon($end);
-
-        
-
-        //var_dump($last->addDays($tmp['interval']));
-
-        switch ($tmp['intervalType']) {
-
-                case 'days':
-                   
-                   $tmp["nextInspectionDate"] = $last->addDays($tmp['interval']);
-                break;
-
-                case 'months':
-                  
-                    $tmp["nextInspectionDate"] = $last->addMonths($tmp['interval']);
-                break;
-
-                case 'years':
-                    
-                $tmp["nextInspectionDate"] = $last->addYears($tmp['interval']);
-
-                break;
-            }
-
-          //  return  $last->addDays($tmp['interval'])->diffInDays($today);
-     //$diff = $tmp['interval'] - $today->diffInDays($last); 
-
-            //return //$today->addDays($diff);
-        }
+            $tmp["nextInspectionDate"] = $nextInspectionDate;
 
             Component::create($tmp);
 
-        }
-        return $request->all();
+        } 
+        
+        return $tmp;
       
+    }
+
+
+    public function getNextInspectionDate($startDate, $intervalNum, $intervalType)
+    {
+
+            $madeDate = new Carbon($startDate);
+            $interval = false;
+
+
+            switch ($intervalType) {
+
+                case 'days':
+                    $interval = 'P'.$intervalNum.'D';
+
+                break;
+
+                case 'months':
+                    $interval = 'P'.$intervalNum.'M';
+
+                break;
+
+                case 'years':
+                    $interval = 'P'.$intervalNum.'Y';
+                break;
+            }
+
+        $nextInspectionDate = null;
+
+        if ($interval) {
+
+            $start = new DateTime($startDate);
+            $end = new DateTime();
+            $interval = new DateInterval($interval);
+
+            $days = new DatePeriod($start, $interval, $end);
+                
+            foreach ($days as $day) {
+                
+                    $lastOcurrance = $day->format("Y-m-d");
+                }
+                
+            $last = new Carbon($lastOcurrance);
+            $today = new Carbon($end);
+
+            
+
+            switch ($intervalType) {
+
+                    case 'days':
+                       
+                       $nextInspectionDate  = $last->addDays($interval);
+                    break;
+
+                    case 'months':
+                      
+                        $nextInspectionDate = $last->addMonths($interval);
+                    break;
+
+                    case 'years':
+                        
+                        $nextInspectionDate = $last->addYears($interval);
+
+                    break;
+                }
+
+              
+        }
+
+        return $nextInspectionDate;
+
     }
 
     /**

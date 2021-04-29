@@ -49,45 +49,51 @@
                           <v-stepper-content step="1">
                         
                                      <v-row>
-                                       <v-col cols="12" md="6" class="inline-form">
+                                       <v-col cols="12" md="6">
 
 
-                                         <v-select v-model="editedItem.code"
-                                            :items="products"
-                                              :rules="codeRules"
-                                              item-text="code"
-                                                      item-value="code"
-                                              :value="editedItem.code"
-                                            label="Package"
-                                            >
-                                            </v-select>
+                                         <fieldset class="inline-form">
+                                           <v-select v-model="editedItem.code"
+                                              :items="products"
+                                                :rules="codeRules"
+                                                item-text="code"
+                                                        item-value="code"
+                                                :value="editedItem.code"
+                                              label="Package"
+                                              >
+                                              </v-select>
+                                           
+                                              <v-text-field v-if="!editedItem.bookingNumber" class="date-time-field" type="datetime-local"
+                                                                                v-model="editedItem.startTime"
+                                                                                label="Date and Time"
+                                                                                :rules="startTimeRules"
+                                                                              ></v-text-field>
+                                         </fieldset>
 
-                                            <v-text-field v-if="!editedItem.bookingNumber" class="date-time-field" type="datetime-local"
-                                     v-model="editedItem.startTime"
-                                     label="Date and Time"
-                                     :rules="startTimeRules"
-                                   ></v-text-field>
                                          </v-col>
-                                        <v-col cols="12" md="6" class="inline-form">
+
+                        <v-col cols="12" md="6">
                                          
-                                            <v-select
-                                            v-model="editedItem.creationAgent"
-                                            :items="allAgentsNames"
-                                            ref="agent"
-                                            label="Agent"
-                                            item-text="name"
-                                            item-value="name"
-                                            :value="editedItem.creationAgent"
-                                            persistent-hint
-                                            hide-details
-                                          ></v-select>
-                                         
-                                          <v-select v-model="editedItem.transport"
-                                           :items="['Bus','Airplane','Self Drive']"
-                                           required
-                                           label="Transport"
-                                           >
-                                           </v-select>
+                           <fieldset class="inline-form">
+                             <v-select
+                                              v-model="editedItem.creationAgent"
+                                              :items="allAgentsNames"
+                                              ref="agent"
+                                              label="Agent"
+                                              item-text="name"
+                                              item-value="name"
+                                              :value="editedItem.creationAgent"
+                                              persistent-hint
+                                              hide-details
+                                            ></v-select>
+                                           
+                                     <v-select v-model="editedItem.transport"
+                                             :items="['Bus','Airplane','Self Drive']"
+                                             required
+                                             label="Transport"
+                                             >
+                                             </v-select>
+                           </fieldset>
                        </v-col>
                  </v-row>
                  <v-row>

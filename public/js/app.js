@@ -2320,6 +2320,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2329,28 +2344,31 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'id'
-      }, {
-        text: ' ',
+      }, // { text: ' ', align: 'start', sortable: true, value: 'type', }, 
+      {
+        text: 'Type',
         align: 'start',
         sortable: true,
-        value: 'type'
+        value: 'component_type.name'
+      }, {
+        text: 'Number',
+        align: 'start',
+        sortable: true,
+        value: 'name'
+      }, {
+        text: 'SN',
+        align: 'start',
+        sortable: true,
+        value: 'SN'
       }, // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
       {
-        text: 'Date Check',
-        align: 'start',
-        sortable: true,
-        value: 'intervalType'
-      }, {
-        text: 'Date of Manufacture',
-        align: 'start',
-        sortable: true,
-        value: 'madeDate'
-      }, {
         text: 'Next Inspection',
         align: 'start',
         sortable: true,
-        value: 'nextInspectionDate'
-      }, {
+        value: 'intervalType'
+      }, // { text: 'Date of Manufacture', align: 'start', sortable: true, value: 'madeDate', },
+      // { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
+      {
         text: 'Description',
         align: 'start',
         sortable: true,
@@ -2366,6 +2384,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
+      filter: "",
       dialog: false,
       editedIndex: -1,
       valid: true,
@@ -2386,7 +2405,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       },
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
-      }]
+      }] // statusOptions : [
+      //     { -2 : "Retired" },
+      //     { -1 : "Sold" },
+      //     { 0 : "Offline" },
+      //     { 1 : "Online" }
+      // ]
+
     };
   },
   mounted: function mounted() {
@@ -5245,6 +5270,12 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -8873,6 +8904,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 
@@ -9191,6 +9225,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -9370,7 +9407,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
-        this.editedItem.status = 1; //                    console.log("this.editedItem.components", this.editedItem.components)
+        this.editedItem.status = 1; //console.log("this.editedItem.components", this.editedItem.components)
 
         axios.post('/api/rigs', this.editedItem).then(function (response) {
           //this.rigs.push(this.editedItem)
@@ -9383,6 +9420,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           console.log(err);
         });
       }
+    },
+    deleteRig: function deleteRig(id) {
+      var _this4 = this;
+
+      confirm('Are you sure you want to delete this Rig? This action can not be undone') && axios["delete"]('/api/rigs/' + id).then(function (response) {
+        var index = _this4.rigs.map(function (f) {
+          return f.id;
+        }).indexOf(id);
+
+        _this4.$store.state.rigs.splice(index, 1);
+      })["catch"](function (err) {
+        console.log(err);
+      });
     }
   }
 });
@@ -10664,7 +10714,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n.formactions {   \n  display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n.formactions {   \n  display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -10702,7 +10752,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\nfieldset.inline-form.input-4 .v-input { max-width: 20%\n}\nfieldset.inline-form.input-6 .v-input { max-width: 15%\n}\nfieldset.inline-form.input-3 .v-input { max-width: 30%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
+exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\n.inline-form.input-4 .v-input { max-width: 20%\n}\n.inline-form.input-6 .v-input { max-width: 15%\n}\n.inline-form.input-3 .v-input { max-width: 30%\n}\n.inline-form.input-38 .v-input { max-width: 38%\n}\n.fixed-bar .inline-form { width: 100%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
 
 // exports
 
@@ -30575,37 +30625,54 @@ var render = function() {
         "v-toolbar",
         { staticClass: "fixed-bar", attrs: { color: "white", flat: "" } },
         [
-          _c("v-select", {
-            attrs: {
-              items: _vm.rigsDropBox,
-              "menu-props": { maxHeight: "400" },
-              label: "Select Rig",
-              "item-text": "name",
-              "item-value": "id"
-            },
-            model: {
-              value: _vm.selectedRig,
-              callback: function($$v) {
-                _vm.selectedRig = $$v
-              },
-              expression: "selectedRig"
-            }
-          }),
-          _vm._v(" "),
           _c(
-            "v-btn",
-            {
-              attrs: { color: "primary", dark: "" },
-              on: {
-                click: function($event) {
-                  _vm.dialog = true
+            "fieldset",
+            { staticClass: "inline-form input-38" },
+            [
+              _c("v-text-field", {
+                attrs: { "append-icon": "mdi-filter", label: "Type to filter" },
+                model: {
+                  value: _vm.filter,
+                  callback: function($$v) {
+                    _vm.filter = $$v
+                  },
+                  expression: "filter"
                 }
-              }
-            },
-            [_vm._v("Add Component")]
+              }),
+              _vm._v(" "),
+              _c("v-select", {
+                attrs: {
+                  items: _vm.rigsDropBox,
+                  "menu-props": { maxHeight: "400" },
+                  label: "Select Rig",
+                  "item-text": "name",
+                  "item-value": "id"
+                },
+                model: {
+                  value: _vm.selectedRig,
+                  callback: function($$v) {
+                    _vm.selectedRig = $$v
+                  },
+                  expression: "selectedRig"
+                }
+              }),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "primary", dark: "" },
+                  on: {
+                    click: function($event) {
+                      _vm.dialog = true
+                    }
+                  }
+                },
+                [_vm._v("Add Component")]
+              )
+            ],
+            1
           )
-        ],
-        1
+        ]
       ),
       _vm._v(" "),
       _c(
@@ -30910,6 +30977,7 @@ var render = function() {
       _c("v-data-table", {
         staticClass: "elevation-1",
         attrs: {
+          search: _vm.filter,
           headers: _vm.headers,
           items: _vm.componentsByRig,
           "items-per-page": 25
@@ -30942,7 +31010,7 @@ var render = function() {
                   "v-btn",
                   {
                     attrs: {
-                      disabled: item.status == 0,
+                      disabled: item.status == 1,
                       icon: "",
                       small: "",
                       color: "red"
@@ -30969,7 +31037,7 @@ var render = function() {
               var item = ref.item
               return [
                 _vm._v(
-                  "\n            " +
+                  "\n                " +
                     _vm._s(item.component_type.name) +
                     " - " +
                     _vm._s(item.name) +
@@ -30978,7 +31046,7 @@ var render = function() {
                 _c("br"),
                 _vm._v(" "),
                 _c("small", [_vm._v("SN:")]),
-                _vm._v(" " + _vm._s(item.SN) + " ")
+                _vm._v(" " + _vm._s(item.SN) + " \n            ")
               ]
             }
           },
@@ -30988,11 +31056,42 @@ var render = function() {
               var item = ref.item
               return [
                 _vm._v(
-                  "\n            " +
-                    _vm._s(item.interval) +
-                    " " +
-                    _vm._s(item.intervalType)
-                )
+                  "                \n                " +
+                    _vm._s(
+                      new Date(item.nextInspectionDate).toLocaleString(
+                        "en-AU",
+                        {
+                          timeZone: "UTC",
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric"
+                        }
+                      )
+                    ) +
+                    "\n                "
+                ),
+                _c("br"),
+                _vm._v(" "),
+                _c("small", [
+                  _vm._v(
+                    _vm._s(item.interval) + " " + _vm._s(item.intervalType)
+                  )
+                ]),
+                _vm._v(" "),
+                _c("br"),
+                _vm._v(" "),
+                _c("small", [
+                  _vm._v(
+                    _vm._s(
+                      new Date(item.madeDate).toLocaleString("en-AU", {
+                        timeZone: "UTC",
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric"
+                      })
+                    )
+                  )
+                ])
               ]
             }
           },
@@ -34670,132 +34769,154 @@ var render = function() {
                                               _c(
                                                 "v-col",
                                                 {
-                                                  staticClass: "inline-form",
                                                   attrs: { cols: "12", md: "6" }
                                                 },
                                                 [
-                                                  _c("v-select", {
-                                                    attrs: {
-                                                      items: _vm.products,
-                                                      rules: _vm.codeRules,
-                                                      "item-text": "code",
-                                                      "item-value": "code",
-                                                      value:
-                                                        _vm.editedItem.code,
-                                                      label: "Package"
+                                                  _c(
+                                                    "fieldset",
+                                                    {
+                                                      staticClass: "inline-form"
                                                     },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem.code,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "code",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.code"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  !_vm.editedItem.bookingNumber
-                                                    ? _c("v-text-field", {
-                                                        staticClass:
-                                                          "date-time-field",
+                                                    [
+                                                      _c("v-select", {
                                                         attrs: {
-                                                          type:
-                                                            "datetime-local",
-                                                          label:
-                                                            "Date and Time",
-                                                          rules:
-                                                            _vm.startTimeRules
+                                                          items: _vm.products,
+                                                          rules: _vm.codeRules,
+                                                          "item-text": "code",
+                                                          "item-value": "code",
+                                                          value:
+                                                            _vm.editedItem.code,
+                                                          label: "Package"
                                                         },
                                                         model: {
                                                           value:
-                                                            _vm.editedItem
-                                                              .startTime,
+                                                            _vm.editedItem.code,
                                                           callback: function(
                                                             $$v
                                                           ) {
                                                             _vm.$set(
                                                               _vm.editedItem,
-                                                              "startTime",
+                                                              "code",
                                                               $$v
                                                             )
                                                           },
                                                           expression:
-                                                            "editedItem.startTime"
+                                                            "editedItem.code"
                                                         }
-                                                      })
-                                                    : _vm._e()
-                                                ],
-                                                1
+                                                      }),
+                                                      _vm._v(" "),
+                                                      !_vm.editedItem
+                                                        .bookingNumber
+                                                        ? _c("v-text-field", {
+                                                            staticClass:
+                                                              "date-time-field",
+                                                            attrs: {
+                                                              type:
+                                                                "datetime-local",
+                                                              label:
+                                                                "Date and Time",
+                                                              rules:
+                                                                _vm.startTimeRules
+                                                            },
+                                                            model: {
+                                                              value:
+                                                                _vm.editedItem
+                                                                  .startTime,
+                                                              callback: function(
+                                                                $$v
+                                                              ) {
+                                                                _vm.$set(
+                                                                  _vm.editedItem,
+                                                                  "startTime",
+                                                                  $$v
+                                                                )
+                                                              },
+                                                              expression:
+                                                                "editedItem.startTime"
+                                                            }
+                                                          })
+                                                        : _vm._e()
+                                                    ],
+                                                    1
+                                                  )
+                                                ]
                                               ),
                                               _vm._v(" "),
                                               _c(
                                                 "v-col",
                                                 {
-                                                  staticClass: "inline-form",
                                                   attrs: { cols: "12", md: "6" }
                                                 },
                                                 [
-                                                  _c("v-select", {
-                                                    ref: "agent",
-                                                    attrs: {
-                                                      items: _vm.allAgentsNames,
-                                                      label: "Agent",
-                                                      "item-text": "name",
-                                                      "item-value": "name",
-                                                      value:
-                                                        _vm.editedItem
-                                                          .creationAgent,
-                                                      "persistent-hint": "",
-                                                      "hide-details": ""
+                                                  _c(
+                                                    "fieldset",
+                                                    {
+                                                      staticClass: "inline-form"
                                                     },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .creationAgent,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "creationAgent",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.creationAgent"
-                                                    }
-                                                  }),
-                                                  _vm._v(" "),
-                                                  _c("v-select", {
-                                                    attrs: {
-                                                      items: [
-                                                        "Bus",
-                                                        "Airplane",
-                                                        "Self Drive"
-                                                      ],
-                                                      required: "",
-                                                      label: "Transport"
-                                                    },
-                                                    model: {
-                                                      value:
-                                                        _vm.editedItem
-                                                          .transport,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.editedItem,
-                                                          "transport",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression:
-                                                        "editedItem.transport"
-                                                    }
-                                                  })
-                                                ],
-                                                1
+                                                    [
+                                                      _c("v-select", {
+                                                        ref: "agent",
+                                                        attrs: {
+                                                          items:
+                                                            _vm.allAgentsNames,
+                                                          label: "Agent",
+                                                          "item-text": "name",
+                                                          "item-value": "name",
+                                                          value:
+                                                            _vm.editedItem
+                                                              .creationAgent,
+                                                          "persistent-hint": "",
+                                                          "hide-details": ""
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .creationAgent,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "creationAgent",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.creationAgent"
+                                                        }
+                                                      }),
+                                                      _vm._v(" "),
+                                                      _c("v-select", {
+                                                        attrs: {
+                                                          items: [
+                                                            "Bus",
+                                                            "Airplane",
+                                                            "Self Drive"
+                                                          ],
+                                                          required: "",
+                                                          label: "Transport"
+                                                        },
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .transport,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "transport",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.transport"
+                                                        }
+                                                      })
+                                                    ],
+                                                    1
+                                                  )
+                                                ]
                                               )
                                             ],
                                             1
@@ -39910,6 +40031,29 @@ var render = function() {
                           [
                             _c("v-icon", { attrs: { center: "" } }, [
                               _vm._v("mdi-pencil")
+                            ])
+                          ],
+                          1
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-btn",
+                          {
+                            attrs: {
+                              disabled: item.status == 1,
+                              icon: "",
+                              small: "",
+                              color: "red"
+                            },
+                            on: {
+                              click: function($event) {
+                                return _vm.deleteRig(item.id)
+                              }
+                            }
+                          },
+                          [
+                            _c("v-icon", { attrs: { center: "" } }, [
+                              _vm._v("mdi-delete-forever")
                             ])
                           ],
                           1

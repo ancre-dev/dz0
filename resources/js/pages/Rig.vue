@@ -20,6 +20,9 @@
                     <v-btn icon small @click="edit(item)">
                       <v-icon center>mdi-pencil</v-icon> 
                     </v-btn>
+                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteRig(item.id)">
+                      <v-icon center>mdi-delete-forever</v-icon> 
+                    </v-btn>
                 </template>
             
                     <template v-slot:item.status="{ item }">
@@ -358,7 +361,7 @@
 
                     this.editedItem.status = 1                    
 
-//                    console.log("this.editedItem.components", this.editedItem.components)
+                //console.log("this.editedItem.components", this.editedItem.components)
 
                     axios.post('/api/rigs', this.editedItem)
                     .then( response => {
@@ -376,7 +379,23 @@
                   
                 }
 
+              },
+
+            deleteRig(id) {
+                confirm('Are you sure you want to delete this Rig? This action can not be undone') && 
+
+                axios.delete('/api/rigs/' + id)
+                        .then( response => {
+
+                            const index = this.rigs.map(function (f) { return f.id }).indexOf(id)
+
+                            this.$store.state.rigs.splice(index, 1)
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
               }
+
           }
     }
 </script>

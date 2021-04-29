@@ -104,6 +104,6 @@ class RigController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return Rig::destroy($id);
     }
 }
