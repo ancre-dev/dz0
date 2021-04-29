@@ -95,9 +95,13 @@
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
-                <v-btn icon small @click="edit(item)">
-                  <v-icon center>mdi-pencil</v-icon> 
-                </v-btn>
+                    <v-btn icon small @click="edit(item)">
+                      <v-icon center>mdi-pencil</v-icon> 
+                    </v-btn>
+
+                    <v-btn :disabled="item.status == 0" icon small color="red" @click="deleteComponent(item.id)">
+                      <v-icon center>mdi-delete-forever</v-icon> 
+                    </v-btn>
                 </template>
 
                 <template v-slot:item.type="{ item }">
@@ -106,13 +110,14 @@
                 <template v-slot:item.intervalType="{ item }">
                 {{item.interval}} {{item.intervalType}}</template>
 
-
                 <template v-slot:item.status="{ item }">
                         <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
                               v-model="item.status"
                               inset
                               :label="getSwitchLabel(item.status)"
                         ></v-switch>
+
+                
                 </template>
         </v-data-table>
     </div>
@@ -125,6 +130,7 @@
         data() {
             return {
                 headers: [
+                { text: 'ID', align: 'start', sortable: true, value: 'id', }, 
                     { text: ' ', align: 'start', sortable: true, value: 'type', }, 
                     
                      // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
@@ -152,9 +158,9 @@
                     SN : "", 
                     madeDate : null, 
                     jumpNumCheck : 0,
-                    interval : "",
+                    interval : 0,
                     intervalType : "", 
-                    description : "",
+                    description : " -- ",
                     client_id : this.$store.state.uuid
                 },
 
@@ -215,6 +221,8 @@
                 val || this.close()
             },
 
+
+
         },
         
         methods: {
@@ -240,11 +248,6 @@
                         return rig_ID == rid_id && c.status == 0
                       })
 
-
-
-                // console.log("offline", offline)
-
-                // console.log(item.status)
 
                 this.editedItem.updateRig = true
 
@@ -311,6 +314,7 @@
 
                 this.editedItem.client_id = this.$store.state.uuid
                 this.editedItem.description = this.editedItem.description ? this.editedItem.description : " -- "
+
                 if (this.editedIndex > -1) { 
 
 
@@ -337,14 +341,18 @@
 
                         
 
-                        if (this.editedItem.qty == 1)
-                            {
+                        // if (this.editedItem.qty == 1)
+                        //     {
 
-                            this.components.push(this.editedItem)
+                        //     this.components.push(this.editedItem)
 
-                            } else { 
+                        //    console.log("AQUI")  
+
+                        //    return
+
+                        //     } else { 
                                 this.$store.dispatch('fetchComponents') 
-                            }
+                           // }
 
                         this.close();
                         
@@ -355,6 +363,21 @@
                   
                 }
 
+              },
+
+              deleteComponent(id) {
+                confirm('Are you sure you want to delete this Component? This action can not be undone') && 
+
+                axios.delete('/api/components/' + id)
+                        .then( response => {
+
+                            const index = this.components.map(function (f) { return f.id }).indexOf(id)
+
+                            this.$store.state.components.splice(index, 1)
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
               }
           }
     }

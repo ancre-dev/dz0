@@ -501,11 +501,8 @@ GROUP BY jumps.id
                $customer->merch()->attach($bookingItems);
 
             }
-        
                 //return $bookingItems;
-
         }
-
 
 
         $jump->update([
@@ -513,7 +510,7 @@ GROUP BY jumps.id
             'status' => $status,
             'instructor_id' => null,
             'flight_id' => null,
-            //'paymentMethod' => $paymentMethod
+            'group' => 0
         ]);
 
                

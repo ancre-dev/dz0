@@ -255,8 +255,8 @@ public function storeWalkin($uuid)
            $newcustomer['fullName'] = 'Walk In';
            $newcustomer['client_id'] = $uuid;
            $customer = Customer::create($newcustomer);
-          $customer->customer_id = $customer->id;
-          
+          //$customer->customer_id = $customer->id;
+
          return $customer;
 
         }

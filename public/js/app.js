@@ -2315,11 +2315,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
       headers: [{
+        text: 'ID',
+        align: 'start',
+        sortable: true,
+        value: 'id'
+      }, {
         text: ' ',
         align: 'start',
         sortable: true,
@@ -2369,9 +2379,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         SN: "",
         madeDate: null,
         jumpNumCheck: 0,
-        interval: "",
+        interval: 0,
         intervalType: "",
-        description: "",
+        description: " -- ",
         client_id: this.$store.state.uuid
       },
       req: [function (v) {
@@ -2425,9 +2435,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           offline = this.components.filter(function (c) {
         var rig_ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
         return rig_ID == rid_id && c.status == 0;
-      }); // console.log("offline", offline)
-      // console.log(item.status)
-
+      });
       this.editedItem.updateRig = true;
 
       if (offline.length > 0 && item.status) {
@@ -2484,17 +2492,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
         axios.post('/api/components', this.editedItem).then(function (response) {
-          if (_this3.editedItem.qty == 1) {
-            _this3.components.push(_this3.editedItem);
-          } else {
-            _this3.$store.dispatch('fetchComponents');
-          }
+          // if (this.editedItem.qty == 1)
+          //     {
+          //     this.components.push(this.editedItem)
+          //    console.log("AQUI")  
+          //    return
+          //     } else { 
+          _this3.$store.dispatch('fetchComponents'); // }
+
 
           _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       }
+    },
+    deleteComponent: function deleteComponent(id) {
+      var _this4 = this;
+
+      confirm('Are you sure you want to delete this Component? This action can not be undone') && axios["delete"]('/api/components/' + id).then(function (response) {
+        var index = _this4.components.map(function (f) {
+          return f.id;
+        }).indexOf(id);
+
+        _this4.$store.state.components.splice(index, 1);
+      })["catch"](function (err) {
+        console.log(err);
+      });
     }
   }
 });
@@ -4281,7 +4305,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -5771,6 +5794,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -6204,9 +6233,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this6.nextStep();
 
         _this6.editedItem = Object.assign({}, response.data);
-        _this6.editedItem.status = 2; //Para que lo marque los cargos como pagados
-
-        _this6.basket.customer_id = _this6.editedItem.customer_id;
+        _this6.editedItem.status = 2;
+        _this6.basket.customer_id = _this6.editedItem.id;
         _this6.editedItem.paymentMethod = 'CC';
         _this6.newJump = false;
         _this6.dialog = true;
@@ -6514,6 +6542,7 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -10635,7 +10664,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\n.v-toolbar__content .v-btn span.text { display: none\n}\n}\n.formactions {    display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n.formactions {   \n  display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -30907,6 +30936,29 @@ var render = function() {
                     ])
                   ],
                   1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
+                    attrs: {
+                      disabled: item.status == 0,
+                      icon: "",
+                      small: "",
+                      color: "red"
+                    },
+                    on: {
+                      click: function($event) {
+                        return _vm.deleteComponent(item.id)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-delete-forever")
+                    ])
+                  ],
+                  1
                 )
               ]
             }
@@ -37189,51 +37241,51 @@ var render = function() {
                                                   }
                                                 },
                                                 [
-                                                  _c(
-                                                    "v-toolbar-title",
-                                                    [
-                                                      flight.status == 4
-                                                        ? _c(
-                                                            "v-btn",
-                                                            {
-                                                              staticClass:
-                                                                "white--text",
-                                                              attrs: {
-                                                                small: "",
-                                                                icon: ""
-                                                              },
-                                                              on: {
-                                                                click: function(
-                                                                  $event
-                                                                ) {
-                                                                  return _vm.hide(
-                                                                    flight
-                                                                  )
-                                                                }
-                                                              }
-                                                            },
-                                                            [
-                                                              _c("v-icon", [
-                                                                _vm._v(
-                                                                  "mdi-window-minimize"
-                                                                )
-                                                              ])
-                                                            ],
-                                                            1
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(
-                                                        "\n                          LOAD " +
-                                                          _vm._s(
-                                                            flight.number
-                                                          ) +
-                                                          " \n                        "
-                                                      )
-                                                    ],
-                                                    1
-                                                  ),
+                                                  _c("v-toolbar-title", [
+                                                    _c(
+                                                      "span",
+                                                      { staticClass: "text" },
+                                                      [_vm._v("LOAD")]
+                                                    ),
+                                                    _vm._v(
+                                                      _vm._s(flight.number) +
+                                                        " \n                        "
+                                                    )
+                                                  ]),
                                                   _vm._v(" "),
                                                   _c("v-spacer"),
+                                                  _vm._v(" "),
+                                                  flight.status == 4
+                                                    ? _c(
+                                                        "v-btn",
+                                                        {
+                                                          staticClass:
+                                                            "white--text",
+                                                          attrs: {
+                                                            small: "",
+                                                            icon: "",
+                                                            icon: ""
+                                                          },
+                                                          on: {
+                                                            click: function(
+                                                              $event
+                                                            ) {
+                                                              return _vm.hide(
+                                                                flight
+                                                              )
+                                                            }
+                                                          }
+                                                        },
+                                                        [
+                                                          _c("v-icon", [
+                                                            _vm._v(
+                                                              "mdi-window-minimize"
+                                                            )
+                                                          ])
+                                                        ],
+                                                        1
+                                                      )
+                                                    : _vm._e(),
                                                   _vm._v(" "),
                                                   flight.status <= 3 &&
                                                   flight.status > 0

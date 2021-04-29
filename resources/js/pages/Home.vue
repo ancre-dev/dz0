@@ -537,12 +537,18 @@ form .v-card__actions .v-input--radio-group--column .v-input--radio-group__input
 @media only screen 
 and (max-width : 480px) {
 
-  .v-toolbar__content .v-btn span.text { display: none }
+  span.text { display: none }
 }
 
-.formactions {    display: flex;
+@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {
+  span.text { display: none }
+}
+
+.formactions {   
+  display: flex;
     align-items: flex-end;
-    justify-content: flex-end; }
+    justify-content: flex-end; 
+  }
 
 </style>
 
@@ -1205,8 +1211,6 @@ import GroupPayment from '../components/GroupPayment.vue'
 
             newWalkIn() {
 
-              
-
               axios.post('/api/customers/storeWalkin/' +this.$store.state.uuid )
                      .then( response => {
                         
@@ -1214,12 +1218,12 @@ import GroupPayment from '../components/GroupPayment.vue'
                           
                           this.editedItem = Object.assign({}, response.data)
 
-                      this.editedItem.status = 2 //Para que lo marque los cargos como pagados
+                      this.editedItem.status = 2 
                       
-                      this.basket.customer_id = this.editedItem.customer_id
+                      this.basket.customer_id = this.editedItem.id
                       this.editedItem.paymentMethod = 'CC'
-                       this.newJump = false
-                        this.dialog = true
+                      this.newJump = false
+                      this.dialog = true
 
                      })
             },
@@ -1246,14 +1250,15 @@ import GroupPayment from '../components/GroupPayment.vue'
                 customAmountIndex = this.customItemsValues.indexOf(item)
 
 
-                        if (index >= 0) this.basket.billItems.splice(index, 1)
-                        if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex,1)
+                if (index >= 0) this.basket.billItems.splice(index, 1)
+                  if (customAmountIndex >= 0) this.customItemsValues.splice(customAmountIndex,1)
 
-                          if( this.basket.billItems.length == 0 && this.editedItem.status == 2) this.close()
+                  if( this.basket.billItems.length == 0 && this.editedItem.status == 2) this.close()
             },
 
 
             skipMerch () {
+              
               this.basket.billItems = []
               this.readyToPay = true
               this.step = 3

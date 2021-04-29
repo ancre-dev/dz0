@@ -250,11 +250,12 @@
                         <v-app-bar :color="getColor(flight.status)" class="load-title" flat>
                           
                           <v-toolbar-title>
-                            <v-btn small class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
-                            LOAD {{flight.number}} 
+                            <span class="text">LOAD</span>{{flight.number}} 
                           </v-toolbar-title>
                           <v-spacer></v-spacer>
-                  
+
+                          <v-btn small icon class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
+                    
                           <v-btn v-if="flight.status <= 3 && flight.status > 0"  small class="ma-2" @click="cancel(flight.id)">
                           <v-icon left>mdi-airplane-off</v-icon> Cancel
                         </v-btn>
