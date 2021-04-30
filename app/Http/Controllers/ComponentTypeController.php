@@ -33,10 +33,30 @@ class ComponentTypeController extends Controller
     {
 
         return DB::table('component_types')->insert([
-    ['name' => 'Main Parachute'], ['name' => 'Reserve Parachute'], ['name' => 'AAD'], ['name' => 'Main Lineset'], ['name' => 'D Bag'], ['name' => 'Drogue'], ['name' => 'Kill line'], ['name' => 'Drogue Bridle upper'], ['name' => 'Drogue Bridle lower'], ['name' => 'Closing loop'], ['name' => 'Risers'], ['name' => 'Toggles'], ['name' => 'reserve handle'], ['name' => 'cutaway handle'], ['name' => 'Freebag'], ['name' => 'Reserve Pilot Chute'], ['name' => 'Slider'], ['name' => 'Disk'], ['name' => 'Disk Cover'], ['name' => 'Recoil ripcord'], ['name' => 'Skyhook']
-]);
+            ['name' => 'Main Parachute', 'fieldName' => 'mainParachute_id'], 
+        ['name' => 'Reserve Parachute', 'fieldName' => 'reserveParachute_id'], 
+        ['name' => 'AAD', 'fieldName' => 'aad_id'], 
+        ['name' => 'Main Lineset', 'fieldName' => 'mainLineset_id'], 
+        ['name' => 'D Bag', 'fieldName' => 'Dbag_id'], 
+        ['name' => 'Drogue', 'fieldName' => 'Drogue_id'], 
+        ['name' => 'Kill line', 'fieldName' => 'killLane_id'], 
+        ['name' => 'Drogue Bridle upper', 'fieldName' => 'drogueBridleUpper_id'], 
+        ['name' => 'Drogue Bridle lower', 'fieldName' => 'drogueBridleLower_id'], 
+        ['name' => 'Closing loop', 'fieldName' => 'closingLoop_id'], 
+        ['name' => 'Risers', 'fieldName' => 'risers_id'], 
+        ['name' => 'Toggles', 'fieldName' => 'toggles_id'], 
+        ['name' => 'reserve handle', 'fieldName' => 'reserveHandle_id'], 
+        ['name' => 'cutaway handle', 'fieldName' => 'cutawayHandle_id'], 
+        ['name' => 'Freebag', 'fieldName' => 'freebag_id'], 
+        ['name' => 'Reserve Pilot Chute', 'fieldName' => 'reservePilotChute_id'], 
+        ['name' => 'Slider', 'fieldName' => 'slider_id'], 
+        ['name' => 'Disk', 'fieldName' => 'disk_id'], 
+        ['name' => 'Disk Cover', 'fieldName' => 'diskCover_id'], 
+        ['name' => 'Recoil ripcord', 'fieldName' => 'recoilRipcord_id'], 
+        ['name' => 'Skyhook','fieldName' => 'sliderBumpers_id']
+        ]);
 
-        //return ComponentType::create($request->all());
+        
     }
 
     /**

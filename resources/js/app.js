@@ -72,17 +72,18 @@ Vue.mixin({
                lastThursday = new Date(currentMs + (daysAfterLastThursday * 24 * 60 * 60 * 1000)),
                endRange = new Date(lastThursday.getFullYear(),
                 lastThursday.getMonth(),
-                lastThursday.getDate());
+                lastThursday.getDate())
 
                return [lastThursday.yyyymmdd(), endRange.addDays(6).yyyymmdd()]
           },
           
     sum (items, prop){
 
-                return items.reduce( function(a, b){
+                let amount = items.reduce( function(a, b){
                       return a + parseFloat(b[prop]);
-                  }, 0);
+                  }, 0)
 
+                return amount % 1 === 0 ? amount : amount.toFixed(2)
               },
 
     formatDate(date) {

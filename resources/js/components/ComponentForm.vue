@@ -44,8 +44,14 @@
                                             >
                                             </v-select>
                                         
-                                        <fieldset class="inline-form input-3">
-                                                <v-text-field label="Name/Alias" v-model="editedItem.name"></v-text-field>
+                                        <fieldset class="inline-form">
+                                                <v-text-field label="Number" v-model="editedItem.name"></v-text-field>
+
+                                                <v-text-field label="SN" v-model="editedItem.SN"></v-text-field>
+
+                                            </fieldset>
+
+                                        <fieldset class="inline-form">
 
                                                 <v-text-field :class="{ hidden : editedIndex > -1 }" label="Qty" v-model.number="editedItem.qty" type="number"
                                             ></v-text-field>
@@ -55,12 +61,17 @@
                                             </fieldset>
 
                                             <fieldset class="inline-form">
-                                                <v-text-field label="SN" v-model="editedItem.SN"></v-text-field>
+                                                
 
-                                                 <v-text-field class="date-time-field" type="date" :rules="req"
-                                     v-model="editedItem.madeDate"
-                                     label="Date of Manufacture" 
-                                   ></v-text-field>
+                                             <v-text-field class="date-time-field" type="date" :rules="req"
+                                             v-model="editedItem.madeDate"
+                                             label="Date of Manufacture" 
+                                           ></v-text-field>
+
+                                           <v-text-field class="date-time-field" type="date"
+                                             v-model="editedItem.lastInspectionDate"
+                                             label="Last Check" 
+                                           ></v-text-field>
                                             </fieldset>
 
 
@@ -104,6 +115,10 @@
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
+                    <v-btn icon small class="blue--text" @click="reset(item)">
+                      <v-icon center>mdi-update</v-icon>
+                    </v-btn>
+
                     <v-btn icon small @click="edit(item)">
                       <v-icon center>mdi-pencil</v-icon> 
                     </v-btn>
@@ -122,7 +137,11 @@
                     <br />
                     <small>{{item.interval}} {{item.intervalType}}</small> <br />
 
-                    <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small>
+                </template>
+
+                <template v-slot:item.lastInspectionDate="{ item }">
+                    <span v-if="item.lastInspectionDate">{{new Date(item.lastInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
+                    <!-- <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small> -->
                 </template>
 
                 <template v-slot:item.status="{ item }">
@@ -151,6 +170,8 @@
                     { text: 'Number', align: 'start', sortable: true, value: 'name', },
                     { text: 'SN', align: 'start', sortable: true, value: 'SN', },
                      // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
+                     
+                     { text: 'Last Check', align: 'start', sortable: true, value: 'lastInspectionDate', },
                      { text: 'Next Inspection', align: 'start', sortable: true, value: 'intervalType', },
                     // { text: 'Date of Manufacture', align: 'start', sortable: true, value: 'madeDate', },
                     // { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
@@ -178,6 +199,7 @@
                     interval : 0,
                     intervalType : "", 
                     description : " -- ",
+                    lastInspectionDate : null,
                     client_id : this.$store.state.uuid
                 },
 
@@ -363,17 +385,11 @@
                     axios.post('/api/components', this.editedItem)
                     .then( response => {
 
-                        
-
                         // if (this.editedItem.qty == 1)
                         //     {
-
                         //     this.components.push(this.editedItem)
-
                         //    console.log("AQUI")  
-
                         //    return
-
                         //     } else { 
                                 this.$store.dispatch('fetchComponents') 
                            // }
@@ -402,6 +418,10 @@
                         .catch( err => {
                             console.log( err )
                         })
+              },
+
+              reset(item) {
+
               }
           }
     }

@@ -20,5 +20,10 @@ class Component extends Model
 		return $this->belongsTo('App\ComponentType','component_type_id');
 	}
 
+	public function component_logs()
+	{
+	    return $this->hasMany('ComponentLogs');
+	}
+
 
 }

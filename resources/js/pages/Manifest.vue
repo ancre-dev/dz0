@@ -250,7 +250,7 @@
                         <v-app-bar :color="getColor(flight.status)" class="load-title" flat>
                           
                           <v-toolbar-title>
-                            <span class="text">LOAD</span>{{flight.number}} 
+                            <span class="text">LOAD</span> {{flight.number}} 
                           </v-toolbar-title>
                           <v-spacer></v-spacer>
 
@@ -440,9 +440,8 @@ h4 { text-align: right; }
   visibility: visible;
   /*transform: translateX(100%);*/
 }
-
-
 </style>
+
 <script>
 import { mapState, mapActions } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'

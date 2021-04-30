@@ -33,7 +33,10 @@ class ComponentController extends Controller
 
         $tmp = $request->all();
 
-        $nextInspectionDate = $this->getnextInspectionDate($request->madeDate, $request->interval, $request->intervalType);
+        
+        $startDate = $request->lastInspectionDate ? $request->lastInspectionDate : $request->madeDate;
+
+        $nextInspectionDate = $this->getnextInspectionDate($startDate, $request->interval, $request->intervalType);
 
         for($i = 1; $i <= $request->qty; $i++) {
 
@@ -46,7 +49,7 @@ class ComponentController extends Controller
             Component::create($tmp);
 
         } 
-        
+
         return $tmp;
       
     }
@@ -175,6 +178,7 @@ return  $last->addDays(180)->diffInDays($today);
         $component = Component::find($id);
         return $component->update($request->all());
     }
+    
 
 
     public function updateStatus(Request $request, $id)

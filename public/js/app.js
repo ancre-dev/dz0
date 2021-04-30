@@ -2335,6 +2335,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2362,6 +2381,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: 'SN'
       }, // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
       {
+        text: 'Last Check',
+        align: 'start',
+        sortable: true,
+        value: 'lastInspectionDate'
+      }, {
         text: 'Next Inspection',
         align: 'start',
         sortable: true,
@@ -2401,6 +2425,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         interval: 0,
         intervalType: "",
         description: " -- ",
+        lastInspectionDate: null,
         client_id: this.$store.state.uuid
       },
       req: [function (v) {
@@ -2544,7 +2569,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       })["catch"](function (err) {
         console.log(err);
       });
-    }
+    },
+    reset: function reset(item) {}
   }
 });
 
@@ -7017,7 +7043,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -10733,7 +10758,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  /*transform: translateX(0);\n  transition: transform ease-in 0.5s;*/\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n  /*transform: translateX(100%);*/\n}\n\n\n", ""]);
+exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  /*transform: translateX(0);\n  transition: transform ease-in 0.5s;*/\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n  /*transform: translateX(100%);*/\n}\n", ""]);
 
 // exports
 
@@ -30766,10 +30791,10 @@ var render = function() {
                                   _vm._v(" "),
                                   _c(
                                     "fieldset",
-                                    { staticClass: "inline-form input-3" },
+                                    { staticClass: "inline-form" },
                                     [
                                       _c("v-text-field", {
-                                        attrs: { label: "Name/Alias" },
+                                        attrs: { label: "Number" },
                                         model: {
                                           value: _vm.editedItem.name,
                                           callback: function($$v) {
@@ -30783,6 +30808,24 @@ var render = function() {
                                         }
                                       }),
                                       _vm._v(" "),
+                                      _c("v-text-field", {
+                                        attrs: { label: "SN" },
+                                        model: {
+                                          value: _vm.editedItem.SN,
+                                          callback: function($$v) {
+                                            _vm.$set(_vm.editedItem, "SN", $$v)
+                                          },
+                                          expression: "editedItem.SN"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "fieldset",
+                                    { staticClass: "inline-form" },
+                                    [
                                       _c("v-text-field", {
                                         class: { hidden: _vm.editedIndex > -1 },
                                         attrs: { label: "Qty", type: "number" },
@@ -30826,17 +30869,6 @@ var render = function() {
                                     { staticClass: "inline-form" },
                                     [
                                       _c("v-text-field", {
-                                        attrs: { label: "SN" },
-                                        model: {
-                                          value: _vm.editedItem.SN,
-                                          callback: function($$v) {
-                                            _vm.$set(_vm.editedItem, "SN", $$v)
-                                          },
-                                          expression: "editedItem.SN"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
                                         staticClass: "date-time-field",
                                         attrs: {
                                           type: "date",
@@ -30853,6 +30885,27 @@ var render = function() {
                                             )
                                           },
                                           expression: "editedItem.madeDate"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        staticClass: "date-time-field",
+                                        attrs: {
+                                          type: "date",
+                                          label: "Last Check"
+                                        },
+                                        model: {
+                                          value:
+                                            _vm.editedItem.lastInspectionDate,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "lastInspectionDate",
+                                              $$v
+                                            )
+                                          },
+                                          expression:
+                                            "editedItem.lastInspectionDate"
                                         }
                                       })
                                     ],
@@ -30991,6 +31044,25 @@ var render = function() {
                 _c(
                   "v-btn",
                   {
+                    staticClass: "blue--text",
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.reset(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-update")
+                    ])
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
                     attrs: { icon: "", small: "" },
                     on: {
                       click: function($event) {
@@ -31078,20 +31150,31 @@ var render = function() {
                   )
                 ]),
                 _vm._v(" "),
-                _c("br"),
-                _vm._v(" "),
-                _c("small", [
-                  _vm._v(
-                    _vm._s(
-                      new Date(item.madeDate).toLocaleString("en-AU", {
-                        timeZone: "UTC",
-                        year: "numeric",
-                        month: "short",
-                        day: "numeric"
-                      })
-                    )
-                  )
-                ])
+                _c("br")
+              ]
+            }
+          },
+          {
+            key: "item.lastInspectionDate",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                item.lastInspectionDate
+                  ? _c("span", [
+                      _vm._v(
+                        _vm._s(
+                          new Date(
+                            item.lastInspectionDate
+                          ).toLocaleString("en-AU", {
+                            timeZone: "UTC",
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric"
+                          })
+                        )
+                      )
+                    ])
+                  : _vm._e()
               ]
             }
           },
@@ -37369,7 +37452,8 @@ var render = function() {
                                                       [_vm._v("LOAD")]
                                                     ),
                                                     _vm._v(
-                                                      _vm._s(flight.number) +
+                                                      " " +
+                                                        _vm._s(flight.number) +
                                                         " \n                        "
                                                     )
                                                   ]),
@@ -101826,9 +101910,10 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
       return [lastThursday.yyyymmdd(), endRange.addDays(6).yyyymmdd()];
     },
     sum: function sum(items, prop) {
-      return items.reduce(function (a, b) {
+      var amount = items.reduce(function (a, b) {
         return a + parseFloat(b[prop]);
       }, 0);
+      return amount % 1 === 0 ? amount : amount.toFixed(2);
     },
     formatDate: function formatDate(date) {
       var d = new Date(date),
