@@ -114,13 +114,13 @@ c.fullName , m.category, m.code, j.creationAgent as agent
          $salesReportsFlag = "IF(DATE(saleDate) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
 
          
-DB::enableQueryLog(); // Enable query log
+//DB::enableQueryLog(); // Enable query log
         
           $saleReports = Sale::whereRaw("DATE(saleDate) <= '".$filter_date."'")
           ->orderBy('saleDate',"DESC")
           ->take(2)
         ->get(["*", DB::raw($salesReportsFlag)]);
- dd(DB::getQueryLog()); 
+ //dd(DB::getQueryLog()); 
         $meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');
        
 

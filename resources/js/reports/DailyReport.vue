@@ -80,9 +80,15 @@
 
                           <v-text-field label="Reason for Discrepancy"  v-model="editedItem.cashNotes"></v-text-field> 
                          
-                          <fieldset class="inline-form">
+                          <fieldset class="inline-form input-3">
 
                             <legend>Credit Card</legend>
+
+                            <v-text-field 
+                            v-if="calculatedDailySales"
+                            readonly
+                          prefix="$"
+                          type="number" label="Calculated" v-model="calculatedDailySales.ccSales"></v-text-field>
 
                              <v-text-field 
                           prefix="$"

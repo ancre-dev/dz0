@@ -9849,6 +9849,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -40991,9 +40997,31 @@ var render = function() {
                       _vm._v(" "),
                       _c(
                         "fieldset",
-                        { staticClass: "inline-form" },
+                        { staticClass: "inline-form input-3" },
                         [
                           _c("legend", [_vm._v("Credit Card")]),
+                          _vm._v(" "),
+                          _vm.calculatedDailySales
+                            ? _c("v-text-field", {
+                                attrs: {
+                                  readonly: "",
+                                  prefix: "$",
+                                  type: "number",
+                                  label: "Calculated"
+                                },
+                                model: {
+                                  value: _vm.calculatedDailySales.ccSales,
+                                  callback: function($$v) {
+                                    _vm.$set(
+                                      _vm.calculatedDailySales,
+                                      "ccSales",
+                                      $$v
+                                    )
+                                  },
+                                  expression: "calculatedDailySales.ccSales"
+                                }
+                              })
+                            : _vm._e(),
                           _vm._v(" "),
                           _c("v-text-field", {
                             attrs: {
