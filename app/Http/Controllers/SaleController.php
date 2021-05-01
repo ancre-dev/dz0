@@ -26,9 +26,9 @@ class SaleController extends Controller
 
         sales.cashNotes, sales.report as Notes FROM `bills` LEFT JOIN sales ON sales.saleDate = date(bills.created_at) WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'" AND paymentStatus = "paid" GROUP BY date(created_at)';
         
-        //DB::enableQueryLog(); // Enable query log            
+   // DB::enableQueryLog(); // Enable query log            
         $sales = DB::select( DB::raw($q));
-        //dd(DB::getQueryLog());
+       // dd(DB::getQueryLog());
 
 return $sales;
         // return  Sale::whereRaw("DATE(created_at) between '".$filter->range[0]."' and '".$filter->range[1]."'")
@@ -100,9 +100,9 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         $totalSales = DB::select( DB::raw($totalSalesQ));
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
-        //DB::enableQueryLog(); // Enable query log
+        
         $allTransactions = DB::select( DB::raw($allTransactionsQ));
-        // dd(DB::getQueryLog()); 
+
 
         $meta['totalSales'] = $totalSales[0];
         $meta['totalJumps'] = $dailyJumpsCount[0];
@@ -113,9 +113,14 @@ c.fullName , m.category, m.code, j.creationAgent as agent
 
          $salesReportsFlag = "IF(DATE(saleDate) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
 
-         $saleReports = Sale::whereRaw("DATE(saleDate) between SUBDATE('".$filter_date."',1) and '".$filter_date."'")
-        ->get(["*", DB::raw($salesReportsFlag)]); 
-
+         
+DB::enableQueryLog(); // Enable query log
+        
+          $saleReports = Sale::whereRaw("DATE(saleDate) <= '".$filter_date."'")
+          ->orderBy('saleDate',"DESC")
+          ->take(2)
+        ->get(["*", DB::raw($salesReportsFlag)]);
+ dd(DB::getQueryLog()); 
         $meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');
        
 

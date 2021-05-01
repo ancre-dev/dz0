@@ -10599,7 +10599,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('fetchSalesReportbyRange', {
       //range : this.getDefaultWeek()
-      range: ["2021-04-22", "2021-05-02"]
+      range: ["2021-04-22", "2021-05-01"]
     });
     this.$store.dispatch('fetchPlains');
     this.$store.dispatch('fetchLogsbyPlain', {
@@ -10607,27 +10607,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     });
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['logsbyplainrange'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), {}, {
-    // expanded () {
-    //   return this.salesreport.filter(
-    //     //console.log(s.Notes)
-    //    s => s.Notes != "")
-    // },
     expanded: {
       get: function get() {
-        // this.salesreport.forEach(function (f) {
-        //                   console.log(f.Notes)
-        //                 })
-        return this.salesreport.filter(function (s) {
-          return s.Notes != null;
-        }); //return []
+        return this.salesreport;
       },
       set: function set(items) {
         return items;
       }
     },
-    // salesHeaders () {
-    //   return this.getHeaders(this.salesreport)
-    // },
     logsByPlain: function logsByPlain() {
       var _this = this;
 
@@ -101997,7 +101984,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
       var amount = items.reduce(function (a, b) {
         return a + parseFloat(b[prop]);
       }, 0);
-      return amount % 1 === 0 ? amount : amount.toFixed(2);
+      return amount % 1 === 0 ? amount : amount.toFixed(1);
     },
     formatDate: function formatDate(date) {
       var d = new Date(date),

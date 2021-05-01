@@ -162,7 +162,7 @@
 
             this.$store.dispatch('fetchSalesReportbyRange', {
                 //range : this.getDefaultWeek()
-                range : ["2021-04-22", "2021-05-02"]
+                range : ["2021-04-22", "2021-05-01"]
             })
             this.$store.dispatch('fetchPlains')
             this.$store.dispatch('fetchLogsbyPlain', {
@@ -176,27 +176,11 @@
             ...mapState(['logsbyplainrange']),
             ...mapState(['plains']),
 
-            // expanded () {
-            //   return this.salesreport.filter(
-            //     //console.log(s.Notes)
-            //    s => s.Notes != "")
-            // },
-            
 
             expanded : {
 
               get(){
-
-// this.salesreport.forEach(function (f) {
-
-//                   console.log(f.Notes)
-                
-//                 })
-
-                       return this.salesreport.filter(
-            
-               s => s.Notes != null)
-                       //return []
+                    return this.salesreport
                    },
 
                    set(items){
@@ -204,9 +188,6 @@
                    } 
             },
             
-            // salesHeaders () {
-            //   return this.getHeaders(this.salesreport)
-            // },
 
             logsByPlain() {
 

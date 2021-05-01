@@ -83,7 +83,7 @@ Vue.mixin({
                       return a + parseFloat(b[prop]);
                   }, 0)
 
-                return amount % 1 === 0 ? amount : amount.toFixed(2)
+                return amount % 1 === 0 ? amount : amount.toFixed(1)
               },
 
     formatDate(date) {
