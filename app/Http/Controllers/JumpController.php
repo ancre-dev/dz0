@@ -48,7 +48,7 @@ class JumpController extends Controller
 
             $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
 
-//DB::enableQueryLog(); // Enable query log
+
             
             $customers = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
@@ -63,7 +63,7 @@ class JumpController extends Controller
                 ->groupBy('bills.customer_id','jumps.id')
                 ->orderBy('startTime','ASC')
                 ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',DB::raw($billItems)]);
-
+            //DB::enableQueryLog(); // Enable query log
             //dd(DB::getQueryLog());
 
             collect($customers)->map(function ($c) {

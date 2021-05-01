@@ -30,37 +30,18 @@
               Refunded
               </v-chip>
             </div>
-
-           <!--  <v-btn icon small class="ma-2" :to="/cart/ + item.customer_id" link>
-              <v-icon left>mdi-basket-plus</v-icon>
-            </v-btn> -->
             
             <StatusChip v-if="item.status != 2" :status="item.status" />
         </template>
 
 
-<template v-slot:expanded-item="{ headers, item }">
+          <template v-slot:expanded-item="{ headers, item }">
 
-      <td :colspan="headers.length" v-if="item.notes || item.billItems.length > 0">
-        <Purchased :items="item.billItems" :status="item.status" :customer_id="item.customer_id" />
-        <p>Notes: {{item.notes}}</p>
-      </td>
-    </template>
-
-<!-- <template
-        
-        v-slot:header="{ props: { headers } }"
-      >
-        <thead>
-          <tr>
-            <th v-for="h in headers">
-          <v-btn @click="!openExpand" icon v-if="h.value == 'ExpandAll'"> <v-icon>mdi-chevron-up</v-icon></v-btn>
-        <span v-else>{{h.text}}</span>
-           </th>
-          </tr>
-        </thead>
-      </template> -->
-
+                <td :colspan="headers.length" v-if="item.notes || item.billItems.length > 0">
+                  <Purchased :items="item.billItems" :status="item.status" :customer_id="item.customer_id" />
+                  <p>Notes: {{item.notes}}</p>
+                </td>
+              </template>
   </v-data-table>
 
 
@@ -122,9 +103,9 @@ export default {
 
 	},
 
-  watch : {
+  // watch : {
 
-  },
+  // },
 
   methods : {
 

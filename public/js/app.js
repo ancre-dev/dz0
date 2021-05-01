@@ -3860,25 +3860,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -3925,7 +3906,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     }
   }),
-  watch: {},
+  // watch : {
+  // },
   methods: {
     edit: function edit(item) {
       this.$emit('edit-checkedIn', item);
@@ -10496,6 +10478,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
  //import RangeDetailsTable from '../components/RangeDetailsTable.vue'
 
@@ -10536,13 +10534,72 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: "squawks",
         sortable: false
       }],
+      salesHeaders: [// { text: '', align: 'start', value: 'ExpandAll' }
+      {
+        text: "Date",
+        align: 'left',
+        value: "T_Date",
+        sortable: true
+      }, {
+        text: "Total Calc",
+        align: 'left',
+        value: "totalSales",
+        sortable: false
+      }, {
+        text: "Prepaid",
+        align: 'left',
+        value: "PP_Sales",
+        sortable: false
+      }, {
+        text: "CC",
+        align: 'left',
+        value: "calcCCSales",
+        sortable: false
+      }, {
+        text: "Terminal",
+        align: 'left',
+        value: "ccTerminal",
+        sortable: false
+      }, {
+        text: "CC Disc",
+        align: 'left',
+        value: "ccDiscrepancy",
+        sortable: false
+      }, {
+        text: "Cash",
+        align: 'left',
+        value: "calcCashSales",
+        sortable: false
+      }, {
+        text: "Total",
+        align: 'left',
+        value: "cashTotal",
+        sortable: false
+      }, // { text : "Start", align: 'left', value: "cashStart", sortable : false },
+      {
+        text: "On Hand",
+        align: 'left',
+        value: "cashOnHand",
+        sortable: false
+      }, {
+        text: "Cash Disc",
+        align: 'left',
+        value: "cashDiscrepancy",
+        sortable: false
+      }, {
+        text: "Cash Disc",
+        align: 'left',
+        value: "deposited",
+        sortable: false
+      }],
       dialog: false,
       currentPlain: 1
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchSalesReportbyRange', {
-      range: this.getDefaultWeek()
+      //range : this.getDefaultWeek()
+      range: ["2021-04-22", "2021-05-02"]
     });
     this.$store.dispatch('fetchPlains');
     this.$store.dispatch('fetchLogsbyPlain', {
@@ -10550,9 +10607,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     });
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['logsbyplainrange'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), {}, {
-    salesHeaders: function salesHeaders() {
-      return this.getHeaders(this.salesreport);
+    // expanded () {
+    //   return this.salesreport.filter(
+    //     //console.log(s.Notes)
+    //    s => s.Notes != "")
+    // },
+    expanded: {
+      get: function get() {
+        // this.salesreport.forEach(function (f) {
+        //                   console.log(f.Notes)
+        //                 })
+        return this.salesreport.filter(function (s) {
+          return s.Notes != null;
+        }); //return []
+      },
+      set: function set(items) {
+        return items;
+      }
     },
+    // salesHeaders () {
+    //   return this.getHeaders(this.salesreport)
+    // },
     logsByPlain: function logsByPlain() {
       var _this = this;
 
@@ -10834,7 +10909,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-application .align-right .text-start,\n.v-application .align-right th.title\n {\n    text-align: right !important\n}\n.range-report a.v-btn { display: none;\n} /*hide Detail by day button*/\n", ""]);
+exports.push([module.i, "\n.v-application .align-right .text-start,\n.v-application .align-right th.title\n {\n    text-align: right !important\n}\n.range-report a.v-btn { display: none;\n} /*hide Detail by day button*/\nul.notes { display: grid; \n  grid-template-columns: repeat(3, 1fr);\n  grid-gap: 1em;\n  /*grid-auto-rows: minmax(320px, 33.3%);*/\n  list-style: none;\n  line-height: 1.5\n}\n\n\n", ""]);
 
 // exports
 
@@ -32889,7 +32964,7 @@ var render = function() {
                               "text-color": "#999999"
                             }
                           },
-                          [_vm._v("\n              Refunded\n              ")]
+                          [_vm._v("\n            Refunded\n            ")]
                         )
                       ],
                       1
@@ -41369,13 +41444,53 @@ var render = function() {
       _c(
         "v-data-table",
         {
-          staticClass: "elevation-1 align-right",
+          staticClass: "elevation-1",
           attrs: {
             headers: _vm.salesHeaders,
             items: _vm.salesreport,
-            "items-per-page": 31
+            "items-per-page": 31,
+            "show-expand": "",
+            expanded: _vm.expanded
+          },
+          on: {
+            "update:expanded": function($event) {
+              _vm.expanded = $event
+            }
           },
           scopedSlots: _vm._u([
+            {
+              key: "expanded-item",
+              fn: function(ref) {
+                var salesHeaders = ref.salesHeaders
+                var item = ref.item
+                return [
+                  item.Notes != null ||
+                  item.ccNotes != null ||
+                  item.cashNotes != null
+                    ? _c("td", { attrs: { colspan: 12 } }, [
+                        _c("ul", { staticClass: "notes" }, [
+                          _c("li", [
+                            _c("sub", [_vm._v("Notes")]),
+                            _c("p", [_vm._v(_vm._s(item.Notes))])
+                          ]),
+                          _vm._v(" "),
+                          _c("li", [
+                            _c("sub", [_vm._v("Reason for CC Discrepancy")]),
+                            _vm._v(" "),
+                            _c("p", [_vm._v(_vm._s(item.ccNotes))])
+                          ]),
+                          _vm._v(" "),
+                          _c("li", [
+                            _c("sub", [_vm._v("Reason for Cash Discrepancy")]),
+                            _vm._v(" "),
+                            _c("p", [_vm._v(_vm._s(item.cashNotes))])
+                          ])
+                        ])
+                      ])
+                    : _vm._e()
+                ]
+              }
+            },
             {
               key: "item.T_Date",
               fn: function(ref) {
@@ -41396,33 +41511,6 @@ var render = function() {
                   )
                 ]
               }
-            },
-            {
-              key: "expanded-item",
-              fn: function(ref) {
-                var headers = ref.headers
-                var item = ref.item
-                return [
-                  item.ccNotes || item.notes
-                    ? _c(
-                        "td",
-                        { attrs: { colspan: headers.length } },
-                        [
-                          _c("Purchased", {
-                            attrs: {
-                              items: item.billItems,
-                              status: item.status,
-                              customer_id: item.customer_id
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("p", [_vm._v("Notes: " + _vm._s(item.notes))])
-                        ],
-                        1
-                      )
-                    : _vm._e()
-                ]
-              }
             }
           ])
         },
@@ -41431,6 +41519,8 @@ var render = function() {
           _vm._v(" "),
           _c("template", { slot: "body.append" }, [
             _c("tr", { staticClass: "pink--text" }, [
+              _c("th", { staticClass: "title" }, [_vm._v(" ")]),
+              _vm._v(" "),
               _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
@@ -41453,8 +41543,6 @@ var render = function() {
                 _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "ccDiscrepancy")))
               ]),
               _vm._v(" "),
-              _c("th", { staticClass: "title" }, [_vm._v(" -- ")]),
-              _vm._v(" "),
               _c("th", { staticClass: "title" }, [
                 _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "calcCashSales")))
               ]),
@@ -41475,11 +41563,7 @@ var render = function() {
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
                 _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "deposited")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [_vm._v(" -- ")]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [_vm._v(" -- ")])
+              ])
             ])
           ])
         ],

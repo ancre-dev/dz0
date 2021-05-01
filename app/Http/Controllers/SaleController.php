@@ -25,8 +25,10 @@ class SaleController extends Controller
 
 
         sales.cashNotes, sales.report as Notes FROM `bills` LEFT JOIN sales ON sales.saleDate = date(bills.created_at) WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'" AND paymentStatus = "paid" GROUP BY date(created_at)';
-
+        
+        //DB::enableQueryLog(); // Enable query log            
         $sales = DB::select( DB::raw($q));
+        //dd(DB::getQueryLog());
 
 return $sales;
         // return  Sale::whereRaw("DATE(created_at) between '".$filter->range[0]."' and '".$filter->range[1]."'")
