@@ -21,9 +21,7 @@ class ProductController extends Controller
         return Product::all();
     }
 
-    // public function report(Request $request) {
-        
-    // }
+    
     /**
      * Store a newly created resource in storage.
      *

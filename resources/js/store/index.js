@@ -56,6 +56,8 @@ export default new Vuex.Store({
         componentTypes : [],
         rigs : [],
 
+         totalsbysource : []
+
     },
 
         mutations: {
@@ -124,6 +126,10 @@ export default new Vuex.Store({
 
         SET_TOTAL_LOADS (state, totals) {
             state.flightsTotals = totals
+        },
+
+        SET_TOTALSBYSOURCE (state, totalsbysource) {
+            state.totalsbysource = totalsbysource
         },
 
         SET_DETAIL (state, detail) {
@@ -395,6 +401,21 @@ export default new Vuex.Store({
             const rTotals = await axios.get(`/api/jumps/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
+
+            
+        },
+
+        async fetchPckgbySource({ commit }, filter) {
+
+            let params = {
+                filter
+            };
+
+
+            
+            const rTotals = await axios.get(`/api/jumps/totalsbysource`, {params})
+            const totalsbysource = rTotals.data
+            commit('SET_TOTALSBYSOURCE', totalsbysource)
 
             
         },

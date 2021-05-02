@@ -64,7 +64,7 @@ Vue.mixin({
 
 
     getDefaultWeek() {
-      //
+
               var now = new Date();
 
                var daysAfterLastThursday = (-7 + 4) - now.getDay(), // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
@@ -76,6 +76,16 @@ Vue.mixin({
 
                return [lastThursday.yyyymmdd(), endRange.addDays(6).yyyymmdd()]
           },
+
+    getCurrentMonth()  {
+
+        var date = new Date()
+        var firstDay = new Date(date.getFullYear(), date.getMonth(), 1)
+        var lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0)
+
+        return [firstDay.yyyymmdd(), lastDay.yyyymmdd()]
+        
+      },
           
     sum (items, prop){
 

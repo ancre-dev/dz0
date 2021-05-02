@@ -373,11 +373,11 @@ WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != C
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) DESC)';
 
-//DB::enableQueryLog(); // Enable query log
+
  
             $jumps = DB::select( DB::raw($q));
             $jumps = collect($jumps)->unique('id');
-
+//DB::enableQueryLog(); // Enable query log
 //dd(DB::getQueryLog());
             return $jumps->values()->all();
 
@@ -532,34 +532,34 @@ GROUP BY jumps.id
     }
 
 
-    public function totalsbysource() {
+    public function totalsbysource(Request $request) {
 
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
           $pckgs = DB::table('merches')
           ->where('category','pckg')->get();
 
-          $pckg_cols = "";
+          $pckg_cols = "IF(jumps.creationAgent IS NULL, 'Direct', jumps.creationAgent ) as agentName,";
 
          $pckgs->each(function($p) use (&$pckg_cols){ 
           $pckg_cols =  $pckg_cols .
-          "SUM(IF(jumps.code = '". $p->code ."', 1, 0)) as '".$p->code."', " ;
-          //"SUM(IF(j.code = '". $p->code ."', j.price, 0)) as ".$p->code."amount, " ;
+          "SUM(IF(jumps.code = '". $p->code ."', 1, 0)) as '".$p->code."', " .
+          "SUM(IF(jumps.code = '". $p->code ."', jumps.price, 0)) as '".$p->code."$', ";
         });
 
 
 
-          $pckg_cols = $pckg_cols. " IF(jumps.creationAgent IS NULL, 'Direct', jumps.creationAgent ) as agentName ";
+          $pckg_cols = $pckg_cols. " SUM(jumps.price) as total ";
+//DB::enableQueryLog(); // Enable query log
 
-          $jumps = DB::table('bills')//->select(DB::raw("IF(j.creationAgent IS NULL, 'Direct', j.creationAgent ) as agentName"))
-          //->leftJoin('merches','merches.id','=','bills.merch_id')
-          ->leftJoin('jumps','jumps.customer_id','=','bills.customer_id')
-            //  ->where('merches.category','pckg')
+          $jumps = DB::table('jumps')
               ->groupBy('jumps.creationAgent')
               ->orderBy('jumps.creationAgent','ASC')
+              ->whereRaw('date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and jumps.status = 4')
               ->get([DB::raw($pckg_cols)]); 
 
-
-        return $jumps;
+//dd(DB::getQueryLog());
+        return collect($jumps);
     }
 
 

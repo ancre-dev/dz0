@@ -10,7 +10,6 @@
                   :headers="headers"
                   :items="totalsbysource"
                   :items-per-page="30"
-                  how-group-by
                   group-by="agentName"
                   >
                 
@@ -74,7 +73,7 @@
 
           loadData(range) {
 
-              this.$store.dispatch('fetchJPckgbySource', {
+              this.$store.dispatch('fetchPckgbySource', {
                 range : range
 
             })
