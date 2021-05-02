@@ -20,6 +20,8 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 
 
 Route::get('jumps/totals', 'JumpController@totals');
+Route::get('jumps/totalsbysource', 'JumpController@totalsbysource');
+
 Route::get('flights/totals', 'FlightController@totals');
 
 Route::get('jumps/search', 'JumpController@search');

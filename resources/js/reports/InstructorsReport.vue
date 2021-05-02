@@ -9,13 +9,7 @@
                   :items="totals"
                   :items-per-page="10"
                   >
-                  <!-- <template v-slot:item.detail="{ item }">
-
-                  <v-btn icon color="green" class="mx-2" :to="/rangedetail/ + item.detail" link>
-                    <v-icon left>mdi-account-details</v-icon>
-                  </v-btn>
-
-              </template> -->
+                
               <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
@@ -100,30 +94,6 @@
         computed: {
             ...mapState(['totals']),
             ...mapState(['flightsTotals']),
-
-
-            // headers() {
-            //   let s = new Set();
-            //   var f;
-
-
-            //   this.totals.forEach(item => {
-            //     for (f in item) {
-            //       s.add(f)
-            //     }
-            //   });
-
-            //   return Array.from(s).map(a => {
-                
-            //     return {
-
-            //       text: a.toUpperCase(),
-            //       value: a
-            //     }
-            //   });
-                
-            // },            
-
 
         },
 

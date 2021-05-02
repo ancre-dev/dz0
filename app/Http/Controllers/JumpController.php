@@ -532,17 +532,31 @@ GROUP BY jumps.id
     }
 
 
-    public function canceled() {
+    public function totalsbysource() {
 
-          $jumps = DB::table('jumps')->select(DB::raw('count(id) as jumps, startTime'))
-              ->where('status',0)
-              ->groupBy('startTime')
-              ->orderBy('startTime','ASC')
-              ->get(); 
 
-            collect($jumps)->map(function ($c) {
-            $c->startTime = date("d M Y", strtotime($c->startTime));
+          $pckgs = DB::table('merches')
+          ->where('category','pckg')->get();
+
+          $pckg_cols = "";
+
+         $pckgs->each(function($p) use (&$pckg_cols){ 
+          $pckg_cols =  $pckg_cols .
+          "SUM(IF(jumps.code = '". $p->code ."', 1, 0)) as '".$p->code."', " ;
+          //"SUM(IF(j.code = '". $p->code ."', j.price, 0)) as ".$p->code."amount, " ;
         });
+
+
+
+          $pckg_cols = $pckg_cols. " IF(jumps.creationAgent IS NULL, 'Direct', jumps.creationAgent ) as agentName ";
+
+          $jumps = DB::table('bills')//->select(DB::raw("IF(j.creationAgent IS NULL, 'Direct', j.creationAgent ) as agentName"))
+          //->leftJoin('merches','merches.id','=','bills.merch_id')
+          ->leftJoin('jumps','jumps.customer_id','=','bills.customer_id')
+            //  ->where('merches.category','pckg')
+              ->groupBy('jumps.creationAgent')
+              ->orderBy('jumps.creationAgent','ASC')
+              ->get([DB::raw($pckg_cols)]); 
 
 
         return $jumps;

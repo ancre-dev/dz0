@@ -7025,6 +7025,31 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -10604,8 +10629,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchSalesReportbyRange', {
-      //range : this.getDefaultWeek()
-      range: ["2021-04-22", "2021-05-01"]
+      range: this.getDefaultWeek()
     });
     this.$store.dispatch('fetchPlains');
     this.$store.dispatch('fetchLogsbyPlain', {
@@ -10826,7 +10850,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  /*transform: translateX(0);\n  transition: transform ease-in 0.5s;*/\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n  /*transform: translateX(100%);*/\n}\n", ""]);
+exports.push([module.i, "\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em;}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  /*transform: translateX(0);\n  transition: transform ease-in 0.5s;*/\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n  /*transform: translateX(100%);*/\n}\n", ""]);
 
 // exports
 
@@ -36961,11 +36985,58 @@ var render = function() {
                       1
                     ),
                     _vm._v(" "),
-                    _c("v-list-item-title", [
-                      _vm._v("LOAD " + _vm._s(f.number))
-                    ]),
-                    _vm._v(" "),
-                    _c("StatusChip", { attrs: { status: f.status } })
+                    _c(
+                      "v-list-item-content",
+                      [
+                        _c("v-list-item-title", [
+                          _vm._v("LOAD " + _vm._s(f.number) + " ")
+                        ]),
+                        _vm._v(" "),
+                        _c("ul", { staticClass: "load-summary" }, [
+                          _c("li", [
+                            _vm._v(
+                              _vm._s(f.pilotName) + " - " + _vm._s(f.aircraft)
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("li", [
+                            _vm._v("Landing Time: " + _vm._s(f.land_time))
+                          ]),
+                          _vm._v(" "),
+                          _c("li", [
+                            _vm._v(
+                              "\n                Total Weight: " +
+                                _vm._s(
+                                  f.assigned_jumps
+                                    ? _vm.sum(f.assigned_jumps, "instructorW") +
+                                        _vm.sum(f.assigned_jumps, "customerW") +
+                                        f.pilotWeight
+                                    : f.pilotWeight
+                                ) +
+                                "\n              "
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("li", [
+                            _vm._v(
+                              "\n                " +
+                                _vm._s(
+                                  f.assigned_jumps ? f.assigned_jumps.length : 0
+                                ) +
+                                "\n                \n                " +
+                                _vm._s(
+                                  f.assigned_jumps &&
+                                    f.assigned_jumps.length == 1
+                                    ? "jumper"
+                                    : "jumpers"
+                                ) +
+                                "\n              "
+                            )
+                          ])
+                        ])
+                      ],
+                      1
+                    )
                   ],
                   1
                 )

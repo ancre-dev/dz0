@@ -35,8 +35,30 @@
                   <v-icon>mdi-window-maximize</v-icon>
                 </v-avatar>
               </v-list-item-avatar>
-              <v-list-item-title>LOAD {{ f.number }}</v-list-item-title>
-              <StatusChip  :status="f.status" />
+              
+
+              <v-list-item-content>
+                <v-list-item-title>LOAD {{ f.number }} <!-- <StatusChip  :status="f.status" /> --></v-list-item-title>
+              <ul class="load-summary">
+                <li>{{f.pilotName}} - {{f.aircraft}}</li>
+                <li>Landing Time: {{f.land_time}}</li>
+                <li>
+                  Total Weight: {{ f.assigned_jumps ?
+                            
+                            
+                            sum(f.assigned_jumps,'instructorW') + sum(f.assigned_jumps,'customerW') + f.pilotWeight : f.pilotWeight
+                                            }}
+                </li>
+                <li>
+                  {{ f.assigned_jumps ? f.assigned_jumps.length : 0 }}
+                  
+                  {{f.assigned_jumps && f.assigned_jumps.length == 1 ? 'jumper' : 'jumpers' }}
+                </li>
+                </ul>
+              </ul>
+
+               </v-list-item-content>
+              
             </v-list-item>
           </v-list>
         </v-bottom-sheet>
@@ -349,7 +371,10 @@
 
 </template>
 
-<style>.v-card .v-list-item div {
+<style>
+.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em;}
+
+.v-card .v-list-item div {
   list-style: none; text-align: left; padding-left: 0; width: 100% } 
 
 .v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%; }

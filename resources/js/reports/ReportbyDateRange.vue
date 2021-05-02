@@ -92,6 +92,10 @@
 </template>
 
 <style>
+.notes sub { color: #999 }
+.notes p {
+    margin-top: 0.5em;
+}
   .v-application .align-right .text-start,
   .v-application .align-right th.title
    {
@@ -161,8 +165,8 @@
         mounted () {
 
             this.$store.dispatch('fetchSalesReportbyRange', {
-                //range : this.getDefaultWeek()
-                range : ["2021-04-22", "2021-05-01"]
+                range : this.getDefaultWeek()
+                
             })
             this.$store.dispatch('fetchPlains')
             this.$store.dispatch('fetchLogsbyPlain', {
@@ -175,6 +179,8 @@
             ...mapState(['salesreport']),
             ...mapState(['logsbyplainrange']),
             ...mapState(['plains']),
+
+              
 
 
             expanded : {
