@@ -406,11 +406,14 @@ public function storeWalkin($uuid)
 
         foreach ($charges as $ch) {
 
-            
+//var_dump($ch);            
 
-            $ch['paymentMethod'] = $ch['paymentMethod'] ? $ch['paymentMethod'] : "CC";
+             $ch['paymentMethod'] = $ch['paymentMethod'] ? $ch['paymentMethod'] : "CC";
 
         }
+
+       // var_dump($charges);
+       // return $charges;
 
         if( $customer->merch()->attach($charges) ) {
 

@@ -393,7 +393,7 @@
 </template>
 
 <style>
-.v-bottom-sheet.v-dialog { overflow: scroll; }
+.v-bottom-sheet.v-dialog { overflow-y: scroll; }
 
 .v-avatar h3 { margin-bottom: 0 }
 

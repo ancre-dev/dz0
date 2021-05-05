@@ -149,7 +149,7 @@
                 // { text : "Start", align: 'left', value: "cashStart", sortable : false },
                 { text : "On Hand", align: 'left', value: "cashOnHand", sortable : false },
                 { text : "Cash Disc", align: 'left', value: "cashDiscrepancy", sortable : false },
-                { text : "Cash Disc", align: 'left', value: "deposited", sortable : false },
+                { text : "Deposited", align: 'left', value: "deposited", sortable : false },
 
               ],
 
