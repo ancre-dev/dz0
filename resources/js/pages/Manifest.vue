@@ -395,6 +395,8 @@
 <style>
 .v-bottom-sheet.v-dialog { overflow: scroll; }
 
+.v-avatar h3 { margin-bottom: 0 }
+
 .v-bottom-sheet h2 { display: inline; }
 
 .load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em }
