@@ -380,6 +380,7 @@ public function storeWalkin($uuid)
     }
 
 
+
     public function shop(Request $request, $id)
     {
 
@@ -394,24 +395,42 @@ public function storeWalkin($uuid)
         $charges = [];
 
         //remove merch fields not necessary for bills table
+
         foreach ($items as $id => $item) {
 
             $charges[$id] = array_diff_key($item, $extra_fields);
         }
 
         
-        //return $charges;
+        
+
+        foreach ($charges as $ch) {
+
+            var_dump($ch);
+
+          //  $ch['paymentMethod'] = $ch['paymentMethod'] ? $ch['paymentMethod'] : "CC";
+
+        }
 
         if( $customer->merch()->attach($charges) ) {
+
+            var_dump("WTF INSIDE HERE");
 
              $stock = DB::table('merches')
               ->whereIn('id', $customer->merch->pluck('id'))
               ->where('category','=','merch')
               ->decrement('qty');
 
-              }
+            return $customer->merch;
 
-        return $customer->merch;
+        } else {
+            var_dump("ERROR");
+dd($charges);
+            return "ERROR";
+
+        }
+
+        
 
     }
 

@@ -13,25 +13,20 @@
                   group-by="agentName"
                   >
                 
-              <template slot="body.append">
+                  <template slot="body.append">
                       <tr class="pink--text">
                           <th v-for="(item, index) in headers" class="title">
-
 {{index > 0 && index % 2 == 0 ? "$" : "" }}{{ index > 0 ? sum(totalsbysource, item.value) : " " }}
-                            
                           </th>
-                          
                       </tr>
                   </template>
-                  </v-data-table>
-    
-
+              </v-data-table>
               
             </v-main>
     
 </template>
 <style>
-.pink--text th.title:first-child,
+.pcksgreport .pink--text th.title:first-child,
 .pcksgreport table .mdi-close,
 .pcksgreport #detail-btn
  { display: none; }

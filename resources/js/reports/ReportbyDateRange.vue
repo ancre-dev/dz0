@@ -16,7 +16,7 @@
 
             <template v-slot:expanded-item="{ salesHeaders, item }">
 
-              <td :colspan="12" v-if="item.Notes != null || item.ccNotes != null || item.cashNotes != null">
+              <td :colspan="11" v-if="item.Notes != null || item.ccNotes != null || item.cashNotes != null">
               <ul class="notes">
                 <li><sub>Notes</sub><p>{{item.Notes}}</p></li>
                 <li><sub>Reason for CC Discrepancy</sub> <p>{{item.ccNotes}}</p></li>
@@ -31,7 +31,7 @@
             </template>
             <template slot="body.append">
                       <tr class="pink--text">
-                        <th class="title">&nbsp;</th>
+                        <th class="text-start">&nbsp;</th>
                         <th class="title">Totals</th>
                         <th class="title">${{ sum(salesreport, 'totalSales') }}</th>
                         <th class="title">${{ sum(salesreport, 'PP_Sales') }}</th>
@@ -106,13 +106,11 @@
   ul.notes { display: grid; 
     grid-template-columns: repeat(3, 1fr);
     grid-gap: 1em;
-    /*grid-auto-rows: minmax(320px, 33.3%);*/
     list-style: none;
     line-height: 1.5
   }
-
-
 </style>
+
 
 <script>
     import { mapState } from 'vuex'

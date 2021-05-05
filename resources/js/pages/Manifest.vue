@@ -29,35 +29,54 @@
             >
               <v-list-item-avatar>
                 <v-avatar  :color="getColor(f.status)"
-                  size="32px"
+                  size="36px"
                   tile
                 >
-                  <v-icon>mdi-window-maximize</v-icon>
+                  <v-icon>mdi-window-maximize</v-icon> <em>{{ f.number }}.</em>
                 </v-avatar>
               </v-list-item-avatar>
               
 
-              <v-list-item-content>
-                <v-list-item-title>LOAD {{ f.number }} <!-- <StatusChip  :status="f.status" /> --></v-list-item-title>
-              <ul class="load-summary">
-                <li>{{f.pilotName}} - {{f.aircraft}}</li>
-                <li>Landing Time: {{f.land_time}}</li>
-                <li>
-                  Total Weight: {{ f.assigned_jumps ?
-                            
-                            
-                            sum(f.assigned_jumps,'instructorW') + sum(f.assigned_jumps,'customerW') + f.pilotWeight : f.pilotWeight
-                                            }}
-                </li>
-                <li>
-                  {{ f.assigned_jumps ? f.assigned_jumps.length : 0 }}
-                  
-                  {{f.assigned_jumps && f.assigned_jumps.length == 1 ? 'jumper' : 'jumpers' }}
-                </li>
-                </ul>
-              </ul>
+        <v-list-item-content>
 
-               </v-list-item-content>
+              <v-col cols="12"
+      
+        md="6">
+                <ul class="load-summary">
+                  <li>{{f.pilotName}}</li>
+                  <li>{{f.aircraft}}</li>
+
+                  <li>Landed: {{f.land_time}}</li>
+                  <li>{{ f.assigned_jumps ?
+                              
+                              
+                    sum(f.assigned_jumps,'instructorW') + sum(f.assigned_jumps,'customerW') + f.pilotWeight : f.pilotWeight }} lb
+                  </li>
+                  
+                  </ul>
+                </ul>
+              </v-col>
+              <v-col cols="12" md="6">
+
+                <v-chip-group 
+                    column :class="{ landed_group : f.status == 4 || f.status < 1 }"
+                    active-class="primary--text"
+                  >
+                    <v-chip :disabled="true"  v-for="(assigned_jump, j) in f.assigned_jumps" :key="assigned_jump.jumpId"
+                  
+                              >
+                      <span>
+                        <strong>{{assigned_jump.code}}</strong>
+                            {{ assigned_jump.fullName }}  </br>
+                            {{ assigned_jump.instructorName }} 
+                      </span>
+                             
+                    </v-chip>
+                </v-chip-group>
+                             
+              </v-col>
+
+        </v-list-item-content>
               
             </v-list-item>
           </v-list>
@@ -339,9 +358,7 @@
                   
                     <v-card-actions>
                       
-                        Total Weight:
-                        
-                                         {{ 
+                        Total Weight: {{ 
                         
                         flight.assigned_jumps ?
                         
@@ -407,14 +424,11 @@ time { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0 }
     font-size: 83%;
     top: -5px;
 }
-.load_info li { width: 50%; /*float: right;*/ }
+.load_info li { width: 50%;  }
 
 .depart:before { content: "Departed: " }
 .land:before { content: "Landed: " }
-/*.selectedJumps {
-    position: fixed;
-    width: 19%;
-}*/
+
 
 .v-slide-group__content { border: 1px dotted #FFFFFF }
 
@@ -439,6 +453,7 @@ h4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px; }
 h4 { text-align: right; }
 
 .landed_group button.v-chip__close { display: none; }
+.landed_group .v-chip--disabled { opacity: 1 }
 
 .fixed-bar {
   position: sticky;
@@ -454,8 +469,6 @@ h4 { text-align: right; }
   display: none;
   opacity: 0;
   visibility: hidden;
-  /*transform: translateX(0);
-  transition: transform ease-in 0.5s;*/
   transition: opacity 600ms, visibility 600ms;
 }
 
@@ -463,7 +476,7 @@ h4 { text-align: right; }
   display: block;
   opacity: 1;
   visibility: visible;
-  /*transform: translateX(100%);*/
+  
 }
 </style>
 
@@ -556,7 +569,7 @@ import DayPicker from '../components/DayPicker.vue'
             ...mapState(['checkedin']),
             ...mapState(['pilots']),
             ...mapState(['plains']),
-            //...mapState(['flights']),
+            
             ...mapState(['instructors']),
 
             flights() {
@@ -579,7 +592,7 @@ import DayPicker from '../components/DayPicker.vue'
                 const viewingToday = this.viewingToday
                return this.flights.filter(function(f) {
                 return f.status == 4 && viewingToday
-                  //return f.expand == false;
+                  
               }) 
 
 
@@ -849,7 +862,7 @@ import DayPicker from '../components/DayPicker.vue'
 
               remove_jump(flightId, jumpId, activeLoad) {
 
-                axios.post('/api/jumps/unassign/' + flightId, {"jumpId": jumpId})
+                axios.post('/api/jumps/unassign/' + flightId, { "jumpId": jumpId })
                     .then( response => {
 
 

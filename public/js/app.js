@@ -5850,6 +5850,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -5929,7 +5931,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         agent_id: null,
         discount: 0,
         price: this.price,
-        paymentMethod: 'CC',
+        //paymentMethod: 'CC',
         transport: '',
         tips: 0,
         notes: '',
@@ -6198,8 +6200,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedIndex = this.jumps.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
-      this.basket.customer_id = this.editedItem.customer_id;
-      this.editedItem.paymentMethod = 'CC';
+      this.basket.customer_id = this.editedItem.customer_id; //this.editedItem.paymentMethod = 'CC'
+
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
       this.newJump = false;
 
@@ -6355,9 +6357,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        _this7.close();
+        console.log(response.data);
 
-        location.reload();
+        _this7.close(); //location.reload()
+
       })["catch"](function (err) {
         console.log(err);
       });
@@ -6408,12 +6411,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
 
         if (group == 0) {
-          el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus;
+          el.paymentStatus = el.paymentStatus == "pending" ? "paid" : el.paymentStatus;
         } //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
         //This is so I can query the same column from reports
 
 
-        el.paymentMethod = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod;
+        el.paymentMethod = prepaidBooking && el.category == 'pckg' ? 'prepaid' : el.paymentMethod;
         el.notes = el.notes ? el.notes : el.name;
       });
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
@@ -7061,6 +7064,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -7128,7 +7144,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     landedloads: function landedloads() {
       var viewingToday = this.viewingToday;
       return this.flights.filter(function (f) {
-        return f.status == 4 && viewingToday; //return f.expand == false;
+        return f.status == 4 && viewingToday;
       });
     },
     filteredInstructors: function filteredInstructors() {
@@ -10261,11 +10277,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10502,8 +10513,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
 //
 //
 //
@@ -10924,7 +10933,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n.formactions {   \n  display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n.formactions {   \n  display: flex;\n    align-items: flex-end;\n    justify-content: flex-end;\n}\n\n", ""]);
 
 // exports
 
@@ -10943,7 +10952,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em;}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%; /*float: right;*/\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n/*.selectedJumps {\n    position: fixed;\n    width: 19%;\n}*/\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  /*transform: translateX(0);\n  transition: transform ease-in 0.5s;*/\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n  /*transform: translateX(100%);*/\n}\n", ""]);
+exports.push([module.i, "\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em;}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
 
 // exports
 
@@ -11000,7 +11009,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.pink--text th.title:first-child,\n.pcksgreport table .mdi-close,\n.pcksgreport #detail-btn\n { display: none;\n}\n", ""]);
+exports.push([module.i, "\n.pcksgreport .pink--text th.title:first-child,\n.pcksgreport table .mdi-close,\n.pcksgreport #detail-btn\n { display: none;\n}\n", ""]);
 
 // exports
 
@@ -11038,7 +11047,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.notes sub { color: #999\n}\n.notes p {\n    margin-top: 0.5em;\n}\n.v-application .align-right .text-start,\n  .v-application .align-right th.title\n   {\n      text-align: right !important\n}\n.range-report a.v-btn { display: none;\n} /*hide Detail by day button*/\nul.notes { display: grid; \n    grid-template-columns: repeat(3, 1fr);\n    grid-gap: 1em;\n    /*grid-auto-rows: minmax(320px, 33.3%);*/\n    list-style: none;\n    line-height: 1.5\n}\n\n\n", ""]);
+exports.push([module.i, "\n.notes sub { color: #999\n}\n.notes p {\n    margin-top: 0.5em;\n}\n.v-application .align-right .text-start,\n  .v-application .align-right th.title\n   {\n      text-align: right !important\n}\n.range-report a.v-btn { display: none;\n} /*hide Detail by day button*/\nul.notes { display: grid; \n    grid-template-columns: repeat(3, 1fr);\n    grid-gap: 1em;\n    list-style: none;\n    line-height: 1.5\n}\n", ""]);
 
 // exports
 
@@ -36501,7 +36510,6 @@ var render = function() {
                                                         null &&
                                                       _vm.splitPayBalance !==
                                                         undefined,
-                                                    rules: _vm.req,
                                                     flex: ""
                                                   },
                                                   model: {
@@ -36565,6 +36573,7 @@ var render = function() {
                                                             color: "green",
                                                             type: "Submit",
                                                             disabled:
+                                                              !_vm.validPayment ||
                                                               _vm.step < 3
                                                           }
                                                         },
@@ -37121,11 +37130,15 @@ var render = function() {
                           {
                             attrs: {
                               color: _vm.getColor(f.status),
-                              size: "32px",
+                              size: "36px",
                               tile: ""
                             }
                           },
-                          [_c("v-icon", [_vm._v("mdi-window-maximize")])],
+                          [
+                            _c("v-icon", [_vm._v("mdi-window-maximize")]),
+                            _vm._v(" "),
+                            _c("em", [_vm._v(_vm._s(f.number) + ".")])
+                          ],
                           1
                         )
                       ],
@@ -37135,52 +37148,80 @@ var render = function() {
                     _c(
                       "v-list-item-content",
                       [
-                        _c("v-list-item-title", [
-                          _vm._v("LOAD " + _vm._s(f.number) + " ")
-                        ]),
-                        _vm._v(" "),
-                        _c("ul", { staticClass: "load-summary" }, [
-                          _c("li", [
-                            _vm._v(
-                              _vm._s(f.pilotName) + " - " + _vm._s(f.aircraft)
-                            )
-                          ]),
-                          _vm._v(" "),
-                          _c("li", [
-                            _vm._v("Landing Time: " + _vm._s(f.land_time))
-                          ]),
-                          _vm._v(" "),
-                          _c("li", [
-                            _vm._v(
-                              "\n                Total Weight: " +
+                        _c("v-col", { attrs: { cols: "12", md: "6" } }, [
+                          _c("ul", { staticClass: "load-summary" }, [
+                            _c("li", [_vm._v(_vm._s(f.pilotName))]),
+                            _vm._v(" "),
+                            _c("li", [_vm._v(_vm._s(f.aircraft))]),
+                            _vm._v(" "),
+                            _c("li", [
+                              _vm._v("Landed: " + _vm._s(f.land_time))
+                            ]),
+                            _vm._v(" "),
+                            _c("li", [
+                              _vm._v(
                                 _vm._s(
                                   f.assigned_jumps
                                     ? _vm.sum(f.assigned_jumps, "instructorW") +
                                         _vm.sum(f.assigned_jumps, "customerW") +
                                         f.pilotWeight
                                     : f.pilotWeight
-                                ) +
-                                "\n              "
-                            )
-                          ]),
-                          _vm._v(" "),
-                          _c("li", [
-                            _vm._v(
-                              "\n                " +
-                                _vm._s(
-                                  f.assigned_jumps ? f.assigned_jumps.length : 0
-                                ) +
-                                "\n                \n                " +
-                                _vm._s(
-                                  f.assigned_jumps &&
-                                    f.assigned_jumps.length == 1
-                                    ? "jumper"
-                                    : "jumpers"
-                                ) +
-                                "\n              "
-                            )
+                                ) + " lb\n                "
+                              )
+                            ])
                           ])
-                        ])
+                        ]),
+                        _vm._v(" "),
+                        _c(
+                          "v-col",
+                          { attrs: { cols: "12", md: "6" } },
+                          [
+                            _c(
+                              "v-chip-group",
+                              {
+                                class: {
+                                  landed_group: f.status == 4 || f.status < 1
+                                },
+                                attrs: {
+                                  column: "",
+                                  "active-class": "primary--text"
+                                }
+                              },
+                              _vm._l(f.assigned_jumps, function(
+                                assigned_jump,
+                                j
+                              ) {
+                                return _c(
+                                  "v-chip",
+                                  {
+                                    key: assigned_jump.jumpId,
+                                    attrs: { disabled: true }
+                                  },
+                                  [
+                                    _c("span", [
+                                      _c("strong", [
+                                        _vm._v(_vm._s(assigned_jump.code))
+                                      ]),
+                                      _vm._v(
+                                        "\n                          " +
+                                          _vm._s(assigned_jump.fullName) +
+                                          "  "
+                                      ),
+                                      _c("br"),
+                                      _vm._v(
+                                        "\n                          " +
+                                          _vm._s(assigned_jump.instructorName) +
+                                          " \n                    "
+                                      )
+                                    ])
+                                  ]
+                                )
+                              }),
+                              1
+                            )
+                          ],
+                          1
+                        )
                       ],
                       1
                     )
@@ -38174,7 +38215,7 @@ var render = function() {
                                                 "v-card-actions",
                                                 [
                                                   _vm._v(
-                                                    "\n                    \n                      Total Weight:\n                      \n                                       " +
+                                                    "\n                    \n                      Total Weight: " +
                                                       _vm._s(
                                                         flight.assigned_jumps
                                                           ? _vm.sum(
@@ -41480,14 +41521,14 @@ var render = function() {
               _vm._l(_vm.headers, function(item, index) {
                 return _c("th", { staticClass: "title" }, [
                   _vm._v(
-                    "\n\n" +
+                    "\n" +
                       _vm._s(index > 0 && index % 2 == 0 ? "$" : "") +
                       _vm._s(
                         index > 0
                           ? _vm.sum(_vm.totalsbysource, item.value)
                           : " "
                       ) +
-                      "\n                            \n                          "
+                      "\n                          "
                   )
                 ])
               }),
@@ -41769,7 +41810,7 @@ var render = function() {
                   item.Notes != null ||
                   item.ccNotes != null ||
                   item.cashNotes != null
-                    ? _c("td", { attrs: { colspan: 12 } }, [
+                    ? _c("td", { attrs: { colspan: 11 } }, [
                         _c("ul", { staticClass: "notes" }, [
                           _c("li", [
                             _c("sub", [_vm._v("Notes")]),
@@ -41821,7 +41862,7 @@ var render = function() {
           _vm._v(" "),
           _c("template", { slot: "body.append" }, [
             _c("tr", { staticClass: "pink--text" }, [
-              _c("th", { staticClass: "title" }, [_vm._v(" ")]),
+              _c("th", { staticClass: "text-start" }, [_vm._v(" ")]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
               _vm._v(" "),

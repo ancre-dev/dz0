@@ -27,7 +27,6 @@
       >
         <v-card
           class="pa-2"
-          
           tile
         >
 
@@ -153,12 +152,12 @@
 
 
 
-                                       <v-col cols="12" md="6">
+                                      <v-col cols="12" md="6">
                                          <v-text-field
-                                                                     v-model="editedItem.address1"
-                                                                     label="Address"
-                                                                     required
-                                                                   ></v-text-field>
+                                            v-model="editedItem.address1"
+                                            label="Address"
+                                            required
+                                          ></v-text-field>
                                         
                                         <fieldset class="inline-form">
                                           <v-text-field
@@ -407,7 +406,7 @@
                                                         </span>
                                                               
                                     
-                                    <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
+                                    <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod"  flex>
                                           <v-radio 
                                             label="CC"
                                             value="CC"
@@ -418,14 +417,17 @@
                                           ></v-radio>
                                        
                                         </v-radio-group>
-                                                              <v-text-field 
-                                                                  v-model="editedItem.notes"
-                                                                  label="Notes"
-                                                              ></v-text-field>
+
+                                        <v-text-field 
+                                            v-model="editedItem.notes"
+                                            label="Notes"
+                                          ></v-text-field>
                                                               
                                         <v-card-actions v-if="editedItem.code">
-                                            <v-btn  :loading="loading" color="green" type="Submit" :disabled="step <3">
+
+                                            <v-btn  :loading="loading" color="green" type="Submit" :disabled="!validPayment || step < 3">
                                               <v-icon left>mdi-account-check</v-icon>Paid </v-btn>
+
                                             <v-btn v-if="editedItem.status == 1" text @click="groupPay()"
                                                                     :disabled="step <3"
                                                                     >
@@ -623,7 +625,7 @@ import GroupPayment from '../components/GroupPayment.vue'
                     agent_id: null,
                     discount: 0,
                     price: this.price,
-                    paymentMethod: 'CC',
+                    //paymentMethod: 'CC',
                     transport: '',
                     tips: 0,
                     notes : '',
@@ -1087,7 +1089,7 @@ import GroupPayment from '../components/GroupPayment.vue'
 
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
                 this.basket.customer_id = this.editedItem.customer_id
-                this.editedItem.paymentMethod = 'CC'
+                //this.editedItem.paymentMethod = 'CC'
 
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
@@ -1334,12 +1336,16 @@ import GroupPayment from '../components/GroupPayment.vue'
                   el.notes = el.notes ? el.notes : el.name
               })
 
+
+
               axios.put('/api/customers/shop/' + this.basket.customer_id, 
                       { billItems : allItems })
                           .then( response => {
 
+                            console.log(response.data)
+
                           this.close()
-                          location.reload()
+                          //location.reload()
 
                           })
                           .catch( err => {
@@ -1379,6 +1385,7 @@ import GroupPayment from '../components/GroupPayment.vue'
                      }
 //console.log(addBookingCharges)
 
+
                     if (addBookingCharges) // Don't charge for pckg if credit
                     this.basket.bookingItems.push(pckg) //package
 
@@ -1414,16 +1421,17 @@ import GroupPayment from '../components/GroupPayment.vue'
               allItems.forEach(function (el) {
                   el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash'
 
+                  
+
 
                   if ( group == 0 ) {
 
-                      el.paymentStatus = el.paymentStatus === "pending" ? "paid" : el.paymentStatus
-
+                      el.paymentStatus = el.paymentStatus == "pending" ? "paid" : el.paymentStatus
                   } 
 
                   //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
                   //This is so I can query the same column from reports
-                  el.paymentMethod =  prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentMethod
+                  el.paymentMethod =  prepaidBooking && el.category == 'pckg' ? 'prepaid' : el.paymentMethod
 
                    el.notes = el.notes ? el.notes : el.name
               })
