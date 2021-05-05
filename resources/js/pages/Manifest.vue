@@ -1,5 +1,5 @@
 <template>
-  <v-container class="">
+  <v-container>
         <v-toolbar 
           color="white"
           flat class="fixed-bar"
@@ -29,10 +29,9 @@
             >
               <v-list-item-avatar>
                 <v-avatar  :color="getColor(f.status)"
-                  size="36px"
                   tile
                 >
-                  <v-icon>mdi-window-maximize</v-icon> <em>{{ f.number }}.</em>
+                  <v-icon>mdi-window-maximize</v-icon> 
                 </v-avatar>
               </v-list-item-avatar>
               
@@ -43,7 +42,7 @@
       
         md="6">
                 <ul class="load-summary">
-                  <li>{{f.pilotName}}</li>
+                  <li><h2>{{ f.number }}.</h2> {{f.pilotName}}</li>
                   <li>{{f.aircraft}}</li>
 
                   <li>Landed: {{f.land_time}}</li>
@@ -354,8 +353,6 @@
                       </v-col>
                     </v-row>
                   
-                  
-                  
                     <v-card-actions>
                       
                         Total Weight: {{ 
@@ -389,7 +386,11 @@
 </template>
 
 <style>
-.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em;}
+.v-bottom-sheet.v-dialog { overflow: scroll; }
+
+.v-bottom-sheet h2 { display: inline; }
+
+.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em }
 
 .v-card .v-list-item div {
   list-style: none; text-align: left; padding-left: 0; width: 100% } 
