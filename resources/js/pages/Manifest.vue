@@ -27,22 +27,27 @@
               :key="f.number"
               @click="maximize(f.id)"
             >
-              <v-list-item-avatar>
-                <v-avatar  :color="getColor(f.status)"
-                  tile
-                >
-                  <v-icon>mdi-window-maximize</v-icon> 
-                </v-avatar>
-              </v-list-item-avatar>
               
-
+          <!-- <v-list-item-title>
+            <h2>{{ f.number }}.</h2>
+          </v-list-item-title> -->    
+<v-list-item-avatar>
+                  <v-avatar  :color="getColor(f.status)"
+                    tile
+                  >
+                    <!-- <v-icon>mdi-window-maximize</v-icon>  -->
+                    <h3>{{ f.number }}</h3>
+                  </v-avatar>
+                </v-list-item-avatar>
         <v-list-item-content>
+
+          
 
               <v-col cols="12"
       
         md="6">
                 <ul class="load-summary">
-                  <li><h2>{{ f.number }}.</h2> {{f.pilotName}}</li>
+                  <li>{{f.pilotName}}</li>
                   <li>{{f.aircraft}}</li>
 
                   <li>Landed: {{f.land_time}}</li>
@@ -74,6 +79,8 @@
                 </v-chip-group>
                              
               </v-col>
+
+
 
         </v-list-item-content>
               
@@ -406,11 +413,18 @@
 
 
 @media (min-width: 1200px) {
-.container {
-    max-width: 1400px;
-}
+
+  .container {
+      max-width: 1400px;
+  }
+
 }
 
+@media (max-width: 480px) {
+
+.load-summary { grid-template-columns: repeat(2, 1fr)  }
+
+}
 
 .load_info {
   text-align: left;
@@ -435,7 +449,7 @@ time { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0 }
 
 .v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;    }
 
-.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Select a Jumper first, then click Here to add it to this load"; color: #999; text-indent: 1em; }
+.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: "Click here to drop a jumper"; color: #999; text-indent: 1em; }
 
 .deep-purple .v-slide-group__content:empty:before { color: #FFFFFF }
 

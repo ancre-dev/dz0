@@ -7078,6 +7078,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -10953,7 +10967,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow: scroll;\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n    max-width: 1400px;\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Select a Jumper first, then click Here to add it to this load\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
+exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow: scroll;\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n      max-width: 1400px;\n}\n}\n@media (max-width: 480px) {\n.load-summary { grid-template-columns: repeat(2, 1fr)\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Click here to drop a jumper\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
 
 // exports
 
@@ -37130,8 +37144,7 @@ var render = function() {
                           {
                             attrs: { color: _vm.getColor(f.status), tile: "" }
                           },
-                          [_c("v-icon", [_vm._v("mdi-window-maximize")])],
-                          1
+                          [_c("h3", [_vm._v(_vm._s(f.number))])]
                         )
                       ],
                       1
@@ -37142,10 +37155,7 @@ var render = function() {
                       [
                         _c("v-col", { attrs: { cols: "12", md: "6" } }, [
                           _c("ul", { staticClass: "load-summary" }, [
-                            _c("li", [
-                              _c("h2", [_vm._v(_vm._s(f.number) + ".")]),
-                              _vm._v(" " + _vm._s(f.pilotName))
-                            ]),
+                            _c("li", [_vm._v(_vm._s(f.pilotName))]),
                             _vm._v(" "),
                             _c("li", [_vm._v(_vm._s(f.aircraft))]),
                             _vm._v(" "),
@@ -37161,7 +37171,7 @@ var render = function() {
                                         _vm.sum(f.assigned_jumps, "customerW") +
                                         f.pilotWeight
                                     : f.pilotWeight
-                                ) + " lb\n                "
+                                ) + " lb\n                  "
                               )
                             ])
                           ])
@@ -37198,15 +37208,15 @@ var render = function() {
                                         _vm._v(_vm._s(assigned_jump.code))
                                       ]),
                                       _vm._v(
-                                        "\n                          " +
+                                        "\n                            " +
                                           _vm._s(assigned_jump.fullName) +
                                           "  "
                                       ),
                                       _c("br"),
                                       _vm._v(
-                                        "\n                          " +
+                                        "\n                            " +
                                           _vm._s(assigned_jump.instructorName) +
-                                          " \n                    "
+                                          " \n                      "
                                       )
                                     ])
                                   ]
@@ -37665,7 +37675,7 @@ var render = function() {
                             ),
                             [
                               _vm._v(
-                                "\n                  Close\n                "
+                                "\n                    Close\n                  "
                               )
                             ]
                           )
@@ -37683,9 +37693,9 @@ var render = function() {
                 },
                 [
                   _vm._v(
-                    "\n              " +
+                    "\n                " +
                       _vm._s(_vm.snackbartext) +
-                      " \n\n              "
+                      " \n\n                "
                   )
                 ]
               )
@@ -37776,7 +37786,7 @@ var render = function() {
                                                     _vm._v(
                                                       " " +
                                                         _vm._s(flight.number) +
-                                                        " \n                        "
+                                                        " \n                          "
                                                     )
                                                   ]),
                                                   _vm._v(" "),
@@ -37846,7 +37856,7 @@ var render = function() {
                                                             ]
                                                           ),
                                                           _vm._v(
-                                                            " Cancel\n                      "
+                                                            " Cancel\n                        "
                                                           )
                                                         ],
                                                         1
@@ -37958,7 +37968,7 @@ var render = function() {
                                                                 )
                                                               ]),
                                                               _vm._v(
-                                                                " Depart\n                          "
+                                                                " Depart\n                            "
                                                               )
                                                             ],
                                                             1
@@ -38009,7 +38019,7 @@ var render = function() {
                                                                 )
                                                               ]),
                                                               _vm._v(
-                                                                " Land\n                          "
+                                                                " Land\n                            "
                                                               )
                                                             ],
                                                             1
@@ -38102,7 +38112,7 @@ var render = function() {
                                                                     )
                                                                   ]),
                                                                   _vm._v(
-                                                                    "\n                                " +
+                                                                    "\n                                  " +
                                                                       _vm._s(
                                                                         assigned_jump.fullName
                                                                       ) +
@@ -38118,7 +38128,7 @@ var render = function() {
                                                                   _vm._v(" "),
                                                                   _c("br"),
                                                                   _vm._v(
-                                                                    "\n                                  " +
+                                                                    "\n                                    " +
                                                                       _vm._s(
                                                                         assigned_jump.instructorName
                                                                       ) +
@@ -38210,7 +38220,7 @@ var render = function() {
                                                 "v-card-actions",
                                                 [
                                                   _vm._v(
-                                                    "\n                    \n                      Total Weight: " +
+                                                    "\n                      \n                        Total Weight: " +
                                                       _vm._s(
                                                         flight.assigned_jumps
                                                           ? _vm.sum(
@@ -38224,7 +38234,7 @@ var render = function() {
                                                               flight.pilotWeight
                                                           : flight.pilotWeight
                                                       ) +
-                                                      "\n                        "
+                                                      "\n                          "
                                                   ),
                                                   _c("v-spacer"),
                                                   _vm._v(" "),
