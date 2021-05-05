@@ -406,7 +406,7 @@
                                                         </span>
                                                               
                                     
-                                    <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod"  flex>
+                                    <v-radio-group :disabled="splitPayBalance !== null && splitPayBalance !== undefined"  v-model="editedItem.paymentMethod" :rules="req" flex>
                                           <v-radio 
                                             label="CC"
                                             value="CC"
@@ -625,7 +625,7 @@ import GroupPayment from '../components/GroupPayment.vue'
                     agent_id: null,
                     discount: 0,
                     price: this.price,
-                    //paymentMethod: 'CC',
+                    paymentMethod: 'CC',
                     transport: '',
                     tips: 0,
                     notes : '',
@@ -1089,7 +1089,7 @@ import GroupPayment from '../components/GroupPayment.vue'
 
                 this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
                 this.basket.customer_id = this.editedItem.customer_id
-                //this.editedItem.paymentMethod = 'CC'
+                this.editedItem.paymentMethod = 'CC'
 
                  this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 

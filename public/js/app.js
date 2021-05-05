@@ -5931,7 +5931,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         agent_id: null,
         discount: 0,
         price: this.price,
-        //paymentMethod: 'CC',
+        paymentMethod: 'CC',
         transport: '',
         tips: 0,
         notes: '',
@@ -6200,8 +6200,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedIndex = this.jumps.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id;
-      this.basket.customer_id = this.editedItem.customer_id; //this.editedItem.paymentMethod = 'CC'
-
+      this.basket.customer_id = this.editedItem.customer_id;
+      this.editedItem.paymentMethod = 'CC';
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
       this.newJump = false;
 
@@ -36527,6 +36527,7 @@ var render = function() {
                                                         null &&
                                                       _vm.splitPayBalance !==
                                                         undefined,
+                                                    rules: _vm.req,
                                                     flex: ""
                                                   },
                                                   model: {
