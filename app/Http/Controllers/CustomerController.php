@@ -406,15 +406,15 @@ public function storeWalkin($uuid)
 
         foreach ($charges as $ch) {
 
-            var_dump($ch);
+            
 
-          //  $ch['paymentMethod'] = $ch['paymentMethod'] ? $ch['paymentMethod'] : "CC";
+            $ch['paymentMethod'] = $ch['paymentMethod'] ? $ch['paymentMethod'] : "CC";
 
         }
 
         if( $customer->merch()->attach($charges) ) {
 
-            var_dump("WTF INSIDE HERE");
+            
 
              $stock = DB::table('merches')
               ->whereIn('id', $customer->merch->pluck('id'))
@@ -424,8 +424,7 @@ public function storeWalkin($uuid)
             return $customer->merch;
 
         } else {
-            var_dump("ERROR");
-dd($charges);
+            
             return "ERROR";
 
         }
