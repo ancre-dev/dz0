@@ -8983,6 +8983,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -10988,7 +10990,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\n.inline-form.input-4 .v-input { max-width: 20%\n}\n.inline-form.input-6 .v-input { max-width: 15%\n}\n.inline-form.input-3 .v-input { max-width: 30%\n}\n.inline-form.input-38 .v-input { max-width: 38%\n}\n.fixed-bar .inline-form { width: 100%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
+exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\np.extras { max-width: 110px;\n}\n@media (min-width: 768px) {\n.range-picker, .inline-form { display: flex; justify-content: space-around;\n}\nfieldset.inline-form .v-input { max-width: 47%\n}\n.inline-form.input-4 .v-input { max-width: 20%\n}\n.inline-form.input-6 .v-input { max-width: 15%\n}\n.inline-form.input-3 .v-input { max-width: 30%\n}\n.inline-form.input-38 .v-input { max-width: 38%\n}\n.fixed-bar .inline-form { width: 100%\n}\n.range-picker { min-width: 58%\n}\n/*.inline-form .v-input {max-width: 27%}*/\n /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/\n.filters .v-input { max-width: 19%\n}\n}\n\n\n ", ""]);
 
 // exports
 
@@ -40328,38 +40330,7 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                (item.paymentStatus === "paid" && item.category === "addons") ||
-                (item.paymentStatus === "paid" && item.category === "ow")
-                  ? [
-                      _c("v-list-item-content", [
-                        _vm._v(
-                          "\n                                                " +
-                            _vm._s(item.notes) +
-                            " $" +
-                            _vm._s(item.price) +
-                            "\n                                              "
-                        )
-                      ])
-                    ]
-                  : item.category === "merch"
-                  ? [
-                      _c("v-list-item-content", [
-                        _vm._v(
-                          "\n                                                  \n                                                  " +
-                            _vm._s(item.notes) +
-                            "  " +
-                            _vm._s(item.m_l) +
-                            "  " +
-                            _vm._s(item.colour) +
-                            "  " +
-                            _vm._s(item.size) +
-                            " $" +
-                            _vm._s(item.price) +
-                            "\n                                                  \n                                                "
-                        )
-                      ])
-                    ]
-                  : _vm._e()
+                _c("p", { staticClass: "extras" }, [_vm._v(_vm._s(item.names))])
               ]
             }
           }

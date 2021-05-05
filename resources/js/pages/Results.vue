@@ -95,8 +95,8 @@
 
 
              <template v-slot:item.billItems="{ item }">
-
-               <template v-if="(item.paymentStatus === 'paid' && item.category === 'addons') || (item.paymentStatus === 'paid' && item.category === 'ow')">
+              <p class="extras">{{item.names}}</p>
+              <!--  <template v-if="(item.paymentStatus === 'paid' && item.category === 'addons') || (item.paymentStatus === 'paid' && item.category === 'ow')">
                                               <v-list-item-content 
                                               
                                               >
@@ -111,13 +111,15 @@
                                                   {{item.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
                                                   
                                                 </v-list-item-content>
-                                        </template>
+                                        </template> -->
              </template>
            </v-data-table>
    </v-main>
 </template>
 <style>
 .v-card__actions.inline-form { display: block; }
+
+p.extras { max-width: 110px; }
 
 @media (min-width: 768px) {
 
