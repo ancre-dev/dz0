@@ -16,7 +16,7 @@
 
             <template v-slot:expanded-item="{ salesHeaders, item }">
 
-              <td :colspan="11" v-if="item.Notes != null || item.ccNotes != null || item.cashNotes != null">
+              <td :colspan="12" v-if="item.Notes != null || item.ccNotes != null || item.cashNotes != null">
               <ul class="notes">
                 <li><sub>Notes</sub><p>{{item.Notes}}</p></li>
                 <li><sub>Reason for CC Discrepancy</sub> <p>{{item.ccNotes}}</p></li>

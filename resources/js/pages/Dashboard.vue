@@ -89,7 +89,8 @@
               // { path: '/canceled', title: 'Canceled' },
               { path: '/dailyreport', title: 'Daily Report' },
               { path: '/dailyreportrange', title: 'Report by Date Range'},
-              { path : '/pckgsales', title : 'Packages Sales by Source' }
+              { path : '/pckgsales', title : 'Packages Sales by Source' },
+              { path : 'componentslog', title : 'Components Log' }
             ]
           },
           { 

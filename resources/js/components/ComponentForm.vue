@@ -15,7 +15,7 @@
                                 :items="rigsDropBox"
                                 :menu-props="{ maxHeight: '400' }"
                                 label="Select Rig"
-                                item-text="name"
+                                item-text="rig"
                                 item-value="id"
                               ></v-select>
                     <v-btn @click="dialog = true" color="primary" dark>Add Component</v-btn>
@@ -53,37 +53,40 @@
 
                                         <fieldset class="inline-form">
 
-                                                <v-text-field :class="{ hidden : editedIndex > -1 }" label="Qty" v-model.number="editedItem.qty" type="number"
-                                            ></v-text-field>
+                                                
+                                            <v-text-field class="date-time-field" type="date" :rules="req"
+                                                 v-model="editedItem.madeDate"
+                                                 label="Date of Manufacture" 
+                                               ></v-text-field>
 
                                             <v-text-field label="jumps Number Check" v-model="editedItem.jumpNumCheck" required type="number"
                                             ></v-text-field>
-                                            </fieldset>
 
-                                            <fieldset class="inline-form">
+                                        </fieldset>
+
+                                         <fieldset class="inline-form" v-if="editedIndex == -1">
                                                 
 
-                                             <v-text-field class="date-time-field" type="date" :rules="req"
-                                             v-model="editedItem.madeDate"
-                                             label="Date of Manufacture" 
-                                           ></v-text-field>
+                                            <v-text-field label="Qty" v-model.number="editedItem.qty" type="number"
+                                            ></v-text-field>
 
-                                           <v-text-field class="date-time-field" type="date"
-                                             v-model="editedItem.lastInspectionDate"
-                                             label="Last Check" 
-                                           ></v-text-field>
+                                               <v-text-field class="date-time-field" type="date"
+                                                 v-model="editedItem.lastInspectionDate"
+                                                 label="Last Check" 
+                                               ></v-text-field>
+
                                             </fieldset>
 
 
 
                                 <fieldset class="inline-form">
-                                    <v-text-field label="Qty Date Check" v-model="editedItem.interval" required type="number" :rules="req"
+                                    <v-text-field label="Number of" v-model="editedItem.interval" required type="number" :rules="req"
                                                 ></v-text-field>
                                     
                                     <v-select v-model="editedItem.intervalType" :rules="req"
                                                 :items="['days','months','years']"
                                                 item-text="Interval"
-                                                item-value="interval"
+                                                item-value="intervalType"
                                                 :value="editedItem.intervalType"
                                                 label="Interval"
                                                 >
@@ -113,7 +116,48 @@
             :items="componentsByRig"
             :items-per-page="25"
             class="elevation-1">
-                <template v-slot:item.actions="{ item }">
+                <!-- <template v-slot:item.actions="{ item }">
+
+                    <v-btn icon small class="blue--text" @click="reset(item)">
+                      <v-icon center>mdi-update</v-icon>
+                    </v-btn>
+
+                    <v-btn icon small @click="edit(item)">
+                      <v-icon center>mdi-pencil</v-icon> 
+                    </v-btn>
+
+                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteComponent(item.id)">
+                      <v-icon center>mdi-delete-forever</v-icon> 
+                    </v-btn>
+                </template> -->
+
+                <template v-slot:item.type="{ item }">
+                    {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} 
+                </template>
+
+                <!-- <template v-slot:item.intervalType="{ item }">                
+                    
+                    <br />
+                    <small>{{item.interval}} {{item.intervalType}}</small> <br />
+
+                </template> -->
+
+                <template v-slot:item.lastInspectionDate="{ item }">
+                    <span v-if="item.lastInspectionDate">{{new Date(item.lastInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
+                    <!-- <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small> -->
+                </template>
+
+                <template v-slot:item.nextInspectionDate="{ item }">
+                    {{new Date(item.nextInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
+                    <!-- <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small> -->
+                </template>
+
+                <template v-slot:item.status="{ item }">
+                        <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
+                              v-model="item.status"
+                              inset
+                              :label="getSwitchLabel(item.status)"
+                        ></v-switch>
 
                     <v-btn icon small class="blue--text" @click="reset(item)">
                       <v-icon center>mdi-update</v-icon>
@@ -127,32 +171,6 @@
                       <v-icon center>mdi-delete-forever</v-icon> 
                     </v-btn>
                 </template>
-
-                <template v-slot:item.type="{ item }">
-                    {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} 
-                </template>
-
-                <template v-slot:item.intervalType="{ item }">                
-                    {{new Date(item.nextInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
-                    <br />
-                    <small>{{item.interval}} {{item.intervalType}}</small> <br />
-
-                </template>
-
-                <template v-slot:item.lastInspectionDate="{ item }">
-                    <span v-if="item.lastInspectionDate">{{new Date(item.lastInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
-                    <!-- <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small> -->
-                </template>
-
-                <template v-slot:item.status="{ item }">
-                        <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
-                              v-model="item.status"
-                              inset
-                              :label="getSwitchLabel(item.status)"
-                        ></v-switch>
-
-                
-                </template>
         </v-data-table>
     </div>
 </template>
@@ -164,7 +182,7 @@
         data() {
             return {
                 headers: [
-                { text: 'ID', align: 'start', sortable: true, value: 'id', }, 
+                //{ text: 'ID', align: 'start', sortable: true, value: 'id', }, 
                     // { text: ' ', align: 'start', sortable: true, value: 'type', }, 
                     { text: 'Type', align: 'start', sortable: true, value: 'component_type.name', }, 
                     { text: 'Number', align: 'start', sortable: true, value: 'name', },
@@ -172,12 +190,12 @@
                      // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
                      
                      { text: 'Last Check', align: 'start', sortable: true, value: 'lastInspectionDate', },
-                     { text: 'Next Inspection', align: 'start', sortable: true, value: 'intervalType', },
+                     { text: 'Check Notes', align: 'start', sortable: true, value: 'lastCheckNotes', },
                     // { text: 'Date of Manufacture', align: 'start', sortable: true, value: 'madeDate', },
-                    // { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
+                     { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: '', align: 'start', sortable: true, value: 'status', },
-                    { text: '', align: 'start', sortable: true, value: 'actions', },
+                    //{ text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
                 filter: "",
                 dialog: false,
@@ -199,9 +217,12 @@
                     interval : 0,
                     intervalType : "", 
                     description : " -- ",
+                    lastCheckNotes : "",
                     lastInspectionDate : null,
                     client_id : this.$store.state.uuid
                 },
+
+
 
                 req: [ v => !!(v && v.length) || 'Item is required'],
 
@@ -228,7 +249,7 @@
             rigsDropBox() {
                 
                 const allItems = [{id: null, 
-                                  name: "Available Components (no Rig)", 
+                                  rig: "Available Components (no Rig)", 
                                   
                                 }]
 
@@ -321,7 +342,8 @@
                                
                                 })
                                }
-                        this.close();
+
+                            this.close();
                             
                         })
                         .catch( err => {
@@ -421,6 +443,47 @@
               },
 
               reset(item) {
+
+
+                var checkNotes = prompt('Inspection Notes', '--') 
+
+                  if ( checkNotes ) {
+                        
+                        this.editedIndex = this.components.indexOf(item)
+                        this.editedItem = Object.assign({}, item)
+
+                        this.editedItem.lastCheckNotes = checkNotes
+
+
+                        axios.put('/api/components/reset/' + this.editedItem.id, this.editedItem)
+                                                .then( response => {
+                        
+
+                        this.editedItem.nextInspectionDate = response.data.nextInspectionDate
+                        this.editedItem.lastInspectionDate = response.data.lastInspectionDate
+
+
+                            Object.assign(this.components[this.editedIndex], this.editedItem)
+
+
+                            if (this.editedItem.rigs.length > 0 )
+                                { this.$store.dispatch('fetchRigs') }
+
+                                            this.close();
+                                                    
+                                                })
+                                                .catch( err => {
+                                                    console.log( err )
+                                                })
+
+
+
+                  } else {
+                    console.log("Canceled by user");
+                  }
+
+
+
 
               }
           }

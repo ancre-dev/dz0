@@ -55,6 +55,8 @@
         computed: {
             ...mapState(['totalsbysource']),
 
+
+
             headers () {
 
               return this.getHeaders(this.totalsbysource)

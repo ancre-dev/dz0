@@ -56,7 +56,9 @@ export default new Vuex.Store({
         componentTypes : [],
         rigs : [],
 
-         totalsbysource : []
+        totalsbysource : [],
+
+        components_logs : [],
 
     },
 
@@ -81,6 +83,10 @@ export default new Vuex.Store({
         SET_PLAINLOGS (state, logs) {
             state.plain_logs = logs
 
+        },
+
+        SET_COMPLOGS (state, logs) {
+            state.components_logs = logs
         },
 
         SET_BASKET (state, items) {
@@ -487,6 +493,29 @@ export default new Vuex.Store({
         },
 
 
+
+        async fetchComponentsLogbyDate ({ commit }, filter) {
+
+             let params = {
+                filter
+            };
+
+
+
+             axios.get(`/api/component_logs`, {params})
+                .then(res => {
+                    
+                    commit('SET_COMPLOGS', res.data)
+
+
+                }).catch(err => {
+                console.log(err)
+            })
+
+        },
+
+
+
         async fetchResults ({commit}, filter) {
 
 
@@ -597,14 +626,15 @@ export default new Vuex.Store({
 
             return [
 
-                  {ones : 1},
-                  {fives : 5},
-                  {tens : 10},
-                  {twenties : 20},
-                  {fifties : 50},
-                  {hundreds : 100}
+                  { ones : 1 },
+                  { fives : 5 },
+                  { tens : 10 },
+                  { twenties : 20},
+                  { fifties : 50 },
+                  { hundreds : 100 }
                 ]
-          }
+        },
+
 
     }
 })

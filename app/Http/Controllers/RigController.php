@@ -18,16 +18,23 @@ class RigController extends Controller
     public function index()
     {
         //return Rig::with('components')->get();
-        //DB::enableQueryLog(); // Enable query log
+        //  DB::enableQueryLog(); // Enable query log
 
         return DB::table('rigs')
         ->leftJoin('component_rig','rigs.id','=','component_rig.rig_id')
         ->leftJoin('components','component_rig.component_id','=','components.id')
+        ->leftJoin('component_types','component_types.id','=','components.component_type_id')
+        ->orderBy('components.nextInspectionDate','ASC')
         ->groupBy('rigs.id')
-        ->get(['rigs.id', 'rigs.status', DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 'rigs.name']);
+        //->get(['rigs.id', 'rigs.status', DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 'rigs.name']);
+        ->get(['rigs.id', 'rigs.status', 'rigs.name as rig',
+            DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 
+            'components.name as component',
+            'component_types.name as type'
+            ]);
 
 
-       // dd(DB::getQueryLog());
+        //dd(DB::getQueryLog());
     }
 
     /**

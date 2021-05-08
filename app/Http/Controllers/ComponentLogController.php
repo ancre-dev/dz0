@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\ComponentLogs;
+
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class ComponentLogController extends Controller
@@ -13,7 +16,22 @@ class ComponentLogController extends Controller
      */
     public function index()
     {
-        //
+       //  DB::enableQueryLog(); // Enable query log
+        
+
+         //return ComponentLogs::with('component.component_type')->get();
+      return DB::table('component_logs')
+      ->leftJoin('components','component_logs.component_id','=','components.id')
+        ->leftJoin('component_types','component_types.id','=','components.component_type_id')
+        ->orderBy('components.nextInspectionDate','ASC')
+        ->get([
+            'component_logs.checkDate',
+            'component_types.name as type',
+            'components.name as component',
+            'component_logs.notes',
+        ]);
+
+      //  dd(DB::getQueryLog());
     }
 
     /**

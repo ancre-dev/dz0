@@ -11,6 +11,6 @@ class ComponentLogs extends Model
 
     public function component()
 	{
-		return $this->belongsTo('App\Plain','component_id'); 
+		return $this->belongsTo('App\Component','component_id'); 
 	}
 }

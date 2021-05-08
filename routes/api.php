@@ -71,6 +71,7 @@ Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::get('aircraft_logs/byDate/{date}', 'AircraftLogController@byDate');
 
 Route::put('components/updateStatus/{id}','ComponentController@updateStatus');
+Route::put('components/reset/{id}','ComponentController@reset');
 Route::put('rigs/updateStatus/{id}','RigController@updateStatus');
 //Route::post('componentTypes/{uuid}', 'ComponentTypeController@store');
 

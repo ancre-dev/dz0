@@ -8,13 +8,16 @@
             lg="4"
         >
         <v-btn :disabled="components.length < 27" @click="dialog = true" color="primary">Add Rig</v-btn>
-        <small v-if="components.length < 27">Please Enter enough components to make a Rig</small>
-
             <v-data-table
                 :headers="headers"
                 :items="rigs"
                 :items-per-page="20"
                 class="elevation-1">
+
+                <template v-slot:item.upcoming_inspection="{ item }">                
+                    {{new Date(item.upcoming_inspection).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
+                </template>
+
                 <template v-slot:item.actions="{ item }">
             
                     <v-btn icon small @click="edit(item)">
@@ -131,8 +134,7 @@
             return {
                 headers: [
                     //  
-                    { text: 'Rig', align: 'start', sortable: true, value: 'name', },
-                    // { text: 'Jumps until Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
+                    { text: 'Rig', align: 'start', sortable: true, value: 'rig', },
                     { text: 'Upcoming Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                      { text: '', align: 'start', sortable: true, value: 'status', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
@@ -161,7 +163,6 @@
                     Dbag_id : null,
                     Drogue_id : null,
                     killLane_id : null,
-                    // killLane_id : null,
                     drogueBridleUpper_id : null,
                     drogueBridleLower_id : null,
                     closingLoop_id : null,
@@ -212,7 +213,6 @@
                 return this.components.filter(function(c) {
 
                     const ID = c.rigs.length > 0 ? c.rigs[0].id : 0
-
                     return ID == rig_id
                 })
 

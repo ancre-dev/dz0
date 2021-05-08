@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Component extends Model
 {
-    protected $fillable = ["name", "component_type_id","type", "SN", "madeDate", "jumpNumCheck", "interval", "intervalType","description","status","lastInspectionDate","nextInspectionDate","rig_id"];
+    protected $fillable = ["name", "component_type_id","type", "SN", "madeDate", "jumpNumCheck", "interval", "intervalType","description","status","lastInspectionDate","lastCheckNotes","nextInspectionDate"];
 
 
 	public function rigs()
@@ -22,7 +22,7 @@ class Component extends Model
 
 	public function component_logs()
 	{
-	    return $this->hasMany('ComponentLogs');
+	    return $this->hasMany('App\ComponentLogs');
 	}
 
 

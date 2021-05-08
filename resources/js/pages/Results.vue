@@ -81,8 +81,9 @@
 
               
 
-                 <v-btn v-if="item.incomplete || item.future" small class="success ma-2" @click="reschedule(item)">
-                   <v-icon left>mdi-book-check</v-icon> Reschedule
+                 <v-btn icon v-if="item.incomplete || item.future" small class="success white--text ma-2" @click="reschedule(item)">
+                   <!-- <v-icon left>mdi-book-check</v-icon> Reschedule -->
+                   <v-icon center>mdi-update</v-icon>
                  </v-btn>
 
                  <StatusChip v-if="!item.incomplete && !item.future" :status="item.status" />

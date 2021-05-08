@@ -18,7 +18,7 @@
         <v-text-field
                        v-model="filter"
                        append-icon="mdi-filter"
-                       label="Type to filter table"
+                       label="Type to filter"
                        
                      ></v-text-field>
       </v-card-title>

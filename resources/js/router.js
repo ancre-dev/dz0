@@ -29,6 +29,7 @@ import ReportbyDateRange from './reports/ReportbyDateRange'
 import rigComponent from './pages/Component'
 import Rig from './pages/Rig'
 import PckgSales from './reports/PckgSales'
+import ComponentsLog from './reports/ComponentsLog'
 
 
 Vue.use(VueRouter)
@@ -66,6 +67,7 @@ export default new VueRouter({
         {path : '/dailyreportrange', component: ReportbyDateRange},
         {path : '/components', component: rigComponent },
         {path : '/rigs', component : Rig },
-        { path : '/pckgsales', component : PckgSales, name : 'pckgsales' }
+        { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },
+        { path : '/componentslog', component : ComponentsLog, name : 'componentslog' }
     ]
 })
