@@ -15,7 +15,7 @@
                 
                   <template slot="body.append">
                       <tr class="pink--text">
-                          <th v-for="(item, index) in headers" class="title">
+                        <th v-for="(item, index) in headers" class="title">
 {{index > 0 && index % 2 == 0 ? "$" : "" }}{{ index > 0 ? sum(totalsbysource, item.value) : " " }}
                           </th>
                       </tr>

@@ -116,40 +116,22 @@
             :items="componentsByRig"
             :items-per-page="25"
             class="elevation-1">
-                <!-- <template v-slot:item.actions="{ item }">
-
-                    <v-btn icon small class="blue--text" @click="reset(item)">
-                      <v-icon center>mdi-update</v-icon>
-                    </v-btn>
-
-                    <v-btn icon small @click="edit(item)">
-                      <v-icon center>mdi-pencil</v-icon> 
-                    </v-btn>
-
-                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteComponent(item.id)">
-                      <v-icon center>mdi-delete-forever</v-icon> 
-                    </v-btn>
-                </template> -->
+                
 
                 <template v-slot:item.type="{ item }">
                     {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} 
                 </template>
 
-                <!-- <template v-slot:item.intervalType="{ item }">                
-                    
-                    <br />
-                    <small>{{item.interval}} {{item.intervalType}}</small> <br />
-
-                </template> -->
+                
 
                 <template v-slot:item.lastInspectionDate="{ item }">
                     <span v-if="item.lastInspectionDate">{{new Date(item.lastInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
-                    <!-- <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small> -->
+                    
                 </template>
 
                 <template v-slot:item.nextInspectionDate="{ item }">
                     {{new Date(item.nextInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
-                    <!-- <small>{{new Date(item.madeDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</small> -->
+                    
                 </template>
 
                 <template v-slot:item.status="{ item }">
@@ -171,9 +153,19 @@
                       <v-icon center>mdi-delete-forever</v-icon> 
                     </v-btn>
                 </template>
+
+
+                <template v-slot:item.jumpNumCheck="{item}">
+                {{item.jumps || 0 }} / {{item.jumpNumCheck}}
+            </template>
+
         </v-data-table>
     </div>
 </template>
+
+<style>
+.v-data-table>.v-data-table__wrapper>table>tbody>tr>td:last-child { height: auto }
+</style>
 
 <script>
     import { mapState } from 'vuex'
@@ -187,15 +179,15 @@
                     { text: 'Type', align: 'start', sortable: true, value: 'component_type.name', }, 
                     { text: 'Number', align: 'start', sortable: true, value: 'name', },
                     { text: 'SN', align: 'start', sortable: true, value: 'SN', },
-                     // { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
+                    { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
+                    { text: 'Jumps Left', align: 'start', sortable: true, value: 'jumpsLeft' }, 
                      
                      { text: 'Last Check', align: 'start', sortable: true, value: 'lastInspectionDate', },
                      { text: 'Check Notes', align: 'start', sortable: true, value: 'lastCheckNotes', },
-                    // { text: 'Date of Manufacture', align: 'start', sortable: true, value: 'madeDate', },
+                    
                      { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
-                    { text: '', align: 'start', sortable: true, value: 'status', },
-                    //{ text: '', align: 'start', sortable: true, value: 'actions', },
+                    { text: '', align: 'start', sortable: true, value: 'status' }                    
                 ],
                 filter: "",
                 dialog: false,
@@ -284,11 +276,10 @@
         },
 
         watch: {
+
             dialog (val) {
                 val || this.close()
             },
-
-
 
         },
         
@@ -309,10 +300,9 @@
 
                 offline = this.components.filter(function(c) {
 
-
                         const rig_ID = c.rigs.length > 0 ? c.rigs[0].id : 0
-
                         return rig_ID == rid_id && c.status == 0
+
                       })
 
 
@@ -407,14 +397,9 @@
                     axios.post('/api/components', this.editedItem)
                     .then( response => {
 
-                        // if (this.editedItem.qty == 1)
-                        //     {
-                        //     this.components.push(this.editedItem)
-                        //    console.log("AQUI")  
-                        //    return
-                        //     } else { 
+                        
                                 this.$store.dispatch('fetchComponents') 
-                           // }
+                        
 
                         this.close();
                         

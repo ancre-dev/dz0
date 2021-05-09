@@ -68,7 +68,10 @@
 
                         
                             <v-col cols="3" md="3" v-for="type in allSelectBoxes" :key="type.id">
+
+
                                 <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]" :rules="req"
+                                    :disabled="getAvailableByType(type.id).length == 0"
                                     :items="getAvailableByType(type.id)"
                                                 item-text="name"
                                                 item-value="id"
@@ -78,7 +81,9 @@
                                 </v-select>
 
                                 <div v-else>
+
                                     <label >{{type.component_type.name}}</label>
+
                                         <v-select v-model="selComponents[type.component_type.fieldName]" :rules="req"
                                         :items="getChangeComponentOptions(type)"
                                                     item-text="name"

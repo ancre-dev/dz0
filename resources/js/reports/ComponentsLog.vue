@@ -6,13 +6,6 @@
 
                 <v-col cols="12" md="4">
          
-                    <!-- <v-select max-widh="30%" v-model="currentInstructor"
-                                      :items="instructors"
-                                      item-text="name"
-                                      item-value="id"
-                                      label="Select Instructor"
-                                      >
-                                      </v-select> -->
                   <v-text-field
                        v-model="filter"
                        append-icon="mdi-filter"
@@ -80,7 +73,6 @@
            return this.getHeaders(this.components_logs)
 
           }
-
 
         },
 

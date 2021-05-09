@@ -98,5 +98,7 @@ Route::apiResource('/componentTypes', 'ComponentTypeController');
 Route::apiResource('/components', 'ComponentController');
 Route::apiResource('/rigs','RigController');
 Route::apiResource('/component_logs', 'ComponentLogController');
+Route::apiResource('/packing_jobs', 'PackingJobController');
+
 
 

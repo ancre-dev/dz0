@@ -19,6 +19,11 @@ class Rig extends Model
 	    return $this->belongsToMany('App\Component');
 	}
 
+	public function packing_jobs()
+	{
+	    return $this->hasMany('App\PackingJob');
+	}
+
 	// public function reserveParachute()
 	// {
 	//     return $this->hasOne('App\Component',"reserveParachute_id");

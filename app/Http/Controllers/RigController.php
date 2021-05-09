@@ -26,7 +26,6 @@ class RigController extends Controller
         ->leftJoin('component_types','component_types.id','=','components.component_type_id')
         ->orderBy('components.nextInspectionDate','ASC')
         ->groupBy('rigs.id')
-        //->get(['rigs.id', 'rigs.status', DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 'rigs.name']);
         ->get(['rigs.id', 'rigs.status', 'rigs.name as rig',
             DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 
             'components.name as component',
@@ -94,15 +93,6 @@ class RigController extends Controller
         return $rig;
     }
 
-
-    // public function updateStatus(Request $request, $id)
-    // {
-    //     $rig = Rig::find($id);
-    //     $rig->components()->sync($request->components);
-
-    //     return $rig;
-    // }
-
     /**
      * Remove the specified resource from storage.
      *
@@ -111,6 +101,9 @@ class RigController extends Controller
      */
     public function destroy($id)
     {
-        return Rig::destroy($id);
+        $rig = Rig::find($id);
+
+        $rig->components()->detach();
+        return $rig->destroy($id);
     }
 }
