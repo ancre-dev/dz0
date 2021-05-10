@@ -39,7 +39,7 @@ class AircraftLogController extends Controller
             $logs = DB::select( DB::raw($q));
             //dd(DB::getQueryLog()); 
           
-            return $logs;//->values()->all();
+            return $logs;
     }
 
     /**

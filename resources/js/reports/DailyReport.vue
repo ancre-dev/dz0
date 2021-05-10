@@ -32,8 +32,9 @@
           <v-subheader>Staff</v-subheader>
           Under Construction
           <AircraftLogs />
-          <v-subheader>Packing</v-subheader> 
-          Under Construction
+
+
+          <PackingJobs />
           <DayPicker @reloadData="loadData"/>
 
   <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
@@ -130,15 +131,16 @@
     import AircraftLogs from '../components/AircraftLogs.vue'
     import DailySales from '../components/DailySales.vue'
     import DayPicker from '../components/DayPicker.vue'
+    import PackingJobs from '../components/PackingJobs.vue'
     
     
 
     export default {
 
-      components : { AircraftLogs, DailySales, DayPicker }, 
+      components : { AircraftLogs, DailySales, DayPicker, PackingJobs }, 
 
       // props : { id : {type : String, default : "0" }},
-      
+    
         data() {
 
 

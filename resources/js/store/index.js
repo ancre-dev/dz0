@@ -577,6 +577,15 @@ export default new Vuex.Store({
 
     getters: {
 
+        onlineRigs : state => {
+
+            return state.rigs.filter((r) => {
+
+                return r.status == 1
+
+            })
+        },
+
         filteredMerch : state => {
 
 

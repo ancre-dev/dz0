@@ -28,8 +28,8 @@ class RigController extends Controller
         ->groupBy('rigs.id')
         ->get(['rigs.id', 'rigs.status', 'rigs.name as rig',
             DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 
-            'components.name as component',
-            'component_types.name as type'
+            DB::raw('MIN(components.jumpsLeft) as jumps_left'),
+            
             ]);
 
 

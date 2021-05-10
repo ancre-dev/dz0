@@ -141,6 +141,7 @@
                     //  
                     { text: 'Rig', align: 'start', sortable: true, value: 'rig', },
                     { text: 'Upcoming Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
+                    { text: 'Jumps Left', align: 'start', sortable: true, value: 'jumps_left', }, 
                      { text: '', align: 'start', sortable: true, value: 'status', },
                     { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
@@ -309,7 +310,7 @@
             getChangeComponentOptions (item) { //add the Component that is currently selected
                 const allItems = this.getAvailableByType(item.component_type.id) 
                 allItems.unshift(item)
-                //this.selComponents[item.component_type.fieldName] = item.id
+
                 return allItems
             },
 
@@ -334,13 +335,9 @@
 
               save () {
 
-//                 console.log("editedItem",this.editedItem)
-//                 console.log("Index",this.editedIndex)
 
-// return
                 this.editedItem.client_id = this.$store.state.uuid
                 this.editedItem.components = Object.values(this.selComponents)  
-                //console.log("this.editedItem",this.editedItem)
 
                 if (this.editedIndex > -1) {
 
@@ -348,16 +345,16 @@
                     axios.put('/api/rigs/' + this.editedItem.id, this.editedItem)
                         .then( response => {
 
-                            //Object.assign(this.components[this.editedIndex], this.editedItem)
-                            this.$store.dispatch('fetchRigs')
-                            this.$store.dispatch('fetchComponents')
                             
-                            this.close();
+                        this.$store.dispatch('fetchRigs')
+                        this.$store.dispatch('fetchComponents')
                             
-                        })
+                        this.close();
+                            
+                    })
                         .catch( err => {
                             console.log( err )
-                        })
+                    })
 
                   
                 } else {
@@ -366,12 +363,10 @@
 
                     this.editedItem.status = 1                    
 
-                //console.log("this.editedItem.components", this.editedItem.components)
 
                     axios.post('/api/rigs', this.editedItem)
                     .then( response => {
 
-                            //this.rigs.push(this.editedItem)
                             this.$store.dispatch('fetchComponents')
                             this.$store.dispatch('fetchRigs')
 

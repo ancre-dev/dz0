@@ -1,17 +1,19 @@
 <template>
 
 	<section>
+    <v-subheader>Packing Jobs</v-subheader>
 		<v-row>
-      <v-col cols="12" md="10">
-        <v-subheader>Packing Jobs</v-subheader>
+
+      <v-col cols="12" md="8">
+        
         <v-data-table
                 class="no-footer-table"
-                    :headers="headers"
-                    :items="plain_logs"
+                    :headers="rigsHeaders"
+                    :items="onlineRigs"
                     :items-per-page="10"
                     flat
                     >
-                  <template v-slot:item.oil="{ item }">
+                  <!-- <template v-slot:item.oil="{ item }">
                     <span v-if="item.oil">{{item.oil}} qts</span></template>
                   <template v-slot:item.fuel="{ item }">
                     <span v-if="item.fuel">{{item.fuel}} gal</span></template>
@@ -20,22 +22,22 @@
                          <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
                         <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
-                      </template>
-                    </v-data-table>
+                      </template>-->
+                    </v-data-table> 
               
           </v-col>
-          <v-col cols="12" md="2">
-                <v-list class="stock">
-                    
-                      <v-subheader>Stock</v-subheader>
-                      <v-list-item 
-                        v-for="r in resources"
-                        :key="r.id"
-                      >
-                        <v-list-item-content><em>{{r.name}}:</em> {{r.qty}} {{r.unit}}</v-list-item-content>
-                      </v-list-item>
-                </v-list>
-                    </v-col>
+          <v-col cols="12" md="4">
+
+                
+                 <v-data-table
+                class="no-footer-table"
+                    :headers="totalsHeaders"
+                    :items="totals"
+                    :items-per-page="10"
+                    flat
+                    >
+                    </v-data-table> 
+          </v-col>
       
     </v-row>
 
@@ -78,9 +80,7 @@
     
 </template>
 
-<style>
-.stock em { text-transform: capitalize }
-</style>
+
 <script>
     import { mapState } from 'vuex'
     
@@ -88,7 +88,7 @@
 
     export default {
 
-      // props : { id : {type : String, default : "0" }},
+
       
         data() {
 
@@ -96,13 +96,13 @@
             return {
 
               headers : [
-                  {text : "Aircraft", align: 'left', value: "name", sortable : false},
-                  {text : "Hobbs", align: 'left', value: "hobbs", sortable : false},
-                  {text : "Tachtime", align: 'left', value: "tachtime", sortable : false},
-                  {text : "Oil", align: 'left', value: "oil", sortable : false},
-                  {text : "Fuel", align: 'left', value: "fuel", sortable : false},
-                  {text : "Squawks", align: 'left', value: "squawks", sortable : false},
-                  {text : "", align: 'left', value: "actions", sortable : false},
+                  { text : "Aircraft", align: 'left', value: "name", sortable : false },
+                  { text : "Hobbs", align: 'left', value: "hobbs", sortable : false },
+                  { text : "Tachtime", align: 'left', value: "tachtime", sortable : false },
+                  { text : "Oil", align: 'left', value: "oil", sortable : false },
+                  { text : "Fuel", align: 'left', value: "fuel", sortable : false },
+                  { text : "Squawks", align: 'left', value: "squawks", sortable : false },
+                  { text : "", align: 'left', value: "actions", sortable : false },
               ],
 
               req: [ v => !!(v && v.length) || 'Item is required'],
@@ -119,6 +119,12 @@
                 squawks : '',
                 plain_id : null
               },
+
+              totals : [{
+                packs : 0,
+                jumps : 0,
+                discrepancy : 0
+              }]
                
 
             }
@@ -126,17 +132,33 @@
 
         mounted () {
 
+          if ( this.onlineRigs.length == 0 )
+            this.$store.dispatch('fetchRigs') 
         },
 
 
         computed: {
 
-            ...mapState(['plain_logs']),
-            ...mapState(['resources']),
+
+            onlineRigs() {
+
+
+              return this.$store.getters.onlineRigs
+
+            },
+
+
+            totalsHeaders() {
+               return this.getHeaders(this.totals)
+            },
+            
+            rigsHeaders () {
+              return this.getHeaders(this.onlineRigs)
+            },
 
 
             formTitle () {
-                return this.editedIndex === -1 ? 'Log Aircraft Info' : 'Edit Aircraft Info'
+                return this.editedIndex === -1 ? 'Log Packing Job Info' : 'Edit Packing Job Info'
             },
 
             currentDate () {
@@ -161,7 +183,7 @@
 
           edit(item) { 
 
-                this.editedIndex = this.plain_logs.indexOf(item);
+                this.editedIndex = this.onlineRigs.indexOf(item);
                 this.editedItem = Object.assign({}, item)
 
                 this.dialog = true
@@ -195,7 +217,7 @@
 
                         .then( response => {
                             
-                            Object.assign(this.plain_logs[this.editedIndex], this.editedItem)
+                            Object.assign(this.onlineRigs[this.editedIndex], this.editedItem)
 
                             this.close();
                             
