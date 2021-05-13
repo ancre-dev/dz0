@@ -28,10 +28,10 @@
             </v-row>
           </section>
 
-          <DailySales @logSales="openDialog" @editSalesReport="edit"/>
+          <!-- <DailySales @logSales="openDialog" @editSalesReport="edit"/> -->
           <v-subheader>Staff</v-subheader>
           Under Construction
-          <AircraftLogs />
+          <!-- <AircraftLogs /> -->
 
 
           <PackingJobs />
@@ -192,7 +192,7 @@
 
         mounted () {
           this.$store.dispatch('fetchSalesReportbyDate', 'today')
-          this.$store.dispatch('fetchPlainReportbyDate', 'today')
+        //  this.$store.dispatch('fetchPlainReportbyDate', 'today')
           
         },
 
@@ -393,6 +393,7 @@
 
                 this.$store.dispatch('fetchSalesReportbyDate', day)
                 this.$store.dispatch('fetchPlainReportbyDate', day)
+                this.$store.dispatch('fetchPacksReportbyDate', day)
           }, 
 
       

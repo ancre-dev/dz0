@@ -1,19 +1,49 @@
 <template>
 
 	<section>
-    <v-subheader>Packing Jobs</v-subheader>
+    <v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
+      <v-toolbar-title>Packing</v-toolbar-title>
+
+       <v-spacer></v-spacer>
+
+    
+          <v-btn
+              icon
+              color="accent-2"
+              class="blue--text"
+              v-if="packsReport == 0"
+              @click="dialog = true"
+            >
+              <v-icon>mdi-clipboard-edit-outline</v-icon>
+            </v-btn>
+
+    </v-toolbar>
 		<v-row>
 
-      <v-col cols="12" md="8">
-        
-        <v-data-table
+    
+          <v-col cols="12" md="4">
+
+
+                 <v-data-table v-if="dailypacks"
                 class="no-footer-table"
-                    :headers="rigsHeaders"
-                    :items="onlineRigs"
+                    :headers="totalsHeaders"
+                    :items="dailypacks.packsReport"
                     :items-per-page="10"
                     flat
                     >
-                  <!-- <template v-slot:item.oil="{ item }">
+                    </v-data-table> 
+          </v-col>
+
+            <v-col cols="12" md="8">
+        
+        <v-data-table v-if="packedRigs"
+                class="no-footer-table"
+                    :headers="headers"
+                    :items="dailypacks.packs"
+                    :items-per-page="10"
+                    flat
+                    >
+                   <template v-slot:item.oil="{ item }">
                     <span v-if="item.oil">{{item.oil}} qts</span></template>
                   <template v-slot:item.fuel="{ item }">
                     <span v-if="item.fuel">{{item.fuel}} gal</span></template>
@@ -22,21 +52,9 @@
                          <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
                         <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
-                      </template>-->
+                      </template>
                     </v-data-table> 
               
-          </v-col>
-          <v-col cols="12" md="4">
-
-                
-                 <v-data-table
-                class="no-footer-table"
-                    :headers="totalsHeaders"
-                    :items="totals"
-                    :items-per-page="10"
-                    flat
-                    >
-                    </v-data-table> 
           </v-col>
       
     </v-row>
@@ -52,20 +70,43 @@
                                 <v-spacer></v-spacer>
                             </v-toolbar>
                         <v-card-text>
-                          <fieldset class="inline-form input-4">
-                            <v-text-field label="Hobbs" v-model="editedItem.hobbs" type="number"
+
+                          <fieldset v-for="(p, index) in dailypacks.packs" class="inline-form input-3">
+                            <v-checkbox 
+                              v-model="p.rig_id"
+                              :label="p.name"
+                              :value="p.rigID"
+
+                            ></v-checkbox>
+
+                            <v-text-field :disabled="!p.rig_id"
+                             label="Pack Jobs" v-model="p.jobs" type="number"
+                            
                                               ></v-text-field>
-                            <v-text-field label="Tachtime" v-model="editedItem.tachtime" type="number"
+                            <v-text-field :disabled="!p.rig_id"
+                            label="Cutaways" v-model="p.cutaways" type="number"
                                               ></v-text-field>
-                            <v-text-field :disabled="editedIndex > -1 || !viewingToday" label="Oil" v-model="editedItem.oil" 
-                              type="number"
-                              suffix="qts"
-                                              ></v-text-field>
-                            <v-text-field :disabled="editedIndex > -1 || !viewingToday" label="Fuel" v-model="editedItem.fuel" type="number"
-                              suffix="gal"
-                                              ></v-text-field>
+                           
                           </fieldset>
-                          <v-text-field label="Squawks" v-model="editedItem.squawks"></v-text-field>
+
+
+                          <fieldset class="inline-form input-3">
+                            <v-text-field v-if="totalJumps" readonly label="Completed Jumps" v-model="totalJumps.Complete" type="number"
+                                              ></v-text-field>
+
+
+                            <v-text-field
+                            v-model="totalJobs" @change="calcDiscrepancy()"
+                             readonly label="Total Jobs"  type="number"
+                                              ></v-text-field>
+                            <v-text-field 
+                            label="Discrepancy" readonly
+                            v-model="editedItem.discrepancy" type="number"
+                                              ></v-text-field>
+
+                          </fieldset>
+                          <v-text-field label="Reason" v-model="editedItem.reason"
+                                              ></v-text-field>
                                         
                         </v-card-text>
                         <v-card-actions>
@@ -83,48 +124,46 @@
 
 <script>
     import { mapState } from 'vuex'
-    
-    
+
 
     export default {
-
-
       
         data() {
-
 
             return {
 
               headers : [
-                  { text : "Aircraft", align: 'left', value: "name", sortable : false },
-                  { text : "Hobbs", align: 'left', value: "hobbs", sortable : false },
-                  { text : "Tachtime", align: 'left', value: "tachtime", sortable : false },
-                  { text : "Oil", align: 'left', value: "oil", sortable : false },
-                  { text : "Fuel", align: 'left', value: "fuel", sortable : false },
-                  { text : "Squawks", align: 'left', value: "squawks", sortable : false },
+                  { text : "Rig", align: 'left', value: "name", sortable : false },
+                  { text : "Jobs", align: 'left', value: "jobs", sortable : false },
+                  { text : "Cutaways", align: 'left', value: "cutaways", sortable : false },
+                  // { text : "Oil", align: 'left', value: "oil", sortable : false },
+                  // { text : "Fuel", align: 'left', value: "fuel", sortable : false },
+                  // { text : "Squawks", align: 'left', value: "squawks", sortable : false },
                   { text : "", align: 'left', value: "actions", sortable : false },
+              ],
+
+
+              totalsHeaders : [
+                { text : "Pack Jobs", align: 'left', value: 'packs', sortable : true },
+                { text : "Completed Jumps", align: 'left', value: 'jumps', sortable : true },
+                { text : "Discrepancy", align: 'left', value: 'discrepancy', sortable : true }
               ],
 
               req: [ v => !!(v && v.length) || 'Item is required'],
 
-              dialog : false,
+              dialog : true,
               valid : false,
               editedIndex: -1,
 
               editedItem : {
-                hobbs : 0,
-                tachtime : 0,
-                oil : 0,
-                fuel : 0,
-                squawks : '',
-                plain_id : null
+
+                packedRigs : [],
+                jobs : 0,
+                discrepancy : 0,
+                
               },
 
-              totals : [{
-                packs : 0,
-                jumps : 0,
-                discrepancy : 0
-              }]
+              
                
 
             }
@@ -132,40 +171,76 @@
 
         mounted () {
 
-          if ( this.onlineRigs.length == 0 )
-            this.$store.dispatch('fetchRigs') 
+          this.$store.dispatch('fetchPacksReportbyDate', 'today')
+
+          
         },
 
 
         computed: {
 
+          ...mapState(['dailypacks']),
 
-            onlineRigs() {
+          ...mapState(['dailysales']),
+
+           packsReport() {
+
+            return this.$store.getters.dailyPacksReport
+
+           },
 
 
-              return this.$store.getters.onlineRigs
+           packsByRig() {
+            return this.$store.getters.packsByRig
+           },
 
+
+           packedRigs () {
+
+            return this.packsByRig ? this.packsByRig.filter((el) => { 
+
+                return el.rig_id
+
+              }) : 0
+
+           },
+
+
+           totalJumps () {
+
+              return this.dailysales.totalJumps
             },
 
 
-            totalsHeaders() {
-               return this.getHeaders(this.totals)
-            },
+           totalJobs () {
+
+            const totalJobs = this.packedRigs ? this.sum(this.packedRigs,'jobs') : 0
+
+            this.editedItem.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0
+
+            return totalJobs
+           },
+
+
             
-            rigsHeaders () {
-              return this.getHeaders(this.onlineRigs)
+
+
+            discrepancy () {
+
+              return ( this.totalJobs && this.totalJumps ) ? (this.totalJumps - this.totalJobs) : 0
+
             },
 
 
             formTitle () {
-                return this.editedIndex === -1 ? 'Log Packing Job Info' : 'Edit Packing Job Info'
+                return this.editedIndex === -1 ? 'Packing Jobs by Rig' : 'Edit Packing Jobs Info'
             },
 
             currentDate () {
               return this.$store.state.currentDate
             }, 
 
-            viewingToday () {
+            isToday () {
               return this.$store.state.isToday
             }
 
@@ -181,6 +256,10 @@
 
         methods: {
 
+          calcDiscrepancy(val) {
+            console.log(val)
+          },
+
           edit(item) { 
 
                 this.editedIndex = this.onlineRigs.indexOf(item);
@@ -191,33 +270,36 @@
 
           logInfo(item) {
 
-
-
             this.editedItem.plain_id = item.plainID
             this.dialog = true
 
           },
 
-            close () {
-                this.dialog = false
-                this.$nextTick(() => {
-                  this.editedItem = Object.assign({}, this.defaultItem)
-                  this.editedIndex = -1
+          close () {
+
+            this.dialog = false
+
+            this.$nextTick(() => {
+              this.editedItem = Object.assign({}, this.defaultItem)
+              this.editedIndex = -1
                   
-                })
-              },
+              })
+          },
 
 
               save () {
 
-                this.editedItem.loadDate = this.currentDate
+                this.editedItem.packDate = this.currentDate
+                this.editedItem.jobs = this.totalJobs
+                this.editedItem.packedRigs = this.packedRigs
+
 
                 if (this.editedIndex > -1) {
-                    axios.put('/api/aircraft_logs/' + this.editedItem.logID, this.editedItem)
+                    axios.put('/api/packing_jobs/' + this.editedItem.logID, this.editedItem)
 
                         .then( response => {
                             
-                            Object.assign(this.onlineRigs[this.editedIndex], this.editedItem)
+                            //Object.assign(this.onlineRigs[this.editedIndex], this.editedItem)
 
                             this.close();
                             
@@ -230,10 +312,10 @@
                 } else {
 
 
-                    axios.post('/api/aircraft_logs', this.editedItem)
+                    axios.post('/api/packing_jobs', this.editedItem)
                     .then( response => {
 
-                        this.$store.dispatch('fetchPlainReportbyDate', this.currentDate)
+                        this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
 
                         this.close();
                         

@@ -1,4 +1,4 @@
-<template>
+  <template>
     
             <v-main class="pa-2 pcksgreport" fluid>
 
@@ -39,8 +39,6 @@
 
       components : { RangePicker }, 
       
-        // data() {
-        // },
 
         mounted () {
 

@@ -16,11 +16,9 @@ class CreatePackingJobsTable extends Migration
         Schema::create('packing_jobs', function (Blueprint $table) {
             $table->id();
             $table->integer('jobs')->default(0);
-            $table->integer('cutaways')->default(0);    
             $table->integer('discrepancy')->default(0);
             $table->date('packDate')->nullable();
             $table->String('reason')->nullable();
-            $table->foreignId('rig_id')->nullable()->constrained();
             $table->timestamps();
         });
     }

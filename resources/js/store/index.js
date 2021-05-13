@@ -60,6 +60,8 @@ export default new Vuex.Store({
 
         components_logs : [],
 
+        dailypacks : []
+
     },
 
         mutations: {
@@ -190,6 +192,10 @@ export default new Vuex.Store({
             state.dailysales = meta
         },
 
+        SET_DAILYPACKS (state, packs) {
+            state.dailypacks = packs
+        },
+
         SET_SALESREPORT (state, meta) {
             state.salesreport = meta
         },
@@ -234,6 +240,20 @@ export default new Vuex.Store({
             const dailysales = rsales.data 
 
             commit('SET_DAILYREPORT', dailysales)
+
+        },
+
+
+        async fetchPacksReportbyDate ({ commit }, filter) {
+
+             let params = {
+                filter
+            };
+
+            const rpacks = await axios.get(`/api/packing_jobs/` + params.filter )
+            const dailypacks = rpacks.data 
+
+            commit('SET_DAILYPACKS', dailypacks)
 
         },
 
@@ -626,9 +646,31 @@ export default new Vuex.Store({
             return state.dailysales.salesReport
         },
 
+
         allTransactionsByDate : state => {
 
             return state.dailysales.allTransactions
+        },
+
+
+        dailyPacksReport : state => {
+            return state.dailypacks.packsReport
+        },
+
+        packsByRig : state => {
+
+            return state.dailypacks.packs
+        },
+
+
+        totalJobs : state => {
+
+                return state.dailypacks ? this.sum(state.dailypacks.packs,'jobs') : 0
+              
+            },
+
+        totalJumps : state => {
+            return state.dailysales.totalJumps
         },
 
         onHandItems : state => {
@@ -638,7 +680,7 @@ export default new Vuex.Store({
                   { ones : 1 },
                   { fives : 5 },
                   { tens : 10 },
-                  { twenties : 20},
+                  { twenties : 20 },
                   { fifties : 50 },
                   { hundreds : 100 }
                 ]

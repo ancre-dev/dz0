@@ -90,7 +90,9 @@ Vue.mixin({
     sum (items, prop){
 
                 let amount = items.reduce( function(a, b){
-                      return a + parseFloat(b[prop]);
+                  
+
+                      return a + (parseFloat(b[prop]) || 0);
                   }, 0)
 
                 return amount % 1 === 0 ? amount : amount.toFixed(1)
