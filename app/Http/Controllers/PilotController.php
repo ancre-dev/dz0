@@ -83,6 +83,16 @@ class PilotController extends Controller
         return $pilot;
     }
 
+    public function updateStatus(Request $request, $id)
+    {
+        $pilot = Pilot::find($id);
+         $pilot->update(['status' => $request->status]);
+
+         
+         return $pilot;
+    }
+
+
     /**
      * Remove the specified resource from storage.
      *
@@ -91,6 +101,6 @@ class PilotController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return Pilot::destroy($id);
     }
 }

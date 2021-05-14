@@ -33,7 +33,7 @@ class JumpController extends Controller
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
             ->whereDate('startTime', '=', date('Y-m-d'))
-            ->where('status', '=', 2)
+            ->where('jumps.status', '=', 2)
             ->orderBy('startTime','ASC')
             ->get();
 
@@ -59,7 +59,7 @@ class JumpController extends Controller
                 })
                 ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
                 ->whereDate('startTime', '=', date('Y-m-d'))
-                ->where('status', '=', 1)
+                ->where('jumps.status', '=', 1)
                 ->groupBy('bills.customer_id','jumps.id')
                 ->orderBy('startTime','ASC')
                 ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',DB::raw($billItems)]);

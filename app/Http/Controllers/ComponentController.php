@@ -45,6 +45,7 @@ class ComponentController extends Controller
             
             $tmp["name"] = $tmp["name"] ?  $tmp["name"] . " " . $i : $i;
             $tmp["nextInspectionDate"] = $nextInspectionDate;
+            $tmp['jumpsLeft'] = $tmp['jumpNumCheck'];
 
             Component::create($tmp);
 

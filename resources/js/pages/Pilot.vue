@@ -41,7 +41,27 @@
             :headers="headers"
             :items="pilots"
             :items-per-page="10"
-            class="elevation-1"></v-data-table>
+            class="elevation-1">
+                <template v-slot:item.actions="{ item }">
+
+                <v-btn icon small @click="edit(item)">
+                  <v-icon center>mdi-pencil</v-icon> 
+                </v-btn>
+
+                <v-btn icon small color="red" @click="deletePilot(item.id)">
+                  <v-icon center>mdi-delete-forever</v-icon> 
+                </v-btn>
+
+                </template>
+
+                <template v-slot:item.status="{ item }">
+                    <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
+                                  v-model="item.status"
+                                  inset
+                                  :label="getUserSwitchLabel(item.status)"
+                            ></v-switch>
+                </template>
+            </v-data-table>
     </v-main>
 </template>
 
@@ -55,6 +75,8 @@
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
                     { text: 'Weight', align: 'start', sortable: true, value: 'weight', },
+                    { text: '', align: 'start', sortable: true, value: 'status' },
+                    { text: '', align: 'start', sortable: true, value: 'actions' },
                 ],
 
                 dialog: false,
@@ -63,8 +85,9 @@
                 lazy: true,
                 isEditing: null,
                 editedItem: {
-                    'name': '',
-                    'weight': ''
+                    name : '',
+                    weight : '',
+                    status : 1
                 },
                 nameRules: [
                     v => !!v || 'Name is required',
@@ -76,6 +99,7 @@
         },
 
         mounted () {
+            if( this.pilots.length == 0 )
             this.$store.dispatch('fetchManifestData')
         },
 
@@ -84,13 +108,13 @@
             ...mapState(['pilots']),
 
             formTitle () {
-                return this.editedIndex === -1 ? 'New Item' : 'Edit Item'
+                return this.editedIndex === -1 ? 'New Pilot' : 'Edit Pilot'
             },
         },
 
         watch: {
             dialog (val) {
-              //  val || this.close()
+                val || this.close()
             },
         },
         
@@ -148,6 +172,40 @@
                   
                 }
 
+              },
+
+              updateStatus(item) {
+
+                this.editedIndex = this.pilots.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+                axios.put('/api/pilots/updateStatus/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+                            
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+            },
+
+
+              deletePilot(id) {
+
+                confirm('Are you sure you want to delete this Pilot? This action can not be undone') && 
+
+                axios.delete('/api/pilots/' + id)
+                        .then( response => {
+
+                            const index = this.pilots.map(function (f) { return f.id }).indexOf(id)
+
+                            this.$store.state.pilots.splice(index, 1)
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
               }
           }
     }

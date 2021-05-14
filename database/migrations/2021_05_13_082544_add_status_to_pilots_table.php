@@ -14,7 +14,7 @@ class AddStatusToPilotsTable extends Migration
     public function up()
     {
         Schema::table('pilots', function (Blueprint $table) {
-            $table->boolean('status')->default(0)->after('weight');
+            $table->tinyInteger('status')->default(1)->after('weight');
         });
     }
 
@@ -25,8 +25,8 @@ class AddStatusToPilotsTable extends Migration
      */
     public function down()
     {
-        Schema::table('status', function (Blueprint $table) {
-            //
+        Schema::table('pilots', function (Blueprint $table) {
+            $table->dropColumn('status');
         });
     }
 }

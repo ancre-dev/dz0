@@ -40,6 +40,11 @@ Date.prototype.isToday = function () {
 Vue.mixin({
   methods: {
 
+        getUserSwitchLabel(val) {
+
+                return val ? 'Active' : 'Inactive'
+            },
+
         getHeaders(items) {
               let s = new Set();
               var f;

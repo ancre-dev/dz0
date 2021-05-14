@@ -8,9 +8,9 @@ class PackingJob extends Model
 {
     protected $fillable = ['jobs','cutaways','discrepancy','packDate','reason'];
 
-    public function rigs()
+    public function packs()
 	{
-		return $this->belongsToMany('App\Rig','packs')->withPivot('jobs','cutaways')->withTimestamps();
+		return $this->belongsToMany('App\Rig','packs')->withTimestamps();
 	}
 
 

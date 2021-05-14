@@ -80,9 +80,22 @@ class InstructorController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+
     public function update(Request $request, $id)
     {
-        //
+        $instructor = Instructor::find($id);
+        $instructor->update($request->all());
+
+        return $instructor;
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $instructor = Instructor::find($id);
+         $instructor->update(['status' => $request->status]);
+
+         
+         return $instructor;
     }
 
     /**
@@ -93,6 +106,6 @@ class InstructorController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return Instructor::destroy($id);
     }
 }

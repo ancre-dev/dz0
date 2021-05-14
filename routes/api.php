@@ -73,6 +73,8 @@ Route::get('aircraft_logs/byDate/{date}', 'AircraftLogController@byDate');
 Route::put('components/updateStatus/{id}','ComponentController@updateStatus');
 Route::put('components/reset/{id}','ComponentController@reset');
 Route::put('rigs/updateStatus/{id}','RigController@updateStatus');
+Route::put('pilots/updateStatus/{id}','PilotController@updateStatus');
+Route::put('instructors/updateStatus/{id}','InstructorController@updateStatus');
 //Route::post('componentTypes/{uuid}', 'ComponentTypeController@store');
 
 
@@ -99,6 +101,7 @@ Route::apiResource('/components', 'ComponentController');
 Route::apiResource('/rigs','RigController');
 Route::apiResource('/component_logs', 'ComponentLogController');
 Route::apiResource('/packing_jobs', 'PackingJobController');
+Route::apiResource('/packers', 'PackerController');
 
 
 

@@ -60,11 +60,16 @@ export default new Vuex.Store({
 
         components_logs : [],
 
-        dailypacks : []
+        dailypacks : [],
+        packers : []
 
     },
 
         mutations: {
+
+            SET_PACKERS (state, packers) {
+                state.packers = packers
+            },
 
         SET_LOGSBYPLAIN (state, logs) {
             state.logsbyplainrange = logs
@@ -324,6 +329,15 @@ export default new Vuex.Store({
             const instructors = respInstructors.data
             commit('SET_INTRUCTORS', instructors)
         },
+
+
+        async fetchPackers({commit}) {
+
+            const respPackers = await axios.get(`/api/packers`)
+            const packers = respPackers.data
+            commit('SET_PACKERS', packers)
+        },
+
 
         async fetchAddons ({commit}) {
 
