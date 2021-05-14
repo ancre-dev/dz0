@@ -10,7 +10,7 @@ class PackingJob extends Model
 
     public function packs()
 	{
-		return $this->belongsToMany('App\Rig','packs')->withTimestamps();
+		return $this->belongsToMany('App\Pack')->withTimestamps();
 	}
 
 

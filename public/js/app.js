@@ -8393,7 +8393,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       isEditing: null,
       editedItem: {
         name: '',
-        weight: '',
+        weight: 0,
         status: 1
       },
       nameRules: [function (v) {

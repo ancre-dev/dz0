@@ -62,26 +62,26 @@ class PackingJobController extends Controller
     {
 
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d');
-$meta['packsReport'] = PackingJob::where('packDate','=', $filter_date)->get();
+
+        $meta['packsReport'] = PackingJob::where('packDate','=', $filter_date)->get();
+
         $meta['packs'] =  DB::table('rigs')
-        ->rightJoin('packs','rigs.id','=','packs.rig_id')
-        ->leftJoin('packing_jobs', function($join){
+                ->rightJoin('packs','rigs.id','=','packs.rig_id')
+                ->leftJoin('packing_jobs', function($join){
 
-            $join->on('packing_jobs.id','=','packs.packing_job_id');
-            $join->on('packing_jobs.packDate', '=', DB::raw('?'));
-        })
-        ->setBindings([$filter_date])
-        ->where('rigs.status',1)
-    //->orderBy('rig.name','ASC')
-    //->groupBy('rigs.id')
-    ->get(['rigs.id as rigID', 'rigs.status', 'rigs.name',
-        'packs.id as logID', DB::raw('IF(packs.jobs IS NULL, 0, packs.jobs) as jobs'), 'cutaways'
-        ]);
+                    $join->on('packing_jobs.id','=','packs.packing_job_id');
+                    $join->on('packing_jobs.packDate', '=', DB::raw('?'));
+                })
+                ->setBindings([$filter_date])
+                ->where('rigs.status',1)
+            //->orderBy('rig.name','ASC')
+            //->groupBy('rigs.id')
+            ->get(['rigs.id as rigID', 'rigs.status', 'rigs.name',
+                'packs.id as logID', DB::raw('IF(packs.jobs IS NULL, 0, packs.jobs) as jobs'), 'cutaways'
+                ]);
 
 
- //dd(DB::getQueryLog()); 
-        
-       
+        //dd(DB::getQueryLog()); 
 
         return $meta;
 

@@ -86,7 +86,7 @@
                 isEditing: null,
                 editedItem: {
                     name : '',
-                    weight : '',
+                    weight : 0,
                     status : 1
                 },
                 nameRules: [
