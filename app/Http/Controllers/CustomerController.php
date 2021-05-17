@@ -30,11 +30,11 @@ class CustomerController extends Controller
 
 DB::enableQueryLog(); // Enable query log
 
-        return Customer::with(['jumps' => function ($query) {
+         Customer::with(['jumps' => function ($query) {
             return $query->where('status', '=', 1)
             ->whereDate('jumps.startTime', '=', date('Y-m-d'));
             
-        }])->get();
+        }])->where('id','<',300)->get();
  
 dd(DB::getQueryLog());
 

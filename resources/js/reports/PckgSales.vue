@@ -12,7 +12,10 @@
                   :items-per-page="30"
                   group-by="agentName"
                   >
-                
+                  <template v-slot:item.agentName="{ item }">
+                      {{item.agentName}} 3
+                  </template>
+                   
                   <template slot="body.append">
                       <tr class="pink--text">
                         <th v-for="(item, index) in headers" class="title">

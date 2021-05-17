@@ -671,15 +671,20 @@ export default new Vuex.Store({
             return state.dailypacks.packsReport
         },
 
-        packsByRig : state => {
+        activePackers : state => {
 
-            return state.dailypacks.packs
+
+            return state.dailypacks.packers ? state.dailypacks.packers.filter(p => {
+
+                return p.status == 1
+
+              }) : []
         },
 
 
         totalJobs : state => {
 
-                return state.dailypacks ? this.sum(state.dailypacks.packs,'jobs') : 0
+                return state.dailypacks ? this.sum(state.dailypacks.packers,'jobs') : 0
               
             },
 

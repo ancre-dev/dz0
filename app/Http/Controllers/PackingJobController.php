@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\PackingJob;
+use App\Packer;
 use Illuminate\Support\Facades\DB; 
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Builder;
 
 class PackingJobController extends Controller
 {
@@ -32,21 +34,21 @@ class PackingJobController extends Controller
     {
         $log = PackingJob::create($request->all());
 
-        $items = collect($request->packedRigs)->keyBy('rig_id');
+        //$items = collect($request->packedRigs)->keyBy('rig_id');
 
-        $extra_fields = ['logID' => null, 'name' => null, 'rigID' => null, 'selected' => null, 'status' => null];
-
-        $jobs = [];
-
+        // $extra_fields = ['logID' => null, 'name' => null, 'rigID' => null, 'selected' => null, 'status' => null];
+        // $jobs = [];
         //remove unnecessary for bills table
 
-        foreach ($items as $id => $item) {
+        // foreach ($items as $id => $item) {
+        //     $jobs[$id] = array_diff_key($item, $extra_fields);
+        // }
 
-            $jobs[$id] = array_diff_key($item, $extra_fields);
-        }
+        // $log->rigs()->attach($jobs);
 
+        $packer = Packer::find($request->packer_id);
 
-        $log->rigs()->attach($jobs);
+        $packer->packs()->createMany($request->packedRigs);
 
         return $log;
         
@@ -65,23 +67,35 @@ class PackingJobController extends Controller
 
         $meta['packsReport'] = PackingJob::where('packDate','=', $filter_date)->get();
 
-        $meta['packs'] =  DB::table('rigs')
-                ->rightJoin('packs','rigs.id','=','packs.rig_id')
-                ->leftJoin('packing_jobs', function($join){
+ //DB::enableQueryLog(); // Enable query log
 
-                    $join->on('packing_jobs.id','=','packs.packing_job_id');
-                    $join->on('packing_jobs.packDate', '=', DB::raw('?'));
-                })
-                ->setBindings([$filter_date])
-                ->where('rigs.status',1)
-            //->orderBy('rig.name','ASC')
-            //->groupBy('rigs.id')
-            ->get(['rigs.id as rigID', 'rigs.status', 'rigs.name',
-                'packs.id as logID', DB::raw('IF(packs.jobs IS NULL, 0, packs.jobs) as jobs'), 'cutaways'
-                ]);
+        // $meta['packs'] = DB::table('packers')
+        //                  ->leftJoin('packs', function($join) {
+        //                     $join->on('packers.id','=','packs.packer_id');
+        //                     $join->on('packs.packDate', '=', DB::raw('?'));
+        //                  })
+        //                  ->setBindings([$filter_date])
+        //                  ->leftJoin('rigs','packs.rig_id','=','rigs.id')
+        //                  //->where('packs.packDate',$filter_date)
+        //                  ->get(['rigs.id as rigID', 'rigs.status', 'rigs.name as rig',
+        //         'packs.id as logID', 
+        //         DB::raw('IF(packs.jobs IS NULL, 0, packs.jobs) as jobs'), 'cutaways',
+        //         'packers.name as packer'
+
+        //         ])->keyBy('packer');
+    
+
+         $packJobs = Packer::whereHas('packs', function (Builder $query) use($filter_date) {
+                    $query->where('packDate', '=', $filter_date);
+                    })->get(['id','name']);
+
+          $meta['packs'] = $packJobs->load(['packs']);
+         // ->where('packers.status','=',1)
+        // ->whereDate('packs.packDate', '=', $filter_date)
+        // ->get();
 
 
-        //dd(DB::getQueryLog()); 
+       //  dd(DB::getQueryLog()); 
 
         return $meta;
 

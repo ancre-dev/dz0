@@ -33,8 +33,11 @@ export default {
     }),
 
     created() {
-        this.$store.dispatch('fetchProducts')
         this.$store.state.uuid = this.user
+        
+        if ( this.$store.state.products.length == 0)
+        this.$store.dispatch('fetchProducts')
+        
         //this.$store.state.range = this.getDefaultWeek()
         
         //console.log( this.$store.state.uuid )

@@ -191,7 +191,7 @@
         },
 
         mounted () {
-          this.$store.dispatch('fetchSalesReportbyDate', 'today')
+        //  this.$store.dispatch('fetchSalesReportbyDate', 'today')
         //  this.$store.dispatch('fetchPlainReportbyDate', 'today')
           
         },

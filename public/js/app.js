@@ -2171,8 +2171,8 @@ __webpack_require__.r(__webpack_exports__);
     return {};
   },
   created: function created() {
-    this.$store.dispatch('fetchProducts');
-    this.$store.state.uuid = this.user; //this.$store.state.range = this.getDefaultWeek()
+    this.$store.state.uuid = this.user;
+    if (this.$store.state.products.length == 0) this.$store.dispatch('fetchProducts'); //this.$store.state.range = this.getDefaultWeek()
     //console.log( this.$store.state.uuid )
   }
 });
@@ -3480,6 +3480,116 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3487,7 +3597,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       headers: [{
         text: "Rig",
         align: 'left',
-        value: "name",
+        value: "rig",
         sortable: false
       }, {
         text: "Jobs",
@@ -3499,15 +3609,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'left',
         value: "cutaways",
         sortable: false
-      }, // { text : "Oil", align: 'left', value: "oil", sortable : false },
+      } // { text : "Oil", align: 'left', value: "oil", sortable : false },
       // { text : "Fuel", align: 'left', value: "fuel", sortable : false },
       // { text : "Squawks", align: 'left', value: "squawks", sortable : false },
-      {
-        text: "",
-        align: 'left',
-        value: "actions",
-        sortable: false
-      }],
+      // { text : "", align: 'left', value: "actions", sortable : false },
+      ],
       totalsHeaders: [{
         text: "Pack Jobs",
         align: 'left',
@@ -3527,45 +3633,65 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }],
-      dialog: true,
+      reqNumber: [function (v) {
+        return Number.isInteger(Number(v)) && v > 0 || "The value must be an integer number";
+      }],
+      packerRules: [function (v) {
+        return !!v || 'Please select an Instructor';
+      }],
+      dialog: false,
       valid: false,
       editedIndex: -1,
+      //selectedPacker : null,
       editedItem: {
         packedRigs: [],
+        packer_id: null,
         jobs: 0,
         discrepancy: 0
+      },
+      defaultPack: {
+        jobs: 0,
+        cutaways: 0,
+        rig: "",
+        rig_id: null,
+        packer_id: null,
+        packDate: this.currentDate
       }
     };
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchPacksReportbyDate', 'today');
+    this.$store.dispatch('fetchRigs');
   },
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailypacks'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
+    onlineRigs: function onlineRigs() {
+      return this.$store.getters.onlineRigs;
+    },
     packsReport: function packsReport() {
       return this.$store.getters.dailyPacksReport;
     },
-    packsByRig: function packsByRig() {
-      return this.$store.getters.packsByRig;
+    activePackers: function activePackers() {
+      return this.$store.getters.activePackers;
     },
-    packedRigs: function packedRigs() {
-      return this.packsByRig ? this.packsByRig.filter(function (el) {
-        return el.rig_id;
-      }) : 0;
-    },
+    // packedRigs () {
+    //  return this.packers ? this.packers.filter((el) => { 
+    //      return el.rig_id
+    //    }) : 0
+    // },
     totalJumps: function totalJumps() {
-      return this.dailysales.totalJumps;
+      return this.dailysales.totalJumps || 0;
     },
     totalJobs: function totalJobs() {
-      var totalJobs = this.packedRigs ? this.sum(this.packedRigs, 'jobs') : 0;
+      var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') : 0;
       this.editedItem.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0;
       return totalJobs;
     },
     discrepancy: function discrepancy() {
       return this.totalJobs && this.totalJumps ? this.totalJumps - this.totalJobs : 0;
     },
-    formTitle: function formTitle() {
-      return this.editedIndex === -1 ? 'Packing Jobs by Rig' : 'Edit Packing Jobs Info';
-    },
+    // formTitle () {
+    //     return this.editedIndex === -1 ? 'Packing Jobs' + this.editedItem.name : 'Packing Jobs by ' + this.editedItem.name
+    // },
     currentDate: function currentDate() {
       return this.$store.state.currentDate;
     },
@@ -3576,21 +3702,41 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   watch: {
     dialog: function dialog(val) {
       val || this.close();
+    },
+    selectedPacker: function selectedPacker(val) {
+      console.log(val);
     }
   },
   methods: {
     calcDiscrepancy: function calcDiscrepancy(val) {
       console.log(val);
     },
-    edit: function edit(item) {
-      this.editedIndex = this.onlineRigs.indexOf(item);
-      this.editedItem = Object.assign({}, item);
-      this.dialog = true;
+    makeFields: function makeFields() {
+      var fields = [],
+          selectedPacker = this.editedItem.packer_id,
+          defaultPackField = this.defaultPack;
+      this.onlineRigs.forEach(function (r) {
+        var field = Object.assign({}, defaultPackField);
+        field.rig_id = r.id;
+        field.packer_id = selectedPacker;
+        field.rig = r.rig;
+        fields.unshift(field);
+      });
+      return fields;
     },
     logInfo: function logInfo(item) {
-      this.editedItem.plain_id = item.plainID;
+      this.editedItem.packedRigs = this.makeFields();
       this.dialog = true;
     },
+    // edit(item) { 
+    //       this.editedIndex = this.packers.indexOf(item);
+    //       this.editedItem = Object.assign({}, item)
+    //       this.dialog = true
+    //   },
+    // logInfo(item) {
+    //   this.editedItem.plain_id = item.plainID
+    //   this.dialog = true
+    // },
     close: function close() {
       var _this = this;
 
@@ -3600,7 +3746,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this.editedIndex = -1;
       });
     },
-    save: function save() {
+    saveReport: function saveReport() {
       var _this2 = this;
 
       this.editedItem.packDate = this.currentDate;
@@ -10746,8 +10892,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }]
     };
   },
-  mounted: function mounted() {
-    this.$store.dispatch('fetchSalesReportbyDate', 'today'); //  this.$store.dispatch('fetchPlainReportbyDate', 'today')
+  mounted: function mounted() {//  this.$store.dispatch('fetchSalesReportbyDate', 'today')
+    //  this.$store.dispatch('fetchPlainReportbyDate', 'today')
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
     dayTotals: function dayTotals() {
@@ -11011,6 +11157,9 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
 //
 //
 //
@@ -33247,7 +33396,7 @@ var render = function() {
                   attrs: { icon: "", color: "accent-2" },
                   on: {
                     click: function($event) {
-                      _vm.dialog = true
+                      return _vm.logInfo()
                     }
                   }
                 },
@@ -33262,6 +33411,8 @@ var render = function() {
       _c(
         "v-row",
         [
+          _c("v-col", { attrs: { cols: "12", md: "8" } }),
+          _vm._v(" "),
           _c(
             "v-col",
             { attrs: { cols: "12", md: "4" } },
@@ -33276,104 +33427,9 @@ var render = function() {
                       flat: ""
                     }
                   })
-                : _vm._e()
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "8" } },
-            [
-              _vm.packedRigs
-                ? _c("v-data-table", {
-                    staticClass: "no-footer-table",
-                    attrs: {
-                      headers: _vm.headers,
-                      items: _vm.dailypacks.packs,
-                      "items-per-page": 10,
-                      flat: ""
-                    },
-                    scopedSlots: _vm._u(
-                      [
-                        {
-                          key: "item.oil",
-                          fn: function(ref) {
-                            var item = ref.item
-                            return [
-                              item.oil
-                                ? _c("span", [
-                                    _vm._v(_vm._s(item.oil) + " qts")
-                                  ])
-                                : _vm._e()
-                            ]
-                          }
-                        },
-                        {
-                          key: "item.fuel",
-                          fn: function(ref) {
-                            var item = ref.item
-                            return [
-                              item.fuel
-                                ? _c("span", [
-                                    _vm._v(_vm._s(item.fuel) + " gal")
-                                  ])
-                                : _vm._e()
-                            ]
-                          }
-                        },
-                        {
-                          key: "item.actions",
-                          fn: function(ref) {
-                            var item = ref.item
-                            return [
-                              !item.logID
-                                ? _c(
-                                    "v-btn",
-                                    {
-                                      staticClass: "blue--text",
-                                      attrs: { icon: "", small: "" },
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.logInfo(item)
-                                        }
-                                      }
-                                    },
-                                    [
-                                      _c("v-icon", { attrs: { left: "" } }, [
-                                        _vm._v("mdi-clipboard-edit-outline")
-                                      ])
-                                    ],
-                                    1
-                                  )
-                                : _c(
-                                    "v-btn",
-                                    {
-                                      staticClass: "blue--text",
-                                      attrs: { icon: "", small: "" },
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.edit(item)
-                                        }
-                                      }
-                                    },
-                                    [
-                                      _c("v-icon", { attrs: { center: "" } }, [
-                                        _vm._v("mdi-clipboard-edit")
-                                      ])
-                                    ],
-                                    1
-                                  )
-                            ]
-                          }
-                        }
-                      ],
-                      null,
-                      false,
-                      2308459724
-                    )
-                  })
-                : _vm._e()
+                : _vm._e(),
+              _vm._v(" "),
+              _c("p", [_c("sub", [_vm._v("Reason")])])
             ],
             1
           )
@@ -33412,7 +33468,7 @@ var render = function() {
               on: {
                 submit: function($event) {
                   $event.preventDefault()
-                  return _vm.save($event)
+                  return _vm.saveReport($event)
                 }
               },
               model: {
@@ -33433,7 +33489,7 @@ var render = function() {
                     [
                       _c("v-toolbar-title", [
                         _c("span", { staticClass: "headline" }, [
-                          _vm._v(_vm._s(_vm.formTitle))
+                          _vm._v("Packing Jobs")
                         ])
                       ]),
                       _vm._v(" "),
@@ -33445,32 +33501,53 @@ var render = function() {
                   _c(
                     "v-card-text",
                     [
-                      _vm._l(_vm.dailypacks.packs, function(p, index) {
+                      _vm.activePackers
+                        ? _c("v-select", {
+                            attrs: {
+                              items: _vm.activePackers,
+                              "item-text": "name",
+                              "item-value": "id",
+                              placeholder: "Packer",
+                              "hide-no-data": "",
+                              rules: _vm.packerRules
+                            },
+                            model: {
+                              value: _vm.editedItem.packer_id,
+                              callback: function($$v) {
+                                _vm.$set(_vm.editedItem, "packer_id", $$v)
+                              },
+                              expression: "editedItem.packer_id"
+                            }
+                          })
+                        : _vm._e(),
+                      _vm._v(" "),
+                      _vm._l(_vm.editedItem.packedRigs, function(p, index) {
                         return _c(
                           "fieldset",
                           { staticClass: "inline-form input-3" },
                           [
                             _c("v-checkbox", {
-                              attrs: { label: p.name, value: p.rigID },
+                              attrs: { label: "Rig " + p.rig },
                               model: {
-                                value: p.rig_id,
+                                value: p.sel,
                                 callback: function($$v) {
-                                  _vm.$set(p, "rig_id", $$v)
+                                  _vm.$set(p, "sel", $$v)
                                 },
-                                expression: "p.rig_id"
+                                expression: "p.sel"
                               }
                             }),
                             _vm._v(" "),
                             _c("v-text-field", {
                               attrs: {
-                                disabled: !p.rig_id,
+                                disabled: !p.sel,
+                                rules: !p.sel ? [] : _vm.reqNumber,
                                 label: "Pack Jobs",
                                 type: "number"
                               },
                               model: {
                                 value: p.jobs,
                                 callback: function($$v) {
-                                  _vm.$set(p, "jobs", $$v)
+                                  _vm.$set(p, "jobs", _vm._n($$v))
                                 },
                                 expression: "p.jobs"
                               }
@@ -33478,14 +33555,14 @@ var render = function() {
                             _vm._v(" "),
                             _c("v-text-field", {
                               attrs: {
-                                disabled: !p.rig_id,
+                                disabled: !p.self,
                                 label: "Cutaways",
                                 type: "number"
                               },
                               model: {
                                 value: p.cutaways,
                                 callback: function($$v) {
-                                  _vm.$set(p, "cutaways", $$v)
+                                  _vm.$set(p, "cutaways", _vm._n($$v))
                                 },
                                 expression: "p.cutaways"
                               }
@@ -33499,22 +33576,24 @@ var render = function() {
                         "fieldset",
                         { staticClass: "inline-form input-3" },
                         [
-                          _vm.totalJumps
-                            ? _c("v-text-field", {
-                                attrs: {
-                                  readonly: "",
-                                  label: "Completed Jumps",
-                                  type: "number"
-                                },
-                                model: {
-                                  value: _vm.totalJumps.Complete,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.totalJumps, "Complete", $$v)
-                                  },
-                                  expression: "totalJumps.Complete"
-                                }
-                              })
-                            : _vm._e(),
+                          _c("v-text-field", {
+                            attrs: {
+                              readonly: "",
+                              label: "Completed Jumps",
+                              type: "number"
+                            },
+                            model: {
+                              value: _vm.totalJumps.Complete,
+                              callback: function($$v) {
+                                _vm.$set(
+                                  _vm.totalJumps,
+                                  "Complete",
+                                  _vm._n($$v)
+                                )
+                              },
+                              expression: "totalJumps.Complete"
+                            }
+                          }),
                           _vm._v(" "),
                           _c("v-text-field", {
                             attrs: {
@@ -33530,7 +33609,7 @@ var render = function() {
                             model: {
                               value: _vm.totalJobs,
                               callback: function($$v) {
-                                _vm.totalJobs = $$v
+                                _vm.totalJobs = _vm._n($$v)
                               },
                               expression: "totalJobs"
                             }
@@ -33545,25 +33624,18 @@ var render = function() {
                             model: {
                               value: _vm.editedItem.discrepancy,
                               callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "discrepancy", $$v)
+                                _vm.$set(
+                                  _vm.editedItem,
+                                  "discrepancy",
+                                  _vm._n($$v)
+                                )
                               },
                               expression: "editedItem.discrepancy"
                             }
                           })
                         ],
                         1
-                      ),
-                      _vm._v(" "),
-                      _c("v-text-field", {
-                        attrs: { label: "Reason" },
-                        model: {
-                          value: _vm.editedItem.reason,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "reason", $$v)
-                          },
-                          expression: "editedItem.reason"
-                        }
-                      })
+                      )
                     ],
                     2
                   ),
@@ -43269,9 +43341,25 @@ var render = function() {
             items: _vm.totalsbysource,
             "items-per-page": 30,
             "group-by": "agentName"
-          }
+          },
+          scopedSlots: _vm._u([
+            {
+              key: "item.agentName",
+              fn: function(ref) {
+                var item = ref.item
+                return [
+                  _vm._v(
+                    "\n                      " +
+                      _vm._s(item.agentName) +
+                      " 3\n                  "
+                  )
+                ]
+              }
+            }
+          ])
         },
         [
+          _vm._v(" "),
           _c("template", { slot: "body.append" }, [
             _c(
               "tr",
@@ -108774,11 +108862,13 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     dailyPacksReport: function dailyPacksReport(state) {
       return state.dailypacks.packsReport;
     },
-    packsByRig: function packsByRig(state) {
-      return state.dailypacks.packs;
+    activePackers: function activePackers(state) {
+      return state.dailypacks.packers ? state.dailypacks.packers.filter(function (p) {
+        return p.status == 1;
+      }) : [];
     },
     totalJobs: function totalJobs(state) {
-      return state.dailypacks ? _this.sum(state.dailypacks.packs, 'jobs') : 0;
+      return state.dailypacks ? _this.sum(state.dailypacks.packers, 'jobs') : 0;
     },
     totalJumps: function totalJumps(state) {
       return state.dailysales.totalJumps;
