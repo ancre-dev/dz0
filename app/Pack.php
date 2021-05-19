@@ -6,8 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pack extends Model
 {
-    protected $fillable = ['jobs','cutaways'];
-
+    protected $fillable = ['jobs','cutaways','packDate','packer_id','rig_id'];
 
     public function packer()
 	{

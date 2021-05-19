@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\PackingJob;
 use App\Packer;
+use App\Rig;
 use Illuminate\Support\Facades\DB; 
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,7 +22,6 @@ class PackingJobController extends Controller
         
     }
 
-
   
 
     /**
@@ -34,25 +34,68 @@ class PackingJobController extends Controller
     {
         $log = PackingJob::create($request->all());
 
-        //$items = collect($request->packedRigs)->keyBy('rig_id');
+        
 
-        // $extra_fields = ['logID' => null, 'name' => null, 'rigID' => null, 'selected' => null, 'status' => null];
-        // $jobs = [];
-        //remove unnecessary for bills table
+        //    $this->updateComponents($request);
 
-        // foreach ($items as $id => $item) {
-        //     $jobs[$id] = array_diff_key($item, $extra_fields);
-        // }
+        // $components = collect($request->packedRigs)->map( function($item, $key) {
 
-        // $log->rigs()->attach($jobs);
-
-        $packer = Packer::find($request->packer_id);
-
-        $packer->packs()->createMany($request->packedRigs);
+        // });
 
         return $log;
         
     }
+
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $report = PackingJob::find($id);
+
+
+        if ( $request->packedRigs )
+
+        {
+            $updatedReport = $report->update($request->all());
+            // $packer = Packer::find($request->packer_id);
+            // $packer->packs()->createMany($request->packedRigs);
+
+
+            $this->updateComponents($request);
+
+        //     $components = $rig->components()->map( function($item, $key) use($jobs) {
+
+        //     $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : $jobs;
+        //     $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
+
+            
+
+        // });
+            //$this->updateComponents($request->packedRigs['rig_id'], $request->packedRigs['jobs']);
+
+
+
+
+
+        } else {
+
+            $updatedReport = $report->update(['reason' => $request->reason]);
+
+        }
+
+        return $report;
+
+    }
+
+
+
+
 
     /**
      * Display the specified resource.
@@ -67,50 +110,26 @@ class PackingJobController extends Controller
 
         $meta['packsReport'] = PackingJob::where('packDate','=', $filter_date)->get();
 
- //DB::enableQueryLog(); // Enable query log
-
-        // $meta['packs'] = DB::table('packers')
-        //                  ->leftJoin('packs', function($join) {
-        //                     $join->on('packers.id','=','packs.packer_id');
-        //                     $join->on('packs.packDate', '=', DB::raw('?'));
-        //                  })
-        //                  ->setBindings([$filter_date])
-        //                  ->leftJoin('rigs','packs.rig_id','=','rigs.id')
-        //                  //->where('packs.packDate',$filter_date)
-        //                  ->get(['rigs.id as rigID', 'rigs.status', 'rigs.name as rig',
-        //         'packs.id as logID', 
-        //         DB::raw('IF(packs.jobs IS NULL, 0, packs.jobs) as jobs'), 'cutaways',
-        //         'packers.name as packer'
-
-        //         ])->keyBy('packer');
-    
+ 
 
          $packJobs = Packer::whereHas('packs', function (Builder $query) use($filter_date) {
                     $query->where('packDate', '=', $filter_date);
-                    })->get(['id','name']);
+                    })->get();
 
-          $meta['packs'] = $packJobs->load(['packs']);
-         // ->where('packers.status','=',1)
-        // ->whereDate('packs.packDate', '=', $filter_date)
-        // ->get();
+          $meta['packs'] = $packJobs->load(['packs.rig']);
 
 
-       //  dd(DB::getQueryLog()); 
+         $meta['packers'] = Packer::whereDoesntHave('packs', function (Builder $query) use($filter_date) {
+                $query->where('packDate', '=', $filter_date);
+            })
+         ->where('status','=',1)
+         ->get();
+
+//DB::enableQueryLog(); // Enable query log
+  //       dd(DB::getQueryLog()); 
 
         return $meta;
 
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
     }
 
     /**

@@ -3578,18 +3578,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3597,7 +3585,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       headers: [{
         text: "Rig",
         align: 'left',
-        value: "rig",
+        value: "rig.name",
         sortable: false
       }, {
         text: "Jobs",
@@ -3609,15 +3597,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'left',
         value: "cutaways",
         sortable: false
-      } // { text : "Oil", align: 'left', value: "oil", sortable : false },
+      }, // { text : "Oil", align: 'left', value: "oil", sortable : false },
       // { text : "Fuel", align: 'left', value: "fuel", sortable : false },
       // { text : "Squawks", align: 'left', value: "squawks", sortable : false },
-      // { text : "", align: 'left', value: "actions", sortable : false },
-      ],
-      totalsHeaders: [{
-        text: "Pack Jobs",
+      {
+        text: "",
         align: 'left',
-        value: 'packs',
+        value: "actions",
+        sortable: false
+      }],
+      totalsHeaders: [{
+        text: "Total Jobs",
+        align: 'left',
+        value: 'jobs',
         sortable: true
       }, {
         text: "Completed Jumps",
@@ -3668,21 +3660,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.$store.getters.onlineRigs;
     },
     packsReport: function packsReport() {
-      return this.$store.getters.dailyPacksReport;
+      return this.$store.getters.dailyPacksReport || null;
     },
     activePackers: function activePackers() {
       return this.$store.getters.activePackers;
     },
-    // packedRigs () {
-    //  return this.packers ? this.packers.filter((el) => { 
-    //      return el.rig_id
-    //    }) : 0
-    // },
+    packedRigs: function packedRigs() {
+      return this.editedItem.packedRigs ? this.editedItem.packedRigs.filter(function (el) {
+        return el.sel;
+      }) : [];
+    },
     totalJumps: function totalJumps() {
       return this.dailysales.totalJumps || 0;
     },
     totalJobs: function totalJobs() {
-      var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') : 0;
+      var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') + this.editedItem.jobs : 0;
       this.editedItem.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0;
       return totalJobs;
     },
@@ -3708,18 +3700,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    undo: function undo(item) {},
     calcDiscrepancy: function calcDiscrepancy(val) {
       console.log(val);
     },
     makeFields: function makeFields() {
       var fields = [],
           selectedPacker = this.editedItem.packer_id,
-          defaultPackField = this.defaultPack;
+          defaultPackField = this.defaultPack,
+          currentDate = this.currentDate;
       this.onlineRigs.forEach(function (r) {
         var field = Object.assign({}, defaultPackField);
         field.rig_id = r.id;
         field.packer_id = selectedPacker;
         field.rig = r.rig;
+        field.packDate = currentDate;
         fields.unshift(field);
       });
       return fields;
@@ -3728,43 +3723,59 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.packedRigs = this.makeFields();
       this.dialog = true;
     },
-    // edit(item) { 
-    //       this.editedIndex = this.packers.indexOf(item);
-    //       this.editedItem = Object.assign({}, item)
-    //       this.dialog = true
-    //   },
-    // logInfo(item) {
-    //   this.editedItem.plain_id = item.plainID
-    //   this.dialog = true
-    // },
-    close: function close() {
+    editReport: function editReport(item) {
+      this.editedIndex = this.packsReport.indexOf(item);
+      item.packedRigs = this.makeFields();
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    editReason: function editReason(item) {
       var _this = this;
+
+      var reason = prompt('Enter the Reason for Discrepancy');
+
+      if (reason) {
+        this.editedIndex = this.packsReport.indexOf(item);
+        this.editedItem = Object.assign({}, item);
+        this.editedItem.reason = reason;
+        axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem).then(function (response) {
+          _this.$store.dispatch('fetchPacksReportbyDate', _this.currentDate);
+
+          _this.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
+    },
+    close: function close() {
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
       });
     },
     saveReport: function saveReport() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.editedItem.packDate = this.currentDate;
       this.editedItem.jobs = this.totalJobs;
       this.editedItem.packedRigs = this.packedRigs;
 
       if (this.editedIndex > -1) {
-        axios.put('/api/packing_jobs/' + this.editedItem.logID, this.editedItem).then(function (response) {
-          //Object.assign(this.onlineRigs[this.editedIndex], this.editedItem)
-          _this2.close();
+        axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem).then(function (response) {
+          _this3.$store.dispatch('fetchPacksReportbyDate', _this3.currentDate);
+
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
         axios.post('/api/packing_jobs', this.editedItem).then(function (response) {
-          _this2.$store.dispatch('fetchPacksReportbyDate', _this2.currentDate);
+          _this3.$store.dispatch('fetchPacksReportbyDate', _this3.currentDate);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -33388,7 +33399,7 @@ var render = function() {
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
-          _vm.packsReport == 0
+          _vm.packsReport && _vm.packsReport.length == 0
             ? _c(
                 "v-btn",
                 {
@@ -33403,6 +33414,22 @@ var render = function() {
                 [_c("v-icon", [_vm._v("mdi-clipboard-edit-outline")])],
                 1
               )
+            : _vm.packsReport &&
+              _vm.packsReport.length == 1 && _vm.activePackers.length > 0
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "blue--text",
+                  attrs: { icon: "" },
+                  on: {
+                    click: function($event) {
+                      return _vm.editReport(_vm.packsReport[0])
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-clipboard-edit")])],
+                1
+              )
             : _vm._e()
         ],
         1
@@ -33411,25 +33438,402 @@ var render = function() {
       _c(
         "v-row",
         [
-          _c("v-col", { attrs: { cols: "12", md: "8" } }),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "8" } },
+            [
+              _vm.packsReport
+                ? _c("v-data-iterator", {
+                    attrs: {
+                      items: _vm.dailypacks.packs,
+                      "hide-default-footer": ""
+                    },
+                    scopedSlots: _vm._u(
+                      [
+                        {
+                          key: "default",
+                          fn: function(ref) {
+                            var items = ref.items
+                            return [
+                              _c(
+                                "v-row",
+                                _vm._l(items, function(item) {
+                                  return _c(
+                                    "v-col",
+                                    {
+                                      key: item.id,
+                                      attrs: {
+                                        cols: "12",
+                                        sm: "6",
+                                        md: "6",
+                                        lg: "6"
+                                      }
+                                    },
+                                    [
+                                      _c(
+                                        "v-card",
+                                        [
+                                          _c(
+                                            "v-card-title",
+                                            {
+                                              staticClass:
+                                                "subheading font-weight-bold",
+                                              attrs: {
+                                                flat: "",
+                                                dense: "",
+                                                color: "blue-grey lighten-5"
+                                              }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "\n                " +
+                                                  _vm._s(item.name) +
+                                                  "\n\n                "
+                                              ),
+                                              _c("v-spacer"),
+                                              _vm._v(" "),
+                                              !item.logID
+                                                ? _c(
+                                                    "v-btn",
+                                                    {
+                                                      staticClass: "blue--text",
+                                                      attrs: {
+                                                        icon: "",
+                                                        small: ""
+                                                      },
+                                                      on: {
+                                                        click: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.logInfo(
+                                                            item
+                                                          )
+                                                        }
+                                                      }
+                                                    },
+                                                    [
+                                                      _c("v-icon", [
+                                                        _vm._v("mdi-plus")
+                                                      ])
+                                                    ],
+                                                    1
+                                                  )
+                                                : _c(
+                                                    "v-btn",
+                                                    {
+                                                      staticClass: "blue--text",
+                                                      attrs: {
+                                                        icon: "",
+                                                        small: ""
+                                                      },
+                                                      on: {
+                                                        click: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.edit(item)
+                                                        }
+                                                      }
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "v-icon",
+                                                        {
+                                                          attrs: { center: "" }
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            "mdi-clipboard-edit"
+                                                          )
+                                                        ]
+                                                      )
+                                                    ],
+                                                    1
+                                                  )
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c("v-divider"),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-data-table",
+                                            {
+                                              attrs: {
+                                                "hide-default-footer": "",
+                                                headers: _vm.headers,
+                                                items: item.packs,
+                                                "items-per-page": 10,
+                                                flat: ""
+                                              },
+                                              scopedSlots: _vm._u(
+                                                [
+                                                  {
+                                                    key: "item.actions",
+                                                    fn: function(ref) {
+                                                      var item = ref.item
+                                                      return [
+                                                        _c(
+                                                          "v-btn",
+                                                          {
+                                                            staticClass:
+                                                              "red--text",
+                                                            attrs: {
+                                                              icon: "",
+                                                              small: ""
+                                                            },
+                                                            on: {
+                                                              click: function(
+                                                                $event
+                                                              ) {
+                                                                return _vm.undo(
+                                                                  item
+                                                                )
+                                                              }
+                                                            }
+                                                          },
+                                                          [
+                                                            _c(
+                                                              "v-icon",
+                                                              {
+                                                                attrs: {
+                                                                  center: ""
+                                                                }
+                                                              },
+                                                              [
+                                                                _vm._v(
+                                                                  "mdi-undo-variant"
+                                                                )
+                                                              ]
+                                                            )
+                                                          ],
+                                                          1
+                                                        )
+                                                      ]
+                                                    }
+                                                  }
+                                                ],
+                                                null,
+                                                true
+                                              )
+                                            },
+                                            [
+                                              _vm._v(" "),
+                                              _c(
+                                                "template",
+                                                { slot: "body.append" },
+                                                [
+                                                  _c(
+                                                    "tr",
+                                                    {
+                                                      staticClass: "blue--text"
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "th",
+                                                        {
+                                                          staticClass: "title"
+                                                        },
+                                                        [_vm._v(" ")]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "th",
+                                                        {
+                                                          staticClass: "title"
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              _vm.sum(
+                                                                item.packs,
+                                                                "jobs"
+                                                              )
+                                                            )
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "th",
+                                                        {
+                                                          staticClass: "title"
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            _vm._s(
+                                                              _vm.sum(
+                                                                item.packs,
+                                                                "cutaways"
+                                                              )
+                                                            )
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "th",
+                                                        {
+                                                          staticClass: "title"
+                                                        },
+                                                        [_vm._v(" ")]
+                                                      )
+                                                    ]
+                                                  )
+                                                ]
+                                              )
+                                            ],
+                                            2
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
+                                }),
+                                1
+                              )
+                            ]
+                          }
+                        }
+                      ],
+                      null,
+                      false,
+                      2390727274
+                    )
+                  })
+                : _vm._e()
+            ],
+            1
+          ),
           _vm._v(" "),
           _c(
             "v-col",
             { attrs: { cols: "12", md: "4" } },
             [
-              _vm.dailypacks
-                ? _c("v-data-table", {
-                    staticClass: "no-footer-table",
-                    attrs: {
-                      headers: _vm.totalsHeaders,
-                      items: _vm.dailypacks.packsReport,
-                      "items-per-page": 10,
-                      flat: ""
-                    }
-                  })
-                : _vm._e(),
-              _vm._v(" "),
-              _c("p", [_c("sub", [_vm._v("Reason")])])
+              _vm.packsReport && _vm.packsReport.length > 0
+                ? _c(
+                    "v-list",
+                    [
+                      _c(
+                        "v-list-item",
+                        [
+                          _c("v-list-item-content", [
+                            _vm._v("Total Pack Jobs")
+                          ]),
+                          _vm._v(" "),
+                          _c(
+                            "v-list-item-content",
+                            { staticClass: "align-end" },
+                            [
+                              _vm._v(
+                                "\n\n                      " +
+                                  _vm._s(
+                                    _vm.packsReport
+                                      ? _vm.packsReport[0].jobs
+                                      : 0
+                                  ) +
+                                  "\n                    "
+                              )
+                            ]
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-list-item",
+                        [
+                          _c("v-list-item-content", [
+                            _vm._v("Completed Jumps")
+                          ]),
+                          _vm._v(" "),
+                          _c(
+                            "v-list-item-content",
+                            { staticClass: "align-end" },
+                            [
+                              _vm._v(
+                                "\n                      " +
+                                  _vm._s(
+                                    _vm.totalJumps ? _vm.totalJumps.Complete : 0
+                                  ) +
+                                  "\n                    "
+                              )
+                            ]
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-list-item",
+                        [
+                          _c("v-list-item-content", [_vm._v("Discrepancy")]),
+                          _vm._v(" "),
+                          _c(
+                            "v-list-item-content",
+                            { staticClass: "align-end" },
+                            [
+                              _vm._v(
+                                "\n                      " +
+                                  _vm._s(
+                                    _vm.packsReport
+                                      ? _vm.packsReport[0].discrepancy
+                                      : 0
+                                  ) +
+                                  "\n                    "
+                              )
+                            ]
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-list-item",
+                        [
+                          _c("v-list-item-content", [
+                            _vm._v(
+                              "\n                  Reason \n\n                "
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c(
+                            "v-list-item-content",
+                            { staticClass: "align-end" },
+                            [
+                              _vm._v(
+                                "\n                  " +
+                                  _vm._s(
+                                    _vm.packsReport
+                                      ? _vm.packsReport[0].reason
+                                      : " "
+                                  ) +
+                                  "\n"
+                              ),
+                              _c(
+                                "v-btn",
+                                {
+                                  attrs: { icon: "", small: "" },
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.editReason(_vm.packsReport[0])
+                                    }
+                                  }
+                                },
+                                [_c("v-icon", [_vm._v("mdi-pencil")])],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                : _vm._e()
             ],
             1
           )
@@ -33555,7 +33959,7 @@ var render = function() {
                             _vm._v(" "),
                             _c("v-text-field", {
                               attrs: {
-                                disabled: !p.self,
+                                disabled: !p.sel,
                                 label: "Cutaways",
                                 type: "number"
                               },
@@ -33600,11 +34004,6 @@ var render = function() {
                               readonly: "",
                               label: "Total Jobs",
                               type: "number"
-                            },
-                            on: {
-                              change: function($event) {
-                                return _vm.calcDiscrepancy()
-                              }
                             },
                             model: {
                               value: _vm.totalJobs,
@@ -108863,9 +109262,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       return state.dailypacks.packsReport;
     },
     activePackers: function activePackers(state) {
-      return state.dailypacks.packers ? state.dailypacks.packers.filter(function (p) {
-        return p.status == 1;
-      }) : [];
+      return state.dailypacks.packers; // return state.dailypacks.packers ? state.dailypacks.packers.filter(p => {
+      //     return p.status == 1
+      //   }) : []
     },
     totalJobs: function totalJobs(state) {
       return state.dailypacks ? _this.sum(state.dailypacks.packers, 'jobs') : 0;

@@ -9,6 +9,9 @@ use DateTime;
 use DatePeriod;
 use DateInterval;
 
+use Illuminate\Support\Facades\DB; 
+use Illuminate\Database\Eloquent\Builder;
+
 class ComponentController extends Controller
 {
     /**
@@ -21,6 +24,58 @@ class ComponentController extends Controller
          return Component::all()->load('component_type','rigs');
 
     }
+
+
+    public function updateJumpsCount(Request $request)
+    {
+
+DB::enableQueryLog(); // Enable query log
+        $packedRigs = collect($request->packedRigs)->each(function($packedRig, $k) {
+
+             
+            $components = Component::whereHas('rigs', function (Builder $query) use($packedRig) {
+                $query->where('rigs.id', $packedRig['rig_id']);
+            })->get(); 
+
+            $jobs = $packedRig['jobs'];
+
+            $newValues = $components->each( function($item, $key) use ($jobs) {
+
+
+                     $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : 0;
+                     $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
+
+                 });
+
+
+            $components->each(function ($c, $k) use ($newValues) { $c->update([
+                    'jumpsLeft' => $newValues[$k]->jumpsLeft ?? null,
+                    'jumps' => $newValues[$k]->jumps ?? null, 
+                ]);
+
+            });
+
+
+
+  
+       // $components = Component::whereHas('rigs', function (Builder $query) {
+       //      $query->whereIn('rigs.id', [8]);
+       //  })->get();
+
+    //$components =x $components->load('rigs');
+
+  //  return $components;
+
+ //var_dump($newValues);
+
+//             
+
+//             });
+        });
+     dd(DB::getQueryLog()); 
+    }
+
+
 
     /**
      * Store a newly created component in storage.

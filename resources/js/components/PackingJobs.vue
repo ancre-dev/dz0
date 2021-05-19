@@ -7,15 +7,25 @@
 
        <v-spacer></v-spacer>
 
-    
           <v-btn
               icon
               color="accent-2"
               class="blue--text"
-              v-if="packsReport == 0"
+              v-if="packsReport && packsReport.length == 0"
               @click="logInfo()"
             >
               <v-icon>mdi-clipboard-edit-outline</v-icon>
+            </v-btn>
+
+
+          <v-btn
+              icon
+              class="blue--text"
+              v-else-if="packsReport && (packsReport.length == 1 && activePackers.length > 0)"
+              
+              @click="editReport(packsReport[0])"
+            >
+              <v-icon>mdi-clipboard-edit</v-icon>
             </v-btn>
 
     </v-toolbar>
@@ -23,23 +33,12 @@
 
             <v-col cols="12" md="8">
 
-<!--
-    <v-data-iterator v-if="packers"
-      :items="dailypacks.packers"
+
+    <v-data-iterator v-if="packsReport"
+      :items="dailypacks.packs"
 
       hide-default-footer
     >
-      <template v-slot:header>
-        <v-toolbar
-          class="mb-2"
-          color="indigo darken-5"
-          dark
-          flat
-        >
-          <v-toolbar-title>This is a header</v-toolbar-title>
-        </v-toolbar>
-      </template>
-
       <template v-slot:default="{ items }">
         <v-row>
           <v-col
@@ -57,7 +56,8 @@
                 <v-spacer></v-spacer>
 
                 <v-btn class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
-           <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
+           <v-icon>mdi-plus</v-icon></v-btn>
+           
           <v-btn class="blue--text" v-else icon small @click="edit(item)">
             <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
               </v-card-title>
@@ -74,70 +74,28 @@
                     flat
                     >
          <template v-slot:item.actions="{ item }">
-          <v-btn class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
-           <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
-          <v-btn class="blue--text" v-else icon small @click="edit(item)">
-            <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
-        </template> 
-                    </v-data-table> 
+          
+          <v-btn class="red--text" icon small @click="undo(item)">
+            <v-icon center>mdi-undo-variant</v-icon></v-btn>
+          </template> 
+          <template slot="body.append">
+                      <tr class="blue--text">
+                        <th class="title">&nbsp;</th>
+                        <th class="title">{{ sum(item.packs, 'jobs') }}</th>
+                        <th class="title">{{ sum(item.packs, 'cutaways') }}</th>
+                        <th class="title">&nbsp;</th>
+                        
+                    </tr>
+                  </template>
 
+      </v-data-table> 
 
-               <v-list dense>
-                <v-list-item>
-                  <v-list-item-content>Calories:</v-list-item-content>
-                  <v-list-item-content class="align-end">
-                    {{ item.calories }}
-                  </v-list-item-content>
-                </v-list-item>
-
-                <v-list-item>
-                  <v-list-item-content>Fat:</v-list-item-content>
-                  <v-list-item-content class="align-end">
-                    {{ item.fat }}
-                  </v-list-item-content>
-                </v-list-item>
-
-                <v-list-item>
-                  <v-list-item-content>Carbs:</v-list-item-content>
-                  <v-list-item-content class="align-end">
-                    {{ item.carbs }}
-                  </v-list-item-content>
-                </v-list-item>
-
-                <v-list-item>
-                  <v-list-item-content>Protein:</v-list-item-content>
-                  <v-list-item-content class="align-end">
-                    {{ item.protein }}
-                  </v-list-item-content>
-                </v-list-item>
-
-                <v-list-item>
-                  <v-list-item-content>Sodium:</v-list-item-content>
-                  <v-list-item-content class="align-end">
-                    {{ item.sodium }}
-                  </v-list-item-content>
-                </v-list-item>
-
-                <v-list-item>
-                  <v-list-item-content>Calcium:</v-list-item-content>
-                  <v-list-item-content class="align-end">
-                    {{ item.calcium }}
-                  </v-list-item-content>
-                </v-list-item>
-
-                <v-list-item>
-                  <v-list-item-content>Iron:</v-list-item-content>
-                  <v-list-item-content class="align-end">
-                    {{ item.iron }}
-                  </v-list-item-content>
-                </v-list-item>
-              </v-list> 
             </v-card>
           </v-col>
         </v-row>
       </template>
 
-    </v-data-iterator>-->
+    </v-data-iterator>
               
         
           </v-col>
@@ -146,16 +104,45 @@
           <v-col cols="12" md="4">
 
 
-                 <v-data-table v-if="dailypacks"
-                class="no-footer-table"
-                    :headers="totalsHeaders"
-                    :items="dailypacks.packsReport"
-                    :items-per-page="10"
-                    flat
-                    >
-                    </v-data-table> 
 
-              <p><sub>Reason</sub></p>
+        <v-list v-if="packsReport && packsReport.length > 0">
+
+            <v-list-item>
+              <v-list-item-content>Total Pack Jobs</v-list-item-content>
+                <v-list-item-content class="align-end">
+
+                      {{ packsReport ? packsReport[0].jobs : 0 }}
+                    </v-list-item-content>
+                  </v-list-item>
+            <v-list-item>
+              <v-list-item-content>Completed Jumps</v-list-item-content>
+                <v-list-item-content class="align-end">
+                      {{ totalJumps ? totalJumps.Complete : 0 }}
+                    </v-list-item-content>
+                  </v-list-item>
+              <v-list-item>
+              <v-list-item-content>Discrepancy</v-list-item-content>
+                <v-list-item-content class="align-end">
+                      {{ packsReport ? packsReport[0].discrepancy : 0 }}
+                    </v-list-item-content>
+                  </v-list-item>
+
+                <v-list-item>
+                <v-list-item-content>
+                  Reason 
+
+                </v-list-item-content>
+                <v-list-item-content class="align-end">
+                  {{ packsReport ? packsReport[0].reason : " " }}
+<v-btn icon small @click="editReason(packsReport[0])">
+                  <v-icon>mdi-pencil</v-icon> 
+                </v-btn>
+                      
+                    </v-list-item-content>
+                  </v-list-item>
+
+        </v-list>
+
           </v-col>
 
     </v-row>
@@ -187,6 +174,7 @@
                                   
 
                           <fieldset v-for="(p, index) in editedItem.packedRigs" class="inline-form input-3">
+
                             <v-checkbox 
                               v-model="p.sel"
                               :label="'Rig '+ p.rig"
@@ -196,7 +184,7 @@
                              label="Pack Jobs" v-model.number="p.jobs" type="number"
                             
                                               ></v-text-field>
-                            <v-text-field  :disabled="!p.self"
+                            <v-text-field  :disabled="!p.sel"
                             label="Cutaways" v-model.number="p.cutaways" type="number"
                                               ></v-text-field>
                            
@@ -208,7 +196,7 @@
                             <v-text-field readonly label="Completed Jumps" v-model.number="totalJumps.Complete" type="number"
                                               ></v-text-field>
                             <v-text-field
-                            v-model.number="totalJobs" @change="calcDiscrepancy()"
+                            v-model.number="totalJobs"
                              readonly label="Total Jobs"  type="number"
                                               ></v-text-field>
                             <v-text-field 
@@ -243,18 +231,18 @@
             return {
 
               headers : [
-                  { text : "Rig", align: 'left', value: "rig", sortable : false },
+                  { text : "Rig", align: 'left', value: "rig.name", sortable : false },
                   { text : "Jobs", align: 'left', value: "jobs", sortable : false },
                   { text : "Cutaways", align: 'left', value: "cutaways", sortable : false },
                   // { text : "Oil", align: 'left', value: "oil", sortable : false },
                   // { text : "Fuel", align: 'left', value: "fuel", sortable : false },
                   // { text : "Squawks", align: 'left', value: "squawks", sortable : false },
-                  // { text : "", align: 'left', value: "actions", sortable : false },
+                   { text : "", align: 'left', value: "actions", sortable : false },
               ],
 
 
               totalsHeaders : [
-                { text : "Pack Jobs", align: 'left', value: 'packs', sortable : true },
+                { text : "Total Jobs", align: 'left', value: 'jobs', sortable : true },
                 { text : "Completed Jumps", align: 'left', value: 'jumps', sortable : true },
                 { text : "Discrepancy", align: 'left', value: 'discrepancy', sortable : true }
               ],
@@ -318,7 +306,7 @@
 
            packsReport() {
 
-            return this.$store.getters.dailyPacksReport
+            return this.$store.getters.dailyPacksReport || null
 
            },
 
@@ -328,15 +316,15 @@
            },
 
 
-           // packedRigs () {
+           packedRigs () {
 
-           //  return this.packers ? this.packers.filter((el) => { 
+            return this.editedItem.packedRigs ? this.editedItem.packedRigs.filter((el) => { 
 
-           //      return el.rig_id
+                return el.sel
 
-           //    }) : 0
+              }) : []
 
-           // },
+           },
 
 
            totalJumps () {
@@ -347,9 +335,10 @@
 
            totalJobs () {
 
-            const totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs,'jobs') : 0
+            const totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs,'jobs') + this.editedItem.jobs : 0
 
-            this.editedItem.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0
+
+            this.editedItem.discrepancy = this.totalJumps ? (this.totalJumps.Complete - totalJobs) : 0
 
             return totalJobs
            },
@@ -389,6 +378,10 @@
 
         methods: {
 
+          undo(item) {
+
+          },
+
           calcDiscrepancy(val) {
             console.log(val)
           },
@@ -399,7 +392,8 @@
           
             const fields = [],
             selectedPacker = this.editedItem.packer_id,
-            defaultPackField = this.defaultPack
+            defaultPackField = this.defaultPack,
+            currentDate = this.currentDate
 
 
             this.onlineRigs.forEach(function (r){
@@ -409,6 +403,7 @@
               field.rig_id = r.id
               field.packer_id = selectedPacker
               field.rig = r.rig
+              field.packDate = currentDate
               fields.unshift(field)
             })
 
@@ -425,20 +420,46 @@
           },
 
 
-          // edit(item) { 
+          editReport(item) { 
 
-          //       this.editedIndex = this.packers.indexOf(item);
-          //       this.editedItem = Object.assign({}, item)
+                this.editedIndex = this.packsReport.indexOf(item)
+                item.packedRigs = this.makeFields()
 
-          //       this.dialog = true
-          //   },
+                this.editedItem = Object.assign({}, item)
 
-          // logInfo(item) {
+                
+                this.dialog = true
+            },
 
-          //   this.editedItem.plain_id = item.plainID
-          //   this.dialog = true
 
-          // },
+            editReason(item) {
+
+              const reason = prompt('Enter the Reason for Discrepancy')
+
+              if ( reason ) {
+
+                this.editedIndex = this.packsReport.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+                this.editedItem.reason = reason
+
+                  axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem)
+
+                        .then( response => {
+                            
+                            this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
+
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+
+
+              }
+            },
+
 
           close () {
 
@@ -460,11 +481,12 @@
 
 
                 if (this.editedIndex > -1) {
-                    axios.put('/api/packing_jobs/' + this.editedItem.logID, this.editedItem)
+
+                    axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem)
 
                         .then( response => {
                             
-                            //Object.assign(this.onlineRigs[this.editedIndex], this.editedItem)
+                            this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
 
                             this.close();
                             

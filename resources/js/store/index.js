@@ -668,17 +668,18 @@ export default new Vuex.Store({
 
 
         dailyPacksReport : state => {
+
             return state.dailypacks.packsReport
         },
 
         activePackers : state => {
 
+            return state.dailypacks.packers
+            // return state.dailypacks.packers ? state.dailypacks.packers.filter(p => {
 
-            return state.dailypacks.packers ? state.dailypacks.packers.filter(p => {
+            //     return p.status == 1
 
-                return p.status == 1
-
-              }) : []
+            //   }) : []
         },
 
 
