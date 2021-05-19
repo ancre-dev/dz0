@@ -352,7 +352,7 @@
 
             this.editedItem.discrepancy = this.totalJumps ? (this.totalJumps.Complete - totalJobs) : 0
 
-            return totalJobs
+            return totalJobs || 0
            },
 
 
@@ -415,6 +415,8 @@
               fields.unshift(field)
             })
 
+            fields[0].sel = true //just to preselect at least one
+
             return fields
           },
 
@@ -448,15 +450,14 @@
 
               
               this.rigIDsByPacker = this.getRigIDsByPacker(item.packs)
-
               item.packedRigs = this.makeFields()
-             // console.log(item.packedRigs)
+
               
                 this.editedIndex = this.packJobs.indexOf(item)
                 this.editedItem = Object.assign({}, item)
 
                 this.editedItem.packer_id = item.id
-                
+                this.editedItem.jobs = this.packsReport[0].jobs
                 
                  this.dialog = true
 

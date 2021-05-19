@@ -3685,7 +3685,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     totalJobs: function totalJobs() {
       var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') + this.editedItem.jobs : 0;
       this.editedItem.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0;
-      return totalJobs;
+      return totalJobs || 0;
     },
     discrepancy: function discrepancy() {
       return this.totalJobs && this.totalJumps ? this.totalJumps - this.totalJobs : 0;
@@ -3720,6 +3720,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         field.packDate = currentDate;
         fields.unshift(field);
       });
+      fields[0].sel = true; //just to preselect at least one
+
       return fields;
     },
     logInfo: function logInfo(item) {
@@ -3739,11 +3741,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     addJobs: function addJobs(item) {
       this.rigIDsByPacker = this.getRigIDsByPacker(item.packs);
-      item.packedRigs = this.makeFields(); // console.log(item.packedRigs)
-
+      item.packedRigs = this.makeFields();
       this.editedIndex = this.packJobs.indexOf(item);
       this.editedItem = Object.assign({}, item);
       this.editedItem.packer_id = item.id;
+      this.editedItem.jobs = this.packsReport[0].jobs;
       this.dialog = true;
     },
     editReason: function editReason(item) {
