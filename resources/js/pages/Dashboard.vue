@@ -76,10 +76,9 @@
               items : [
               { path: '/instructors', title: 'Instructors' },
               { path: '/pilots', title: 'Pilots' },
+              { path: '/packers', title: 'Packers' },
               { path: '/aircrafts', title: 'Aircrafts' },
               { path: '/rigs', title: 'Rigs' },
-              { path: '/packers', title: 'Packers' },
-              
               ]
            },
            {

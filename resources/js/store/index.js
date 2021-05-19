@@ -683,11 +683,11 @@ export default new Vuex.Store({
         },
 
 
-        totalJobs : state => {
+       packs : state => {
 
-                return state.dailypacks ? this.sum(state.dailypacks.packers,'jobs') : 0
-              
-            },
+        return state.dailypacks.packs
+
+       },
 
         totalJumps : state => {
             return state.dailysales.totalJumps

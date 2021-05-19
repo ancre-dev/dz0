@@ -54,6 +54,7 @@ class PackerController extends Controller
         return $packer;
     }
 
+
     public function updateStatus(Request $request, $id)
     {
         $packer = Packer::find($id);
@@ -63,6 +64,12 @@ class PackerController extends Controller
          return $packer;
     }
 
+
+    public function addJobs(Request $request, $id) 
+    {
+        $packer = Packer::find($request->packer_id);
+        return $packer->packs()->createMany($request->packedRigs);
+    }
 
     /**
      * Remove the specified resource from storage.

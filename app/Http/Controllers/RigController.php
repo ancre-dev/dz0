@@ -94,51 +94,6 @@ class RigController extends Controller
     }
 
 
-    public function updateComponents(Request $request) {
-
-
-      //  return  Rig::whereIn("id",$request->rigs)->components;
-
-
-       // $components = Component::with('rig')
-
-
-
-
-        // $packer = Packer::find($id);
-        // $packer->packs()->createMany($reportRequest->packedRigs);
-
-         // $components = $rigs->components->each( function($item, $key) use($jobs) {
-
-         //        var_dump($item);
-         //        $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : 0;
-         //        $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
-
-         //    });
-
-
-         //    $rigs->components->each(function ($c, $k) use ($components) { $c->update([
-         //            'jumpsLeft' => $components[$k]->jumpsLeft ?? null,
-         //            'jumps' => $components[$k]->jumps ?? null, 
-         //        ]);
-
-         //        });
-
-
-    //     $packedRigs = collect($reportRequest->packedRigs)->map( function($item, $key) {
-
-    //         $rig = Rig::find($reportRequest->rig_id);
-
-    //        
-
-    // });
-
-        // $rig->refresh();
-
-        // return $rig->components();
-
-    } 
-
     /**
      * Remove the specified resource from storage.
      *

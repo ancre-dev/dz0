@@ -29,11 +29,11 @@ class ComponentController extends Controller
     public function updateJumpsCount(Request $request)
     {
 
-DB::enableQueryLog(); // Enable query log
-        $packedRigs = collect($request->packedRigs)->each(function($packedRig, $k) {
+//DB::enableQueryLog(); // Enable query log
+        $packedRigs = collect($request->packedRigs)->each(function ($packedRig, $k) {
 
              
-            $components = Component::whereHas('rigs', function (Builder $query) use($packedRig) {
+            $components = Component::whereHas('rigs', function (Builder $query) use ($packedRig) {
                 $query->where('rigs.id', $packedRig['rig_id']);
             })->get(); 
 
@@ -56,23 +56,8 @@ DB::enableQueryLog(); // Enable query log
             });
 
 
-
-  
-       // $components = Component::whereHas('rigs', function (Builder $query) {
-       //      $query->whereIn('rigs.id', [8]);
-       //  })->get();
-
-    //$components =x $components->load('rigs');
-
-  //  return $components;
-
- //var_dump($newValues);
-
-//             
-
-//             });
         });
-     dd(DB::getQueryLog()); 
+     //dd(DB::getQueryLog()); 
     }
 
 

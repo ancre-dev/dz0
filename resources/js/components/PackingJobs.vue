@@ -34,7 +34,7 @@
             <v-col cols="12" md="8">
 
 
-    <v-data-iterator v-if="packsReport"
+    <v-data-iterator v-if="packJobs"
       :items="dailypacks.packs"
 
       hide-default-footer
@@ -55,13 +55,10 @@
 
                 <v-spacer></v-spacer>
 
-                <v-btn class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
-           <v-icon>mdi-plus</v-icon></v-btn>
-           
-          <v-btn class="blue--text" v-else icon small @click="edit(item)">
-            <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
+                <v-btn class="blue--text" v-if="!item.logID" icon small @click="addJobs(item)">
+                  <v-icon>mdi-plus</v-icon>
+                </v-btn>
               </v-card-title>
-
 
               <v-divider></v-divider>
 
@@ -106,7 +103,12 @@
 
 
         <v-list v-if="packsReport && packsReport.length > 0">
-
+            <v-list-item>
+              <v-list-item-content>Completed Jumps</v-list-item-content>
+                <v-list-item-content class="align-end">
+                      {{ totalJumps ? totalJumps.Complete : 0 }}
+                    </v-list-item-content>
+                  </v-list-item>
             <v-list-item>
               <v-list-item-content>Total Pack Jobs</v-list-item-content>
                 <v-list-item-content class="align-end">
@@ -114,12 +116,7 @@
                       {{ packsReport ? packsReport[0].jobs : 0 }}
                     </v-list-item-content>
                   </v-list-item>
-            <v-list-item>
-              <v-list-item-content>Completed Jumps</v-list-item-content>
-                <v-list-item-content class="align-end">
-                      {{ totalJumps ? totalJumps.Complete : 0 }}
-                    </v-list-item-content>
-                  </v-list-item>
+            
               <v-list-item>
               <v-list-item-content>Discrepancy</v-list-item-content>
                 <v-list-item-content class="align-end">
@@ -134,7 +131,7 @@
                 </v-list-item-content>
                 <v-list-item-content class="align-end">
                   {{ packsReport ? packsReport[0].reason : " " }}
-<v-btn icon small @click="editReason(packsReport[0])">
+                      <v-btn icon small @click="editReason(packsReport[0])">
                   <v-icon>mdi-pencil</v-icon> 
                 </v-btn>
                       
@@ -153,13 +150,13 @@
                   
                         <v-toolbar>
                                 <v-toolbar-title>
-                                    <span class="headline">Packing Jobs</span>
+                                    <span class="headline">{{formTitle}}</span>
                                 </v-toolbar-title>
                                 <v-spacer></v-spacer>
                             </v-toolbar>
                         <v-card-text>
-
-                          <v-select v-if="activePackers"
+ {{rigIDsByPacker}}
+                          <v-select v-if="rigIDsByPacker.length == 0"
                                     v-model="editedItem.packer_id"
                                         :items="activePackers"
                                         item-text="name"
@@ -209,8 +206,8 @@
                         </v-card-text>
                         <v-card-actions>
                             <v-spacer></v-spacer>
-                            <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                            <v-btn color="blue darken-1" type="submit" :disabled="!valid">Save</v-btn>
+                            <v-btn :loading="saving" color="blue darken-1" text @click="close">Cancel</v-btn>
+                            <v-btn :loading="saving" color="blue darken-1" type="submit" :disabled="!valid">Save</v-btn>
                         </v-card-actions>
                     </v-card>
                     </v-form>
@@ -252,12 +249,14 @@
               reqNumber : [v => Number.isInteger(Number(v)) && v > 0 || "The value must be an integer number"],
 
               packerRules:[
-                        v => !!v || 'Please select an Instructor',
+                        v => !!v || 'Please select a Packer',
                       ],
 
               dialog : false,
               valid : false,
               editedIndex: -1,
+
+              saving : false,
 
               //selectedPacker : null,
 
@@ -270,7 +269,6 @@
                 
               },
 
-
               defaultPack : {
                 jobs : 0,
                 cutaways : 0,
@@ -278,7 +276,9 @@
                 rig_id : null,
                 packer_id : null,
                 packDate : this.currentDate
-              }
+              },
+
+              rigIDsByPacker : []
 
             }
         },
@@ -304,6 +304,12 @@
 
            },
 
+           filteredRigs() {
+
+              return this.onlineRigs.filter((r) => { return !this.rigIDsByPacker.includes(r.id) }) || []
+
+           },
+
            packsReport() {
 
             return this.$store.getters.dailyPacksReport || null
@@ -313,6 +319,12 @@
 
            activePackers() {
             return this.$store.getters.activePackers
+           },
+
+
+           packJobs() {
+
+            return this.$store.getters.packs || null
            },
 
 
@@ -350,9 +362,10 @@
 
             },
 
-            // formTitle () {
-            //     return this.editedIndex === -1 ? 'Packing Jobs' + this.editedItem.name : 'Packing Jobs by ' + this.editedItem.name
-            // },
+            formTitle () {
+
+                return this.rigIDsByPacker.length == 0 ? 'Add Packing Jobs' : 'Add Packing Jobs to ' + this.editedItem.name
+            },
 
             currentDate () {
               return this.$store.state.currentDate
@@ -370,9 +383,7 @@
                 val || this.close()
             },
 
-        selectedPacker  (val) {
-            console.log(val)
-          },
+      
       },
         
 
@@ -382,9 +393,6 @@
 
           },
 
-          calcDiscrepancy(val) {
-            console.log(val)
-          },
 
           
           makeFields() {
@@ -396,7 +404,7 @@
             currentDate = this.currentDate
 
 
-            this.onlineRigs.forEach(function (r){
+            this.filteredRigs.forEach(function (r){
 
               const field = Object.assign({}, defaultPackField)
 
@@ -407,9 +415,7 @@
               fields.unshift(field)
             })
 
-
-
-          return fields
+            return fields
           },
 
           logInfo(item) { 
@@ -430,6 +436,33 @@
                 
                 this.dialog = true
             },
+
+            getRigIDsByPacker(packerJobs) {
+
+              return packerJobs.map(function(r){ return r.rig_id }) || []
+
+            },
+
+
+            addJobs(item) {
+
+              
+              this.rigIDsByPacker = this.getRigIDsByPacker(item.packs)
+
+              item.packedRigs = this.makeFields()
+             // console.log(item.packedRigs)
+              
+                this.editedIndex = this.packJobs.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+                this.editedItem.packer_id = item.id
+                
+                
+                 this.dialog = true
+
+            },
+
+
 
 
             editReason(item) {
@@ -468,12 +501,18 @@
             this.$nextTick(() => {
               this.editedItem = Object.assign({}, this.defaultItem)
               this.editedIndex = -1
+
+              this.rigIDsByPacker = []
+
+            this.saving = false
                   
               })
           },
 
 
               saveReport () {
+
+                this.saving = true
 
                 this.editedItem.packDate = this.currentDate
                 this.editedItem.jobs = this.totalJobs
@@ -485,10 +524,9 @@
                     axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem)
 
                         .then( response => {
-                            
-                            this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
 
-                            this.close();
+                          this.updateJumpsCount()
+                            
                             
                         })
                         .catch( err => {
@@ -502,9 +540,11 @@
                     axios.post('/api/packing_jobs', this.editedItem)
                     .then( response => {
 
-                        this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
+                       // this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
 
-                        this.close();
+                       this.updateJumpsCount()
+
+                        // this.close();
                         
                     })
                     .catch( err => {
@@ -514,6 +554,24 @@
                 }
 
               },
+
+              updateJumpsCount() {
+
+                axios.put('/api/components/updateJumpsCount', this.editedItem)
+                              .then( response => {
+
+                                  this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
+
+                                
+                                  this.close()
+                                  
+                              })
+                              .catch( err => {
+                                  console.log( err )
+                              })
+
+              }
+
       
         
         }

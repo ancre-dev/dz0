@@ -32,15 +32,12 @@ class PackingJobController extends Controller
      */
     public function store(Request $request)
     {
+
         $log = PackingJob::create($request->all());
-
         
+        $packer = Packer::find($request->packer_id);
+        $packer->packs()->createMany($request->packedRigs);
 
-        //    $this->updateComponents($request);
-
-        // $components = collect($request->packedRigs)->map( function($item, $key) {
-
-        // });
 
         return $log;
         
@@ -63,24 +60,8 @@ class PackingJobController extends Controller
 
         {
             $updatedReport = $report->update($request->all());
-            // $packer = Packer::find($request->packer_id);
-            // $packer->packs()->createMany($request->packedRigs);
-
-
-            $this->updateComponents($request);
-
-        //     $components = $rig->components()->map( function($item, $key) use($jobs) {
-
-        //     $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : $jobs;
-        //     $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
-
-            
-
-        // });
-            //$this->updateComponents($request->packedRigs['rig_id'], $request->packedRigs['jobs']);
-
-
-
+            $packer = Packer::find($request->packer_id);
+            $packer->packs()->createMany($request->packedRigs);
 
 
         } else {
