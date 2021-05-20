@@ -1,6 +1,10 @@
 <template>
  <nav class="navDays">
-   <v-dialog @keydown.esc="dialog = false" v-model="dialog">
+
+   <v-dialog @keydown.esc="dialog = false" v-model="dialog" color="white">
+    
+    
+
     <v-date-picker
             v-model="day"
             :first-day-of-week="4"
@@ -46,10 +50,12 @@ import { mapState } from 'vuex'
 
     data() {
             return {
-
-              day : new Date().toISOString().substr(0, 10),
+       
+              
+              day : new Date().yyyymmdd(),
+              
               dialog : false,
-              nowDate: new Date().toISOString().slice(0,10),
+              nowDate: new Date().yyyymmdd(),
 
               daysNav : false,
 
@@ -82,8 +88,6 @@ import { mapState } from 'vuex'
           day (val) {
                const date = new Date(val + "T00:00:00")
               this.viewingToday = date.isToday() ? true : false
-
-//console.log("day val ", val)
 
 
              this.$store.commit('SET_CURRENTDATE', val)

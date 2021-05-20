@@ -2589,6 +2589,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.put('/api/components/reset/' + this.editedItem.id, this.editedItem).then(function (response) {
           _this5.editedItem.nextInspectionDate = response.data.nextInspectionDate;
           _this5.editedItem.lastInspectionDate = response.data.lastInspectionDate;
+          _this5.editedItem.jumps = response.data.jumps;
+          _this5.editedItem.jumpsLeft = response.data.jumpsLeft;
           Object.assign(_this5.components[_this5.editedIndex], _this5.editedItem);
 
           if (_this5.editedItem.rigs.length > 0) {
@@ -2978,13 +2980,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      day: new Date().toISOString().substr(0, 10),
+      day: new Date().yyyymmdd(),
       dialog: false,
-      nowDate: new Date().toISOString().slice(0, 10),
+      nowDate: new Date().yyyymmdd(),
       daysNav: false,
       viewingToday: true
     };
@@ -2999,8 +3005,7 @@ __webpack_require__.r(__webpack_exports__);
   watch: {
     day: function day(val) {
       var date = new Date(val + "T00:00:00");
-      this.viewingToday = date.isToday() ? true : false; //console.log("day val ", val)
-
+      this.viewingToday = date.isToday() ? true : false;
       this.$store.commit('SET_CURRENTDATE', val);
       this.$emit('reloadData', val);
       this.dialog = false;
@@ -3740,12 +3745,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }) || [];
     },
     addJobs: function addJobs(item) {
-      this.rigIDsByPacker = this.getRigIDsByPacker(item.packs);
-      item.packedRigs = this.makeFields();
-      this.editedIndex = this.packJobs.indexOf(item);
-      this.editedItem = Object.assign({}, item);
+      this.rigIDsByPacker = this.getRigIDsByPacker(item.packs); // item.packedRigs = this.makeFields()
+      //this.editedIndex = this.packJobs.indexOf(item)
+
+      this.editedIndex = 0;
+      this.editedItem = Object.assign({}, this.packsReport[0]); // this.editedItem
+
       this.editedItem.packer_id = item.id;
-      this.editedItem.jobs = this.packsReport[0].jobs;
+      this.editedItem.packedRigs = this.makeFields();
       this.dialog = true;
     },
     editReason: function editReason(item) {
@@ -32835,6 +32842,7 @@ var render = function() {
       _c(
         "v-dialog",
         {
+          attrs: { color: "white" },
           on: {
             keydown: function($event) {
               if (
@@ -33906,11 +33914,6 @@ var render = function() {
                   _c(
                     "v-card-text",
                     [
-                      _vm._v(
-                        "\n " +
-                          _vm._s(_vm.rigIDsByPacker) +
-                          "\n                          "
-                      ),
                       _vm.rigIDsByPacker.length == 0
                         ? _c("v-select", {
                             attrs: {
@@ -104562,6 +104565,8 @@ Date.prototype.yyyymmdd = function () {
 
 Date.prototype.isToday = function () {
   var today = new Date();
+  console.log("isToday", today);
+  console.log("isToday", today.toString().substr(0, 10));
   return this.getDate() === today.getDate() && this.getMonth() === today.getMonth() && this.getFullYear() === today.getFullYear();
 };
 
@@ -108247,7 +108252,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     plain_logs: [],
     dailysales: [],
     isToday: true,
-    currentDate: new Date().toISOString().substr(0, 10),
+    currentDate: new Date().yyyymmdd(),
     currentDateObj: null,
     salesreport: [],
     logsbyplainrange: [],

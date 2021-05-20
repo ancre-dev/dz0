@@ -446,6 +446,9 @@
 
                         this.editedItem.nextInspectionDate = response.data.nextInspectionDate
                         this.editedItem.lastInspectionDate = response.data.lastInspectionDate
+                        this.editedItem.jumps = response.data.jumps
+                        this.editedItem.jumpsLeft = response.data.jumpsLeft
+
 
 
                             Object.assign(this.components[this.editedIndex], this.editedItem)

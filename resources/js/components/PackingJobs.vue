@@ -155,7 +155,7 @@
                                 <v-spacer></v-spacer>
                             </v-toolbar>
                         <v-card-text>
- {{rigIDsByPacker}}
+
                           <v-select v-if="rigIDsByPacker.length == 0"
                                     v-model="editedItem.packer_id"
                                         :items="activePackers"
@@ -450,14 +450,16 @@
 
               
               this.rigIDsByPacker = this.getRigIDsByPacker(item.packs)
-              item.packedRigs = this.makeFields()
+             // item.packedRigs = this.makeFields()
 
               
-                this.editedIndex = this.packJobs.indexOf(item)
-                this.editedItem = Object.assign({}, item)
+                //this.editedIndex = this.packJobs.indexOf(item)
+                this.editedIndex = 0
+                this.editedItem = Object.assign({}, this.packsReport[0])
 
+                // this.editedItem
                 this.editedItem.packer_id = item.id
-                this.editedItem.jobs = this.packsReport[0].jobs
+                this.editedItem.packedRigs = this.makeFields()
                 
                  this.dialog = true
 

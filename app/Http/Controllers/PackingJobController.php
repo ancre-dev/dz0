@@ -34,7 +34,7 @@ class PackingJobController extends Controller
     {
 
         $log = PackingJob::create($request->all());
-        
+
         $packer = Packer::find($request->packer_id);
         $packer->packs()->createMany($request->packedRigs);
 
@@ -112,6 +112,9 @@ class PackingJobController extends Controller
         return $meta;
 
     }
+
+
+    
 
     /**
      * Remove the specified resource from storage.

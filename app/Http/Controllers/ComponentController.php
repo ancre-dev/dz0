@@ -251,6 +251,7 @@ return  $last->addDays(180)->diffInDays($today);
     public function reset(Request $request, $id)
     {
         $component = Component::find($id);
+        $jumpNumCheck = $component->jumpNumCheck;
 
         $today = date('Y-m-d');
 
@@ -262,8 +263,8 @@ return  $last->addDays(180)->diffInDays($today);
                      'nextInspectionDate' => $nextInspectionDate,
                      'lastInspectionDate' => $today,
                      'lastCheckNotes' => $request->lastCheckNotes,
-
-
+                     'jumps' => 0, 
+                     'jumpsLeft' => $jumpNumCheck
                  ]);
 
             $component->component_logs()->create([
@@ -273,7 +274,9 @@ return  $last->addDays(180)->diffInDays($today);
 
             return [
                 'nextInspectionDate' => $nextInspectionDate->format('d M Y'),
-                'lastInspectionDate' => $today
+                'lastInspectionDate' => $today,
+                'jumps' => 0, 
+                'jumpsLeft' => $jumpNumCheck
             ];
 
 

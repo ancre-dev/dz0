@@ -31,7 +31,13 @@ Date.prototype.yyyymmdd = function() {
 };
 
 Date.prototype.isToday = function () {
+
+
     const today = new Date()
+
+    console.log("isToday",today)
+    console.log("isToday",today.toString().substr(0, 10))
+
     return this.getDate() === today.getDate() &&
     this.getMonth() === today.getMonth() &&
     this.getFullYear() === today.getFullYear();
@@ -70,7 +76,7 @@ Vue.mixin({
 
     getDefaultWeek() {
 
-              var now = new Date();
+              var now = new Date()
 
                var daysAfterLastThursday = (-7 + 4) - now.getDay(), // 7 = number of days in week, 4 = the thursdayIndex (0= sunday)
                currentMs = now.getTime(),
