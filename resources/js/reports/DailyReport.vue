@@ -28,12 +28,11 @@
             </v-row>
           </section>
 
-          <!-- <DailySales @logSales="openDialog" @editSalesReport="edit"/> -->
+          <DailySales @logSales="openDialog" @editSalesReport="edit"/>
           <v-subheader>Staff</v-subheader>
           Under Construction
-          <!-- <AircraftLogs /> -->
 
-
+          <AircraftLogs />
           <PackingJobs />
           <DayPicker @reloadData="loadData"/>
 
@@ -191,8 +190,8 @@
         },
 
         mounted () {
-        //  this.$store.dispatch('fetchSalesReportbyDate', 'today')
-        //  this.$store.dispatch('fetchPlainReportbyDate', 'today')
+          this.$store.dispatch('fetchSalesReportbyDate', 'today')
+          this.$store.dispatch('fetchPlainReportbyDate', 'today')
           
         },
 

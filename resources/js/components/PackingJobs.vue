@@ -195,7 +195,7 @@
                                               ></v-text-field>
                             <v-text-field 
                             label="Discrepancy" readonly
-                            v-model.number="editedItem.discrepancy" type="number"
+                            v-model.number="discrepancy" type="number"
                                               ></v-text-field>
 
                           </fieldset>
@@ -251,6 +251,7 @@
               editedIndex: -1,
 
               saving : false,
+              discrepancy : 0,
 
               //selectedPacker : null,
 
@@ -347,17 +348,17 @@
 
 // console.log(this.editedItem.jobs)
 
-            this.editedItem.discrepancy = this.totalJumps ? (this.totalJumps.Complete - totalJobs) : 0
+            this.discrepancy = this.totalJumps ? (this.totalJumps.Complete - totalJobs) : 0
 
             return totalJobs || 0
            },
 
 
-            discrepancy () {
+            // discrepancy () {
 
-              return ( this.totalJobs && this.totalJumps ) ? (this.totalJumps - this.totalJobs) : 0
+            //   return ( this.totalJobs && this.totalJumps ) ? (this.totalJumps - this.totalJobs) : 0
 
-            },
+            // },
 
             formTitle () {
 
@@ -534,10 +535,15 @@
 
                 this.saving = true
 
+                console.log("saveReport:", this.editedItem.discrepancy) 
+
                 this.editedItem.packDate = this.currentDate
                 this.editedItem.jobs = this.totalJobs
                 this.editedItem.packedRigs = this.packedRigs
+                this.editedItem.discrepancy = this.discrepancy
+                 console.log("saveReport:", this.editedItem.discrepancy) 
 
+                // return false
 
 
                 if (this.editedIndex > -1) {

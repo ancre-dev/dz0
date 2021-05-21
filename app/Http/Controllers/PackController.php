@@ -69,10 +69,13 @@ class PackController extends Controller
         $report = PackingJob::where('packDate', $p->packDate)->get();
 
         $minusJumps = $report[0]->jobs - $p->jobs;
-
+        $disc = $report[0]->discrepancy + $p->jobs;
         
 
-         if ( $report->toQuery()->update(['jobs' => $minusJumps]) ) {
+         if ( $report->toQuery()->update([
+            'jobs' => $minusJumps,
+            'discrepancy' => $disc
+        ]) ) {
 
                 return Pack::destroy($id);
 

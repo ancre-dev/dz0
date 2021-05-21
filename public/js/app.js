@@ -3632,6 +3632,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       valid: false,
       editedIndex: -1,
       saving: false,
+      discrepancy: 0,
       //selectedPacker : null,
       editedItem: {
         packedRigs: [],
@@ -3686,12 +3687,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       // console.log(this.editedItem.packedRigs)
       var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') + this.editedItem.jobs : 0; // console.log(this.editedItem.jobs)
 
-      this.editedItem.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0;
+      this.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0;
       return totalJobs || 0;
     },
-    discrepancy: function discrepancy() {
-      return this.totalJobs && this.totalJumps ? this.totalJumps - this.totalJobs : 0;
-    },
+    // discrepancy () {
+    //   return ( this.totalJobs && this.totalJumps ) ? (this.totalJumps - this.totalJobs) : 0
+    // },
     formTitle: function formTitle() {
       return this.rigIDsByPacker.length == 0 ? 'Add Packing Jobs' : 'Add Packing Jobs to ' + this.editedItem.name;
     },
@@ -3799,9 +3800,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this5 = this;
 
       this.saving = true;
+      console.log("saveReport:", this.editedItem.discrepancy);
       this.editedItem.packDate = this.currentDate;
       this.editedItem.jobs = this.totalJobs;
       this.editedItem.packedRigs = this.packedRigs;
+      this.editedItem.discrepancy = this.discrepancy;
+      console.log("saveReport:", this.editedItem.discrepancy); // return false
 
       if (this.editedIndex > -1) {
         axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -10887,7 +10891,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -10962,8 +10965,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }]
     };
   },
-  mounted: function mounted() {//  this.$store.dispatch('fetchSalesReportbyDate', 'today')
-    //  this.$store.dispatch('fetchPlainReportbyDate', 'today')
+  mounted: function mounted() {
+    this.$store.dispatch('fetchSalesReportbyDate', 'today');
+    this.$store.dispatch('fetchPlainReportbyDate', 'today');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
     dayTotals: function dayTotals() {
@@ -34056,15 +34060,11 @@ var render = function() {
                               type: "number"
                             },
                             model: {
-                              value: _vm.editedItem.discrepancy,
+                              value: _vm.discrepancy,
                               callback: function($$v) {
-                                _vm.$set(
-                                  _vm.editedItem,
-                                  "discrepancy",
-                                  _vm._n($$v)
-                                )
+                                _vm.discrepancy = _vm._n($$v)
                               },
-                              expression: "editedItem.discrepancy"
+                              expression: "discrepancy"
                             }
                           })
                         ],
@@ -43304,8 +43304,13 @@ var render = function() {
         1
       ),
       _vm._v(" "),
+      _c("DailySales", {
+        on: { logSales: _vm.openDialog, editSalesReport: _vm.edit }
+      }),
+      _vm._v(" "),
       _c("v-subheader", [_vm._v("Staff")]),
-      _vm._v("\n        Under Construction\n        "),
+      _vm._v("\n        Under Construction\n\n        "),
+      _c("AircraftLogs"),
       _vm._v(" "),
       _c("PackingJobs"),
       _vm._v(" "),
