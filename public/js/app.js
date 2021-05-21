@@ -7759,6 +7759,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchInstructors');
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
+    pilots: function pilots() {
+      return this.$store.state.pilots.filter(function (f) {
+        return f.status == 1;
+      });
+    },
+    instructors: function instructors() {
+      return this.$store.state.instructors.filter(function (f) {
+        return f.status == 1;
+      });
+    },
     flights: function flights() {
       var viewingToday = this.viewingToday;
       this.$store.state.flights.forEach(function (f) {

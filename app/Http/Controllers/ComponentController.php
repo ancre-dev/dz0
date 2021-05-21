@@ -45,14 +45,14 @@ class ComponentController extends Controller
                 if($action == 'add')
                 {                    
 
-                     $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : 0;
-                     $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
+                    $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : 0;
+                    $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
 
                  } else {
 
 
                     $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft + $jobs : 0;
-                     $item->jumps = $item->jumps ? $item->jumps - $jobs : $jobs;
+                    $item->jumps = $item->jumps ? $item->jumps - $jobs : $jobs;
 
                  }
 

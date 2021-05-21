@@ -589,6 +589,26 @@ import DayPicker from '../components/DayPicker.vue'
             
             ...mapState(['instructors']),
 
+            pilots() {
+
+              return this.$store.state.pilots.filter(function(f) {
+                return f.status == 1
+                  
+              }) 
+
+            },
+
+
+            instructors() {
+
+              return this.$store.state.instructors.filter(function(f) {
+                return f.status == 1
+                  
+              }) 
+
+            },
+            
+
             flights() {
 
               const viewingToday = this.viewingToday
