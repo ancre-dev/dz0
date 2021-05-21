@@ -6,7 +6,6 @@
       <v-toolbar-title>Packing</v-toolbar-title>
 
        <v-spacer></v-spacer>
-
           <v-btn
               icon
               color="accent-2"
@@ -17,7 +16,6 @@
               <v-icon>mdi-clipboard-edit-outline</v-icon>
             </v-btn>
 
-
           <v-btn
               icon
               class="blue--text" 
@@ -27,7 +25,6 @@
             >
               <v-icon>mdi-clipboard-edit</v-icon>
             </v-btn>
-
     </v-toolbar>
 		<v-row>
 
@@ -55,11 +52,9 @@
 
                 <v-spacer></v-spacer>
 
-                
- 
-                <!-- <v-btn class="blue--text" v-if="(item.packs.length < onlineRigs.length) && isToday" icon small @click="addJobs(item)">
+                <v-btn class="blue--text" v-if="(item.packs.length < onlineRigs.length) && isToday" icon small @click="addJobs(item)">
                   <v-icon>mdi-plus</v-icon>
-                </v-btn> -->
+                </v-btn>
               </v-card-title>
 
               <v-divider></v-divider>
@@ -467,9 +462,7 @@
 
             addJobs(item) {
 
-              
               this.rigIDsByPacker = this.getRigIDsByPacker(item.packs)
-              item.packedRigs = this.makeFields()
               
               let editedReport = {
                 ...this.packsReport[0],
@@ -477,17 +470,16 @@
               }
 
 
+              editedReport.packer_id = item.id
+              editedReport.packedRigs = this.makeFields()
+
                 this.editedIndex = 0
                 this.editedItem = Object.assign({}, editedReport)
 
-                // this.editedItem
-                // this.editedItem.packer_id = item.id
-                // //this.editedItem.packedRigs = item.packedRigs
-                // this.editedItem.name = item.name
-                // this.editedItem.id = item.id
-                
+//                 this.editedItem.packer_id = item.id
+                 this.editedItem.id = this.packsReport[0].id
+                 //this.editedItem.packedRigs = this.makeFields()
                  this.dialog = true
-
             },
 
 

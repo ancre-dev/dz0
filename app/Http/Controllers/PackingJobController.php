@@ -96,7 +96,7 @@ class PackingJobController extends Controller
 
          $meta['packs'] = Packer::with(['packs' => function ($query) use($filter_date){
 
-                $query->where('packDate', '=', $filter_date);
+                $query->where('packs.packDate', '=', $filter_date);
 
 }])->whereHas('packs', function (Builder $query) use($filter_date) {
                     $query->where('packDate', '=', $filter_date);

@@ -3578,11 +3578,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3759,16 +3754,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     addJobs: function addJobs(item) {
       this.rigIDsByPacker = this.getRigIDsByPacker(item.packs);
-      item.packedRigs = this.makeFields();
 
       var editedReport = _objectSpread(_objectSpread({}, this.packsReport[0]), item);
 
+      editedReport.packer_id = item.id;
+      editedReport.packedRigs = this.makeFields();
       this.editedIndex = 0;
-      this.editedItem = Object.assign({}, editedReport); // this.editedItem
-      // this.editedItem.packer_id = item.id
-      // //this.editedItem.packedRigs = item.packedRigs
-      // this.editedItem.name = item.name
-      // this.editedItem.id = item.id
+      this.editedItem = Object.assign({}, editedReport); //                 this.editedItem.packer_id = item.id
+
+      this.editedItem.id = this.packsReport[0].id; //this.editedItem.packedRigs = this.makeFields()
 
       this.dialog = true;
     },
@@ -33547,7 +33541,37 @@ var render = function() {
                                                   _vm._s(item.name) +
                                                   "\n\n                "
                                               ),
-                                              _c("v-spacer")
+                                              _c("v-spacer"),
+                                              _vm._v(" "),
+                                              item.packs.length <
+                                                _vm.onlineRigs.length &&
+                                              _vm.isToday
+                                                ? _c(
+                                                    "v-btn",
+                                                    {
+                                                      staticClass: "blue--text",
+                                                      attrs: {
+                                                        icon: "",
+                                                        small: ""
+                                                      },
+                                                      on: {
+                                                        click: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.addJobs(
+                                                            item
+                                                          )
+                                                        }
+                                                      }
+                                                    },
+                                                    [
+                                                      _c("v-icon", [
+                                                        _vm._v("mdi-plus")
+                                                      ])
+                                                    ],
+                                                    1
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           ),
@@ -33700,7 +33724,7 @@ var render = function() {
                       ],
                       null,
                       false,
-                      2447769537
+                      1017518392
                     )
                   })
                 : _vm._e()

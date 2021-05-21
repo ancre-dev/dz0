@@ -8,6 +8,8 @@ class Pack extends Model
 {
     protected $fillable = ['jobs','cutaways','packDate','packer_id','rig_id'];
 
+    protected $with = ['rig'];
+
     public function packer()
 	{
 		

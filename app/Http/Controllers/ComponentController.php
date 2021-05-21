@@ -44,10 +44,11 @@ class ComponentController extends Controller
 
                 if($action == 'add')
                 {                    
+
                      $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : 0;
                      $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
 
-                 } elseif ( $action == 'undo') {
+                 } else {
 
 
                     $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft + $jobs : 0;
@@ -68,7 +69,8 @@ class ComponentController extends Controller
 
 
         });
-     //dd(DB::getQueryLog()); 
+    return $packedRigs;
+    // dd(DB::getQueryLog()); 
     }
 
 
