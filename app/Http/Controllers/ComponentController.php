@@ -26,29 +26,40 @@ class ComponentController extends Controller
     }
 
 
-    public function updateJumpsCount(Request $request)
+    public function updateJumpsCount(Request $request, $action)
     {
 
+
 //DB::enableQueryLog(); // Enable query log
-        $packedRigs = collect($request->packedRigs)->each(function ($packedRig, $k) {
+        $packedRigs = collect($request->all())->each(function ($packedRig, $k) use($action){
 
              
-            $components = Component::whereHas('rigs', function (Builder $query) use ($packedRig) {
+            $components = Component::whereHas('rigs', function (Builder $query) use ($packedRig, $action) {
                 $query->where('rigs.id', $packedRig['rig_id']);
             })->get(); 
 
             $jobs = $packedRig['jobs'];
 
-            $newValues = $components->each( function($item, $key) use ($jobs) {
+            $newValues = $components->each( function($item, $key) use ($jobs, $action) {
 
-
+                if($action == 'add')
+                {                    
                      $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft - $jobs : 0;
                      $item->jumps = $item->jumps ? $item->jumps + $jobs : $jobs;
 
-                 });
+                 } elseif ( $action == 'undo') {
+
+
+                    $item->jumpsLeft = $item->jumpsLeft ? $item->jumpsLeft + $jobs : 0;
+                     $item->jumps = $item->jumps ? $item->jumps - $jobs : $jobs;
+
+                 }
+
+            });
 
 
             $components->each(function ($c, $k) use ($newValues) { $c->update([
+
                     'jumpsLeft' => $newValues[$k]->jumpsLeft ?? null,
                     'jumps' => $newValues[$k]->jumps ?? null, 
                 ]);

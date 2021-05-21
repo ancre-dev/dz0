@@ -2995,7 +2995,8 @@ __webpack_require__.r(__webpack_exports__);
       viewingToday: true
     };
   },
-  mounted: function mounted() {// this.$store.commit('SET_CURRENTDATE', day)
+  mounted: function mounted() {
+    this.$store.commit('SET_CURRENTDATE', this.day);
   },
   computed: {//   getEndDate() {
     //  var endDate = new Date(this.date.getFullYear(), this.date.getMonth() );
@@ -3580,6 +3581,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3599,10 +3602,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'left',
         value: "cutaways",
         sortable: false
-      }, // { text : "Oil", align: 'left', value: "oil", sortable : false },
-      // { text : "Fuel", align: 'left', value: "fuel", sortable : false },
-      // { text : "Squawks", align: 'left', value: "squawks", sortable : false },
-      {
+      }, {
         text: "",
         align: 'left',
         value: "actions",
@@ -3688,7 +3688,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.dailysales.totalJumps || 0;
     },
     totalJobs: function totalJobs() {
-      var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') + this.editedItem.jobs : 0;
+      // console.log(this.editedItem.packedRigs)
+      var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') + this.editedItem.jobs : 0; // console.log(this.editedItem.jobs)
+
       this.editedItem.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0;
       return totalJobs || 0;
     },
@@ -3706,12 +3708,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
+    editedItem: function editedItem(val) {
+      console.log("editedItem watch: ", val);
+    },
     dialog: function dialog(val) {
       val || this.close();
     }
   },
   methods: {
-    undo: function undo(item) {},
+    undo: function undo(item) {
+      var _this2 = this;
+
+      confirm('Confirm you want to undo this packing Job? This action can not be undone') && axios["delete"]('/api/packs/' + item.id).then(function (response) {
+        _this2.updateJumpsCount('undo', [item]);
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
     makeFields: function makeFields() {
       var fields = [],
           selectedPacker = this.editedItem.packer_id,
@@ -3745,18 +3758,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }) || [];
     },
     addJobs: function addJobs(item) {
-      this.rigIDsByPacker = this.getRigIDsByPacker(item.packs); // item.packedRigs = this.makeFields()
-      //this.editedIndex = this.packJobs.indexOf(item)
+      this.rigIDsByPacker = this.getRigIDsByPacker(item.packs);
+      item.packedRigs = this.makeFields();
+
+      var editedReport = _objectSpread(_objectSpread({}, this.packsReport[0]), item);
 
       this.editedIndex = 0;
-      this.editedItem = Object.assign({}, this.packsReport[0]); // this.editedItem
+      this.editedItem = Object.assign({}, editedReport); // this.editedItem
+      // this.editedItem.packer_id = item.id
+      // //this.editedItem.packedRigs = item.packedRigs
+      // this.editedItem.name = item.name
+      // this.editedItem.id = item.id
 
-      this.editedItem.packer_id = item.id;
-      this.editedItem.packedRigs = this.makeFields();
       this.dialog = true;
     },
     editReason: function editReason(item) {
-      var _this2 = this;
+      var _this3 = this;
 
       var reason = prompt('Enter the Reason for Discrepancy');
 
@@ -3765,27 +3782,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem = Object.assign({}, item);
         this.editedItem.reason = reason;
         axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this2.$store.dispatch('fetchPacksReportbyDate', _this2.currentDate);
+          _this3.$store.dispatch('fetchPacksReportbyDate', _this3.currentDate);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       }
     },
     close: function close() {
-      var _this3 = this;
+      var _this4 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this3.editedItem = Object.assign({}, _this3.defaultItem);
-        _this3.editedIndex = -1;
-        _this3.rigIDsByPacker = [];
-        _this3.saving = false;
+        _this4.editedItem = Object.assign({}, _this4.defaultItem);
+        _this4.editedIndex = -1;
+        _this4.rigIDsByPacker = [];
+        _this4.saving = false;
       });
     },
     saveReport: function saveReport() {
-      var _this4 = this;
+      var _this5 = this;
 
       this.saving = true;
       this.editedItem.packDate = this.currentDate;
@@ -3794,27 +3811,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (this.editedIndex > -1) {
         axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this4.updateJumpsCount();
+          _this5.updateJumpsCount('add', _this5.editedItem.packedRigs);
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
         axios.post('/api/packing_jobs', this.editedItem).then(function (response) {
           // this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
-          _this4.updateJumpsCount(); // this.close();
+          _this5.updateJumpsCount('add', _this5.editedItem.packedRigs); // this.close();
 
         })["catch"](function (err) {
           console.log(err);
         });
       }
     },
-    updateJumpsCount: function updateJumpsCount() {
-      var _this5 = this;
+    updateJumpsCount: function updateJumpsCount(action, items) {
+      var _this6 = this;
 
-      axios.put('/api/components/updateJumpsCount', this.editedItem).then(function (response) {
-        _this5.$store.dispatch('fetchPacksReportbyDate', _this5.currentDate);
+      axios.put('/api/components/updateJumpsCount/' + action, items).then(function (response) {
+        _this6.$store.dispatch('fetchPacksReportbyDate', _this6.currentDate);
 
-        _this5.close();
+        _this6.close();
       })["catch"](function (err) {
         console.log(err);
       });
@@ -33438,7 +33455,7 @@ var render = function() {
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
-          _vm.packsReport && _vm.packsReport.length == 0
+          _vm.packsReport && _vm.packsReport.length == 0 && _vm.isToday
             ? _c(
                 "v-btn",
                 {
@@ -33454,7 +33471,8 @@ var render = function() {
                 1
               )
             : _vm.packsReport &&
-              _vm.packsReport.length == 1 && _vm.activePackers.length > 0
+              _vm.packsReport.length == 1 && _vm.activePackers.length > 0 &&
+              _vm.isToday
             ? _c(
                 "v-btn",
                 {
@@ -33529,35 +33547,7 @@ var render = function() {
                                                   _vm._s(item.name) +
                                                   "\n\n                "
                                               ),
-                                              _c("v-spacer"),
-                                              _vm._v(" "),
-                                              !item.logID
-                                                ? _c(
-                                                    "v-btn",
-                                                    {
-                                                      staticClass: "blue--text",
-                                                      attrs: {
-                                                        icon: "",
-                                                        small: ""
-                                                      },
-                                                      on: {
-                                                        click: function(
-                                                          $event
-                                                        ) {
-                                                          return _vm.addJobs(
-                                                            item
-                                                          )
-                                                        }
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("v-icon", [
-                                                        _vm._v("mdi-plus")
-                                                      ])
-                                                    ],
-                                                    1
-                                                  )
-                                                : _vm._e()
+                                              _c("v-spacer")
                                             ],
                                             1
                                           ),
@@ -33581,42 +33571,44 @@ var render = function() {
                                                     fn: function(ref) {
                                                       var item = ref.item
                                                       return [
-                                                        _c(
-                                                          "v-btn",
-                                                          {
-                                                            staticClass:
-                                                              "red--text",
-                                                            attrs: {
-                                                              icon: "",
-                                                              small: ""
-                                                            },
-                                                            on: {
-                                                              click: function(
-                                                                $event
-                                                              ) {
-                                                                return _vm.undo(
-                                                                  item
-                                                                )
-                                                              }
-                                                            }
-                                                          },
-                                                          [
-                                                            _c(
-                                                              "v-icon",
+                                                        _vm.isToday
+                                                          ? _c(
+                                                              "v-btn",
                                                               {
+                                                                staticClass:
+                                                                  "red--text",
                                                                 attrs: {
-                                                                  center: ""
+                                                                  icon: "",
+                                                                  small: ""
+                                                                },
+                                                                on: {
+                                                                  click: function(
+                                                                    $event
+                                                                  ) {
+                                                                    return _vm.undo(
+                                                                      item
+                                                                    )
+                                                                  }
                                                                 }
                                                               },
                                                               [
-                                                                _vm._v(
-                                                                  "mdi-undo-variant"
+                                                                _c(
+                                                                  "v-icon",
+                                                                  {
+                                                                    attrs: {
+                                                                      center: ""
+                                                                    }
+                                                                  },
+                                                                  [
+                                                                    _vm._v(
+                                                                      "mdi-undo-variant"
+                                                                    )
+                                                                  ]
                                                                 )
-                                                              ]
+                                                              ],
+                                                              1
                                                             )
-                                                          ],
-                                                          1
-                                                        )
+                                                          : _vm._e()
                                                       ]
                                                     }
                                                   }
@@ -33708,7 +33700,7 @@ var render = function() {
                       ],
                       null,
                       false,
-                      1987946520
+                      2447769537
                     )
                   })
                 : _vm._e()
@@ -104565,8 +104557,6 @@ Date.prototype.yyyymmdd = function () {
 
 Date.prototype.isToday = function () {
   var today = new Date();
-  console.log("isToday", today);
-  console.log("isToday", today.toString().substr(0, 10));
   return this.getDate() === today.getDate() && this.getMonth() === today.getMonth() && this.getFullYear() === today.getFullYear();
 };
 
@@ -108252,7 +108242,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     plain_logs: [],
     dailysales: [],
     isToday: true,
-    currentDate: new Date().yyyymmdd(),
+    currentDate: '',
     currentDateObj: null,
     salesreport: [],
     logsbyplainrange: [],
@@ -109331,3 +109321,4 @@ module.exports = __webpack_require__(/*! /Users/miryamfv/Proyectos/dz0/resources
 /***/ })
 
 /******/ });
+//# sourceMappingURL=app.js.map

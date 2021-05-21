@@ -32,11 +32,7 @@ Date.prototype.yyyymmdd = function() {
 
 Date.prototype.isToday = function () {
 
-
     const today = new Date()
-
-    console.log("isToday",today)
-    console.log("isToday",today.toString().substr(0, 10))
 
     return this.getDate() === today.getDate() &&
     this.getMonth() === today.getMonth() &&

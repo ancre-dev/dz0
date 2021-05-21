@@ -47,7 +47,7 @@ export default new Vuex.Store({
         dailysales : [],
 
         isToday : true,
-        currentDate : new Date().yyyymmdd(),
+        currentDate : '',
         currentDateObj: null,
 
         salesreport : [],

@@ -615,7 +615,6 @@ import DayPicker from '../components/DayPicker.vue'
 
             },
 
-            
 
             filteredInstructors() {
               return this.instructors.filter((el) => { 
@@ -623,7 +622,6 @@ import DayPicker from '../components/DayPicker.vue'
                 return !this.flightInstructorsIDs.includes(el.id)
               })
             },
-
 
            
         },

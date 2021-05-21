@@ -11,7 +11,7 @@
               icon
               color="accent-2"
               class="blue--text"
-              v-if="packsReport && packsReport.length == 0"
+              v-if="packsReport && packsReport.length == 0 && isToday"
               @click="logInfo()"
             >
               <v-icon>mdi-clipboard-edit-outline</v-icon>
@@ -20,8 +20,8 @@
 
           <v-btn
               icon
-              class="blue--text"
-              v-else-if="packsReport && (packsReport.length == 1 && activePackers.length > 0)"
+              class="blue--text" 
+              v-else-if="packsReport && (packsReport.length == 1 && activePackers.length > 0) && isToday"
               
               @click="editReport(packsReport[0])"
             >
@@ -55,9 +55,11 @@
 
                 <v-spacer></v-spacer>
 
-                <v-btn class="blue--text" v-if="!item.logID" icon small @click="addJobs(item)">
+                
+ 
+                <!-- <v-btn class="blue--text" v-if="(item.packs.length < onlineRigs.length) && isToday" icon small @click="addJobs(item)">
                   <v-icon>mdi-plus</v-icon>
-                </v-btn>
+                </v-btn> -->
               </v-card-title>
 
               <v-divider></v-divider>
@@ -72,7 +74,7 @@
                     >
          <template v-slot:item.actions="{ item }">
           
-          <v-btn class="red--text" icon small @click="undo(item)">
+          <v-btn v-if="isToday" class="red--text" icon small @click="undo(item)">
             <v-icon center>mdi-undo-variant</v-icon></v-btn>
           </template> 
           <template slot="body.append">
@@ -231,9 +233,6 @@
                   { text : "Rig", align: 'left', value: "rig.name", sortable : false },
                   { text : "Jobs", align: 'left', value: "jobs", sortable : false },
                   { text : "Cutaways", align: 'left', value: "cutaways", sortable : false },
-                  // { text : "Oil", align: 'left', value: "oil", sortable : false },
-                  // { text : "Fuel", align: 'left', value: "fuel", sortable : false },
-                  // { text : "Squawks", align: 'left', value: "squawks", sortable : false },
                    { text : "", align: 'left', value: "actions", sortable : false },
               ],
 
@@ -347,8 +346,11 @@
 
            totalJobs () {
 
+            // console.log(this.editedItem.packedRigs)
+
             const totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs,'jobs') + this.editedItem.jobs : 0
 
+// console.log(this.editedItem.jobs)
 
             this.editedItem.discrepancy = this.totalJumps ? (this.totalJumps.Complete - totalJobs) : 0
 
@@ -379,6 +381,14 @@
 
 
         watch : { 
+
+          editedItem(val) {
+
+            console.log("editedItem watch: ", val)
+
+          },
+
+
           dialog (val) {
                 val || this.close()
             },
@@ -391,8 +401,19 @@
 
           undo(item) {
 
-          },
+                confirm('Confirm you want to undo this packing Job? This action can not be undone') && 
 
+                axios.delete('/api/packs/' + item.id)
+                        .then( response => {
+
+                            this.updateJumpsCount('undo',[item])                             
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+              
+
+          },
 
           
           makeFields() {
@@ -434,8 +455,6 @@
                 item.packedRigs = this.makeFields()
 
                 this.editedItem = Object.assign({}, item)
-
-                
                 this.dialog = true
             },
 
@@ -450,16 +469,22 @@
 
               
               this.rigIDsByPacker = this.getRigIDsByPacker(item.packs)
-             // item.packedRigs = this.makeFields()
-
+              item.packedRigs = this.makeFields()
               
-                //this.editedIndex = this.packJobs.indexOf(item)
+              let editedReport = {
+                ...this.packsReport[0],
+                ...item
+              }
+
+
                 this.editedIndex = 0
-                this.editedItem = Object.assign({}, this.packsReport[0])
+                this.editedItem = Object.assign({}, editedReport)
 
                 // this.editedItem
-                this.editedItem.packer_id = item.id
-                this.editedItem.packedRigs = this.makeFields()
+                // this.editedItem.packer_id = item.id
+                // //this.editedItem.packedRigs = item.packedRigs
+                // this.editedItem.name = item.name
+                // this.editedItem.id = item.id
                 
                  this.dialog = true
 
@@ -522,13 +547,14 @@
                 this.editedItem.packedRigs = this.packedRigs
 
 
+
                 if (this.editedIndex > -1) {
 
                     axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem)
 
                         .then( response => {
 
-                          this.updateJumpsCount()
+                          this.updateJumpsCount('add', this.editedItem.packedRigs)
                             
                             
                         })
@@ -545,7 +571,7 @@
 
                        // this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
 
-                       this.updateJumpsCount()
+                       this.updateJumpsCount('add', this.editedItem.packedRigs)
 
                         // this.close();
                         
@@ -558,14 +584,12 @@
 
               },
 
-              updateJumpsCount() {
+              updateJumpsCount(action, items) {
 
-                axios.put('/api/components/updateJumpsCount', this.editedItem)
+                axios.put('/api/components/updateJumpsCount/'+ action, items)
                               .then( response => {
 
                                   this.$store.dispatch('fetchPacksReportbyDate', this.currentDate)
-
-                                
                                   this.close()
                                   
                               })

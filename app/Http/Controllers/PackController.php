@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Pack;
 use App\PackingJob;
+
+use Illuminate\Support\Facades\DB; 
 use Illuminate\Http\Request;
 
 class PackController extends Controller
@@ -53,12 +55,6 @@ class PackController extends Controller
     }
 
 
-    public function undo(Reques $request, $id) {
-
-        $report = PackingJob::where('packDate',$value);
-
-    }
-
     /**
      * Remove the specified resource from storage.
      *
@@ -67,8 +63,21 @@ class PackController extends Controller
      */
     public function destroy($id)
     {
-        if ( Pack::destroy($id) ) {
 
-        }   
+        $p = Pack::find($id);
+  
+        $report = PackingJob::where('packDate', $p->packDate)->get();
+
+        $minusJumps = $report[0]->jobs - $p->jobs;
+
+        
+
+         if ( $report->toQuery()->update(['jobs' => $minusJumps]) ) {
+
+                return Pack::destroy($id);
+
+         }   else {
+                return response('There was an error try again', 500);
+         }
     }
 }

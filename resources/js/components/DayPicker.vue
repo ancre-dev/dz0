@@ -65,7 +65,7 @@ import { mapState } from 'vuex'
         },
 
     mounted ()  {
-     // this.$store.commit('SET_CURRENTDATE', day)
+      this.$store.commit('SET_CURRENTDATE', this.day)
 
     },
 

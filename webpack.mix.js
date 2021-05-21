@@ -11,5 +11,15 @@ const mix = require('laravel-mix');
  |
  */
 
+ mix.webpackConfig({
+   // output: {
+   //    chunkFilename: mix.inProduction() ? "js/prod/chunks/[name]?id=[chunkhash].js" : "js/dev/chunks/[name].js"
+   // },
+   devtool: 'source-map' // Notice this
+}).sourceMaps(); // And this
+
 mix.js('resources/js/app.js', 'public/js')
-    .sass('resources/sass/app.scss', 'public/css');
+   .sass('resources/sass/app.scss', 'public/css');
+
+// mix.js('resources/js/app.js', 'public/js')
+//     .sass('resources/sass/app.scss', 'public/css').sourceMaps();
