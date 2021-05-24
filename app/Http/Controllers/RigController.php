@@ -20,7 +20,11 @@ class RigController extends Controller
         //return Rig::with('components')->get();
         //  DB::enableQueryLog(); // Enable query log
 
-        return DB::table('rigs')
+        //$rigs = DB::table('rigs')
+        
+
+
+       return Rig::with('components')
         ->leftJoin('component_rig','rigs.id','=','component_rig.rig_id')
         ->leftJoin('components','component_rig.component_id','=','components.id')
         ->leftJoin('component_types','component_types.id','=','components.component_type_id')
@@ -31,6 +35,8 @@ class RigController extends Controller
             DB::raw('MIN(components.jumpsLeft) as jumps_left'),
             
             ]);
+
+      //  return $rigs->load('components');
 
 
         //dd(DB::getQueryLog());

@@ -576,6 +576,7 @@ import DayPicker from '../components/DayPicker.vue'
             this.$store.dispatch('reloadManifest')
             this.$store.dispatch('reloadCheckedIn')
             
+            if ( this.instructors.length == 0)
             this.$store.dispatch('fetchInstructors')
 
             
@@ -584,27 +585,18 @@ import DayPicker from '../components/DayPicker.vue'
         computed : {
 
             ...mapState(['checkedin']),
-            ...mapState(['pilots']),
             ...mapState(['plains']),
             
-            ...mapState(['instructors']),
 
             pilots() {
-
-              return this.$store.state.pilots.filter(function(f) {
-                return f.status == 1
-                  
-              }) 
+              return this.$store.getters.activePilots
 
             },
 
 
             instructors() {
 
-              return this.$store.state.instructors.filter(function(f) {
-                return f.status == 1
-                  
-              }) 
+              return this.$store.getters.activeInstructors
 
             },
             

@@ -125,7 +125,10 @@
 
         mounted () {
 
+          if ( this.instructors.length == 0)
           this.$store.dispatch('fetchInstructors')
+
+        if ( this.pilots.length == 0)
           this.$store.dispatch('fetchPilots')
 
 
@@ -147,9 +150,9 @@
 
             ...mapState(['detail']),
             ...mapState(['pilots_detail']),
+            ...mapState(['pilots']),
+            ...mapState(['instructors']),
 
-          ...mapState(['instructors']),
-          ...mapState(['pilots']),
 
           detailbyID () {
 

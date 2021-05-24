@@ -7,7 +7,7 @@
             md="4"
             lg="4"
         >
-        <v-btn :disabled="components.length < 27" @click="dialog = true" color="primary">Add Rig</v-btn>
+        <v-btn @click="dialog = true" color="primary">Add Rig</v-btn>
             <v-data-table
                 :headers="headers"
                 :items="rigs"
@@ -29,7 +29,8 @@
                 </template>
             
                     <template v-slot:item.status="{ item }">
-                        <v-switch :success="item.status == 1 ? true : false" @change="updateRigStatus(item)"
+
+                        <v-switch :disabled="(item.components.length < componentTypes.length) && item.status == 0 " :success="item.status == 1 ? true : false" @change="updateRigStatus(item)"
                               v-model="item.status"
                               inset
                               :label="getSwitchLabel(item.status)"
@@ -70,7 +71,7 @@
                             <v-col cols="3" md="3" v-for="type in allSelectBoxes" :key="type.id">
 
 
-                                <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]" :rules="req"
+                                <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]" 
                                     :disabled="getAvailableByType(type.id).length == 0"
                                     :items="getAvailableByType(type.id)"
                                                 item-text="name"
@@ -229,6 +230,8 @@
                 return this.editedIndex === -1 ? this.componentTypes : this.componentsByRig
             },
 
+
+
             formTitle () {
                 return this.editedIndex === -1 ? 'New Rig' : 'Edit Rig'
             },
@@ -337,7 +340,18 @@
 
 
                 this.editedItem.client_id = this.$store.state.uuid
-                this.editedItem.components = Object.values(this.selComponents)  
+                this.editedItem.components = Object.values(this.selComponents) 
+
+//console.log("selComponents",) 
+                this.editedItem.components = this.editedItem.components.filter((c) => {
+                    return c != null
+                })
+
+console.log("editedItem.components" ,this.editedItem.components)
+
+            this.editedItem.status = this.editedItem.components.length < this.componentTypes.length ? 0 : 1
+console.log(this.editedItem.status)
+
 
                 if (this.editedIndex > -1) {
 
@@ -361,7 +375,8 @@
 
                     this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
 
-                    this.editedItem.status = 1                    
+
+
 
 
                     axios.post('/api/rigs', this.editedItem)

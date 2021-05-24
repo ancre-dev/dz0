@@ -3704,9 +3704,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    editedItem: function editedItem(val) {
-      console.log("editedItem watch: ", val);
-    },
+    // editedItem(val) {
+    //   console.log("editedItem watch: ", val)
+    // },
     dialog: function dialog(val) {
       val || this.close();
     }
@@ -3800,12 +3800,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this5 = this;
 
       this.saving = true;
-      console.log("saveReport:", this.editedItem.discrepancy);
       this.editedItem.packDate = this.currentDate;
       this.editedItem.jobs = this.totalJobs;
       this.editedItem.packedRigs = this.packedRigs;
       this.editedItem.discrepancy = this.discrepancy;
-      console.log("saveReport:", this.editedItem.discrepancy); // return false
 
       if (this.editedIndex > -1) {
         axios.put('/api/packing_jobs/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -7760,18 +7758,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchManifestData');
     this.$store.dispatch('reloadManifest');
     this.$store.dispatch('reloadCheckedIn');
-    this.$store.dispatch('fetchInstructors');
+    if (this.instructors.length == 0) this.$store.dispatch('fetchInstructors');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['checkedin'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), {}, {
     pilots: function pilots() {
-      return this.$store.state.pilots.filter(function (f) {
-        return f.status == 1;
-      });
+      return this.$store.getters.activePilots;
     },
     instructors: function instructors() {
-      return this.$store.state.instructors.filter(function (f) {
-        return f.status == 1;
-      });
+      return this.$store.getters.activeInstructors;
     },
     flights: function flights() {
       var viewingToday = this.viewingToday;
@@ -9857,8 +9851,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 
 
@@ -10188,6 +10180,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10351,7 +10344,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this3 = this;
 
       this.editedItem.client_id = this.$store.state.uuid;
-      this.editedItem.components = Object.values(this.selComponents);
+      this.editedItem.components = Object.values(this.selComponents); //console.log("selComponents",) 
+
+      this.editedItem.components = this.editedItem.components.filter(function (c) {
+        return c != null;
+      });
+      console.log("editedItem.components", this.editedItem.components);
+      this.editedItem.status = this.editedItem.components.length < this.componentTypes.length ? 0 : 1;
+      console.log(this.editedItem.status);
 
       if (this.editedIndex > -1) {
         axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -10365,7 +10365,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       } else {
         this.editedItem.name = this.editedItem.name ? this.editedItem.name : " ";
-        this.editedItem.status = 1;
         axios.post('/api/rigs', this.editedItem).then(function (response) {
           _this3.$store.dispatch('fetchComponents');
 
@@ -11442,8 +11441,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchInstructors');
-    this.$store.dispatch('fetchPilots');
+    if (this.instructors.length == 0) this.$store.dispatch('fetchInstructors');
+    if (this.pilots.length == 0) this.$store.dispatch('fetchPilots');
     this.$store.dispatch('fetchJumpsbyInstructor', {
       range: this.getDefaultWeek()
     });
@@ -11451,7 +11450,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       range: this.getDefaultWeek()
     });
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots_detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots_detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), {}, {
     detailbyID: function detailbyID() {
       if (this.detail.length > 0) return this.getDetailbyID(this.currentInstructor);else return [];
     },
@@ -42560,10 +42559,7 @@ var render = function() {
               _c(
                 "v-btn",
                 {
-                  attrs: {
-                    disabled: _vm.components.length < 27,
-                    color: "primary"
-                  },
+                  attrs: { color: "primary" },
                   on: {
                     click: function($event) {
                       _vm.dialog = true
@@ -42658,6 +42654,9 @@ var render = function() {
                       return [
                         _c("v-switch", {
                           attrs: {
+                            disabled:
+                              item.components.length <
+                                _vm.componentTypes.length && item.status == 0,
                             success: item.status == 1 ? true : false,
                             inset: "",
                             label: _vm.getSwitchLabel(item.status)
@@ -42806,7 +42805,6 @@ var render = function() {
                                 _vm.editedIndex === -1
                                   ? _c("v-select", {
                                       attrs: {
-                                        rules: _vm.req,
                                         disabled:
                                           _vm.getAvailableByType(type.id)
                                             .length == 0,
@@ -109305,9 +109303,17 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       return state.dailypacks.packsReport;
     },
     activePackers: function activePackers(state) {
-      return state.dailypacks.packers; // return state.dailypacks.packers ? state.dailypacks.packers.filter(p => {
-      //     return p.status == 1
-      //   }) : []
+      return state.dailypacks.packers;
+    },
+    activePilots: function activePilots(state) {
+      return state.pilots.filter(function (f) {
+        return f.status == 1;
+      });
+    },
+    activeInstructors: function activeInstructors(state) {
+      return state.instructors.filter(function (f) {
+        return f.status == 1;
+      });
     },
     packs: function packs(state) {
       return state.dailypacks.packs;

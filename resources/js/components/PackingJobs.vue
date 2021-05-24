@@ -378,18 +378,16 @@
 
         watch : { 
 
-          editedItem(val) {
+          // editedItem(val) {
 
-            console.log("editedItem watch: ", val)
+          //   console.log("editedItem watch: ", val)
 
-          },
+          // },
 
 
           dialog (val) {
                 val || this.close()
             },
-
-      
       },
         
 
@@ -535,15 +533,15 @@
 
                 this.saving = true
 
-                console.log("saveReport:", this.editedItem.discrepancy) 
+                
 
                 this.editedItem.packDate = this.currentDate
                 this.editedItem.jobs = this.totalJobs
                 this.editedItem.packedRigs = this.packedRigs
                 this.editedItem.discrepancy = this.discrepancy
-                 console.log("saveReport:", this.editedItem.discrepancy) 
+                 
 
-                // return false
+                
 
 
                 if (this.editedIndex > -1) {

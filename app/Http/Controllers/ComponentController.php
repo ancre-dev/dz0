@@ -20,9 +20,9 @@ class ComponentController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {
-         return Component::all()->load('component_type','rigs');
 
+    {
+         return Component::with('component_type','rigs')->whereDoesntHave('rigs')->get();
     }
 
 

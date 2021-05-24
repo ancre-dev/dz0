@@ -79,8 +79,6 @@
            >
              <template v-slot:item.actions="{ item }">
 
-              
-
                  <v-btn icon v-if="item.incomplete || item.future" small class="success white--text ma-2" @click="reschedule(item)">
                    <!-- <v-icon left>mdi-book-check</v-icon> Reschedule -->
                    <v-icon center>mdi-update</v-icon>

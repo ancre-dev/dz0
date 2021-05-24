@@ -675,12 +675,27 @@ export default new Vuex.Store({
         activePackers : state => {
 
             return state.dailypacks.packers
-            // return state.dailypacks.packers ? state.dailypacks.packers.filter(p => {
-
-            //     return p.status == 1
-
-            //   }) : []
+            
         },
+
+        activePilots : state => {
+
+              return state.pilots.filter(function(f) {
+                return f.status == 1
+                  
+              }) 
+
+            },
+
+
+            activeInstructors : state => {
+
+              return state.instructors.filter(function(f) {
+                return f.status == 1
+                  
+              }) 
+
+            },
 
 
        packs : state => {
