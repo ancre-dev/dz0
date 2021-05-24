@@ -30,7 +30,7 @@ class RigController extends Controller
         ->leftJoin('component_types','component_types.id','=','components.component_type_id')
         ->orderBy('components.nextInspectionDate','ASC')
         ->groupBy('rigs.id')
-        ->get(['rigs.id', 'rigs.status', 'rigs.name as rig',
+        ->get(['rigs.id', 'rigs.status', 'rigs.name as rig', 'rigs.name', 
             DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 
             DB::raw('MIN(components.jumpsLeft) as jumps_left'),
             
@@ -56,7 +56,7 @@ class RigController extends Controller
         // $components =  DB::table('components') 
         // ->whereIn("id",)->get();
 
-         $rig->components()->attach($request->components); 
+         $rig->components()->attach($request->componentIDs); 
 
         // $rig->refresh();
         //return $rig->components();
@@ -85,7 +85,7 @@ class RigController extends Controller
     {
         $rig = Rig::find($id);
         $rig->update($request->all());
-        $rig->components()->sync($request->components);
+        $rig->components()->sync($request->componentIDs);
 
         return $rig;
     }

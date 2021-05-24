@@ -59,34 +59,34 @@
 
                         <v-form ref="form" v-model="valid" class="row">
                             <v-col cols="3" md="3">
-                                <v-text-field v-if="editedIndex === -1" :rules="req" label="Number/Reference" v-model="editedItem.name" required></v-text-field>
+                                <v-text-field  :rules="req" label="Number/Reference" v-model="editedItem.name" required></v-text-field>
 
-                                <div v-else>
+                                <!-- <div v-else>
                                     <label>Number/Reference</label>
                                     <v-text-field :rules="req" v-model="editedItem.name" required></v-text-field>
-                                </div>
+                                </div> -->
                             </v-col>
 
-                        
-                            <v-col cols="3" md="3" v-for="type in allSelectBoxes" :key="type.id">
+                            <v-col cols="3" md="3" v-for="type in componentTypes" :key="type.id">
 
+                                <div v-if="editedIndex === -1">
 
-                                <v-select v-if="editedIndex === -1" v-model="selComponents[type.fieldName]" 
-                                    :disabled="getAvailableByType(type.id).length == 0"
-                                    :items="getAvailableByType(type.id)"
-                                                item-text="name"
-                                                item-value="id"
-                                                :label="type.name"
-                                                :value="selComponents[type.fieldName]"
-                                                >
-                                </v-select>
+                                    <v-select  v-model="selComponents[type.fieldName]" 
+                                        :disabled="getAvailableByType(type.id).length == 0"
+                                        :items="getAvailableByType(type.id)"
+                                                    item-text="name"
+                                                    item-value="id"
+                                                    :label="type.name"
+                                                    :value="selComponents[type.fieldName]"
+                                                    >
+                                    </v-select>
+                                </div>
 
                                 <div v-else>
-
-                                    <label >{{type.component_type.name}}</label>
-
-                                        <v-select v-model="selComponents[type.component_type.fieldName]" :rules="req"
-                                        :items="getChangeComponentOptions(type)"
+                                    <!-- <label >{{type.name}}</label> -->
+                                        <v-select v-model="selComponents[type.fieldName]"
+                                        :disabled="getChangeComponentOptions(type.id).length == 0"
+                                        :items="getChangeComponentOptions(type.id)"
                                                     item-text="name"
                                                     item-value="id"
                                                     :label="type.name"
@@ -310,9 +310,21 @@
                 //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
             },
 
-            getChangeComponentOptions (item) { //add the Component that is currently selected
-                const allItems = this.getAvailableByType(item.component_type.id) 
-                allItems.unshift(item)
+            getChangeComponentOptions(component_type_id) { //add the Component that is currently selected
+
+
+               const item = this.editedItem.components.find(x => x.component_type_id === component_type_id) || null
+
+
+                const allItems = this.getAvailableByType(component_type_id) 
+
+                if (item)
+                { 
+                    const type = this.componentTypes.find(t => t.id == component_type_id)
+
+                    this.selComponents[type.fieldName] = item.id
+                    allItems.unshift(item) 
+                }
 
                 return allItems
             },
@@ -340,10 +352,12 @@
 
 
                 this.editedItem.client_id = this.$store.state.uuid
-                this.editedItem.components = Object.values(this.selComponents) 
+                //this.editedItem.components 
+
+                this.editedItem.componentIDs  = Object.values(this.selComponents) 
 
 //console.log("selComponents",) 
-                this.editedItem.components = this.editedItem.components.filter((c) => {
+                this.editedItem.componentIDs = this.editedItem.componentIDs.filter((c) => {
                     return c != null
                 })
 

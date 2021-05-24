@@ -10320,10 +10320,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return c.component_type_id == id && c.status == 1;
       }); //return ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
     },
-    getChangeComponentOptions: function getChangeComponentOptions(item) {
+    getChangeComponentOptions: function getChangeComponentOptions(component_type_id) {
       //add the Component that is currently selected
-      var allItems = this.getAvailableByType(item.component_type.id);
-      allItems.unshift(item);
+      var item = this.editedItem.components.find(function (x) {
+        return x.component_type_id === component_type_id;
+      }) || null;
+      var allItems = this.getAvailableByType(component_type_id);
+
+      if (item) {
+        var type = this.componentTypes.find(function (t) {
+          return t.id == component_type_id;
+        });
+        this.selComponents[type.fieldName] = item.id;
+        allItems.unshift(item);
+      }
+
       return allItems;
     },
     edit: function edit(item) {
@@ -10343,10 +10354,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this3 = this;
 
-      this.editedItem.client_id = this.$store.state.uuid;
-      this.editedItem.components = Object.values(this.selComponents); //console.log("selComponents",) 
+      this.editedItem.client_id = this.$store.state.uuid; //this.editedItem.components 
 
-      this.editedItem.components = this.editedItem.components.filter(function (c) {
+      this.editedItem.componentIDs = Object.values(this.selComponents); //console.log("selComponents",) 
+
+      this.editedItem.componentIDs = this.editedItem.componentIDs.filter(function (c) {
         return c != null;
       });
       console.log("editedItem.components", this.editedItem.components);
@@ -42756,92 +42768,75 @@ var render = function() {
                             "v-col",
                             { attrs: { cols: "3", md: "3" } },
                             [
-                              _vm.editedIndex === -1
-                                ? _c("v-text-field", {
-                                    attrs: {
-                                      rules: _vm.req,
-                                      label: "Number/Reference",
-                                      required: ""
-                                    },
-                                    model: {
-                                      value: _vm.editedItem.name,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.editedItem, "name", $$v)
-                                      },
-                                      expression: "editedItem.name"
-                                    }
-                                  })
-                                : _c(
-                                    "div",
-                                    [
-                                      _c("label", [_vm._v("Number/Reference")]),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: { rules: _vm.req, required: "" },
-                                        model: {
-                                          value: _vm.editedItem.name,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "name",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.name"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  )
+                              _c("v-text-field", {
+                                attrs: {
+                                  rules: _vm.req,
+                                  label: "Number/Reference",
+                                  required: ""
+                                },
+                                model: {
+                                  value: _vm.editedItem.name,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.editedItem, "name", $$v)
+                                  },
+                                  expression: "editedItem.name"
+                                }
+                              })
                             ],
                             1
                           ),
                           _vm._v(" "),
-                          _vm._l(_vm.allSelectBoxes, function(type) {
+                          _vm._l(_vm.componentTypes, function(type) {
                             return _c(
                               "v-col",
                               { key: type.id, attrs: { cols: "3", md: "3" } },
                               [
                                 _vm.editedIndex === -1
-                                  ? _c("v-select", {
-                                      attrs: {
-                                        disabled:
-                                          _vm.getAvailableByType(type.id)
-                                            .length == 0,
-                                        items: _vm.getAvailableByType(type.id),
-                                        "item-text": "name",
-                                        "item-value": "id",
-                                        label: type.name,
-                                        value: _vm.selComponents[type.fieldName]
-                                      },
-                                      model: {
-                                        value:
-                                          _vm.selComponents[type.fieldName],
-                                        callback: function($$v) {
-                                          _vm.$set(
-                                            _vm.selComponents,
-                                            type.fieldName,
-                                            $$v
-                                          )
-                                        },
-                                        expression:
-                                          "selComponents[type.fieldName]"
-                                      }
-                                    })
+                                  ? _c(
+                                      "div",
+                                      [
+                                        _c("v-select", {
+                                          attrs: {
+                                            disabled:
+                                              _vm.getAvailableByType(type.id)
+                                                .length == 0,
+                                            items: _vm.getAvailableByType(
+                                              type.id
+                                            ),
+                                            "item-text": "name",
+                                            "item-value": "id",
+                                            label: type.name,
+                                            value:
+                                              _vm.selComponents[type.fieldName]
+                                          },
+                                          model: {
+                                            value:
+                                              _vm.selComponents[type.fieldName],
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                _vm.selComponents,
+                                                type.fieldName,
+                                                $$v
+                                              )
+                                            },
+                                            expression:
+                                              "selComponents[type.fieldName]"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    )
                                   : _c(
                                       "div",
                                       [
-                                        _c("label", [
-                                          _vm._v(
-                                            _vm._s(type.component_type.name)
-                                          )
-                                        ]),
-                                        _vm._v(" "),
                                         _c("v-select", {
                                           attrs: {
-                                            rules: _vm.req,
+                                            disabled:
+                                              _vm.getChangeComponentOptions(
+                                                type.id
+                                              ).length == 0,
                                             items: _vm.getChangeComponentOptions(
-                                              type
+                                              type.id
                                             ),
                                             "item-text": "name",
                                             "item-value": "id",
@@ -42849,25 +42844,22 @@ var render = function() {
                                           },
                                           model: {
                                             value:
-                                              _vm.selComponents[
-                                                type.component_type.fieldName
-                                              ],
+                                              _vm.selComponents[type.fieldName],
                                             callback: function($$v) {
                                               _vm.$set(
                                                 _vm.selComponents,
-                                                type.component_type.fieldName,
+                                                type.fieldName,
                                                 $$v
                                               )
                                             },
                                             expression:
-                                              "selComponents[type.component_type.fieldName]"
+                                              "selComponents[type.fieldName]"
                                           }
                                         })
                                       ],
                                       1
                                     )
-                              ],
-                              1
+                              ]
                             )
                           })
                         ],
