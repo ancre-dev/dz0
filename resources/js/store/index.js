@@ -301,6 +301,11 @@ export default new Vuex.Store({
             // commit('SET_AGENTS', agents)
 
 
+            const rCustomers = await axios.get(`/api/customers`)
+            const customers = rCustomers.data
+            commit('SET_CUSTOMERS', customers)
+
+
             const rJumps = await axios.get(`/api/jumps/booked`)
             const jumps = rJumps.data
             commit('SET_JUMPS', jumps)
@@ -309,6 +314,7 @@ export default new Vuex.Store({
         },
 
         async fetchCustomersWithAddons ({ commit }) {
+
         const rCustomers = await axios.get(`/api/customers/withaddons`)
             const customers = rCustomers.data
             commit('SET_CUSTOMERS', customers)
@@ -610,6 +616,23 @@ export default new Vuex.Store({
     },
 
     getters: {
+
+
+        booked : state => {
+
+            return state.customers.filter((j) => {
+                return j.status == 1
+            })
+
+        },
+
+        checkedin : state => {
+
+            return state.customers.filter((j) => {
+                return j.status == 2
+            })
+
+        },
 
         onlineRigs : state => {
 

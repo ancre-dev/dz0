@@ -22,7 +22,7 @@ class ComponentController extends Controller
     public function index()
 
     {
-         return Component::with('component_type','rigs')->whereDoesntHave('rigs')->get();
+         return Component::with('component_type','rigs')->get();
     }
 
 
@@ -162,7 +162,6 @@ class ComponentController extends Controller
                         switch ($intervalType) {
             
                                 case 'days':
-                                   //  var_dump($last->addDays(180));
                                    $nextInspectionDate  = $last->addDays($intervalNum);
             
                                 break;
@@ -223,7 +222,7 @@ class ComponentController extends Controller
     $last = new Carbon($lastOcurrance);
     $today = new Carbon($end);
 
-          var_dump($last);
+
 return  $last->addDays(180)->diffInDays($today);
 
     

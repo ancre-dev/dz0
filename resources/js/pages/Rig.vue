@@ -59,7 +59,7 @@
 
                         <v-form ref="form" v-model="valid" class="row">
                             <v-col cols="3" md="3">
-                                <v-text-field  :rules="req" label="Number/Reference" v-model="editedItem.name" required></v-text-field>
+                                <v-text-field :rules="req" label="Number/Reference" v-model="editedItem.name" required></v-text-field>
 
                                 <!-- <div v-else>
                                     <label>Number/Reference</label>

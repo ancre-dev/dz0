@@ -28,22 +28,31 @@ class CustomerController extends Controller
     {
 
 
-DB::enableQueryLog(); // Enable query log
+//DB::enableQueryLog(); // Enable query log
 
-         Customer::with(['jumps' => function ($query) {
-            return $query->where('status', '=', 1)
-            ->whereDate('jumps.startTime', '=', date('Y-m-d'));
+        //  Customer::with(['jumps' => function ($query) {
+        //     return $query->where('status', '=', 1)
+        //     ->whereDate('jumps.startTime', '=', date('Y-m-d'));
             
-        }])->where('id','<',300)->get();
- 
-dd(DB::getQueryLog());
+        // }])->where('id','<',300)->get();
 
-           // Customer::with('jumps','merch')
-           //->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
-           //->where('jumps.status' ,'>' , 1)
-           //->where('id' ,'=' , 184)
-           //->whereDate('jumps.startTime', '=', date('Y-m-d'))
-          //  ->get();
+        $customers = Customer::with('merch')
+           ->rightJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+           ->whereDate('jumps.startTime', '=', date('Y-m-d'))
+           ->get(['jumps.id as jumpId','jumps.*','customers.*']);
+
+       
+
+        collect($customers)->map(function ($c) {
+                $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
+            });
+
+
+        return $customers;
+ 
+//dd(DB::getQueryLog());
+
+
     }
 
 
@@ -541,9 +550,6 @@ public function storeWalkin($uuid)
     GROUP BY jumps.id
      ORDER BY date(jumps.startTime) ASC)";
 
-
-
-            
             
      //return $q1;
       //DB::enableQueryLog(); // Enable query log

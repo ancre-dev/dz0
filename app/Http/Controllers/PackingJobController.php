@@ -94,15 +94,14 @@ class PackingJobController extends Controller
  
   //DB::enableQueryLog(); // Enable query log       
 
-         $meta['packs'] = Packer::with(['packs' => function ($query) use($filter_date){
+        $meta['packs'] = Packer::with(['packs' => function ($query) use($filter_date){
 
                 $query->where('packs.packDate', '=', $filter_date);
 
-}])->whereHas('packs', function (Builder $query) use($filter_date) {
+                }])->whereHas('packs', function (Builder $query) use($filter_date) {
                     $query->where('packDate', '=', $filter_date);
                     })->get();
- 
-       //   $meta['packs'] = $packJobs->load(['packs.rig']);
+
  //dd(DB::getQueryLog()); 
 
          $meta['packers'] = Packer::whereDoesntHave('packs', function (Builder $query) use($filter_date) {
@@ -110,7 +109,6 @@ class PackingJobController extends Controller
             })
          ->where('status','=',1)
          ->get();
-
 
 
         return $meta;

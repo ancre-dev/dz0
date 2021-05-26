@@ -40,7 +40,6 @@ class JumpController extends Controller
             collect($customers)->map(function ($c) {
                 $c->startTime = date("h:i A", strtotime($c->startTime));
             });
-    
 
          } else {
 
@@ -48,8 +47,6 @@ class JumpController extends Controller
 
             $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
 
-
-            
             $customers = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
                 ->leftJoin('bills', function($join) use ($credit){
@@ -81,9 +78,6 @@ class JumpController extends Controller
 
 
     private function fixItemsJson($jumps, $fieldname) {
-
-
-
 
 
         $jumps->map(function ($c) use ($fieldname) {
@@ -451,58 +445,67 @@ GROUP BY jumps.id
         $jump = Jump::find($id);
 
         $status =  1;
+        
         $paymentMethod = $jump->paymentMethod;
 
-        if ( $paymentMethod !== 'refunded' ) {
+        // if ( $paymentMethod !== 'refunded' ) {
 
-        $getBillItemsQ = "SELECT bills.id FROM `bills`
-        LEFT JOIN merches m ON m.id = bills.merch_id 
-        WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid'";
+        // $getBillItemsQ = "SELECT bills.id FROM `bills`
+        // LEFT JOIN merches m ON m.id = bills.merch_id 
+        // WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid'";
 
-        $bookingItems = DB::select( DB::raw($getBillItemsQ));
-        //$bookingItemIDs = collect($bookingItems)->pluck('id');
-
-            if( empty($bookingItems) ) {
-
-              $bookingCharges = [];
-
-              $pckg = Merch::where('code','=', $jump->code)->first();
-
-              //return DB::getQueryLog();
-
-              $bookingCharges[$pckg->id] = array('price' => $jump->price,
-                'notes' => $pckg->name
-            );
+        // $bookingItems = DB::select( DB::raw($getBillItemsQ));
 
 
-              if ($jump->overweight != 0 && $jump->overweight != null) {
+        // //$bookingItemIDs = collect($bookingItems)->pluck('id');
 
-                  $ow = Merch::where('category','=', 'ow')->first();
-
-                  $bookingCharges[$ow->id] = array('price' => $jump->overweight,
-                    'notes' => $ow->name
-                  );
-
-              }
+        //     if( empty($bookingItems) ) {
 
 
-              foreach ($bookingCharges as $key => $c) {
 
-                $c['paymentStatus'] = 'paid';
-                $c['paymentMethod'] = $jump->paymentMethod;
-                $c['created_at'] = $jump->created_at;
-                $bookingCharges[$key] = $c;
+        //       $bookingCharges = [];
 
-              }
+        //       $pckg = Merch::where('code','=', $jump->code)->first();
 
-              $bookingItems = collect($bookingCharges);
+        //       //return DB::getQueryLog();
 
-                $customer = Customer::find($jump->customer_id);
-               $customer->merch()->attach($bookingItems);
+        //       $bookingCharges[$pckg->id] = array('price' => $jump->price,
+        //         'notes' => $pckg->name
+        //     );
 
-            }
-                //return $bookingItems;
-        }
+
+        //       if ($jump->overweight != 0 && $jump->overweight != null) {
+
+        //           $ow = Merch::where('category','=', 'ow')->first();
+
+        //           $bookingCharges[$ow->id] = array('price' => $jump->overweight,
+        //             'notes' => $ow->name
+        //           );
+
+        //       }
+
+
+        //       foreach ($bookingCharges as $key => $c) {
+
+        //         $c['paymentStatus'] = 'pending';
+        //         $c['paymentMethod'] = $jump->paymentMethod;
+        //         $c['created_at'] = $jump->created_at;
+        //         $bookingCharges[$key] = $c;
+
+        //       }
+
+        //       $bookingItems = collect($bookingCharges);
+
+        //         $customer = Customer::find($jump->customer_id);
+        //        $customer->merch()->attach($bookingItems);
+
+        //     }
+        //         //return $bookingItems;
+        // }
+
+        $customer = Customer::find($jump->customer_id);
+
+
 
 
         $jump->update([
@@ -513,8 +516,9 @@ GROUP BY jumps.id
             'group' => 0
         ]);
 
+        return $customer->merch->pluck('id');
                
-        return $bookingItems;
+        //return $bookingItems;
     }
 
 

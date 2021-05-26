@@ -455,6 +455,8 @@
         disable-pagination
         item-key="id"
         :loading="loading"
+        show-expand
+        :expanded.sync="expanded"
       >
     <template v-slot:item.group="{ item }">
         <v-simple-checkbox
@@ -469,10 +471,17 @@
             <v-btn v-if="item.group == 0" icon color="green" class="mx-2" @click="checkIn(item)">
               <v-icon>mdi-book-check</v-icon>
             </v-btn>
-            <!-- <v-btn icon small class="ma-2" @click="cancelJump(item)">
-              <v-icon left>mdi-cancel</v-icon>
-            </v-btn> -->
+            
         </template>
+
+
+        <template v-slot:expanded-item="{ headers, item }">
+
+                <td :colspan="headers.length" v-if="item.notes || item.merch.length > 0">
+                  <Purchased :items="item.merch" :status="item.status" :customer_id="item.customer_id" />
+                  <p>Notes: {{item.notes}}</p>
+                </td>
+              </template>
 
        
     </v-data-table>
@@ -563,7 +572,7 @@ and (max-width : 480px) {
 
 <script>
 import { mapState } from 'vuex'
-import Search from '../components/Search.vue'
+// import Search from '../components/Search.vue'
 import WithAddons from '../components/WithAddons.vue'
 import FilterMerch from '../components/FilterMerch.vue'
 import Purchased from '../components/Purchased.vue'
@@ -571,7 +580,7 @@ import GroupPayment from '../components/GroupPayment.vue'
 
   export default {
     components: { 
-         Search,
+         // Search,
          WithAddons,
          FilterMerch,
          Purchased,
@@ -699,16 +708,41 @@ import GroupPayment from '../components/GroupPayment.vue'
 
             this.$store.dispatch('fetchData')
             this.$store.dispatch('fetchAgents')
+            if ( this.merch.length == 0)
             this.$store.dispatch('fetchAllMerch')
+            
 
         },
         
         computed : {
 
-            ...mapState(['jumps']),
+            //...mapState(['jumps']),
             ...mapState(['products']),
-            ...mapState(['customers']),
+            //...mapState(['customers']),
             ...mapState(['agents']),
+
+            jumps () {
+
+              return this.$store.getters.booked
+
+            },
+
+            expanded : {
+
+              get(){
+                    return this.jumps
+                   },
+
+                   set(items){
+                     return items
+                   } 
+            },
+
+            customers () {
+
+              return this.$store.getters.checkedin
+
+            },
 
 
             prepaidAgents() {
@@ -729,26 +763,6 @@ import GroupPayment from '../components/GroupPayment.vue'
                   return this.prepaidAgents.includes(this.editedItem.creationAgent)
                 },
 
-
-             // prepaidBooking : {
-
-             //    get () {
-
-             //   // this.editedItem.prepaidBooking = this.prepaidAgents.includes(this.editedItem.creationAgent)
-
-             //      return this.prepaidAgents.includes(this.editedItem.creationAgent)
-             //    },
-
-             //    set (val) {
-
-
-             //        //this.editedItem.prepaidBooking = val
-
-             //      return val
-
-             //    }
-
-             // },
 
 
             allAgentsNames () {
@@ -863,7 +877,7 @@ import GroupPayment from '../components/GroupPayment.vue'
 
               })
 
-              return noPckgCredit.length > 0 ? this.sum(noPckgCredit,"price") : 0 
+              return noPckgCredit.length > 0 ? this.sumTotals(noPckgCredit,"price") : 0 
             },
 
 
@@ -924,6 +938,7 @@ import GroupPayment from '../components/GroupPayment.vue'
             },
 
             overweight : {
+
               get() {
             
                             var w = parseFloat(this.editedItem.weight)
@@ -976,14 +991,13 @@ import GroupPayment from '../components/GroupPayment.vue'
             merch_total () {
 
 
-
               const noCredit = this.basket.billItems.filter((el) => { 
               
                 return el.category !== 'split'
 
               })
 
-                return noCredit.length > 0 ? this.sum(noCredit,'price') : 0 
+                return noCredit.length > 0 ? this.sumTotals(noCredit,'price') : 0 
             },
 
 
@@ -1015,7 +1029,9 @@ import GroupPayment from '../components/GroupPayment.vue'
 
 
           dialog (val) {
-            val || this.close()
+
+
+            val ||  this.close()
             },
   
 
@@ -1046,6 +1062,13 @@ import GroupPayment from '../components/GroupPayment.vue'
         },
 
         methods: {
+            //so the ow doesn't round up
+            sumTotals (items, prop){
+
+                return items.reduce( function(a, b){
+                      return a + parseFloat(b[prop]);
+                  }, 0);
+              },
 
 
             deductPckg() {

@@ -37,8 +37,8 @@
 
           <template v-slot:expanded-item="{ headers, item }">
 
-                <td :colspan="headers.length" v-if="item.notes || item.billItems.length > 0">
-                  <Purchased :items="item.billItems" :status="item.status" :customer_id="item.customer_id" />
+                <td :colspan="headers.length" v-if="item.notes || item.merch.length > 0">
+                  <Bill :items="item.merch" :status="item.status" :customer_id="item.customer_id" />
                   <p>Notes: {{item.notes}}</p>
                 </td>
               </template>
@@ -53,12 +53,12 @@ th { text-align: left; }
 <script>
 import { mapState } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'
-import Purchased from '../components/Purchased.vue'
+import Bill from '../components/Bill.vue'
 
 export default {
   components : {
     StatusChip,
-    Purchased
+    Bill
   },
 
    data: () => ({
@@ -77,21 +77,26 @@ export default {
 
 	mounted () {
 
-		this.$store.dispatch('fetchCustomersWithAddons')
+		//this.$store.dispatch('fetchCustomersWithAddons')
 
 	},
 
 
 	computed : {
 
-		...mapState(['customers']),
+		//...mapState(['customers']),
+    customers () {
+
+              return this.$store.getters.checkedin
+
+            },
 
 
     expanded : {
 
       get(){
              if (this.openExpand == true)
-              return this.customers;
+              return this.customerss
               else return []
            },
 
