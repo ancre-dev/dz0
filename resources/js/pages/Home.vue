@@ -393,7 +393,7 @@
                                             ></v-text-field>
                                       </div>
                                                               
-                                     <Purchased :items="editedItem.creditedItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
+                                     <Purchased :items="editedItem.creditedItems" :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
                                      <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
                                          
                                           <v-text-field type="number" readonly
@@ -478,7 +478,7 @@
         <template v-slot:expanded-item="{ headers, item }">
 
                 <td :colspan="headers.length" v-if="item.notes || item.merch.length > 0">
-                  <Purchased :items="item.merch" :status="item.status" :customer_id="item.customer_id" />
+                  <Bill :items="item.merch" :status="item.status" :customer_id="item.customer_id" />
                   <p>Notes: {{item.notes}}</p>
                 </td>
               </template>
@@ -561,12 +561,12 @@ and (max-width : 480px) {
   span.text { display: none }
 }
 
-.formactions {   
+/*.formactions {   
   display: flex;
     align-items: flex-end;
     justify-content: flex-end; 
   }
-
+*/
 </style>
 
 
@@ -577,6 +577,7 @@ import WithAddons from '../components/WithAddons.vue'
 import FilterMerch from '../components/FilterMerch.vue'
 import Purchased from '../components/Purchased.vue'
 import GroupPayment from '../components/GroupPayment.vue'
+import Bill from '../components/Bill.vue'
 
   export default {
     components: { 
@@ -584,12 +585,15 @@ import GroupPayment from '../components/GroupPayment.vue'
          WithAddons,
          FilterMerch,
          Purchased,
+         Bill,
          GroupPayment
      },
         data() {
             return {
                 dialog : false,
                 forLater : false,
+
+                
 
                 headers: [
                     { text: '', value: 'group', align: 'start', sortable: true },
@@ -665,11 +669,11 @@ import GroupPayment from '../components/GroupPayment.vue'
                   readyToPay : false,
                   validPayment : false,
                   newJump : true,
-                     addon: null,
-                    discount: 0,                    
-                    transport: '',
+                  addon: null,
+                  discount: 0,                    
+                  transport: '',
 
-                    pdf: 'multi',
+                  pdf: 'multi',
 
                     emailRules: [
                         v => !!v || 'E-mail is required',
@@ -722,9 +726,7 @@ import GroupPayment from '../components/GroupPayment.vue'
             ...mapState(['agents']),
 
             jumps () {
-
               return this.$store.getters.booked
-
             },
 
             expanded : {
@@ -1062,6 +1064,20 @@ import GroupPayment from '../components/GroupPayment.vue'
         },
 
         methods: {
+
+                isPast(transactionDate) {
+
+                  var today = new Date().yyyymmdd()
+                  today = new Date(today + "T00:00:00")
+
+                  transactionDate = new Date(transactionDate).yyyymmdd()
+                  transactionDate = new Date(transactionDate + "T00:00:00")
+
+                  return transactionDate.getTime() < today.getTime()
+
+                },
+
+
             //so the ow doesn't round up
             sumTotals (items, prop){
 
@@ -1118,6 +1134,13 @@ import GroupPayment from '../components/GroupPayment.vue'
 
                  this.newJump = false
 
+
+                this.editedItem.creditedItems = this.editedItem.merch.filter( m => { 
+
+                  return  new Date(m.pivot.created_at).isPast() && m.category != 'merch' && m.pivot.paymentStatus == 'paid'
+
+                })
+
                  if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
 
                     this.editedItem.creditedItems.forEach(function (el) {
@@ -1173,7 +1196,7 @@ import GroupPayment from '../components/GroupPayment.vue'
                     //Im not sure how to do this correctly
                     //this.basket.customer_id = this.editedItem.customer_id
 
-                    axios.put('/api/jumps/' + this.editedItem.id, this.editedItem)
+                    axios.put('/api/jumps/' + this.editedItem.jumpId, this.editedItem)
                         .then( response => {
                   
                         //this.basket.customer_id = response.data.id

@@ -28,10 +28,7 @@
               @click="maximize(f.id)"
             >
               
-          <!-- <v-list-item-title>
-            <h2>{{ f.number }}.</h2>
-          </v-list-item-title> -->    
-<v-list-item-avatar>
+                <v-list-item-avatar>
                   <v-avatar  :color="getColor(f.status)"
                     tile
                   >

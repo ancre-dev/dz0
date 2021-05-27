@@ -306,9 +306,9 @@ export default new Vuex.Store({
             commit('SET_CUSTOMERS', customers)
 
 
-            const rJumps = await axios.get(`/api/jumps/booked`)
-            const jumps = rJumps.data
-            commit('SET_JUMPS', jumps)
+            // const rJumps = await axios.get(`/api/jumps/booked`)
+            // const jumps = rJumps.data
+            // commit('SET_JUMPS', jumps)
             
 
         },

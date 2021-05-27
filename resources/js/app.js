@@ -30,6 +30,7 @@ Date.prototype.yyyymmdd = function() {
          ].join('-');
 };
 
+
 Date.prototype.isToday = function () {
 
     const today = new Date()
@@ -37,6 +38,13 @@ Date.prototype.isToday = function () {
     return this.getDate() === today.getDate() &&
     this.getMonth() === today.getMonth() &&
     this.getFullYear() === today.getFullYear();
+};
+
+
+Date.prototype.isPast = function () {
+
+    const today = new Date()
+    return this.getTime() < today.getTime()
 };
 
 Vue.mixin({
@@ -96,8 +104,7 @@ Vue.mixin({
           
     sum (items, prop){
 
-                let amount = items.reduce( function(a, b){
-                  
+                let amount = items.reduce( function(a, b) {
 
                       return a + (parseFloat(b[prop]) || 0);
                   }, 0)

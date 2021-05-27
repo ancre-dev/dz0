@@ -27,7 +27,6 @@ class CustomerController extends Controller
     public function index()
     {
 
-
 //DB::enableQueryLog(); // Enable query log
 
         //  Customer::with(['jumps' => function ($query) {
@@ -36,22 +35,21 @@ class CustomerController extends Controller
             
         // }])->where('id','<',300)->get();
 
-        $customers = Customer::with('merch')
-           ->rightJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+
+
+
+        $customers = Customer::with('merch')->rightJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
            ->whereDate('jumps.startTime', '=', date('Y-m-d'))
            ->get(['jumps.id as jumpId','jumps.*','customers.*']);
 
-       
-
         collect($customers)->map(function ($c) {
                 $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
+
             });
 
 
         return $customers;
- 
 //dd(DB::getQueryLog());
-
 
     }
 
