@@ -2292,6 +2292,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -2314,7 +2318,6 @@ __webpack_require__.r(__webpack_exports__);
       axios.put('/api/customers/void/' + this.customer_id, {
         item: item
       }).then(function (response) {
-        // console.log(response.data)
         _this.items.splice(index, 1);
 
         _this.$emit('removefromBasket', item);
@@ -4004,6 +4007,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+//
+//
 //
 //
 //
@@ -8821,6 +8826,31 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -8834,10 +8864,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'name'
       }, {
+        text: 'Description',
+        align: 'start',
+        sortable: true,
+        value: 'description'
+      }, {
         text: 'Spots',
         align: 'start',
         sortable: true,
         value: 'spots'
+      }, {
+        text: 'status',
+        align: 'start',
+        sortable: true,
+        value: 'status'
+      }, {
+        text: ' ',
+        align: 'start',
+        sortable: true,
+        value: 'actions'
       }],
       dialog: false,
       editedIndex: -1,
@@ -8845,14 +8890,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       lazy: true,
       isEditing: null,
       editedItem: {
-        'name': '',
-        'spots': ''
+        name: '',
+        spots: 0,
+        description: ''
       },
       nameRules: [function (v) {
         return !!v || 'Name is required';
       }],
-      spotsRules: [function (v) {
-        return !!v || 'Spot is required';
+      req: [function (v) {
+        return !!v || 'Required';
       }]
     };
   },
@@ -8884,22 +8930,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this.editedIndex = -1;
       });
     },
-    save: function save() {
+    updateStatus: function updateStatus(item) {
       var _this2 = this;
+
+      this.editedIndex = this.plains.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      axios.put('/api/plains/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
+        _this2.close();
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    save: function save() {
+      var _this3 = this;
 
       if (this.editedIndex > -1) {
         axios.put('/api/plains/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.plains[_this2.editedIndex], _this2.editedItem);
+          Object.assign(_this3.plains[_this3.editedIndex], _this3.editedItem);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
         axios.post('/api/plains', this.editedItem).then(function (response) {
-          _this2.plains.push(_this2.editedItem);
+          _this3.plains.push(_this3.editedItem);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -11862,7 +11919,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.purchased.v-list{ padding : 0;\n}\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided .v-list-item__content, .canceled .v-list-item__content, .refunded .v-list-item__content { text-decoration: line-through;\n}\n.pending .v-list-item__content { font-style: italic\n}\n.deleted { display: none\n}\n.credit { display: inline;\n}\n.v-list-item .credit span { display: inline;\n}\n\n ", ""]);
+exports.push([module.i, "\n.purchased.v-list{ padding : 0;\n}\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided .v-list-item__content, .canceled .v-list-item__content, .refunded .v-list-item__content { text-decoration: line-through;\n}\n.pending .v-list-item__content { font-style: italic\n}\n.deleted { display: none\n}\n.credit { display: inline;\n}\n.v-list-item .credit span { display: inline\n}\n ", ""]);
 
 // exports
 
@@ -32102,50 +32159,12 @@ var render = function() {
         "v-list",
         { key: item.id, staticClass: "purchased" },
         [
-          _c(
-            "v-list-item",
-            { class: item.pivot.paymentStatus },
-            [
-              item.category === "merch"
-                ? _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                        \n                     " +
-                        _vm._s(item.pivot.notes) +
-                        "  " +
-                        _vm._s(item.m_l) +
-                        "  " +
-                        _vm._s(item.colour) +
-                        "  " +
-                        _vm._s(item.size) +
-                        " $" +
-                        _vm._s(item.price) +
-                        "\n                        \n                      "
-                    )
-                  ])
-                : item.category === "tips"
-                ? _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                        \n                      " +
-                        _vm._s(item.name) +
-                        " " +
-                        _vm._s(item.pivot.notes) +
-                        " $" +
-                        _vm._s(item.pivot.price) +
-                        "\n                      "
-                    )
-                  ])
-                : item.category === "split"
-                ? _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                      " +
-                        _vm._s(item.pivot.notes) +
-                        " $" +
-                        _vm._s(item.pivot.price) +
-                        "\n                      "
-                    )
-                  ])
-                : _vm.isPast(item.pivot.created_at)
-                ? _c("v-list-item-content", [
+          _vm.isPast(item.pivot.created_at) && item.category != "merch"
+            ? _c(
+                "v-list-item",
+                { class: item.pivot.paymentStatus },
+                [
+                  _c("v-list-item-content", [
                     _c("span", { staticClass: "credit" }, [
                       item.category == "pckg"
                         ? _c("span", [_vm._v(_vm._s(item.code))])
@@ -32172,82 +32191,144 @@ var render = function() {
                           )
                       )
                     ])
-                  ])
-                : _c("v-list-item-content", [
-                    _vm._v(
-                      "\n              " +
-                        _vm._s(item.pivot.notes) +
-                        " $" +
-                        _vm._s(item.pivot.price) +
-                        "\n                     "
-                    )
                   ]),
-              _vm._v(" "),
-              _vm.isPast(item.pivot.created_at)
-                ? _c(
+                  _vm._v(" "),
+                  _c(
                     "v-list-item-content",
                     { staticClass: "align-end green--text" },
                     [
                       _vm._v(
-                        "\n                        credit\n                        "
+                        "\n                    credit\n                    "
                       ),
                       _c("small", [_vm._v(" ")])
                     ]
-                  )
-                : _c("v-list-item-content", { staticClass: "align-end" }, [
+                  ),
+                  _vm._v(" "),
+                  _c("v-list-item-content", { staticClass: "align-end" }, [
                     _vm._v(
-                      "\n                        " +
+                      "\n                    " +
                         _vm._s(item.pivot.paymentStatus) +
-                        "\n                      "
+                        "\n                    "
+                    ),
+                    _c("small", [_vm._v(" ")])
+                  ]),
+                  _vm._v(" "),
+                  _c("v-list-item-content", { staticClass: "align-end" }, [
+                    _vm._v(
+                      "\n                    " +
+                        _vm._s(item.pivot.paymentMethod) +
+                        "\n                    "
+                    ),
+                    _c("small", [_vm._v(" ")])
+                  ])
+                ],
+                1
+              )
+            : !_vm.isPast(item.pivot.created_at)
+            ? _c(
+                "v-list-item",
+                { class: item.pivot.paymentStatus },
+                [
+                  item.category === "merch"
+                    ? _c("v-list-item-content", [
+                        _vm._v(
+                          "\n                 " +
+                            _vm._s(item.pivot.notes) +
+                            "  " +
+                            _vm._s(item.m_l) +
+                            "  " +
+                            _vm._s(item.colour) +
+                            "  " +
+                            _vm._s(item.size) +
+                            " $" +
+                            _vm._s(item.price) +
+                            "\n                  "
+                        )
+                      ])
+                    : item.category === "tips"
+                    ? _c("v-list-item-content", [
+                        _vm._v(
+                          "\n                  " +
+                            _vm._s(item.name) +
+                            " " +
+                            _vm._s(item.pivot.notes) +
+                            " $" +
+                            _vm._s(item.pivot.price) +
+                            "\n                  "
+                        )
+                      ])
+                    : item.category === "split"
+                    ? _c("v-list-item-content", [
+                        _vm._v(
+                          "\n                  " +
+                            _vm._s(item.pivot.notes) +
+                            " $" +
+                            _vm._s(item.pivot.price) +
+                            "\n                  "
+                        )
+                      ])
+                    : _c("v-list-item-content", [
+                        _vm._v(
+                          "\n          " +
+                            _vm._s(item.pivot.notes) +
+                            " $" +
+                            _vm._s(item.pivot.price) +
+                            "\n                 "
+                        )
+                      ]),
+                  _vm._v(" "),
+                  _c("v-list-item-content", { staticClass: "align-end" }, [
+                    _vm._v(
+                      "\n                    " +
+                        _vm._s(item.pivot.paymentStatus) +
+                        "\n                  "
                     )
                   ]),
-              _vm._v(" "),
-              _c("v-list-item-content", { staticClass: "align-end" }, [
-                _vm._v(
-                  "\n                        " +
-                    _vm._s(item.pivot.paymentMethod) +
-                    "\n                        "
-                ),
-                _vm.isPast(item.pivot.created_at)
-                  ? _c("small", [_vm._v(" ")])
-                  : _vm._e()
-              ]),
-              _vm._v(" "),
-              item.pivot.paymentStatus === "paid" && _vm.status >= 2
-                ? _c(
-                    "v-list-item-avatar",
-                    [
-                      _c(
-                        "v-avatar",
-                        { attrs: { tile: "" } },
+                  _vm._v(" "),
+                  _c("v-list-item-content", { staticClass: "align-end" }, [
+                    _vm._v(
+                      "\n                    " +
+                        _vm._s(item.pivot.paymentMethod) +
+                        "\n                  "
+                    )
+                  ]),
+                  _vm._v(" "),
+                  item.pivot.paymentStatus === "paid" && _vm.status >= 2
+                    ? _c(
+                        "v-list-item-avatar",
                         [
-                          item.category != "ow" &&
-                          item.category != "pckg" &&
-                          item.category != "split"
-                            ? _c(
-                                "v-btn",
-                                {
-                                  attrs: { icon: "" },
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.voidItem(item)
-                                    }
-                                  }
-                                },
-                                [_c("v-icon", [_vm._v("mdi-cash-refund")])],
-                                1
-                              )
-                            : _vm._e()
+                          _c(
+                            "v-avatar",
+                            { attrs: { tile: "" } },
+                            [
+                              item.category != "ow" &&
+                              item.category != "pckg" &&
+                              item.category != "split"
+                                ? _c(
+                                    "v-btn",
+                                    {
+                                      attrs: { icon: "" },
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.voidItem(item)
+                                        }
+                                      }
+                                    },
+                                    [_c("v-icon", [_vm._v("mdi-cash-refund")])],
+                                    1
+                                  )
+                                : _vm._e()
+                            ],
+                            1
+                          )
                         ],
                         1
                       )
-                    ],
-                    1
-                  )
-                : _vm._e()
-            ],
-            1
-          )
+                    : _vm._e()
+                ],
+                1
+              )
+            : _vm._e()
         ],
         1
       )
@@ -34454,162 +34535,156 @@ var render = function() {
         "v-list",
         { key: item.id, staticClass: "purchased" },
         [
-          item.category === "addons" || item.category === "ow"
-            ? _c(
-                "v-list-item",
-                { class: item.pivot.paymentStatus },
-                [
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                                           " +
-                        _vm._s(item.pivot.notes) +
-                        " $" +
-                        _vm._s(item.pivot.price) +
-                        "\n\t                                 \t      "
-                    )
-                  ])
-                ],
-                1
-              )
-            : item.category === "merch"
-            ? _c(
-                "v-list-item",
-                [
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                                                     \n                                                  B -   " +
-                        _vm._s(item.pivot.notes) +
-                        "  " +
-                        _vm._s(item.m_l) +
-                        "  " +
-                        _vm._s(item.colour) +
-                        "  " +
-                        _vm._s(item.size) +
-                        " $" +
-                        _vm._s(item.price) +
-                        "\n                                                     \n                                                   "
-                    )
-                  ])
-                ],
-                1
-              )
-            : item.category === "tips"
-            ? _c(
-                "v-list-item",
-                [
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                                                     \n                                                   C - " +
-                        _vm._s(item.name) +
-                        " " +
-                        _vm._s(item.pivot.notes) +
-                        " $" +
-                        _vm._s(item.pivot.price) +
-                        "\n                                                   "
-                    )
-                  ])
-                ],
-                1
-              )
-            : item.category === "split"
-            ? _c(
-                "v-list-item",
-                [
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                                                   D - " +
-                        _vm._s(item.pivot.notes) +
-                        " $" +
-                        _vm._s(item.pivot.price) +
-                        "\n                                                   "
-                    )
-                  ])
-                ],
-                1
-              )
-            : item.paymentStatus === "credit"
-            ? _c(
-                "v-list-item",
-                [
-                  _c("v-list-item-content", { staticClass: "credit" }, [
-                    _vm._v(
-                      "\n                                                     \n                                                     Credit: " +
-                        _vm._s(item.code) +
-                        " "
-                    ),
-                    _c("span", { staticClass: "green--text" }, [
-                      _vm._v("-$" + _vm._s(item.price))
+          _c(
+            "v-list-item",
+            { class: item.paymentStatus },
+            [
+              item.category === "addons" || item.category === "ow"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t        " +
+                          _vm._s(item.notes) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n\t                                 \t      "
+                      )
                     ])
-                  ])
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
-          item.paymentStatus === "paid" && _vm.status >= 2
-            ? _c(
+                  ]
+                : item.category === "merch"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t          \n\t                                 \t          " +
+                          _vm._s(item.notes) +
+                          "  " +
+                          _vm._s(item.m_l) +
+                          "  " +
+                          _vm._s(item.colour) +
+                          "  " +
+                          _vm._s(item.size) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n\t                                 \t          \n\t                                 \t        "
+                      )
+                    ])
+                  ]
+                : item.category === "tips"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t          \n\t                                 \t          " +
+                          _vm._s(item.name) +
+                          " " +
+                          _vm._s(item.notes) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n\t                                 \t        "
+                      )
+                    ])
+                  ]
+                : item.category === "split"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n\t                                 \t          \n\t                                 \t          " +
+                          _vm._s(item.notes) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n\t                                 \t        "
+                      )
+                    ])
+                  ]
+                : item.category === "split"
+                ? [
+                    _c("v-list-item-content", [
+                      _vm._v(
+                        "\n                                                 \n                                                 " +
+                          _vm._s(item.notes) +
+                          " $" +
+                          _vm._s(item.price) +
+                          "\n                                               "
+                      )
+                    ])
+                  ]
+                : item.paymentStatus === "credit"
+                ? [
+                    _c("v-list-item-content", { staticClass: "credit" }, [
+                      _vm._v(
+                        "\n                                                 \n                                                 Credit: " +
+                          _vm._s(item.notes) +
+                          " "
+                      ),
+                      _c("span", { staticClass: "green--text" }, [
+                        _vm._v("$" + _vm._s(item.price))
+                      ])
+                    ])
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _c(
                 "v-list-item-avatar",
                 [
-                  _c(
-                    "v-avatar",
-                    { attrs: { tile: "" } },
-                    [
-                      item.category != "ow" &&
-                      item.category != "pckg" &&
-                      item.category != "split"
-                        ? _c(
-                            "v-btn",
-                            {
-                              attrs: { icon: "" },
-                              on: {
-                                click: function($event) {
-                                  return _vm.voidItem(item)
-                                }
-                              }
-                            },
-                            [_c("v-icon", [_vm._v("mdi-cash-refund")])],
-                            1
-                          )
-                        : _vm._e()
-                    ],
-                    1
-                  )
+                  item.paymentStatus === "paid" && _vm.status >= 2
+                    ? _c(
+                        "v-avatar",
+                        { attrs: { tile: "" } },
+                        [
+                          item.category != "ow" &&
+                          item.category != "pckg" &&
+                          item.category != "split"
+                            ? _c(
+                                "v-btn",
+                                {
+                                  attrs: { icon: "" },
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.voidItem(item)
+                                    }
+                                  }
+                                },
+                                [_c("v-icon", [_vm._v("mdi-cash-refund")])],
+                                1
+                              )
+                            : _vm._e()
+                        ],
+                        1
+                      )
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _vm.status == 1 || item.paymentStatus == "pending"
+                    ? _c(
+                        "v-avatar",
+                        { attrs: { tile: "" } },
+                        [
+                          item.category != "ow" &&
+                          item.category != "pckg" &&
+                          item.category != "split"
+                            ? _c(
+                                "v-btn",
+                                {
+                                  staticClass: "red--text",
+                                  attrs: { icon: "" },
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.deleteItem(item)
+                                    }
+                                  }
+                                },
+                                [_c("v-icon", [_vm._v("mdi-delete-forever")])],
+                                1
+                              )
+                            : _vm._e()
+                        ],
+                        1
+                      )
+                    : _vm._e()
                 ],
                 1
               )
-            : _vm.status == 1 || item.paymentStatus == "pending"
-            ? _c(
-                "v-list-item-avatar",
-                { attrs: { tile: "" } },
-                [
-                  _c(
-                    "v-avatar",
-                    [
-                      item.category != "ow" &&
-                      item.category != "pckg" &&
-                      item.category != "split"
-                        ? _c(
-                            "v-btn",
-                            {
-                              staticClass: "red--text",
-                              attrs: { icon: "" },
-                              on: {
-                                click: function($event) {
-                                  return _vm.deleteItem(item)
-                                }
-                              }
-                            },
-                            [_c("v-icon", [_vm._v("mdi-delete-forever")])],
-                            1
-                          )
-                        : _vm._e()
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e()
+            ],
+            2
+          )
         ],
         1
       )
@@ -41380,7 +41455,7 @@ var render = function() {
                                       _c("v-text-field", {
                                         attrs: {
                                           label: "Spots",
-                                          rules: _vm.spotsRules,
+                                          rules: _vm.req,
                                           required: "",
                                           type: "number"
                                         },
@@ -41390,10 +41465,32 @@ var render = function() {
                                             _vm.$set(
                                               _vm.editedItem,
                                               "spots",
-                                              $$v
+                                              _vm._n($$v)
                                             )
                                           },
                                           expression: "editedItem.spots"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12", md: "12" } },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: { label: "Description" },
+                                        model: {
+                                          value: _vm.editedItem.description,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "description",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.description"
                                         }
                                       })
                                     ],
@@ -41453,7 +41550,65 @@ var render = function() {
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
-        attrs: { headers: _vm.headers, items: _vm.plains, "items-per-page": 10 }
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.plains,
+          "items-per-page": 10
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.edit(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-pencil")
+                    ])
+                  ],
+                  1
+                )
+              ]
+            }
+          },
+          {
+            key: "item.status",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c("v-switch", {
+                  attrs: {
+                    success: item.status == 1 ? true : false,
+                    inset: "",
+                    label: _vm.getUserSwitchLabel(item.status)
+                  },
+                  on: {
+                    change: function($event) {
+                      return _vm.updateStatus(item)
+                    }
+                  },
+                  model: {
+                    value: item.status,
+                    callback: function($$v) {
+                      _vm.$set(item, "status", $$v)
+                    },
+                    expression: "item.status"
+                  }
+                })
+              ]
+            }
+          }
+        ])
       })
     ],
     1

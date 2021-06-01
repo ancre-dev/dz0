@@ -39,6 +39,8 @@ class PlainController extends Controller
         //
     }
 
+
+
     /**
      * Update the specified resource in storage.
      *
@@ -52,6 +54,15 @@ class PlainController extends Controller
         $plain->update($request->all());
 
         return $plain;
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $plain = Plain::find($id);
+         $plain->update(['status' => $request->status]);
+
+         
+         return $plain;
     }
 
     /**

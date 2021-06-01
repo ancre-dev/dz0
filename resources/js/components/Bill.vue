@@ -1,44 +1,10 @@
 <template>
      <div> 
      	<v-list v-for="item in items" :key="item.id" class="purchased">
-  <!-- <template v-if="(item.category === 'addons') || ( item.category === 'ow')" :class="item.pivot.paymentStatus">
-  	
- <v-list-item-content>
-       {{item.pivot.notes}} ${{item.pivot.price}}
-   </v-list-item-content>
-  	
-   -->
 
-           <v-list-item :class="item.pivot.paymentStatus">
-             
-               
-             <v-list-item-content v-if="item.category === 'merch'"
-                       >
-                         
-                      {{item.pivot.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
-                         
-                       </v-list-item-content>
-               
-                      
-                       
-                       
-                     <v-list-item-content  v-else-if="item.category === 'tips'"
-                       >
-                         
-                       {{ item.name }} {{ item.pivot.notes }} ${{item.pivot.price}}
-                       </v-list-item-content>
-                      
-                       
-                       
-               
-                     <v-list-item-content v-else-if="item.category === 'split'">
-                       {{ item.pivot.notes }} ${{item.pivot.price}}
-                       </v-list-item-content>
-                       
-               
-                      
-                      
-               <v-list-item-content v-else-if="isPast(item.pivot.created_at)">
+           <v-list-item v-if="isPast(item.pivot.created_at) && item.category != 'merch'" :class="item.pivot.paymentStatus">
+
+            <v-list-item-content>
 
                <span class="credit">
                   <span v-if="item.category == 'pckg'">{{ item.code }}</span> 
@@ -49,34 +15,30 @@
                <small>Paid on {{new Date(item.pivot.created_at).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</small>
                </v-list-item-content>
 
-                    
-                       
-                    <v-list-item-content v-else>
-               {{item.pivot.notes}} ${{item.pivot.price}}
-                      </v-list-item-content>
 
-                    <v-list-item-content v-if="isPast(item.pivot.created_at)" class="align-end green--text">
+                    <v-list-item-content class="align-end green--text">
                          credit
                          <small>&nbsp;</small>
                        </v-list-item-content>
-                       <v-list-item-content v-else class="align-end">
+                       <v-list-item-content class="align-end">
                          {{ item.pivot.paymentStatus }}
+                         <small>&nbsp;</small>
                        </v-list-item-content>
 
 
                     <v-list-item-content class="align-end">
                          {{ item.pivot.paymentMethod }}
-                         <small v-if="isPast(item.pivot.created_at)">&nbsp;</small>
+                         <small>&nbsp;</small>
                        </v-list-item-content>
 
              
-              <v-list-item-avatar v-if="item.pivot.paymentStatus === 'paid' && status >= 2">
+             <!--  <v-list-item-avatar v-if="item.pivot.paymentStatus === 'paid' && status >= 2">
                        <v-avatar 
                    tile
                  > 
                    <v-btn @click="voidItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon><v-icon>mdi-cash-refund</v-icon></v-btn>
                  </v-avatar>
-                   </v-list-item-avatar>
+                   </v-list-item-avatar> -->
 
                     <!-- <v-list-item-avatar v-else-if="status == 1 || item.pivot.paymentStatus == 'pending'"
                    tile>
@@ -87,6 +49,49 @@
                       </v-avatar>
                     </v-list-item-avatar> -->
            </v-list-item>
+
+
+           <v-list-item v-else-if="!isPast(item.pivot.created_at)" :class="item.pivot.paymentStatus">
+
+               
+             <v-list-item-content v-if="item.category === 'merch'">
+                      {{item.pivot.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
+                       </v-list-item-content>
+                       
+                       
+                     <v-list-item-content  v-else-if="item.category === 'tips'">
+                       {{ item.name }} {{ item.pivot.notes }} ${{item.pivot.price}}
+                       </v-list-item-content>
+                       
+               
+                     <v-list-item-content v-else-if="item.category === 'split'">
+                       {{ item.pivot.notes }} ${{item.pivot.price}}
+                       </v-list-item-content>
+
+                       
+                    <v-list-item-content v-else>
+               {{item.pivot.notes}} ${{item.pivot.price}}
+                      </v-list-item-content>
+
+                  
+                       <v-list-item-content class="align-end">
+                         {{ item.pivot.paymentStatus }}
+                       </v-list-item-content>
+
+
+                    <v-list-item-content class="align-end">
+                         {{ item.pivot.paymentMethod }}
+                       </v-list-item-content>
+
+             
+              <v-list-item-avatar v-if="item.pivot.paymentStatus === 'paid' && status >= 2">
+                       <v-avatar 
+                   tile
+                 > 
+                   <v-btn @click="voidItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon><v-icon>mdi-cash-refund</v-icon></v-btn>
+                 </v-avatar>
+                   </v-list-item-avatar>
+           </v-list-item>
       </v-list>
      </div>
 </template>
@@ -96,8 +101,7 @@
 .pending .v-list-item__content { font-style: italic }
 .deleted { display: none }
 .credit { display: inline; }
- .v-list-item .credit span { display: inline; }
-
+ .v-list-item .credit span { display: inline }
  </style>
 }
 
@@ -139,7 +143,6 @@ export default {
               axios.put('/api/customers/void/' + this.customer_id, { item : item })
                         .then( response => {
 
-                          // console.log(response.data)
 
                         this.items.splice(index, 1)
                         this.$emit('removefromBasket', item)

@@ -19,8 +19,13 @@
                                             <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
                                         </v-col>
                                         <v-col cols="12" md="12">
-                                            <v-text-field label="Spots" v-model="editedItem.spots" :rules="spotsRules" required type="number"
+                                            <v-text-field label="Spots" v-model.number="editedItem.spots" :rules="req" required type="number"
                                             ></v-text-field>
+                                        </v-col>
+                                        <v-col cols="12" md="12">
+                                            <v-text-field label="Description" v-model="editedItem.description" 
+                                            ></v-text-field>
+
                                         </v-col>
                                     </v-form>
                                 </v-row>
@@ -40,7 +45,27 @@
             :headers="headers"
             :items="plains"
             :items-per-page="10"
-            class="elevation-1"></v-data-table>
+            class="elevation-1">
+                <template v-slot:item.actions="{ item }">
+
+                <v-btn icon small @click="edit(item)">
+                  <v-icon center>mdi-pencil</v-icon> 
+                </v-btn>
+
+                <!-- <v-btn icon small color="red" @click="deletePlain(item.id)">
+                  <v-icon center>mdi-delete-forever</v-icon> 
+                </v-btn> -->
+
+                </template>
+
+                <template v-slot:item.status="{ item }">
+                    <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
+                                  v-model="item.status"
+                                  inset
+                                  :label="getUserSwitchLabel(item.status)"
+                            ></v-switch>
+                </template>
+            </v-data-table>
     </v-main>
 </template>
 
@@ -53,7 +78,10 @@
                 headers: [
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
+                    { text: 'Description', align: 'start', sortable: true, value: 'description', },
                     { text: 'Spots', align: 'start', sortable: true, value: 'spots', },
+                    { text: 'status', align: 'start', sortable: true, value: 'status', },
+                    { text: ' ', align: 'start', sortable: true, value: 'actions', },
                 ],
 
                 dialog: false,
@@ -61,15 +89,17 @@
                 valid: true,
                 lazy: true,
                 isEditing: null,
+                
                 editedItem: {
-                    'name': '',
-                    'spots': ''
+                    name : '',
+                    spots : 0,
+                    description : ''
                 },
                 nameRules: [
                     v => !!v || 'Name is required',
                 ],
-                spotsRules: [
-                    v => !!v || 'Spot is required',
+                req: [
+                    v => !!v || 'Required',
                 ],
             }
         },
@@ -111,6 +141,23 @@
                   
                 })
               },
+
+
+              updateStatus(item) {
+
+                this.editedIndex = this.plains.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+                axios.put('/api/plains/updateStatus/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+                            
+                            this.close();
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+            },
 
 
               save () {
