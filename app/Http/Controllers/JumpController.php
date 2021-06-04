@@ -447,29 +447,9 @@ GROUP BY jumps.id
         $status =  1;
         
         $customer = Customer::find($jump->customer_id);
-        $pendingIDs = [];
-        // return $jump->customer_id;
+        
 
         if ($customer->merch()) {
-
-
-//                 $customer->merch()->each(function ($item, $key) use ($customer, $pendingIDs) {
-        
-//                      //Drop Pending Payments
-//                     var_dump($item->pivot->paymentStatus);
-//                     if ( $item->pivot->paymentStatus == 'pending' ) {
-        
-//         var_dump($item->id);
-//                         $pendingIDs[] = $item->id;
-
-
-        
-//                     } 
-        
-        
-//                 });
-
-// var_dump($pendingIDs);
 
             $pendingIDs = DB::table('bills')
                 ->where('customer_id', '=', $jump->customer_id)

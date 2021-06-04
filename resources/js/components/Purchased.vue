@@ -1,9 +1,10 @@
 <template>
      <div> 
-     	<v-list v-for="item in items" :key="item.id" class="purchased">
+        {{items}}
+     	<!-- <v-list v-for="item in items" :key="item.id" class="purchased">
 
             {{item}}
-     	                                 <v-list-item :class="item.paymentStatus">
+     	                                 <v-list-item :class="item.pivot.paymentStatus">
      	                                 	
 
                                             <template v-if="(item.category === 'addons') || ( item.category === 'ow')">
@@ -69,7 +70,7 @@
      	                                 	            </v-avatar>
      	                                 	          </v-list-item-avatar>
      	                                 </v-list-item>
-     	                               </v-list>
+     	                               </v-list> -->
      </div>
 </template>
 <style> .purchased.v-list{ padding : 0;  }

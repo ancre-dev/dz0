@@ -382,7 +382,7 @@
                                                                             
                                           <v-text-field
                                          :class="{ hidden : editedItem.status == 2 }" prefix="$"
-                                           :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model="editedItem.discount" :value="0"
+                                           :disabled="editedItem.prepaidBooking" class="discount" type="number" v-model.number="editedItem.discount"
                                                       label="Package Discount"
                                          ></v-text-field>
                                         
@@ -392,9 +392,20 @@
                                             :label="owSurcharge[0].name"
                                             ></v-text-field>
                                       </div>
-                                                              
-                                     <Purchased :items="editedItem.creditedItems" :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
+
+
+
+       
+
+                                     <Bill :items="editedItem.creditedItems" :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
                                      <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
+
+
+                                      {{editedItem.creditedItems}}
+
+                                      ======
+
+                                      {{allItems.merch}}
                                          
                                           <v-text-field type="number" readonly
                                           v-model="merch_total" prefix="$"
@@ -879,13 +890,29 @@ import Bill from '../components/Bill.vue'
 
             pckgCredit() {
 
-              const pckgCredit = this.creditedItems.filter((c) => {
+              const pckgCredit = this.editedItem.creditedItems.filter((c) => {
 
                   return c.category == 'pckg'
 
               })
 
+              // console.log("pckgCredit",pckgCredit)
+
               return pckgCredit.length > 0 ? pckgCredit[0].price : 0 
+            },
+
+
+            owCredit() {
+
+              const owCredit = this.editedItem.creditedItems.filter((c) => {
+console.log(c.category)
+                  return c.category == 'ow'
+
+              })
+
+              // console.log("pckgCredit",pckgCredit)
+
+              return owCredit.length > 0 ? owCredit[0].pivot.price : 0 
             },
 
             selProdObject() {
@@ -938,18 +965,21 @@ import Bill from '../components/Bill.vue'
               get() {
             
                             var w = parseFloat(this.editedItem.weight)
+                            
+                            console.log(this.owCredit)
             
                             if (  w >= 210 && w <= 230 ) {
             
                                this.owSurcharge[0].name = "WC1"
-                              return this.$store.state.owc.wc1
+                              return this.$store.state.owc.wc1 + this.owCredit
+
                              
             
                             } else if ( w > 230 ) {
             
                                this.owSurcharge[0].name = "WC2"
                                var ow = ((w - 230) * this.$store.state.owc.wc2) + this.$store.state.owc.wc1
-                              return ow
+                              return ow + this.owCredit
                             }
                              else {
                               return 0;
@@ -1140,6 +1170,7 @@ import Bill from '../components/Bill.vue'
                     this.editedItem.creditedItems.forEach(function (el) {
 
                       el.paymentStatus = 'credit'
+                      el.pivot.price = -el.pivot.price
 
                     })
 
@@ -1429,8 +1460,10 @@ import Bill from '../components/Bill.vue'
                     if (addBookingCharges) // Don't charge for pckg if credit
                     this.basket.bookingItems.push(pckg) //package
 
+console.log("owCredit pay()", this.owCredit) 
+return false
 
-                  if ( this.overweight > 0)  {
+                  if ( this.overweight > 0 && this.owCredit == 0)  {
 
                     this.owSurcharge[0].price = this.overweight
                     this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1"

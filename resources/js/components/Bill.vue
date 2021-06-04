@@ -9,7 +9,7 @@
                <span class="credit">
                   <span v-if="item.category == 'pckg'">{{ item.code }}</span> 
                   <span v-else>{{ item.pivot.notes }}</span>
-                  <span class="green--text">-${{item.price}}</span>
+                  <span class="green--text">-${{item.pivot.price}}</span>
                   <br />
                   <small>{{ new Date(item.pivot.created_at).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</small>
                </span>

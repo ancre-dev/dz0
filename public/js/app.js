@@ -4131,6 +4131,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -6451,6 +6452,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
  // import Search from '../components/Search.vue'
 
 
@@ -6680,10 +6692,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return noPckgCredit.length > 0 ? this.sumTotals(noPckgCredit, "price") : 0;
     },
     pckgCredit: function pckgCredit() {
-      var pckgCredit = this.creditedItems.filter(function (c) {
+      var pckgCredit = this.editedItem.creditedItems.filter(function (c) {
         return c.category == 'pckg';
-      });
+      }); // console.log("pckgCredit",pckgCredit)
+
       return pckgCredit.length > 0 ? pckgCredit[0].price : 0;
+    },
+    owCredit: function owCredit() {
+      var owCredit = this.editedItem.creditedItems.filter(function (c) {
+        console.log(c.category);
+        return c.category == 'ow';
+      }); // console.log("pckgCredit",pckgCredit)
+
+      return owCredit.length > 0 ? owCredit[0].pivot.price : 0;
     },
     selProdObject: function selProdObject() {
       var _this = this;
@@ -6717,14 +6738,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     overweight: {
       get: function get() {
         var w = parseFloat(this.editedItem.weight);
+        console.log(this.owCredit);
 
         if (w >= 210 && w <= 230) {
           this.owSurcharge[0].name = "WC1";
-          return this.$store.state.owc.wc1;
+          return this.$store.state.owc.wc1 + this.owCredit;
         } else if (w > 230) {
           this.owSurcharge[0].name = "WC2";
           var ow = (w - 230) * this.$store.state.owc.wc2 + this.$store.state.owc.wc1;
-          return ow;
+          return ow + this.owCredit;
         } else {
           return 0;
         }
@@ -6829,6 +6851,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
         this.editedItem.creditedItems.forEach(function (el) {
           el.paymentStatus = 'credit';
+          el.pivot.price = -el.pivot.price;
         });
       }
 
@@ -7012,7 +7035,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (addBookingCharges) // Don't charge for pckg if credit
           this.basket.bookingItems.push(pckg); //package
 
-        if (this.overweight > 0) {
+        console.log("owCredit pay()", this.owCredit);
+        return false;
+
+        if (this.overweight > 0 && this.owCredit == 0) {
           this.owSurcharge[0].price = this.overweight;
           this.owSurcharge[0].name = this.overweight > 35 ? "WC2" : "WC1";
           this.owSurcharge[0].paymentStatus = this.editedItem.group == 1 ? 'pending' : 'paid';
@@ -12106,7 +12132,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
 
 // exports
 
@@ -32187,7 +32213,7 @@ var render = function() {
                         : _c("span", [_vm._v(_vm._s(item.pivot.notes))]),
                       _vm._v(" "),
                       _c("span", { staticClass: "green--text" }, [
-                        _vm._v("-$" + _vm._s(item.price))
+                        _vm._v("-$" + _vm._s(item.pivot.price))
                       ]),
                       _vm._v(" "),
                       _c("br"),
@@ -34523,174 +34549,7 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    _vm._l(_vm.items, function(item) {
-      return _c(
-        "v-list",
-        { key: item.id, staticClass: "purchased" },
-        [
-          _vm._v(
-            "\n\n       " +
-              _vm._s(item) +
-              "\n\t                                 "
-          ),
-          _c(
-            "v-list-item",
-            { class: item.paymentStatus },
-            [
-              item.category === "addons" || item.category === "ow"
-                ? [
-                    _c("v-list-item-content", [
-                      _vm._v(
-                        "\n\t                                 \t        " +
-                          _vm._s(item.pivot.notes) +
-                          " $" +
-                          _vm._s(item.pivot.price) +
-                          "\n\t                                 \t      "
-                      )
-                    ])
-                  ]
-                : item.category === "merch"
-                ? [
-                    _c("v-list-item-content", [
-                      _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.pivot.notes) +
-                          "  " +
-                          _vm._s(item.m_l) +
-                          "  " +
-                          _vm._s(item.colour) +
-                          "  " +
-                          _vm._s(item.size) +
-                          " $" +
-                          _vm._s(item.pivot.price) +
-                          "\n\t                                 \t          \n\t                                 \t        "
-                      )
-                    ])
-                  ]
-                : item.category === "tips"
-                ? [
-                    _c("v-list-item-content", [
-                      _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.name) +
-                          " " +
-                          _vm._s(item.pivot.notes) +
-                          " $" +
-                          _vm._s(item.pivot.price) +
-                          "\n\t                                 \t        "
-                      )
-                    ])
-                  ]
-                : item.category === "split"
-                ? [
-                    _c("v-list-item-content", [
-                      _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.pivot.notes) +
-                          " $" +
-                          _vm._s(item.pivot.price) +
-                          "\n\t                                 \t        "
-                      )
-                    ])
-                  ]
-                : item.category === "split"
-                ? [
-                    _c("v-list-item-content", [
-                      _vm._v(
-                        "\n                                                 \n                                                 " +
-                          _vm._s(item.pivot.notes) +
-                          " $" +
-                          _vm._s(item.pivot.price) +
-                          "\n                                               "
-                      )
-                    ])
-                  ]
-                : item.paymentStatus === "credit"
-                ? [
-                    _c("v-list-item-content", { staticClass: "credit" }, [
-                      _vm._v(
-                        "\n                                                 \n                                                 Credit: " +
-                          _vm._s(item.pivot.notes) +
-                          " "
-                      ),
-                      _c("span", { staticClass: "green--text" }, [
-                        _vm._v("$" + _vm._s(item.pivot.price))
-                      ])
-                    ])
-                  ]
-                : _vm._e(),
-              _vm._v(" "),
-              _c(
-                "v-list-item-avatar",
-                [
-                  item.paymentStatus === "paid" && _vm.status >= 2
-                    ? _c(
-                        "v-avatar",
-                        { attrs: { tile: "" } },
-                        [
-                          item.category != "ow" &&
-                          item.category != "pckg" &&
-                          item.category != "split"
-                            ? _c(
-                                "v-btn",
-                                {
-                                  attrs: { icon: "" },
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.voidItem(item)
-                                    }
-                                  }
-                                },
-                                [_c("v-icon", [_vm._v("mdi-cash-refund")])],
-                                1
-                              )
-                            : _vm._e()
-                        ],
-                        1
-                      )
-                    : _vm._e(),
-                  _vm._v(" "),
-                  item.paymentStatus == "pending"
-                    ? _c(
-                        "v-avatar",
-                        { attrs: { tile: "" } },
-                        [
-                          item.category != "ow" &&
-                          item.category != "pckg" &&
-                          item.category != "split"
-                            ? _c(
-                                "v-btn",
-                                {
-                                  staticClass: "red--text",
-                                  attrs: { icon: "" },
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.deleteItem(item)
-                                    }
-                                  }
-                                },
-                                [_c("v-icon", [_vm._v("mdi-delete-forever")])],
-                                1
-                              )
-                            : _vm._e()
-                        ],
-                        1
-                      )
-                    : _vm._e()
-                ],
-                1
-              )
-            ],
-            2
-          )
-        ],
-        1
-      )
-    }),
-    1
-  )
+  return _c("div", [_vm._v(" \n   " + _vm._s(_vm.items) + "\n\t")])
 }
 var staticRenderFns = []
 render._withStripped = true
@@ -38334,7 +38193,6 @@ var render = function() {
                                                             _vm.editedItem
                                                               .prepaidBooking,
                                                           type: "number",
-                                                          value: 0,
                                                           label:
                                                             "Package Discount"
                                                         },
@@ -38348,7 +38206,7 @@ var render = function() {
                                                             _vm.$set(
                                                               _vm.editedItem,
                                                               "discount",
-                                                              $$v
+                                                              _vm._n($$v)
                                                             )
                                                           },
                                                           expression:
@@ -38392,7 +38250,7 @@ var render = function() {
                                                   )
                                                 : _vm._e(),
                                               _vm._v(" "),
-                                              _c("Purchased", {
+                                              _c("Bill", {
                                                 attrs: {
                                                   items:
                                                     _vm.editedItem
@@ -38419,7 +38277,15 @@ var render = function() {
                                                     _vm.removeBillItem
                                                 }
                                               }),
-                                              _vm._v(" "),
+                                              _vm._v(
+                                                "\n\n\n                                      " +
+                                                  _vm._s(
+                                                    _vm.editedItem.creditedItems
+                                                  ) +
+                                                  "\n\n                                      ======\n\n                                      " +
+                                                  _vm._s(_vm.allItems.merch) +
+                                                  "\n                                         \n                                          "
+                                              ),
                                               _c("v-text-field", {
                                                 attrs: {
                                                   type: "number",
