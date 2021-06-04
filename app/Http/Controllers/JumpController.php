@@ -446,66 +446,39 @@ GROUP BY jumps.id
 
         $status =  1;
         
-        $paymentMethod = $jump->paymentMethod;
-
-        // if ( $paymentMethod !== 'refunded' ) {
-
-        // $getBillItemsQ = "SELECT bills.id FROM `bills`
-        // LEFT JOIN merches m ON m.id = bills.merch_id 
-        // WHERE bills.customer_id = ".$jump->customer_id." AND paymentStatus = 'paid'";
-
-        // $bookingItems = DB::select( DB::raw($getBillItemsQ));
-
-
-        // //$bookingItemIDs = collect($bookingItems)->pluck('id');
-
-        //     if( empty($bookingItems) ) {
-
-
-
-        //       $bookingCharges = [];
-
-        //       $pckg = Merch::where('code','=', $jump->code)->first();
-
-        //       //return DB::getQueryLog();
-
-        //       $bookingCharges[$pckg->id] = array('price' => $jump->price,
-        //         'notes' => $pckg->name
-        //     );
-
-
-        //       if ($jump->overweight != 0 && $jump->overweight != null) {
-
-        //           $ow = Merch::where('category','=', 'ow')->first();
-
-        //           $bookingCharges[$ow->id] = array('price' => $jump->overweight,
-        //             'notes' => $ow->name
-        //           );
-
-        //       }
-
-
-        //       foreach ($bookingCharges as $key => $c) {
-
-        //         $c['paymentStatus'] = 'pending';
-        //         $c['paymentMethod'] = $jump->paymentMethod;
-        //         $c['created_at'] = $jump->created_at;
-        //         $bookingCharges[$key] = $c;
-
-        //       }
-
-        //       $bookingItems = collect($bookingCharges);
-
-        //         $customer = Customer::find($jump->customer_id);
-        //        $customer->merch()->attach($bookingItems);
-
-        //     }
-        //         //return $bookingItems;
-        // }
-
         $customer = Customer::find($jump->customer_id);
+        $pendingIDs = [];
+        // return $jump->customer_id;
+
+        if ($customer->merch()) {
 
 
+//                 $customer->merch()->each(function ($item, $key) use ($customer, $pendingIDs) {
+        
+//                      //Drop Pending Payments
+//                     var_dump($item->pivot->paymentStatus);
+//                     if ( $item->pivot->paymentStatus == 'pending' ) {
+        
+//         var_dump($item->id);
+//                         $pendingIDs[] = $item->id;
+
+
+        
+//                     } 
+        
+        
+//                 });
+
+// var_dump($pendingIDs);
+
+            $pendingIDs = DB::table('bills')
+                ->where('customer_id', '=', $jump->customer_id)
+                ->where('paymentStatus','=','pending')->pluck('merch_id');
+
+                if ( !empty($pendingIDs) ) {
+                    $customer->merch()->detach($pendingIDs);
+                }
+        }
 
 
         $jump->update([
@@ -516,9 +489,9 @@ GROUP BY jumps.id
             'group' => 0
         ]);
 
-        return $customer->merch->pluck('id');
+        return $jump;
                
-        //return $bookingItems;
+
     }
 
 

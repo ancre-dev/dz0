@@ -9,7 +9,6 @@
               </v-btn> -->
 
               
-
 <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="dialog = true"><v-icon>mdi-playlist-check</v-icon> <span class="text">Pay Together</span></v-btn>
 
   <v-dialog v-model="dialog" 
@@ -94,9 +93,13 @@
 
         computed: {
 
-            groupPayJumpers() {
+          jumpers () {
+              return this.$store.getters.booked
+            },
 
-              return this.$store.state.jumps.filter((el) => { 
+            groupPayJumpers() {
+                     
+              return this.$store.state.customers.filter((el) => { 
                 return el.groupPayment == true
               })
 

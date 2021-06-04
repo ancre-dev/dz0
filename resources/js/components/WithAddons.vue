@@ -1,8 +1,6 @@
 <template>
     <v-card
           class="mx-auto"
-          
-          
         >
     <v-data-table
       
@@ -22,9 +20,11 @@
             <v-btn v-if="item.status >= 1" icon small class="ma-2" @click="edit(item)">
               <v-icon left>mdi-pencil</v-icon>
             </v-btn>
-            <v-btn v-if="item.status <= 0 && item.paymentMethod != 'refunded'" icon small @click="refund(item)">
-              <v-icon left>mdi-cash-refund</v-icon>
-            </v-btn>
+            <!-- <v-btn v-if="item.status <= 0 && item.paymentMethod != 'refunded'" icon small @click="refund(item)">
+
+              <v-icon v-if="item.paymentMethod == 'CC'">mdi-credit-card-refund</v-icon>
+              <v-icon v-else>mdi-cash-refund</v-icon>
+            </v-btn> -->
             <div v-if="item.paymentMethod == 'refunded'">
               <v-chip label  color="gray lighten-4" text-color="#999999">
               Refunded
@@ -96,7 +96,7 @@ export default {
 
       get(){
              if (this.openExpand == true)
-              return this.customerss
+              return this.customers
               else return []
            },
 
@@ -123,24 +123,7 @@ export default {
 
     },
 
-    refund(item) {
-
-        const index = this.customers.indexOf(item)
-
-        item.paymentStatus = 'refund'
-
-        // confirm('Are you sure you want to cancel this item?') && 
-        axios.put('/api/customers/refund/' + item.customer_id, { item : item })
-        .then( response => {
-
-          console.log(response.data)
-          this.$store.dispatch('fetchCustomersWithAddons')
-
-          }).catch( err => {
-            
-            console.log( err )
-        })
-    },
+    
   }
 
 }

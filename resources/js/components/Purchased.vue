@@ -1,18 +1,16 @@
 <template>
      <div> 
      	<v-list v-for="item in items" :key="item.id" class="purchased">
-     	                                 <v-list-item :class="item.paymentStatus">
-     	                                 	<!-- {{item}} -->
 
-     	                                 	<!-- 
-                                                I think this was wrong
-                                                <template v-if="(item.paymentStatus !== 'credit' && item.category === 'addons') || (item.paymentStatus === 'paid' && item.category === 'ow')"> -->
+            {{item}}
+     	                                 <v-list-item :class="item.paymentStatus">
+     	                                 	
 
                                             <template v-if="(item.category === 'addons') || ( item.category === 'ow')">
      	                                 	      <v-list-item-content 
      	                                 	     	
      	                                 	      >
-     	                                 	        {{item.notes}} ${{item.price}}
+     	                                 	        {{item.pivot.notes}} ${{item.pivot.price}}
      	                                 	      </v-list-item-content>
      	                                 	</template>
      	                                 	     	                     
@@ -20,7 +18,7 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{item.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
+     	                                 	          {{item.pivot.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.pivot.price}}
      	                                 	          
      	                                 	        </v-list-item-content>
      	                                 	</template>
@@ -29,7 +27,7 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{ item.name }} {{ item.notes }} ${{item.price}}
+     	                                 	          {{ item.name }} {{ item.pivot.notes }} ${{item.pivot.price}}
      	                                 	        </v-list-item-content>
      	                                 	</template>
      	                                 	     	
@@ -37,21 +35,21 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{ item.notes }} ${{item.price}}
+     	                                 	          {{ item.pivot.notes }} ${{item.pivot.price}}
      	                                 	        </v-list-item-content>
      	                                 	</template>
                                             <template v-else-if="item.category === 'split'">
                                                   <v-list-item-content 
                                                     >
                                                       
-                                                      {{ item.notes }} ${{item.price}}
+                                                      {{ item.pivot.notes }} ${{item.pivot.price}}
                                                     </v-list-item-content>
                                             </template>
                                             <template v-else-if="item.paymentStatus === 'credit'">
                                                   <v-list-item-content class="credit"
                                                     >
                                                       
-                                                      Credit: {{ item.notes }} <span class="green--text">${{item.price}}</span>
+                                                      Credit: {{ item.pivot.notes }} <span class="green--text">${{item.pivot.price}}</span>
                                                     </v-list-item-content>
                                             </template>
 
@@ -64,7 +62,7 @@
      	                                 	              <v-btn @click="voidItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon><v-icon>mdi-cash-refund</v-icon></v-btn>
      	                                 	            </v-avatar>
 
-     	                                 	            <v-avatar  v-if="status == 1 || item.paymentStatus == 'pending'"
+     	                                 	            <v-avatar  v-if="item.paymentStatus == 'pending'"
      	                                 	              tile
      	                                 	            > 
      	                                 	              <v-btn @click="deleteItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>

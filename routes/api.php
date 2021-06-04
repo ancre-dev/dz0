@@ -52,7 +52,7 @@ Route::get('customers/search', 'CustomerController@search');
 Route::get('customers/getmerch/{id}', 'CustomerController@getmerch');
 Route::put('customers/shop/{id}', 'CustomerController@shop');
 Route::put('customers/void/{id}', 'CustomerController@void');
-Route::put('customers/refund/{id}', 'CustomerController@refund');
+Route::put('customers/refundJump/{id}', 'CustomerController@refundJump');
 Route::put('customers/payTogether', 'CustomerController@payTogether');
 Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::post('customers/storeWalkin/{uuid}', 'CustomerController@storeWalkin');
@@ -81,6 +81,7 @@ Route::put('rigs/updateComponents','RigController@updateComponents');
 Route::put('pilots/updateStatus/{id}','PilotController@updateStatus');
 Route::put('instructors/updateStatus/{id}','InstructorController@updateStatus');
 Route::put('packers/updateStatus/{id}','PackerController@updateStatus');
+
 //Route::post('componentTypes/{uuid}', 'ComponentTypeController@store');
 
 

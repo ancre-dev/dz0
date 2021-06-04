@@ -377,7 +377,7 @@
                                         <v-text-field prefix="$"
                                         :class="{ hidden : editedItem.status == 2 }"
                                          ref="price" readonly type="number" v-model="price"
-                                                         :label="editedItem.productName || 'Package Price'"
+                                                        :label="editedItem.productName || 'Package Price'"
                                             ></v-text-field>
                                                                             
                                           <v-text-field
@@ -561,12 +561,6 @@ and (max-width : 480px) {
   span.text { display: none }
 }
 
-/*.formactions {   
-  display: flex;
-    align-items: flex-end;
-    justify-content: flex-end; 
-  }
-*/
 </style>
 
 
@@ -592,7 +586,6 @@ import Bill from '../components/Bill.vue'
             return {
                 dialog : false,
                 forLater : false,
-
                 
 
                 headers: [
@@ -619,7 +612,7 @@ import Bill from '../components/Bill.vue'
                     fullName: '',
                     dateOfBirth:'',
                     gender:'',
-                    weight: null,
+                    weight: 0,
                     height: 0,
 
                     address1:'',
@@ -698,11 +691,12 @@ import Bill from '../components/Bill.vue'
                         v => !!v || 'Required',
                       ],
 
+                    req: [ v => !!(v && v.length) || 'Item is required'],
 
 
                     step : 1,
 
-                    req: [ v => !!(v && v.length) || 'Item is required'],
+                    
 
 
             }
@@ -811,7 +805,7 @@ import Bill from '../components/Bill.vue'
 
             groupPayJumpers() {
 
-              return this.$store.state.jumps.filter((el) => { 
+              return this.$store.state.customers.filter((el) => { 
                 return el.groupPayment == true
               })
 

@@ -402,7 +402,8 @@
   list-style: none; text-align: left; padding-left: 0; width: 100% } 
 
 .v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%; }
- .v-list-item span { display: block; }
+
+ .selectedJumps .v-list-item span { display: block; }
    span.instructorName { font-style: italic;  }
 
    .checkedin .v-list-item { padding: 0 }

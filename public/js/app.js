@@ -2296,12 +2296,49 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
+    refund: function refund(item) {
+      var _this = this;
+
+      var index = this.customers.indexOf(item);
+      item.paymentStatus = 'refund'; // confirm('Are you sure you want to cancel this item?') && 
+
+      axios.put('/api/customers/refundJump/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        console.log(response.data);
+
+        _this.$store.dispatch('fetchCustomersWithAddons');
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
     voidItem: function voidItem(item) {
       var index = this.items.indexOf(item);
-      item.pivot.paymentStatus = 'canceled'; // confirm('Are you sure you want to cancel this item?') && 
+      item.pivot.paymentStatus = 'refunded'; // confirm('Are you sure you want to cancel this item?') && 
 
       axios.put('/api/customers/void/' + this.customer_id, {
         item: item
@@ -2311,16 +2348,16 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     deleteItem: function deleteItem(item) {
-      var _this = this;
+      var _this2 = this;
 
       var index = this.items.indexOf(item);
       item.pivot.paymentStatus = 'deleted';
       axios.put('/api/customers/void/' + this.customer_id, {
         item: item
       }).then(function (response) {
-        _this.items.splice(index, 1);
+        _this2.items.splice(index, 1);
 
-        _this.$emit('removefromBasket', item);
+        _this2.$emit('removefromBasket', item);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -3368,7 +3405,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 //
 //
 //
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -3394,8 +3430,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     };
   },
   computed: {
+    jumpers: function jumpers() {
+      return this.$store.getters.booked;
+    },
     groupPayJumpers: function groupPayJumpers() {
-      return this.$store.state.jumps.filter(function (el) {
+      return this.$store.state.customers.filter(function (el) {
         return el.groupPayment == true;
       });
     },
@@ -4092,8 +4131,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -4476,7 +4513,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     expanded: {
       get: function get() {
-        if (this.openExpand == true) return this.customerss;else return [];
+        if (this.openExpand == true) return this.customers;else return [];
       },
       set: function set(items) {
         return items;
@@ -4491,22 +4528,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     addMerch: function addMerch(item) {
       this.$emit('addMerchStep', item);
-    },
-    refund: function refund(item) {
-      var _this = this;
-
-      var index = this.customers.indexOf(item);
-      item.paymentStatus = 'refund'; // confirm('Are you sure you want to cancel this item?') && 
-
-      axios.put('/api/customers/refund/' + item.customer_id, {
-        item: item
-      }).then(function (response) {
-        console.log(response.data);
-
-        _this.$store.dispatch('fetchCustomersWithAddons');
-      })["catch"](function (err) {
-        console.log(err);
-      });
     }
   }
 });
@@ -6430,12 +6451,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
  // import Search from '../components/Search.vue'
 
 
@@ -6501,7 +6516,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         fullName: '',
         dateOfBirth: '',
         gender: '',
-        weight: null,
+        weight: 0,
         height: 0,
         address1: '',
         city: '',
@@ -6562,10 +6577,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       priceReq: [function (v) {
         return !!v || 'Required';
       }],
-      step: 1,
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
-      }]
+      }],
+      step: 1
     };
   },
   mounted: function mounted() {
@@ -6627,7 +6642,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     groupPayJumpers: function groupPayJumpers() {
-      return this.$store.state.jumps.filter(function (el) {
+      return this.$store.state.customers.filter(function (el) {
         return el.groupPayment == true;
       });
     },
@@ -7276,6 +7291,7 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -11919,7 +11935,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.purchased.v-list{ padding : 0;\n}\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided .v-list-item__content, .canceled .v-list-item__content, .refunded .v-list-item__content { text-decoration: line-through;\n}\n.pending .v-list-item__content { font-style: italic\n}\n.deleted { display: none\n}\n.credit { display: inline;\n}\n.v-list-item .credit span { display: inline\n}\n ", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n /*.purchased.v-list{ padding : 0;  }*/\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided .v-list-item__content, .canceled .v-list-item__content, .refunded .v-list-item__content { text-decoration: line-through;\n}\n.pending .v-list-item__content { font-style: italic\n}\n.deleted { display: none\n}\n.credit { display: inline;\n}\n\n /* */\n.purchased .v-list-item__content>* { flex: none\n}\n ", ""]);
 
 // exports
 
@@ -12090,7 +12106,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n/*.formactions {   \n  display: flex;\n    align-items: flex-end;\n    justify-content: flex-end; \n  }\n*/\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\nform .paid .v-list-item__content { display: none\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
 
 // exports
 
@@ -12109,7 +12125,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow-y: scroll;\n}\n.v-avatar h3 { margin-bottom: 0\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n      max-width: 1400px;\n}\n}\n@media (max-width: 480px) {\n.load-summary { grid-template-columns: repeat(2, 1fr)\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Click here to drop a jumper\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
+exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow-y: scroll;\n}\n.v-avatar h3 { margin-bottom: 0\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.selectedJumps .v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n      max-width: 1400px;\n}\n}\n@media (max-width: 480px) {\n.load-summary { grid-template-columns: repeat(2, 1fr)\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Click here to drop a jumper\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
 
 // exports
 
@@ -32172,12 +32188,12 @@ var render = function() {
                       _vm._v(" "),
                       _c("span", { staticClass: "green--text" }, [
                         _vm._v("-$" + _vm._s(item.price))
-                      ])
-                    ]),
-                    _vm._v(" "),
-                    _c("small", [
-                      _vm._v(
-                        "Paid on " +
+                      ]),
+                      _vm._v(" "),
+                      _c("br"),
+                      _vm._v(" "),
+                      _c("small", [
+                        _vm._v(
                           _vm._s(
                             new Date(
                               item.pivot.created_at
@@ -32189,37 +32205,9 @@ var render = function() {
                               day: "numeric"
                             })
                           )
-                      )
+                        )
+                      ])
                     ])
-                  ]),
-                  _vm._v(" "),
-                  _c(
-                    "v-list-item-content",
-                    { staticClass: "align-end green--text" },
-                    [
-                      _vm._v(
-                        "\n                    credit\n                    "
-                      ),
-                      _c("small", [_vm._v(" ")])
-                    ]
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", { staticClass: "align-end" }, [
-                    _vm._v(
-                      "\n                    " +
-                        _vm._s(item.pivot.paymentStatus) +
-                        "\n                    "
-                    ),
-                    _c("small", [_vm._v(" ")])
-                  ]),
-                  _vm._v(" "),
-                  _c("v-list-item-content", { staticClass: "align-end" }, [
-                    _vm._v(
-                      "\n                    " +
-                        _vm._s(item.pivot.paymentMethod) +
-                        "\n                    "
-                    ),
-                    _c("small", [_vm._v(" ")])
                   ])
                 ],
                 1
@@ -32231,69 +32219,43 @@ var render = function() {
                 [
                   item.category === "merch"
                     ? _c("v-list-item-content", [
-                        _vm._v(
-                          "\n                 " +
+                        _c("span", [
+                          _vm._v(
                             _vm._s(item.pivot.notes) +
-                            "  " +
-                            _vm._s(item.m_l) +
-                            "  " +
-                            _vm._s(item.colour) +
-                            "  " +
-                            _vm._s(item.size) +
-                            " $" +
-                            _vm._s(item.price) +
-                            "\n                  "
-                        )
+                              "  " +
+                              _vm._s(item.m_l) +
+                              "  " +
+                              _vm._s(item.colour) +
+                              "  " +
+                              _vm._s(item.size)
+                          )
+                        ]),
+                        _vm._v("   "),
+                        _c("strong", [_vm._v(" $" + _vm._s(item.price))])
                       ])
                     : item.category === "tips"
                     ? _c("v-list-item-content", [
-                        _vm._v(
-                          "\n                  " +
-                            _vm._s(item.name) +
-                            " " +
-                            _vm._s(item.pivot.notes) +
-                            " $" +
-                            _vm._s(item.pivot.price) +
-                            "\n                  "
-                        )
+                        _c("span", [
+                          _vm._v(
+                            _vm._s(item.name) + " " + _vm._s(item.pivot.notes)
+                          )
+                        ]),
+                        _vm._v("   "),
+                        _c("strong", [_vm._v(" $" + _vm._s(item.price))])
                       ])
                     : item.category === "split"
                     ? _c("v-list-item-content", [
-                        _vm._v(
-                          "\n                  " +
-                            _vm._s(item.pivot.notes) +
-                            " $" +
-                            _vm._s(item.pivot.price) +
-                            "\n                  "
-                        )
+                        _c("span", [_vm._v(_vm._s(item.pivot.notes))]),
+                        _vm._v("   "),
+                        _c("strong", [_vm._v(" $" + _vm._s(item.price))])
                       ])
                     : _c("v-list-item-content", [
-                        _vm._v(
-                          "\n          " +
-                            _vm._s(item.pivot.notes) +
-                            " $" +
-                            _vm._s(item.pivot.price) +
-                            "\n                 "
-                        )
+                        _c("span", [_vm._v(_vm._s(item.pivot.notes))]),
+                        _vm._v("   "),
+                        _c("strong", [_vm._v(" $" + _vm._s(item.pivot.price))])
                       ]),
                   _vm._v(" "),
-                  _c("v-list-item-content", { staticClass: "align-end" }, [
-                    _vm._v(
-                      "\n                    " +
-                        _vm._s(item.pivot.paymentStatus) +
-                        "\n                  "
-                    )
-                  ]),
-                  _vm._v(" "),
-                  _c("v-list-item-content", { staticClass: "align-end" }, [
-                    _vm._v(
-                      "\n                    " +
-                        _vm._s(item.pivot.paymentMethod) +
-                        "\n                  "
-                    )
-                  ]),
-                  _vm._v(" "),
-                  item.pivot.paymentStatus === "paid" && _vm.status >= 2
+                  item.pivot.paymentStatus === "paid"
                     ? _c(
                         "v-list-item-avatar",
                         [
@@ -32301,12 +32263,12 @@ var render = function() {
                             "v-avatar",
                             { attrs: { tile: "" } },
                             [
-                              item.category != "ow" &&
-                              item.category != "pckg" &&
-                              item.category != "split"
+                              item.category != "split" &&
+                              item.category != "pckg"
                                 ? _c(
                                     "v-btn",
                                     {
+                                      staticClass: "red--text",
                                       attrs: { icon: "" },
                                       on: {
                                         click: function($event) {
@@ -32314,7 +32276,40 @@ var render = function() {
                                         }
                                       }
                                     },
-                                    [_c("v-icon", [_vm._v("mdi-cash-refund")])],
+                                    [
+                                      item.pivot.paymentMethod == "CC"
+                                        ? _c("v-icon", [
+                                            _vm._v("mdi-credit-card-refund")
+                                          ])
+                                        : _c("v-icon", [
+                                            _vm._v("mdi-cash-refund")
+                                          ])
+                                    ],
+                                    1
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              item.category == "pckg"
+                                ? _c(
+                                    "v-btn",
+                                    {
+                                      staticClass: "red--text",
+                                      attrs: { icon: "" },
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.voidItem(item)
+                                        }
+                                      }
+                                    },
+                                    [
+                                      item.pivot.paymentMethod == "CC"
+                                        ? _c("v-icon", [
+                                            _vm._v("mdi-credit-card-refund")
+                                          ])
+                                        : _c("v-icon", [
+                                            _vm._v("mdi-cash-refund")
+                                          ])
+                                    ],
                                     1
                                   )
                                 : _vm._e()
@@ -34535,6 +34530,11 @@ var render = function() {
         "v-list",
         { key: item.id, staticClass: "purchased" },
         [
+          _vm._v(
+            "\n\n       " +
+              _vm._s(item) +
+              "\n\t                                 "
+          ),
           _c(
             "v-list-item",
             { class: item.paymentStatus },
@@ -34544,9 +34544,9 @@ var render = function() {
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n\t                                 \t        " +
-                          _vm._s(item.notes) +
+                          _vm._s(item.pivot.notes) +
                           " $" +
-                          _vm._s(item.price) +
+                          _vm._s(item.pivot.price) +
                           "\n\t                                 \t      "
                       )
                     ])
@@ -34556,7 +34556,7 @@ var render = function() {
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.notes) +
+                          _vm._s(item.pivot.notes) +
                           "  " +
                           _vm._s(item.m_l) +
                           "  " +
@@ -34564,7 +34564,7 @@ var render = function() {
                           "  " +
                           _vm._s(item.size) +
                           " $" +
-                          _vm._s(item.price) +
+                          _vm._s(item.pivot.price) +
                           "\n\t                                 \t          \n\t                                 \t        "
                       )
                     ])
@@ -34576,9 +34576,9 @@ var render = function() {
                         "\n\t                                 \t          \n\t                                 \t          " +
                           _vm._s(item.name) +
                           " " +
-                          _vm._s(item.notes) +
+                          _vm._s(item.pivot.notes) +
                           " $" +
-                          _vm._s(item.price) +
+                          _vm._s(item.pivot.price) +
                           "\n\t                                 \t        "
                       )
                     ])
@@ -34588,9 +34588,9 @@ var render = function() {
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n\t                                 \t          \n\t                                 \t          " +
-                          _vm._s(item.notes) +
+                          _vm._s(item.pivot.notes) +
                           " $" +
-                          _vm._s(item.price) +
+                          _vm._s(item.pivot.price) +
                           "\n\t                                 \t        "
                       )
                     ])
@@ -34600,9 +34600,9 @@ var render = function() {
                     _c("v-list-item-content", [
                       _vm._v(
                         "\n                                                 \n                                                 " +
-                          _vm._s(item.notes) +
+                          _vm._s(item.pivot.notes) +
                           " $" +
-                          _vm._s(item.price) +
+                          _vm._s(item.pivot.price) +
                           "\n                                               "
                       )
                     ])
@@ -34612,11 +34612,11 @@ var render = function() {
                     _c("v-list-item-content", { staticClass: "credit" }, [
                       _vm._v(
                         "\n                                                 \n                                                 Credit: " +
-                          _vm._s(item.notes) +
+                          _vm._s(item.pivot.notes) +
                           " "
                       ),
                       _c("span", { staticClass: "green--text" }, [
-                        _vm._v("$" + _vm._s(item.price))
+                        _vm._v("$" + _vm._s(item.pivot.price))
                       ])
                     ])
                   ]
@@ -34652,7 +34652,7 @@ var render = function() {
                       )
                     : _vm._e(),
                   _vm._v(" "),
-                  _vm.status == 1 || item.paymentStatus == "pending"
+                  item.paymentStatus == "pending"
                     ? _c(
                         "v-avatar",
                         { attrs: { tile: "" } },
@@ -35073,26 +35073,6 @@ var render = function() {
                       [
                         _c("v-icon", { attrs: { left: "" } }, [
                           _vm._v("mdi-pencil")
-                        ])
-                      ],
-                      1
-                    )
-                  : _vm._e(),
-                _vm._v(" "),
-                item.status <= 0 && item.paymentMethod != "refunded"
-                  ? _c(
-                      "v-btn",
-                      {
-                        attrs: { icon: "", small: "" },
-                        on: {
-                          click: function($event) {
-                            return _vm.refund(item)
-                          }
-                        }
-                      },
-                      [
-                        _c("v-icon", { attrs: { left: "" } }, [
-                          _vm._v("mdi-cash-refund")
                         ])
                       ],
                       1
@@ -109591,7 +109571,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     checkedin: function checkedin(state) {
       return state.customers.filter(function (j) {
-        return j.status == 2;
+        return j.status != 1;
       });
     },
     onlineRigs: function onlineRigs(state) {

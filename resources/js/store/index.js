@@ -629,7 +629,7 @@ export default new Vuex.Store({
         checkedin : state => {
 
             return state.customers.filter((j) => {
-                return j.status == 2
+                return j.status != 1
             })
 
         },

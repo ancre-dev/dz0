@@ -40,7 +40,7 @@ class CustomerController extends Controller
 
         $customers = Customer::with('merch')->rightJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
            ->whereDate('jumps.startTime', '=', date('Y-m-d'))
-           ->get(['jumps.id as jumpId','jumps.*','customers.*']);
+           ->get(['customers.fullName','jumps.id as jumpId','jumps.*','customers.*']);
 
         collect($customers)->map(function ($c) {
                 $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
@@ -190,7 +190,7 @@ class CustomerController extends Controller
                         $newc = $this->getdetails($newc, $participant['personDetails']);
 
                     } else {
-                        $newc['fullName'] = $participant['personId'] . " ".$participant['categoryIndex'];
+                        $newc['fullName'] = $participant['personId'] . " " .$participant['categoryIndex'];
                     }
                     
                     $participants[] = $this->savetodb($newc, $booking, $uuid, $products);
@@ -363,7 +363,25 @@ public function storeWalkin($uuid)
 
         $customer = Customer::find($id);
 
-        //var_dump($customer->merch);
+        // $customer->merch->each(function ($item, $key) {
+
+        //      //Discard Discounts
+        //     if ( $item->pivot->price < 0 ) {
+
+        //         $customer->merch()->detach($item->id);
+
+        //     } elseif ( $item->category == 'pckg') {
+
+
+        //         $affected = DB::table('bills')
+        //         ->where('id', '=', [$item->id])
+        //       ->update(['paymentStatus' => 'refunded']);
+
+        //     }
+
+
+        // });
+
         
         return $customer->merch;
     }
@@ -443,17 +461,21 @@ public function storeWalkin($uuid)
 
     }
 
+
+
+
+
+
+
     public function void(Request $request, $id)
     {
 
         $customer = Customer::find($id);
-
             
 
             $affected = DB::table('bills')
-                    ->where('id', '=', [$request->item["id"]])
+                ->where('id', '=', [$request->item["id"]])
               ->update(['paymentStatus' => $request->item["paymentStatus"]]);
-
 
         //IF im just removing from cart at checkin
         $merch_id = $request->item["paymentStatus"] == 'deleted' ? $request->item["id"] : $request->item["merch_id"];
@@ -468,6 +490,43 @@ public function storeWalkin($uuid)
          
     }
 
+    public function refundJump($id)
+    {
+
+
+        $customer = Customer::find($id);
+
+        $customer->merch->each(function ($item, $key) {
+
+             //Discard Discounts
+            if ( $item->pivot->price < 0 ) {
+
+                $customer->merch()->detach($item->id);
+
+            } elseif ( $item->category == 'pckg') {
+
+
+                $affected = DB::table('bills')
+                ->where('id', '=', [$item->id])
+              ->update(['paymentStatus' => 'refunded']);
+
+            }
+
+
+        });
+
+
+        $jump = Jump::where('customer_id','=',$id);
+        $jump->update([
+            
+            'paymentMethod' => 'refunded'
+        ]);
+
+
+    }
+
+
+    
 
     public function refund($id) {
 
