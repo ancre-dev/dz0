@@ -473,8 +473,16 @@ public function storeWalkin($uuid)
 
             $affected = DB::table('bills')
                 ->where('merch_id', '=', $request->item["id"])
-                ->where('customer_id', '=', $id)
-              ->update(['paymentStatus' => 'refunded']);
+                ->where('customer_id', '=', $id)->get();
+
+
+            $affected =  $affected->update([
+                'paymentStatus' => 'refunded',
+                'price' => -$affected->price
+
+            ]);
+
+
 
         //IF im just removing from cart at checkin
 

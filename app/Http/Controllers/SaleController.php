@@ -87,7 +87,7 @@ return $sales;
         WHERE DATE(created_at) = '".$filter_date."'";
 
 
-        $allTransactionsQ = "SELECT IF(bills.notes IS NULL, m.name, bills.notes) as itemName, bills.price, bills.paymentMethod, bills.paymentStatus, 
+        $allTransactionsQ = "SELECT IF(bills.notes IS NULL, m.name, bills.notes) as itemName, IF(bills.paymentStatus = 'refunded', -bills.price, bills.price) as price, bills.paymentMethod, bills.paymentStatus, 
 c.fullName , m.category, m.code, j.creationAgent as agent
         FROM `bills` 
         LEFT JOIN merches m ON m.id = bills.merch_id

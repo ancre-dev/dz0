@@ -12,8 +12,58 @@
     
           <v-btn  @click.stop="newWalkIn()"><v-icon>mdi-basket-plus</v-icon> <span class="text">Walk In</span></v-btn>
           <v-spacer></v-spacer>
-    
-    <GroupPayment @pay="payTogether" />
+
+    <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="groupDialog = true"><v-icon>mdi-playlist-check</v-icon> <span class="text">Pay Together</span></v-btn>
+    <v-dialog v-model="groupDialog" 
+  @keydown.esc="groupDialog = false"
+  max-width="600px"
+  >
+    <v-card>
+      <v-card-title>
+ Group Payment
+      </v-card-title>
+
+      <v-form @submit.prevent="payTogether" v-model="valid">
+        <v-card-text>
+              <!-- <v-select v-model="payer"
+                  :items="groupPayJumpers"
+                                      
+                                      item-text="fullName"
+                                      item-value="customer_id"
+                                      label="Select who is paying"
+                                      :rules="req"
+                                      >
+              </v-select> -->
+        
+          <v-data-table 
+          class="no-footer-table"
+            :headers="groupHeaders" 
+            :items="allGroupItems" item-key="id">
+        
+          <template v-slot:item.price="{ item }">
+                      <span >${{item.price}} </span>
+                    </template>
+                          <template slot="body.append">
+                              <tr class="pink--text">
+                                  <th class="title">Total</th>
+                                  <th class="title">${{ sum(allGroupItems, 'price') }}</th>
+                              </tr>
+                          </template>
+                      </v-data-table>
+        </v-card-text> 
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn @click="groupDialog = false">Close</v-btn>
+
+           <v-btn  :loading="groupLoading" color="green" type="Submit" >
+            <v-icon left>mdi-playlist-check</v-icon>Paid </v-btn>
+        </v-card-actions>
+      </v-form>
+
+    </v-card>
+  </v-dialog>
+
+    <!-- <GroupPayment @pay="payTogether" :dialog="groupDialog" /> -->
 
         </v-toolbar>
   </v-col>
@@ -461,11 +511,12 @@
         :expanded.sync="expanded"
       >
     <template v-slot:item.group="{ item }">
-        <v-simple-checkbox
+        <v-checkbox
           v-if="item.group == 1"
-          v-model="item.groupPayment"
+          :value="item.id"
+          v-model="groupPaymentIDs"
           
-        ></v-simple-checkbox>
+        ></v-checkbox>
       </template>
 
         <template v-slot:item.actions="{ item }">
@@ -588,8 +639,7 @@ import Bill from '../components/Bill.vue'
             return {
                 dialog : false,
                 forLater : false,
-                
-
+              
                 headers: [
                     { text: '', value: 'group', align: 'start', sortable: true },
                     { text: 'Date', align: 'start', sortable: false, value: 'startTime', dataType: "Date"},
@@ -598,6 +648,15 @@ import Bill from '../components/Bill.vue'
                     { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent' },
                     { text: '', value: 'actions', sortable: false },
                 ],
+
+                groupDialog : false,
+                groupLoading : false,
+              
+
+                groupHeaders : [
+                    { text: 'Item', value: 'name', align: 'start', sortable: true },
+                    { text: 'Price', align: 'start', sortable: false, value: 'price'},
+                  ],
 
                 //Edit Customer Data Form:
                 valid : true,
@@ -643,6 +702,7 @@ import Bill from '../components/Bill.vue'
 
                     groupPayment: false,
                     creditedItems : [],
+                    merch : []
 
                   },
 
@@ -697,6 +757,7 @@ import Bill from '../components/Bill.vue'
 
 
                     step : 1,
+                    groupPaymentIDs : []
 
                     
 
@@ -725,6 +786,8 @@ import Bill from '../components/Bill.vue'
               return this.$store.getters.booked
             },
 
+
+
             expanded : {
 
               get(){
@@ -752,7 +815,7 @@ import Bill from '../components/Bill.vue'
               }).map(a => {
                     
                     return a.name
-                });
+                })
             },
 
 
@@ -804,14 +867,31 @@ import Bill from '../components/Bill.vue'
 
             },
 
+            allJumpers() {
+              return this.$store.state.customers
+            },
+
 
             groupPayJumpers() {
 
-              return this.$store.state.customers.filter((el) => { 
-                return el.groupPayment == true
+              return this.allJumpers.filter((el) => { 
+                 return this.groupPaymentIDs.includes(el.id)
               })
 
             },
+
+
+            allGroupItems() {
+  
+              //creturn this.groupPayJumpers
+
+            let all = this.groupPayJumpers.reduce((a, { merch }) => [...a, ...merch], [])
+
+
+           return all.filter((el) => { 
+                return el.pivot.paymentStatus == 'pending'
+              })
+          },
 
             merch() {
 
@@ -881,11 +961,11 @@ import Bill from '../components/Bill.vue'
 
             pckgCredit() {
 
-              const pckgCredit = this.editedItem.creditedItems.filter((c) => {
+              const pckgCredit = this.editedItem.creditedItems ? this.editedItem.creditedItems.filter((c) => {
 
                   return c.category == 'pckg'
 
-              })
+              }) : []
 
               
 
@@ -1041,6 +1121,10 @@ import Bill from '../components/Bill.vue'
 
         watch: {
 
+          groupPaymentIDs (val) {
+            console.log(val)
+          },
+
 
           dialog (val) {
 
@@ -1146,12 +1230,14 @@ import Bill from '../components/Bill.vue'
 
                  this.newJump = false
 
+                
+                    this.editedItem.creditedItems = this.editedItem.merch ? this.editedItem.merch.filter( m => { 
 
-                this.editedItem.creditedItems = this.editedItem.merch.filter( m => { 
+                      return  new Date(m.pivot.created_at).isPast() && m.category != 'merch' && m.pivot.paymentStatus == 'paid'
 
-                  return  new Date(m.pivot.created_at).isPast() && m.category != 'merch' && m.pivot.paymentStatus == 'paid'
+                    }) : []
+                
 
-                })
 
                  if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
 

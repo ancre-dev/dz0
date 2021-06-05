@@ -1,18 +1,10 @@
 <template>
   <div>
-<!--   <v-btn
-                color="accent-2"
-                class="blue--text"
-                @click="dialog = true"
-              >
-                All Transactions
-              </v-btn> -->
 
-              
-<v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="dialog = true"><v-icon>mdi-playlist-check</v-icon> <span class="text">Pay Together</span></v-btn>
+<!-- <v-btn :disabled="groupPayJumpers.length < 1" :groupLoading="groupLoading" color="green" @click.stop="dialog = true"><v-icon>mdi-playlist-check</v-icon> <span class="text">Pay Together</span></v-btn> -->
 
-  <v-dialog v-model="dialog" 
-  @keydown.esc="dialog = false"
+  <v-dialog v-model="groupDialog" 
+  @keydown.esc="groupDialog = false"
   max-width="600px"
   >
     <v-card>
@@ -33,7 +25,7 @@
               </v-select> -->
           <v-data-table 
           class="no-footer-table"
-            :headers="headers" 
+            :headers="groupHeaders" 
             :items="allGroupItems" item-key="id">
         
           <template v-slot:item.price="{ item }">
@@ -49,9 +41,9 @@
         </v-card-text> 
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn @click="dialog = false">Close</v-btn>
+          <v-btn @click="groupDialog = false">Close</v-btn>
 
-           <v-btn  :loading="loading" color="green" type="Submit" >
+           <v-btn  :loading="groupLoading" color="green" type="Submit" >
             <v-icon left>mdi-playlist-check</v-icon>Paid </v-btn>
         </v-card-actions>
       </v-form>
@@ -67,18 +59,20 @@
   
 
     export default {
+
+      props : ['groupPayJumpers'],
       
         data() {
 
 
             return {
 
-              dialog : false,
+              groupDialog : false,
 
-              loading : false,
-              valid : false,
+              groupLoading : false,
+              
 
-              headers : [
+              groupHeaders : [
                     { text: 'Item', value: 'notes', align: 'start', sortable: true },
                     { text: 'Price', align: 'start', sortable: false, value: 'price'},                    
                     ],
@@ -97,13 +91,19 @@
               return this.$store.getters.booked
             },
 
-            groupPayJumpers() {
-                     
-              return this.$store.state.customers.filter((el) => { 
-                return el.groupPayment == true
-              })
+            customers () {
+
+              return this.$store.state.customers
 
             },
+
+            // groupPayJumpers() {
+                     
+            //   return this.customers.filter((el) => { 
+            //     return this.groupPaymentIDs.includes(el.id)
+            //   })
+
+            // },
 
 
           allGroupItems() {

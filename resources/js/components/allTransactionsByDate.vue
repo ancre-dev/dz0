@@ -74,11 +74,15 @@
         computed: {
 
             allTransactionsByDate(){
+
             return this.$store.getters.allTransactionsByDate
+
           },
 
           filtered() {
+
             return this.getFiltered()
+            
           },
 
             headers() {

@@ -3396,22 +3396,14 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['groupPayJumpers'],
   data: function data() {
     return {
-      dialog: false,
-      loading: false,
-      valid: false,
-      headers: [{
+      groupDialog: false,
+      groupLoading: false,
+      groupHeaders: [{
         text: 'Item',
         value: 'notes',
         align: 'start',
@@ -3432,11 +3424,14 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     jumpers: function jumpers() {
       return this.$store.getters.booked;
     },
-    groupPayJumpers: function groupPayJumpers() {
-      return this.$store.state.customers.filter(function (el) {
-        return el.groupPayment == true;
-      });
+    customers: function customers() {
+      return this.$store.state.customers;
     },
+    // groupPayJumpers() {
+    //   return this.customers.filter((el) => { 
+    //     return this.groupPaymentIDs.includes(el.id)
+    //   })
+    // },
     allGroupItems: function allGroupItems() {
       var all = this.groupPayJumpers.reduce(function (a, _ref) {
         var creditedItems = _ref.creditedItems;
@@ -5865,12 +5860,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/Purchased.vue */ "./resources/js/components/Purchased.vue");
 /* harmony import */ var _components_GroupPayment_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/GroupPayment.vue */ "./resources/js/components/GroupPayment.vue");
 /* harmony import */ var _components_Bill_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../components/Bill.vue */ "./resources/js/components/Bill.vue");
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -6492,6 +6550,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: 'actions',
         sortable: false
       }],
+      groupDialog: false,
+      groupLoading: false,
+      groupHeaders: [{
+        text: 'Item',
+        value: 'name',
+        align: 'start',
+        sortable: true
+      }, {
+        text: 'Price',
+        align: 'start',
+        sortable: false,
+        value: 'price'
+      }],
       //Edit Customer Data Form:
       valid: true,
       editedIndex: -1,
@@ -6526,7 +6597,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         notes: '',
         code: '',
         prepaidBooking: false
-      }, _defineProperty(_editedItem, "tips", 0), _defineProperty(_editedItem, "groupPayment", false), _defineProperty(_editedItem, "creditedItems", []), _editedItem),
+      }, _defineProperty(_editedItem, "tips", 0), _defineProperty(_editedItem, "groupPayment", false), _defineProperty(_editedItem, "creditedItems", []), _defineProperty(_editedItem, "merch", []), _editedItem),
       basket: {
         customer_id: null,
         billItems: [],
@@ -6568,7 +6639,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       req: [function (v) {
         return !!(v && v.length) || 'Item is required';
       }],
-      step: 1
+      step: 1,
+      groupPaymentIDs: []
     };
   },
   mounted: function mounted() {
@@ -6629,9 +6701,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return el.category == 'ow';
       });
     },
+    allJumpers: function allJumpers() {
+      return this.$store.state.customers;
+    },
     groupPayJumpers: function groupPayJumpers() {
-      return this.$store.state.customers.filter(function (el) {
-        return el.groupPayment == true;
+      var _this = this;
+
+      return this.allJumpers.filter(function (el) {
+        return _this.groupPaymentIDs.includes(el.id);
+      });
+    },
+    allGroupItems: function allGroupItems() {
+      //creturn this.groupPayJumpers
+      var all = this.groupPayJumpers.reduce(function (a, _ref) {
+        var merch = _ref.merch;
+        return [].concat(_toConsumableArray(a), _toConsumableArray(merch));
+      }, []);
+      return all.filter(function (el) {
+        return el.pivot.paymentStatus == 'pending';
       });
     },
     merch: function merch() {
@@ -6668,9 +6755,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return noPckgCredit.length > 0 ? this.sumTotals(noPckgCredit, "price") : 0;
     },
     pckgCredit: function pckgCredit() {
-      var pckgCredit = this.editedItem.creditedItems.filter(function (c) {
+      var pckgCredit = this.editedItem.creditedItems ? this.editedItem.creditedItems.filter(function (c) {
         return c.category == 'pckg';
-      });
+      }) : [];
       return pckgCredit.length > 0 ? pckgCredit[0].price : 0;
     },
     owCredit: function owCredit() {
@@ -6680,10 +6767,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return owCredit.length > 0 ? owCredit[0].pivot.price : 0;
     },
     selProdObject: function selProdObject() {
-      var _this = this;
+      var _this2 = this;
 
       var selProduct = this.editedItem.code ? this.products.find(function (x) {
-        return x.code === _this.editedItem.code;
+        return x.code === _this2.editedItem.code;
       }) : null;
       this.editedItem.productName = selProduct ? selProduct.name : this.editedItem.productName;
       return selProduct;
@@ -6728,10 +6815,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     selectedMerch: function selectedMerch() {
-      var _this2 = this;
+      var _this3 = this;
 
       var bill = this.merch.filter(function (el) {
-        return _this2.basket.billItems.includes(el);
+        return _this3.basket.billItems.includes(el);
       });
       bill.forEach(function (el) {
         el.price = el.price !== "" ? parseInt(el.price) : 0;
@@ -6758,6 +6845,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
+    groupPaymentIDs: function groupPaymentIDs(val) {
+      console.log(val);
+    },
     dialog: function dialog(val) {
       val || this.close();
     },
@@ -6796,14 +6886,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     cancelJump: function cancelJump(item) {
-      var _this3 = this;
+      var _this4 = this;
 
       var index = this.jumps.indexOf(item);
       confirm('Are you sure you want to cancel this jump?') && axios.put('/api/jumps/cancel/' + item.id).then(function (response) {
         // console.log(response.data)
-        _this3.customers.push(response.data);
+        _this4.customers.push(response.data);
 
-        _this3.jumps.splice(index, 1);
+        _this4.jumps.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -6816,9 +6906,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.paymentMethod = 'CC';
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false;
       this.newJump = false;
-      this.editedItem.creditedItems = this.editedItem.merch.filter(function (m) {
+      this.editedItem.creditedItems = this.editedItem.merch ? this.editedItem.merch.filter(function (m) {
         return new Date(m.pivot.created_at).isPast() && m.category != 'merch' && m.pivot.paymentStatus == 'paid';
-      });
+      }) : [];
 
       if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
         this.editedItem.creditedItems.forEach(function (el) {
@@ -6834,20 +6924,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.save();
     },
     close: function close() {
-      var _this4 = this;
+      var _this5 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this4.editedItem = Object.assign({}, _this4.defaultItem);
-        _this4.editedIndex = -1;
-        _this4.saved = false;
-        _this4.step = 1;
-        _this4.forLater = false;
-        _this4.basket.billItems = [];
+        _this5.editedItem = Object.assign({}, _this5.defaultItem);
+        _this5.editedIndex = -1;
+        _this5.saved = false;
+        _this5.step = 1;
+        _this5.forLater = false;
+        _this5.basket.billItems = [];
       });
     },
     save: function save() {
-      var _this5 = this;
+      var _this6 = this;
 
       this.editedItem.overweight = this.overweight;
       this.editedItem.prepaidBooking = this.isPrepaidAgent ? true : false;
@@ -6858,10 +6948,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         //this.basket.customer_id = this.editedItem.customer_id
         axios.put('/api/jumps/' + this.editedItem.jumpId, this.editedItem).then(function (response) {
           //this.basket.customer_id = response.data.id
-          _this5.saved = true;
+          _this6.saved = true;
 
-          if (_this5.forLater == true) {
-            _this5.close();
+          if (_this6.forLater == true) {
+            _this6.close();
           }
         })["catch"](function (err) {
           console.log(err);
@@ -6870,14 +6960,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
-          _this5.$store.dispatch('fetchData');
+          _this6.$store.dispatch('fetchData');
 
-          _this5.checkIn(response.data[0]);
+          _this6.checkIn(response.data[0]);
 
-          _this5.saved = true;
+          _this6.saved = true;
 
-          if (_this5.forLater == true) {
-            _this5.close();
+          if (_this6.forLater == true) {
+            _this6.close();
           } // else { this.step = 2 }
 
         })["catch"](function (err) {
@@ -6895,17 +6985,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.checkIn(item);
     },
     newWalkIn: function newWalkIn() {
-      var _this6 = this;
+      var _this7 = this;
 
       axios.post('/api/customers/storeWalkin/' + this.$store.state.uuid).then(function (response) {
-        _this6.nextStep();
+        _this7.nextStep();
 
-        _this6.editedItem = Object.assign({}, response.data);
-        _this6.editedItem.status = 2;
-        _this6.basket.customer_id = _this6.editedItem.id;
-        _this6.editedItem.paymentMethod = 'CC';
-        _this6.newJump = false;
-        _this6.dialog = true;
+        _this7.editedItem = Object.assign({}, response.data);
+        _this7.editedItem.status = 2;
+        _this7.basket.customer_id = _this7.editedItem.id;
+        _this7.editedItem.paymentMethod = 'CC';
+        _this7.newJump = false;
+        _this7.dialog = true;
       });
     },
     addToBasket: function addToBasket() {
@@ -6960,7 +7050,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     walkInPay: function walkInPay() {
-      var _this7 = this;
+      var _this8 = this;
 
       this.loading = true;
       var selectedMethod = this.editedItem.paymentMethod,
@@ -6975,20 +7065,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }).then(function (response) {
         console.log(response.data);
 
-        _this7.close(); //location.reload()
+        _this8.close(); //location.reload()
 
       })["catch"](function (err) {
         console.log(err);
       });
     },
     pay: function pay() {
-      var _this8 = this;
+      var _this9 = this;
 
       this.loading = true;
 
       if (this.editedItem.status == 1) {
         var pckg = this.pckgs.find(function (x) {
-          return x.name === _this8.selProdObject.name;
+          return x.name === _this9.selProdObject.name;
         });
         pckg.price = this.editedItem.price = this.price; //package Price after discounts
 
@@ -7040,17 +7130,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        if (_this8.editedItem.group == 0) {
-          _this8.editedItem.status = _this8.editedItem.status == 1 ? 2 : _this8.editedItem.status; //checkin if not checked in yet
+        if (_this9.editedItem.group == 0) {
+          _this9.editedItem.status = _this9.editedItem.status == 1 ? 2 : _this9.editedItem.status; //checkin if not checked in yet
 
-          _this8.jumps.splice(_this8.editedIndex, 1);
+          _this9.jumps.splice(_this9.editedIndex, 1);
         }
 
-        _this8.save(); //this.$store.dispatch('fetchCustomersWithAddons')
+        _this9.save(); //this.$store.dispatch('fetchCustomersWithAddons')
         //this.$store.dispatch('fetchData')
 
 
-        _this8.close();
+        _this9.close();
 
         location.reload();
       })["catch"](function (err) {
@@ -12103,7 +12193,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\n/*form .paid .v-list-item__content { display: none }*/\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\n/*form .paid .v-list-item__content { display: none }*/\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
 
 // exports
 
@@ -33465,29 +33555,6 @@ var render = function() {
     "div",
     [
       _c(
-        "v-btn",
-        {
-          attrs: {
-            disabled: _vm.groupPayJumpers.length < 1,
-            loading: _vm.loading,
-            color: "green"
-          },
-          on: {
-            click: function($event) {
-              $event.stopPropagation()
-              _vm.dialog = true
-            }
-          }
-        },
-        [
-          _c("v-icon", [_vm._v("mdi-playlist-check")]),
-          _vm._v(" "),
-          _c("span", { staticClass: "text" }, [_vm._v("Pay Together")])
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
         "v-dialog",
         {
           attrs: { "max-width": "600px" },
@@ -33499,15 +33566,15 @@ var render = function() {
               ) {
                 return null
               }
-              _vm.dialog = false
+              _vm.groupDialog = false
             }
           },
           model: {
-            value: _vm.dialog,
+            value: _vm.groupDialog,
             callback: function($$v) {
-              _vm.dialog = $$v
+              _vm.groupDialog = $$v
             },
-            expression: "dialog"
+            expression: "groupDialog"
           }
         },
         [
@@ -33542,7 +33609,7 @@ var render = function() {
                         {
                           staticClass: "no-footer-table",
                           attrs: {
-                            headers: _vm.headers,
+                            headers: _vm.groupHeaders,
                             items: _vm.allGroupItems,
                             "item-key": "id"
                           },
@@ -33593,7 +33660,7 @@ var render = function() {
                         {
                           on: {
                             click: function($event) {
-                              _vm.dialog = false
+                              _vm.groupDialog = false
                             }
                           }
                         },
@@ -33604,7 +33671,7 @@ var render = function() {
                         "v-btn",
                         {
                           attrs: {
-                            loading: _vm.loading,
+                            loading: _vm.groupLoading,
                             color: "green",
                             type: "Submit"
                           }
@@ -36902,7 +36969,189 @@ var render = function() {
                   _vm._v(" "),
                   _c("v-spacer"),
                   _vm._v(" "),
-                  _c("GroupPayment", { on: { pay: _vm.payTogether } })
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: {
+                        disabled: _vm.groupPayJumpers.length < 1,
+                        loading: _vm.loading,
+                        color: "green"
+                      },
+                      on: {
+                        click: function($event) {
+                          $event.stopPropagation()
+                          _vm.groupDialog = true
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", [_vm._v("mdi-playlist-check")]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "text" }, [
+                        _vm._v("Pay Together")
+                      ])
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-dialog",
+                    {
+                      attrs: { "max-width": "600px" },
+                      on: {
+                        keydown: function($event) {
+                          if (
+                            !$event.type.indexOf("key") &&
+                            _vm._k($event.keyCode, "esc", 27, $event.key, [
+                              "Esc",
+                              "Escape"
+                            ])
+                          ) {
+                            return null
+                          }
+                          _vm.groupDialog = false
+                        }
+                      },
+                      model: {
+                        value: _vm.groupDialog,
+                        callback: function($$v) {
+                          _vm.groupDialog = $$v
+                        },
+                        expression: "groupDialog"
+                      }
+                    },
+                    [
+                      _c(
+                        "v-card",
+                        [
+                          _c("v-card-title", [
+                            _vm._v("\n Group Payment\n      ")
+                          ]),
+                          _vm._v(" "),
+                          _c(
+                            "v-form",
+                            {
+                              on: {
+                                submit: function($event) {
+                                  $event.preventDefault()
+                                  return _vm.payTogether($event)
+                                }
+                              },
+                              model: {
+                                value: _vm.valid,
+                                callback: function($$v) {
+                                  _vm.valid = $$v
+                                },
+                                expression: "valid"
+                              }
+                            },
+                            [
+                              _c(
+                                "v-card-text",
+                                [
+                                  _c(
+                                    "v-data-table",
+                                    {
+                                      staticClass: "no-footer-table",
+                                      attrs: {
+                                        headers: _vm.groupHeaders,
+                                        items: _vm.allGroupItems,
+                                        "item-key": "id"
+                                      },
+                                      scopedSlots: _vm._u([
+                                        {
+                                          key: "item.price",
+                                          fn: function(ref) {
+                                            var item = ref.item
+                                            return [
+                                              _c("span", [
+                                                _vm._v(
+                                                  "$" + _vm._s(item.price) + " "
+                                                )
+                                              ])
+                                            ]
+                                          }
+                                        }
+                                      ])
+                                    },
+                                    [
+                                      _vm._v(" "),
+                                      _c("template", { slot: "body.append" }, [
+                                        _c(
+                                          "tr",
+                                          { staticClass: "pink--text" },
+                                          [
+                                            _c("th", { staticClass: "title" }, [
+                                              _vm._v("Total")
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("th", { staticClass: "title" }, [
+                                              _vm._v(
+                                                "$" +
+                                                  _vm._s(
+                                                    _vm.sum(
+                                                      _vm.allGroupItems,
+                                                      "price"
+                                                    )
+                                                  )
+                                              )
+                                            ])
+                                          ]
+                                        )
+                                      ])
+                                    ],
+                                    2
+                                  )
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-card-actions",
+                                [
+                                  _c("v-spacer"),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-btn",
+                                    {
+                                      on: {
+                                        click: function($event) {
+                                          _vm.groupDialog = false
+                                        }
+                                      }
+                                    },
+                                    [_vm._v("Close")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-btn",
+                                    {
+                                      attrs: {
+                                        loading: _vm.groupLoading,
+                                        color: "green",
+                                        type: "Submit"
+                                      }
+                                    },
+                                    [
+                                      _c("v-icon", { attrs: { left: "" } }, [
+                                        _vm._v("mdi-playlist-check")
+                                      ]),
+                                      _vm._v("Paid ")
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
                 ],
                 1
               )
@@ -38640,13 +38889,14 @@ var render = function() {
                           var item = ref.item
                           return [
                             item.group == 1
-                              ? _c("v-simple-checkbox", {
+                              ? _c("v-checkbox", {
+                                  attrs: { value: item.id },
                                   model: {
-                                    value: item.groupPayment,
+                                    value: _vm.groupPaymentIDs,
                                     callback: function($$v) {
-                                      _vm.$set(item, "groupPayment", $$v)
+                                      _vm.groupPaymentIDs = $$v
                                     },
-                                    expression: "item.groupPayment"
+                                    expression: "groupPaymentIDs"
                                   }
                                 })
                               : _vm._e()

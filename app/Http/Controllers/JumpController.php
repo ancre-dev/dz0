@@ -229,7 +229,7 @@ class JumpController extends Controller
         $new = DB::table('jumps')
                 ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
                 ->where('customers.id',$newcustomer->customer_id)
-                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
+                ->get(['customers.id as customer_id','jumps.id as jump_fields', 'customers.*','jumps.*']);
 
 
             collect($new)->map(function ($c) {
@@ -447,7 +447,7 @@ GROUP BY jumps.id
         $status =  1;
         
         $customer = Customer::find($jump->customer_id);
-        
+
 
         if ($customer->merch()) {
 
