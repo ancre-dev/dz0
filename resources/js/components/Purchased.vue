@@ -1,17 +1,16 @@
 <template>
      <div> 
-        {{items}}
-     	<!-- <v-list v-for="item in items" :key="item.id" class="purchased">
-
-            {{item}}
-     	                                 <v-list-item :class="item.pivot.paymentStatus">
+        <!-- {{items}} -->
+     	<v-list v-for="item in items" :key="item.id" class="purchased">            
+     	                                 <v-list-item :class="item.paymentStatus">
      	                                 	
 
                                             <template v-if="(item.category === 'addons') || ( item.category === 'ow')">
      	                                 	      <v-list-item-content 
      	                                 	     	
      	                                 	      >
-     	                                 	        {{item.pivot.notes}} ${{item.pivot.price}}
+
+     	                                 	        {{ item.name }} ${{item.price}}
      	                                 	      </v-list-item-content>
      	                                 	</template>
      	                                 	     	                     
@@ -19,7 +18,7 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{item.pivot.notes}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.pivot.price}}
+     	                                 	          {{item.name}}  {{item.m_l}}  {{item.colour}}  {{item.size}} ${{item.price}}
      	                                 	          
      	                                 	        </v-list-item-content>
      	                                 	</template>
@@ -28,7 +27,7 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{ item.name }} {{ item.pivot.notes }} ${{item.pivot.price}}
+     	                                 	          {{ item.name }} {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
      	                                 	</template>
      	                                 	     	
@@ -36,24 +35,11 @@
      	                                 	      <v-list-item-content 
      	                                 	        >
      	                                 	          
-     	                                 	          {{ item.pivot.notes }} ${{item.pivot.price}}
+     	                                 	          {{ item.notes }} ${{item.price}}
      	                                 	        </v-list-item-content>
      	                                 	</template>
-                                            <template v-else-if="item.category === 'split'">
-                                                  <v-list-item-content 
-                                                    >
-                                                      
-                                                      {{ item.pivot.notes }} ${{item.pivot.price}}
-                                                    </v-list-item-content>
-                                            </template>
-                                            <template v-else-if="item.paymentStatus === 'credit'">
-                                                  <v-list-item-content class="credit"
-                                                    >
-                                                      
-                                                      Credit: {{ item.pivot.notes }} <span class="green--text">${{item.pivot.price}}</span>
-                                                    </v-list-item-content>
-                                            </template>
-
+                                            
+                                   
 
      	                                 	    <v-list-item-avatar>
 
@@ -70,11 +56,11 @@
      	                                 	            </v-avatar>
      	                                 	          </v-list-item-avatar>
      	                                 </v-list-item>
-     	                               </v-list> -->
+     	                               </v-list>
      </div>
 </template>
 <style> .purchased.v-list{ padding : 0;  }
-.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto; }
+/*.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto; }*/
 .voided, .canceled { text-decoration: line-through; }
 .deleted { display: none }
 .credit .v-list-item__content { display: inline; }

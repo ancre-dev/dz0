@@ -394,18 +394,9 @@
                                       </div>
 
 
-
-       
-
                                      <Bill :items="editedItem.creditedItems" :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/> 
                                      <Purchased :items="allItems"  :status="editedItem.status"  :customer_id="editedItem.customer_id" @removefromBasket="removeBillItem"/>
 
-
-                                      {{editedItem.creditedItems}}
-
-                                      ======
-
-                                      {{allItems.merch}}
                                          
                                           <v-text-field type="number" readonly
                                           v-model="merch_total" prefix="$"
@@ -523,7 +514,7 @@
 
 /*.payment .v-stepper__wrapper { height: auto !important;}*/
 .basket { margin-bottom: 5em }
-form .paid .v-list-item__content { display: none }
+/*form .paid .v-list-item__content { display: none }*/
 
 .v-input--radio-group--column .v-input--radio-group__input {
     flex-direction: row;
@@ -896,7 +887,7 @@ import Bill from '../components/Bill.vue'
 
               })
 
-              // console.log("pckgCredit",pckgCredit)
+              
 
               return pckgCredit.length > 0 ? pckgCredit[0].price : 0 
             },
@@ -905,12 +896,11 @@ import Bill from '../components/Bill.vue'
             owCredit() {
 
               const owCredit = this.editedItem.creditedItems.filter((c) => {
-console.log(c.category)
                   return c.category == 'ow'
 
               })
 
-              // console.log("pckgCredit",pckgCredit)
+              
 
               return owCredit.length > 0 ? owCredit[0].pivot.price : 0 
             },
@@ -966,8 +956,6 @@ console.log(c.category)
             
                             var w = parseFloat(this.editedItem.weight)
                             
-                            console.log(this.owCredit)
-            
                             if (  w >= 210 && w <= 230 ) {
             
                                this.owSurcharge[0].name = "WC1"
@@ -1460,8 +1448,8 @@ console.log(c.category)
                     if (addBookingCharges) // Don't charge for pckg if credit
                     this.basket.bookingItems.push(pckg) //package
 
-console.log("owCredit pay()", this.owCredit) 
-return false
+// console.log("owCredit pay()", this.owCredit) 
+// return false
 
                   if ( this.overweight > 0 && this.owCredit == 0)  {
 

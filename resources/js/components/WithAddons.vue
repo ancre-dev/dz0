@@ -13,7 +13,7 @@
      
         <template v-slot:item.actions="{ item }">
           
-        <v-btn v-if="item.paymentMethod != 'refunded'" icon small class="ma-2" @click="addMerch(item)">
+        <v-btn icon small class="ma-2" @click="addMerch(item)">
               <v-icon left>mdi-basket-plus</v-icon>
             </v-btn>
 

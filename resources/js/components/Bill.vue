@@ -1,11 +1,9 @@
 <template>
-     <div> 
+     <div>
      	<v-list v-for="item in items" :key="item.id" class="purchased">
-
            <v-list-item v-if="isPast(item.pivot.created_at) && item.category != 'merch'" :class="item.pivot.paymentStatus">
 
             <v-list-item-content>
-
                <span class="credit">
                   <span v-if="item.category == 'pckg'">{{ item.code }}</span> 
                   <span v-else>{{ item.pivot.notes }}</span>
@@ -103,7 +101,7 @@
                     <v-icon v-else>mdi-cash-refund</v-icon>
                   </v-btn>
 
-                  <v-btn class="red--text" @click="voidItem(item)" v-if="item.category == 'pckg'" icon>
+                  <v-btn class="red--text" @click="refund(item)" v-if="item.category == 'pckg'" icon>
                     <v-icon v-if="item.pivot.paymentMethod == 'CC'">mdi-credit-card-refund</v-icon>
                       <v-icon v-else>mdi-cash-refund</v-icon>
                   </v-btn>
@@ -136,16 +134,17 @@ export default {
 
     refund(item) {
 
-        const index = this.customers.indexOf(item)
+        const index = this.items.indexOf(item)
 
-        item.paymentStatus = 'refund'
+        item.pivot.paymentStatus = 'refunded'
 
         // confirm('Are you sure you want to cancel this item?') && 
-        axios.put('/api/customers/refundJump/' + item.customer_id, { item : item })
+        axios.put('/api/customers/refundJump/' + this.customer_id, { item : item })
         .then( response => {
 
           console.log(response.data)
-          this.$store.dispatch('fetchCustomersWithAddons')
+            this.$store.dispatch('fetchData')
+          //this.$store.dispatch('fetchCustomersWithAddons')
 
           }).catch( err => {
             
@@ -177,7 +176,7 @@ export default {
 		deleteItem(item) {
 
 			const index = this.items.indexOf(item)
-			item.pivot.paymentStatus = 'deleted'
+			item.paymentStatus = 'deleted'
 
 
               axios.put('/api/customers/void/' + this.customer_id, { item : item })

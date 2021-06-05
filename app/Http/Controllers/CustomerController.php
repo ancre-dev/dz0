@@ -463,22 +463,20 @@ public function storeWalkin($uuid)
 
 
 
-
-
-
-
     public function void(Request $request, $id)
     {
 
         $customer = Customer::find($id);
+
+        $merch_id = $request->item["id"];
             
 
             $affected = DB::table('bills')
-                ->where('id', '=', [$request->item["id"]])
-              ->update(['paymentStatus' => $request->item["paymentStatus"]]);
+                ->where('merch_id', '=', $request->item["id"])
+                ->where('customer_id', '=', $id)
+              ->update(['paymentStatus' => 'refunded']);
 
         //IF im just removing from cart at checkin
-        $merch_id = $request->item["paymentStatus"] == 'deleted' ? $request->item["id"] : $request->item["merch_id"];
 
             $stock = DB::table('merches')
               ->whereIn('id', [$merch_id])
@@ -496,37 +494,38 @@ public function storeWalkin($uuid)
 
         $customer = Customer::find($id);
 
-        $customer->merch->each(function ($item, $key) {
+            //Discard Discounts
+             if ($customer->merch()) {
 
-             //Discard Discounts
-            if ( $item->pivot->price < 0 ) {
+            $discountIDs = DB::table('bills')
+                ->where('customer_id', '=', $id)
+                ->where('price','<',0)->pluck('merch_id');
 
-                $customer->merch()->detach($item->id);
+                if ( !empty($discountIDs) ) {
+                    $customer->merch()->detach($discountIDs);
+                }
+        }
 
-            } elseif ( $item->category == 'pckg') {
 
 
                 $affected = DB::table('bills')
-                ->where('id', '=', [$item->id])
+                ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
+                ->where('bills.customer_id', '=', $id)
+                ->where('merches.category','=','pckg')
               ->update(['paymentStatus' => 'refunded']);
 
-            }
 
 
-        });
-
-
-        $jump = Jump::where('customer_id','=',$id);
-        $jump->update([
-            
+        $jump = Jump::where('customer_id','=',$id)->update([
             'paymentMethod' => 'refunded'
         ]);
 
+        return $jump;
 
     }
 
 
-    
+
 
     public function refund($id) {
 
