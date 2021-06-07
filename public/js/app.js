@@ -40083,8 +40083,8 @@ var render = function() {
                                                             click: function(
                                                               $event
                                                             ) {
-                                                              return _vm.hide(
-                                                                flight
+                                                              return _vm.unland(
+                                                                flight.id
                                                               )
                                                             }
                                                           }
@@ -40092,7 +40092,7 @@ var render = function() {
                                                         [
                                                           _c("v-icon", [
                                                             _vm._v(
-                                                              "mdi-window-minimize"
+                                                              "mdi-undo-variant"
                                                             )
                                                           ])
                                                         ],
@@ -40115,8 +40115,8 @@ var render = function() {
                                                             click: function(
                                                               $event
                                                             ) {
-                                                              return _vm.unland(
-                                                                flight.id
+                                                              return _vm.hide(
+                                                                flight
                                                               )
                                                             }
                                                           }
@@ -40124,7 +40124,7 @@ var render = function() {
                                                         [
                                                           _c("v-icon", [
                                                             _vm._v(
-                                                              "mdi-undo-variant"
+                                                              "mdi-window-minimize"
                                                             )
                                                           ])
                                                         ],
