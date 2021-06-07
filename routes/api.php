@@ -31,6 +31,7 @@ Route::get('jumps/{status}', 'JumpController@index');//booked or checked in
 Route::put('jumps/reschedule/{id}', 'JumpController@reschedule');
 Route::put('flights/depart/{id}', 'FlightController@depart');
 Route::put('flights/land/{id}', 'FlightController@land');
+Route::put('flights/unland/{id}', 'FlightController@unland');
 Route::put('flights/cancel/{id}', 'FlightController@cancel');
 Route::get('flights/{date}', 'FlightController@index');
 

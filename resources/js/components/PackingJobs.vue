@@ -171,7 +171,7 @@
 
                             <v-checkbox 
                               v-model="p.sel"
-                              :label="'Rig '+ p.rig"
+                              :label="p.rig"
                             ></v-checkbox>
                             <v-text-field  :disabled="!p.sel"
                             :rules="!p.sel ? [] : reqNumber"

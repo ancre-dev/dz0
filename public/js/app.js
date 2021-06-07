@@ -7875,6 +7875,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -8142,38 +8144,53 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this10.$store.state.flights[index].status = 4;
         _this10.$store.state.flights[index].expand = false;
-        _this10.$store.state.flights[index].land_time = response.data.land_time; // this.hide(this.$store.state.flights[index])
+        _this10.$store.state.flights[index].land_time = response.data.land_time;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    unland: function unland(flightId) {
+      var _this11 = this;
+
+      axios.put('/api/flights/unland/' + flightId).then(function (response) {
+        var index = _this11.flights.map(function (f) {
+          return f.id;
+        }).indexOf(flightId);
+
+        _this11.$store.state.flights[index].status = 3;
+        _this11.$store.state.flights[index].expand = true;
+        _this11.$store.state.flights[index].land_time = "";
       })["catch"](function (err) {
         console.log(err);
       });
     },
     cancel: function cancel(flightId) {
-      var _this11 = this;
+      var _this12 = this;
 
       confirm('Are you sure you want to cancel this Load?') && axios.put('/api/flights/cancel/' + flightId).then(function (response) {
-        var index = _this11.flights.map(function (f) {
+        var index = _this12.flights.map(function (f) {
           return f.id;
         }).indexOf(flightId); // console.log(index)
         // console.log(this.activeLoad)
         // console.log(response.status)
 
 
-        _this11.$store.state.flights[index].status = response.data.status;
+        _this12.$store.state.flights[index].status = response.data.status;
       })["catch"](function (err) {
         console.log(err);
       });
     },
     del: function del(flightId) {
-      var _this12 = this;
+      var _this13 = this;
 
       confirm('Are you sure you want to delete this Load? This action can not be undone') && axios["delete"]('/api/flights/' + flightId).then(function (response) {
-        var index = _this12.flights.map(function (f) {
+        var index = _this13.flights.map(function (f) {
           return f.id;
         }).indexOf(flightId);
 
-        _this12.$store.state.flights[index].status = response.status;
+        _this13.$store.state.flights[index].status = response.status;
 
-        _this12.$store.state.flights.splice(index, 1);
+        _this13.$store.state.flights.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -34415,7 +34432,7 @@ var render = function() {
                           { staticClass: "inline-form input-3" },
                           [
                             _c("v-checkbox", {
-                              attrs: { label: "Rig " + p.rig },
+                              attrs: { label: p.rig },
                               model: {
                                 value: p.sel,
                                 callback: function($$v) {
@@ -40076,6 +40093,38 @@ var render = function() {
                                                           _c("v-icon", [
                                                             _vm._v(
                                                               "mdi-window-minimize"
+                                                            )
+                                                          ])
+                                                        ],
+                                                        1
+                                                      )
+                                                    : _vm._e(),
+                                                  _vm._v(" "),
+                                                  flight.status == 4
+                                                    ? _c(
+                                                        "v-btn",
+                                                        {
+                                                          staticClass:
+                                                            "white--text",
+                                                          attrs: {
+                                                            small: "",
+                                                            icon: "",
+                                                            icon: ""
+                                                          },
+                                                          on: {
+                                                            click: function(
+                                                              $event
+                                                            ) {
+                                                              return _vm.unland(
+                                                                flight.id
+                                                              )
+                                                            }
+                                                          }
+                                                        },
+                                                        [
+                                                          _c("v-icon", [
+                                                            _vm._v(
+                                                              "mdi-undo-variant"
                                                             )
                                                           ])
                                                         ],

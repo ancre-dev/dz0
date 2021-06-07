@@ -534,7 +534,8 @@ GROUP BY jumps.id
         WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
         GROUP BY j.instructor_id
         ORDER BY i.name ASC';
-
+//DB::enableQueryLog(); // Enable query log
+            //dd(DB::getQueryLog());
         $totals = DB::select( DB::raw($query));
 
         return $totals;

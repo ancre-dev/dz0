@@ -47,7 +47,8 @@ class FlightController extends Controller
     public function totals(Request $request)
     {
         
-
+        //DB::enableQueryLog(); // Enable query log
+            
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
@@ -61,15 +62,8 @@ class FlightController extends Controller
         ->whereBetween('flights.created_at', $filter->range)
         ->get();
 
-  
-        // collect($flights)->map(function ($c) {
 
-        //     if ($c->assigned_jumps ) {
-        //         //var_dump();
-        //             $c->assigned_jumps = $c->assigned_jumps ? json_decode($c->assigned_jumps, true) : array();
-        //     }   
-                
-        // });
+        //dd(DB::getQueryLog());
 
         return $flights;
         
@@ -146,6 +140,30 @@ class FlightController extends Controller
         if( $flight->update([
             'land_time' => $d,
             'status' => 4
+        ]))
+
+        return $flight;
+
+        else return response('There was an error, please refresh the page and try again', 404);
+
+        return $flight;
+    }
+
+
+
+
+    public function unland(Request $request, $id)
+    {
+
+         $d = date('H:i:s');
+
+        $flight = Flight::find($id);
+
+        $flight->jumps()->update(['status' => 3]);
+
+        if( $flight->update([
+            'land_time' => '',
+            'status' => 3
         ]))
 
         return $flight;
