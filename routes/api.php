@@ -83,6 +83,9 @@ Route::put('pilots/updateStatus/{id}','PilotController@updateStatus');
 Route::put('instructors/updateStatus/{id}','InstructorController@updateStatus');
 Route::put('packers/updateStatus/{id}','PackerController@updateStatus');
 
+Route::get('/packing_jobs/totalsbypacker', 'PackingJobController@totalsbypacker');
+Route::get('/packing_jobs/detailbypacker', 'PackingJobController@detailbypacker');
+
 //Route::post('componentTypes/{uuid}', 'ComponentTypeController@store');
 
 

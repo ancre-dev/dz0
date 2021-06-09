@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PackingJob extends Model
 {
-    protected $fillable = ['jobs','cutaways','discrepancy','packDate','reason'];
+    protected $fillable = ['jobs','completeJumps','discrepancy','packDate','reason'];
 
     public function packs()
 	{

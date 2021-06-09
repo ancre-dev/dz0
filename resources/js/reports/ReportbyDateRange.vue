@@ -88,6 +88,35 @@
                   </template>
                     </v-data-table>
 
+            <v-toolbar flat>
+            <!--   <v-select max-width="30%"  v-model="currentPacker"
+                                            :items="packers"
+                                            
+                                            item-text="name"
+                                            item-value="id"
+                                            label="Select Packer"
+                                            >
+                                            </v-select>
+                                            <v-spacer></v-spacer> -->
+            </v-toolbar>
+            <v-data-table 
+                      :headers="packingJobsHeaders" 
+                      no-data-text="Select a Packer from the list above"
+                      :items="packingjobs">
+                       <template v-slot:item.packDate="{ item }">
+                                {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th v-for="(item, index) in packingJobsHeaders" class="title">
+{{ index > 0 && index <= 3 ? sum(packingjobs, item.value) : " " }}
+                          </th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+
     </v-main>
 </template>
 
@@ -154,7 +183,8 @@
               ],
 
               dialog : false,
-              currentPlain : 1
+              currentPlain : 1,
+              currentPacker : 1
              
             }
         },
@@ -166,10 +196,26 @@
                 range : this.getDefaultWeek()
                 
             })
-            this.$store.dispatch('fetchPlains')
+            
+        if ( this.plains.length == 0)
+          this.$store.dispatch('fetchPlains')
+
+        if ( this.packers.length == 0)
+          this.$store.dispatch('fetchPackers')
+
             this.$store.dispatch('fetchLogsbyPlain', {
                 range : this.getDefaultWeek()
             })
+
+            this.$store.dispatch('fetchLogsbyPlain', {
+                range : this.getDefaultWeek()
+            })
+
+            this.$store.dispatch('fetchPackingJobsReport', {
+                range : this.getDefaultWeek()
+            })
+
+            
         },
 
 
@@ -177,8 +223,13 @@
             ...mapState(['salesreport']),
             ...mapState(['logsbyplainrange']),
             ...mapState(['plains']),
+            ...mapState(['packingjobs']),
+            ...mapState(['packers']),
 
-              
+
+            packingJobsHeaders () {
+              return this.getHeaders(this.packingjobs)
+            },
 
 
             expanded : {
@@ -214,6 +265,10 @@
 
 
             this.$store.dispatch('fetchLogsbyPlain', {
+                range : range
+            })
+
+            this.$store.dispatch('fetchPackingJobsReport', {
                 range : range
             })
 

@@ -61,7 +61,11 @@ export default new Vuex.Store({
         components_logs : [],
 
         dailypacks : [],
-        packers : []
+        packers : [],
+        totalsbypacker : [],
+
+        detailbypacker: [],
+        packingjobs :  []
 
     },
 
@@ -145,6 +149,14 @@ export default new Vuex.Store({
             state.totalsbysource = totalsbysource
         },
 
+        SET_TOTALSBYPACKER(state, totalsbypacker) {
+            state.totalsbypacker = totalsbypacker
+        },
+
+        SET_DETAILBYPACKER(state, detailbypacker) {
+            state.detailbypacker = detailbypacker
+        },
+
         SET_DETAIL (state, detail) {
             state.detail = detail
         },
@@ -216,6 +228,11 @@ export default new Vuex.Store({
 
         SET_RIGS (state, rigs) {
             state.rigs = rigs
+        },
+
+        SET_PACKINGJOBSREPORT(state, packingjobs) {
+            state.packingjobs = packingjobs
+
         }
 
     },
@@ -440,13 +457,53 @@ export default new Vuex.Store({
 
             let params = {
                 filter
-            };
+            }
 
 
             
             const rTotals = await axios.get(`/api/jumps/totals`, {params})
             const totals = rTotals.data
             commit('SET_TOTALS', totals)
+
+            
+        },
+
+        async fetchPackingJobsbyPacker({ commit }, filter) {
+
+            let params = {
+                filter
+            }
+            
+            const rTotals = await axios.get(`/api/packing_jobs/totalsbypacker`, {params})
+            const totalsbypacker = rTotals.data
+            commit('SET_TOTALSBYPACKER', totalsbypacker)
+
+            
+        },
+
+        async fetchDetailJobsbyPacker({ commit }, filter) {
+
+            let params = {
+                filter
+            }
+            
+            const rTotals = await axios.get(`/api/packing_jobs/detailbypacker`, {params})
+            const detailbypacker = rTotals.data
+            commit('SET_DETAILBYPACKER', detailbypacker)
+
+            
+        },
+
+
+        async fetchPackingJobsReport({ commit }, filter) {
+
+            let params = {
+                filter
+            }
+            
+            const rTotals = await axios.get(`/api/packing_jobs`, {params})
+            const packingjobs = rTotals.data
+            commit('SET_PACKINGJOBSREPORT', packingjobs)
 
             
         },

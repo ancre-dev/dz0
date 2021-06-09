@@ -21,23 +21,20 @@ class PackingJobController extends Controller
 
     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-DB::enableQueryLog(); // Enable query log
-
-      DB::table('packing_jobs')
+    return DB::table('packing_jobs')
         ->leftJoin('jumps',
-            // 
+
             function ($join) {
                 $join->on('packing_jobs.packDate','=',DB::raw('DATE(startTime)'))
                     ->where('jumps.status',4);
 
             })
-        ->rightJoin('packs','packing_jobs.packDate','=','packs.packDate')
-        ->whereRaw('date(packing_jobs.packDate) >= "'.$filter->range[0].'" AND date(packing_jobs.packDate) <= "'.$filter->range[1].'" AND jumps.status = 4')
-        ->groupBy('packs.packDate')
-        ->get(['packs.packer_id', DB::raw('COUNT(1) as jumps'), DB::raw('SUM(packing_jobs.jobs) as jobs'),'discrepancy','reason','completeJumps']); 
+        ->whereRaw('date(packing_jobs.packDate) >= "'.$filter->range[0].'" AND date(packing_jobs.packDate) <= "'.$filter->range[1].'"')
+        ->groupBy('packing_jobs.packDate')
+        ->get(['packing_jobs.packDate', DB::raw('COUNT(1) as jumps'), 'completeJumps','jobs','discrepancy','reason']); 
 
         
-dd(DB::getQueryLog()); 
+
         
     }
 
@@ -57,7 +54,6 @@ dd(DB::getQueryLog());
 
 
 //DB::enableQueryLog(); // Enable query log
-//dd(DB::getQueryLog()); 
   
         return DB::table('packing_jobs')
         ->leftJoin('packs','packing_jobs.packDate','=','packs.packDate')
@@ -68,7 +64,7 @@ dd(DB::getQueryLog());
         ->get([DB::raw($cols)]); 
 
 
-
+//dd(DB::getQueryLog()); 
 
   }
 

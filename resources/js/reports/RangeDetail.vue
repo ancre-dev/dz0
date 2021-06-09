@@ -6,82 +6,118 @@
 
                 <v-col cols="12" md="4">
          
-                    <v-select max-widh="30%" v-model="currentInstructor"
-                                      :items="instructors"
-                                      
-                                      item-text="name"
-                                      item-value="id"
-                                      label="Select Instructor"
-                                      >
-                                      </v-select>
+                  
                 </v-col>
                 <v-col cols="12" md="8">
                   <RangePicker @reloadData="loadData"/>
                 </v-col>
               </v-row>
                           
-              <v-data-table 
-                  no-data-text="Select an Instructor from the list above"
-                  :headers="headers" 
-                  :items="detailbyID" item-key="id">
-                   <template v-slot:item="{ item }">
-                      <tr>
-                          <td>
-                            {{new Date(item.startTime).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
-                           </td>
-                          <td>{{item.jumps}}</td>
-                          <td>{{item.wc1}}</td>
-                          <td>{{item.wc2}}</td>
-                          
-                      </tr>
-                  </template>
-                 <template slot="body.append">
-                      <tr class="pink--text">
-                          <th class="title">Totals</th>
-                          <th class="title">{{ sum(detailbyID, 'jumps') }}</th>
-                          <th class="title">{{ sum(detailbyID, 'wc1') }}</th>
-                          <th class="title">{{ sum(detailbyID, 'wc2') }}</th>
-                          
-                      </tr>
-                  </template>
-              </v-data-table>
-
-            
-              <v-toolbar flat>
-
-                <v-select max-widh="30%" v-model="currentPilot"
-                                        :items="pilots"
+              <v-row>
+                <v-col cols="12" md="6">
+                
+                    <v-select v-model="currentInstructor"
+                                        :items="instructors"
                                         
                                         item-text="name"
                                         item-value="id"
-                                        label="Select Pilot"
+                                        label="Select Instructor"
                                         >
                                         </v-select>
-              <v-spacer></v-spacer>
-              </v-toolbar>
+                
+                
+                  <v-data-table 
+                      no-data-text="Select an Instructor from the list above"
+                      :headers="headers" 
+                      :items="detailbyID" item-key="id">
+                       <template v-slot:item="{ item }">
+                          <tr>
+                              <td>
+                                {{new Date(item.startTime).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                               </td>
+                              <td>{{item.jumps}}</td>
+                              <td>{{item.wc}}</td>
+                              <td>{{item.wc2}}</td>
+                              
+                          </tr>
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th class="title">Totals</th>
+                              <th class="title">{{ sum(detailbyID, 'jumps') }}</th>
+                              <th class="title">{{ sum(detailbyID, 'wc') }}</th>
+                              <th class="title">{{ sum(detailbyID, 'wc2') }}</th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+                </v-col>
+                
+                            
+                <v-col cols="12" md="6">
+                  
+                  
+                    <v-select  v-model="currentPilot"
+                                            :items="pilots"
+                                            
+                                            item-text="name"
+                                            item-value="id"
+                                            label="Select Pilot"
+                                            >
+                                            </v-select>
+                  
+                  
+                  <v-data-table 
+                      :headers="loadsHeaders" 
+                      no-data-text="Select a Pilot from the list above"
+                      :items="loadsByPilot" item-key="id">
+                       <template v-slot:item="{ item }">
+                          <tr>
+                              <td>
+                                {{new Date(item.loadDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                               </td>
+                              <td>{{item.completed}}</td>
+                          </tr>
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th class="title">Totals</th>
+                              <th class="title">{{ sum(loadsByPilot, 'completed') }}</th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+                </v-col>
+              </v-row>
+              <v-toolbar flat>
+              <v-select max-width="30%"  v-model="currentPacker"
+                                            :items="packers"
+                                            
+                                            item-text="name"
+                                            item-value="id"
+                                            label="Select Packer"
+                                            >
+                                            </v-select>
+                                            <v-spacer></v-spacer>
+            </v-toolbar>
 
               <v-data-table 
-                  :headers="loadsHeaders" 
-                  no-data-text="Select a Pilot from the list above"
-                  :items="loadsByPilot" item-key="id">
-                   <template v-slot:item="{ item }">
-                      <tr>
-                          <td>
-                            {{new Date(item.loadDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
-                           </td>
-                          <td>{{item.completed}}</td>
-                      </tr>
-                  </template>
-                 <template slot="body.append">
-                      <tr class="pink--text">
-                          <th class="title">Totals</th>
-                          <th class="title">{{ sum(loadsByPilot, 'completed') }}</th>
-                          
-                      </tr>
-                  </template>
-              </v-data-table>
+                      :headers="packingJobsHeaders" 
+                      no-data-text="Select a Packer from the list above"
+                      :items="jobsByPacker">
+                       <template v-slot:item.packDate="{ item }">
+                                {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
 
-              
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th v-for="(item, index) in packingJobsHeaders" class="title">
+{{ index > 0 ? sum(jobsByPacker, item.value) : " " }}
+                          </th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
             </v-main>
     
 </template>
@@ -106,7 +142,7 @@
               headers : [
                   {text : "Date", align: 'left', value: "startTime"},
                   {text : "Jumps", align: 'left', value: "jumps"},
-                  {text : "WC1", align: 'left', value: "wc1"},
+                  {text : "WC", align: 'left', value: "wc"},
                   {text : "WC2", align: 'left', value: "wc2"},
               ],
 
@@ -117,7 +153,8 @@
               ],
 
               currentInstructor : null,
-              currentPilot : null
+              currentPilot : null,
+              currentPacker : null
              // dialog : false
              
             }
@@ -131,6 +168,9 @@
         if ( this.pilots.length == 0)
           this.$store.dispatch('fetchPilots')
 
+        if ( this.packers.length == 0)
+          this.$store.dispatch('fetchPackers')
+
 
           this.$store.dispatch('fetchJumpsbyInstructor', {
                 range : this.getDefaultWeek()
@@ -138,6 +178,11 @@
             })
 
           this.$store.dispatch('fetchLoadsbyPilot', {
+                range : this.getDefaultWeek()
+
+            })
+
+          this.$store.dispatch('fetchDetailJobsbyPacker', {
                 range : this.getDefaultWeek()
 
             })
@@ -152,6 +197,12 @@
             ...mapState(['pilots_detail']),
             ...mapState(['pilots']),
             ...mapState(['instructors']),
+            ...mapState(['detailbypacker']),
+            ...mapState(['packers']),
+
+            packingJobsHeaders () {
+              return this.getHeaders(this.detailbypacker)
+            },
 
 
           detailbyID () {
@@ -167,16 +218,16 @@
           loadsByPilot() {
 
             return this.pilots_detail.filter(detail => detail.id == this.currentPilot)
+          },
+
+          jobsByPacker() {
+
+            return this.detailbypacker.filter(detail => detail.id == this.currentPacker)
+
           }
 
         },
 
-
-      //   watch : { 
-
-
-      // },
-        
 
         methods: {
 
@@ -189,6 +240,12 @@
 
 
             this.$store.dispatch('fetchLoadsbyPilot', {
+                range : range
+
+            })
+
+
+            this.$store.dispatch('fetchDetailJobsbyPacker', {
                 range : range
 
             })

@@ -54,8 +54,13 @@ class InstructorController extends Controller
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
         $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps, 
-        SUM( IF(j.overweight >= 35 && j.overweight <= 35,1, 0) ) as wc1,
-        SUM( IF(j.overweight > 35,1, 0) ) as wc2
+        
+
+        SUM( IF(j.overweight >= 35, 1, 0)) as wc,
+        
+        SUM( IF(j.overweight > 35, j.overweight - 35, 0) ) as wc2
+
+
         from jumps j
         INNER join instructors i ON i.id = j.instructor_id 
         WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
@@ -64,10 +69,10 @@ class InstructorController extends Controller
 
         $detail = DB::select( DB::raw($query));
 
-        collect($detail)->map(function ($d) {
-                $d->wc1 = intval($d->wc1);
-                $d->wc2 = intval($d->wc2);
-            });
+        // collect($detail)->map(function ($d) {
+        //         $d->wc1 = intval($d->wc1);
+        //         $d->wc2 = intval($d->wc2);
+        //     });
 
         return $detail;
 

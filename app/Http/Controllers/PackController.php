@@ -17,7 +17,9 @@ class PackController extends Controller
      */
     public function index()
     {
-        //
+
+        
+
     }
 
     /**

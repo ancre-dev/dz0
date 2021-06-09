@@ -3,39 +3,69 @@
             <v-main class="pa-2" fluid>
 
             <RangePicker @reloadData="loadData"/>
-            <v-subheader>Instructors</v-subheader>
-              <v-data-table
-                  :headers="headers"
-                  :items="totals"
-                  :items-per-page="10"
-                  >
-                
-              <template slot="body.append">
-                      <tr class="pink--text">
-                          <th class="title">Totals</th>
-                          <th class="title">{{ sum(totals, 'jumps') }}</th>
-                          <th class="title">{{ sum(totals, 'wc1') }}</th>
-                          <th class="title">{{ sum(totals, 'wc2') }}</th>
-                          
-                      </tr>
-                  </template>
-                  </v-data-table>
-          <v-subheader>Loads</v-subheader>
-               <v-data-table
-                  :headers="loadsHeaders"
-                  :items="flightsTotals"
-                  :items-per-page="10"
-                  >
 
-                   <template slot="body.append">
+            <v-row>
+              <v-col
+              cols="12"
+              md="6"
+              lg="6"
+              >
+                     <v-subheader>Instructors</v-subheader>
+                       <v-data-table
+                           :headers="headers"
+                           :items="totals"
+                           :items-per-page="10"
+                           >
+                         
+                       <template slot="body.append">
+                               <tr class="pink--text">
+                                   <th class="title">Totals</th>
+                                   <th class="title">{{ sum(totals, 'jumps') }}</th>
+                                   <th class="title">{{ sum(totals, 'wc') }}</th>
+                                   <th class="title">{{ sum(totals, 'wc2') }}</th>
+                                   
+                               </tr>
+                           </template>
+                           </v-data-table>
+                   </v-col>
+              
+                        <v-col cols="12"
+              md="6"
+              lg="6">
+              <v-subheader>Loads</v-subheader>
+                   <v-data-table
+                      :headers="loadsHeaders"
+                      :items="flightsTotals"
+                      :items-per-page="10"
+                      >
+              
+                       <template slot="body.append">
+                          <tr class="pink--text">
+                              <th class="title">Totals</th>
+                              <th class="title">{{ sum(flightsTotals, 'total') }}</th>
+                              
+                          </tr>
+                      </template>
+                  
+                      </v-data-table>
+                        </v-col>
+            </v-row>
+
+<v-data-table
+                      :headers="packingJobsHeaders"
+                      :items="totalsbypacker"
+                      :items-per-page="10"
+                      >
+              
+                      <template slot="body.append">
                       <tr class="pink--text">
-                          <th class="title">Totals</th>
-                          <th class="title">{{ sum(flightsTotals, 'total') }}</th>
-                          
+                        <th v-for="(item, index) in packingJobsHeaders" class="title">
+{{ index > 0 ? sum(totalsbypacker, item.value) : " " }}
+                          </th>
                       </tr>
                   </template>
-              
-                  </v-data-table>
+                  
+                      </v-data-table>
 
               
             </v-main>
@@ -58,7 +88,8 @@
               headers : [
                 { text : "Instructor Name", align: 'left', value: "name" },
                 { text : "Jumps", align: 'left', value: "jumps" },
-                { text : "WC1", align: 'left', value: "wc1" },
+                { text : "WC", align: 'left', value: "wc" },
+                // { text : "WC1", align: 'left', value: "wc1" },
                 { text : "WC2", align: 'left', value: "wc2" },
               ],
 
@@ -88,12 +119,22 @@
             })
 
 
+          this.$store.dispatch('fetchPackingJobsbyPacker', {
+                range : this.getDefaultWeek()
+            })
+
+
         },
 
 
         computed: {
             ...mapState(['totals']),
             ...mapState(['flightsTotals']),
+            ...mapState(['totalsbypacker']),
+
+            packingJobsHeaders () {
+              return this.getHeaders(this.totalsbypacker)
+            }
 
         },
 
@@ -112,6 +153,13 @@
             this.$store.dispatch('fetchLoadsbyRange', {
                 range : range
             })
+
+            this.$store.dispatch('fetchPackingJobsbySource', {
+                range : range
+            })
+
+
+            
 
           }, 
 
