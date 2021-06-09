@@ -16,13 +16,94 @@ class PackingJobController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
 
+    $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+DB::enableQueryLog(); // Enable query log
+
+      DB::table('packing_jobs')
+        ->leftJoin('jumps',
+            // 
+            function ($join) {
+                $join->on('packing_jobs.packDate','=',DB::raw('DATE(startTime)'))
+                    ->where('jumps.status',4);
+
+            })
+        ->rightJoin('packs','packing_jobs.packDate','=','packs.packDate')
+        ->whereRaw('date(packing_jobs.packDate) >= "'.$filter->range[0].'" AND date(packing_jobs.packDate) <= "'.$filter->range[1].'" AND jumps.status = 4')
+        ->groupBy('packs.packDate')
+        ->get(['packs.packer_id', DB::raw('COUNT(1) as jumps'), DB::raw('SUM(packing_jobs.jobs) as jobs'),'discrepancy','reason','completeJumps']); 
+
+        
+dd(DB::getQueryLog()); 
         
     }
 
+  public function totalsbypacker(Request $request) {
+
+    $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+     $cols = 'packers.name';
+
+        $rigs = Rig::all()->each(function($r) use (&$cols){
+
+            $rigName = str_replace(" ","_", $r->name);
+
+            $cols = $cols . ", SUM(IF(rigs.id = ". $r->id .", packs.jobs,0)) AS " . $rigName;
+
+        });
+
+
+//DB::enableQueryLog(); // Enable query log
+//dd(DB::getQueryLog()); 
   
+        return DB::table('packing_jobs')
+        ->leftJoin('packs','packing_jobs.packDate','=','packs.packDate')
+        ->leftJoin('rigs','packs.rig_id','=','rigs.id')
+        ->leftJoin('packers','packs.packer_id','=','packers.id')
+        ->whereRaw('date(packs.packDate) >= "'.$filter->range[0].'" AND date(packs.packDate) <= "'.$filter->range[1].'"')
+        ->groupBy('packs.packer_id')
+        ->get([DB::raw($cols)]); 
+
+
+
+
+  }
+
+
+  public function detailbypacker(Request $request) {
+
+    $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+     $cols = 'packers.id, packers.name, packs.packDate';
+
+        $rigs = Rig::all()->each(function($r) use (&$cols){
+
+            $rigName = str_replace(" ","_", $r->name);
+
+            $cols = $cols . ", SUM(IF(rigs.id = ". $r->id .", packs.jobs,0)) AS " . $rigName;
+
+        });
+
+
+//DB::enableQueryLog(); // Enable query log
+  
+        return DB::table('packing_jobs')
+        ->leftJoin('packs','packing_jobs.packDate','=','packs.packDate')
+        ->leftJoin('rigs','packs.rig_id','=','rigs.id')
+        ->leftJoin('packers','packs.packer_id','=','packers.id')
+        ->whereRaw('date(packs.packDate) >= "'.$filter->range[0].'" AND date(packs.packDate) <= "'.$filter->range[1].'"')
+        ->groupBy('packs.packer_id','packs.packDate')
+        ->orderBy('packs.packer_id','DESC')
+        ->orderBy('packs.packDate','DESC')
+        ->get([DB::raw($cols)]); 
+
+
+//dd(DB::getQueryLog()); 
+
+  }
 
     /**
      * Store a newly created resource in storage.
@@ -92,7 +173,7 @@ class PackingJobController extends Controller
         $meta['packsReport'] = PackingJob::where('packDate','=', $filter_date)->get();
 
  
-  //DB::enableQueryLog(); // Enable query log       
+
 
         $meta['packs'] = Packer::with(['packs' => function ($query) use($filter_date){
 
@@ -102,7 +183,7 @@ class PackingJobController extends Controller
                     $query->where('packDate', '=', $filter_date);
                     })->get();
 
- //dd(DB::getQueryLog()); 
+ 
 
          $meta['packers'] = Packer::whereDoesntHave('packs', function (Builder $query) use($filter_date) {
                 $query->where('packDate', '=', $filter_date);
