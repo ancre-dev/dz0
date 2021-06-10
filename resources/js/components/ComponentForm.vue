@@ -51,7 +51,7 @@
 
                                             </fieldset>
 
-                                        <fieldset class="inline-form">
+                                        <fieldset class="inline-form input-3">
 
                                                 
                                             <v-text-field class="date-time-field" type="date" :rules="req"
@@ -60,6 +60,9 @@
                                                ></v-text-field>
 
                                             <v-text-field label="jumps Number Check" v-model="editedItem.jumpNumCheck" required type="number"
+                                            ></v-text-field>
+
+                                            <v-text-field label="jumps Left" v-model="editedItem.jumpsLeft" type="number"
                                             ></v-text-field>
 
                                         </fieldset>
@@ -206,6 +209,7 @@
                     SN : "", 
                     madeDate : null, 
                     jumpNumCheck : 0,
+                    jumpsLeft : 0,
                     interval : 0,
                     intervalType : "", 
                     description : " -- ",

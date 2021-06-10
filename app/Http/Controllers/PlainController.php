@@ -56,6 +56,8 @@ class PlainController extends Controller
         return $plain;
     }
 
+
+
     public function updateStatus(Request $request, $id)
     {
         $plain = Plain::find($id);

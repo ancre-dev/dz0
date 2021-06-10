@@ -2561,6 +2561,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2632,6 +2635,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         SN: "",
         madeDate: null,
         jumpNumCheck: 0,
+        jumpsLeft: 0,
         interval: 0,
         intervalType: "",
         description: " -- ",
@@ -32774,7 +32778,7 @@ var render = function() {
                                   _vm._v(" "),
                                   _c(
                                     "fieldset",
-                                    { staticClass: "inline-form" },
+                                    { staticClass: "inline-form input-3" },
                                     [
                                       _c("v-text-field", {
                                         staticClass: "date-time-field",
@@ -32812,6 +32816,24 @@ var render = function() {
                                             )
                                           },
                                           expression: "editedItem.jumpNumCheck"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          label: "jumps Left",
+                                          type: "number"
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.jumpsLeft,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "jumpsLeft",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.jumpsLeft"
                                         }
                                       })
                                     ],

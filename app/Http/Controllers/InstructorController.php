@@ -94,6 +94,7 @@ class InstructorController extends Controller
         return $instructor;
     }
 
+
     public function updateStatus(Request $request, $id)
     {
         $instructor = Instructor::find($id);
