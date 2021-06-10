@@ -2562,8 +2562,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2635,7 +2633,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         SN: "",
         madeDate: null,
         jumpNumCheck: 0,
-        jumpsLeft: 0,
         interval: 0,
         intervalType: "",
         description: " -- ",
@@ -10425,6 +10422,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10494,7 +10494,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         diskCover_id: null,
         recoilRipcord_id: null,
         skyhook_id: null,
-        sliderBumpers_id: null
+        sliderBumpers_id: null,
+        rigContainer_id: null
       },
       //req: [ v => !!(v && v.length) || 'Item is required'],
       req: [function (v) {
@@ -10644,6 +10645,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       })["catch"](function (err) {
         console.log(err);
       });
+    },
+    reset: function reset(item) {
+      var _this5 = this;
+
+      var checkNotes = prompt('Inspection Notes', '--');
+
+      if (checkNotes) {
+        this.editedIndex = this.rigs.indexOf(item);
+        this.editedItem = Object.assign({}, item);
+        this.editedItem.lastCheckNotes = checkNotes;
+        axios.put('/api/rigs/reset/' + this.editedItem.id, this.editedItem).then(function (response) {
+          _this5.$store.dispatch('fetchRigs');
+
+          _this5.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        console.log("Canceled by user");
+      }
     }
   }
 });
@@ -32817,24 +32838,6 @@ var render = function() {
                                           },
                                           expression: "editedItem.jumpNumCheck"
                                         }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          label: "jumps Left",
-                                          type: "number"
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.jumpsLeft,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "jumpsLeft",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.jumpsLeft"
-                                        }
                                       })
                                     ],
                                     1
@@ -43349,6 +43352,25 @@ var render = function() {
                           [
                             _c("v-icon", { attrs: { center: "" } }, [
                               _vm._v("mdi-delete-forever")
+                            ])
+                          ],
+                          1
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-btn",
+                          {
+                            staticClass: "blue--text",
+                            attrs: { icon: "", small: "" },
+                            on: {
+                              click: function($event) {
+                                return _vm.reset(item)
+                              }
+                            }
+                          },
+                          [
+                            _c("v-icon", { attrs: { center: "" } }, [
+                              _vm._v("mdi-update")
                             ])
                           ],
                           1

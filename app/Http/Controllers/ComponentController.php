@@ -110,6 +110,7 @@ class ComponentController extends Controller
 
 
     public function getNextInspectionDate($startDate, $intervalNum, $intervalType)
+    
     {
 
             $madeDate = new Carbon($startDate);

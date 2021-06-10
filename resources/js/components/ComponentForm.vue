@@ -62,8 +62,6 @@
                                             <v-text-field label="jumps Number Check" v-model="editedItem.jumpNumCheck" required type="number"
                                             ></v-text-field>
 
-                                            <v-text-field label="jumps Left" v-model="editedItem.jumpsLeft" type="number"
-                                            ></v-text-field>
 
                                         </fieldset>
 
@@ -209,7 +207,6 @@
                     SN : "", 
                     madeDate : null, 
                     jumpNumCheck : 0,
-                    jumpsLeft : 0,
                     interval : 0,
                     intervalType : "", 
                     description : " -- ",
@@ -473,9 +470,6 @@
                   } else {
                     console.log("Canceled by user");
                   }
-
-
-
 
               }
           }

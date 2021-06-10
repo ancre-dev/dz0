@@ -77,7 +77,10 @@ Route::put('components/updateJumpsCount/{action}','ComponentController@updateJum
 
 
 Route::put('rigs/updateStatus/{id}','RigController@updateStatus');
+Route::put('rigs/reset/{id}','RigController@reset');
 Route::put('rigs/updateComponents','RigController@updateComponents');
+
+
 
 Route::put('pilots/updateStatus/{id}','PilotController@updateStatus');
 Route::put('instructors/updateStatus/{id}','InstructorController@updateStatus');

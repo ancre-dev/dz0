@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Rig;
 use App\Component;
+use Carbon\Carbon;
+use DateTime;
+use DatePeriod;
+use DateInterval;
 
 use Illuminate\Support\Facades\DB; 
 use Illuminate\Http\Request;
@@ -33,7 +37,6 @@ class RigController extends Controller
         ->get(['rigs.id', 'rigs.status', 'rigs.name as rig', 'rigs.name', 
             DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 
             DB::raw('MIN(components.jumpsLeft) as jumps_left'),
-            
             ]);
 
       //  return $rigs->load('components');
@@ -97,6 +100,139 @@ class RigController extends Controller
         $rig->update(['status' => $request->status]);
 
         return $rig;
+    }
+
+
+
+    public function reset(Request $request, $id)
+    {
+
+        $rig = Rig::find($id);
+        $lastCheckNotes = $request->lastCheckNotes;
+
+        // $component = Component::find($id);
+       
+
+        $today = date('Y-m-d');
+
+        return $rig->components()->where('jumpNumCheck','=',25)->each(function ($component, $k) 
+
+            use($today, $lastCheckNotes) {        
+
+        $jumpNumCheck = $component->jumpNumCheck;
+        $nextInspectionDate = $this->getNextInspectionDate($today, $component->interval, $component->intervalType);
+
+
+            $updated = $component->update([
+                     'nextInspectionDate' => $nextInspectionDate,
+                     'lastInspectionDate' => $today,
+                     'lastCheckNotes' => $lastCheckNotes,
+                     'jumps' => 0, 
+                     'jumpsLeft' => $jumpNumCheck
+                 ]);
+
+            $component->component_logs()->create([
+                'notes' => $lastCheckNotes,
+                'checkDate' => $today
+            ]);
+
+
+            }); //Exclude Reserve Parachute
+
+            // return [
+            //     'nextInspectionDate' => $nextInspectionDate->format('d M Y'),
+            //     'lastInspectionDate' => $today,
+            //     'jumps' => 0, 
+            //     'jumpsLeft' => $jumpNumCheck
+            // ];
+
+
+        
+    }
+
+
+
+    public function getNextInspectionDate($startDate, $intervalNum, $intervalType)
+    
+    {
+
+            $madeDate = new Carbon($startDate);
+            $interval = false;
+
+            $start = new DateTime($startDate);
+            $end = new DateTime();
+
+
+        if ($intervalNum > 0 )
+
+            {
+
+                switch ($intervalType) {
+            
+                            case 'days':
+                                $interval = 'P'.$intervalNum.'D';
+            
+                            break;
+            
+                            case 'months':
+                                $interval = 'P'.$intervalNum.'M';
+            
+                            break;
+            
+                            case 'years':
+                                $interval = 'P'.$intervalNum.'Y';
+                            break;
+                        }
+            
+                    $nextInspectionDate = null;
+            
+                    if ($interval) {
+            
+                        
+                        $interval = new DateInterval($interval);
+            
+                        $days = new DatePeriod($start, $interval, $end);
+                            
+                        foreach ($days as $day) {
+                            
+                                $lastOcurrance = $day;
+                            }
+                        $lastOcurrance = $lastOcurrance->format("Y-m-d");
+            
+                        $last = new Carbon();
+                        $today = new Carbon($end);
+            
+            
+                        switch ($intervalType) {
+            
+                                case 'days':
+                                   $nextInspectionDate  = $last->addDays($intervalNum);
+            
+                                break;
+            
+                                case 'months':
+                                  
+                                    $nextInspectionDate = $last->addMonths($intervalNum);
+                                break;
+            
+                                case 'years':
+                                    
+                                    $nextInspectionDate = $last->addYears($intervalNum);
+            
+                                break;
+                            }
+            
+                          
+                    }
+
+                } else {
+
+                    $nextInspectionDate = $end;
+
+                }
+
+        return $nextInspectionDate;
+
     }
 
 

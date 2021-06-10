@@ -26,6 +26,9 @@
                     <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteRig(item.id)">
                       <v-icon center>mdi-delete-forever</v-icon> 
                     </v-btn>
+                    <v-btn icon small class="blue--text" @click="reset(item)">
+                      <v-icon center>mdi-update</v-icon>
+                      </v-btn>
                 </template>
             
                     <template v-slot:item.status="{ item }">
@@ -163,6 +166,7 @@
                 },
 
                 selComponents : {
+
                     mainParachute_id : null,
                     reserveParachute_id : null,
                     aad_id : null,
@@ -184,7 +188,8 @@
                     diskCover_id : null,
                     recoilRipcord_id : null,
                     skyhook_id : null,
-                    sliderBumpers_id : null
+                    sliderBumpers_id : null,
+                    rigContainer_id : null
                 },
 
                 //req: [ v => !!(v && v.length) || 'Item is required'],
@@ -423,6 +428,40 @@ console.log(this.editedItem.status)
                         .catch( err => {
                             console.log( err )
                         })
+              },
+
+
+              reset(item) {
+
+
+                var checkNotes = prompt('Inspection Notes', '--') 
+
+                  if ( checkNotes ) {
+                        
+                        this.editedIndex = this.rigs.indexOf(item)
+                        this.editedItem = Object.assign({}, item)
+
+                        this.editedItem.lastCheckNotes = checkNotes
+
+
+                        axios.put('/api/rigs/reset/' + this.editedItem.id, this.editedItem)
+                                                .then( response => {
+                            
+                                 this.$store.dispatch('fetchRigs') 
+
+                                    this.close();
+                                                    
+                                                })
+                                                .catch( err => {
+                                                    console.log( err )
+                                                })
+
+
+
+                  } else {
+                    console.log("Canceled by user");
+                  }
+
               }
 
           }
