@@ -242,9 +242,9 @@
               return this.getHeaders(this.packingjobs)
             },
 
-            logHeaders () {
-              return this.getHeaders(this.logsbyplainrange)
-            },
+            // logHeaders () {
+            //   return this.getHeaders(this.logsbyplainrange)
+            // },
 
 
             expanded : {

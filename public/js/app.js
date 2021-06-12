@@ -12153,9 +12153,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     packingJobsHeaders: function packingJobsHeaders() {
       return this.getHeaders(this.packingjobs);
     },
-    logHeaders: function logHeaders() {
-      return this.getHeaders(this.logsbyplainrange);
-    },
+    // logHeaders () {
+    //   return this.getHeaders(this.logsbyplainrange)
+    // },
     expanded: {
       get: function get() {
         return this.salesreport;
