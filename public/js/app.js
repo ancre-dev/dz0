@@ -6525,13 +6525,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: 'group',
         align: 'start',
         sortable: true
-      }, {
-        text: 'Date',
-        align: 'start',
-        sortable: false,
-        value: 'startTime',
-        dataType: "Date"
-      }, {
+      }, // { text: 'Date', align: 'start', sortable: false, value: 'startTime', dataType: "Date"},
+      {
         text: 'Pckg',
         align: 'start',
         sortable: true,
@@ -10599,16 +10594,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this3 = this;
 
-      this.editedItem.client_id = this.$store.state.uuid; //this.editedItem.components 
-
-      this.editedItem.componentIDs = Object.values(this.selComponents); //console.log("selComponents",) 
-
+      this.editedItem.client_id = this.$store.state.uuid;
+      this.editedItem.componentIDs = Object.values(this.selComponents);
       this.editedItem.componentIDs = this.editedItem.componentIDs.filter(function (c) {
         return c != null;
       });
-      console.log("editedItem.components", this.editedItem.components);
       this.editedItem.status = this.editedItem.components.length < this.componentTypes.length ? 0 : 1;
-      console.log(this.editedItem.status);
 
       if (this.editedIndex > -1) {
         axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -10657,6 +10648,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.lastCheckNotes = checkNotes;
         axios.put('/api/rigs/reset/' + this.editedItem.id, this.editedItem).then(function (response) {
           _this5.$store.dispatch('fetchRigs');
+
+          _this5.$store.dispatch('fetchComponents');
 
           _this5.close();
         })["catch"](function (err) {
@@ -12013,6 +12006,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
  //import RangeDetailsTable from '../components/RangeDetailsTable.vue'
 
@@ -12051,6 +12048,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Squawks",
         align: 'left',
         value: "squawks",
+        sortable: false
+      }, {
+        text: "Complete Loads",
+        align: 'left',
+        value: "completeLoads",
+        sortable: false
+      }, {
+        text: "Tach Hrs",
+        align: 'left',
+        value: "tach_hrs",
+        sortable: false
+      }, {
+        text: "Time per Load",
+        align: 'left',
+        value: "timeXLoad",
+        sortable: false
+      }, {
+        text: "Fuel per Load",
+        align: 'left',
+        value: "fuelXLoad",
         sortable: false
       }],
       salesHeaders: [// { text: '', align: 'start', value: 'ExpandAll' }
@@ -12135,6 +12152,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['logsbyplainrange'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packingjobs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packers'])), {}, {
     packingJobsHeaders: function packingJobsHeaders() {
       return this.getHeaders(this.packingjobs);
+    },
+    logHeaders: function logHeaders() {
+      return this.getHeaders(this.logsbyplainrange);
     },
     expanded: {
       get: function get() {
@@ -44881,7 +44901,7 @@ var render = function() {
                   _vm._v(
                     "\n" +
                       _vm._s(
-                        index > 0 ? _vm.sum(_vm.jobsByPacker, item.value) : " "
+                        index > 2 ? _vm.sum(_vm.jobsByPacker, item.value) : " "
                       ) +
                       "\n                          "
                   )
@@ -45198,6 +45218,24 @@ var render = function() {
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
                 _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "fuel")) + " gal")
+              ]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [_vm._v("  ")]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [
+                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "completeLoads")))
+              ]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [
+                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "tach_hrs")))
+              ]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [
+                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "timeXLoad")))
+              ]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [
+                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "fuelXLoad")))
               ])
             ])
           ])

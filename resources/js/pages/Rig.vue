@@ -357,19 +357,16 @@
 
 
                 this.editedItem.client_id = this.$store.state.uuid
-                //this.editedItem.components 
 
                 this.editedItem.componentIDs  = Object.values(this.selComponents) 
 
-//console.log("selComponents",) 
+
                 this.editedItem.componentIDs = this.editedItem.componentIDs.filter((c) => {
                     return c != null
                 })
 
-console.log("editedItem.components" ,this.editedItem.components)
 
             this.editedItem.status = this.editedItem.components.length < this.componentTypes.length ? 0 : 1
-console.log(this.editedItem.status)
 
 
                 if (this.editedIndex > -1) {
@@ -448,6 +445,7 @@ console.log(this.editedItem.status)
                                                 .then( response => {
                             
                                  this.$store.dispatch('fetchRigs') 
+                                 this.$store.dispatch('fetchComponents')
 
                                     this.close();
                                                     

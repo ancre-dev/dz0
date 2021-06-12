@@ -642,7 +642,7 @@ import Bill from '../components/Bill.vue'
               
                 headers: [
                     { text: '', value: 'group', align: 'start', sortable: true },
-                    { text: 'Date', align: 'start', sortable: false, value: 'startTime', dataType: "Date"},
+                    // { text: 'Date', align: 'start', sortable: false, value: 'startTime', dataType: "Date"},
                     { text: 'Pckg', align: 'start', sortable: true, value: 'code', },
                     { text: 'Jumper', align: 'start', sortable: true, value: 'fullName' },
                     { text: 'Agent', align: 'start', sortable: true, value: 'creationAgent' },

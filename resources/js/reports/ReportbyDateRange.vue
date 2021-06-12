@@ -83,7 +83,11 @@
                           <th class="title">{{ sum(logsByPlain, 'tachtime') }}</th>
                           <th class="title">{{ sum(logsByPlain, 'oil') }} qts</th>
                           <th class="title">{{ sum(logsByPlain, 'fuel') }} gal</th>
-                          
+                          <th class="title"> &nbsp;</th>
+                          <th class="title">{{ sum(logsByPlain, 'completeLoads') }}</th>
+                          <th class="title">{{ sum(logsByPlain, 'tach_hrs') }}</th>
+                          <th class="title">{{ sum(logsByPlain, 'timeXLoad') }}</th>
+                          <th class="title">{{ sum(logsByPlain, 'fuelXLoad') }}</th>
                       </tr>
                   </template>
                     </v-data-table>
@@ -160,6 +164,13 @@
                   {text : "Oil", align: 'left', value: "oil", sortable : false},
                   {text : "Fuel", align: 'left', value: "fuel", sortable : false},
                   {text : "Squawks", align: 'left', value: "squawks", sortable : false},
+                  {text : "Complete Loads", align: 'left', value: "completeLoads", sortable : false},
+                  {text : "Tach Hrs", align: 'left', value: "tach_hrs", sortable : false},
+                  {text : "Time per Load", align: 'left', value: "timeXLoad", sortable : false},
+                  {text : "Fuel per Load", align: 'left', value: "fuelXLoad", sortable : false},
+
+
+
               ],
 
               salesHeaders : [
@@ -229,6 +240,10 @@
 
             packingJobsHeaders () {
               return this.getHeaders(this.packingjobs)
+            },
+
+            logHeaders () {
+              return this.getHeaders(this.logsbyplainrange)
             },
 
 

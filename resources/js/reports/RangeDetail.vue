@@ -112,7 +112,7 @@
                      <template slot="body.append">
                           <tr class="pink--text">
                               <th v-for="(item, index) in packingJobsHeaders" class="title">
-{{ index > 0 ? sum(jobsByPacker, item.value) : " " }}
+{{ index > 2 ? sum(jobsByPacker, item.value) : " " }}
                           </th>
                               
                           </tr>
