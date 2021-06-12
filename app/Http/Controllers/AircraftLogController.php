@@ -25,7 +25,7 @@ class AircraftLogController extends Controller
     $q = "SELECT L1.id, L1.tachtime, COALESCE(L1.tachtime - (SELECT L2.tachtime 
                                                    FROM aircraft_logs as L2
                                                    WHERE L2.id = L1.id - 1),
-                             0) as tach_hrs, COUNT(f.id) AS completeLoads,  ROUND((L1.tachtime / COUNT(f.id)), 2) AS timeXLoad, ROUND((L1.fuel / COUNT(f.id)), 2) AS fuelXLoad, L1.*  
+                             0) as tach_hrs, COUNT(1) AS completeLoads,  ROUND((L1.tachtime / COUNT(1)), 2) AS timeXLoad, ROUND((L1.fuel / COUNT(1)), 2) AS fuelXLoad, L1.*  
 FROM `aircraft_logs` L1 
 LEFT JOIN flights F ON L1.loadDate = DATE(F.created_at) AND F.status = 4
 WHERE DATE(L1.loadDate) between '".$filter->range[0]."' and '".$filter->range[1]."'

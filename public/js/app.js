@@ -2046,7 +2046,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: "squawks",
         sortable: false
       }, {
-        text: "",
+        text: " ",
         align: 'left',
         value: "actions",
         sortable: false
@@ -12138,10 +12138,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       range: this.getDefaultWeek()
     });
     if (this.plains.length == 0) this.$store.dispatch('fetchPlains');
-    if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
-    this.$store.dispatch('fetchLogsbyPlain', {
-      range: this.getDefaultWeek()
-    });
+    if (this.packers.length == 0) this.$store.dispatch('fetchPackers'); // this.$store.dispatch('fetchLogsbyPlain', {
+    //     range : this.getDefaultWeek()
+    // })
+
     this.$store.dispatch('fetchLogsbyPlain', {
       range: this.getDefaultWeek()
     });

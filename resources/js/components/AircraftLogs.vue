@@ -102,7 +102,7 @@
                   {text : "Oil", align: 'left', value: "oil", sortable : false},
                   {text : "Fuel", align: 'left', value: "fuel", sortable : false},
                   {text : "Squawks", align: 'left', value: "squawks", sortable : false},
-                  {text : "", align: 'left', value: "actions", sortable : false},
+                  {text : " ", align: 'left', value: "actions", sortable : false},
               ],
 
               req: [ v => !!(v && v.length) || 'Item is required'],

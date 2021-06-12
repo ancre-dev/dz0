@@ -214,9 +214,9 @@
         if ( this.packers.length == 0)
           this.$store.dispatch('fetchPackers')
 
-            this.$store.dispatch('fetchLogsbyPlain', {
-                range : this.getDefaultWeek()
-            })
+            // this.$store.dispatch('fetchLogsbyPlain', {
+            //     range : this.getDefaultWeek()
+            // })
 
             this.$store.dispatch('fetchLogsbyPlain', {
                 range : this.getDefaultWeek()
