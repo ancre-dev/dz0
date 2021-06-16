@@ -3882,7 +3882,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       // console.log(this.editedItem.packedRigs)
       var totalJobs = this.editedItem.packedRigs ? this.sum(this.editedItem.packedRigs, 'jobs') + this.editedItem.jobs : 0; // console.log(this.editedItem.jobs)
 
-      this.discrepancy = this.totalJumps ? this.totalJumps.Complete - totalJobs : 0;
+      this.discrepancy = this.totalJumps ? totalJobs - this.totalJumps.Complete : 0;
       return totalJobs || 0;
     },
     // discrepancy () {
@@ -11265,7 +11265,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     ccDiscrepancy: function ccDiscrepancy() {
       var ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0,
-          ccDiscrepancy = this.editedItem.ccTerminal != 0 ? ccSales - this.editedItem.ccTerminal : 0;
+          ccDiscrepancy = this.editedItem.ccTerminal != 0 ? this.editedItem.ccTerminal - ccSales : 0;
       this.editedItem.ccDiscrepancy = ccDiscrepancy;
       return ccDiscrepancy;
     },
@@ -11275,9 +11275,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return cashSales + cashStart;
     },
     cashDiscrepancy: function cashDiscrepancy() {
-      // const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
-      // cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0,
-      //  cashTotal = cashSales + cashStart,
       var cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0;
       this.editedItem.cashDiscrepancy = cashDiscrepancy;
       return cashDiscrepancy;
@@ -11286,10 +11283,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var tomoStart = 0,
           cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
           cashStart = this.dailySalesReport && this.dailySalesReport.length ? parseFloat(this.dailySalesReport.cashStart) : 0,
-          cashTotal = cashSales + cashStart; // console.log("tomoStart cashSales", cashSales)
-      // console.log("tomoStart cashStart", cashStart)
-      //tomoStart = cashTotal - this.editedItem.deposited
-
+          cashTotal = cashSales + cashStart;
       tomoStart = this.onHand - this.editedItem.deposited;
       this.editedItem.cashTomoStart = tomoStart;
       return tomoStart;
@@ -12010,6 +12004,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
  //import RangeDetailsTable from '../components/RangeDetailsTable.vue'
 
@@ -12048,6 +12059,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Squawks",
         align: 'left',
         value: "squawks",
+        sortable: false
+      }, {
+        text: "Pilot",
+        align: 'left',
+        value: "pilot",
         sortable: false
       }, {
         text: "Complete Loads",
@@ -12129,8 +12145,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: false
       }],
       dialog: false,
-      currentPlain: 1,
-      currentPacker: 1
+      currentPlain: null,
+      currentPacker: 1,
+      currentPilot: null
     };
   },
   mounted: function mounted() {
@@ -12138,7 +12155,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       range: this.getDefaultWeek()
     });
     if (this.plains.length == 0) this.$store.dispatch('fetchPlains');
-    if (this.packers.length == 0) this.$store.dispatch('fetchPackers'); // this.$store.dispatch('fetchLogsbyPlain', {
+    if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
+    if (this.pilots.length == 0) this.$store.dispatch('fetchPilots'); // this.$store.dispatch('fetchLogsbyPlain', {
     //     range : this.getDefaultWeek()
     // })
 
@@ -12149,13 +12167,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       range: this.getDefaultWeek()
     });
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['logsbyplainrange'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packingjobs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packers'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['logsbyplainrange'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packingjobs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packers'])), {}, {
+    // pilots() {
+    //   return this.$store.state.pilots.unshift({
+    //     id : 0,
+    //     name : 'All'
+    //   })
+    // },
     packingJobsHeaders: function packingJobsHeaders() {
       return this.getHeaders(this.packingjobs);
     },
-    // logHeaders () {
-    //   return this.getHeaders(this.logsbyplainrange)
-    // },
     expanded: {
       get: function get() {
         return this.salesreport;
@@ -12167,9 +12188,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     logsByPlain: function logsByPlain() {
       var _this = this;
 
-      return this.logsbyplainrange.filter(function (detail) {
+      var logsbyplainrange = this.currentPlain ? this.logsbyplainrange.filter(function (detail) {
         return detail.plain_id == _this.currentPlain;
-      });
+      }) : this.logsbyplainrange;
+      logsbyplainrange = this.currentPilot ? logsbyplainrange.filter(function (detail) {
+        return detail.pilot_id == _this.currentPilot;
+      }) : logsbyplainrange;
+      return logsbyplainrange;
     }
   }),
   methods: {
@@ -12524,7 +12549,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.notes sub { color: #999\n}\n.notes p {\n    margin-top: 0.5em;\n}\n.v-application .align-right .text-start,\n  .v-application .align-right th.title\n   {\n      text-align: right !important\n}\n.range-report a.v-btn { display: none;\n} /*hide Detail by day button*/\nul.notes { display: grid; \n    grid-template-columns: repeat(3, 1fr);\n    grid-gap: 1em;\n    list-style: none;\n    line-height: 1.5\n}\n", ""]);
+exports.push([module.i, "\n.space { margin: 2em auto\n}\n.notes sub { color: #999\n}\n.notes p {\n    margin-top: 0.5em;\n}\n.v-application .align-right .text-start,\n  .v-application .align-right th.title\n   {\n      text-align: right !important\n}\n.range-report a.v-btn { display: none;\n} /*hide Detail by day button*/\nul.notes { display: grid; \n    grid-template-columns: repeat(3, 1fr);\n    grid-gap: 1em;\n    list-style: none;\n    line-height: 1.5\n}\n", ""]);
 
 // exports
 
@@ -34128,7 +34153,7 @@ var render = function() {
                 "v-btn",
                 {
                   staticClass: "blue--text",
-                  attrs: { icon: "" },
+                  attrs: { icon: "", º: "" },
                   on: {
                     click: function($event) {
                       return _vm.editReport(_vm.packsReport[0])
@@ -45076,24 +45101,46 @@ var render = function() {
         2
       ),
       _vm._v(" "),
-      _c("v-subheader", [_vm._v("Aicrafts Log")]),
+      _c("v-subheader", { staticClass: "space" }, [_vm._v("Aicrafts Log")]),
       _vm._v(" "),
-      _c("v-select", {
-        attrs: {
-          "max-widh": "30%",
-          items: _vm.plains,
-          "item-text": "name",
-          "item-value": "id",
-          label: "Select Aircraft"
-        },
-        model: {
-          value: _vm.currentPlain,
-          callback: function($$v) {
-            _vm.currentPlain = $$v
-          },
-          expression: "currentPlain"
-        }
-      }),
+      _c(
+        "v-toolbar",
+        { attrs: { flat: "" } },
+        [
+          _c("v-select", {
+            attrs: {
+              items: _vm.plains,
+              "item-text": "name",
+              "item-value": "id",
+              label: "Select Aircraft"
+            },
+            model: {
+              value: _vm.currentPlain,
+              callback: function($$v) {
+                _vm.currentPlain = $$v
+              },
+              expression: "currentPlain"
+            }
+          }),
+          _vm._v(" "),
+          _c("v-select", {
+            attrs: {
+              items: _vm.pilots,
+              "item-text": "name",
+              "item-value": "id",
+              label: "Select Pilot"
+            },
+            model: {
+              value: _vm.currentPilot,
+              callback: function($$v) {
+                _vm.currentPilot = $$v
+              },
+              expression: "currentPilot"
+            }
+          })
+        ],
+        1
+      ),
       _vm._v(" "),
       _c(
         "v-data-table",
@@ -45192,6 +45239,13 @@ var render = function() {
                       )
                 ]
               }
+            },
+            {
+              key: "item.tach_hrs",
+              fn: function(ref) {
+                var item = ref.item
+                return [_vm._v(_vm._s(item.tach_hrs.toFixed(1)))]
+              }
             }
           ])
         },
@@ -45200,9 +45254,12 @@ var render = function() {
           _vm._v(" "),
           _vm._v(" "),
           _vm._v(" "),
+          _vm._v(" "),
           _c("template", { slot: "body.append" }, [
             _c("tr", { staticClass: "pink--text" }, [
               _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [_vm._v("  ")]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
                 _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "hobbs")))
@@ -45243,7 +45300,31 @@ var render = function() {
         2
       ),
       _vm._v(" "),
-      _c("v-toolbar", { attrs: { flat: "" } }),
+      _c(
+        "v-toolbar",
+        { attrs: { flat: "" } },
+        [
+          _c("v-select", {
+            attrs: {
+              "max-width": "30%",
+              items: _vm.packers,
+              "item-text": "name",
+              "item-value": "id",
+              label: "Select Packer"
+            },
+            model: {
+              value: _vm.currentPacker,
+              callback: function($$v) {
+                _vm.currentPacker = $$v
+              },
+              expression: "currentPacker"
+            }
+          }),
+          _vm._v(" "),
+          _c("v-spacer")
+        ],
+        1
+      ),
       _vm._v(" "),
       _c(
         "v-data-table",
@@ -110161,9 +110242,12 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
               case 4:
                 rDetail = _context29.sent;
                 logsbyplainrange = rDetail.data;
+                logsbyplainrange.forEach(function (el) {
+                  el.timeXLoad = (el.tach_hrs / el.timeXLoad).toFixed(1);
+                });
                 commit('SET_LOGSBYPLAIN', logsbyplainrange);
 
-              case 7:
+              case 8:
               case "end":
                 return _context29.stop();
             }
@@ -110348,6 +110432,11 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
   },
   modules: {},
   getters: {
+    logsbyplainrange: function logsbyplainrange(state) {
+      return state.logsbyplainrange.forEach(function (el) {
+        el.timeXLoad = el.timeXLoad / el.completeLoads;
+      });
+    },
     booked: function booked(state) {
       return state.customers.filter(function (j) {
         return j.status == 1;

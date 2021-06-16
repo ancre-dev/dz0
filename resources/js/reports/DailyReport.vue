@@ -241,7 +241,7 @@
 
             const ccSales = this.calculatedDailySales ? this.calculatedDailySales.ccSales : 0,
 
-            ccDiscrepancy = this.editedItem.ccTerminal != 0 ? ccSales - this.editedItem.ccTerminal : 0
+            ccDiscrepancy = this.editedItem.ccTerminal != 0 ? this.editedItem.ccTerminal - ccSales : 0
 
             this.editedItem.ccDiscrepancy = ccDiscrepancy
 
@@ -267,11 +267,6 @@
           cashDiscrepancy () {
 
 
-            // const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
-            // cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0,
-
-            //  cashTotal = cashSales + cashStart,
-
             const cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0
 
             this.editedItem.cashDiscrepancy = cashDiscrepancy
@@ -289,10 +284,6 @@
             cashStart = this.dailySalesReport && this.dailySalesReport.length ? parseFloat(this.dailySalesReport.cashStart) : 0,
             cashTotal = cashSales + cashStart
             
-// console.log("tomoStart cashSales", cashSales)
-// console.log("tomoStart cashStart", cashStart)
-
-             //tomoStart = cashTotal - this.editedItem.deposited
              tomoStart = this.onHand - this.editedItem.deposited
 
             this.editedItem.cashTomoStart = tomoStart

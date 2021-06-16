@@ -22,21 +22,21 @@ class AircraftLogController extends Controller
     // ->get(); 
 
 
-    $q = "SELECT L1.id, L1.tachtime, COALESCE(L1.tachtime - (SELECT L2.tachtime 
+    $q = "SELECT L1.id, P.name as pilot, L1.tachtime, COALESCE(L1.tachtime - (SELECT L2.tachtime 
                                                    FROM aircraft_logs as L2
                                                    WHERE L2.id = L1.id - 1),
-                             0) as tach_hrs, COUNT(1) AS completeLoads,  ROUND((L1.tachtime / COUNT(1)), 2) AS timeXLoad, ROUND((L1.fuel / COUNT(1)), 2) AS fuelXLoad, L1.*  
+                             0) as tach_hrs, COUNT(1) AS completeLoads, COUNT(1)  AS timeXLoad, ROUND((L1.fuel / COUNT(1)), 2) AS fuelXLoad, L1.*, F.pilot_id 
 FROM `aircraft_logs` L1 
 LEFT JOIN flights F ON L1.loadDate = DATE(F.created_at) AND F.status = 4
+LEFT JOIN pilots P ON F.pilot_id = P.id 
 WHERE DATE(L1.loadDate) between '".$filter->range[0]."' and '".$filter->range[1]."'
-GROUP BY DATE(L1.loadDate)";
+GROUP BY DATE(L1.loadDate), F.pilot_id";
 
         return DB::select( DB::raw($q));
 
-
-
         //return AircraftLogs::all();
     }
+
 
 
     public function byDate($date) { 

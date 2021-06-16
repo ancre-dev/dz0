@@ -18,7 +18,7 @@
 
           <v-btn
               icon
-              class="blue--text" 
+              class="blue--text" º
               v-else-if="packsReport && (packsReport.length == 1 && activePackers.length > 0) && isToday"
               
               @click="editReport(packsReport[0])"
@@ -348,7 +348,7 @@
 
 // console.log(this.editedItem.jobs)
 
-            this.discrepancy = this.totalJumps ? (this.totalJumps.Complete - totalJobs) : 0
+            this.discrepancy = this.totalJumps ? (totalJobs - this.totalJumps.Complete) : 0
 
             return totalJobs || 0
            },

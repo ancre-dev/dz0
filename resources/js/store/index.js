@@ -576,6 +576,11 @@ export default new Vuex.Store({
             const rDetail = await axios.get(`/api/aircraft_logs`, {params})
             const logsbyplainrange = rDetail.data
 
+            logsbyplainrange.forEach(function (el) {
+
+                  el.timeXLoad = (el.tach_hrs / el.timeXLoad).toFixed(1)
+              })
+
             commit('SET_LOGSBYPLAIN', logsbyplainrange)
         },
 
@@ -674,6 +679,13 @@ export default new Vuex.Store({
 
     getters: {
 
+        logsbyplainrange : state => {
+
+        return state.logsbyplainrange.forEach(function (el) {
+
+                  el.timeXLoad = el.timeXLoad / el.completeLoads
+              })
+          },
 
         booked : state => {
 
@@ -717,6 +729,7 @@ export default new Vuex.Store({
               }).filter(item => {
 
                 return m_lOpts.includes(item.m_l)
+                
               }).filter(item => {
 
                 return colours.includes(item.colour)

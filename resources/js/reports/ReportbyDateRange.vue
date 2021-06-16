@@ -29,6 +29,8 @@
    <template v-slot:item.T_Date="{ item }">
                 {{new Date(item.T_Date).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
             </template>
+
+
             <template slot="body.append">
                       <tr class="pink--text">
                         <th class="text-start">&nbsp;</th>
@@ -47,15 +49,28 @@
                   </template>
           </v-data-table>
 
-  <v-subheader>Aicrafts Log</v-subheader>
-  <v-select max-widh="30%" v-model="currentPlain"
-                                      :items="plains"
-                                      
-                                      item-text="name"
-                                      item-value="id"
-                                      label="Select Aircraft"
-                                      >
-                                      </v-select>
+<v-subheader class="space">Aicrafts Log</v-subheader>
+
+  <v-toolbar flat>
+    
+    <v-select v-model="currentPlain"
+                                        :items="plains"
+                                        
+                                        item-text="name"
+                                        item-value="id"
+                                        label="Select Aircraft"
+                                        >
+                                        </v-select>
+  <v-select v-model="currentPilot"
+                                        :items="pilots"
+                                        
+                                        item-text="name"
+                                        item-value="id"
+                                        label="Select Pilot"
+                                        >
+                                        </v-select>
+
+  </v-toolbar>
            <v-data-table
                     :headers="logHeaders"
                     :items="logsByPlain"
@@ -75,10 +90,11 @@
                         <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
                       </template>
-
+                      <template v-slot:item.tach_hrs="{ item }">{{item.tach_hrs.toFixed(1)}}</template>
                       <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
+                          <th class="title"> &nbsp;</th>
                           <th class="title">{{ sum(logsByPlain, 'hobbs') }}</th>
                           <th class="title">{{ sum(logsByPlain, 'tachtime') }}</th>
                           <th class="title">{{ sum(logsByPlain, 'oil') }} qts</th>
@@ -93,7 +109,7 @@
                     </v-data-table>
 
             <v-toolbar flat>
-            <!--   <v-select max-width="30%"  v-model="currentPacker"
+              <v-select max-width="30%"  v-model="currentPacker"
                                             :items="packers"
                                             
                                             item-text="name"
@@ -101,7 +117,7 @@
                                             label="Select Packer"
                                             >
                                             </v-select>
-                                            <v-spacer></v-spacer> -->
+                                            <v-spacer></v-spacer>
             </v-toolbar>
             <v-data-table 
                       :headers="packingJobsHeaders" 
@@ -125,6 +141,7 @@
 </template>
 
 <style>
+.space { margin: 2em auto }
 .notes sub { color: #999 }
 .notes p {
     margin-top: 0.5em;
@@ -159,11 +176,13 @@
             return {
               logHeaders : [
                   {text : "Date", align: 'left', value: "loadDate", sortable : false},
+
                   {text : "Hobbs", align: 'left', value: "hobbs", sortable : false},
                   {text : "Tachtime", align: 'left', value: "tachtime", sortable : false},
                   {text : "Oil", align: 'left', value: "oil", sortable : false},
                   {text : "Fuel", align: 'left', value: "fuel", sortable : false},
                   {text : "Squawks", align: 'left', value: "squawks", sortable : false},
+                  {text : "Pilot", align: 'left', value: "pilot", sortable : false},
                   {text : "Complete Loads", align: 'left', value: "completeLoads", sortable : false},
                   {text : "Tach Hrs", align: 'left', value: "tach_hrs", sortable : false},
                   {text : "Time per Load", align: 'left', value: "timeXLoad", sortable : false},
@@ -194,8 +213,9 @@
               ],
 
               dialog : false,
-              currentPlain : 1,
-              currentPacker : 1
+              currentPlain : null,
+              currentPacker : 1,
+              currentPilot : null,
              
             }
         },
@@ -213,6 +233,9 @@
 
         if ( this.packers.length == 0)
           this.$store.dispatch('fetchPackers')
+
+        if ( this.pilots.length == 0)
+          this.$store.dispatch('fetchPilots')
 
             // this.$store.dispatch('fetchLogsbyPlain', {
             //     range : this.getDefaultWeek()
@@ -234,17 +257,26 @@
             ...mapState(['salesreport']),
             ...mapState(['logsbyplainrange']),
             ...mapState(['plains']),
+            ...mapState(['pilots']),
             ...mapState(['packingjobs']),
             ...mapState(['packers']),
 
 
+            // pilots() {
+
+            //   return this.$store.state.pilots.unshift({
+            //     id : 0,
+            //     name : 'All'
+            //   })
+
+            // },
+
             packingJobsHeaders () {
+
               return this.getHeaders(this.packingjobs)
+
             },
 
-            // logHeaders () {
-            //   return this.getHeaders(this.logsbyplainrange)
-            // },
 
 
             expanded : {
@@ -261,7 +293,16 @@
 
             logsByPlain() {
 
-            return this.logsbyplainrange.filter(detail => detail.plain_id == this.currentPlain)
+
+
+              var logsbyplainrange = this.currentPlain ? this.logsbyplainrange.filter( detail => detail.plain_id == this.currentPlain ) : this.logsbyplainrange
+
+
+              logsbyplainrange = this.currentPilot ? logsbyplainrange.filter( detail => detail.pilot_id == this.currentPilot ) : logsbyplainrange
+
+
+              return logsbyplainrange
+
           }
 
 
