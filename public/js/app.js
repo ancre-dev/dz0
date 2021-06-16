@@ -45259,8 +45259,6 @@ var render = function() {
             _c("tr", { staticClass: "pink--text" }, [
               _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
               _vm._v(" "),
-              _c("th", { staticClass: "title" }, [_vm._v("  ")]),
-              _vm._v(" "),
               _c("th", { staticClass: "title" }, [
                 _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "hobbs")))
               ]),
@@ -45276,6 +45274,8 @@ var render = function() {
               _c("th", { staticClass: "title" }, [
                 _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "fuel")) + " gal")
               ]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [_vm._v("  ")]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [_vm._v("  ")]),
               _vm._v(" "),

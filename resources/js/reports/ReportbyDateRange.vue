@@ -94,11 +94,11 @@
                       <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
-                          <th class="title"> &nbsp;</th>
                           <th class="title">{{ sum(logsByPlain, 'hobbs') }}</th>
                           <th class="title">{{ sum(logsByPlain, 'tachtime') }}</th>
                           <th class="title">{{ sum(logsByPlain, 'oil') }} qts</th>
                           <th class="title">{{ sum(logsByPlain, 'fuel') }} gal</th>
+                          <th class="title"> &nbsp;</th>
                           <th class="title"> &nbsp;</th>
                           <th class="title">{{ sum(logsByPlain, 'completeLoads') }}</th>
                           <th class="title">{{ sum(logsByPlain, 'tach_hrs') }}</th>
