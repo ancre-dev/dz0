@@ -31,7 +31,7 @@ class PackingJobController extends Controller
             })
         ->whereRaw('date(packing_jobs.packDate) >= "'.$filter->range[0].'" AND date(packing_jobs.packDate) <= "'.$filter->range[1].'"')
         ->groupBy('packing_jobs.packDate')
-        ->get(['packing_jobs.packDate as JobDate', DB::raw('COUNT(1) as jumps'),'jobs','discrepancy','reason']); 
+        ->get(['packing_jobs.packDate as JobDate','jobs',DB::raw('COUNT(1) as jumps'),'discrepancy','reason']); 
 
         
 

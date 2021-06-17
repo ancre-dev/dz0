@@ -100,19 +100,20 @@
 
 
         <v-list v-if="packsReport && packsReport.length > 0">
-            <v-list-item>
-              <v-list-item-content>Completed Jumps</v-list-item-content>
-                <v-list-item-content class="align-end">
-                      {{ totalJumps ? totalJumps.Complete : 0 }}
-                    </v-list-item-content>
-                  </v-list-item>
-            <v-list-item>
+          <v-list-item>
               <v-list-item-content>Total Pack Jobs</v-list-item-content>
                 <v-list-item-content class="align-end">
 
                       {{ packsReport ? packsReport[0].jobs : 0 }}
                     </v-list-item-content>
                   </v-list-item>
+            <v-list-item>
+              <v-list-item-content>Completed Jumps</v-list-item-content>
+                <v-list-item-content class="align-end">
+                      {{ totalJumps ? totalJumps.Complete : 0 }}
+                    </v-list-item-content>
+                  </v-list-item>
+            
             
               <v-list-item>
               <v-list-item-content>Discrepancy</v-list-item-content>

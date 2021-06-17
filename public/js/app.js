@@ -3773,6 +3773,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -34426,30 +34427,6 @@ var render = function() {
                         "v-list-item",
                         [
                           _c("v-list-item-content", [
-                            _vm._v("Completed Jumps")
-                          ]),
-                          _vm._v(" "),
-                          _c(
-                            "v-list-item-content",
-                            { staticClass: "align-end" },
-                            [
-                              _vm._v(
-                                "\n                      " +
-                                  _vm._s(
-                                    _vm.totalJumps ? _vm.totalJumps.Complete : 0
-                                  ) +
-                                  "\n                    "
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-list-item",
-                        [
-                          _c("v-list-item-content", [
                             _vm._v("Total Pack Jobs")
                           ]),
                           _vm._v(" "),
@@ -34463,6 +34440,30 @@ var render = function() {
                                     _vm.packsReport
                                       ? _vm.packsReport[0].jobs
                                       : 0
+                                  ) +
+                                  "\n                    "
+                              )
+                            ]
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-list-item",
+                        [
+                          _c("v-list-item-content", [
+                            _vm._v("Completed Jumps")
+                          ]),
+                          _vm._v(" "),
+                          _c(
+                            "v-list-item-content",
+                            { staticClass: "align-end" },
+                            [
+                              _vm._v(
+                                "\n                      " +
+                                  _vm._s(
+                                    _vm.totalJumps ? _vm.totalJumps.Complete : 0
                                   ) +
                                   "\n                    "
                               )
