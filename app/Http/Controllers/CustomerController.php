@@ -13,8 +13,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
 
-
 use Illuminate\Support\Facades\Log;
+
+use App\Mail\jumpCompleted;
+use Illuminate\Support\Facades\Mail;
 
 
 class CustomerController extends Controller
@@ -27,7 +29,8 @@ class CustomerController extends Controller
     public function index()
     {
 
-//DB::enableQueryLog(); // Enable query log
+      //DB::enableQueryLog(); // Enable query log
+      //dd(DB::getQueryLog());
 
         //  Customer::with(['jumps' => function ($query) {
         //     return $query->where('status', '=', 1)
@@ -75,6 +78,7 @@ class CustomerController extends Controller
  
 
         if (!$client) {
+
             return response('Invalid URL', 404);
         } {
 
@@ -176,6 +180,8 @@ class CustomerController extends Controller
 
 
         $num_participants = $booking['participants']['numbers'][0]['number'];
+
+
 
         if ( array_key_exists('details', $booking['participants']) )  {
 
@@ -574,10 +580,50 @@ public function storeWalkin($uuid)
         $jumpers = $jumpers->pluck('id');
 
         $affected = DB::table('bills')
-                        ->whereIn('customer_id', $customers)
-                  ->update(['paymentStatus' => "paid"]);
+                    ->whereIn('customer_id', $customers)
+                    ->update(['paymentStatus' => "paid"]);
 
         return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
+
+    }
+
+
+
+    public function sendCertificates() {
+
+
+      // $landedJumpers = 
+
+     // DB::enableQueryLog(); // Enable query log
+      
+
+      //   Customer::with(['jumps' => function ($query) {
+
+      //       return $query
+      //       //->where('status', '=', 4)
+      //       ->whereDate('startTime', '<', date('Y-m-d'));
+      //       //return $query->where()
+      //   }])
+      // ->get();
+
+
+      $jumpers = DB::table('customers')
+            ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+            ->whereDate('startTime', '=', date('Y-m-d'))
+            ->where('jumps.status', '=', 4)->get([
+              'customer_id', 
+              DB::raw('fullName AS name'),
+              DB::raw('emailAddress AS email'),
+            ])->keyBy('email');
+
+
+        foreach ($jumpers as $jumper) {
+
+          Mail::to($jumper)->send(new jumpCompleted($jumper));
+        }
+
+
+// dd(DB::getQueryLog());
 
     }
 

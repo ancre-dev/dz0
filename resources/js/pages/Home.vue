@@ -41,7 +41,7 @@
             :items="allGroupItems" item-key="id">
         
           <template v-slot:item.price="{ item }">
-                      <span >${{item.price}} </span>
+                      <span >${{ item.price }} </span>
                     </template>
                           <template slot="body.append">
                               <tr class="pink--text">

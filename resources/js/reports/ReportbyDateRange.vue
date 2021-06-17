@@ -90,7 +90,7 @@
                         <v-btn class="blue--text" v-else icon small @click="edit(item)">
                           <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
                       </template>
-                      <template v-slot:item.tach_hrs="{ item }">{{item.tach_hrs.toFixed(1)}}</template>
+                      <template v-slot:item.tach_hrs="{ item }">{{item.tach_hrs.toFixed(2)}}</template>
                       <template slot="body.append">
                       <tr class="pink--text">
                           <th class="title">Totals</th>
@@ -102,8 +102,8 @@
                           <th class="title"> &nbsp;</th>
                           <th class="title">{{ sum(logsByPlain, 'completeLoads') }}</th>
                           <th class="title">{{ sum(logsByPlain, 'tach_hrs') }}</th>
-                          <th class="title">{{ sum(logsByPlain, 'timeXLoad') }}</th>
-                          <th class="title">{{ sum(logsByPlain, 'fuelXLoad') }}</th>
+                          <th class="title">{{ avg(logsByPlain, 'timeXLoad') || 0 }}</th>
+                          <th class="title">{{ avg(logsByPlain, 'fuelXLoad') || 0 }}</th>
                       </tr>
                   </template>
                     </v-data-table>

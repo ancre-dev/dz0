@@ -366,7 +366,7 @@
                 })
 
 
-            this.editedItem.status = this.editedItem.components.length < this.componentTypes.length ? 0 : 1
+            this.editedItem.status = this.editedItem.components && this.editedItem.components.length < this.componentTypes.length ? 0 : 1
 
 
                 if (this.editedIndex > -1) {

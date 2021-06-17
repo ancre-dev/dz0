@@ -10600,7 +10600,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.componentIDs = this.editedItem.componentIDs.filter(function (c) {
         return c != null;
       });
-      this.editedItem.status = this.editedItem.components.length < this.componentTypes.length ? 0 : 1;
+      this.editedItem.status = this.editedItem.components && this.editedItem.components.length < this.componentTypes.length ? 0 : 1;
 
       if (this.editedIndex > -1) {
         axios.put('/api/rigs/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -45245,7 +45245,7 @@ var render = function() {
               key: "item.tach_hrs",
               fn: function(ref) {
                 var item = ref.item
-                return [_vm._v(_vm._s(item.tach_hrs.toFixed(1)))]
+                return [_vm._v(_vm._s(item.tach_hrs.toFixed(2)))]
               }
             }
           ])
@@ -45289,11 +45289,11 @@ var render = function() {
               ]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "timeXLoad")))
+                _vm._v(_vm._s(_vm.avg(_vm.logsByPlain, "timeXLoad") || 0))
               ]),
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "fuelXLoad")))
+                _vm._v(_vm._s(_vm.avg(_vm.logsByPlain, "fuelXLoad") || 0))
               ])
             ])
           ])
@@ -105676,7 +105676,14 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
       var amount = items.reduce(function (a, b) {
         return a + (parseFloat(b[prop]) || 0);
       }, 0);
-      return amount % 1 === 0 ? amount : amount.toFixed(1);
+      return amount % 1 === 0 ? amount : amount.toFixed(2);
+    },
+    avg: function avg(items, prop) {
+      var total = items.reduce(function (a, b) {
+        return a + (parseFloat(b[prop]) || 0);
+      }, 0);
+      var avg = total / items.length;
+      return avg.toFixed(2);
     },
     formatDate: function formatDate(date) {
       var d = new Date(date),

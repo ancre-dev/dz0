@@ -36,11 +36,11 @@ return [
     'mailers' => [
         'smtp' => [
             'transport' => 'smtp',
-            'host' => env('MAIL_HOST', 'webmagictulum.com'),
+            'host' => env('MAIL_HOST', 'mail.skydivegc.com'),
             'port' => env('MAIL_PORT', 465),
-            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('dzmgmt@webmagictulum.com'),
-            'password' => env('bspQ+$O^,0UR'),
+            'encryption' => env('MAIL_ENCRYPTION', 'ssl'),
+            'username' => env('dzmgmt@skydivegc.com'),
+            'password' => env('M]@7X+s[)@fm'),
             'timeout' => null,
             'auth_mode' => null,
         ],

@@ -45,6 +45,7 @@ Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor');
 Route::post('customers/{uuid}', 'CustomerController@store');
 
 Route::get('customers/setBillTimes', 'CustomerController@setBillTimes');
+Route::put('customers/sendCertificates', 'CustomerController@sendCertificates');
 
 
 Route::get('/customers/withaddons', 'CustomerController@withaddons');

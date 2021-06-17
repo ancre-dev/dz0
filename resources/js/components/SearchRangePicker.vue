@@ -38,8 +38,6 @@ import { mapState } from 'vuex'
 
     mounted ()  {
 
-      
-
      //this.range = this.getDefaultWeek()
 
     },
