@@ -34,11 +34,42 @@ class PackingJobController extends Controller
         ->get(['packing_jobs.packDate as JobDate','jobs',DB::raw('COUNT(1) as jumps'),'discrepancy','reason']); 
 
         
-
-        
     }
 
-  public function totalsbypacker(Request $request) {
+//   public function totalsbypacker(Request $request) {
+
+//     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+//      $cols = 'packers.name';
+
+//         $rigs = Rig::all()->each(function($r) use (&$cols){
+
+//             $rigName = str_replace(" ","_", $r->name);
+
+//             $cols = $cols . ", SUM(IF(rigs.id = ". $r->id .", packs.jobs,0)) AS " . $rigName;
+
+//         });
+
+
+// DB::enableQueryLog(); // Enable query log
+  
+//          DB::table('packing_jobs')
+//         ->leftJoin('packs','packing_jobs.packDate','=','packs.packDate')
+//         ->leftJoin('rigs','packs.rig_id','=','rigs.id')
+//         ->leftJoin('packers','packs.packer_id','=','packers.id')
+//         ->whereRaw('date(packs.packDate) >= "'.$filter->range[0].'" AND date(packs.packDate) <= "'.$filter->range[1].'"')
+//         ->groupBy('packs.packer_id')
+//         ->get([DB::raw($cols)]); 
+
+
+// dd(DB::getQueryLog()); 
+
+//   }
+
+
+
+
+    public function totalsbypacker(Request $request) {
 
     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
@@ -46,15 +77,17 @@ class PackingJobController extends Controller
 
         $rigs = Rig::all()->each(function($r) use (&$cols){
 
-            $rigName = str_replace(" ","_", $r->name);
 
-            $cols = $cols . ", SUM(IF(rigs.id = ". $r->id .", packs.jobs,0)) AS " . $rigName;
+            $rigName = strlen($r->name) == 1 ? 'Rig_' . $r->name : str_replace(" ","_", $r->name);
+
+            $cols = $cols . ", SUM(packs.jobs) AS total, SUM(IF(rigs.id = ". $r->id .", packs.jobs,0)) AS " . $rigName;
 
         });
 
-
+// return $cols;
 //DB::enableQueryLog(); // Enable query log
-  
+//dd(DB::getQueryLog()); 
+
         return DB::table('packing_jobs')
         ->leftJoin('packs','packing_jobs.packDate','=','packs.packDate')
         ->leftJoin('rigs','packs.rig_id','=','rigs.id')
@@ -64,9 +97,12 @@ class PackingJobController extends Controller
         ->get([DB::raw($cols)]); 
 
 
-//dd(DB::getQueryLog()); 
+
 
   }
+
+
+
 
 
   public function detailbypacker(Request $request) {

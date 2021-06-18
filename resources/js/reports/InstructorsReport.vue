@@ -153,8 +153,8 @@
             this.$store.dispatch('fetchLoadsbyRange', {
                 range : range
             })
-
-            this.$store.dispatch('fetchPackingJobsbySource', {
+//fetchPackingJobsbyPacker
+            this.$store.dispatch('fetchPackingJobsbyPacker', {
                 range : range
             })
 
