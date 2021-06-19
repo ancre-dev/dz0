@@ -27,9 +27,9 @@ class jumpCompleted extends Mailable
      * @param  \App\Customer $customer
      * @return void
      */
-    public function __construct() //Customer $customer
+    public function __construct(Customer $customer) //
     {
-        //$this->customer = $customer;
+        $this->customer = $customer;
     }
 
 
@@ -41,10 +41,10 @@ class jumpCompleted extends Mailable
      */
     public function build()
     {
-        return $this->from('dzmgmt@webmagictulum.com')
-                    ->markdown('emails.completedJump');
+        return $this->from('dzmgmt@skydivegc.com')
+                    ->markdown('emails.completedJump')
                     //->text('emails.completedJump_plain')
-                    //->with(['jumper' => $this->customer->fullName]);
+                    ->with(['jumper' => $this->customer->fullName]);
     }
 
 

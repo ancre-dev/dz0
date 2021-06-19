@@ -1,7 +1,7 @@
 @component('mail::message')
 # Introduction
 
-Hi 
+Hi {{ $jumper }}
 
 Congratulations, You have succesfully completed a Tandem Skydive at the Grand Canyon! 
 

@@ -39,8 +39,8 @@ return [
             'host' => env('MAIL_HOST', 'mail.skydivegc.com'),
             'port' => env('MAIL_PORT', 465),
             'encryption' => env('MAIL_ENCRYPTION', 'ssl'),
-            'username' => env('dzmgmt@skydivegc.com'),
-            'password' => env('M]@7X+s[)@fm'),
+            'username' => env('MAIL_FROM_ADDRESS','dzmgmt@skydivegc.com'),
+            'password' => env('MAIL_PASSWORD','!CApreLg{Aa,'),
             'timeout' => null,
             'auth_mode' => null,
         ],
@@ -82,12 +82,10 @@ return [
     | used globally for all e-mails that are sent by your application.
     |
     */
-
-    'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'dzmgmt@webmagictulum.com'),
+       'from' => [
+        'address' => env('MAIL_FROM_ADDRESS', 'dzmgmt@skydivegc.com'),
         'name' => env('MAIL_FROM_NAME', 'Congratulations!'),
     ],
-
     /*
     |--------------------------------------------------------------------------
     | Markdown Mail Settings

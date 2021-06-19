@@ -609,18 +609,34 @@ public function storeWalkin($uuid)
 
       $jumpers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
-            ->whereDate('startTime', '=', date('Y-m-d'))
-            ->where('jumps.status', '=', 4)->get([
+            //->whereDate('startTime', '=', date('Y-m-d'))
+            ->where('customer_id',[297])
+            //->where('jumps.status', '=', 4)
+            ->get([
               'customer_id', 
               DB::raw('fullName AS name'),
               DB::raw('emailAddress AS email'),
             ])->keyBy('email');
 
+            $c = null;
 
         foreach ($jumpers as $jumper) {
 
-          Mail::to($jumper)->send(new jumpCompleted($jumper));
+          $c = Customer::find($jumper->customer_id);
+           
         }
+         // $c = Customer::find(297);
+
+     //return
+
+      if ( Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c)) )
+
+        {return true;}
+
+      else {return false;}
+      
+    
+        
 
 
 // dd(DB::getQueryLog());

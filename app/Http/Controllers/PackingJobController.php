@@ -96,9 +96,6 @@ class PackingJobController extends Controller
         ->groupBy('packs.packer_id')
         ->get([DB::raw($cols)]); 
 
-
-
-
   }
 
 
