@@ -2,7 +2,6 @@
 
 namespace App\Mail;
 
-use App\Customer;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -12,27 +11,24 @@ class jumpCompleted extends Mailable
 {
     use Queueable, SerializesModels;
 
-     /**
-     * The customer instance.
-     *
-     * @var Customer
-     */
-    protected $customer;
-
-
+    
+    //protected $customer;
 
     /**
      * Create a new message instance.
      *
-     * @param  \App\Customer $customer
      * @return void
      */
-    public function __construct(Customer $customer) //
+    // public function __construct(Customer $customer) //
+    // {
+    //     $this->customer = $customer;
+    // }
+
+
+    public function __construct($details)
     {
-        $this->customer = $customer;
+        $this->details = $details;
     }
-
-
 
     /**
      * Build the message.
@@ -41,11 +37,9 @@ class jumpCompleted extends Mailable
      */
     public function build()
     {
-        return $this->from('dzmgmt@skydivegc.com')
-                    ->markdown('emails.completedJump')
-                    //->text('emails.completedJump_plain')
-                    ->with(['jumper' => $this->customer->fullName]);
+        return $this->subject('Mail from ItSolutionStuff.com')
+        ->view('emails.completedJump');
+        //->text('emails.completedJump_plain');
+
     }
-
-
 }

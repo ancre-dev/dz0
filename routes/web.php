@@ -24,3 +24,17 @@ Route::get('/bookeointegration','ClientController@update');
 Auth::routes();
 
 Route::get('/{any}','HomeController@index')->where('any', '.*');
+
+Route::get('send-mail', function () {
+   
+   echo "string";
+    $details = [
+        'title' => 'Mail from ItSolutionStuff.com',
+        'body' => 'This is for testing email using smtp'
+    ];
+   
+    \Mail::to('miryamfv@gmail.com')->send(new \App\Mail\jumpCompleted($details));
+   
+
+    dd("Email is Sent.");
+});

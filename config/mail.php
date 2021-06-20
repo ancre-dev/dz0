@@ -38,9 +38,9 @@ return [
             'transport' => 'smtp',
             'host' => env('MAIL_HOST', 'mail.skydivegc.com'),
             'port' => env('MAIL_PORT', 465),
-            'encryption' => env('MAIL_ENCRYPTION', 'ssl'),
-            'username' => env('MAIL_FROM_ADDRESS','dzmgmt@skydivegc.com'),
-            'password' => env('MAIL_PASSWORD','!CApreLg{Aa,'),
+            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
             'auth_mode' => null,
         ],
@@ -84,7 +84,7 @@ return [
     */
        'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'dzmgmt@skydivegc.com'),
-        'name' => env('MAIL_FROM_NAME', 'Congratulations!'),
+        'name' => env('MAIL_FROM_NAME', 'Congratulations'),
     ],
     /*
     |--------------------------------------------------------------------------

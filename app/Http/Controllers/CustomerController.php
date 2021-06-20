@@ -627,13 +627,38 @@ public function storeWalkin($uuid)
         }
          // $c = Customer::find(297);
 
-     //return
 
-      if ( Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c)) )
+      // if ( Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c)) )
 
-        {return true;}
+      //   {return true;}
 
-      else {return false;}
+      // else {return false;}
+
+
+        try {
+
+          Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c));
+
+
+  // Mail::send('emails.completedJump', [
+  //  'msg' => 'body',
+  //  'name' => 'nombre',
+  //  'email' => 'miryamfv@gmail.com',
+
+  // ],
+
+  //    function ($mail)  {
+  //      $mail->from('dzmgmt@skydivegc.com', 'DZ MGMT');
+  //      $mail->to('miryamfv@gmail.com')->subject('Contact Message');
+  //    }
+
+  //  );
+ // Catch the error
+ } catch(\Swift_TransportException $e){
+    if($e->getMessage()) {
+       dd($e->getMessage());
+    }             
+ }
       
     
         
