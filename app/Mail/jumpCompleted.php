@@ -37,7 +37,7 @@ class jumpCompleted extends Mailable
      */
     public function build()
     {
-        return $this->->from('dzmgmt@skydivegc.com')
+        return $this->from('dzmgmt@skydivegc.com')
         ->subject('Mail from dz mgmt')
         ->view('emails.completedJump');
         //->text('emails.completedJump_plain');
