@@ -12,17 +12,17 @@ class jumpCompleted extends Mailable
     use Queueable, SerializesModels;
 
     
-    //protected $customer;
+    protected $customer;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    // public function __construct(Customer $customer) //
-    // {
-    //     $this->customer = $customer;
-    // }
+    public function __construct(Customer $customer) //
+    {
+        $this->customer = $customer;
+    }
 
 
     public function __construct($details)

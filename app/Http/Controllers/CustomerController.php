@@ -633,7 +633,7 @@ public function storeWalkin($uuid)
       //   {return true;}
 
       // else {return false;}
-
+        
 
         try {
 
@@ -657,7 +657,9 @@ public function storeWalkin($uuid)
  } catch(\Swift_TransportException $e){
     if($e->getMessage()) {
        dd($e->getMessage());
-    }             
+    } 
+
+    Mail::to(['miryamfv@hotmail.com'])->send(new jumpCompleted($c));            
  }
       
     
