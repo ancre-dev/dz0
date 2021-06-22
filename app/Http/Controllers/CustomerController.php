@@ -591,21 +591,7 @@ public function storeWalkin($uuid)
 
     public function sendCertificates() {
 
-
-      // $landedJumpers = 
-
      // DB::enableQueryLog(); // Enable query log
-      
-
-      //   Customer::with(['jumps' => function ($query) {
-
-      //       return $query
-      //       //->where('status', '=', 4)
-      //       ->whereDate('startTime', '<', date('Y-m-d'));
-      //       //return $query->where()
-      //   }])
-      // ->get();
-
 
       $jumpers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
@@ -616,6 +602,7 @@ public function storeWalkin($uuid)
               'customer_id', 
               DB::raw('fullName AS name'),
               DB::raw('emailAddress AS email'),
+              db::raw('DATE(startTime) AS date')
             ])->keyBy('email');
 
             $c = null;
@@ -623,9 +610,11 @@ public function storeWalkin($uuid)
         foreach ($jumpers as $jumper) {
 
           $c = Customer::find($jumper->customer_id);
+          
+          Mail::to([$jumper->email])->send(new jumpCompleted($c));
            
         }
-         // $c = Customer::find(297);
+         
 
 
       // if ( Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c)) )
@@ -635,35 +624,32 @@ public function storeWalkin($uuid)
       // else {return false;}
         
 
-        try {
+ //        try {
 
-          Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c));
+ //          Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c));
 
 
-  // Mail::send('emails.completedJump', [
-  //  'msg' => 'body',
-  //  'name' => 'nombre',
-  //  'email' => 'miryamfv@gmail.com',
+ //  // Mail::send('emails.completedJump', [
+ //  //  'msg' => 'body',
+ //  //  'name' => 'nombre',
+ //  //  'email' => 'miryamfv@gmail.com',
 
-  // ],
+ //  // ],
 
-  //    function ($mail)  {
-  //      $mail->from('dzmgmt@skydivegc.com', 'DZ MGMT');
-  //      $mail->to('miryamfv@gmail.com')->subject('Contact Message');
-  //    }
+ //  //    function ($mail)  {
+ //  //      $mail->from('dzmgmt@skydivegc.com', 'DZ MGMT');
+ //  //      $mail->to('miryamfv@gmail.com')->subject('Contact Message');
+ //  //    }
 
-  //  );
- // Catch the error
- } catch(\Swift_TransportException $e){
-    if($e->getMessage()) {
-       dd($e->getMessage());
-    } 
+ //  //  );
+ // // Catch the error
+ // } catch(\Swift_TransportException $e){
+ //    if($e->getMessage()) {
+ //       dd($e->getMessage());
+ //    } 
 
-    Mail::to(['miryamfv@hotmail.com'])->send(new jumpCompleted($c));            
- }
-      
     
-        
+ //}
 
 
 // dd(DB::getQueryLog());
@@ -799,6 +785,49 @@ public function storeWalkin($uuid)
                 'Country' => $c->countryCode,
                 'Phone Number' => $c->phoneNumber,
                 'Email Address' => $c->emailAddress,
+
+
+            ])
+                ->needAppearances()
+                ->send($filename)) {
+
+                $error = $pdf->getError();
+                
+                echo "Error";
+            }
+
+    }
+
+
+
+    public function getCertificate($id) {
+
+      $c = DB::table('customers')
+            ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+            ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
+            //->whereDate('startTime', '=', date('Y-m-d'))
+            ->where('customer_id',[297])
+            //->where('jumps.status', '=', 4)
+            ->get([
+              'customers.*',
+              DB::raw('instructors.name AS instructor'),
+              DB::raw('DATE(startTime) AS date')
+            ]);
+
+//return $c;
+      $filename = str_replace(" ","_",$c[0]->fullName) . str_replace(" ","_",$c[0]->created_at) . ".pdf";
+
+
+            $pdf = new Pdf("cert.pdf");
+
+
+            $jumpDate = date_create($c[0]->date);
+
+            
+            if (!$pdf->fillForm([
+                'fullName'=> $c[0]->fullName,
+                'date' => date_format($jumpDate,"m/d/Y"),
+                'instructor' => $c[0]->instructor,
 
 
             ])

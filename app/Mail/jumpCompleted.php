@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Customer;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -33,9 +34,17 @@ class jumpCompleted extends Mailable
      */
     public function build()
     {
+
+        //var_dump($this->customer);
+
         return $this->from('dzmgmt@skydivegc.com')
         ->subject('Mail from dz mgmt')
-        ->view('emails.completedJump');
+        ->view('emails.completedJump')
+        ->with([
+            'name' => $this->customer->fullName,
+            'url' => '/getCertificate/' . $this->customer->id
+            //'email' => $this->customer->email
+    ]);
         //->text('emails.completedJump_plain');
 
     }

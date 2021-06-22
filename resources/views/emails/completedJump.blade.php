@@ -1,9 +1,12 @@
 
+Hello {{ $name ?? 'jumper' }},
+<br>
+Congratulations! You have succesfully completed a Tandem Skydive at the Grand Canyon! 
+<br>
+ <a href="{{ url($url) }}">Click here get your certificate</a>
 
-Congratulations, You have succesfully completed a Tandem Skydive at the Grand Canyon! 
 
-Click on the below to get your certificate
-
+<br>
 
 Thanks,<br>
 {{ config('app.name') }}
