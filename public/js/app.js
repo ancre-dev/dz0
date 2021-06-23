@@ -10079,21 +10079,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -35237,6 +35222,20 @@ var render = function() {
             "v-chip",
             { attrs: { label: "", color: "green", "text-color": "#FFFFFF" } },
             [_vm._v("\n\t    In Progress\n\t    ")]
+          )
+        : _vm._e(),
+      _vm._v(" "),
+      _vm.status == 4
+        ? _c(
+            "v-chip",
+            {
+              attrs: {
+                label: "",
+                color: "blue lighten-1",
+                "text-color": "light-green darken-4"
+              }
+            },
+            [_vm._v("\n\t    Landed\n\t    ")]
           )
         : _vm._e()
     ],

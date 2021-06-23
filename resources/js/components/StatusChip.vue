@@ -16,9 +16,9 @@
     	    <v-chip label v-if="status == 3" color="green" text-color="#FFFFFF">
     	    In Progress
     	    </v-chip>
-    	    <!-- <v-chip label v-if="status == 4" color="blue lighten-1" text-color="light-green darken-4">
+    	    <v-chip label v-if="status == 4" color="blue lighten-1" text-color="light-green darken-4">
     	    Landed
-    	    </v-chip> -->
+    	    </v-chip>
             <!-- <v-chip label v-if="status == 4" color="blue lighten-1" text-color="#FFFFFF">
             Landed
 
