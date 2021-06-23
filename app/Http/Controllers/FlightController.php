@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Customer;
 use DateTime;
 use App\Pilot;
 use App\Flight;
@@ -8,6 +10,9 @@ use App\Jump;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Arr;
+use mikehaertl\pdftk\Pdf;
+use App\Mail\jumpCompleted;
+use Illuminate\Support\Facades\Mail;
 
 class FlightController extends Controller
 {
@@ -142,11 +147,42 @@ class FlightController extends Controller
             'status' => 4
         ]))
 
-        return $flight;
+        return $this->sendCertificates($id);
 
         else return response('There was an error, please refresh the page and try again', 404);
 
-        return $flight;
+    }
+
+
+
+    private function sendCertificates($flight_id) {
+
+     // DB::enableQueryLog(); // Enable query log
+
+      $jumpers = DB::table('customers')
+            ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+            //->whereDate('startTime', '=', date('Y-m-d'))
+            //->where('customer_id',[297])
+            ->where('jumps.flight_id', '=', $flight_id)
+            ->get([
+              'customer_id', 
+              DB::raw('fullName AS name'),
+              DB::raw('emailAddress AS email'),
+              db::raw('DATE(startTime) AS date')
+            ])->keyBy('email');
+
+            $c = null;
+
+        foreach ($jumpers as $jumper) {
+
+          $c = Customer::find($jumper->customer_id);
+          
+          Mail::to([$jumper->email])->send(new jumpCompleted($c));
+           
+        }
+
+
+        return $jumpers;
     }
 
 

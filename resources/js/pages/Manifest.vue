@@ -323,7 +323,7 @@
                             </v-btn>
                             <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
                             
-                            <v-btn :disabled="!viewingToday" @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
+                            <v-btn :loading="sendingEmail" :disabled="!viewingToday" @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
                               <v-icon>mdi-airplane-landing</v-icon> Land
                             </v-btn>
                             <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
@@ -567,7 +567,8 @@ import DayPicker from '../components/DayPicker.vue'
 
                 landedLoadsSheet: false,
                 viewingToday :true,
-                viewJumpersList : true
+                viewJumpersList : true,
+                sendingEmail : false,
         }
       },
 
@@ -927,6 +928,8 @@ import DayPicker from '../components/DayPicker.vue'
 
               land(flightId) {
 
+                this.sendingEmail = true
+
                 axios.put('/api/flights/land/' + flightId)
                         .then( response => {
 
@@ -937,6 +940,7 @@ import DayPicker from '../components/DayPicker.vue'
                             this.$store.state.flights[index].expand = false
 
                             this.$store.state.flights[index].land_time = response.data.land_time
+                            this.sendingEmail = false
 
                         })
                         .catch( err => {

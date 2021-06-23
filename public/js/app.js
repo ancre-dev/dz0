@@ -7922,7 +7922,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       instructorW: '',
       selectedInstructor: null,
       flightId: null
-    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "snackbartext", ''), _defineProperty(_ref, "landedLoadsSheet", false), _defineProperty(_ref, "viewingToday", true), _defineProperty(_ref, "viewJumpersList", true), _ref;
+    }), _defineProperty(_ref, "snackbar", false), _defineProperty(_ref, "snackbartext", ''), _defineProperty(_ref, "landedLoadsSheet", false), _defineProperty(_ref, "viewingToday", true), _defineProperty(_ref, "viewJumpersList", true), _defineProperty(_ref, "sendingEmail", false), _ref;
   },
   mounted: function mounted() {
     this.$store.dispatch('fetchManifestData');
@@ -8134,6 +8134,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     land: function land(flightId) {
       var _this10 = this;
 
+      this.sendingEmail = true;
       axios.put('/api/flights/land/' + flightId).then(function (response) {
         var index = _this10.flights.map(function (f) {
           return f.id;
@@ -8142,6 +8143,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this10.$store.state.flights[index].status = 4;
         _this10.$store.state.flights[index].expand = false;
         _this10.$store.state.flights[index].land_time = response.data.land_time;
+        _this10.sendingEmail = false;
       })["catch"](function (err) {
         console.log(err);
       });
@@ -40511,6 +40513,8 @@ var render = function() {
                                                             "v-btn",
                                                             {
                                                               attrs: {
+                                                                loading:
+                                                                  _vm.sendingEmail,
                                                                 disabled: !_vm.viewingToday,
                                                                 small: "",
                                                                 color:

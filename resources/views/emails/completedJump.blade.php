@@ -9,4 +9,4 @@ Congratulations! You have succesfully completed a Tandem Skydive at the Grand Ca
 <br>
 
 Thanks,<br>
-{{ config('app.name') }}
+The  Paragon SkyDive Team

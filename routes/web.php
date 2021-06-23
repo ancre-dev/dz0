@@ -45,8 +45,6 @@ Route::get('/jumpCompleted', function () {
         foreach ($jumpers as $jumper) {
 
           $c = App\Customer::find($jumper->customer_id);
-
-          
          // Mail::to([$jumper->email])->send(new jumpCompleted($c));
            
         }

@@ -38,7 +38,7 @@ class jumpCompleted extends Mailable
         //var_dump($this->customer);
 
         return $this->from('dzmgmt@skydivegc.com')
-        ->subject('Mail from dz mgmt')
+        ->subject('Skydive Jump Certificate')
         ->view('emails.completedJump')
         ->with([
             'name' => $this->customer->fullName,
