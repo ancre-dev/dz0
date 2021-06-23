@@ -89,8 +89,6 @@
 
                 <v-icon center>mdi-certificate-outline</v-icon>
             </v-btn>
-
-            {{item.customer_id}}
              </template>
 
              <template v-slot:item.startTime="{ item }">

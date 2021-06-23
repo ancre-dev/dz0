@@ -10094,8 +10094,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 
 
@@ -43259,12 +43257,7 @@ var render = function() {
                       ],
                       1
                     )
-                  : _vm._e(),
-                _vm._v(
-                  "\n\n            " +
-                    _vm._s(item.customer_id) +
-                    "\n             "
-                )
+                  : _vm._e()
               ]
             }
           },
