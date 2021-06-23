@@ -4346,6 +4346,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['status'],
   data: function data() {
@@ -9947,6 +9948,11 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
 //
 //
 //
@@ -35234,20 +35240,6 @@ var render = function() {
             { attrs: { label: "", color: "green", "text-color": "#FFFFFF" } },
             [_vm._v("\n\t    In Progress\n\t    ")]
           )
-        : _vm._e(),
-      _vm._v(" "),
-      _vm.status == 4
-        ? _c(
-            "v-chip",
-            {
-              attrs: {
-                label: "",
-                color: "blue lighten-1",
-                "text-color": "darken-4"
-              }
-            },
-            [_vm._v("\n        Landed\n        ")]
-          )
         : _vm._e()
     ],
     1
@@ -43246,7 +43238,33 @@ var render = function() {
                 _vm._v(" "),
                 !item.incomplete && !item.future
                   ? _c("StatusChip", { attrs: { status: item.status } })
-                  : _vm._e()
+                  : _vm._e(),
+                _vm._v(" "),
+                item.status == 4
+                  ? _c(
+                      "v-btn",
+                      {
+                        attrs: {
+                          icon: "",
+                          small: "",
+                          color: "blue lighten-1",
+                          "text-color": "#FFFFFF",
+                          href: "/getCertificate/" + item.customer_id
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-certificate-outline")
+                        ])
+                      ],
+                      1
+                    )
+                  : _vm._e(),
+                _vm._v(
+                  "\n\n            " +
+                    _vm._s(item.customer_id) +
+                    "\n             "
+                )
               ]
             }
           },

@@ -80,12 +80,17 @@
              <template v-slot:item.actions="{ item }">
 
                  <v-btn icon v-if="item.incomplete || item.future" small class="success white--text ma-2" @click="reschedule(item)">
-                   <!-- <v-icon left>mdi-book-check</v-icon> Reschedule -->
+
                    <v-icon center>mdi-update</v-icon>
                  </v-btn>
 
                  <StatusChip v-if="!item.incomplete && !item.future" :status="item.status" />
-     
+                  <v-btn icon v-if="item.status == 4" small color="blue lighten-1" text-color="#FFFFFF" :href="'/getCertificate/' + item.customer_id">
+
+                <v-icon center>mdi-certificate-outline</v-icon>
+            </v-btn>
+
+            {{item.customer_id}}
              </template>
 
              <template v-slot:item.startTime="{ item }">

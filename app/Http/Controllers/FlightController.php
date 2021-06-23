@@ -161,8 +161,6 @@ class FlightController extends Controller
 
       $jumpers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
-            //->whereDate('startTime', '=', date('Y-m-d'))
-            //->where('customer_id',[297])
             ->where('jumps.flight_id', '=', $flight_id)
             ->get([
               'customer_id', 

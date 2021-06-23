@@ -617,40 +617,6 @@ public function storeWalkin($uuid)
          
 
 
-      // if ( Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c)) )
-
-      //   {return true;}
-
-      // else {return false;}
-        
-
- //        try {
-
- //          Mail::to(['miryamfv@gmail.com'])->send(new jumpCompleted($c));
-
-
- //  // Mail::send('emails.completedJump', [
- //  //  'msg' => 'body',
- //  //  'name' => 'nombre',
- //  //  'email' => 'miryamfv@gmail.com',
-
- //  // ],
-
- //  //    function ($mail)  {
- //  //      $mail->from('dzmgmt@skydivegc.com', 'DZ MGMT');
- //  //      $mail->to('miryamfv@gmail.com')->subject('Contact Message');
- //  //    }
-
- //  //  );
- // // Catch the error
- // } catch(\Swift_TransportException $e){
- //    if($e->getMessage()) {
- //       dd($e->getMessage());
- //    } 
-
-    
- //}
-
 
 // dd(DB::getQueryLog());
 
@@ -806,7 +772,7 @@ public function storeWalkin($uuid)
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
             //->whereDate('startTime', '=', date('Y-m-d'))
-            ->where('customer_id',[297])
+            ->where('customer_id',[$id])
             //->where('jumps.status', '=', 4)
             ->get([
               'customers.*',
