@@ -10079,6 +10079,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -35232,7 +35233,7 @@ var render = function() {
               attrs: {
                 label: "",
                 color: "blue lighten-1",
-                "text-color": "light-green darken-4"
+                "text-color": "#FFFFFF"
               }
             },
             [_vm._v("\n\t    Landed\n\t    ")]
@@ -43233,7 +43234,7 @@ var render = function() {
                     )
                   : _vm._e(),
                 _vm._v(" "),
-                !item.incomplete && !item.future
+                !item.incomplete && !item.future && item.status != 4
                   ? _c("StatusChip", { attrs: { status: item.status } })
                   : _vm._e(),
                 _vm._v(" "),

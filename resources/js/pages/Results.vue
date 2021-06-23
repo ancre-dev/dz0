@@ -84,7 +84,8 @@
                    <v-icon center>mdi-update</v-icon>
                  </v-btn>
 
-                 <StatusChip v-if="!item.incomplete && !item.future" :status="item.status" />
+                 <StatusChip v-if="!item.incomplete && !item.future && item.status != 4" :status="item.status" />
+
                   <v-btn icon v-if="item.status == 4" small color="blue lighten-1" text-color="#FFFFFF" :href="'/getCertificate/' + item.customer_id">
 
                 <v-icon center>mdi-certificate-outline</v-icon>
