@@ -14,9 +14,12 @@ class ComponentLogController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
        //  DB::enableQueryLog(); // Enable query log
+
+
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
         
 
          //return ComponentLogs::with('component.component_type')->get();
@@ -24,6 +27,7 @@ class ComponentLogController extends Controller
       ->leftJoin('components','component_logs.component_id','=','components.id')
         ->leftJoin('component_types','component_types.id','=','components.component_type_id')
         ->orderBy('components.nextInspectionDate','ASC')
+        ->whereRaw('date(component_logs.created_at) >= "'.$filter->range[0].'" AND date(component_logs.created_at) <= "'.$filter->range[1].'"')
         ->get([
             'component_logs.checkDate',
             'component_types.name as type',

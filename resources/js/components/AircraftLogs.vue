@@ -2,13 +2,13 @@
 
 	<section>
 		<v-row>
-      <v-col cols="12" md="10">
+      <v-col cols="12" md="8">
         <v-subheader>Aircraft Info</v-subheader>
         <v-data-table
                 class="no-footer-table"
                     :headers="headers"
                     :items="plain_logs"
-                    :items-per-page="10"
+                    :items-per-page="30"
                     flat
                     >
                   <template v-slot:item.oil="{ item }">
@@ -24,17 +24,48 @@
                     </v-data-table>
               
           </v-col>
-          <v-col cols="12" md="2">
-                <v-list class="stock">
+          <v-col cols="12" md="4">
+
+
+            <v-data-table :items="resources"
+            class="no-footer-table"
+                    :headers="stockHeaders"
+                    flat
+            >
+
+              <template v-slot:item.actions="{ item }">
+                          <v-btn @click="addResources(item)" color="blue" icon small> 
+                          <v-icon center>mdi-plus</v-icon>
+                        </v-btn>
+                        </template>
+
+              <template v-slot:item.qty="{ item }">
+
+                    {{item.qty}} {{item.unit}}
+                    
+                  </template>
+
+            </v-data-table>
+
+
+
+                <!-- <v-list class="stock">
                     
                       <v-subheader>Stock</v-subheader>
                       <v-list-item 
                         v-for="r in resources"
                         :key="r.id"
                       >
-                        <v-list-item-content><em>{{r.name}}:</em> {{r.qty}} {{r.unit}}</v-list-item-content>
+                        <v-list-item-content>
+                           {{r.name}}: {{r.qty}} {{r.unit}}
+                         <v-btn color="blue" icon small> 
+                          <v-icon center>mdi-plus</v-icon>
+                        </v-btn>
+                      </v-list-item-content>
                       </v-list-item>
-                </v-list>
+                </v-list> -->
+
+
                     </v-col>
       
     </v-row>
@@ -79,7 +110,7 @@
 </template>
 
 <style>
-.stock em { text-transform: capitalize }
+/*.stock em { text-transform: capitalize }*/
 </style>
 <script>
     import { mapState } from 'vuex'
@@ -105,6 +136,16 @@
                   {text : " ", align: 'left', value: "actions", sortable : false},
               ],
 
+
+              stockHeaders : [
+
+                { text : "", align: 'left', value: "name", sortable : false },
+                { text : "", align: 'left', value: "qty", sortable : false },
+                {text : " ", align: 'left', value: "actions", sortable : false},
+
+              ],
+
+
               req: [ v => !!(v && v.length) || 'Item is required'],
 
               dialog : false,
@@ -119,12 +160,20 @@
                 squawks : '',
                 plain_id : null
               },
+
+              resourceIndex: -1,
+
+              editedResource: {
+                    
+                    qty: '',
+                    resource_id : 0,
+                }
                
 
             }
         },
 
-        mounted () {
+        f () {
 
         },
 
@@ -159,9 +208,35 @@
 
         methods: {
 
+          addResources (item) {
+
+
+                var qty = prompt('Enter amount', 0) 
+
+                  if ( qty ) {
+                        
+                        // this.resourceIndex = this.resources.indexOf(item)
+                        // this.editedResource = Object.assign({}, item)
+
+                        this.editedResource.qty = qty 
+                        this.editedResource.resource_id = item.id
+
+                        axios.post('/api/resource_logs/', this.editedResource)
+                                                .then( response => {
+                        
+                        this.$store.dispatch('fetchResources')
+
+                        }) 
+              } else {
+                    console.log("Canceled by user");
+                  }
+
+
+            },
+
           edit(item) { 
 
-                this.editedIndex = this.plain_logs.indexOf(item);
+                this.editedIndex = this.plain_logs.indexOf(item)
                 this.editedItem = Object.assign({}, item)
 
                 this.dialog = true

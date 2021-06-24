@@ -65,7 +65,8 @@ export default new Vuex.Store({
         totalsbypacker : [],
 
         detailbypacker: [],
-        packingjobs :  []
+        packingjobs :  [],
+        resources_logs : []
 
     },
 
@@ -98,6 +99,12 @@ export default new Vuex.Store({
 
         SET_COMPLOGS (state, logs) {
             state.components_logs = logs
+        },
+
+
+        SET_RESLOGS (state, logs ) {
+
+            state.resources_logs = logs
         },
 
         SET_BASKET (state, items) {
@@ -617,6 +624,27 @@ export default new Vuex.Store({
         },
 
 
+        async fetchResourcesLogbyDate ({ commit }, filter) {
+
+             let params = {
+                filter
+            };
+
+
+
+             axios.get(`/api/resource_logs`, {params})
+                .then(res => {
+                    
+                    commit('SET_RESLOGS', res.data)
+
+
+                }).catch(err => {
+                console.log(err)
+            })
+
+        },
+
+
 
         async fetchResults ({commit}, filter) {
 
@@ -678,6 +706,20 @@ export default new Vuex.Store({
     },
 
     getters: {
+
+        oil_log : state => {
+
+            return state.resources_logs.filter(function (r) {
+                return r.resource_id == 1
+            })
+        },
+
+        fuel_log : state => {
+
+            return state.resources_logs.filter(function (r) {
+                return r.resource_id == 2
+            })
+        },
 
         logsbyplainrange : state => {
 

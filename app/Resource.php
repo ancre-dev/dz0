@@ -13,4 +13,10 @@ class Resource extends Model
 	{
 		return $this->belongsTo('App\Client','client_id');
 	}
+
+
+	public function resource_logs()
+	{
+	    return $this->hasMany('ResourceLogs');
+	}
 }

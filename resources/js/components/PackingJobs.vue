@@ -18,7 +18,7 @@
 
           <v-btn
               icon
-              class="blue--text" º
+              class="blue--text"
               v-else-if="packsReport && (packsReport.length == 1 && activePackers.length > 0) && isToday"
               
               @click="editReport(packsReport[0])"

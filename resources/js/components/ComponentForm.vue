@@ -219,12 +219,7 @@
 
                 req: [ v => !!(v && v.length) || 'Item is required'],
 
-                // statusOptions : [
-                //     { -2 : "Retired" },
-                //     { -1 : "Sold" },
-                //     { 0 : "Offline" },
-                //     { 1 : "Online" }
-                // ]
+                
             }
         },
 

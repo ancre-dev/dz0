@@ -6,28 +6,66 @@
 
                 <v-col cols="12" md="4">
          
-                  <v-text-field
-                       v-model="filter"
-                       append-icon="mdi-filter"
-                       label="Type to filter"
-                       
-                     ></v-text-field>
+                  
                 </v-col>
                 <v-col cols="12" md="8">
                   <RangePicker @reloadData="loadData"/>
                 </v-col>
               </v-row>
-                          
-              <v-data-table 
-                  :search="filter"
-                  :headers="headers" 
-                  :items="components_logs" item-key="id">
-                   <template v-slot:item.checkDate="{ item }">
-                      {{new Date(item.checkDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
-                  </template>
+
+
                  
-              </v-data-table>
-              
+              <v-row>
+                <v-col cols="12" md="6">
+                  <v-text-field
+                       v-model="filterOil"
+                       append-icon="mdi-filter"
+                       label="Type to filter the Oil Log"
+                       
+                     ></v-text-field>
+                  <!-- <v-subheader>Oil</v-subheader> -->
+                  <v-data-table 
+                      :search="filterOil"
+                      :headers="headers" 
+                      :items="oil_log" item-key="id"
+                      :items-per-page="30"
+                      >
+                       <template v-slot:item.checkDate="{ item }">
+                          {{new Date(item.checkDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                      </template>
+                
+                      <template v-slot:item.qty="{ item }">
+                      <span >{{item.qty}} qts</span>
+                    </template>
+                     
+                  </v-data-table>
+                </v-col>
+                
+                <v-col cols="12" md="6">
+                  <v-text-field
+                       v-model="filterFuel"
+                       append-icon="mdi-filter"
+                       label="Type to filter the Fuel Log"
+                       
+                     ></v-text-field>
+                <!-- <v-subheader>Fuel</v-subheader> -->
+                  <v-data-table 
+                      :search="filterFuel"
+                      :headers="headers" 
+                      :items="fuel_log" item-key="id"
+                      :items-per-page="30"
+                      >
+                       <template v-slot:item.checkDate="{ item }">
+                          {{new Date(item.checkDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                      </template>
+                
+                      <template v-slot:item.qty="{ item }">
+                      <span >{{item.qty}} gal</span>
+                    </template>
+                     
+                  </v-data-table>
+                </v-col>
+              </v-row>
             </v-main>
     
 </template>
@@ -50,14 +88,21 @@
             return {
 
 
-              filter : ''
+              filterOil : '',
+              filterFuel : '',
+
+              headers : [
+              {text : "Date", align: 'left', value: "checkDate", sortable : true },
+              {text : "Qty", align: 'left', value: "qty", sortable : true },
+
+              ]
              
              
             }
         },
 
         mounted () {
-          this.$store.dispatch('fetchComponentsLogbyDate', {
+          this.$store.dispatch('fetchResourcesLogbyDate', {
                 range : this.getDefaultWeek()
             })
 
@@ -66,13 +111,22 @@
 
         computed: {
 
-          ...mapState(['components_logs']),
+          ...mapState(['resources_logs']),
 
-          headers() {
+          oil_log () {
+            return this.$store.getters.oil_log
+          },
 
-           return this.getHeaders(this.components_logs)
 
-          }
+          fuel_log () {
+            return this.$store.getters.fuel_log
+          },
+
+          // headers() {
+
+          //  return this.getHeaders(this.resources_logs)
+
+          // }
 
         },
 
@@ -80,7 +134,7 @@
 
           loadData(range) {
 
-              this.$store.dispatch('fetchComponentsLogbyDate', {
+              this.$store.dispatch('fetchResourcesLogbyDate', {
                 range : range
 
             })

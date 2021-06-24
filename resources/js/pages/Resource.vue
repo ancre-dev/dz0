@@ -94,6 +94,7 @@
 
                 dialog: false,
                 editedIndex: -1,
+
                 valid: true,
                 lazy: true,
                 isEditing: null,
@@ -105,6 +106,8 @@
                     unit : '',
                     client_id : this.$store.state.uuid
                 },
+
+                
 
                 req: [ v => !!(v && v.length) || 'Item is required'],
             }

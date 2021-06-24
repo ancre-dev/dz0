@@ -90,7 +90,8 @@
               { path: '/dailyreport', title: 'Daily Report' },
               { path: '/dailyreportrange', title: 'Report by Date Range'},
               { path : '/pckgsales', title : 'Packages Sales by Source' },
-              { path : 'componentslog', title : 'Components Log' }
+              { path : 'componentslog', title : 'Components Log' },
+              { path : 'resourceslog', title : 'Oil and Fuel Logs' }
             ]
           },
           { 

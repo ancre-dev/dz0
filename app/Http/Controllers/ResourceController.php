@@ -13,7 +13,7 @@ class ResourceController extends Controller
      */
     public function index()
     {
-        return Resource::where('category','=','Aircrafts')->get();
+        return Resource::where('category','=','Aircrafts')->get(['resources.id as resource_id','resources.*']);
     }
 
     /**
@@ -37,6 +37,7 @@ class ResourceController extends Controller
     {
         //
     }
+
 
     /**
      * Update the specified resource in storage.

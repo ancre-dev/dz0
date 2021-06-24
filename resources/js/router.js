@@ -31,6 +31,7 @@ import Rig from './pages/Rig'
 import PckgSales from './reports/PckgSales'
 import ComponentsLog from './reports/ComponentsLog'
 import Packer from './pages/Packer'
+import ResourcesLog from './reports/ResourcesLog'
 
 
 Vue.use(VueRouter)
@@ -70,6 +71,8 @@ export default new VueRouter({
         {path : '/rigs', component : Rig },
         { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },
         { path : '/componentslog', component : ComponentsLog, name : 'componentslog' },
-        { path : '/packers', component : Packer, name : 'packer' }
+        { path : '/packers', component : Packer, name : 'packer' },
+        { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog' },
+        
     ]
 })

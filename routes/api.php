@@ -109,6 +109,7 @@ Route::apiResource('/products', 'ProductController');
 
 Route::apiResource('/sales', 'SaleController');
 Route::apiResource('/resources', 'ResourceController');
+Route::apiResource('/resource_logs', 'ResourceLogController');
 Route::apiResource('/aircraft_logs', 'AircraftLogController');
 
 Route::apiResource('/componentTypes', 'ComponentTypeController');
