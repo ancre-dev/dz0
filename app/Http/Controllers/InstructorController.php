@@ -53,25 +53,22 @@ class InstructorController extends Controller
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-        $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps, 
-        
-
-        SUM( IF(j.overweight >= 35, 1, 0)) as wc,
-        
-        SUM( IF(j.overweight > 35, c.weight - 230, 0) ) as wc2
-
-
-        from jumps j
-        INNER join instructors i ON i.id = j.instructor_id 
-        LEFT JOIN customers c ON j.customer_id = c.id
+        $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps,
+            SUM( IF(c.weight >= 210, 1, 0)) as wc,
+            SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2
+                            
+            FROM jumps j
+            LEFT join customers c ON j.customer_id = c.id
+            INNER JOIN instructors i ON j.instructor_id = i.id
+            
         WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
         GROUP BY date(j.startTime), j.instructor_id
         ORDER BY i.name, j.startTime DESC';
 
-DB::enableQueryLog(); // Enable query log
+//DB::enableQueryLog(); // Enable query log
             
         $detail = DB::select( DB::raw($query));
-dd(DB::getQueryLog());
+//dd(DB::getQueryLog());
 
         // collect($detail)->map(function ($d) {
         //         $d->wc1 = intval($d->wc1);
