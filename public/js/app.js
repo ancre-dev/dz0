@@ -11526,7 +11526,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: "wc"
       }, // { text : "WC1", align: 'left', value: "wc1" },
       {
-        text: "WC2",
+        text: "lb/wc1",
         align: 'left',
         value: "wc2"
       }],
@@ -11823,7 +11823,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'left',
         value: "wc"
       }, {
-        text: "WC2",
+        text: "lb/wc1",
         align: 'left',
         value: "wc2"
       }],
@@ -34282,7 +34282,7 @@ var render = function() {
                   _vm._v(" "),
                   _c(
                     "v-list-item-content",
-                    [_c("v-list-item-title", [_vm._v("Drop Zone")])],
+                    [_c("v-list-item-title", [_vm._v("Tandem")])],
                     1
                   )
                 ],

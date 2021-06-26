@@ -143,7 +143,7 @@
                   {text : "Date", align: 'left', value: "startTime"},
                   {text : "Jumps", align: 'left', value: "jumps"},
                   {text : "WC", align: 'left', value: "wc"},
-                  {text : "WC2", align: 'left', value: "wc2"},
+                  {text : "lb/wc1", align: 'left', value: "wc2"},
               ],
 
 

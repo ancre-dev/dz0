@@ -58,16 +58,20 @@ class InstructorController extends Controller
 
         SUM( IF(j.overweight >= 35, 1, 0)) as wc,
         
-        SUM( IF(j.overweight > 35, j.overweight - 35, 0) ) as wc2
+        SUM( IF(j.overweight > 35, c.weight - 230, 0) ) as wc2
 
 
         from jumps j
         INNER join instructors i ON i.id = j.instructor_id 
+        LEFT JOIN customers c ON j.customer_id = c.id
         WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
         GROUP BY date(j.startTime), j.instructor_id
         ORDER BY i.name, j.startTime DESC';
 
+DB::enableQueryLog(); // Enable query log
+            
         $detail = DB::select( DB::raw($query));
+dd(DB::getQueryLog());
 
         // collect($detail)->map(function ($d) {
         //         $d->wc1 = intval($d->wc1);

@@ -8,7 +8,7 @@
                               <v-icon>mdi-airport</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
-                            <v-list-item-title>Drop Zone</v-list-item-title>
+                            <v-list-item-title>Tandem</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
 
