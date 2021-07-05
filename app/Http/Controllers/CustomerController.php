@@ -433,7 +433,7 @@ public function storeWalkin($uuid)
         }
 
         
-        
+        return $charges;
 
         foreach ($charges as $ch) {
 

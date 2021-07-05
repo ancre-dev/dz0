@@ -8,7 +8,7 @@
                               <v-icon>mdi-airport</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
-                            <v-list-item-title>Tandem</v-list-item-title>
+                            <v-list-item-title>Check-in</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
 
@@ -39,7 +39,7 @@
                         
             
             
-                      <v-btn block to="/dashboard">
+                      <v-btn block to="/settings">
                         <v-icon>mdi-cog-outline</v-icon> &nbsp;     Settings
                       </v-btn>
                     </div>

@@ -32830,7 +32830,7 @@ var render = function() {
                           )
                         ]),
                         _vm._v("   "),
-                        _c("strong", [_vm._v(" $" + _vm._s(item.price))])
+                        _c("strong", [_vm._v(" $" + _vm._s(item.pivot.price))])
                       ])
                     : item.category === "split"
                     ? _c("v-list-item-content", [
@@ -34242,7 +34242,7 @@ var render = function() {
                     [
                       _c(
                         "v-btn",
-                        { attrs: { block: "", to: "/dashboard" } },
+                        { attrs: { block: "", to: "/settings" } },
                         [
                           _c("v-icon", [_vm._v("mdi-cog-outline")]),
                           _vm._v("       Settings\n                      ")
@@ -34282,7 +34282,7 @@ var render = function() {
                   _vm._v(" "),
                   _c(
                     "v-list-item-content",
-                    [_c("v-list-item-title", [_vm._v("Tandem")])],
+                    [_c("v-list-item-title", [_vm._v("Check-in")])],
                     1
                   )
                 ],
@@ -109591,15 +109591,14 @@ __webpack_require__.r(__webpack_exports__);
 /*!***********************************************!*\
   !*** ./resources/js/reports/ResourcesLog.vue ***!
   \***********************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ResourcesLog_vue_vue_type_template_id_47d2934d___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ResourcesLog.vue?vue&type=template&id=47d2934d& */ "./resources/js/reports/ResourcesLog.vue?vue&type=template&id=47d2934d&");
 /* harmony import */ var _ResourcesLog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ResourcesLog.vue?vue&type=script&lang=js& */ "./resources/js/reports/ResourcesLog.vue?vue&type=script&lang=js&");
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _ResourcesLog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _ResourcesLog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-/* harmony import */ var _ResourcesLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ResourcesLog.vue?vue&type=style&index=0&lang=css& */ "./resources/js/reports/ResourcesLog.vue?vue&type=style&index=0&lang=css&");
+/* empty/unused harmony star reexport *//* harmony import */ var _ResourcesLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ResourcesLog.vue?vue&type=style&index=0&lang=css& */ "./resources/js/reports/ResourcesLog.vue?vue&type=style&index=0&lang=css&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -109631,7 +109630,7 @@ component.options.__file = "resources/js/reports/ResourcesLog.vue"
 /*!************************************************************************!*\
   !*** ./resources/js/reports/ResourcesLog.vue?vue&type=script&lang=js& ***!
   \************************************************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -109791,7 +109790,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     path: '/results',
     component: _pages_Results__WEBPACK_IMPORTED_MODULE_15__["default"]
   }, {
-    path: '/dashboard',
+    path: '/settings',
     component: _pages_Dashboard__WEBPACK_IMPORTED_MODULE_16__["default"]
   }, {
     path: '/products',

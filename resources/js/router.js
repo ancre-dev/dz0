@@ -53,7 +53,7 @@ export default new VueRouter({
         { path: '/aircrafts', component: Plain },
         { path: '/manifest', component: Manifest },
         { path: '/results', component: Results },
-        { path: '/dashboard', component: Dashboard },
+        { path: '/settings', component: Dashboard },
         { path: '/products', component: Product },
          { path: '/cart/:customer_id', component: Cart,  props: true },
         // { path: '/totals/:type/:year', component: Totals,  props: true },

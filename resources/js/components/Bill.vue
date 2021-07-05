@@ -68,7 +68,7 @@
                   </v-list-item-content>
                        
                      <v-list-item-content  v-else-if="item.category === 'tips'">
-                       <span>{{ item.name }} {{ item.pivot.notes }}</span> &nbsp; <strong> ${{item.price}}</strong>
+                       <span>{{ item.name }} {{ item.pivot.notes }}</span> &nbsp; <strong> ${{item.pivot.price}}</strong>
                        </v-list-item-content>
                        
                
