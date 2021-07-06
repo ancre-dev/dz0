@@ -432,8 +432,6 @@ public function storeWalkin($uuid)
             $charges[$id] = array_diff_key($item, $extra_fields);
         }
 
-        
-        return $charges;
 
         foreach ($charges as $ch) {
 
