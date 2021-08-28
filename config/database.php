@@ -54,7 +54,7 @@ return [
             'database' => env('DB_DATABASE', 'dz0'),
             'username' => env('DB_USERNAME', 'dz0'),
             'password' => env('DB_PASSWORD', 'Vxc2R12AJGUtmvf6'),
-            'unix_socket' => env('DB_SOCKET', ''),
+            'unix_socket' => env('DB_SOCKET', '/opt/lampp/var/mysql/mysql.sock'),
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
             'prefix' => '',
