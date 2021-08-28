@@ -29,18 +29,38 @@
                             <v-list-item-title>Manifest</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
+
+                        <v-list-item to="/dailyreport" link>
+                            <v-list-item-action>
+                              <v-icon>mdi-clipboard-text-outline</v-icon>    
+                            </v-list-item-action>
+                            <v-list-item-content>
+                            <v-list-item-title>Daily Report</v-list-item-title>
+                            </v-list-item-content>
+                        </v-list-item>
+                        <v-list-item to="/rigs" link>
+                            <v-list-item-action>
+                              <v-icon>mdi-parachute</v-icon>
+                            </v-list-item-action>
+                            <v-list-item-content>
+                            <v-list-item-title>Gear Tracking</v-list-item-title>
+                            </v-list-item-content>
+                        </v-list-item>
+                        <v-list-item to="/rigs" link>
+                            <v-list-item-action>
+                              <v-icon>mdi-chart-box</v-icon>
+                            </v-list-item-action>
+                            <v-list-item-content>
+                            <v-list-item-title>Reports</v-list-item-title>
+                            </v-list-item-content>
+                        </v-list-item>
                         
-                        </v-list-item-content>
-        
                     </v-list>
 
                     <template v-slot:append>
                     <div class="pa-2">
-                        
-            
-            
                       <v-btn block to="/settings">
-                        <v-icon>mdi-cog-outline</v-icon> &nbsp;     Settings
+                        <v-icon>mdi-cog-outline</v-icon> &nbsp; Settings
                       </v-btn>
                     </div>
                   </template>

@@ -3577,6 +3577,26 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -5873,10 +5893,8 @@ __webpack_require__.r(__webpack_exports__);
         }, {
           path: '/aircrafts',
           title: 'Aircrafts'
-        }, {
-          path: '/rigs',
-          title: 'Rigs'
-        }]
+        } // { path: '/rigs', title: 'Rigs' },
+        ]
       }, {
         header: "Reports",
         items: [{
@@ -7127,8 +7145,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        console.log(response.data);
-
+        // console.log(response.data)
         _this8.close(); //location.reload()
 
       })["catch"](function (err) {
@@ -34245,7 +34262,7 @@ var render = function() {
                         { attrs: { block: "", to: "/settings" } },
                         [
                           _c("v-icon", [_vm._v("mdi-cog-outline")]),
-                          _vm._v("       Settings\n                      ")
+                          _vm._v("   Settings\n                      ")
                         ],
                         1
                       )
@@ -34317,6 +34334,63 @@ var render = function() {
                   _c(
                     "v-list-item-content",
                     [_c("v-list-item-title", [_vm._v("Manifest")])],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item",
+                { attrs: { to: "/dailyreport", link: "" } },
+                [
+                  _c(
+                    "v-list-item-action",
+                    [_c("v-icon", [_vm._v("mdi-clipboard-text-outline")])],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item-content",
+                    [_c("v-list-item-title", [_vm._v("Daily Report")])],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item",
+                { attrs: { to: "/rigs", link: "" } },
+                [
+                  _c(
+                    "v-list-item-action",
+                    [_c("v-icon", [_vm._v("mdi-parachute")])],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item-content",
+                    [_c("v-list-item-title", [_vm._v("Gear Tracking")])],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item",
+                { attrs: { to: "/rigs", link: "" } },
+                [
+                  _c(
+                    "v-list-item-action",
+                    [_c("v-icon", [_vm._v("mdi-chart-box")])],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item-content",
+                    [_c("v-list-item-title", [_vm._v("Reports")])],
                     1
                   )
                 ],

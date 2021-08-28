@@ -78,7 +78,7 @@
               { path: '/pilots', title: 'Pilots' },
               { path: '/packers', title: 'Packers' },
               { path: '/aircrafts', title: 'Aircrafts' },
-              { path: '/rigs', title: 'Rigs' },
+              // { path: '/rigs', title: 'Rigs' },
               ]
            },
            {

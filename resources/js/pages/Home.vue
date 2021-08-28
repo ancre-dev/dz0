@@ -1487,7 +1487,7 @@ import Bill from '../components/Bill.vue'
                       { billItems : allItems })
                           .then( response => {
 
-                            console.log(response.data)
+                           // console.log(response.data)
 
                           this.close()
                           //location.reload()
