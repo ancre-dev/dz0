@@ -8,3 +8,18 @@
 @import '~bootstrap/scss/bootstrap';
 @import '~vuetify/dist/vuetify.min.css';
 @import '~@mdi/font/css/materialdesignicons.min.css';
+
+.v-list-group__items {
+    text-indent: 1.8em;
+}
+
+.report_detail td { text-align: left }
+.report_detail .v-text-field__details 
+{ display: none }
+
+.pcksgreport {
+.pink--text th.title:first-child,
+ table .mdi-close,
+ #detail-btn
+ { display: none; }
+}

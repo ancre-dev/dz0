@@ -66,7 +66,8 @@ export default new Vuex.Store({
 
         detailbypacker: [],
         packingjobs :  [],
-        resources_logs : []
+        resources_logs : [],
+        transactions :[]
 
     },
 
@@ -239,8 +240,14 @@ export default new Vuex.Store({
 
         SET_PACKINGJOBSREPORT(state, packingjobs) {
             state.packingjobs = packingjobs
+        },
 
+
+        SET_transactions(state, transactions) {
+            state.transactions = transactions
         }
+
+
 
     },
 
@@ -269,6 +276,20 @@ export default new Vuex.Store({
             const dailysales = rsales.data 
 
             commit('SET_DAILYREPORT', dailysales)
+
+        },
+
+
+        async fetchTransactions ({ commit }, filter) {
+
+             let params = {
+                filter
+            };
+
+            const rsales = await axios.get(`/api/sales/transactions/`, { params })
+            const transactions = rsales.data 
+
+            commit('SET_transactions', transactions)
 
         },
 

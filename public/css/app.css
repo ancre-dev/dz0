@@ -10947,5 +10947,23 @@ a.text-dark:focus {
   }
 }
 
+.v-list-group__items {
+  text-indent: 1.8em;
+}
+
+.report_detail td {
+  text-align: left;
+}
+
+.report_detail .v-text-field__details {
+  display: none;
+}
+
+.pcksgreport .pink--text th.title:first-child,
+.pcksgreport table .mdi-close,
+.pcksgreport #detail-btn {
+  display: none;
+}
+
 
 /*# sourceMappingURL=app.css.map*/

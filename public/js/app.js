@@ -3597,10 +3597,65 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      drawer: false
+      drawer: true,
+      menu: {
+        header: "Reports",
+        items: [{
+          path: '/instructorsreport',
+          title: 'Loads and Jumps'
+        }, // { path: '/rangedetail', title: 'Total Count by Day' },
+        // { path: '/canceled', title: 'Canceled' },
+        //{ path: '/dailyreport', title: 'Daily Report' },
+        {
+          path: '/dailyreportrange',
+          title: 'Report by Date Range'
+        }, {
+          path: '/pckgsales',
+          title: 'Packages Sales by Source'
+        }, {
+          path: 'componentslog',
+          title: 'Components Log'
+        }, {
+          path: 'resourceslog',
+          title: 'Oil and Fuel Logs'
+        }]
+      }
     };
   }
 });
@@ -5863,7 +5918,7 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       menus: [{
-        header: "Settings",
+        header: "Check-in",
         items: [// { path: '/customers', title: 'Customers' },
         {
           path: '/agents',
@@ -5895,30 +5950,20 @@ __webpack_require__.r(__webpack_exports__);
           title: 'Aircrafts'
         } // { path: '/rigs', title: 'Rigs' },
         ]
-      }, {
-        header: "Reports",
-        items: [{
-          path: '/instructorsreport',
-          title: 'Loads and Jumps by Date Range'
-        }, // { path: '/rangedetail', title: 'Total Count by Day' },
-        // { path: '/canceled', title: 'Canceled' },
-        {
-          path: '/dailyreport',
-          title: 'Daily Report'
-        }, {
-          path: '/dailyreportrange',
-          title: 'Report by Date Range'
-        }, {
-          path: '/pckgsales',
-          title: 'Packages Sales by Source'
-        }, {
-          path: 'componentslog',
-          title: 'Components Log'
-        }, {
-          path: 'resourceslog',
-          title: 'Oil and Fuel Logs'
-        }]
-      }, {
+      }, //  {
+      //   header : "Reports", 
+      //   items : [
+      //     { path: '/instructorsreport', title: 'Loads and Jumps' },
+      //     // { path: '/rangedetail', title: 'Total Count by Day' },
+      //     // { path: '/canceled', title: 'Canceled' },
+      //     { path: '/dailyreport', title: 'Daily Report' },
+      //     { path: '/dailyreportrange', title: 'Report by Date Range'},
+      //     { path : '/pckgsales', title : 'Packages Sales by Source' },
+      //     { path : 'componentslog', title : 'Components Log' },
+      //     { path : 'resourceslog', title : 'Oil and Fuel Logs' }
+      //   ]
+      // },
+      {
         header: "Bookeo",
         items: [{
           title: 'Packages',
@@ -11054,8 +11099,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -11612,12 +11655,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -12433,6 +12470,106 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/Transactions.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/Transactions.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/RangePicker.vue */ "./resources/js/components/RangePicker.vue");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    return {
+      dialog: false,
+      filter: '',
+      total: 0
+    };
+  },
+  mounted: function mounted() {
+    this.$store.dispatch('fetchTransactions', {
+      range: this.getDefaultWeek()
+    });
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['transactions'])), {}, {
+    filtered: function filtered() {
+      return this.getFiltered();
+    },
+    headers: function headers() {
+      return this.getHeaders(this.transactions);
+    }
+  }),
+  methods: {
+    getFiltered: function getFiltered(e) {
+      this.total = this.sum(e, 'price');
+    },
+    loadData: function loadData(range) {
+      this.$store.dispatch('fetchTransactions', {
+        range: range
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AircraftLogs.vue?vue&type=style&index=0&lang=css&":
 /*!******************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/AircraftLogs.vue?vue&type=style&index=0&lang=css& ***!
@@ -12680,25 +12817,6 @@ exports.push([module.i, "\n.v-card__actions.inline-form { display: block;\n}\np.
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css&":
-/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css& ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.report_detail td { text-align: left\n}\n.report_detail .v-text-field__details { display: none\n}\n", ""]);
-
-// exports
-
-
-/***/ }),
-
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/DailyReport.vue?vue&type=style&index=0&lang=css&":
 /*!**************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/DailyReport.vue?vue&type=style&index=0&lang=css& ***!
@@ -12712,25 +12830,6 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 // module
 exports.push([module.i, "\n.report_detail td { text-align: left;\n}\n/*.report_detail .v-subheader { color: #000000; }*/\n.no-footer-table .v-data-footer { display: none;\n}\n.short-field { max-width: 45%\n}\n.inline-form legend { margin-top: 2em\n}\n", ""]);
-
-// exports
-
-
-/***/ }),
-
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css&":
-/*!************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css& ***!
-  \************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.pcksgreport .pink--text th.title:first-child,\n.pcksgreport table .mdi-close,\n.pcksgreport #detail-btn\n { display: none;\n}\n", ""]);
 
 // exports
 
@@ -31588,36 +31687,6 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css&":
-/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css& ***!
-  \********************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./ComponentsLog.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css&");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
-
-/***/ }),
-
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/DailyReport.vue?vue&type=style&index=0&lang=css&":
 /*!******************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/DailyReport.vue?vue&type=style&index=0&lang=css& ***!
@@ -31627,36 +31696,6 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./DailyReport.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/DailyReport.vue?vue&type=style&index=0&lang=css&");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
-
-/***/ }),
-
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css&":
-/*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css& ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./PckgSales.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -34361,6 +34400,25 @@ var render = function() {
               _vm._v(" "),
               _c(
                 "v-list-item",
+                { attrs: { to: "/transactions", link: "" } },
+                [
+                  _c(
+                    "v-list-item-action",
+                    [_c("v-icon", [_vm._v("mdi-currency-usd")])],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item-content",
+                    [_c("v-list-item-title", [_vm._v("Transactions")])],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item",
                 { attrs: { to: "/rigs", link: "" } },
                 [
                   _c(
@@ -34379,22 +34437,31 @@ var render = function() {
               ),
               _vm._v(" "),
               _c(
-                "v-list-item",
-                { attrs: { to: "/rigs", link: "" } },
+                "v-list-group",
+                {
+                  attrs: { value: true, "prepend-icon": "mdi-chart-box" },
+                  scopedSlots: _vm._u([
+                    {
+                      key: "activator",
+                      fn: function() {
+                        return [_c("v-list-item-title", [_vm._v("Reports")])]
+                      },
+                      proxy: true
+                    }
+                  ])
+                },
                 [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-chart-box")])],
-                    1
-                  ),
                   _vm._v(" "),
-                  _c(
-                    "v-list-item-content",
-                    [_c("v-list-item-title", [_vm._v("Reports")])],
-                    1
-                  )
+                  _vm._l(_vm.menu.items, function(item) {
+                    return _c(
+                      "v-list-item",
+                      { key: item.title, attrs: { to: item.path, link: "" } },
+                      [_c("v-list-item-title", [_vm._v(_vm._s(item.title))])],
+                      1
+                    )
+                  })
                 ],
-                1
+                2
               )
             ],
             1
@@ -45930,6 +45997,101 @@ var render = function() {
           )
         ],
         1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/Transactions.vue?vue&type=template&id=97dd1a7a&":
+/*!************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reports/Transactions.vue?vue&type=template&id=97dd1a7a& ***!
+  \************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "4" } },
+            [
+              _c("v-text-field", {
+                attrs: { "append-icon": "mdi-filter", label: "Type to filter" },
+                model: {
+                  value: _vm.filter,
+                  callback: function($$v) {
+                    _vm.filter = $$v
+                  },
+                  expression: "filter"
+                }
+              })
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "8" } },
+            [_c("RangePicker", { on: { reloadData: _vm.loadData } })],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-data-table",
+        {
+          attrs: {
+            search: _vm.filter,
+            "items-per-page": 50,
+            headers: _vm.headers,
+            items: _vm.transactions,
+            "item-key": "id"
+          },
+          on: { "current-items": _vm.getFiltered },
+          scopedSlots: _vm._u([
+            {
+              key: "item.price",
+              fn: function(ref) {
+                var item = ref.item
+                return [_c("span", [_vm._v("$" + _vm._s(item.price) + " ")])]
+              }
+            }
+          ])
+        },
+        [
+          _vm._v(" "),
+          _c("template", { slot: "body.append" }, [
+            _c("tr", { staticClass: "pink--text" }, [
+              _c("th", { staticClass: "title" }, [_vm._v("Total")]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [
+                _vm._v("$" + _vm._s(_vm.total))
+              ])
+            ])
+          ])
+        ],
+        2
       )
     ],
     1
@@ -109168,9 +109330,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ComponentsLog_vue_vue_type_template_id_53823560___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ComponentsLog.vue?vue&type=template&id=53823560& */ "./resources/js/reports/ComponentsLog.vue?vue&type=template&id=53823560&");
 /* harmony import */ var _ComponentsLog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ComponentsLog.vue?vue&type=script&lang=js& */ "./resources/js/reports/ComponentsLog.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _ComponentsLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ComponentsLog.vue?vue&type=style&index=0&lang=css& */ "./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -109178,7 +109338,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
   _ComponentsLog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
   _ComponentsLog_vue_vue_type_template_id_53823560___WEBPACK_IMPORTED_MODULE_0__["render"],
   _ComponentsLog_vue_vue_type_template_id_53823560___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
@@ -109207,22 +109367,6 @@ component.options.__file = "resources/js/reports/ComponentsLog.vue"
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./ComponentsLog.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/ComponentsLog.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css&":
-/*!*********************************************************************************!*\
-  !*** ./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css& ***!
-  \*********************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader!../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./ComponentsLog.vue?vue&type=style&index=0&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/ComponentsLog.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ComponentsLog_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
 
 /***/ }),
 
@@ -109411,9 +109555,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _PckgSales_vue_vue_type_template_id_f6a97b82___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PckgSales.vue?vue&type=template&id=f6a97b82& */ "./resources/js/reports/PckgSales.vue?vue&type=template&id=f6a97b82&");
 /* harmony import */ var _PckgSales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PckgSales.vue?vue&type=script&lang=js& */ "./resources/js/reports/PckgSales.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _PckgSales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./PckgSales.vue?vue&type=style&index=0&lang=css& */ "./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -109421,7 +109563,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
   _PckgSales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
   _PckgSales_vue_vue_type_template_id_f6a97b82___WEBPACK_IMPORTED_MODULE_0__["render"],
   _PckgSales_vue_vue_type_template_id_f6a97b82___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
@@ -109450,22 +109592,6 @@ component.options.__file = "resources/js/reports/PckgSales.vue"
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./PckgSales.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/PckgSales.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css&":
-/*!*****************************************************************************!*\
-  !*** ./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css& ***!
-  \*****************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader!../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./PckgSales.vue?vue&type=style&index=0&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/PckgSales.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PckgSales_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
 
 /***/ }),
 
@@ -109748,6 +109874,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/reports/Transactions.vue":
+/*!***********************************************!*\
+  !*** ./resources/js/reports/Transactions.vue ***!
+  \***********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Transactions_vue_vue_type_template_id_97dd1a7a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Transactions.vue?vue&type=template&id=97dd1a7a& */ "./resources/js/reports/Transactions.vue?vue&type=template&id=97dd1a7a&");
+/* harmony import */ var _Transactions_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Transactions.vue?vue&type=script&lang=js& */ "./resources/js/reports/Transactions.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Transactions_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Transactions_vue_vue_type_template_id_97dd1a7a___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Transactions_vue_vue_type_template_id_97dd1a7a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/reports/Transactions.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/reports/Transactions.vue?vue&type=script&lang=js&":
+/*!************************************************************************!*\
+  !*** ./resources/js/reports/Transactions.vue?vue&type=script&lang=js& ***!
+  \************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Transactions_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Transactions.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/Transactions.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Transactions_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/reports/Transactions.vue?vue&type=template&id=97dd1a7a&":
+/*!******************************************************************************!*\
+  !*** ./resources/js/reports/Transactions.vue?vue&type=template&id=97dd1a7a& ***!
+  \******************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Transactions_vue_vue_type_template_id_97dd1a7a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Transactions.vue?vue&type=template&id=97dd1a7a& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reports/Transactions.vue?vue&type=template&id=97dd1a7a&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Transactions_vue_vue_type_template_id_97dd1a7a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Transactions_vue_vue_type_template_id_97dd1a7a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/router.js":
 /*!********************************!*\
   !*** ./resources/js/router.js ***!
@@ -109789,8 +109984,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _reports_ComponentsLog__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./reports/ComponentsLog */ "./resources/js/reports/ComponentsLog.vue");
 /* harmony import */ var _pages_Packer__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./pages/Packer */ "./resources/js/pages/Packer.vue");
 /* harmony import */ var _reports_ResourcesLog__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./reports/ResourcesLog */ "./resources/js/reports/ResourcesLog.vue");
+/* harmony import */ var _reports_Transactions__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./reports/Transactions */ "./resources/js/reports/Transactions.vue");
 
  //Views
+
 
 
 
@@ -109916,6 +110113,10 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     path: '/resourceslog',
     component: _reports_ResourcesLog__WEBPACK_IMPORTED_MODULE_30__["default"],
     name: 'resourceslog'
+  }, {
+    path: '/transactions',
+    component: _reports_Transactions__WEBPACK_IMPORTED_MODULE_31__["default"],
+    name: 'transactions'
   }]
 }));
 
@@ -109998,7 +110199,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     totalsbypacker: [],
     detailbypacker: [],
     packingjobs: [],
-    resources_logs: []
+    resources_logs: [],
+    transactions: []
   },
   mutations: {
     SET_PACKERS: function SET_PACKERS(state, packers) {
@@ -110117,6 +110319,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     SET_PACKINGJOBSREPORT: function SET_PACKINGJOBSREPORT(state, packingjobs) {
       state.packingjobs = packingjobs;
+    },
+    SET_transactions: function SET_transactions(state, transactions) {
+      state.transactions = transactions;
     }
   },
   actions: {
@@ -110176,9 +110381,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee2);
       }))();
     },
-    fetchPacksReportbyDate: function fetchPacksReportbyDate(_ref3, filter) {
+    fetchTransactions: function fetchTransactions(_ref3, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var commit, params, rpacks, dailypacks;
+        var commit, params, rsales, transactions;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
@@ -110188,12 +110393,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context3.next = 4;
-                return axios.get("/api/packing_jobs/" + params.filter);
+                return axios.get("/api/sales/transactions/", {
+                  params: params
+                });
 
               case 4:
-                rpacks = _context3.sent;
-                dailypacks = rpacks.data;
-                commit('SET_DAILYPACKS', dailypacks);
+                rsales = _context3.sent;
+                transactions = rsales.data;
+                commit('SET_transactions', transactions);
 
               case 7:
               case "end":
@@ -110203,9 +110410,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee3);
       }))();
     },
-    fetchPlainReportbyDate: function fetchPlainReportbyDate(_ref4, filter) {
+    fetchPacksReportbyDate: function fetchPacksReportbyDate(_ref4, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
-        var commit, params, rflights, flights, rResource, resources;
+        var commit, params, rpacks, dailypacks;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
             switch (_context4.prev = _context4.next) {
@@ -110215,21 +110422,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context4.next = 4;
-                return axios.get("/api/aircraft_logs/byDate/" + params.filter);
+                return axios.get("/api/packing_jobs/" + params.filter);
 
               case 4:
-                rflights = _context4.sent;
-                flights = rflights.data;
-                commit('SET_PLAINLOGS', flights);
-                _context4.next = 9;
-                return axios.get("/api/resources");
+                rpacks = _context4.sent;
+                dailypacks = rpacks.data;
+                commit('SET_DAILYPACKS', dailypacks);
 
-              case 9:
-                rResource = _context4.sent;
-                resources = rResource.data;
-                commit('SET_RESOURCE', resources);
-
-              case 12:
+              case 7:
               case "end":
                 return _context4.stop();
             }
@@ -110237,23 +110437,33 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee4);
       }))();
     },
-    fetchProducts: function fetchProducts(_ref5) {
+    fetchPlainReportbyDate: function fetchPlainReportbyDate(_ref5, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var commit, response, products;
+        var commit, params, rflights, flights, rResource, resources;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
                 commit = _ref5.commit;
-                _context5.next = 3;
-                return axios.get("/api/products");
+                params = {
+                  filter: filter
+                };
+                _context5.next = 4;
+                return axios.get("/api/aircraft_logs/byDate/" + params.filter);
 
-              case 3:
-                response = _context5.sent;
-                products = response.data;
-                commit('SET_PRODUCTS', products);
+              case 4:
+                rflights = _context5.sent;
+                flights = rflights.data;
+                commit('SET_PLAINLOGS', flights);
+                _context5.next = 9;
+                return axios.get("/api/resources");
 
-              case 6:
+              case 9:
+                rResource = _context5.sent;
+                resources = rResource.data;
+                commit('SET_RESOURCE', resources);
+
+              case 12:
               case "end":
                 return _context5.stop();
             }
@@ -110261,21 +110471,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee5);
       }))();
     },
-    fetchAgents: function fetchAgents(_ref6) {
+    fetchProducts: function fetchProducts(_ref6) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-        var commit, response, agents;
+        var commit, response, products;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
           while (1) {
             switch (_context6.prev = _context6.next) {
               case 0:
                 commit = _ref6.commit;
                 _context6.next = 3;
-                return axios.get("/api/agents");
+                return axios.get("/api/products");
 
               case 3:
                 response = _context6.sent;
-                agents = response.data;
-                commit('SET_AGENTS', agents);
+                products = response.data;
+                commit('SET_PRODUCTS', products);
 
               case 6:
               case "end":
@@ -110285,23 +110495,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee6);
       }))();
     },
-    fetchData: function fetchData(_ref7) {
+    fetchAgents: function fetchAgents(_ref7) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-        var commit, rCustomers, customers;
+        var commit, response, agents;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
                 commit = _ref7.commit;
                 _context7.next = 3;
-                return axios.get("/api/customers");
+                return axios.get("/api/agents");
 
               case 3:
-                rCustomers = _context7.sent;
-                customers = rCustomers.data;
-                commit('SET_CUSTOMERS', customers); // const rJumps = await axios.get(`/api/jumps/booked`)
-                // const jumps = rJumps.data
-                // commit('SET_JUMPS', jumps)
+                response = _context7.sent;
+                agents = response.data;
+                commit('SET_AGENTS', agents);
 
               case 6:
               case "end":
@@ -110311,7 +110519,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee7);
       }))();
     },
-    fetchCustomersWithAddons: function fetchCustomersWithAddons(_ref8) {
+    fetchData: function fetchData(_ref8) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
         var commit, rCustomers, customers;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
@@ -110320,12 +110528,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
               case 0:
                 commit = _ref8.commit;
                 _context8.next = 3;
-                return axios.get("/api/customers/withaddons");
+                return axios.get("/api/customers");
 
               case 3:
                 rCustomers = _context8.sent;
                 customers = rCustomers.data;
-                commit('SET_CUSTOMERS', customers);
+                commit('SET_CUSTOMERS', customers); // const rJumps = await axios.get(`/api/jumps/booked`)
+                // const jumps = rJumps.data
+                // commit('SET_JUMPS', jumps)
 
               case 6:
               case "end":
@@ -110335,21 +110545,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee8);
       }))();
     },
-    fetchAllMerch: function fetchAllMerch(_ref9) {
+    fetchCustomersWithAddons: function fetchCustomersWithAddons(_ref9) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
-        var commit, rMerch, merch;
+        var commit, rCustomers, customers;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
           while (1) {
             switch (_context9.prev = _context9.next) {
               case 0:
                 commit = _ref9.commit;
                 _context9.next = 3;
-                return axios.get("/api/merch/all");
+                return axios.get("/api/customers/withaddons");
 
               case 3:
-                rMerch = _context9.sent;
-                merch = rMerch.data;
-                commit('SET_MERCH', merch);
+                rCustomers = _context9.sent;
+                customers = rCustomers.data;
+                commit('SET_CUSTOMERS', customers);
 
               case 6:
               case "end":
@@ -110359,21 +110569,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee9);
       }))();
     },
-    fetchInstructors: function fetchInstructors(_ref10) {
+    fetchAllMerch: function fetchAllMerch(_ref10) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
-        var commit, respInstructors, instructors;
+        var commit, rMerch, merch;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
           while (1) {
             switch (_context10.prev = _context10.next) {
               case 0:
                 commit = _ref10.commit;
                 _context10.next = 3;
-                return axios.get("/api/instructors");
+                return axios.get("/api/merch/all");
 
               case 3:
-                respInstructors = _context10.sent;
-                instructors = respInstructors.data;
-                commit('SET_INTRUCTORS', instructors);
+                rMerch = _context10.sent;
+                merch = rMerch.data;
+                commit('SET_MERCH', merch);
 
               case 6:
               case "end":
@@ -110383,21 +110593,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee10);
       }))();
     },
-    fetchPackers: function fetchPackers(_ref11) {
+    fetchInstructors: function fetchInstructors(_ref11) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee11() {
-        var commit, respPackers, packers;
+        var commit, respInstructors, instructors;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee11$(_context11) {
           while (1) {
             switch (_context11.prev = _context11.next) {
               case 0:
                 commit = _ref11.commit;
                 _context11.next = 3;
-                return axios.get("/api/packers");
+                return axios.get("/api/instructors");
 
               case 3:
-                respPackers = _context11.sent;
-                packers = respPackers.data;
-                commit('SET_PACKERS', packers);
+                respInstructors = _context11.sent;
+                instructors = respInstructors.data;
+                commit('SET_INTRUCTORS', instructors);
 
               case 6:
               case "end":
@@ -110407,21 +110617,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee11);
       }))();
     },
-    fetchAddons: function fetchAddons(_ref12) {
+    fetchPackers: function fetchPackers(_ref12) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee12() {
-        var commit, rAddons, addons;
+        var commit, respPackers, packers;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee12$(_context12) {
           while (1) {
             switch (_context12.prev = _context12.next) {
               case 0:
                 commit = _ref12.commit;
                 _context12.next = 3;
-                return axios.get("/api/merch/addons");
+                return axios.get("/api/packers");
 
               case 3:
-                rAddons = _context12.sent;
-                addons = rAddons.data;
-                commit('SET_ADDONS', addons);
+                respPackers = _context12.sent;
+                packers = respPackers.data;
+                commit('SET_PACKERS', packers);
 
               case 6:
               case "end":
@@ -110431,21 +110641,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee12);
       }))();
     },
-    fetchMerch: function fetchMerch(_ref13) {
+    fetchAddons: function fetchAddons(_ref13) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee13() {
-        var commit, rMerch, merch;
+        var commit, rAddons, addons;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee13$(_context13) {
           while (1) {
             switch (_context13.prev = _context13.next) {
               case 0:
                 commit = _ref13.commit;
                 _context13.next = 3;
-                return axios.get("/api/merch/merch");
+                return axios.get("/api/merch/addons");
 
               case 3:
-                rMerch = _context13.sent;
-                merch = rMerch.data;
-                commit('SET_MERCH', merch);
+                rAddons = _context13.sent;
+                addons = rAddons.data;
+                commit('SET_ADDONS', addons);
 
               case 6:
               case "end":
@@ -110455,30 +110665,23 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee13);
       }))();
     },
-    fetchManifestData: function fetchManifestData(_ref14) {
+    fetchMerch: function fetchMerch(_ref14) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14() {
-        var commit, rPilot, pilots, rPlain, plains;
+        var commit, rMerch, merch;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
           while (1) {
             switch (_context14.prev = _context14.next) {
               case 0:
                 commit = _ref14.commit;
                 _context14.next = 3;
-                return axios.get("/api/pilots");
+                return axios.get("/api/merch/merch");
 
               case 3:
-                rPilot = _context14.sent;
-                pilots = rPilot.data;
-                commit('SET_PILOT', pilots);
-                _context14.next = 8;
-                return axios.get("/api/plains");
+                rMerch = _context14.sent;
+                merch = rMerch.data;
+                commit('SET_MERCH', merch);
 
-              case 8:
-                rPlain = _context14.sent;
-                plains = rPlain.data;
-                commit('SET_PLAIN', plains);
-
-              case 11:
+              case 6:
               case "end":
                 return _context14.stop();
             }
@@ -110486,23 +110689,30 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee14);
       }))();
     },
-    fetchPlains: function fetchPlains(_ref15) {
+    fetchManifestData: function fetchManifestData(_ref15) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee15() {
-        var commit, rPlain, plains;
+        var commit, rPilot, pilots, rPlain, plains;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee15$(_context15) {
           while (1) {
             switch (_context15.prev = _context15.next) {
               case 0:
                 commit = _ref15.commit;
                 _context15.next = 3;
-                return axios.get("/api/plains");
+                return axios.get("/api/pilots");
 
               case 3:
+                rPilot = _context15.sent;
+                pilots = rPilot.data;
+                commit('SET_PILOT', pilots);
+                _context15.next = 8;
+                return axios.get("/api/plains");
+
+              case 8:
                 rPlain = _context15.sent;
                 plains = rPlain.data;
                 commit('SET_PLAIN', plains);
 
-              case 6:
+              case 11:
               case "end":
                 return _context15.stop();
             }
@@ -110510,21 +110720,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee15);
       }))();
     },
-    fetchPilots: function fetchPilots(_ref16) {
+    fetchPlains: function fetchPlains(_ref16) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee16() {
-        var commit, rPilot, pilots;
+        var commit, rPlain, plains;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee16$(_context16) {
           while (1) {
             switch (_context16.prev = _context16.next) {
               case 0:
                 commit = _ref16.commit;
                 _context16.next = 3;
-                return axios.get("/api/pilots");
+                return axios.get("/api/plains");
 
               case 3:
-                rPilot = _context16.sent;
-                pilots = rPilot.data;
-                commit('SET_PILOT', pilots);
+                rPlain = _context16.sent;
+                plains = rPlain.data;
+                commit('SET_PLAIN', plains);
 
               case 6:
               case "end":
@@ -110534,30 +110744,23 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee16);
       }))();
     },
-    reloadManifest: function reloadManifest(_ref17) {
+    fetchPilots: function fetchPilots(_ref17) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee17() {
-        var commit, rflights, flights, rcheckedIn, checkedin;
+        var commit, rPilot, pilots;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee17$(_context17) {
           while (1) {
             switch (_context17.prev = _context17.next) {
               case 0:
                 commit = _ref17.commit;
                 _context17.next = 3;
-                return axios.get("/api/flights/today");
+                return axios.get("/api/pilots");
 
               case 3:
-                rflights = _context17.sent;
-                flights = rflights.data;
-                commit('SET_FLIGHTS', flights);
-                _context17.next = 8;
-                return axios.get("/api/jumps/checked-in");
+                rPilot = _context17.sent;
+                pilots = rPilot.data;
+                commit('SET_PILOT', pilots);
 
-              case 8:
-                rcheckedIn = _context17.sent;
-                checkedin = rcheckedIn.data;
-                commit('SET_CHECKEDIN', checkedin);
-
-              case 11:
+              case 6:
               case "end":
                 return _context17.stop();
             }
@@ -110565,23 +110768,30 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee17);
       }))();
     },
-    reloadCheckedIn: function reloadCheckedIn(_ref18) {
+    reloadManifest: function reloadManifest(_ref18) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee18() {
-        var commit, rcheckedIn, checkedin;
+        var commit, rflights, flights, rcheckedIn, checkedin;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee18$(_context18) {
           while (1) {
             switch (_context18.prev = _context18.next) {
               case 0:
                 commit = _ref18.commit;
                 _context18.next = 3;
-                return axios.get("/api/jumps/checked-in");
+                return axios.get("/api/flights/today");
 
               case 3:
+                rflights = _context18.sent;
+                flights = rflights.data;
+                commit('SET_FLIGHTS', flights);
+                _context18.next = 8;
+                return axios.get("/api/jumps/checked-in");
+
+              case 8:
                 rcheckedIn = _context18.sent;
                 checkedin = rcheckedIn.data;
                 commit('SET_CHECKEDIN', checkedin);
 
-              case 6:
+              case 11:
               case "end":
                 return _context18.stop();
             }
@@ -110589,26 +110799,23 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee18);
       }))();
     },
-    getFlightsbyDate: function getFlightsbyDate(_ref19, filter) {
+    reloadCheckedIn: function reloadCheckedIn(_ref19) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee19() {
-        var commit, params, rflights, flights;
+        var commit, rcheckedIn, checkedin;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee19$(_context19) {
           while (1) {
             switch (_context19.prev = _context19.next) {
               case 0:
                 commit = _ref19.commit;
-                params = {
-                  filter: filter
-                };
-                _context19.next = 4;
-                return axios.get("/api/flights/" + params.filter);
+                _context19.next = 3;
+                return axios.get("/api/jumps/checked-in");
 
-              case 4:
-                rflights = _context19.sent;
-                flights = rflights.data;
-                commit('SET_FLIGHTS', flights);
+              case 3:
+                rcheckedIn = _context19.sent;
+                checkedin = rcheckedIn.data;
+                commit('SET_CHECKEDIN', checkedin);
 
-              case 7:
+              case 6:
               case "end":
                 return _context19.stop();
             }
@@ -110616,9 +110823,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee19);
       }))();
     },
-    fetchCustomerMerch: function fetchCustomerMerch(_ref20, filter) {
+    getFlightsbyDate: function getFlightsbyDate(_ref20, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee20() {
-        var commit, params, rMerch, bill;
+        var commit, params, rflights, flights;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee20$(_context20) {
           while (1) {
             switch (_context20.prev = _context20.next) {
@@ -110628,12 +110835,12 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context20.next = 4;
-                return axios.get("/api/customers/getmerch/" + params.filter);
+                return axios.get("/api/flights/" + params.filter);
 
               case 4:
-                rMerch = _context20.sent;
-                bill = rMerch.data;
-                commit('SET_BILL', bill);
+                rflights = _context20.sent;
+                flights = rflights.data;
+                commit('SET_FLIGHTS', flights);
 
               case 7:
               case "end":
@@ -110643,9 +110850,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee20);
       }))();
     },
-    fetchJumpsbyRange: function fetchJumpsbyRange(_ref21, filter) {
+    fetchCustomerMerch: function fetchCustomerMerch(_ref21, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee21() {
-        var commit, params, rTotals, totals;
+        var commit, params, rMerch, bill;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee21$(_context21) {
           while (1) {
             switch (_context21.prev = _context21.next) {
@@ -110655,14 +110862,12 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context21.next = 4;
-                return axios.get("/api/jumps/totals", {
-                  params: params
-                });
+                return axios.get("/api/customers/getmerch/" + params.filter);
 
               case 4:
-                rTotals = _context21.sent;
-                totals = rTotals.data;
-                commit('SET_TOTALS', totals);
+                rMerch = _context21.sent;
+                bill = rMerch.data;
+                commit('SET_BILL', bill);
 
               case 7:
               case "end":
@@ -110672,9 +110877,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee21);
       }))();
     },
-    fetchPackingJobsbyPacker: function fetchPackingJobsbyPacker(_ref22, filter) {
+    fetchJumpsbyRange: function fetchJumpsbyRange(_ref22, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee22() {
-        var commit, params, rTotals, totalsbypacker;
+        var commit, params, rTotals, totals;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee22$(_context22) {
           while (1) {
             switch (_context22.prev = _context22.next) {
@@ -110684,14 +110889,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context22.next = 4;
-                return axios.get("/api/packing_jobs/totalsbypacker", {
+                return axios.get("/api/jumps/totals", {
                   params: params
                 });
 
               case 4:
                 rTotals = _context22.sent;
-                totalsbypacker = rTotals.data;
-                commit('SET_TOTALSBYPACKER', totalsbypacker);
+                totals = rTotals.data;
+                commit('SET_TOTALS', totals);
 
               case 7:
               case "end":
@@ -110701,9 +110906,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee22);
       }))();
     },
-    fetchDetailJobsbyPacker: function fetchDetailJobsbyPacker(_ref23, filter) {
+    fetchPackingJobsbyPacker: function fetchPackingJobsbyPacker(_ref23, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee23() {
-        var commit, params, rTotals, detailbypacker;
+        var commit, params, rTotals, totalsbypacker;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee23$(_context23) {
           while (1) {
             switch (_context23.prev = _context23.next) {
@@ -110713,14 +110918,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context23.next = 4;
-                return axios.get("/api/packing_jobs/detailbypacker", {
+                return axios.get("/api/packing_jobs/totalsbypacker", {
                   params: params
                 });
 
               case 4:
                 rTotals = _context23.sent;
-                detailbypacker = rTotals.data;
-                commit('SET_DETAILBYPACKER', detailbypacker);
+                totalsbypacker = rTotals.data;
+                commit('SET_TOTALSBYPACKER', totalsbypacker);
 
               case 7:
               case "end":
@@ -110730,9 +110935,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee23);
       }))();
     },
-    fetchPackingJobsReport: function fetchPackingJobsReport(_ref24, filter) {
+    fetchDetailJobsbyPacker: function fetchDetailJobsbyPacker(_ref24, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee24() {
-        var commit, params, rTotals, packingjobs;
+        var commit, params, rTotals, detailbypacker;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee24$(_context24) {
           while (1) {
             switch (_context24.prev = _context24.next) {
@@ -110742,14 +110947,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context24.next = 4;
-                return axios.get("/api/packing_jobs", {
+                return axios.get("/api/packing_jobs/detailbypacker", {
                   params: params
                 });
 
               case 4:
                 rTotals = _context24.sent;
-                packingjobs = rTotals.data;
-                commit('SET_PACKINGJOBSREPORT', packingjobs);
+                detailbypacker = rTotals.data;
+                commit('SET_DETAILBYPACKER', detailbypacker);
 
               case 7:
               case "end":
@@ -110759,9 +110964,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee24);
       }))();
     },
-    fetchPckgbySource: function fetchPckgbySource(_ref25, filter) {
+    fetchPackingJobsReport: function fetchPackingJobsReport(_ref25, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee25() {
-        var commit, params, rTotals, totalsbysource;
+        var commit, params, rTotals, packingjobs;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee25$(_context25) {
           while (1) {
             switch (_context25.prev = _context25.next) {
@@ -110771,14 +110976,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context25.next = 4;
-                return axios.get("/api/jumps/totalsbysource", {
+                return axios.get("/api/packing_jobs", {
                   params: params
                 });
 
               case 4:
                 rTotals = _context25.sent;
-                totalsbysource = rTotals.data;
-                commit('SET_TOTALSBYSOURCE', totalsbysource);
+                packingjobs = rTotals.data;
+                commit('SET_PACKINGJOBSREPORT', packingjobs);
 
               case 7:
               case "end":
@@ -110788,9 +110993,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee25);
       }))();
     },
-    fetchLoadsbyRange: function fetchLoadsbyRange(_ref26, filter) {
+    fetchPckgbySource: function fetchPckgbySource(_ref26, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee26() {
-        var commit, params, rTotals, totals;
+        var commit, params, rTotals, totalsbysource;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee26$(_context26) {
           while (1) {
             switch (_context26.prev = _context26.next) {
@@ -110800,14 +111005,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context26.next = 4;
-                return axios.get("/api/flights/totals", {
+                return axios.get("/api/jumps/totalsbysource", {
                   params: params
                 });
 
               case 4:
                 rTotals = _context26.sent;
-                totals = rTotals.data;
-                commit('SET_TOTAL_LOADS', totals);
+                totalsbysource = rTotals.data;
+                commit('SET_TOTALSBYSOURCE', totalsbysource);
 
               case 7:
               case "end":
@@ -110817,9 +111022,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee26);
       }))();
     },
-    fetchJumpsbyInstructor: function fetchJumpsbyInstructor(_ref27, filter) {
+    fetchLoadsbyRange: function fetchLoadsbyRange(_ref27, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee27() {
-        var commit, params, rDetail, detail;
+        var commit, params, rTotals, totals;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee27$(_context27) {
           while (1) {
             switch (_context27.prev = _context27.next) {
@@ -110829,14 +111034,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context27.next = 4;
-                return axios.get("/api/instructors/detail", {
+                return axios.get("/api/flights/totals", {
                   params: params
                 });
 
               case 4:
-                rDetail = _context27.sent;
-                detail = rDetail.data;
-                commit('SET_DETAIL', detail);
+                rTotals = _context27.sent;
+                totals = rTotals.data;
+                commit('SET_TOTAL_LOADS', totals);
 
               case 7:
               case "end":
@@ -110846,7 +111051,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee27);
       }))();
     },
-    fetchLoadsbyPilot: function fetchLoadsbyPilot(_ref28, filter) {
+    fetchJumpsbyInstructor: function fetchJumpsbyInstructor(_ref28, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee28() {
         var commit, params, rDetail, detail;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee28$(_context28) {
@@ -110858,14 +111063,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context28.next = 4;
-                return axios.get("/api/pilots/detail", {
+                return axios.get("/api/instructors/detail", {
                   params: params
                 });
 
               case 4:
                 rDetail = _context28.sent;
                 detail = rDetail.data;
-                commit('SET_PILOTS_DETAIL', detail);
+                commit('SET_DETAIL', detail);
 
               case 7:
               case "end":
@@ -110875,9 +111080,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee28);
       }))();
     },
-    fetchLogsbyPlain: function fetchLogsbyPlain(_ref29, filter) {
+    fetchLoadsbyPilot: function fetchLoadsbyPilot(_ref29, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee29() {
-        var commit, params, rDetail, logsbyplainrange;
+        var commit, params, rDetail, detail;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee29$(_context29) {
           while (1) {
             switch (_context29.prev = _context29.next) {
@@ -110887,12 +111092,41 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context29.next = 4;
-                return axios.get("/api/aircraft_logs", {
+                return axios.get("/api/pilots/detail", {
                   params: params
                 });
 
               case 4:
                 rDetail = _context29.sent;
+                detail = rDetail.data;
+                commit('SET_PILOTS_DETAIL', detail);
+
+              case 7:
+              case "end":
+                return _context29.stop();
+            }
+          }
+        }, _callee29);
+      }))();
+    },
+    fetchLogsbyPlain: function fetchLogsbyPlain(_ref30, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee30() {
+        var commit, params, rDetail, logsbyplainrange;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee30$(_context30) {
+          while (1) {
+            switch (_context30.prev = _context30.next) {
+              case 0:
+                commit = _ref30.commit;
+                params = {
+                  filter: filter
+                };
+                _context30.next = 4;
+                return axios.get("/api/aircraft_logs", {
+                  params: params
+                });
+
+              case 4:
+                rDetail = _context30.sent;
                 logsbyplainrange = rDetail.data;
                 logsbyplainrange.forEach(function (el) {
                   el.timeXLoad = (el.tach_hrs / el.timeXLoad).toFixed(1);
@@ -110901,44 +111135,44 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 
               case 8:
               case "end":
-                return _context29.stop();
-            }
-          }
-        }, _callee29);
-      }))();
-    },
-    fetchCanceledJumps: function fetchCanceledJumps(_ref30, filter) {
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee30() {
-        var commit, rCanceled, canceled;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee30$(_context30) {
-          while (1) {
-            switch (_context30.prev = _context30.next) {
-              case 0:
-                commit = _ref30.commit;
-                _context30.next = 3;
-                return axios.get("/api/jumps/canceled");
-
-              case 3:
-                rCanceled = _context30.sent;
-                canceled = rCanceled.data;
-                commit('SET_CANCELED', canceled);
-
-              case 6:
-              case "end":
                 return _context30.stop();
             }
           }
         }, _callee30);
       }))();
     },
-    fetchComponentsLogbyDate: function fetchComponentsLogbyDate(_ref31, filter) {
+    fetchCanceledJumps: function fetchCanceledJumps(_ref31, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee31() {
-        var commit, params;
+        var commit, rCanceled, canceled;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee31$(_context31) {
           while (1) {
             switch (_context31.prev = _context31.next) {
               case 0:
                 commit = _ref31.commit;
+                _context31.next = 3;
+                return axios.get("/api/jumps/canceled");
+
+              case 3:
+                rCanceled = _context31.sent;
+                canceled = rCanceled.data;
+                commit('SET_CANCELED', canceled);
+
+              case 6:
+              case "end":
+                return _context31.stop();
+            }
+          }
+        }, _callee31);
+      }))();
+    },
+    fetchComponentsLogbyDate: function fetchComponentsLogbyDate(_ref32, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee32() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee32$(_context32) {
+          while (1) {
+            switch (_context32.prev = _context32.next) {
+              case 0:
+                commit = _ref32.commit;
                 params = {
                   filter: filter
                 };
@@ -110952,20 +111186,20 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 
               case 3:
               case "end":
-                return _context31.stop();
+                return _context32.stop();
             }
           }
-        }, _callee31);
+        }, _callee32);
       }))();
     },
-    fetchResourcesLogbyDate: function fetchResourcesLogbyDate(_ref32, filter) {
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee32() {
+    fetchResourcesLogbyDate: function fetchResourcesLogbyDate(_ref33, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee33() {
         var commit, params;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee32$(_context32) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee33$(_context33) {
           while (1) {
-            switch (_context32.prev = _context32.next) {
+            switch (_context33.prev = _context33.next) {
               case 0:
-                commit = _ref32.commit;
+                commit = _ref33.commit;
                 params = {
                   filter: filter
                 };
@@ -110979,20 +111213,20 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 
               case 3:
               case "end":
-                return _context32.stop();
+                return _context33.stop();
             }
           }
-        }, _callee32);
+        }, _callee33);
       }))();
     },
-    fetchResults: function fetchResults(_ref33, filter) {
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee33() {
+    fetchResults: function fetchResults(_ref34, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee34() {
         var commit, params;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee33$(_context33) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee34$(_context34) {
           while (1) {
-            switch (_context33.prev = _context33.next) {
+            switch (_context34.prev = _context34.next) {
               case 0:
-                commit = _ref33.commit;
+                commit = _ref34.commit;
                 params = {
                   filter: filter
                 };
@@ -111006,51 +111240,27 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 
               case 3:
               case "end":
-                return _context33.stop();
-            }
-          }
-        }, _callee33);
-      }))();
-    },
-    fetchResources: function fetchResources(_ref34) {
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee34() {
-        var commit, rResource, resources;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee34$(_context34) {
-          while (1) {
-            switch (_context34.prev = _context34.next) {
-              case 0:
-                commit = _ref34.commit;
-                _context34.next = 3;
-                return axios.get("/api/resources");
-
-              case 3:
-                rResource = _context34.sent;
-                resources = rResource.data;
-                commit('SET_RESOURCE', resources);
-
-              case 6:
-              case "end":
                 return _context34.stop();
             }
           }
         }, _callee34);
       }))();
     },
-    fetchComponents: function fetchComponents(_ref35) {
+    fetchResources: function fetchResources(_ref35) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee35() {
-        var commit, rComponents, components;
+        var commit, rResource, resources;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee35$(_context35) {
           while (1) {
             switch (_context35.prev = _context35.next) {
               case 0:
                 commit = _ref35.commit;
                 _context35.next = 3;
-                return axios.get("/api/components");
+                return axios.get("/api/resources");
 
               case 3:
-                rComponents = _context35.sent;
-                components = rComponents.data;
-                commit('SET_COMPONENTS', components);
+                rResource = _context35.sent;
+                resources = rResource.data;
+                commit('SET_RESOURCE', resources);
 
               case 6:
               case "end":
@@ -111060,21 +111270,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee35);
       }))();
     },
-    fetchComponentTypes: function fetchComponentTypes(_ref36) {
+    fetchComponents: function fetchComponents(_ref36) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee36() {
-        var commit, rComponents, componentTypes;
+        var commit, rComponents, components;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee36$(_context36) {
           while (1) {
             switch (_context36.prev = _context36.next) {
               case 0:
                 commit = _ref36.commit;
                 _context36.next = 3;
-                return axios.get("/api/componentTypes");
+                return axios.get("/api/components");
 
               case 3:
                 rComponents = _context36.sent;
-                componentTypes = rComponents.data;
-                commit('SET_COMPONENT_TYPES', componentTypes);
+                components = rComponents.data;
+                commit('SET_COMPONENTS', components);
 
               case 6:
               case "end":
@@ -111084,21 +111294,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee36);
       }))();
     },
-    fetchRigs: function fetchRigs(_ref37) {
+    fetchComponentTypes: function fetchComponentTypes(_ref37) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee37() {
-        var commit, rRigs, rigs;
+        var commit, rComponents, componentTypes;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee37$(_context37) {
           while (1) {
             switch (_context37.prev = _context37.next) {
               case 0:
                 commit = _ref37.commit;
                 _context37.next = 3;
-                return axios.get("/api/rigs");
+                return axios.get("/api/componentTypes");
 
               case 3:
-                rRigs = _context37.sent;
-                rigs = rRigs.data;
-                commit('SET_RIGS', rigs);
+                rComponents = _context37.sent;
+                componentTypes = rComponents.data;
+                commit('SET_COMPONENT_TYPES', componentTypes);
 
               case 6:
               case "end":
@@ -111106,6 +111316,30 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
             }
           }
         }, _callee37);
+      }))();
+    },
+    fetchRigs: function fetchRigs(_ref38) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee38() {
+        var commit, rRigs, rigs;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee38$(_context38) {
+          while (1) {
+            switch (_context38.prev = _context38.next) {
+              case 0:
+                commit = _ref38.commit;
+                _context38.next = 3;
+                return axios.get("/api/rigs");
+
+              case 3:
+                rRigs = _context38.sent;
+                rigs = rRigs.data;
+                commit('SET_RIGS', rigs);
+
+              case 6:
+              case "end":
+                return _context38.stop();
+            }
+          }
+        }, _callee38);
       }))();
     }
   },
@@ -111224,8 +111458,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! /Users/miryamfv/Proyectos/dz0/resources/js/app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! /Users/miryamfv/Proyectos/dz0/resources/sass/app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! /Users/miryamfv/Proyectos/valet/dz0/resources/js/app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! /Users/miryamfv/Proyectos/valet/dz0/resources/sass/app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

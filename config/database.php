@@ -49,12 +49,12 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
-            'host' => env('DB_HOST', 'localhost'),
+            'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'dz0'),
-            'username' => env('DB_USERNAME', 'dz0'),
+            'username' => env('DB_USERNAME', 'dz1'),
             'password' => env('DB_PASSWORD', 'Vxc2R12AJGUtmvf6'),
-            'unix_socket' => env('DB_SOCKET', '/opt/lampp/var/mysql/mysql.sock'),
+            'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
             'prefix' => '',
@@ -64,6 +64,7 @@ return [
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
+
         ],
 
         'pgsql' => [

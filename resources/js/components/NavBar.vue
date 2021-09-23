@@ -38,6 +38,21 @@
                             <v-list-item-title>Daily Report</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
+
+
+                        <v-list-item to="/transactions" link>
+                            <v-list-item-action>
+                              <v-icon>mdi-currency-usd</v-icon>    
+                            </v-list-item-action>
+                            <v-list-item-content>
+                            <v-list-item-title>Transactions</v-list-item-title>
+                            </v-list-item-content>
+                        </v-list-item>
+                        
+
+
+
+
                         <v-list-item to="/rigs" link>
                             <v-list-item-action>
                               <v-icon>mdi-parachute</v-icon>
@@ -46,14 +61,32 @@
                             <v-list-item-title>Gear Tracking</v-list-item-title>
                             </v-list-item-content>
                         </v-list-item>
-                        <v-list-item to="/rigs" link>
-                            <v-list-item-action>
-                              <v-icon>mdi-chart-box</v-icon>
-                            </v-list-item-action>
-                            <v-list-item-content>
-                            <v-list-item-title>Reports</v-list-item-title>
-                            </v-list-item-content>
-                        </v-list-item>
+
+
+
+                        <v-list-group 
+                        :value="true"
+                        prepend-icon="mdi-chart-box"
+                        >
+                            
+                            <template v-slot:activator>
+                              <v-list-item-title>Reports</v-list-item-title>
+                            </template>
+
+                            <v-list-item
+         
+                            v-for="item in menu.items"
+                            :key="item.title"
+                            :to="item.path"  
+                            link
+                          >
+                            
+                              <v-list-item-title>{{ item.title }}</v-list-item-title>
+                            
+                  
+                          </v-list-item>
+
+                        </v-list-group>
                         
                     </v-list>
 
@@ -74,7 +107,21 @@
 <script>
   export default {
     data: () => ({
-      drawer: false,
+      drawer: true,
+
+      menu : {
+        header : "Reports", 
+          items : [
+            { path: '/instructorsreport', title: 'Loads and Jumps' },
+                    // { path: '/rangedetail', title: 'Total Count by Day' },
+                    // { path: '/canceled', title: 'Canceled' },
+                    //{ path: '/dailyreport', title: 'Daily Report' },
+                    { path: '/dailyreportrange', title: 'Report by Date Range'},
+                    { path : '/pckgsales', title : 'Packages Sales by Source' },
+                    { path : 'componentslog', title : 'Components Log' },
+                    { path : 'resourceslog', title : 'Oil and Fuel Logs' }
+                  ]
+                },
     })
   }
 </script>

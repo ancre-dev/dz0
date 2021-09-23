@@ -31,9 +31,7 @@
             </v-main>
     
 </template>
-<style>.report_detail td { text-align: left }
-.report_detail .v-text-field__details { display: none }
-</style>
+
 <script>
     import { mapState } from 'vuex'
     import RangePicker from '../components/RangePicker.vue'

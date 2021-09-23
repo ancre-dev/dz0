@@ -32,6 +32,7 @@ import PckgSales from './reports/PckgSales'
 import ComponentsLog from './reports/ComponentsLog'
 import Packer from './pages/Packer'
 import ResourcesLog from './reports/ResourcesLog'
+import Transactions from './reports/Transactions'
 
 
 Vue.use(VueRouter)
@@ -73,6 +74,7 @@ export default new VueRouter({
         { path : '/componentslog', component : ComponentsLog, name : 'componentslog' },
         { path : '/packers', component : Packer, name : 'packer' },
         { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog' },
+        { path : '/transactions', component : Transactions, name : 'transactions' },
         
     ]
 })

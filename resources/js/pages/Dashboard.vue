@@ -60,7 +60,7 @@
 
         menus: [
            { 
-            header : "Settings", 
+            header : "Check-in", 
             items : [
               // { path: '/customers', title: 'Customers' },
               { path: '/agents', title: 'Agents' },
@@ -81,19 +81,19 @@
               // { path: '/rigs', title: 'Rigs' },
               ]
            },
-           {
-            header : "Reports", 
-            items : [
-              { path: '/instructorsreport', title: 'Loads and Jumps by Date Range' },
-              // { path: '/rangedetail', title: 'Total Count by Day' },
-              // { path: '/canceled', title: 'Canceled' },
-              { path: '/dailyreport', title: 'Daily Report' },
-              { path: '/dailyreportrange', title: 'Report by Date Range'},
-              { path : '/pckgsales', title : 'Packages Sales by Source' },
-              { path : 'componentslog', title : 'Components Log' },
-              { path : 'resourceslog', title : 'Oil and Fuel Logs' }
-            ]
-          },
+          //  {
+          //   header : "Reports", 
+          //   items : [
+          //     { path: '/instructorsreport', title: 'Loads and Jumps' },
+          //     // { path: '/rangedetail', title: 'Total Count by Day' },
+          //     // { path: '/canceled', title: 'Canceled' },
+          //     { path: '/dailyreport', title: 'Daily Report' },
+          //     { path: '/dailyreportrange', title: 'Report by Date Range'},
+          //     { path : '/pckgsales', title : 'Packages Sales by Source' },
+          //     { path : 'componentslog', title : 'Components Log' },
+          //     { path : 'resourceslog', title : 'Oil and Fuel Logs' }
+          //   ]
+          // },
           { 
             header : "Bookeo", 
             items : [

@@ -128,6 +128,24 @@ c.fullName , m.category, m.code, j.creationAgent as agent
 
     }
 
+
+    public function transactions(Request $request) {
+
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+          $allTransactionsQ = 'SELECT IF(bills.notes IS NULL, m.name, bills.notes) as itemName, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as price, bills.paymentMethod, bills.paymentStatus, 
+c.fullName , m.category, m.code, j.creationAgent as agent
+        FROM `bills` 
+        LEFT JOIN merches m ON m.id = bills.merch_id
+        LEFT JOIN customers c ON c.id = bills.customer_id
+        LEFT JOIN jumps j ON j.customer_id = c.id
+        
+        WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'"';
+
+        return DB::select( DB::raw($allTransactionsQ));
+
+    }
+
     /**
      * Update the specified resource in storage.
      *

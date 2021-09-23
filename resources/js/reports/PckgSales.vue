@@ -28,12 +28,6 @@
             </v-main>
     
 </template>
-<style>
-.pcksgreport .pink--text th.title:first-child,
-.pcksgreport table .mdi-close,
-.pcksgreport #detail-btn
- { display: none; }
-</style>
 <script>
     import { mapState } from 'vuex'
     import RangePicker from '../components/RangePicker.vue'
