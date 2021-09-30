@@ -22,7 +22,7 @@ class JumpController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($filter, Request $request)
+    public function index(Request $request, $filter)
     {
 
 
@@ -43,82 +43,101 @@ class JumpController extends Controller
 
          } else {
 
-            $credit = "paid";
+            $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-            $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
+            // $credit = "paid";
+
+            // $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
+
+            // $customers = DB::table('jumps')
+            //     ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
+            //     ->leftJoin('bills', function($join) use ($credit){
+            //         $join->on('customers.id','=','bills.customer_id');
+            //         //$join->on('bills.paymentStatus','=', DB::raw("'".$credit."'"));
+
+            //     })
+            //     ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
+            //     ->whereDate('startTime', '=', date('Y-m-d'))
+            //     ->where('jumps.status', '=', 1)
+            //     ->groupBy('bills.customer_id','jumps.id')
+            //     ->orderBy('startTime','ASC')
+            //     ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',DB::raw($billItems)]);
+            
+
+            // collect($customers)->map(function ($c) {
+            //     $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
+            // });
+
+
+
+            // $customers = $this->fixItemsJson($customers, 'creditedItems');
+
+//DB::enableQueryLog(); // Enable query log
+
 
             $customers = DB::table('jumps')
-                ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
-                ->leftJoin('bills', function($join) use ($credit){
-                    $join->on('customers.id','=','bills.customer_id');
-                    //$join->on('bills.paymentStatus','=', DB::raw("'".$credit."'"));
+            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+            ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
+            ->leftJoin('flights', 'flights.id', '=', 'jumps.flight_id')
+            ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
+            ->whereRaw("DATE(startTime) between '".$filter->range[0]."' and '".$filter->range[1]."'")
+            ->get([DB::raw('jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, customers.fullName, customers.weight, jumps.code, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future, pilots.name as pilot, instructors.name as instructor, flights.number as loadNum, flights.notes as loadNotes')]);
+            
 
-                })
-                ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
-                ->whereDate('startTime', '=', date('Y-m-d'))
-                ->where('jumps.status', '=', 1)
-                ->groupBy('bills.customer_id','jumps.id')
-                ->orderBy('startTime','ASC')
-                ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',DB::raw($billItems)]);
-            //DB::enableQueryLog(); // Enable query log
-            //dd(DB::getQueryLog());
-
-            collect($customers)->map(function ($c) {
-                $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
-            });
-
-            $customers = $this->fixItemsJson($customers, 'creditedItems');
+//dd(DB::getQueryLog());
 
         }
  
 
         return $customers;
+
     }
 
 
 
-    private function fixItemsJson($jumps, $fieldname) {
+    // private function fixItemsJson($jumps, $fieldname) {
 
 
-        $jumps->map(function ($c) use ($fieldname) {
+    //     $jumps->map(function ($c) use ($fieldname) {
 
-                $b = $c->billItems;
+    //             $b = $c->billItems;
                 
-                $b = str_replace('{ ', '{"', $b);
-                $b = str_replace(' : ', '":"', $b);
-                $b = str_replace(', ', '","', $b);
-                $b = str_replace(' }', '"}', $b);
-                $b ="[". $b . "]";
+    //             $b = str_replace('{ ', '{"', $b);
+    //             $b = str_replace(' : ', '":"', $b);
+    //             $b = str_replace(', ', '","', $b);
+    //             $b = str_replace(' }', '"}', $b);
+    //             $b ="[". $b . "]";
               
-                $b = json_decode($b);
+    //             $b = json_decode($b);
                 
-                $purchased = [];
+    //             $purchased = [];
 
-                foreach ($b as $item) {
+    //             foreach ($b as $item) {
 
-                    $trimed = [];
+    //                 $trimed = [];
 
 
-                    foreach ($item as $key => $value) {
+    //                 foreach ($item as $key => $value) {
 
-                        $trimed[trim($key)] = trim($value);
-                    }
+    //                     $trimed[trim($key)] = trim($value);
+    //                 }
 
-                    $purchased[] = $trimed;
-                }
+    //                 $purchased[] = $trimed;
+    //             }
                 
-                if( $fieldname == 'billItems') {
-                 $c->billItems = $purchased;
-                } else  if ( $fieldname == 'creditedItems') {
-                    $c->creditedItems = $purchased;
+    //             if( $fieldname == 'billItems') {
 
-                }
+    //              $c->billItems = $purchased;
+    //             } else  if ( $fieldname == 'creditedItems') {
+    //                 $c->creditedItems = $purchased;
 
-            }); 
+    //             }
+
+    //         }); 
             
-            return $jumps->values()->all();
+    //         return $jumps->values()->all();
 
-    }
+    // }
 
      /**
      * Assign jumps to a flight.
@@ -199,7 +218,7 @@ class JumpController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created resource in storag¡e.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
@@ -328,14 +347,13 @@ class JumpController extends Controller
     }
 
     /**
-     * Find jumps
+     * DEPRECATED Find jumps
      *
      * @param  array  $request
      * @return $jumps
      */
     public function search(Request $request) {
 
-        //date_default_timezone_set('America/Phoenix');
 
      if($request->filter) {
 

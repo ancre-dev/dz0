@@ -33,6 +33,7 @@ import ComponentsLog from './reports/ComponentsLog'
 import Packer from './pages/Packer'
 import ResourcesLog from './reports/ResourcesLog'
 import Transactions from './reports/Transactions'
+import Jumps from './pages/Jumps'
 
 
 Vue.use(VueRouter)
@@ -40,7 +41,8 @@ Vue.use(VueRouter)
 export default new VueRouter({
     mode: 'history',
     routes: [
-        
+
+        { path : '/jumps', component : Jumps, name : 'jumps' },
         { path: '/customers', component: Customer },
         { path: '/agents', component: Agent },
         { path: '/home', component: Home },

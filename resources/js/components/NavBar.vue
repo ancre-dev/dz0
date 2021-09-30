@@ -8,35 +8,25 @@
                               <v-icon>mdi-airport</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
-                            <v-list-item-title>Check-in</v-list-item-title>
+                            Check-in
                             </v-list-item-content>
                         </v-list-item>
 
-                      <v-list-item to="/results" link>
-                            <v-list-item-action>
-                              <v-icon>mdi-magnify</v-icon>    
-                            </v-list-item-action>
-                            <v-list-item-content>Search</v-list-item-content>
-                        </v-list-item>
 
-               
-                        
-                        <v-list-item to="/Manifest" link>
+                      <v-list-item to="/Manifest" link>
                             <v-list-item-action>
                               <v-icon>mdi-airplane</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
-                            <v-list-item-title>Manifest</v-list-item-title>
+                            Manifest
                             </v-list-item-content>
                         </v-list-item>
 
-                        <v-list-item to="/dailyreport" link>
+                        <v-list-item to="/jumps" link>
                             <v-list-item-action>
-                              <v-icon>mdi-clipboard-text-outline</v-icon>    
+                              <v-icon>mdi-parachute</v-icon>
                             </v-list-item-action>
-                            <v-list-item-content>
-                            <v-list-item-title>Daily Report</v-list-item-title>
-                            </v-list-item-content>
+                            <v-list-item-content>Jumps</v-list-item-content>
                         </v-list-item>
 
 
@@ -45,20 +35,28 @@
                               <v-icon>mdi-currency-usd</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
-                            <v-list-item-title>Transactions</v-list-item-title>
+                            Transactions
                             </v-list-item-content>
                         </v-list-item>
                         
 
-
-
-
-                        <v-list-item to="/rigs" link>
+                        <v-list-item to="/dailyreport" link>
                             <v-list-item-action>
-                              <v-icon>mdi-parachute</v-icon>
+                              <v-icon>mdi-clipboard-text-outline</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>
-                            <v-list-item-title>Gear Tracking</v-list-item-title>
+                            Daily Report
+                            </v-list-item-content>
+                        </v-list-item>
+
+
+                        
+                        <v-list-item to="/rigs" link>
+                            <v-list-item-action>
+                              <v-icon>mdi-folder-cog-outline</v-icon>
+                            </v-list-item-action>
+                            <v-list-item-content>
+                            Gear Tracking
                             </v-list-item-content>
                         </v-list-item>
 
@@ -81,12 +79,18 @@
                             link
                           >
                             
-                              <v-list-item-title>{{ item.title }}</v-list-item-title>
+                              <v-list-item-content>{{ item.title }}</v-list-item-content>
                             
                   
                           </v-list-item>
 
                         </v-list-group>
+                      <v-list-item to="/results" link>
+                            <v-list-item-action>
+                              <v-icon>mdi-magnify</v-icon>    
+                            </v-list-item-action>
+                            <v-list-item-content>Old Search</v-list-item-content>
+                        </v-list-item>
                         
                     </v-list>
 

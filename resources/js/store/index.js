@@ -688,6 +688,28 @@ export default new Vuex.Store({
 
         },
 
+
+        async fetchJumps ({commit}, filter) {
+
+
+            let params = {
+                filter
+            };
+            
+            axios.get(`/api/jumps/all`, {params})
+                .then(res => {
+                    
+                    commit('SET_RESULTS', res.data)
+
+                        //console.log('request sent successfully')
+
+                }).catch(err => {
+                console.log(err)
+            })
+
+
+        },
+
         async fetchResources ({ commit }) {
 
             const rResource = await axios.get(`/api/resources`)

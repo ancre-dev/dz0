@@ -31,7 +31,7 @@ class Jump extends Model
 
 
 	public function flight() {
-		return $this->belongsTo('App\Load','flight_id');
+		return $this->belongsTo('App\Flight','flight_id');
 	}
 
 	
