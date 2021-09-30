@@ -198,9 +198,9 @@ p.extras { max-width: 110px; }
     }),
 
     mounted () {
-
-
-            this.$store.dispatch('fetchAgents' )
+            
+            if (this.agents.length == 1)
+            this.$store.dispatch('fetchAgents')
 
             //this.changeRange(this.getDefaultWeek())
             //this.changeRange(["2021-03-25", "2021-03-31"])
@@ -275,24 +275,23 @@ p.extras { max-width: 110px; }
               agentOpts = this.filters.agent.length == 0 ? this.agentsNames : this.filters.agent 
 
 
-              // return this.results.filter((r) => {
-              //   return codes.includes(r.code)
-              //   }).filter((r) => {
-              //   return statusOpts.includes(r.status)
-              // }).filter((r) => {
+              return this.results.filter((r) => {
+                return codes.includes(r.code)
+                }).filter((r) => {
+                return statusOpts.includes(r.status)
+              }).filter((r) => {
                 
-              //   return transportOpts.includes(r.transport)
+                return transportOpts.includes(r.transport)
 
-              // }).filter((r) => {
-                
-              //   return agentOpts.includes(r.creationAgent)
-              //   })
-              //.filter((r) => {
+              }).filter((r) => {
+                return agentOpts.includes(r.creationAgent)
+                })
+              // .filter((r) => {
                 
               //   return  paymentMethodOpts.includes(r.paymentMethod)
 
               // })
-return this.results
+
 
             },
 

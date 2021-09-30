@@ -111,7 +111,7 @@
 <script>
   export default {
     data: () => ({
-      drawer: true,
+      drawer: false,
 
       menu : {
         header : "Reports", 

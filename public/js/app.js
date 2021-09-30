@@ -3637,7 +3637,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      drawer: true,
+      drawer: false,
       menu: {
         header: "Reports",
         items: [{
@@ -7754,7 +7754,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchAgents'); //this.changeRange(this.getDefaultWeek())
+    if (this.agents.length == 1) this.$store.dispatch('fetchAgents'); //this.changeRange(this.getDefaultWeek())
     //this.changeRange(["2021-03-25", "2021-03-31"])
 
     this.$store.dispatch('fetchJumps', {
@@ -7800,20 +7800,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }) : this.filters.status,
           transportOpts = this.filters.transport.length == 0 ? this.transportOpts : this.filters.transport,
           paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod,
-          agentOpts = this.filters.agent.length == 0 ? this.agentsNames : this.filters.agent; // return this.results.filter((r) => {
-      //   return codes.includes(r.code)
-      //   }).filter((r) => {
-      //   return statusOpts.includes(r.status)
-      // }).filter((r) => {
-      //   return transportOpts.includes(r.transport)
-      // }).filter((r) => {
-      //   return agentOpts.includes(r.creationAgent)
-      //   })
-      //.filter((r) => {
+          agentOpts = this.filters.agent.length == 0 ? this.agentsNames : this.filters.agent;
+      return this.results.filter(function (r) {
+        return codes.includes(r.code);
+      }).filter(function (r) {
+        return statusOpts.includes(r.status);
+      }).filter(function (r) {
+        return transportOpts.includes(r.transport);
+      }).filter(function (r) {
+        return agentOpts.includes(r.creationAgent);
+      }); // .filter((r) => {
       //   return  paymentMethodOpts.includes(r.paymentMethod)
       // })
-
-      return this.results;
     },
     selectStatusOpts: function selectStatusOpts() {
       var selectableStatus = [-1, 0, 4];

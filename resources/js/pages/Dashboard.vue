@@ -67,7 +67,6 @@
               { path: '/addons', title: 'Addons' },
               { path: '/merch', title: 'Merch Stock' },
               { path: '/resources', title: 'Resources' },
-              
               //{ path: '/components', title: 'Rig Components' },
             ]
            },

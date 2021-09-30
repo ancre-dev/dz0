@@ -45,33 +45,6 @@ class JumpController extends Controller
 
             $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-            // $credit = "paid";
-
-            // $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }')) as billItems";
-
-            // $customers = DB::table('jumps')
-            //     ->leftJoin('customers', 'jumps.customer_id', '=', 'customers.id')
-            //     ->leftJoin('bills', function($join) use ($credit){
-            //         $join->on('customers.id','=','bills.customer_id');
-            //         //$join->on('bills.paymentStatus','=', DB::raw("'".$credit."'"));
-
-            //     })
-            //     ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
-            //     ->whereDate('startTime', '=', date('Y-m-d'))
-            //     ->where('jumps.status', '=', 1)
-            //     ->groupBy('bills.customer_id','jumps.id')
-            //     ->orderBy('startTime','ASC')
-            //     ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*',DB::raw($billItems)]);
-            
-
-            // collect($customers)->map(function ($c) {
-            //     $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
-            // });
-
-
-
-            // $customers = $this->fixItemsJson($customers, 'creditedItems');
-
 //DB::enableQueryLog(); // Enable query log
 
 
@@ -90,54 +63,7 @@ class JumpController extends Controller
  
 
         return $customers;
-
     }
-
-
-
-    // private function fixItemsJson($jumps, $fieldname) {
-
-
-    //     $jumps->map(function ($c) use ($fieldname) {
-
-    //             $b = $c->billItems;
-                
-    //             $b = str_replace('{ ', '{"', $b);
-    //             $b = str_replace(' : ', '":"', $b);
-    //             $b = str_replace(', ', '","', $b);
-    //             $b = str_replace(' }', '"}', $b);
-    //             $b ="[". $b . "]";
-              
-    //             $b = json_decode($b);
-                
-    //             $purchased = [];
-
-    //             foreach ($b as $item) {
-
-    //                 $trimed = [];
-
-
-    //                 foreach ($item as $key => $value) {
-
-    //                     $trimed[trim($key)] = trim($value);
-    //                 }
-
-    //                 $purchased[] = $trimed;
-    //             }
-                
-    //             if( $fieldname == 'billItems') {
-
-    //              $c->billItems = $purchased;
-    //             } else  if ( $fieldname == 'creditedItems') {
-    //                 $c->creditedItems = $purchased;
-
-    //             }
-
-    //         }); 
-            
-    //         return $jumps->values()->all();
-
-    // }
 
      /**
      * Assign jumps to a flight.
