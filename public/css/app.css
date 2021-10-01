@@ -10990,5 +10990,57 @@ ul.notes {
   display: none;
 }
 
+.v-card__actions.inline-form {
+  display: block;
+}
+
+p.extras {
+  max-width: 110px;
+}
+
+@media (min-width: 768px) {
+  .range-picker,
+  .inline-form {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  fieldset.inline-form .v-input {
+    max-width: 47%;
+  }
+
+  .inline-form.input-4 .v-input {
+    max-width: 20%;
+  }
+
+  .inline-form.input-6 .v-input {
+    max-width: 15%;
+  }
+
+  .inline-form.input-3 .v-input {
+    max-width: 30%;
+  }
+
+  .inline-form.input-38 .v-input {
+    max-width: 38%;
+  }
+
+  .fixed-bar .inline-form {
+    width: 100%;
+  }
+
+  .range-picker {
+    min-width: 58%;
+  }
+
+  /*.inline-form .v-input {max-width: 27%}*/
+
+  /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/
+
+  .filters .v-input {
+    max-width: 19%;
+  }
+}
+
 
 /*# sourceMappingURL=app.css.map*/

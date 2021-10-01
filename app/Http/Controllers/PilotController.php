@@ -17,7 +17,7 @@ class PilotController extends Controller
      */
     public function index()
     {
-        return Pilot::all();
+        return Pilot::orderBy('status','DESC')->get();
     }
 
     /**

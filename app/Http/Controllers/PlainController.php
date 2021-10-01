@@ -14,7 +14,7 @@ class PlainController extends Controller
      */
     public function index()
     {
-        return Plain::all();
+        return Plain::orderBy('created_at','DESC')->get();
     }
 
     /**

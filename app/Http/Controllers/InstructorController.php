@@ -16,7 +16,7 @@ class InstructorController extends Controller
      */
     public function index()
     {
-        return Instructor::all();
+        return Instructor::orderBy('status','DESC')->get();
     }
 
 

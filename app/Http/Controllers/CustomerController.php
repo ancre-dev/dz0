@@ -575,13 +575,13 @@ public function storeWalkin($uuid)
 
 
         $customers = $jumpers->pluck('customer_id');
-        $jumpers = $jumpers->pluck('id');
+        $jumpers = $jumpers->pluck('jumpId');
 
         $affected = DB::table('bills')
                     ->whereIn('customer_id', $customers)
                     ->update(['paymentStatus' => "paid"]);
 
-        return DB::table('jumps')->whereIn('id', $jumpers)->update(array('status' => 2));
+        return DB::table('jumps')->whereIn('id', $jumpers)->update(['status' => 2]);
 
     }
 

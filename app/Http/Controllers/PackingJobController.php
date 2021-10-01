@@ -31,6 +31,7 @@ class PackingJobController extends Controller
             })
         ->whereRaw('date(packing_jobs.packDate) >= "'.$filter->range[0].'" AND date(packing_jobs.packDate) <= "'.$filter->range[1].'"')
         ->groupBy('packing_jobs.packDate')
+        ->orderBy('packing_jobs.packDate','DESC')
         ->get(['packing_jobs.packDate as JobDate','jobs',DB::raw('COUNT(1) as jumps'),'discrepancy','reason']); 
 
         
@@ -75,7 +76,7 @@ class PackingJobController extends Controller
 
      $cols = 'packers.name';
 
-        $rigs = Rig::all()->each(function($r) use (&$cols){
+        $rigs = Rig::where('status',1)->each(function($r) use (&$cols){
 
 
             $rigName = strlen($r->name) == 1 ? 'Rig_' . $r->name : str_replace(" ","_", $r->name);
@@ -94,6 +95,7 @@ class PackingJobController extends Controller
         ->leftJoin('packers','packs.packer_id','=','packers.id')
         ->whereRaw('date(packs.packDate) >= "'.$filter->range[0].'" AND date(packs.packDate) <= "'.$filter->range[1].'"')
         ->groupBy('packs.packer_id')
+
         ->get([DB::raw($cols)]); 
 
   }
@@ -106,9 +108,9 @@ class PackingJobController extends Controller
 
     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-     $cols = 'packers.id, packers.name, packs.packDate';
+     $cols = 'packers.id, packs.packDate';
 
-        $rigs = Rig::all()->each(function($r) use (&$cols){
+        $rigs = Rig::where('status',1)->each(function($r) use (&$cols){
 
             $rigName = str_replace(" ","_", $r->name);
 

@@ -10,7 +10,7 @@
               md="6"
               lg="6"
               >
-                     <v-subheader>Instructors</v-subheader>
+                     <v-subheader>Jumps</v-subheader>
                        <v-data-table
                            :headers="headers"
                            :items="totals"
@@ -51,6 +51,7 @@
                         </v-col>
             </v-row>
 
+<v-subheader>Packing Jobs</v-subheader>
 <v-data-table
                       :headers="packingJobsHeaders"
                       :items="totalsbypacker"

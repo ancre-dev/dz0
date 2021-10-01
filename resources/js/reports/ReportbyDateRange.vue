@@ -63,7 +63,7 @@
                           
               <v-row>
                 <v-col cols="12" md="6">
-                
+                <v-subheader>Jumps</v-subheader>
                     <v-select v-model="currentInstructor"
                                         :items="instructors"
                                         
@@ -104,7 +104,7 @@
                             
                 <v-col cols="12" md="6">
                   
-                  
+                  <v-subheader>Loads</v-subheader>
                     <v-select  v-model="currentPilot"
                                             :items="pilots"
                                             
@@ -142,7 +142,11 @@
 
 <v-subheader class="space">Aicrafts Log</v-subheader>
 
-  <v-toolbar flat class="inline-form">
+  <v-row>
+
+                <v-col cols="12" md="6">
+         
+                  
     
     <v-select v-model="currentPlain"
                                         :items="plains"
@@ -152,6 +156,11 @@
                                         label="Select Aircraft"
                                         >
                                         </v-select>
+
+  
+                </v-col>
+                <v-col cols="12" md="6">
+
   <v-select v-model="currentPilot"
                                         :items="pilots"
                                         
@@ -161,7 +170,10 @@
                                         >
                                         </v-select>
 
-  </v-toolbar>
+                </v-col>
+              </v-row>
+
+  
            <v-data-table
                     :headers="logHeaders"
                     :items="logsByPlain"
@@ -214,7 +226,30 @@
 
 <v-row>
 
-                <v-col cols="12" md="4">
+
+    <v-col cols="12" md="6">
+                  
+        <v-data-table 
+                      :headers="packingJobsbyRigHeaders" 
+                      no-data-text="Select a Packer from the list above"
+                      :items="jobsByPacker">
+                       <template v-slot:item.packDate="{ item }">
+                                {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th v-for="(item, index) in packingJobsbyRigHeaders" class="title">
+{{ index > 2 ? sum(jobsByPacker, item.value) : " " }}
+                          </th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+      
+                </v-col>
+
+                <v-col cols="12" md="6">
          
                   
 
@@ -238,27 +273,7 @@
 
 
                 </v-col>
-                <v-col cols="12" md="8">
-                  
-        <v-data-table 
-                      :headers="packingJobsbyRigHeaders" 
-                      no-data-text="Select a Packer from the list above"
-                      :items="jobsByPacker">
-                       <template v-slot:item.packDate="{ item }">
-                                {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
-
-                      </template>
-                     <template slot="body.append">
-                          <tr class="pink--text">
-                              <th v-for="(item, index) in packingJobsbyRigHeaders" class="title">
-{{ index > 2 ? sum(jobsByPacker, item.value) : " " }}
-                          </th>
-                              
-                          </tr>
-                      </template>
-                  </v-data-table>
-      
-                </v-col>
+                
               </v-row>
 
     </v-main>
