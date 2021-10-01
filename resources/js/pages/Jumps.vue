@@ -47,14 +47,24 @@
                               multiple
                               >
                           </v-select> 
-                          <v-select v-model="filters.paymentMethod"
+                         <!--  <v-select v-model="filters.paymentMethod"
                             :items="paymentMethodOpts"
                               
                               
                               label="Payment"
                               multiple
                               >
-                          </v-select> 
+                          </v-select>  -->
+                          <v-select
+                            v-model="filters.instructor"
+                            :items="instructors"
+                            :menu-props="{ maxHeight: '400' }"
+                            item-text="name"
+                            item-value="id"
+                            label="Instructor"
+                            multiple
+                            persistent-hint
+                          ></v-select>
                           <v-select 
                           v-model="filters.agent"
                           :items="agentsNames"
@@ -75,8 +85,10 @@
              :items-per-page="30"
              item-key="id"
             :search="name"
-            sort-by="startTime"
+            
            >
+
+           <!-- sort-by="startTime" -->
              <template v-slot:item.actions="{ item }">
 
                  <v-btn icon v-if="item.incomplete || item.future" small class="success white--text ma-2" @click="reschedule(item)">
@@ -184,7 +196,7 @@ p.extras { max-width: 110px; }
           { id : 4, text: "Landed"},
       ],
       transportOpts : [null,'Bus','Airplane','Self Drive'],
-      paymentMethodOpts : [null,'CC','Cash','prepaid','refunded'],
+      //paymentMethodOpts : [null,'CC','Cash','prepaid','refunded'],
 
 
 
@@ -193,21 +205,25 @@ p.extras { max-width: 110px; }
             status : [],
             transport : [],
             paymentMethod : [],
-            agent : []
+            agent : [],
+            instructor : []
+
           }
     }),
 
     mounted () {
             
-            if (this.agents.length == 1)
-            this.$store.dispatch('fetchAgents')
 
-            //this.changeRange(this.getDefaultWeek())
-            //this.changeRange(["2021-03-25", "2021-03-31"])
             this.$store.dispatch('fetchJumps', {
                 range : this.getDefaultWeek()
             })
 
+
+          if (this.agents.length == 1)
+            this.$store.dispatch('fetchAgents')
+
+          if (this.instructors.length == 0)
+            this.$store.dispatch('fetchInstructors')
             
         },
 
@@ -215,6 +231,7 @@ p.extras { max-width: 110px; }
 
             ...mapState(['results']),
             ...mapState(['agents']),
+            ...mapState(['instructors']),
 
 
             //  {
@@ -253,9 +270,14 @@ p.extras { max-width: 110px; }
 
             },
 
+            instructorsIds() {
+
+             return this.instructors.map(a => a.id)
+
+            },
+
 
             codes()  {
-
 
                 return this.$store.state.products.map(p => p.code);
             },
@@ -272,25 +294,27 @@ p.extras { max-width: 110px; }
 
               paymentMethodOpts = this.filters.paymentMethod.length == 0 ? this.paymentMethodOpts : this.filters.paymentMethod,
 
-              agentOpts = this.filters.agent.length == 0 ? this.agentsNames : this.filters.agent 
+              agentOpts = this.filters.agent.length == 0 ? this.agentsNames : this.filters.agent,
 
+              instructorOpts = this.filters.instructor.length ==  0 ? this.instructorsIds : this.filters.instructor
 
               return this.results.filter((r) => {
+
                 return codes.includes(r.code)
                 }).filter((r) => {
+
                 return statusOpts.includes(r.status)
-              }).filter((r) => {
+                }).filter((r) => {
                 
                 return transportOpts.includes(r.transport)
 
-              }).filter((r) => {
+                }).filter((r) => {
                 return agentOpts.includes(r.creationAgent)
-                })
-              // .filter((r) => {
+                }).filter((r) => {
                 
-              //   return  paymentMethodOpts.includes(r.paymentMethod)
+                return instructorOpts.includes(r.instructor_id)
 
-              // })
+              })
 
 
             },

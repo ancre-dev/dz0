@@ -49,9 +49,100 @@
                   </template>
           </v-data-table>
 
+
+<!-- <v-row>
+
+                <v-col cols="12" md="4">
+         
+                  
+                </v-col>
+                <v-col cols="12" md="8">
+                  
+                </v-col>
+              </v-row> -->
+                          
+              <v-row>
+                <v-col cols="12" md="6">
+                
+                    <v-select v-model="currentInstructor"
+                                        :items="instructors"
+                                        
+                                        item-text="name"
+                                        item-value="id"
+                                        label="Select Instructor"
+                                        >
+                                        </v-select>
+                
+                
+                  <v-data-table 
+                      no-data-text="Select an Instructor from the list above"
+                      :headers="headers" 
+                      :items="detailbyID" item-key="id">
+                       <template v-slot:item="{ item }">
+                          <tr>
+                              <td>
+                                {{new Date(item.startTime).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                               </td>
+                              <td>{{item.jumps}}</td>
+                              <td>{{item.wc}}</td>
+                              <td>{{item.wc2}}</td>
+                              
+                          </tr>
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th class="title">Totals</th>
+                              <th class="title">{{ sum(detailbyID, 'jumps') }}</th>
+                              <th class="title">{{ sum(detailbyID, 'wc') }}</th>
+                              <th class="title">{{ sum(detailbyID, 'wc2') }}</th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+                </v-col>
+                
+                            
+                <v-col cols="12" md="6">
+                  
+                  
+                    <v-select  v-model="currentPilot"
+                                            :items="pilots"
+                                            
+                                            item-text="name"
+                                            item-value="id"
+                                            label="Select Pilot"
+                                            >
+                                            </v-select>
+                  
+                  
+                  <v-data-table 
+                      :headers="loadsHeaders" 
+                      no-data-text="Select a Pilot from the list above"
+                      :items="loadsByPilot" item-key="id">
+                       <template v-slot:item="{ item }">
+                          <tr>
+                              <td>
+                                {{new Date(item.loadDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+                               </td>
+                              <td>{{item.completed}}</td>
+                          </tr>
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th class="title">Totals</th>
+                              <th class="title">{{ sum(loadsByPilot, 'completed') }}</th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+                </v-col>
+              </v-row>
+
+
+
 <v-subheader class="space">Aicrafts Log</v-subheader>
 
-  <v-toolbar flat>
+  <v-toolbar flat class="inline-form">
     
     <v-select v-model="currentPlain"
                                         :items="plains"
@@ -119,6 +210,14 @@
                                             </v-select>
                                             <v-spacer></v-spacer>
             </v-toolbar>
+
+
+<v-row>
+
+                <v-col cols="12" md="4">
+         
+                  
+
             <v-data-table 
                       :headers="packingJobsHeaders" 
                       no-data-text="Select a Packer from the list above"
@@ -137,35 +236,39 @@
                       </template>
                   </v-data-table>
 
+
+                </v-col>
+                <v-col cols="12" md="8">
+                  
+        <v-data-table 
+                      :headers="packingJobsbyRigHeaders" 
+                      no-data-text="Select a Packer from the list above"
+                      :items="jobsByPacker">
+                       <template v-slot:item.packDate="{ item }">
+                                {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th v-for="(item, index) in packingJobsbyRigHeaders" class="title">
+{{ index > 2 ? sum(jobsByPacker, item.value) : " " }}
+                          </th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+      
+                </v-col>
+              </v-row>
+
     </v-main>
 </template>
-
-<style>
-.space { margin: 2em auto }
-.notes sub { color: #999 }
-.notes p {
-    margin-top: 0.5em;
-}
-  .v-application .align-right .text-start,
-  .v-application .align-right th.title
-   {
-      text-align: right !important  }
-
-  .range-report a.v-btn { display: none; } /*hide Detail by day button*/
-
-  ul.notes { display: grid; 
-    grid-template-columns: repeat(3, 1fr);
-    grid-gap: 1em;
-    list-style: none;
-    line-height: 1.5
-  }
-</style>
 
 
 <script>
     import { mapState } from 'vuex'
     import RangePicker from '../components/RangePicker.vue'
-    //import RangeDetailsTable from '../components/RangeDetailsTable.vue'
+    
   
 
     export default {
@@ -187,9 +290,6 @@
                   {text : "Tach Hrs", align: 'left', value: "tach_hrs", sortable : false},
                   {text : "Time per Load", align: 'left', value: "timeXLoad", sortable : false},
                   {text : "Fuel per Load", align: 'left', value: "fuelXLoad", sortable : false},
-
-
-
               ],
 
               salesHeaders : [
@@ -212,7 +312,21 @@
 
               ],
 
+              headers : [
+                  {text : "Date", align: 'left', value: "startTime"},
+                  {text : "Jumps", align: 'left', value: "jumps"},
+                  {text : "WC", align: 'left', value: "wc"},
+                  {text : "lb/wc1", align: 'left', value: "wc2"},
+              ],
+
+
+              loadsHeaders : [
+                {text : "Date", align: 'left', value: "loadDate"},
+                { text : "Loads", align: 'left', value: "total" }
+              ],
+
               dialog : false,
+              currentInstructor : null,
               currentPlain : null,
               currentPacker : 1,
               currentPilot : null,
@@ -227,6 +341,9 @@
                 range : this.getDefaultWeek()
                 
             })
+
+        if ( this.instructors.length == 0)
+          this.$store.dispatch('fetchInstructors')
             
         if ( this.plains.length == 0)
           this.$store.dispatch('fetchPlains')
@@ -237,9 +354,16 @@
         if ( this.pilots.length == 0)
           this.$store.dispatch('fetchPilots')
 
-            // this.$store.dispatch('fetchLogsbyPlain', {
-            //     range : this.getDefaultWeek()
-            // })
+            this.$store.dispatch('fetchJumpsbyInstructor', {
+                range : this.getDefaultWeek()
+
+            })
+
+          this.$store.dispatch('fetchLoadsbyPilot', {
+                range : this.getDefaultWeek()
+
+            })
+
 
             this.$store.dispatch('fetchLogsbyPlain', {
                 range : this.getDefaultWeek()
@@ -249,7 +373,12 @@
                 range : this.getDefaultWeek()
             })
 
-            
+
+            this.$store.dispatch('fetchDetailJobsbyPacker', {
+                range : this.getDefaultWeek()
+
+            })
+
         },
 
 
@@ -258,6 +387,13 @@
             ...mapState(['logsbyplainrange']),
             ...mapState(['plains']),
             ...mapState(['pilots']),
+
+            ...mapState(['detail']), //jumps
+            ...mapState(['pilots_detail']),
+            
+            ...mapState(['instructors']),
+            ...mapState(['detailbypacker']),
+
             ...mapState(['packingjobs']),
             ...mapState(['packers']),
 
@@ -277,6 +413,31 @@
 
             },
 
+            packingJobsbyRigHeaders () {
+              return this.getHeaders(this.detailbypacker)
+            },
+
+
+          detailbyID () {
+
+            if (this.detail.length > 0)
+
+           return this.getDetailbyID(this.currentInstructor)
+
+         else return []
+          },
+
+
+          loadsByPilot() {
+
+            return this.pilots_detail.filter(detail => detail.id == this.currentPilot)
+          },
+
+          jobsByPacker() {
+
+            return this.detailbypacker.filter(detail => detail.id == this.currentPacker)
+
+          },
 
 
             expanded : {
@@ -328,8 +489,29 @@
                 range : range
             })
 
-          },
+            this.$store.dispatch('fetchJumpsbyInstructor', {
+                range : range
 
+            })
+
+            this.$store.dispatch('fetchLoadsbyPilot', {
+                range : range
+            })
+
+
+            this.$store.dispatch('fetchDetailJobsbyPacker', {
+                range : range
+            })
+
+
+        },
+
+
+        getDetailbyID (id) {
+
+           return this.detail.filter(detail => detail.id == id)
+
+        }
 
            
 

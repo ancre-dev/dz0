@@ -45,7 +45,7 @@ class JumpController extends Controller
 
             $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-//DB::enableQueryLog(); // Enable query log
+//  DB::enableQueryLog(); // Enable query log
 
 
             $customers = DB::table('jumps')
@@ -54,7 +54,8 @@ class JumpController extends Controller
             ->leftJoin('flights', 'flights.id', '=', 'jumps.flight_id')
             ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
             ->whereRaw("DATE(startTime) between '".$filter->range[0]."' and '".$filter->range[1]."'")
-            ->get([DB::raw('jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, customers.fullName, customers.weight, jumps.code, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future, pilots.name as pilot, instructors.name as instructor, flights.number as loadNum, flights.notes as loadNotes')]);
+            ->orderByDesc('startTime')
+            ->get([DB::raw('jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, customers.fullName, customers.weight, jumps.code, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future, pilots.name as pilot, instructors.name as instructor, jumps.instructor_id, flights.number as loadNum, flights.notes as loadNotes')]);
             
 
 //dd(DB::getQueryLog());

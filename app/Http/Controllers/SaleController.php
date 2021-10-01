@@ -133,7 +133,7 @@ c.fullName , m.category, m.code, j.creationAgent as agent
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-          $allTransactionsQ = 'SELECT IF(bills.notes IS NULL, m.name, bills.notes) as itemName, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as price, bills.paymentMethod, bills.paymentStatus, 
+          $allTransactionsQ = 'SELECT bills.created_at, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as price, IF(bills.notes IS NULL, m.name, bills.notes) as itemName, bills.paymentMethod as method, bills.paymentStatus as status, 
 c.fullName , m.category, m.code, j.creationAgent as agent
         FROM `bills` 
         LEFT JOIN merches m ON m.id = bills.merch_id

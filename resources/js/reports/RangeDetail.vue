@@ -102,7 +102,7 @@
             </v-toolbar>
 
               <v-data-table 
-                      :headers="packingJobsHeaders" 
+                      :headers="packingJobsbyRigHeaders" 
                       no-data-text="Select a Packer from the list above"
                       :items="jobsByPacker">
                        <template v-slot:item.packDate="{ item }">
@@ -111,7 +111,7 @@
                       </template>
                      <template slot="body.append">
                           <tr class="pink--text">
-                              <th v-for="(item, index) in packingJobsHeaders" class="title">
+                              <th v-for="(item, index) in packingJobsbyRigHeaders" class="title">
 {{ index > 2 ? sum(jobsByPacker, item.value) : " " }}
                           </th>
                               
@@ -155,7 +155,6 @@
               currentInstructor : null,
               currentPilot : null,
               currentPacker : null
-             // dialog : false
              
             }
         },
@@ -192,15 +191,15 @@
 
 
         computed: {
-
+            ...mapState(['pilots']),
             ...mapState(['detail']),
             ...mapState(['pilots_detail']),
-            ...mapState(['pilots']),
+            
             ...mapState(['instructors']),
             ...mapState(['detailbypacker']),
             ...mapState(['packers']),
 
-            packingJobsHeaders () {
+            packingJobsbyRigHeaders () {
               return this.getHeaders(this.detailbypacker)
             },
 

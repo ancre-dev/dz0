@@ -28,12 +28,23 @@
                         <template v-slot:item.price="{ item }">
                     <span >${{item.price}} </span>
                   </template>
+                  <template v-slot:item.created_at="{ item }">
+               <span>{{new Date(item.created_at).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}</span>
+             </template>
+
+             <template v-slot:item.notes="{ item }">
+               <ul>
+                 <li v-if="item.notes">{{item.notes}}</li>
+                 <li v-if="item.loadNotes"><small>load Notes: </small>{{item.loadNotes}}</li>
+               </ul>
+             </template>
                         <template slot="body.append">
                             <tr class="pink--text">
                                 <th class="title">Total</th>
                                 <th class="title">${{ total }}</th>
                             </tr>
                         </template>
+
                     </v-data-table>
 
   

@@ -116,11 +116,11 @@
       menu : {
         header : "Reports", 
           items : [
-            { path: '/instructorsreport', title: 'Loads and Jumps' },
+            { path: '/instructorsreport', title: 'Totals by Person' },
                     // { path: '/rangedetail', title: 'Total Count by Day' },
                     // { path: '/canceled', title: 'Canceled' },
                     //{ path: '/dailyreport', title: 'Daily Report' },
-                    { path: '/dailyreportrange', title: 'Report by Date Range'},
+                    { path: '/dailyreportrange', title: 'Totals by Date'},
                     { path : '/pckgsales', title : 'Packages Sales by Source' },
                     { path : 'componentslog', title : 'Components Log' },
                     { path : 'resourceslog', title : 'Oil and Fuel Logs' }

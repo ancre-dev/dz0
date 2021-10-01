@@ -10959,6 +10959,31 @@ a.text-dark:focus {
   display: none;
 }
 
+.space {
+  margin: 2em auto;
+}
+
+.notes sub {
+  color: #999;
+}
+
+.notes p {
+  margin-top: 0.5em;
+}
+
+.v-application .align-right .text-start,
+.v-application .align-right th.title {
+  text-align: right !important;
+}
+
+ul.notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 1em;
+  list-style: none;
+  line-height: 1.5;
+}
+
 .pcksgreport .pink--text th.title:first-child,
 .pcksgreport table .mdi-close,
 .pcksgreport #detail-btn {
