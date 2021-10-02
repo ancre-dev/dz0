@@ -1,16 +1,16 @@
 <template>
- <div>
-   <v-toolbar flat>
+ <div class="range-picker">
+   <!-- <v-toolbar flat> -->
   
     <v-text-field
             v-model="dateRangeText"
             label="Currently viewing data for"
-            prepend-icon="mdi-calendar"
+            append-outer-icon="mdi-calendar"
+            @click="dialog = true"
             readonly
-            
           ></v-text-field>
 
-   <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-reload</v-icon> Change dates</v-btn>
+   <!-- <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-reload</v-icon> Change dates</v-btn> -->
 
 <!-- <v-btn v-if="isByDay" color="green" class="mx-2" to="/instructorsreport" link>
     <v-icon left>mdi-calendar-range</v-icon> View All
@@ -18,7 +18,7 @@
     <v-btn v-else color="green" class="mx-2" to="/rangedetail" id="detail-btn" link>
     <v-icon left>mdi-account-details</v-icon> Detail by Day
     </v-btn> -->
-   </v-toolbar>
+   <!-- </v-toolbar> -->
    
    <v-dialog @keydown.esc="dialog = false" v-model="dialog">
     <v-date-picker

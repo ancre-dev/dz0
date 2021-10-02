@@ -11419,6 +11419,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -12291,6 +12292,16 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -35826,43 +35837,27 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "div",
+    { staticClass: "range-picker" },
     [
-      _c(
-        "v-toolbar",
-        { attrs: { flat: "" } },
-        [
-          _c("v-text-field", {
-            attrs: {
-              label: "Currently viewing data for",
-              "prepend-icon": "mdi-calendar",
-              readonly: ""
-            },
-            model: {
-              value: _vm.dateRangeText,
-              callback: function($$v) {
-                _vm.dateRangeText = $$v
-              },
-              expression: "dateRangeText"
-            }
-          }),
-          _vm._v(" "),
-          _c(
-            "v-btn",
-            {
-              attrs: { color: "primary", dark: "" },
-              on: {
-                click: function($event) {
-                  $event.stopPropagation()
-                  _vm.dialog = true
-                }
-              }
-            },
-            [_c("v-icon", [_vm._v("mdi-reload")]), _vm._v(" Change dates")],
-            1
-          )
-        ],
-        1
-      ),
+      _c("v-text-field", {
+        attrs: {
+          label: "Currently viewing data for",
+          "append-outer-icon": "mdi-calendar",
+          readonly: ""
+        },
+        on: {
+          click: function($event) {
+            _vm.dialog = true
+          }
+        },
+        model: {
+          value: _vm.dateRangeText,
+          callback: function($$v) {
+            _vm.dateRangeText = $$v
+          },
+          expression: "dateRangeText"
+        }
+      }),
       _vm._v(" "),
       _c(
         "v-dialog",
@@ -45049,9 +45044,13 @@ var render = function() {
       _c(
         "v-row",
         [
+          _c("v-col", { attrs: { cols: "12", md: "4" } }, [
+            _c("h1", [_vm._v("Component Checks")])
+          ]),
+          _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "4" } },
+            { staticClass: "inline-form", attrs: { cols: "12", md: "8" } },
             [
               _c("v-text-field", {
                 attrs: { "append-icon": "mdi-filter", label: "Type to filter" },
@@ -45062,15 +45061,10 @@ var render = function() {
                   },
                   expression: "filter"
                 }
-              })
+              }),
+              _vm._v(" "),
+              _c("RangePicker", { on: { reloadData: _vm.loadData } })
             ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "8" } },
-            [_c("RangePicker", { on: { reloadData: _vm.loadData } })],
             1
           )
         ],
@@ -46623,115 +46617,20 @@ var render = function() {
       ),
       _vm._v(" "),
       _c(
-        "v-toolbar",
-        { attrs: { flat: "" } },
-        [
-          _c("v-select", {
-            attrs: {
-              "max-width": "30%",
-              items: _vm.packers,
-              "item-text": "name",
-              "item-value": "id",
-              label: "Select Packer"
-            },
-            model: {
-              value: _vm.currentPacker,
-              callback: function($$v) {
-                _vm.currentPacker = $$v
-              },
-              expression: "currentPacker"
-            }
-          }),
-          _vm._v(" "),
-          _c("v-spacer")
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
         "v-row",
         [
           _c(
             "v-col",
             { attrs: { cols: "12", md: "6" } },
             [
-              _c(
-                "v-data-table",
-                {
-                  attrs: {
-                    headers: _vm.packingJobsbyRigHeaders,
-                    "no-data-text": "Select a Packer from the list above",
-                    items: _vm.jobsByPacker
-                  },
-                  scopedSlots: _vm._u([
-                    {
-                      key: "item.packDate",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _vm._v(
-                            "\n                                " +
-                              _vm._s(
-                                new Date(item.packDate).toLocaleString(
-                                  "en-AU",
-                                  {
-                                    timeZone: "UTC",
-                                    weekday: "short",
-                                    year: "numeric",
-                                    month: "short",
-                                    day: "numeric"
-                                  }
-                                )
-                              ) +
-                              "\n\n                      "
-                          )
-                        ]
-                      }
-                    }
-                  ])
-                },
-                [
-                  _vm._v(" "),
-                  _c("template", { slot: "body.append" }, [
-                    _c(
-                      "tr",
-                      { staticClass: "pink--text" },
-                      _vm._l(_vm.packingJobsbyRigHeaders, function(
-                        item,
-                        index
-                      ) {
-                        return _c("th", { staticClass: "title" }, [
-                          _vm._v(
-                            "\n" +
-                              _vm._s(
-                                index > 2
-                                  ? _vm.sum(_vm.jobsByPacker, item.value)
-                                  : " "
-                              ) +
-                              "\n                          "
-                          )
-                        ])
-                      }),
-                      0
-                    )
-                  ])
-                ],
-                2
-              )
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "6" } },
-            [
+              _c("v-subheader", [_vm._v("Packing Jobs by Date")]),
+              _vm._v(" "),
               _c(
                 "v-data-table",
                 {
                   attrs: {
                     headers: _vm.packingJobsHeaders,
-                    "no-data-text": "Select a Packer from the list above",
+                    "no-data-text": "Change the Date Period to see data",
                     items: _vm.packingjobs
                   },
                   scopedSlots: _vm._u([
@@ -46774,6 +46673,106 @@ var render = function() {
                               _vm._s(
                                 index > 0 && index <= 3
                                   ? _vm.sum(_vm.packingjobs, item.value)
+                                  : " "
+                              ) +
+                              "\n                          "
+                          )
+                        ])
+                      }),
+                      0
+                    )
+                  ])
+                ],
+                2
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "6" } },
+            [
+              _c("v-select", {
+                attrs: {
+                  "max-width": "30%",
+                  items: _vm.packers,
+                  "item-text": "name",
+                  "item-value": "id",
+                  label: "Select Packer"
+                },
+                model: {
+                  value: _vm.currentPacker,
+                  callback: function($$v) {
+                    _vm.currentPacker = $$v
+                  },
+                  expression: "currentPacker"
+                }
+              }),
+              _vm._v(" "),
+              _c(
+                "v-data-table",
+                {
+                  attrs: {
+                    headers: _vm.packingJobsbyRigHeaders,
+                    "no-data-text": "Select a Packer from the list above",
+                    items: _vm.jobsByPacker
+                  },
+                  scopedSlots: _vm._u([
+                    {
+                      key: "item.total",
+                      fn: function(ref) {
+                        var item = ref.item
+                        return [
+                          _c("span", { staticClass: "pink--text title" }, [
+                            _vm._v(_vm._s(item.total))
+                          ])
+                        ]
+                      }
+                    },
+                    {
+                      key: "item.packDate",
+                      fn: function(ref) {
+                        var item = ref.item
+                        return [
+                          _vm._v(
+                            "\n                                " +
+                              _vm._s(
+                                new Date(item.packDate).toLocaleString(
+                                  "en-AU",
+                                  {
+                                    timeZone: "UTC",
+                                    weekday: "short",
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric"
+                                  }
+                                )
+                              ) +
+                              "\n\n                      "
+                          )
+                        ]
+                      }
+                    }
+                  ])
+                },
+                [
+                  _vm._v(" "),
+                  _vm._v(" "),
+                  _c("template", { slot: "body.append" }, [
+                    _c(
+                      "tr",
+                      { staticClass: "pink--text" },
+                      _vm._l(_vm.packingJobsbyRigHeaders, function(
+                        item,
+                        index
+                      ) {
+                        return _c("th", { staticClass: "title" }, [
+                          _vm._v(
+                            "\n" +
+                              _vm._s(
+                                index > 1
+                                  ? _vm.sum(_vm.jobsByPacker, item.value)
                                   : " "
                               ) +
                               "\n                          "
@@ -46998,7 +46997,7 @@ var render = function() {
         [
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "4" } },
+            { attrs: { cols: "12", md: "6" } },
             [
               _c("v-text-field", {
                 attrs: { "append-icon": "mdi-filter", label: "Type to filter" },
@@ -47016,7 +47015,7 @@ var render = function() {
           _vm._v(" "),
           _c(
             "v-col",
-            { attrs: { cols: "12", md: "8" } },
+            { attrs: { cols: "12", md: "6" } },
             [_c("RangePicker", { on: { reloadData: _vm.loadData } })],
             1
           )

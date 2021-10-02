@@ -5,15 +5,16 @@
         <v-row>
 
                 <v-col cols="12" md="4">
-         
+                  <h1>Component Checks</h1>
+                  
+                </v-col>
+                <v-col cols="12" md="8" class="inline-form">
                   <v-text-field
                        v-model="filter"
                        append-icon="mdi-filter"
                        label="Type to filter"
                        
                      ></v-text-field>
-                </v-col>
-                <v-col cols="12" md="8">
                   <RangePicker @reloadData="loadData"/>
                 </v-col>
               </v-row>

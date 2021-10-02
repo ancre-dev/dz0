@@ -32,6 +32,7 @@ class FlightController extends Controller
         ->leftJoin('pilots', 'pilots.id', '=', 'flights.pilot_id')
         ->leftJoin('plains', 'plains.id', '=', 'flights.plain_id')
         ->whereDate('flights.created_at', '=', $filter_date)
+        ->orderBy('number')
             ->get();
 
   

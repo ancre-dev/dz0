@@ -594,7 +594,6 @@ public function storeWalkin($uuid)
       $jumpers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->whereDate('startTime', '=', date('Y-m-d'))
-            //->where('customer_id',[297])
             ->where('jumps.status', '=', 4)
             ->get([
               'customer_id', 

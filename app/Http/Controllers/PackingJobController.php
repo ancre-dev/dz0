@@ -108,7 +108,7 @@ class PackingJobController extends Controller
 
     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-     $cols = 'packers.id, packs.packDate';
+     $cols = 'packers.id, packs.packDate, SUM(packs.jobs) as total';
 
         $rigs = Rig::where('status',1)->each(function($r) use (&$cols){
 

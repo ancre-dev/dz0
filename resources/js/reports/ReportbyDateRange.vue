@@ -211,51 +211,21 @@
                   </template>
                     </v-data-table>
 
-            <v-toolbar flat>
-              <v-select max-width="30%"  v-model="currentPacker"
-                                            :items="packers"
-                                            
-                                            item-text="name"
-                                            item-value="id"
-                                            label="Select Packer"
-                                            >
-                                            </v-select>
+            <!-- <v-toolbar flat>
+              
                                             <v-spacer></v-spacer>
-            </v-toolbar>
+            </v-toolbar> -->
 
 
 <v-row>
 
-
-    <v-col cols="12" md="6">
-                  
-        <v-data-table 
-                      :headers="packingJobsbyRigHeaders" 
-                      no-data-text="Select a Packer from the list above"
-                      :items="jobsByPacker">
-                       <template v-slot:item.packDate="{ item }">
-                                {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
-
-                      </template>
-                     <template slot="body.append">
-                          <tr class="pink--text">
-                              <th v-for="(item, index) in packingJobsbyRigHeaders" class="title">
-{{ index > 2 ? sum(jobsByPacker, item.value) : " " }}
-                          </th>
-                              
-                          </tr>
-                      </template>
-                  </v-data-table>
-      
-                </v-col>
-
                 <v-col cols="12" md="6">
          
-                  
+                 <v-subheader>Packing Jobs by Date</v-subheader> 
 
             <v-data-table 
                       :headers="packingJobsHeaders" 
-                      no-data-text="Select a Packer from the list above"
+                      no-data-text="Change the Date Period to see data"
                       :items="packingjobs">
                        <template v-slot:item.packDate="{ item }">
                                 {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
@@ -273,6 +243,46 @@
 
 
                 </v-col>
+
+
+    <v-col cols="12" md="6">
+
+    <v-select max-width="30%"  v-model="currentPacker"
+                                            :items="packers"
+                                            
+                                            item-text="name"
+                                            item-value="id"
+                                            label="Select Packer"
+                                            >
+                                            </v-select>
+                  
+        <v-data-table 
+                      :headers="packingJobsbyRigHeaders" 
+                      no-data-text="Select a Packer from the list above"
+                      :items="jobsByPacker">
+
+                      
+
+                      <template v-slot:item.total="{ item }">
+                      <span class="pink--text title">{{ item.total }}</span>
+                    </template>
+
+                       <template v-slot:item.packDate="{ item }">
+                                {{new Date(item.packDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+
+                      </template>
+                     <template slot="body.append">
+                          <tr class="pink--text">
+                              <th v-for="(item, index) in packingJobsbyRigHeaders" class="title">
+{{ index > 1 ? sum(jobsByPacker, item.value) : " " }}
+                          </th>
+                              
+                          </tr>
+                      </template>
+                  </v-data-table>
+      
+                </v-col>
+
                 
               </v-row>
 
@@ -495,7 +505,6 @@
 
             })
 
-
             this.$store.dispatch('fetchLogsbyPlain', {
                 range : range
             })
@@ -527,8 +536,6 @@
            return this.detail.filter(detail => detail.id == id)
 
         }
-
-           
 
         
         }
