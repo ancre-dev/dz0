@@ -11006,6 +11006,12 @@ p.extras {
 
   .range-picker {
     min-width: 50%;
+    cursor: pointer;
+  }
+
+  .range-picker .v-text-field > .v-input__control > .v-input__slot,
+  .range-picker .v-text-field > .v-input__control > .v-input__slot input {
+    cursor: pointer;
   }
 
   .inline-form .v-input {

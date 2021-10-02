@@ -85,12 +85,12 @@
                           </v-list-item>
 
                         </v-list-group>
-                      <v-list-item to="/results" link>
+                     <!--  <v-list-item to="/results" link>
                             <v-list-item-action>
                               <v-icon>mdi-magnify</v-icon>    
                             </v-list-item-action>
                             <v-list-item-content>Old Search</v-list-item-content>
-                        </v-list-item>
+                        </v-list-item> -->
                         
                     </v-list>
 

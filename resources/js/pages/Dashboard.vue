@@ -63,10 +63,10 @@
             header : "Check-in", 
             items : [
               // { path: '/customers', title: 'Customers' },
+              { title: 'Packages',  path : 'Products' },
               { path: '/agents', title: 'Agents' },
               { path: '/addons', title: 'Addons' },
               { path: '/merch', title: 'Merch Stock' },
-              { path: '/resources', title: 'Resources' },
               //{ path: '/components', title: 'Rig Components' },
             ]
            },
@@ -77,6 +77,7 @@
               { path: '/pilots', title: 'Pilots' },
               { path: '/packers', title: 'Packers' },
               { path: '/aircrafts', title: 'Aircrafts' },
+              { path: '/resources', title: 'Resources' },
               // { path: '/rigs', title: 'Rigs' },
               ]
            },
@@ -93,12 +94,12 @@
           //     { path : 'resourceslog', title : 'Oil and Fuel Logs' }
           //   ]
           // },
-          { 
-            header : "Bookeo", 
-            items : [
-              { title: 'Packages',  path : 'Products' },
-              ]
-            }
+          // { 
+          //   header : "Bookeo", 
+          //   items : [
+          //     { title: 'Packages',  path : 'Products' },
+          //     ]
+          //   }
         ],
 
         uuid : this.$store.state.uuid

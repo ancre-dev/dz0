@@ -9,8 +9,8 @@
 
                   <v-text-field
                      v-model="name"
-                     append-icon="mdi-magnify"
-                     label="Jumper's name"
+                     prepend-icon="mdi-parachute"
+                     label="Filter Jumps"
                      
                    ></v-text-field>
                   

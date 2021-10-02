@@ -10,15 +10,6 @@
             readonly
           ></v-text-field>
 
-   <!-- <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-reload</v-icon> Change dates</v-btn> -->
-
-<!-- <v-btn v-if="isByDay" color="green" class="mx-2" to="/instructorsreport" link>
-    <v-icon left>mdi-calendar-range</v-icon> View All
-    </v-btn>
-    <v-btn v-else color="green" class="mx-2" to="/rangedetail" id="detail-btn" link>
-    <v-icon left>mdi-account-details</v-icon> Detail by Day
-    </v-btn> -->
-   <!-- </v-toolbar> -->
    
    <v-dialog @keydown.esc="dialog = false" v-model="dialog">
     <v-date-picker
@@ -52,21 +43,6 @@ import { mapState } from 'vuex'
 
     computed: {
 
-      // range : {
-      //   get() {
-      //         return this.$route.name == 'pckgsales' ? this.getCurrentMonth() : this.getDefaultWeek() 
-          
-      //       },
-
-      //     set(item) {
-      //       return item
-      //     }
-      //     },
-
-
-      isByDay () {
-        return this.$route.name == 'rangedetail'
-      },
 
 
       dateRangeText () {

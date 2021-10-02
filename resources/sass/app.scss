@@ -51,7 +51,10 @@ p.extras { max-width: 110px; }
 
  .inline-form { display: flex; justify-content: space-around; }
 
- .range-picker { min-width: 50% }
+ .range-picker { min-width: 50%; cursor: pointer; }
+ .range-picker .v-text-field>.v-input__control>.v-input__slot,
+ .range-picker .v-text-field>.v-input__control>.v-input__slot input
+  { cursor: pointer; }
 
  // fieldset
  .inline-form .v-input { max-width: 47% }
@@ -60,7 +63,8 @@ p.extras { max-width: 110px; }
  .inline-form.input-3 .v-input { max-width: 30% }
  .inline-form.input-38 .v-input { max-width: 38% }
 
-.inline-form .range-picker .v-input { max-width: 100% }
+.inline-form .range-picker .v-input { max-width: 100%; } 
+
 
  .fixed-bar .inline-form { width: 100% }
 /*.inline-form .v-input {max-width: 27%}*/

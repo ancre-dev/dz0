@@ -4,15 +4,11 @@
 
         <v-row>
 
-                <v-col cols="12" md="4">
-                  <h1>Component Checks</h1>
-                  
-                </v-col>
-                <v-col cols="12" md="8" class="inline-form">
+                <v-col cols="12" md="12" class="inline-form">
                   <v-text-field
                        v-model="filter"
-                       append-icon="mdi-filter"
-                       label="Type to filter"
+                       prepend-icon="mdi-folder-cog-outline"
+                       label="Filter Component Checks"
                        
                      ></v-text-field>
                   <RangePicker @reloadData="loadData"/>

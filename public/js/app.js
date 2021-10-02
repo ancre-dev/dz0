@@ -4328,15 +4328,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -4348,17 +4339,6 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {//this.range = this.getDefaultWeek()
   },
   computed: {
-    // range : {
-    //   get() {
-    //         return this.$route.name == 'pckgsales' ? this.getCurrentMonth() : this.getDefaultWeek() 
-    //       },
-    //     set(item) {
-    //       return item
-    //     }
-    //     },
-    isByDay: function isByDay() {
-      return this.$route.name == 'rangedetail';
-    },
     dateRangeText: function dateRangeText() {
       return this.range.join(' ~ '); //return this.$store.getters.dateRangeText
     }
@@ -5925,6 +5905,9 @@ __webpack_require__.r(__webpack_exports__);
         header: "Check-in",
         items: [// { path: '/customers', title: 'Customers' },
         {
+          title: 'Packages',
+          path: 'Products'
+        }, {
           path: '/agents',
           title: 'Agents'
         }, {
@@ -5933,9 +5916,6 @@ __webpack_require__.r(__webpack_exports__);
         }, {
           path: '/merch',
           title: 'Merch Stock'
-        }, {
-          path: '/resources',
-          title: 'Resources'
         } //{ path: '/components', title: 'Rig Components' },
         ]
       }, {
@@ -5952,9 +5932,12 @@ __webpack_require__.r(__webpack_exports__);
         }, {
           path: '/aircrafts',
           title: 'Aircrafts'
+        }, {
+          path: '/resources',
+          title: 'Resources'
         } // { path: '/rigs', title: 'Rigs' },
         ]
-      }, //  {
+      } //  {
       //   header : "Reports", 
       //   items : [
       //     { path: '/instructorsreport', title: 'Loads and Jumps' },
@@ -5967,13 +5950,13 @@ __webpack_require__.r(__webpack_exports__);
       //     { path : 'resourceslog', title : 'Oil and Fuel Logs' }
       //   ]
       // },
-      {
-        header: "Bookeo",
-        items: [{
-          title: 'Packages',
-          path: 'Products'
-        }]
-      }],
+      // { 
+      //   header : "Bookeo", 
+      //   items : [
+      //     { title: 'Packages',  path : 'Products' },
+      //     ]
+      //   }
+      ],
       uuid: this.$store.state.uuid
     };
   }
@@ -11385,10 +11368,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
 //
 //
 //
@@ -34891,21 +34870,6 @@ var render = function() {
                   })
                 ],
                 2
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-item",
-                { attrs: { to: "/results", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-magnify")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [_vm._v("Old Search")])
-                ],
-                1
               )
             ],
             1
@@ -40377,8 +40341,8 @@ var render = function() {
                 [
                   _c("v-text-field", {
                     attrs: {
-                      "append-icon": "mdi-magnify",
-                      label: "Jumper's name"
+                      "prepend-icon": "mdi-parachute",
+                      label: "Filter Jumps"
                     },
                     model: {
                       value: _vm.name,
@@ -45044,16 +45008,15 @@ var render = function() {
       _c(
         "v-row",
         [
-          _c("v-col", { attrs: { cols: "12", md: "4" } }, [
-            _c("h1", [_vm._v("Component Checks")])
-          ]),
-          _vm._v(" "),
           _c(
             "v-col",
-            { staticClass: "inline-form", attrs: { cols: "12", md: "8" } },
+            { staticClass: "inline-form", attrs: { cols: "12", md: "12" } },
             [
               _c("v-text-field", {
-                attrs: { "append-icon": "mdi-filter", label: "Type to filter" },
+                attrs: {
+                  "prepend-icon": "mdi-folder-cog-outline",
+                  label: "Filter Component Checks"
+                },
                 model: {
                   value: _vm.filter,
                   callback: function($$v) {
@@ -47000,7 +46963,10 @@ var render = function() {
             { attrs: { cols: "12", md: "6" } },
             [
               _c("v-text-field", {
-                attrs: { "append-icon": "mdi-filter", label: "Type to filter" },
+                attrs: {
+                  "prepend-icon": "mdi-currency-usd",
+                  label: "Filter transactions"
+                },
                 model: {
                   value: _vm.filter,
                   callback: function($$v) {
@@ -111104,10 +111070,8 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
   }, {
     path: '/manifest',
     component: _pages_Manifest__WEBPACK_IMPORTED_MODULE_14__["default"]
-  }, {
-    path: '/results',
-    component: _pages_Results__WEBPACK_IMPORTED_MODULE_15__["default"]
-  }, {
+  }, //{ path: '/results', component: Results },
+  {
     path: '/settings',
     component: _pages_Dashboard__WEBPACK_IMPORTED_MODULE_16__["default"]
   }, {

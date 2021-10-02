@@ -8,8 +8,8 @@
          
                   <v-text-field
                        v-model="filter"
-                       append-icon="mdi-filter"
-                       label="Type to filter"
+                       prepend-icon="mdi-currency-usd"
+                       label="Filter transactions"
                        
                      ></v-text-field>
                 </v-col>
