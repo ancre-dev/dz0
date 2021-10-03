@@ -5,8 +5,8 @@
     <v-text-field
             v-model="dateRangeText"
             label="Currently viewing data for"
-            append-outer-icon="mdi-calendar"
-            @click="dialog = true"
+            append-icon="mdi-calendar"
+            @click:append="dialog = true"
             readonly
           ></v-text-field>
 
@@ -75,9 +75,6 @@ import { mapState } from 'vuex'
 
             loadData(range) { this.$emit('reloadData', range) }
         }
-        
-     
-    
     
   }
 </script>

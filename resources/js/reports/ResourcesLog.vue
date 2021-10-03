@@ -4,11 +4,16 @@
 
         <v-row>
 
-                <v-col cols="12" md="4">
+                <v-col cols="12" md="6">
          
-                  
+                  <v-text-field
+                       v-model="filter"
+                       append-icon="mdi-filter"
+                       label="Type to filter Purchases"
+                       
+                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" md="8">
+                <v-col cols="12" md="6">
                   <RangePicker @reloadData="loadData"/>
                 </v-col>
               </v-row>
@@ -16,18 +21,13 @@
 
                  
               <v-row>
-                <v-col cols="12" md="6">
-                  <v-text-field
-                       v-model="filterOil"
-                       append-icon="mdi-filter"
-                       label="Type to filter the Oil Log"
-                       
-                     ></v-text-field>
+                <v-col cols="12">
+                  
                   <!-- <v-subheader>Oil</v-subheader> -->
                   <v-data-table 
-                      :search="filterOil"
+                      :search="filter"
                       :headers="headers" 
-                      :items="oil_log" item-key="id"
+                      :items="resources_logs" item-key="id"
                       :items-per-page="30"
                       >
                        <template v-slot:item.checkDate="{ item }">
@@ -35,20 +35,21 @@
                       </template>
                 
                       <template v-slot:item.qty="{ item }">
-                      <span >{{item.qty}} qts</span>
+                      <span>{{item.qty}} {{ item.resource.unit }}</span>
                     </template>
                      
                   </v-data-table>
+                  Merch Purchases coming soon
                 </v-col>
                 
-                <v-col cols="12" md="6">
+                <!-- <v-col cols="12" md="6">
                   <v-text-field
                        v-model="filterFuel"
                        append-icon="mdi-filter"
                        label="Type to filter the Fuel Log"
                        
                      ></v-text-field>
-                <!-- <v-subheader>Fuel</v-subheader> -->
+                
                   <v-data-table 
                       :search="filterFuel"
                       :headers="headers" 
@@ -64,7 +65,7 @@
                     </template>
                      
                   </v-data-table>
-                </v-col>
+                </v-col> -->
               </v-row>
             </v-main>
     
@@ -88,11 +89,12 @@
             return {
 
 
-              filterOil : '',
+              filter : '',
               filterFuel : '',
 
               headers : [
-              {text : "Date", align: 'left', value: "checkDate", sortable : true },
+              { text : "Date", align: 'left', value: "checkDate", sortable : true },
+              { text : "Item", align: 'left', value: "resource.name", sortable : true },
               {text : "Qty", align: 'left', value: "qty", sortable : true },
 
               ]

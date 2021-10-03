@@ -11009,11 +11009,6 @@ p.extras {
     cursor: pointer;
   }
 
-  .range-picker .v-text-field > .v-input__control > .v-input__slot,
-  .range-picker .v-text-field > .v-input__control > .v-input__slot input {
-    cursor: pointer;
-  }
-
   .inline-form .v-input {
     max-width: 47%;
   }
@@ -11041,10 +11036,6 @@ p.extras {
   .fixed-bar .inline-form {
     width: 100%;
   }
-
-  /*.inline-form .v-input {max-width: 27%}*/
-
-  /*.inline-form div.range-picker .v-input.v-input--is-readonly { max-width:  inherit; }*/
 
   .filters .v-input {
     max-width: 19%;

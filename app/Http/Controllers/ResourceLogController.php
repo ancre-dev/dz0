@@ -20,7 +20,7 @@ class ResourceLogController extends Controller
 
 //DB::enableQueryLog(); // Enable query log
       
-    return ResourceLogs::whereRaw('date(resource_logs.created_at) >= "'.$filter->range[0].'" AND date(resource_logs.created_at) <= "'.$filter->range[1].'"')
+    return ResourceLogs::with('resource')->whereRaw('date(resource_logs.created_at) >= "'.$filter->range[0].'" AND date(resource_logs.created_at) <= "'.$filter->range[1].'"')
         ->get([DB::raw('date(resource_logs.created_at) as checkDate'), 'qty','resource_id']);
 
       //  dd(DB::getQueryLog());

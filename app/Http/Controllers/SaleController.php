@@ -140,7 +140,7 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         LEFT JOIN customers c ON c.id = bills.customer_id
         LEFT JOIN jumps j ON j.customer_id = c.id
         
-        WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'"';
+        WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'" ORDER BY date(bills.created_at) DESC';
 
         return DB::select( DB::raw($allTransactionsQ));
 

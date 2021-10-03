@@ -3,7 +3,7 @@
 <section>
 <v-toolbar flat dense color="blue-grey lighten-5" class="report_bar">
     <v-toolbar-title>
-      Total Sales: ${{totalSales}}
+      Total: ${{totalSales}}
           </v-toolbar-title>
           <v-spacer></v-spacer>
           

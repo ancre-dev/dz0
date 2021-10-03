@@ -122,8 +122,8 @@
                     //{ path: '/dailyreport', title: 'Daily Report' },
                     { path: '/dailyreportrange', title: 'Totals by Date'},
                     { path : '/pckgsales', title : 'Packages Sales by Source' },
-                    { path : 'componentslog', title : 'Components Log' },
-                    { path : 'resourceslog', title : 'Oil and Fuel Logs' }
+                    { path : 'componentslog', title : 'Rig Components Log' },
+                    { path : 'resourceslog', title : 'Purchases' }
                   ]
                 },
     })

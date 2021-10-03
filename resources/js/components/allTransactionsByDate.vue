@@ -7,7 +7,7 @@
                 class="blue--text"
                 @click="dialog = true"
               >
-                All Transactions
+               <v-icon>mdi-currency-usd</v-icon>Transactions
               </v-btn>
   <v-dialog v-model="dialog" 
   scrollable
