@@ -15,8 +15,9 @@ class PilotController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
+        var_dump($request->user());
         return Pilot::orderBy('status','DESC')->get();
     }
 
@@ -28,6 +29,9 @@ class PilotController extends Controller
      */
     public function store(Request $request)
     {
+
+
+
         return Pilot::create($request->all());
     }
 

@@ -30,7 +30,7 @@ FROM `aircraft_logs` L1
 LEFT JOIN flights F ON L1.loadDate = DATE(F.created_at) AND F.status = 4
 LEFT JOIN pilots P ON F.pilot_id = P.id 
 WHERE DATE(L1.loadDate) between '".$filter->range[0]."' and '".$filter->range[1]."'
-GROUP BY DATE(L1.loadDate), F.pilot_id";
+GROUP BY DATE(L1.loadDate), F.pilot_id ORDER BY DATE(F.created_at) DESC";
 
         return DB::select( DB::raw($q));
 
