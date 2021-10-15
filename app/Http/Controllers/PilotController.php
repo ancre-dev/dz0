@@ -17,7 +17,6 @@ class PilotController extends Controller
      */
     public function index(Request $request)
     {
-        var_dump($request->user());
         return Pilot::orderBy('status','DESC')->get();
     }
 

@@ -16,7 +16,7 @@ import Merch from './pages/Merch'
 import Pilot from './pages/Pilot'
 import Plain from './pages/Plain'
 import Manifest from './pages/Manifest'
-//import Results from './pages/Results'
+import Results from './pages/Results'
 import Dashboard from './pages/Dashboard'
 import Product from './pages/Product'
 //import Cart from './pages/Cart'
@@ -55,7 +55,7 @@ export default new VueRouter({
         { path: '/pilots', component: Pilot },
         { path: '/aircrafts', component: Plain },
         { path: '/manifest', component: Manifest },
-        //{ path: '/results', component: Results },
+        { path: '/results', component: Results },
         { path: '/settings', component: Dashboard },
         { path: '/products', component: Product },
         // { path: '/cart/:customer_id', component: Cart,  props: true },

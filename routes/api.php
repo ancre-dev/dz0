@@ -99,7 +99,7 @@ Route::apiResource('/merch', 'MerchController');
 
 Route::apiResource('/instructors', 'InstructorController');
 Route::apiResource('/jumpTypes', 'JumpTypeController');
-Route::apiResource('/customers', 'CustomerController');
+//Route::apiResource('/customers', 'CustomerController');
 Route::apiResource('/jumps', 'JumpController');
 Route::apiResource('/pilots', 'PilotController');
 Route::apiResource('/plains', 'PlainController');
