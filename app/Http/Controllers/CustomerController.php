@@ -29,7 +29,7 @@ class CustomerController extends Controller
     public function index()
     {
 
-      //DB::enableQueryLog(); // Enable query log
+      DB::enableQueryLog(); // Enable query log
       //dd(DB::getQueryLog());
 
         //  Customer::with(['jumps' => function ($query) {
@@ -52,7 +52,7 @@ class CustomerController extends Controller
 
 
         return $customers;
-//dd(DB::getQueryLog());
+dd(DB::getQueryLog());
 
     }
 
