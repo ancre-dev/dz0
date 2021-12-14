@@ -45,7 +45,7 @@ class JumpController extends Controller
 
             $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-//  DB::enableQueryLog(); // Enable query log
+  DB::enableQueryLog(); // Enable query log
 
 
             $customers = DB::table('jumps')
@@ -370,11 +370,11 @@ LEFT JOIN jumps ON  jumps.customer_id = customers.id
 WHERE date(startTime) < CURDATE()
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) ASC) LIMIT 30';
-//DB::enableQueryLog(); // Enable query log
+DB::enableQueryLog(); // Enable query log
             $jumps = DB::select( DB::raw($q));
 
              $jumps = collect($jumps)->unique('id');
- //dd(DB::getQueryLog());
+dd(DB::getQueryLog());
             return $jumps->values()->all();
 
 

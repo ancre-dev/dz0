@@ -127,27 +127,6 @@
                 this.dialog = true
             },
 
-            // createAddon() {
-            
-            // axios.post('/api/merch', this.editedItem)
-            //     .then( response => {
-
-            //          var new_row = {
-            //         'name': response.data.name,
-            //         'price': response.data.price,
-                    
-            //         }
-                    
-            //         this.dialog = false;
-            //         this.addons.push(new_row);
-            //         this.$refs.form.reset();
-                    
-            //     })
-            //     .catch( err => {
-            //         console.log( err )
-            //     })
-            // },
-
 
              save () {
 

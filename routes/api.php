@@ -92,7 +92,6 @@ Route::get('/packing_jobs/detailbypacker', 'PackingJobController@detailbypacker'
 
 Route::get('sales/transactions', 'SaleController@transactions');
 
-
 Route::apiResource('/agents', 'AgentController');
 Route::apiResource('/addons', 'AddonController');
 Route::apiResource('/merch', 'MerchController');

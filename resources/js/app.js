@@ -9,8 +9,6 @@ window.Vue = require('vue');
 
 Vue.config.productionTip = false
 
-
-
 Vue.use(Vuetify)
 
 Date.prototype.addDays = function (days) {
