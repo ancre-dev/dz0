@@ -12,8 +12,8 @@
             </v-container>
         </v-main>
 
-        <v-footer color="blue-grey lighten-2" app>
-            <span class="white--text">&copy; 2020</span>
+        <v-footer color="blue-grey lighten-3" app>
+            <span class="white--text">&copy; 2021</span> Beta
         </v-footer>
     </v-app>
 </template>
