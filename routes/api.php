@@ -18,43 +18,50 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
+Route::get('/getroutes', function(){
+
+  Artisan::call('route:list --json', array());
+  $output = Artisan::output();
+
+
+  dd(json_decode($output));
+});
+
+
 Route::group(['middleware' => ['auth:sanctum']], function() {
 
 
-    Route::get('jumps/totals', 'JumpController@totals');
-    Route::get('jumps/totalsbysource', 'JumpController@totalsbysource');
+    Route::get('jumps/totals', 'JumpController@totals')->name('total-jumps');
+    Route::get('jumps/totalsbysource', 'JumpController@totalsbysource')->name('package-sales');
 
-    Route::get('flights/totals', 'FlightController@totals');
+    Route::get('flights/totals', 'FlightController@totals')->name('total-loads');
 
-    Route::get('jumps/search', 'JumpController@search');
-    Route::get('jumps/canceled', 'JumpController@canceled');
-    Route::put('jumps/cancel/{id}', 'JumpController@cancel');
-    Route::get('jumps/{status}', 'JumpController@index');//booked or checked in
-    Route::put('jumps/reschedule/{id}', 'JumpController@reschedule');
-    Route::put('flights/depart/{id}', 'FlightController@depart');
-    Route::put('flights/land/{id}', 'FlightController@land');
-    Route::put('flights/unland/{id}', 'FlightController@unland');
-    Route::put('flights/cancel/{id}', 'FlightController@cancel');
-    Route::get('flights/{date}', 'FlightController@index');
-
-
-    Route::post('jumps/assign/{id}', 'JumpController@assign');
-    Route::post('jumps/unassign/{id}', 'JumpController@unassign');
-    Route::post('jumps/assignInstructor/{id}', 'JumpController@assignInstructor');
-    Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor');
+    Route::get('jumps/search', 'JumpController@search')->name('search-jumps');
+    
+    Route::put('jumps/cancel/{id}', 'JumpController@cancel')->name('cancel-jump');
+    Route::get('jumps/{status}', 'JumpController@index')->name('active-jumps');//booked or checked in
+    Route::put('jumps/reschedule/{id}', 'JumpController@reschedule')->name('reschedule-jump');
+    Route::put('flights/depart/{id}', 'FlightController@depart')->name('depart-jump');
+    Route::put('flights/land/{id}', 'FlightController@land')->name('land-jump');
+    Route::put('flights/unland/{id}', 'FlightController@unland')->name('unland-jump');
+    Route::put('flights/cancel/{id}', 'FlightController@cancel')->name('cancel-flight');
+    Route::get('flights/{date}', 'FlightController@index')->name('loads-by-date');
 
 
-    Route::post('customers/{uuid}', 'CustomerController@store');
+    Route::post('jumps/assign/{id}', 'JumpController@assign')->name('assign-jump');
+    Route::post('jumps/unassign/{id}', 'JumpController@unassign')->name('unassign-jump');
+    Route::post('jumps/assignInstructor/{id}', 'JumpController@assignInstructor')->name('assign-instructor');
+    Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor')->name('remove-instructor');
 
-    Route::get('customers/setBillTimes', 'CustomerController@setBillTimes');
-    Route::put('customers/sendCertificates', 'CustomerController@sendCertificates');
 
+    Route::post('customers/{uuid}', 'CustomerController@store')->name('create-customer');
 
-    Route::get('/customers/withaddons', 'CustomerController@withaddons');
-    Route::get('/merch/{by}', 'MerchController@index');
-    Route::get('customers/search', 'CustomerController@search');
-    Route::get('customers/getmerch/{id}', 'CustomerController@getmerch');
-    Route::put('customers/shop/{id}', 'CustomerController@shop');
+    Route::put('customers/sendCertificates', 'CustomerController@sendCertificates')->name('send-certificates');
+
+    Route::get('/merch/{by}', 'MerchController@index')->name('get-merch-by');
+    Route::get('customers/search', 'CustomerController@search')->name('search-customers');
+    Route::get('customers/getmerch/{id}', 'CustomerController@getmerch')->name('get-customer-merch');
+    Route::put('customers/shop/{id}', 'CustomerController@shop')->name('charge-customer');
     Route::put('customers/void/{id}', 'CustomerController@void');
     Route::put('customers/refundJump/{id}', 'CustomerController@refundJump');
     Route::put('customers/payTogether', 'CustomerController@payTogether');
