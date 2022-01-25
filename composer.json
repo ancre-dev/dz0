@@ -17,7 +17,8 @@
         "laravel/sanctum": "^2.14",
         "laravel/tinker": "^2.0",
         "laravel/ui": "^3.0",
-        "mikehaertl/php-pdftk": "^0.9.0"
+        "mikehaertl/php-pdftk": "^0.9.0",
+        "silber/bouncer": "v1.0.0-rc.11"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",

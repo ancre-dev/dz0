@@ -13,7 +13,7 @@
         </v-main>
 
         <v-footer color="blue-grey lighten-2" app>
-            <span class="white--text">&copy; 2021</span> Beta
+            <span class="white--text">&copy; 2021 Beta</span> 
         </v-footer>
     </v-app>
 </template>
@@ -22,6 +22,7 @@
 import NavBar from './NavBar.vue'
 
 export default {
+
      components: { 
          NavBar
      },
@@ -33,20 +34,24 @@ export default {
     }),
 
     created() {
-        this.$store.state.uuid = this.user
+
+
+        this.$store.state.uuid = this.user.client_id
         
         if ( this.$store.state.products.length == 0)
         this.$store.dispatch('fetchProducts')
+  
         
-        //this.$store.state.range = this.getDefaultWeek()
-        
-        //console.log( this.$store.state.uuid )
+    },
 
-        
-    }, 
+    // watch : {
+
+    //     $route: handler ()
+
+    // }
 }
 </script>
 
-<style>
+<!-- <style>
 
-</style>
+</style> -->

@@ -51,7 +51,7 @@
   </v-card>
 </template>
 
-<style> div.dashboard { display: flex; flex-wrap: wrap; } </style>
+
 
 <script>
   export default {
@@ -81,6 +81,13 @@
               // { path: '/rigs', title: 'Rigs' },
               ]
            },
+           { 
+            header : "Users Management", 
+            items : [
+              // { title: 'Packages',  path : 'Products' },
+              ]
+            }
+
           //  {
           //   header : "Reports", 
           //   items : [

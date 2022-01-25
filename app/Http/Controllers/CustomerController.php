@@ -253,7 +253,9 @@ class CustomerController extends Controller
     }
 
 
-public function storeWalkin($uuid)
+
+    public function storeWalkin($uuid)
+
     {
 
         $client = Client::find($uuid);
@@ -621,82 +623,6 @@ public function storeWalkin($uuid)
 
 
 
-    public function withaddons()
-    {
-
-      
-    $customer_fields = ['fullName', 'emailAddress', 'phoneNumber', 'gender', 'dateOfBirth','address1', "city","countryCode","state","postcode", 'weight','height'];
-
-
-    $jump_fields = ['status', 'discount', 'productName', 'jumps.code', 'jumps.price', 'bookingNumber', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'jumps.paymentMethod', 'transport','jumps.notes', 'creationAgent', 'jumps.group'];
-
-
-    $billItems = "GROUP_CONCAT(CONCAT('{ id : "."', bills.id, '"." ,  paymentStatus : ', bills.paymentStatus, '"." , notes : "."', bills.notes, '"." , price : "."', bills.price, '"." , category : "."', merches.category, '"." , merch_id : "."', merches.id, '"." }'))";
-
-
-
-     $q1 = "(SELECT jumps.id, jumps.startTime, customers.id as customer_id, ". $billItems ." as billItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
-    FROM `customers`
-    LEFT JOIN jumps ON  jumps.customer_id = customers.id AND jumps.status != 1
-    left JOIN bills ON bills.customer_id = customers.id
-    left join merches on merches.id = bills.merch_id 
-    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1 AND ((merches.category != 'pckg' AND bills.paymentStatus = 'paid') OR bills.paymentStatus = 'credit')
-    GROUP BY bills.customer_id, jumps.id
-    ORDER BY DATE(jumps.startTime) ASC)
-    UNION
-    (SELECT jumps.id,  jumps.startTime, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, " .implode(",", $customer_fields) .", ".implode(",", $jump_fields)." 
-    FROM `customers`
-    LEFT JOIN jumps ON  jumps.customer_id = customers.id
-
-    WHERE date(startTime) = '".date('Y-m-d')."' AND jumps.status != 1
-    GROUP BY jumps.id
-     ORDER BY date(jumps.startTime) ASC)";
-
-            
-     //return $q1;
-      //DB::enableQueryLog(); // Enable query log
-      $jumps = DB::select( DB::raw($q1));
-      //dd(DB::getQueryLog()); 
-            $jumps = collect($jumps)->unique('id');
-
-            $jumps->map(function ($c) {
-
-                $b = $c->billItems;
-                
-                $b = str_replace('{ ', '{"', $b);
-                $b = str_replace(' : ', '":"', $b);
-                $b = str_replace(', ', '","', $b);
-                $b = str_replace(' }', '"}', $b);
-                $b ="[". $b . "]";
-              
-                $b = json_decode($b);
-                
-                $purchased = [];
-
-                foreach ($b as $item) {
-
-                    $trimed = [];
-
-
-                    foreach ($item as $key => $value) {
-
-                        $trimed[trim($key)] = trim($value);
-                    }
-
-                    $purchased[] = $trimed;
-                }
-                
-                 $c->billItems = $purchased;
-
-            }); 
-
-            return $jumps->values()->all();
-            
-
-    }
-
-
-
  /**
      * Update the specified resource in storage.
      *
@@ -838,29 +764,29 @@ public function storeWalkin($uuid)
 
 
 
-    public function setBillTimes() {
+    // public function setBillTimes() {
 
 
-        $jumps = DB::table('jumps')->whereDate('startTime', '<=', '2021-01-23')->get();
+    //     $jumps = DB::table('jumps')->whereDate('startTime', '<=', '2021-01-23')->get();
 
-        // return Customer::with(['jumps' => function ($query) {
-        //     return $query->whereDate('created_at', '<', '2021-01-23')
+    //     // return Customer::with(['jumps' => function ($query) {
+    //     //     return $query->whereDate('created_at', '<', '2021-01-23')
             
-        // }])->get();
+    //     // }])->get();
 
 
-        foreach ($jumps as $c => $v) {
+    //     foreach ($jumps as $c => $v) {
 
-            $affected = DB::table('bills')
-                    ->where('customer_id', '=', [$v->customer_id])
-              ->update(['created_at' => $v->startTime]);
-        }
+    //         $affected = DB::table('bills')
+    //                 ->where('customer_id', '=', [$v->customer_id])
+    //           ->update(['created_at' => $v->startTime]);
+    //     }
 
         
-        return $jumps;
+    //     return $jumps;
         
 
 
 
-    }
+    // }
 }

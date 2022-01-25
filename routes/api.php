@@ -18,6 +18,11 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
+Route::apiResource('/users','UsersController');
+Route::apiResource('/roles','RolesController');
+Route::apiResource('/abilities','AbilitiesController');
+
+
 Route::group(['middleware' => ['auth:sanctum']], function() {
 
 
@@ -50,7 +55,7 @@ Route::group(['middleware' => ['auth:sanctum']], function() {
     Route::put('customers/sendCertificates', 'CustomerController@sendCertificates');
 
 
-    Route::get('/customers/withaddons', 'CustomerController@withaddons');
+    //Route::get('/customers/withaddons', 'CustomerController@withaddons');
     Route::get('/merch/{by}', 'MerchController@index');
     Route::get('customers/search', 'CustomerController@search');
     Route::get('customers/getmerch/{id}', 'CustomerController@getmerch');
@@ -107,6 +112,8 @@ Route::group(['middleware' => ['auth:sanctum']], function() {
     Route::apiResource('/flights', 'FlightController');
     Route::apiResource('/clients', 'ClientController');
     Route::apiResource('/products', 'ProductController');
+
+
 
     Route::apiResource('/sales', 'SaleController');
     Route::apiResource('/resources', 'ResourceController');

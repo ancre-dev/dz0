@@ -45,7 +45,7 @@ class JumpController extends Controller
 
             $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-  DB::enableQueryLog(); // Enable query log
+  //DB::enableQueryLog(); // Enable query log
 
 
             $customers = DB::table('jumps')

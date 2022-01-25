@@ -11,7 +11,7 @@
     </head>
     <body>
         <div class="flex-center position-ref full-height" id="app">
-            <App :user='@json(Auth::user()->client_id)'></App>
+            <App :user='@json(Auth::user())'></App>
         </div>
         <script src="{{ mix('js/app.js') }}" ></script>
     </body>
