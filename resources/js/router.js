@@ -35,29 +35,44 @@ import ResourcesLog from './reports/ResourcesLog'
 import Transactions from './reports/Transactions'
 import Jumps from './pages/Jumps'
 
+const View = { template: '<router-view></router-view>' }
 
 Vue.use(VueRouter)
 
 export default new VueRouter({
     mode: 'history',
     routes: [
-
-        { path : '/jumps', component : Jumps, name : 'jumps' },
-        //{ path: '/customers', component: Customer },
-        { path: '/agents', component: Agent },
         { path: '/home', component: Home },
-        { path: '/instructors', component: Instructor },
-        //{ path: '/reception', component: Reception },
-        // { path: '/totals', component: Totals },
-        // { path: '/canceled', component: Canceled },
-        { path: '/addons', component: Addons },
-        { path: '/merch', component: Merch },
-        { path: '/pilots', component: Pilot },
-        { path: '/aircrafts', component: Plain },
+        { path : '/transactions', component : Transactions, name : 'transactions' },
+        { path : '/jumps', component : Jumps, name : 'jumps' },
         { path: '/manifest', component: Manifest },
         { path: '/results', component: Results },
-        { path: '/settings', component: Dashboard },
-        { path: '/products', component: Product },
+        {path : '/rigs', component : Rig },
+        
+        { 
+            path: '/settings', 
+            name : 'settings', 
+
+            component: View, 
+            redirect : { name : 'settings-dashboard' },
+            children : [
+                { path: 'dashboard', component: Dashboard, name : 'settings-dashboard' },
+                { path: 'agents', component: Agent },
+                { path: 'instructors', component: Instructor },
+                { path: 'addons', component: Addons },
+                { path: 'merch', component: Merch },
+                { path: 'pilots', component: Pilot },
+                { path: 'aircrafts', component: Plain },
+                { path: 'products', component: Product },
+                { path: 'resources', component: Resource },
+                { path : 'packers', component : Packer, name : 'packer' },
+
+            ]
+        },
+
+
+        
+
         // { path: '/cart/:customer_id', component: Cart,  props: true },
         // { path: '/totals/:type/:year', component: Totals,  props: true },
         // { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
@@ -67,16 +82,16 @@ export default new VueRouter({
         { path: '/instructorsreport', component: InstructorsReport, name : 'rangereport' },
         //{ path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
 
-        { path: '/resources', component: Resource },
+        
         {path : '/dailyreport', component: DailyReport },
         {path : '/dailyreportrange', component: ReportbyDateRange},
         //{path : '/components', component: rigComponent },
-        {path : '/rigs', component : Rig },
+        
         { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },
         { path : '/componentslog', component : ComponentsLog, name : 'componentslog' },
-        { path : '/packers', component : Packer, name : 'packer' },
+        
         { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog' },
-        { path : '/transactions', component : Transactions, name : 'transactions' },
+        
         
     ]
 })

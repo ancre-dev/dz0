@@ -2230,6 +2230,51 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -2237,15 +2282,37 @@ __webpack_require__.r(__webpack_exports__);
   },
   props: ['source', 'user'],
   data: function data() {
-    return {};
+    return {
+      drawer: false
+    };
   },
   created: function created() {
     this.$store.state.uuid = this.user.client_id;
     if (this.$store.state.products.length == 0) this.$store.dispatch('fetchProducts');
-  } // watch : {
-  //     $route: handler ()
-  // }
-
+  },
+  methods: {
+    logout: function logout() {
+      axios.request({
+        baseURL: '/',
+        url: 'logout',
+        method: 'post'
+      }).then(function () {
+        return location.assign('/');
+      });
+    }
+  },
+  watch: {
+    $route: {
+      handler: function handler() {
+        axios.get('api/abilities').then(function (response) {
+          console.log(response.data); // this.$ability.update([
+          //   { subject: 'all', actions: response.data.data }
+          // ])
+        });
+      },
+      immediate: true
+    }
+  }
 });
 
 /***/ }),
@@ -3621,25 +3688,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      drawer: false,
+      //drawer: false,
       menu: {
         header: "Reports",
         items: [{
@@ -5226,58 +5278,45 @@ __webpack_require__.r(__webpack_exports__);
     return {
       menus: [{
         header: "Check-in",
-        items: [// { path: '/customers', title: 'Customers' },
+        items: [// { path: '/settings//customers', title: 'Customers' },
         {
           title: 'Packages',
           path: 'Products'
         }, {
-          path: '/agents',
+          path: '/settings/agents',
           title: 'Agents'
         }, {
-          path: '/addons',
+          path: '/settings/addons',
           title: 'Addons'
         }, {
-          path: '/merch',
+          path: '/settings/merch',
           title: 'Merch Stock'
-        } //{ path: '/components', title: 'Rig Components' },
+        } //{ path: '/settings//components', title: 'Rig Components' },
         ]
       }, {
         header: "Manifest",
         items: [{
-          path: '/instructors',
+          path: '/settings/instructors',
           title: 'Instructors'
         }, {
-          path: '/pilots',
+          path: '/settings/pilots',
           title: 'Pilots'
         }, {
-          path: '/packers',
+          path: '/settings/packers',
           title: 'Packers'
         }, {
-          path: '/aircrafts',
+          path: '/settings/aircrafts',
           title: 'Aircrafts'
         }, {
-          path: '/resources',
+          path: '/settings/resources',
           title: 'Resources'
-        } // { path: '/rigs', title: 'Rigs' },
+        } // { path: '/settings//rigs', title: 'Rigs' },
         ]
       }, {
         header: "Users Management",
         items: [// { title: 'Packages',  path : 'Products' },
         ]
-      } //  {
-      //   header : "Reports", 
-      //   items : [
-      //     { path: '/instructorsreport', title: 'Loads and Jumps' },
-      //     // { path: '/rangedetail', title: 'Total Count by Day' },
-      //     // { path: '/canceled', title: 'Canceled' },
-      //     { path: '/dailyreport', title: 'Daily Report' },
-      //     { path: '/dailyreportrange', title: 'Report by Date Range'},
-      //     { path : '/pckgsales', title : 'Packages Sales by Source' },
-      //     { path : 'componentslog', title : 'Components Log' },
-      //     { path : 'resourceslog', title : 'Oil and Fuel Logs' }
-      //   ]
-      // },
-      // { 
+      } // { 
       //   header : "Bookeo", 
       //   items : [
       //     { title: 'Packages',  path : 'Products' },
@@ -31450,7 +31489,110 @@ var render = function() {
     "v-app",
     { attrs: { id: "inspire" } },
     [
-      _c("NavBar"),
+      _c(
+        "v-app-bar",
+        { attrs: { app: "", color: "blue-grey lighten-2", dark: "" } },
+        [
+          _c("v-app-bar-nav-icon", {
+            on: {
+              click: function($event) {
+                $event.stopPropagation()
+                _vm.drawer = !_vm.drawer
+              }
+            }
+          }),
+          _vm._v(" "),
+          _c("v-toolbar-title", [_vm._v("Paragon DropZone")]),
+          _vm._v(" "),
+          _c("v-spacer"),
+          _vm._v(" "),
+          _c(
+            "v-toolbar-items",
+            { staticClass: "upper-corner" },
+            [
+              _c("v-avatar", { attrs: { color: "indigo", size: "36" } }, [
+                _c("span", { staticClass: "white--text text-h6" }, [
+                  _vm._v(_vm._s(_vm.getInitials(this.user.name)))
+                ])
+              ]),
+              _vm._v(" "),
+              _c("v-divider", { attrs: { vertical: "" } }),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { icon: "" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      return _vm.logout($event)
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-logout-variant")])],
+                1
+              ),
+              _vm._v(" "),
+              _c("v-divider", { attrs: { vertical: "" } })
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-navigation-drawer",
+        {
+          attrs: { app: "" },
+          scopedSlots: _vm._u([
+            {
+              key: "append",
+              fn: function() {
+                return [
+                  _c(
+                    "div",
+                    { staticClass: "pa-2" },
+                    [
+                      _c(
+                        "v-btn",
+                        { attrs: { block: "", to: "/settings" } },
+                        [
+                          _c("v-icon", [_vm._v("mdi-cog-outline")]),
+                          _vm._v("   Settings\n                    ")
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ]
+              },
+              proxy: true
+            }
+          ]),
+          model: {
+            value: _vm.drawer,
+            callback: function($$v) {
+              _vm.drawer = $$v
+            },
+            expression: "drawer"
+          }
+        },
+        [
+          _vm._v(
+            "\n\n" +
+              _vm._s(
+                _vm.$route.matched.some(function(ref) {
+                  var name = ref.name
+
+                  return name === "settings"
+                })
+              ) +
+              "\n\n            "
+          )
+        ]
+      ),
       _vm._v(" "),
       _c(
         "v-main",
@@ -32960,224 +33102,146 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "div",
+    "v-list",
+    { attrs: { dense: "" } },
     [
       _c(
-        "v-navigation-drawer",
-        {
-          attrs: { app: "" },
-          scopedSlots: _vm._u([
-            {
-              key: "append",
-              fn: function() {
-                return [
-                  _c(
-                    "div",
-                    { staticClass: "pa-2" },
-                    [
-                      _c(
-                        "v-btn",
-                        { attrs: { block: "", to: "/settings" } },
-                        [
-                          _c("v-icon", [_vm._v("mdi-cog-outline")]),
-                          _vm._v("   Settings\n                      ")
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ]
-              },
-              proxy: true
-            }
-          ]),
-          model: {
-            value: _vm.drawer,
-            callback: function($$v) {
-              _vm.drawer = $$v
-            },
-            expression: "drawer"
-          }
-        },
+        "v-list-item",
+        { attrs: { to: "/home", link: "" } },
         [
-          _c(
-            "v-list",
-            { attrs: { dense: "" } },
-            [
-              _c(
-                "v-list-item",
-                { attrs: { to: "/home", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-airport")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                            Check-in\n                            "
-                    )
-                  ])
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-item",
-                { attrs: { to: "/Manifest", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-airplane")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                            Manifest\n                            "
-                    )
-                  ])
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-item",
-                { attrs: { to: "/jumps", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-parachute")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [_vm._v("Jumps")])
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-item",
-                { attrs: { to: "/transactions", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-currency-usd")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                            Transactions\n                            "
-                    )
-                  ])
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-item",
-                { attrs: { to: "/dailyreport", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-clipboard-text-outline")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                            Daily Report\n                            "
-                    )
-                  ])
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-item",
-                { attrs: { to: "/rigs", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-folder-cog-outline")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [
-                    _vm._v(
-                      "\n                            Gear Tracking\n                            "
-                    )
-                  ])
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-group",
-                {
-                  attrs: { value: true, "prepend-icon": "mdi-chart-box" },
-                  scopedSlots: _vm._u([
-                    {
-                      key: "activator",
-                      fn: function() {
-                        return [_c("v-list-item-title", [_vm._v("Reports")])]
-                      },
-                      proxy: true
-                    }
-                  ])
-                },
-                [
-                  _vm._v(" "),
-                  _vm._l(_vm.menu.items, function(item) {
-                    return _c(
-                      "v-list-item",
-                      { key: item.title, attrs: { to: item.path, link: "" } },
-                      [_c("v-list-item-content", [_vm._v(_vm._s(item.title))])],
-                      1
-                    )
-                  })
-                ],
-                2
-              ),
-              _vm._v(" "),
-              _c(
-                "v-list-item",
-                { attrs: { to: "/results", link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v("mdi-magnify")])],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [_vm._v("Search")])
-                ],
-                1
-              )
-            ],
-            1
-          )
+          _c("v-list-item-action", [_c("v-icon", [_vm._v("mdi-airport")])], 1),
+          _vm._v(" "),
+          _c("v-list-item-content", [
+            _vm._v(
+              "\n                            Check-in\n                            "
+            )
+          ])
         ],
         1
       ),
       _vm._v(" "),
       _c(
-        "v-app-bar",
-        { attrs: { app: "", color: "blue-grey lighten-2", dark: "" } },
+        "v-list-item",
+        { attrs: { to: "/Manifest", link: "" } },
         [
-          _c("v-app-bar-nav-icon", {
-            on: {
-              click: function($event) {
-                $event.stopPropagation()
-                _vm.drawer = !_vm.drawer
-              }
-            }
-          }),
+          _c("v-list-item-action", [_c("v-icon", [_vm._v("mdi-airplane")])], 1),
           _vm._v(" "),
-          _c("v-toolbar-title", [_vm._v("Paragon DropZone")])
+          _c("v-list-item-content", [
+            _vm._v(
+              "\n                            Manifest\n                            "
+            )
+          ])
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-list-item",
+        { attrs: { to: "/jumps", link: "" } },
+        [
+          _c(
+            "v-list-item-action",
+            [_c("v-icon", [_vm._v("mdi-parachute")])],
+            1
+          ),
+          _vm._v(" "),
+          _c("v-list-item-content", [_vm._v("Jumps")])
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-list-item",
+        { attrs: { to: "/transactions", link: "" } },
+        [
+          _c(
+            "v-list-item-action",
+            [_c("v-icon", [_vm._v("mdi-currency-usd")])],
+            1
+          ),
+          _vm._v(" "),
+          _c("v-list-item-content", [
+            _vm._v(
+              "\n                            Transactions\n                            "
+            )
+          ])
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-list-item",
+        { attrs: { to: "/dailyreport", link: "" } },
+        [
+          _c(
+            "v-list-item-action",
+            [_c("v-icon", [_vm._v("mdi-clipboard-text-outline")])],
+            1
+          ),
+          _vm._v(" "),
+          _c("v-list-item-content", [
+            _vm._v(
+              "\n                            Daily Report\n                            "
+            )
+          ])
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-list-item",
+        { attrs: { to: "/rigs", link: "" } },
+        [
+          _c(
+            "v-list-item-action",
+            [_c("v-icon", [_vm._v("mdi-folder-cog-outline")])],
+            1
+          ),
+          _vm._v(" "),
+          _c("v-list-item-content", [
+            _vm._v(
+              "\n                            Gear Tracking\n                            "
+            )
+          ])
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-list-group",
+        {
+          attrs: { value: true, "prepend-icon": "mdi-chart-box" },
+          scopedSlots: _vm._u([
+            {
+              key: "activator",
+              fn: function() {
+                return [_c("v-list-item-title", [_vm._v("Reports")])]
+              },
+              proxy: true
+            }
+          ])
+        },
+        [
+          _vm._v(" "),
+          _vm._l(_vm.menu.items, function(item) {
+            return _c(
+              "v-list-item",
+              { key: item.title, attrs: { to: item.path, link: "" } },
+              [_c("v-list-item-content", [_vm._v(_vm._s(item.title))])],
+              1
+            )
+          })
+        ],
+        2
+      ),
+      _vm._v(" "),
+      _c(
+        "v-list-item",
+        { attrs: { to: "/results", link: "" } },
+        [
+          _c("v-list-item-action", [_c("v-icon", [_vm._v("mdi-magnify")])], 1),
+          _vm._v(" "),
+          _c("v-list-item-content", [_vm._v("Search")])
         ],
         1
       )
@@ -103850,6 +103914,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vuetify */ "./node_modules/vuetify/dist/vuetify.js");
 /* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vuetify__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _components_App__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/App */ "./resources/js/components/App.vue");
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
 
 
 
@@ -103940,6 +104016,14 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
       if (month.length < 2) month = '0' + month;
       if (day.length < 2) day = '0' + day;
       return [year, month, day].join('-');
+    },
+    getInitials: function getInitials(name) {
+      var _initials$shift, _initials$pop;
+
+      var rgx = new RegExp(/(\p{L}{1})\p{L}+/, 'gu');
+      var initials = _toConsumableArray(name.matchAll(rgx)) || [];
+      initials = ((((_initials$shift = initials.shift()) === null || _initials$shift === void 0 ? void 0 : _initials$shift[1]) || '') + (((_initials$pop = initials.pop()) === null || _initials$pop === void 0 ? void 0 : _initials$pop[1]) || '')).toUpperCase();
+      return initials;
     }
   }
 });
@@ -106987,38 +107071,23 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+var View = {
+  template: '<router-view></router-view>'
+};
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]);
 /* harmony default export */ __webpack_exports__["default"] = (new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
   mode: 'history',
   routes: [{
-    path: '/jumps',
-    component: _pages_Jumps__WEBPACK_IMPORTED_MODULE_24__["default"],
-    name: 'jumps'
-  }, //{ path: '/customers', component: Customer },
-  {
-    path: '/agents',
-    component: _pages_Agent__WEBPACK_IMPORTED_MODULE_3__["default"]
-  }, {
     path: '/home',
     component: _pages_Home__WEBPACK_IMPORTED_MODULE_4__["default"]
   }, {
-    path: '/instructors',
-    component: _pages_Instructor__WEBPACK_IMPORTED_MODULE_5__["default"]
-  }, //{ path: '/reception', component: Reception },
-  // { path: '/totals', component: Totals },
-  // { path: '/canceled', component: Canceled },
-  {
-    path: '/addons',
-    component: _pages_Addons__WEBPACK_IMPORTED_MODULE_6__["default"]
+    path: '/transactions',
+    component: _reports_Transactions__WEBPACK_IMPORTED_MODULE_23__["default"],
+    name: 'transactions'
   }, {
-    path: '/merch',
-    component: _pages_Merch__WEBPACK_IMPORTED_MODULE_7__["default"]
-  }, {
-    path: '/pilots',
-    component: _pages_Pilot__WEBPACK_IMPORTED_MODULE_8__["default"]
-  }, {
-    path: '/aircrafts',
-    component: _pages_Plain__WEBPACK_IMPORTED_MODULE_9__["default"]
+    path: '/jumps',
+    component: _pages_Jumps__WEBPACK_IMPORTED_MODULE_24__["default"],
+    name: 'jumps'
   }, {
     path: '/manifest',
     component: _pages_Manifest__WEBPACK_IMPORTED_MODULE_10__["default"]
@@ -107026,11 +107095,48 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     path: '/results',
     component: _pages_Results__WEBPACK_IMPORTED_MODULE_11__["default"]
   }, {
-    path: '/settings',
-    component: _pages_Dashboard__WEBPACK_IMPORTED_MODULE_12__["default"]
+    path: '/rigs',
+    component: _pages_Rig__WEBPACK_IMPORTED_MODULE_18__["default"]
   }, {
-    path: '/products',
-    component: _pages_Product__WEBPACK_IMPORTED_MODULE_13__["default"]
+    path: '/settings',
+    name: 'settings',
+    component: View,
+    redirect: {
+      name: 'settings-dashboard'
+    },
+    children: [{
+      path: 'dashboard',
+      component: _pages_Dashboard__WEBPACK_IMPORTED_MODULE_12__["default"],
+      name: 'settings-dashboard'
+    }, {
+      path: 'agents',
+      component: _pages_Agent__WEBPACK_IMPORTED_MODULE_3__["default"]
+    }, {
+      path: 'instructors',
+      component: _pages_Instructor__WEBPACK_IMPORTED_MODULE_5__["default"]
+    }, {
+      path: 'addons',
+      component: _pages_Addons__WEBPACK_IMPORTED_MODULE_6__["default"]
+    }, {
+      path: 'merch',
+      component: _pages_Merch__WEBPACK_IMPORTED_MODULE_7__["default"]
+    }, {
+      path: 'pilots',
+      component: _pages_Pilot__WEBPACK_IMPORTED_MODULE_8__["default"]
+    }, {
+      path: 'aircrafts',
+      component: _pages_Plain__WEBPACK_IMPORTED_MODULE_9__["default"]
+    }, {
+      path: 'products',
+      component: _pages_Product__WEBPACK_IMPORTED_MODULE_13__["default"]
+    }, {
+      path: 'resources',
+      component: _pages_Resource__WEBPACK_IMPORTED_MODULE_15__["default"]
+    }, {
+      path: 'packers',
+      component: _pages_Packer__WEBPACK_IMPORTED_MODULE_21__["default"],
+      name: 'packer'
+    }]
   }, // { path: '/cart/:customer_id', component: Cart,  props: true },
   // { path: '/totals/:type/:year', component: Totals,  props: true },
   // { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
@@ -107042,9 +107148,6 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     name: 'rangereport'
   }, //{ path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
   {
-    path: '/resources',
-    component: _pages_Resource__WEBPACK_IMPORTED_MODULE_15__["default"]
-  }, {
     path: '/dailyreport',
     component: _reports_DailyReport__WEBPACK_IMPORTED_MODULE_16__["default"]
   }, {
@@ -107052,9 +107155,6 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     component: _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_17__["default"]
   }, //{path : '/components', component: rigComponent },
   {
-    path: '/rigs',
-    component: _pages_Rig__WEBPACK_IMPORTED_MODULE_18__["default"]
-  }, {
     path: '/pckgsales',
     component: _reports_PckgSales__WEBPACK_IMPORTED_MODULE_19__["default"],
     name: 'pckgsales'
@@ -107063,17 +107163,9 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
     component: _reports_ComponentsLog__WEBPACK_IMPORTED_MODULE_20__["default"],
     name: 'componentslog'
   }, {
-    path: '/packers',
-    component: _pages_Packer__WEBPACK_IMPORTED_MODULE_21__["default"],
-    name: 'packer'
-  }, {
     path: '/resourceslog',
     component: _reports_ResourcesLog__WEBPACK_IMPORTED_MODULE_22__["default"],
     name: 'resourceslog'
-  }, {
-    path: '/transactions',
-    component: _reports_Transactions__WEBPACK_IMPORTED_MODULE_23__["default"],
-    name: 'transactions'
   }]
 }));
 

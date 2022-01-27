@@ -13,7 +13,7 @@
       <v-avatar
       color="indigo" size="36"
     >
-      <span class="white--text text-h6">MF</span>
+      <span class="white--text text-h6">{{ getInitials(this.user.name) }}</span>
     </v-avatar>
 
       <v-divider vertical></v-divider>

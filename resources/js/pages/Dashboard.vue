@@ -62,23 +62,23 @@
            { 
             header : "Check-in", 
             items : [
-              // { path: '/customers', title: 'Customers' },
+              // { path: '/settings//customers', title: 'Customers' },
               { title: 'Packages',  path : 'Products' },
-              { path: '/agents', title: 'Agents' },
-              { path: '/addons', title: 'Addons' },
-              { path: '/merch', title: 'Merch Stock' },
-              //{ path: '/components', title: 'Rig Components' },
+              { path: '/settings/agents', title: 'Agents' },
+              { path: '/settings/addons', title: 'Addons' },
+              { path: '/settings/merch', title: 'Merch Stock' },
+              //{ path: '/settings//components', title: 'Rig Components' },
             ]
            },
            {
             header : "Manifest", 
               items : [
-              { path: '/instructors', title: 'Instructors' },
-              { path: '/pilots', title: 'Pilots' },
-              { path: '/packers', title: 'Packers' },
-              { path: '/aircrafts', title: 'Aircrafts' },
-              { path: '/resources', title: 'Resources' },
-              // { path: '/rigs', title: 'Rigs' },
+              { path: '/settings/instructors', title: 'Instructors' },
+              { path: '/settings/pilots', title: 'Pilots' },
+              { path: '/settings/packers', title: 'Packers' },
+              { path: '/settings/aircrafts', title: 'Aircrafts' },
+              { path: '/settings/resources', title: 'Resources' },
+              // { path: '/settings//rigs', title: 'Rigs' },
               ]
            },
            { 
@@ -88,19 +88,6 @@
               ]
             }
 
-          //  {
-          //   header : "Reports", 
-          //   items : [
-          //     { path: '/instructorsreport', title: 'Loads and Jumps' },
-          //     // { path: '/rangedetail', title: 'Total Count by Day' },
-          //     // { path: '/canceled', title: 'Canceled' },
-          //     { path: '/dailyreport', title: 'Daily Report' },
-          //     { path: '/dailyreportrange', title: 'Report by Date Range'},
-          //     { path : '/pckgsales', title : 'Packages Sales by Source' },
-          //     { path : 'componentslog', title : 'Components Log' },
-          //     { path : 'resourceslog', title : 'Oil and Fuel Logs' }
-          //   ]
-          // },
           // { 
           //   header : "Bookeo", 
           //   items : [

@@ -42,10 +42,14 @@
             "App\\": "app/"
         },
         "classmap": [
-            "database/seeds",
+            "database/seeders",
             "database/factories"
         ]
     },
+
+    
+
+
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/"

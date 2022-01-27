@@ -1,7 +1,5 @@
-    <template>
-	<div>
-        <v-navigation-drawer v-model="drawer" app>
-                    <v-list dense>
+  <template>
+	 <v-list dense>
                         
                     <v-list-item to="/home" link>
                             <v-list-item-action>
@@ -94,24 +92,13 @@
                         
                     </v-list>
 
-                    <template v-slot:append>
-                    <div class="pa-2">
-                      <v-btn block to="/settings">
-                        <v-icon>mdi-cog-outline</v-icon> &nbsp; Settings
-                      </v-btn>
-                    </div>
-                  </template>
-                </v-navigation-drawer>
-                <v-app-bar app color="blue-grey lighten-2" dark>
-                    <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
-                    <v-toolbar-title>Paragon DropZone</v-toolbar-title>
-                </v-app-bar>
-    </div>
 </template>
 <script>
   export default {
+
     data: () => ({
-      drawer: false,
+
+      //drawer: false,
 
       menu : {
         header : "Reports", 
