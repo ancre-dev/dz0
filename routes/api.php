@@ -18,12 +18,13 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
-Route::apiResource('/users','UsersController');
-Route::apiResource('/roles','RolesController');
-Route::apiResource('/abilities','AbilitiesController');
-
 
 Route::group(['middleware' => ['auth:sanctum']], function() {
+
+
+    Route::apiResource('/users','UsersController');
+    Route::apiResource('/roles','RolesController');
+    Route::apiResource('/abilities','AbilitiesController');
 
 
     Route::get('jumps/totals', 'JumpController@totals');

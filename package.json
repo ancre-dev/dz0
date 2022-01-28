@@ -29,6 +29,8 @@
         "vue-template-compiler": "^2.6.10"
     },
     "dependencies": {
+        "@casl/ability": "^5.4.3",
+        "@casl/vue": "^1.2.3",
         "@mdi/font": "^5.3.45",
         "vue-router": "^3.3.4",
         "vuetify": "^2.3.4",

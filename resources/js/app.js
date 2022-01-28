@@ -1,6 +1,10 @@
 import Vue from 'vue'
 import router from './router'
 import store from './store'
+
+import { abilitiesPlugin } from '@casl/vue';
+import ability from './services/ability';
+
 import Vuetify from 'vuetify'
 
 
@@ -10,6 +14,9 @@ window.Vue = require('vue');
 Vue.config.productionTip = false
 
 Vue.use(Vuetify)
+Vue.use(abilitiesPlugin, ability, {
+    useGlobalProperties: true
+  })
 
 Date.prototype.addDays = function (days) {
   let date = new Date(this.valueOf());

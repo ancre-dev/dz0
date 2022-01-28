@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Bouncer;
 use Silber\Bouncer\Database\Ability;
 use Illuminate\Http\Request;
+use App\User;
+use App\AircraftLogs;
+use App\PackingJob;
 
 class AbilitiesController extends Controller
 {
@@ -15,10 +18,14 @@ class AbilitiesController extends Controller
      */
     public function index()
     {
-        Bouncer::assign('pilot')->to([11]);
-        Bouncer::assign('manager')->to([13]);
         
-       return auth()->user()->getAbilities();
+        
+        
+        
+        
+
+       return auth()->user()->getAbilities()->pluck('name');
+       
     }
 
     /**

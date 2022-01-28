@@ -42,12 +42,12 @@ Vue.use(VueRouter)
 export default new VueRouter({
     mode: 'history',
     routes: [
-        { path: '/home', component: Home },
+        { path: '/home', component: Home, name : 'check-in' },
         { path : '/transactions', component : Transactions, name : 'transactions' },
         { path : '/jumps', component : Jumps, name : 'jumps' },
-        { path: '/manifest', component: Manifest },
-        { path: '/results', component: Results },
-        {path : '/rigs', component : Rig },
+        { path: '/manifest', component: Manifest, name : 'manifest' },
+        { path: '/results', component: Results, name : 'jumps-search' },
+        {path : '/rigs', component : Rig, name : 'rigs' },
         
         { 
             path: '/settings', 
@@ -57,15 +57,15 @@ export default new VueRouter({
             redirect : { name : 'settings-dashboard' },
             children : [
                 { path: 'dashboard', component: Dashboard, name : 'settings-dashboard' },
-                { path: 'agents', component: Agent },
-                { path: 'instructors', component: Instructor },
-                { path: 'addons', component: Addons },
-                { path: 'merch', component: Merch },
-                { path: 'pilots', component: Pilot },
-                { path: 'aircrafts', component: Plain },
-                { path: 'products', component: Product },
-                { path: 'resources', component: Resource },
-                { path : 'packers', component : Packer, name : 'packer' },
+                { path: 'agents', component: Agent, name : 'agents' },
+                { path: 'instructors', component: Instructor, name : 'instructors' },
+                { path: 'addons', component: Addons, name: 'addons', },
+                { path: 'merch', component: Merch, name : 'merch' },
+                { path: 'pilots', component: Pilot, name : 'pilots' },
+                { path: 'aircrafts', component: Plain, name : 'aircrafts' },
+                { path: 'products', component: Product, name : 'products' },
+                { path: 'resources', component: Resource, name : 'resources' },
+                { path : 'packers', component : Packer, name : 'packers' },
 
             ]
         },
@@ -83,8 +83,8 @@ export default new VueRouter({
         //{ path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
 
         
-        {path : '/dailyreport', component: DailyReport },
-        {path : '/dailyreportrange', component: ReportbyDateRange},
+        {path : '/dailyreport', component: DailyReport, name : 'dailyreport' },
+        {path : '/dailyreportrange', component: ReportbyDateRange, name : 'dailyreportrange'},
         //{path : '/components', component: rigComponent },
         
         { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },

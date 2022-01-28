@@ -3,39 +3,41 @@
 
         <v-app-bar app color="blue-grey lighten-2" dark>
                     <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
-                    <v-toolbar-title>Paragon DropZone</v-toolbar-title>
+                    <v-toolbar-title>Paragon DZ</v-toolbar-title>
                     <v-spacer></v-spacer>
 
 
 
-    <v-toolbar-items class="upper-corner">
-    
-      <v-avatar
-      color="indigo" size="36"
-    >
-      <span class="white--text text-h6">{{ getInitials(this.user.name) }}</span>
-    </v-avatar>
+        <v-toolbar-items class="upper-corner">
+        
+          <v-avatar
+          color="indigo" size="36"
+        >
+          <span class="white--text text-h6">{{ getInitials(this.user.name) }}</span>
+        </v-avatar>
 
-      <v-divider vertical></v-divider>
+          <v-divider vertical></v-divider>
 
-      <v-btn icon @click.prevent="logout">
-        <v-icon>mdi-logout-variant</v-icon>
-      </v-btn>
+          <v-btn icon @click.prevent="logout">
+            <v-icon>mdi-logout-variant</v-icon>
+          </v-btn>
 
-      <v-divider vertical></v-divider>
-    </v-toolbar-items>
+          <!-- <v-divider vertical></v-divider> -->
+        </v-toolbar-items>
 
-   <!--  <v-app-bar-nav-icon></v-app-bar-nav-icon> -->
-  </v-toolbar>
+       <!--  <v-app-bar-nav-icon></v-app-bar-nav-icon> -->
+      </v-toolbar>
 
 
-                </v-app-bar>
+    </v-app-bar>
 
         <v-navigation-drawer v-model="drawer" app>
 
-{{ $route.matched.some(({ name }) => name === 'settings') }}
 
-            <!-- <NavBar/> --> 
+            <NavBar v-if="inSettings"
+             :navLinks="SettingsNavLinks"/> 
+
+            <NavBar v-else :navLinks="MainNavLinks"/> 
             
             <template v-slot:append>
                 <div class="pa-2">
@@ -58,7 +60,7 @@
         </v-main>
 
         <v-footer color="blue-grey lighten-2" app>
-            <span class="white--text">&copy; 2021 Beta</span> 
+            <span class="white--text">&copy; 2021</span> 
         </v-footer>
     </v-app>
 </template>
@@ -77,10 +79,211 @@ export default {
     data: () => ({
 
               drawer: false,
+
+
+            MainNavLinks: [ 
+                    {
+
+                     title: 'Check in',
+                     icon: 'mdi-airport',
+                     path: { name : 'check-in' },
+                     gate: 'checkin-access',
+
+                    },
+
+                    {
+
+                     title: 'Manifest',
+                     icon: 'mdi-airplane',
+                     path: { name: 'manifest' },
+                     gate: 'manifest-access',
+                    },
+
+                    {
+
+                     title: 'Jumps',
+                     icon: 'mdi-parachute',
+                     path: { name: 'jumps' },
+                     gate: 'checkin-access',
+                    },
+
+                    {
+
+                     title: 'Daily Report',
+                     icon: 'mdi-clipboard-text-outline',
+                     path: { name: 'dailyreport' },
+                    },
+
+                    {
+
+                     title: 'Transactions',
+                     icon: 'mdi-currency-usd',
+                     path: { name: 'transactions' },
+                     gate: 'sales-access',
+                    },
+
+                    {
+
+                     title: 'Rigs',
+                     icon: 'mdi-folder-cog-outline',
+                     path: { name: 'rigs' },
+                     gate: 'gear-tracking-access',
+                    },
+
+
+                    {
+
+                     title: 'Reports',
+                     icon: 'mdi-chart-box',
+                     //path: { name: 'rigs' },
+                     
+                     children: [
+                       {
+                         title: 'Totals by Person',
+                         //icon: 'perm_data_setting',
+                         path: { name: 'rangereport' },
+                         gate: 'permission_access'
+                       },
+                       {
+                         title: 'Totals by Date',
+                         //icon: 'group',
+                         path: { name: 'dailyreportrange' },
+                         gate: 'role_access'
+                       },
+                       {
+                         title: 'Package Sales',
+                         //icon: 'person',
+                         path: { name: 'pckgsales' },
+                         gate: 'sales-access'
+                       },
+                       {
+                         title: 'Rig Components Log',
+                         //icon: 'person',
+                         path: { name: 'componentslog' },
+                         gate: 'gear-tracking-access'
+                       },
+                       {
+                         title: 'Purchases',
+                         //icon: 'person',
+                         path: { name: 'resourceslog' },
+                         gate: 'sales-access'
+                       }
+                     ]
+                   },
+
+                   {
+
+                     title: 'Search',
+                     icon: 'mdi-magnify',
+                     path: { name : 'jumps-search' },
+                     gate: 'checkin-access',
+
+                    },
+
+            ],
+
+
+            SettingsNavLinks: [ 
+                    {
+
+                     title: 'Check in',
+                     icon: 'mdi-airport',
+                     // path: { name : 'check-in' },
+                     gate: 'checkin-access',
+
+                     children : [
+
+                     {
+                         title: 'Packages',
+                         //icon: 'person',
+                         path: { name: 'products' },
+                         gate: 'checkin-access',
+                       },
+                    {
+                         title: 'Agents',
+                         //icon: 'person',
+                         path: { name: 'agents' },
+                         gate: 'checkin-access',
+                       },
+                       {
+                         title: 'Addons',
+                         //icon: 'person',
+                         path: { name: 'addons' },
+                         gate: 'checkin-access',
+                       },
+                       {
+                         title: 'Merch Stock',
+                         //icon: 'person',
+                         path: { name: 'merch' },
+                         gate: 'checkin-access',
+                       }
+
+                     ]
+
+                    },
+
+                    {
+
+                     title: 'Manifest',
+                     icon: 'mdi-airplane',
+                     // path: { name : 'check-in' },
+                     gate: 'manifest-access',
+
+                     children : [
+
+                     {
+                         title: 'Instructors',
+                         //icon: 'person',
+                         path: { name: 'instructors' },
+                         gate: 'manifest-access',
+                       },
+                    {
+                         title: 'Pilots',
+                         //icon: 'person',
+                         path: { name: 'pilots' },
+                         gate: 'manifest-access',
+                       },
+                    {
+                         title: 'Packers',
+                         //icon: 'person',
+                         path: { name: 'packers' },
+                         gate: 'manifest-access',
+                       },
+                       {
+                         title: 'Aircrafts',
+                         //icon: 'person',
+                         path: { name: 'aircrafts' },
+                         gate: 'manifest-access',
+                       },
+                       {
+                         title: 'Resources',
+                         //icon: 'person',
+                         path: { name: 'resources' },
+                         gate: 'manifest-access',
+                       },
+
+                    
+
+                     ]
+
+                    },
+            ]
         
+
     }),
 
+
+    computed : {
+        inSettings () {
+            return $route.matched.some(({ name }) => name === 'settings')
+        }
+    },
+
+
+
     created() {
+
+        //console.log(this.user)
 
 
         this.$store.state.uuid = this.user.client_id
@@ -100,16 +303,16 @@ export default {
     },
 
     watch: {
+
     $route: {
       handler() {
-        axios.get('api/abilities').then(response => {
 
+        // -> /api root very important for nested routes!
+        axios.get('/api/abilities').then(response => {
 
-            console.log(response.data)
-
-          // this.$ability.update([
-          //   { subject: 'all', actions: response.data.data }
-          // ])
+          this.$ability.update([
+            { subject: 'all', actions: response.data.data }
+          ])
         })
       },
       immediate: true

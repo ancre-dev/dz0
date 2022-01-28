@@ -27,11 +27,14 @@ class InitBouncerSeeder extends Seeder
         Bouncer::allow('manager')->to('void-transaction');
         Bouncer::allow('manager')->to('load-undo');
 
-        Bouncer::allow('pilot')->toManage(AircraftLogs::class);
-        Bouncer::allow('packer')->toManage(PackingJob::class);
+        Bouncer::allow('packer')->to('packing-jobs-mgmt');
+        Bouncer::allow('floor-staff')->to('manifest-access');
+        Bouncer::allow('floor-staff')->to('checkin-access');
+        Bouncer::allow('manager')->to('gear-tracking-access');
 
         Bouncer::assign('admin')->to([1, 10]);
         Bouncer::assign('manager')->to([11, 12]);
+
         // Bouncer::allow('editor')->to('create', Post::class);
         // Bouncer::allow('editor')->toOwn(Post::class);
 
