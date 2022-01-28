@@ -33,13 +33,19 @@
 
         <v-navigation-drawer v-model="drawer" app>
 
+            
+                    <v-btn block to="/home" v-if="inSettings">
+                        <v-icon>mdi-keyboard-backspace</v-icon> &nbsp; Back
+                    </v-btn>
+            
+
 
             <NavBar v-if="inSettings"
              :navLinks="SettingsNavLinks"/> 
 
             <NavBar v-else :navLinks="MainNavLinks"/> 
             
-            <template v-slot:append>
+            <template v-if="!inSettings" v-slot:append>
                 <div class="pa-2">
                     <v-btn block to="/settings">
                         <v-icon>mdi-cog-outline</v-icon> &nbsp; Settings
@@ -275,7 +281,7 @@ export default {
 
     computed : {
         inSettings () {
-            return $route.matched.some(({ name }) => name === 'settings')
+            return this.$route.matched.some(({ name }) => name === 'settings')
         }
     },
 

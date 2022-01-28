@@ -2600,6 +2600,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -2778,7 +2784,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   computed: {
     inSettings: function inSettings() {
-      return $route.matched.some(function (_ref) {
+      return this.$route.matched.some(function (_ref) {
         var name = _ref.name;
         return name === 'settings';
       });
@@ -32002,32 +32008,38 @@ var render = function() {
         "v-navigation-drawer",
         {
           attrs: { app: "" },
-          scopedSlots: _vm._u([
-            {
-              key: "append",
-              fn: function() {
-                return [
-                  _c(
-                    "div",
-                    { staticClass: "pa-2" },
-                    [
-                      _c(
-                        "v-btn",
-                        { attrs: { block: "", to: "/settings" } },
-                        [
-                          _c("v-icon", [_vm._v("mdi-cog-outline")]),
-                          _vm._v("   Settings\n                ")
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ]
-              },
-              proxy: true
-            }
-          ]),
+          scopedSlots: _vm._u(
+            [
+              !_vm.inSettings
+                ? {
+                    key: "append",
+                    fn: function() {
+                      return [
+                        _c(
+                          "div",
+                          { staticClass: "pa-2" },
+                          [
+                            _c(
+                              "v-btn",
+                              { attrs: { block: "", to: "/settings" } },
+                              [
+                                _c("v-icon", [_vm._v("mdi-cog-outline")]),
+                                _vm._v("   Settings\n                ")
+                              ],
+                              1
+                            )
+                          ],
+                          1
+                        )
+                      ]
+                    },
+                    proxy: true
+                  }
+                : null
+            ],
+            null,
+            true
+          ),
           model: {
             value: _vm.drawer,
             callback: function($$v) {
@@ -32037,6 +32049,18 @@ var render = function() {
           }
         },
         [
+          _vm.inSettings
+            ? _c(
+                "v-btn",
+                { attrs: { block: "", to: "/home" } },
+                [
+                  _c("v-icon", [_vm._v("mdi-keyboard-backspace")]),
+                  _vm._v("   Back\n                ")
+                ],
+                1
+              )
+            : _vm._e(),
+          _vm._v(" "),
           _vm.inSettings
             ? _c("NavBar", { attrs: { navLinks: _vm.SettingsNavLinks } })
             : _c("NavBar", { attrs: { navLinks: _vm.MainNavLinks } })
