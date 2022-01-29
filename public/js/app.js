@@ -2604,8 +2604,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -2665,15 +2663,13 @@ __webpack_require__.r(__webpack_exports__);
           //icon: 'perm_data_setting',
           path: {
             name: 'rangereport'
-          },
-          gate: 'permission_access'
+          }
         }, {
           title: 'Totals by Date',
           //icon: 'group',
           path: {
             name: 'dailyreportrange'
-          },
-          gate: 'role_access'
+          }
         }, {
           title: 'Package Sales',
           //icon: 'person',
@@ -4144,7 +4140,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     navLinks: {
@@ -4155,30 +4150,20 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   data: function data() {
-    return {
-      //drawer: false,
-      menu: {
-        header: "Reports",
-        items: [{
-          path: '/instructorsreport',
-          title: 'Totals by Person'
-        }, // { path: '/rangedetail', title: 'Total Count by Day' },
-        // { path: '/canceled', title: 'Canceled' },
-        //{ path: '/dailyreport', title: 'Daily Report' },
-        {
-          path: '/dailyreportrange',
-          title: 'Totals by Date'
-        }, {
-          path: '/pckgsales',
-          title: 'Packages Sales by Source'
-        }, {
-          path: 'componentslog',
-          title: 'Rig Components Log'
-        }, {
-          path: 'resourceslog',
-          title: 'Purchases'
-        }]
-      }
+    return {//drawer: false,
+      // menu : {
+      //   header : "Reports", 
+      //     items : [
+      //       { path: '/instructorsreport', title: 'Totals by Person' },
+      //               // { path: '/rangedetail', title: 'Total Count by Day' },
+      //               // { path: '/canceled', title: 'Canceled' },
+      //               //{ path: '/dailyreport', title: 'Daily Report' },
+      //               { path: '/dailyreportrange', title: 'Totals by Date'},
+      //               { path : '/pckgsales', title : 'Packages Sales by Source' },
+      //               { path : 'componentslog', title : 'Rig Components Log' },
+      //               { path : 'resourceslog', title : 'Purchases' }
+      //             ]
+      //           },
     };
   }
 });
@@ -32055,7 +32040,7 @@ var render = function() {
                 { attrs: { block: "", to: "/home" } },
                 [
                   _c("v-icon", [_vm._v("mdi-keyboard-backspace")]),
-                  _vm._v("   Back\n                ")
+                  _vm._v("   Back\n    ")
                 ],
                 1
               )
@@ -33607,19 +33592,38 @@ var render = function() {
                 [
                   _vm._v(" "),
                   _vm._l(item.children, function(child) {
-                    return _c(
-                      "v-list-item",
-                      { key: child.title, attrs: { to: child.path, link: "" } },
-                      [
-                        _c("v-list-item-content", [_vm._v(_vm._s(child.title))])
-                      ],
-                      1
-                    )
+                    return child.gate === undefined ||
+                      _vm.$can(child.gate) ||
+                      _vm.$can("*")
+                      ? _c(
+                          "v-list-item",
+                          {
+                            key: child.title,
+                            attrs: { to: child.path, link: "" }
+                          },
+                          [
+                            _c("v-list-item-content", [
+                              _vm._v(
+                                "\n                          " +
+                                  _vm._s(item.gate) +
+                                  " "
+                              ),
+                              _c("br"),
+                              _vm._v(
+                                "\n                        " +
+                                  _vm._s(child.title)
+                              )
+                            ])
+                          ],
+                          1
+                        )
+                      : _vm._e()
                   })
                 ],
                 2
               )
-            : _c(
+            : item.gate === undefined || _vm.$can(item.gate) || _vm.$can("*")
+            ? _c(
                 "v-list-item",
                 { key: "item-" + i, attrs: { to: item.path, link: "" } },
                 [
@@ -33633,6 +33637,7 @@ var render = function() {
                 ],
                 1
               )
+            : _vm._e()
         ]
       })
     ],

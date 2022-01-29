@@ -31,16 +31,14 @@
 
     </v-app-bar>
 
-        <v-navigation-drawer v-model="drawer" app>
+    <v-navigation-drawer v-model="drawer" app>
 
             
-                    <v-btn block to="/home" v-if="inSettings">
-                        <v-icon>mdi-keyboard-backspace</v-icon> &nbsp; Back
-                    </v-btn>
-            
+        <v-btn block to="/home" v-if="inSettings">
+            <v-icon>mdi-keyboard-backspace</v-icon> &nbsp; Back
+        </v-btn>
 
-
-            <NavBar v-if="inSettings"
+        <NavBar v-if="inSettings"
              :navLinks="SettingsNavLinks"/> 
 
             <NavBar v-else :navLinks="MainNavLinks"/> 
@@ -148,13 +146,13 @@ export default {
                          title: 'Totals by Person',
                          //icon: 'perm_data_setting',
                          path: { name: 'rangereport' },
-                         gate: 'permission_access'
+                         
                        },
                        {
                          title: 'Totals by Date',
                          //icon: 'group',
                          path: { name: 'dailyreportrange' },
-                         gate: 'role_access'
+                         
                        },
                        {
                          title: 'Package Sales',
@@ -326,7 +324,3 @@ export default {
   }
 }
 </script>
-
-<!-- <style>
-
-</style> -->
