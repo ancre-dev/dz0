@@ -563,9 +563,9 @@
 
 <style>
 
-/*.payment .v-stepper__wrapper { height: auto !important;}*/
+
 .basket { margin-bottom: 5em }
-/*form .paid .v-list-item__content { display: none }*/
+
 
 .v-input--radio-group--column .v-input--radio-group__input {
     flex-direction: row;
@@ -583,7 +583,8 @@ h3 { text-align: right; }
 .hidden { display: none; }
 a:hover, a:focus { text-decoration: none; }
 
-input[type=datetime-local], .date-time-field { width: 80% }
+input[type=datetime-local], .date-time-field { width: 80%; max-width: 80%;
+  justify-content: flex-start }
 
 
 .method.v-input--radio-group--column .v-input--radio-group__input {
