@@ -6,8 +6,7 @@ use Bouncer;
 use Silber\Bouncer\Database\Ability;
 use Illuminate\Http\Request;
 use App\User;
-use App\AircraftLogs;
-use App\PackingJob;
+
 
 class AbilitiesController extends Controller
 {
@@ -18,11 +17,15 @@ class AbilitiesController extends Controller
      */
     public function index()
     {
-        
-        
-        
-        
-        
+
+
+
+
+        if (Bouncer::is(auth()->user())->a('admin','manager'))
+
+            return Ability::all()->pluck('name');
+
+        else
 
        return auth()->user()->getAbilities()->pluck('name');
        

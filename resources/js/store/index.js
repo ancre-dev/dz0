@@ -1,12 +1,17 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
+// import { Ability } from '@casl/ability'
+// import abilityPlugin from './ability'
 
 //import Api from '@/services/api'
 
 Vue.use(Vuex)
 
 export default new Vuex.Store({
+    // plugins : [abilityPlugin] ,
+
     state: {
+        rules : [],
         agents: [],
         instructors: [],
         customers: [],
@@ -245,6 +250,14 @@ export default new Vuex.Store({
 
         SET_transactions(state, transactions) {
             state.transactions = transactions
+        },
+
+
+        updateAbilities(state, abilities) {
+
+            // console.log(abilities)
+            state.rules = abilities
+
         }
 
 
@@ -252,6 +265,15 @@ export default new Vuex.Store({
     },
 
     actions: {
+         getAbilities({ commit }){
+
+                axios.get('/api/abilities').then(response => {
+
+                        commit('updateAbilities', response.data)
+
+                })
+                
+        },
 
         async fetchSalesReportbyRange ({ commit }, filter) {
 
@@ -278,6 +300,7 @@ export default new Vuex.Store({
             commit('SET_DAILYREPORT', dailysales)
 
         },
+
 
 
         async fetchTransactions ({ commit }, filter) {
@@ -749,6 +772,11 @@ export default new Vuex.Store({
     },
 
     getters: {
+
+        ability() {
+          //return new Ability()
+          return new Ability([], { subjectName: () => 'Jumps' })
+        },
 
         oil_log : state => {
 

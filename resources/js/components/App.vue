@@ -39,9 +39,9 @@
         </v-btn>
 
         <NavBar v-if="inSettings"
-             :navLinks="SettingsNavLinks"/> 
+             :navLinks="SettingsNavLinks" @check-Gate="checkGate"/> 
 
-            <NavBar v-else :navLinks="MainNavLinks"/> 
+            <NavBar v-else :navLinks="MainNavLinks" @check-Gate="checkGate"/> 
             
             <template v-if="!inSettings" v-slot:append>
                 <div class="pa-2">
@@ -70,7 +70,10 @@
 </template>
 
 <script>
+import { mapActions, mapState, mapGetters } from 'vuex'
 import NavBar from './NavBar.vue'
+
+
 
 export default {
 
@@ -82,7 +85,7 @@ export default {
 
     data: () => ({
 
-              drawer: false,
+              drawer: true,
 
 
             MainNavLinks: [ 
@@ -291,6 +294,8 @@ export default {
 
 
         this.$store.state.uuid = this.user.client_id
+
+        //this.$store.dispatch('getAbilities')
         
         if ( this.$store.state.products.length == 0)
         this.$store.dispatch('fetchProducts')
@@ -299,11 +304,20 @@ export default {
     },
 
     methods: {
-    logout() {
-      axios
+
+        logout() {
+        axios
         .request({ baseURL: '/', url: 'logout', method: 'post' })
         .then(() => location.assign('/'))
-        }
+        },
+
+        checkGate(gate) {
+            console.log(this.$store.state.rules)
+ console.log(gate)
+ console.log(this.$store.state.rules.includes(gate))
+        return this.$store.state.rules.includes(gate)
+
+      }
     },
 
     watch: {
@@ -311,13 +325,21 @@ export default {
     $route: {
       handler() {
 
+        this.$store.dispatch('getAbilities')
         // -> /api root very important for nested routes!
-        axios.get('/api/abilities').then(response => {
+        // axios.get('/api/abilities').then(response => {
 
-          this.$ability.update([
-            { subject: 'all', actions: response.data.data }
-          ])
-        })
+        //   // this.$ability.update([
+        //   //   { subject: 'all', actions: response.data.data }
+        //   // ])
+
+          
+
+        //   // can(response.data.data, 'all')
+
+        //   // this.$ability.update(rules)
+
+        // })
       },
       immediate: true
     }

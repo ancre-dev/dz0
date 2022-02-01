@@ -98,329 +98,6 @@ module.exports = __webpack_require__(/*! regenerator-runtime */ "./node_modules/
 
 /***/ }),
 
-/***/ "./node_modules/@casl/ability/dist/es5m/index.js":
-/*!*******************************************************!*\
-  !*** ./node_modules/@casl/ability/dist/es5m/index.js ***!
-  \*******************************************************/
-/*! exports provided: Ability, AbilityBuilder, ForbiddenError, PureAbility, buildMongoQueryMatcher, createAliasResolver, defineAbility, detectSubjectType, fieldPatternMatcher, getDefaultErrorMessage, hkt, mongoQueryMatcher, subject, wrapArray */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Ability", function() { return gt; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AbilityBuilder", function() { return At; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ForbiddenError", function() { return mt; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "PureAbility", function() { return ot; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "buildMongoQueryMatcher", function() { return at; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "createAliasResolver", function() { return K; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "defineAbility", function() { return defineAbility; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "detectSubjectType", function() { return L; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "fieldPatternMatcher", function() { return wt; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getDefaultErrorMessage", function() { return $t; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "hkt", function() { return Mt; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "mongoQueryMatcher", function() { return ct; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "subject", function() { return z; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "wrapArray", function() { return T; });
-/* harmony import */ var _ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ucast/mongo2js */ "./node_modules/@ucast/mongo2js/dist/es5m/index.js");
-function _(t,r){for(var i=0;i<r.length;i++){var n=r[i];n.enumerable=n.enumerable||false;n.configurable=true;if("value"in n)n.writable=true;Object.defineProperty(t,n.key,n)}}function P(t,r,i){if(r)_(t.prototype,r);if(i)_(t,i);return t}function R(){R=Object.assign||function(t){for(var r=1;r<arguments.length;r++){var i=arguments[r];for(var n in i)if(Object.prototype.hasOwnProperty.call(i,n))t[n]=i[n]}return t};return R.apply(this,arguments)}function k(t,r){t.prototype=Object.create(r.prototype);t.prototype.constructor=t;B(t,r)}function B(t,r){B=Object.setPrototypeOf||function t(r,i){r.__proto__=i;return r};return B(t,r)}function C(t){if(void 0===t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return t}function T(t){return Array.isArray(t)?t:[t]}var q="__caslSubjectType__";function z(t,r){if(r)if(!r.hasOwnProperty(q))Object.defineProperty(r,q,{value:t});else if(t!==r[q])throw new Error("Trying to cast object to subject type "+t+" but previously it was casted to "+r[q]);return r}var S=function t(r){var i=typeof r;return"string"===i||"function"===i};var Y=function t(r){return r.modelName||r.name};var D=function t(r){return"string"===typeof r?r:Y(r)};function L(t){if(t.hasOwnProperty(q))return t[q];return Y(t.constructor)}function G(t,r,i){var n=T(r);var e=0;while(e<n.length){var u=n[e++];if(t.hasOwnProperty(u))n=i(n,t[u])}return n}function H(t,r){if("string"===typeof r&&-1!==t.indexOf(r))return r;for(var i=0;i<r.length;i++)if(-1!==t.indexOf(r[i]))return r[i];return null}var I=function t(r,i){return r.concat(i)};function J(t,r){if(r in t)throw new Error('Cannot use "'+r+"\" as an alias because it's reserved action.");var i=Object.keys(t);var n=function t(i,n){var e=H(i,n);if(e)throw new Error("Detected cycle "+e+" -> "+i.join(", "));var u="string"===typeof n&&n===r||-1!==i.indexOf(r)||Array.isArray(n)&&-1!==n.indexOf(r);if(u)throw new Error('Cannot make an alias to "'+r+'" because this is reserved action');return i.concat(n)};for(var e=0;e<i.length;e++)G(t,i[e],n)}function K(t,r){if(!r||false!==r.skipValidate)J(t,r&&r.anyAction||"manage");return function(r){return G(t,r,I)}}function N(t,r,i){for(var n=i;n<r.length;n++)t.push(r[n])}function Q(t,r){if(!t||!t.length)return r||[];if(!r||!r.length)return t||[];var i=0;var n=0;var e=[];while(i<t.length&&n<r.length)if(t[i].priority<r[n].priority){e.push(t[i]);i++}else{e.push(r[n]);n++}N(e,t,i);N(e,r,n);return e}function U(t,r,i){var n=t.get(r);if(!n){n=i();t.set(r,n)}return n}var V=function t(r){return r};function W(t,r){if(Array.isArray(t.fields)&&!t.fields.length)throw new Error("`rawRule.fields` cannot be an empty array. https://bit.ly/390miLa");if(t.fields&&!r.fieldMatcher)throw new Error('You need to pass "fieldMatcher" option in order to restrict access by fields');if(t.conditions&&!r.conditionsMatcher)throw new Error('You need to pass "conditionsMatcher" option in order to restrict access by conditions')}var X=function(){function t(t,r,i){if(void 0===i)i=0;W(t,r);this.action=r.resolveAction(t.action);this.subject=t.subject;this.inverted=!!t.inverted;this.conditions=t.conditions;this.reason=t.reason;this.fields=t.fields?T(t.fields):void 0;this.priority=i;this.t=r}var r=t.prototype;r.i=function t(){if(this.conditions&&!this.u)this.u=this.t.conditionsMatcher(this.conditions);return this.u};r.matchesConditions=function t(r){if(!this.conditions)return true;if(!r||S(r))return!this.inverted;var i=this.i();return i(r)};r.matchesField=function t(r){if(!this.fields)return true;if(!r)return!this.inverted;if(this.fields&&!this.o)this.o=this.t.fieldMatcher(this.fields);return this.o(r)};P(t,[{key:"ast",get:function t(){var r=this.i();return r?r.ast:void 0}}]);return t}();function Z(t,r){var i={value:t,prev:r,next:null};if(r)r.next=i;return i}function tt(t){if(t.next)t.next.prev=t.prev;if(t.prev)t.prev.next=t.next;t.next=t.prev=null}var rt=function t(r){return{value:r.value,prev:r.prev,next:r.next}};var it=function t(){return{rules:[],merged:false}};var nt=function t(){return new Map};var et=function t(r,i){if(!r.h&&i.fields)r.h=true};var ut=function(){function t(t,r){if(void 0===t)t=[];if(void 0===r)r={};this.h=false;this.v=new Map;this.l={conditionsMatcher:r.conditionsMatcher,fieldMatcher:r.fieldMatcher,resolveAction:r.resolveAction||V};this.p=r.anyAction||"manage";this.g=r.anySubjectType||"all";this.A=r.detectSubjectType||L;this.$=t;this.j=this.m(t)}var r=t.prototype;r.detectSubjectType=function t(r){if(S(r))return r;if(!r)return this.g;return this.A(r)};r.update=function t(r){var i={rules:r,ability:this,target:this};this.M("update",i);this.$=r;this.j=this.m(r);this.M("updated",i);return this};r.m=function t(r){var i=new Map;for(var n=r.length-1;n>=0;n--){var e=r.length-n-1;var u=new X(r[n],this.l,e);var o=T(u.action);var s=T(u.subject||this.g);et(this,u);for(var f=0;f<s.length;f++){var a=U(i,s[f],nt);for(var c=0;c<o.length;c++)U(a,o[c],it).rules.push(u)}}return i};r.possibleRulesFor=function t(r,i){if(void 0===i)i=this.g;if(!S(i))throw new Error('"possibleRulesFor" accepts only subject types (i.e., string or class) as the 2nd parameter');var n=U(this.j,i,nt);var e=U(n,r,it);if(e.merged)return e.rules;var u=r!==this.p&&n.has(this.p)?n.get(this.p).rules:void 0;var o=Q(e.rules,u);if(i!==this.g)o=Q(o,this.possibleRulesFor(r,this.g));e.rules=o;e.merged=true;return o};r.rulesFor=function t(r,i,n){var e=this.possibleRulesFor(r,i);if(n&&"string"!==typeof n)throw new Error("The 3rd, `field` parameter is expected to be a string. See https://stalniy.github.io/casl/en/api/casl-ability#can-of-pure-ability for details");if(!this.h)return e;return e.filter((function(t){return t.matchesField(n)}))};r.on=function t(r,i){var n=this;var e=this.v.get(r)||null;var u=Z(i,e);this.v.set(r,u);return function(){var t=n.v.get(r);if(!u.next&&!u.prev&&t===u)n.v.delete(r);else if(u===t)n.v.set(r,u.prev);tt(u)}};r.M=function t(r,i){var n=this.v.get(r)||null;while(null!==n){var e=n.prev?rt(n.prev):null;n.value(i);n=e}};P(t,[{key:"rules",get:function t(){return this.$}}]);return t}();var ot=function(t){k(PureAbility,t);function PureAbility(){return t.apply(this,arguments)||this}var r=PureAbility.prototype;r.can=function t(){var r=this.relevantRuleFor.apply(this,arguments);return!!r&&!r.inverted};r.relevantRuleFor=function t(r,i,n){var e=this.detectSubjectType(i);var u=this.rulesFor(r,e,n);for(var o=0,s=u.length;o<s;o++)if(u[o].matchesConditions(i))return u[o];return null};r.cannot=function t(){return!this.can.apply(this,arguments)};return PureAbility}(ut);var st={$eq:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$eq"],$ne:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$ne"],$lt:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$lt"],$lte:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$lte"],$gt:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$gt"],$gte:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$gte"],$in:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$in"],$nin:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$nin"],$all:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$all"],$size:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$size"],$regex:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$regex"],$options:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$options"],$elemMatch:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$elemMatch"],$exists:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["$exists"]};var ft={eq:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["eq"],ne:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["ne"],lt:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["lt"],lte:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["lte"],gt:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["gt"],gte:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["gte"],in:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["within"],nin:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["nin"],all:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["all"],size:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["size"],regex:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["regex"],elemMatch:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["elemMatch"],exists:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["exists"],and:_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["and"]};var at=function r(i,n,e){return Object(_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["createFactory"])(R({},st,i),R({},ft,n),e)};var ct=Object(_ucast_mongo2js__WEBPACK_IMPORTED_MODULE_0__["createFactory"])(st,ft);var ht=/[-/\\^$+?.()|[\]{}]/g;var vt=/\.?\*+\.?/g;var lt=/\*+/;var dt=/\./g;function bt(t,r,i){var n="*"===i[0]||"."===t[0]&&"."===t[t.length-1]?"+":"*";var e=-1===t.indexOf("**")?"[^.]":".";var u=t.replace(dt,"\\$&").replace(lt,e+n);return r+t.length===i.length?"(?:"+u+")?":u}function yt(t,r,i){if("."===t&&("*"===i[r-1]||"*"===i[r+1]))return t;return"\\"+t}function pt(t){var r=t.map((function(t){return t.replace(ht,yt).replace(vt,bt)}));var i=r.length>1?"(?:"+r.join("|")+")":r[0];return new RegExp("^"+i+"$")}var wt=function t(r){var i;return function(t){if("undefined"===typeof i)i=r.every((function(t){return-1===t.indexOf("*")}))?null:pt(r);return null===i?-1!==r.indexOf(t):i.test(t)}};var gt=function(t){k(Ability,t);function Ability(r,i){if(void 0===r)r=[];if(void 0===i)i={};return t.call(this,r,R({conditionsMatcher:ct,fieldMatcher:wt},i))||this}return Ability}(ot);var Et=function(){function t(t){this.O=t}var r=t.prototype;r.because=function t(r){this.O.reason=r;return this};return t}();var At=function(){function AbilityBuilder(t){this.rules=[];this.F=t;this.can=this.can.bind(this);this.cannot=this.cannot.bind(this);this.build=this.build.bind(this)}var t=AbilityBuilder.prototype;t.can=function t(r,i,n,e){var u={action:r};if(i){u.subject=i;if(Array.isArray(n)||"string"===typeof n)u.fields=n;else if("undefined"!==typeof n)u.conditions=n;if("undefined"!==typeof e)u.conditions=e}this.rules.push(u);return new Et(u)};t.cannot=function t(r,i,n,e){var u=this.can(r,i,n,e);u.O.inverted=true;return u};t.build=function t(r){return new this.F(this.rules,r)};return AbilityBuilder}();function defineAbility(t,r){var i=new At(gt);var n=t(i.can,i.cannot);if(n&&"function"===typeof n.then)return n.then((function(){return i.build(r)}));return i.build(r)}var $t=function t(r){return'Cannot execute "'+r.action+'" on "'+r.subjectType+'"'};var jt=function t(r){this.message=r};jt.prototype=Object.create(Error.prototype);var mt=function(t){k(ForbiddenError,t);ForbiddenError.setDefaultMessage=function t(r){this._="string"===typeof r?function(){return r}:r};ForbiddenError.from=function t(r){return new this(r)};function ForbiddenError(r){var i;i=t.call(this,"")||this;i.ability=r;if("function"===typeof Error.captureStackTrace){i.name="ForbiddenError";Error.captureStackTrace(C(i),i.constructor)}return i}var r=ForbiddenError.prototype;r.setMessage=function t(r){this.message=r;return this};r.throwUnlessCan=function t(){var r;var i=(r=this.ability).relevantRuleFor.apply(r,arguments);if(i&&!i.inverted)return;this.action=arguments.length<=0?void 0:arguments[0];this.subject=arguments.length<=1?void 0:arguments[1];this.subjectType=D(this.ability.detectSubjectType(arguments.length<=1?void 0:arguments[1]));this.field=arguments.length<=2?void 0:arguments[2];var n=i?i.reason:"";this.message=this.message||n||this.constructor._(this);throw this};return ForbiddenError}(jt);mt._=$t;var Mt=Object.freeze({__proto__:null});
-//# sourceMappingURL=index.js.map
-
-
-/***/ }),
-
-/***/ "./node_modules/@casl/vue/dist/es5m/index.js":
-/*!***************************************************!*\
-  !*** ./node_modules/@casl/vue/dist/es5m/index.js ***!
-  \***************************************************/
-/*! exports provided: Can, abilitiesPlugin */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Can", function() { return t; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "abilitiesPlugin", function() { return o; });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_0__);
-var t=vue__WEBPACK_IMPORTED_MODULE_0___default.a.extend({name:"Can",functional:true,props:{I:String,do:String,a:[String,Function],an:[String,Function],this:[String,Function,Object],on:[String,Function,Object],not:Boolean,passThrough:Boolean,field:String},render:function n(t,r){var e=r.props,i=r.children,o=r.parent,a=r.data;var u=e;var c=u.I||u.do;var s=u.of||u.an||u.a||u.this||u.on;if(!c)throw new Error("[Vue Can]: neither `I` nor `do` prop was passed in <Can>");var f=o.$can(c,s,u.field);var l=e.not?!f:f;if(!e.passThrough)return l?i:[];if(!a.scopedSlots||!a.scopedSlots.default)throw new Error("[Vue Can]: `passThrough` expects default scoped slot to be specified");return a.scopedSlots.default({allowed:l,ability:o.$ability})}});var r=new WeakMap;function e(n,t){if(r.has(t))return r.get(t);var e={t:true};var i="function"===typeof n.observable?n.observable(e):new n({data:e});t.on("updated",(function(){i.t=!i.t}));r.set(t,i);return i}function i(n){if(n)return{value:n};return{get:function n(){throw new Error("Please provide `Ability` instance either in `abilitiesPlugin` or in ComponentOptions")}}}function o(n,t){Object.defineProperty(n.prototype,"$ability",i(t));n.mixin({beforeCreate:function n(){var t=this.$options,r=t.ability,e=t.parent;var i=r||(e?e.$ability:null);if(i)Object.defineProperty(this,"$ability",{value:i})},methods:{$can:function t(){var r;var i=e(n,this.$ability);i.t=i.t;return(r=this.$ability).can.apply(r,arguments)}}})}
-//# sourceMappingURL=index.js.map
-
-
-/***/ }),
-
-/***/ "./node_modules/@ucast/core/dist/es5m/index.js":
-/*!*****************************************************!*\
-  !*** ./node_modules/@ucast/core/dist/es5m/index.js ***!
-  \*****************************************************/
-/*! exports provided: CompoundCondition, Condition, DocumentCondition, FieldCondition, ITSELF, NULL_CONDITION, ObjectQueryParser, buildAnd, buildOr, createInterpreter, createTranslatorFactory, defaultInstructionParsers, hasOperators, identity, ignoreValue, isCompound, object, optimizedCompoundCondition, parseInstruction */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "CompoundCondition", function() { return o; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Condition", function() { return i; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "DocumentCondition", function() { return e; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "FieldCondition", function() { return f; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ITSELF", function() { return u; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "NULL_CONDITION", function() { return a; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ObjectQueryParser", function() { return _; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "buildAnd", function() { return y; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "buildOr", function() { return O; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "createInterpreter", function() { return E; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "createTranslatorFactory", function() { return x; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "defaultInstructionParsers", function() { return j; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "hasOperators", function() { return p; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "identity", function() { return v; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ignoreValue", function() { return l; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "isCompound", function() { return s; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "object", function() { return d; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "optimizedCompoundCondition", function() { return h; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "parseInstruction", function() { return q; });
-function t(t,r){for(var n=0;n<r.length;n++){var i=r[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(t,i.key,i)}}function r(){return(r=Object.assign||function(t){for(var r=1;r<arguments.length;r++){var n=arguments[r];for(var i in n)Object.prototype.hasOwnProperty.call(n,i)&&(t[i]=n[i])}return t}).apply(this,arguments)}function n(t,r){t.prototype=Object.create(r.prototype),t.prototype.constructor=t,t.__proto__=r}var i=function(){function r(t,r){this.operator=t,this.value=r,Object.defineProperty(this,"t",{writable:!0})}var n,i,e;return r.prototype.addNote=function(t){this.t=this.t||[],this.t.push(t)},n=r,(i=[{key:"notes",get:function(){return this.t}}])&&t(n.prototype,i),e&&t(n,e),r}(),e=function(t){function r(){return t.apply(this,arguments)||this}return n(r,t),r}(i),o=function(t){function r(r,n){if(!Array.isArray(n))throw new Error('"'+r+'" operator expects to receive an array of conditions');return t.call(this,r,n)||this}return n(r,t),r}(e),u="__itself__",f=function(t){function r(r,n,i){var e;return(e=t.call(this,r,i)||this).field=n,e}return n(r,t),r}(i),a=new e("__null__",null),c=Object.prototype.hasOwnProperty.call.bind(Object.prototype.hasOwnProperty);function s(t,r){return r instanceof o&&r.operator===t}function h(t,r){return 1===r.length?r[0]:new o(t,function t(r,n,i){for(var e=i||[],o=0,u=n.length;o<u;o++){var f=n[o];s(r,f)?t(r,f.value,e):e.push(f)}return e}(t,r))}var v=function(t){return t},d=function(){return Object.create(null)},l=Object.defineProperty(d(),"__@type@__",{value:"ignore value"});function p(t,r,n){if(void 0===n&&(n=!1),!t||t&&t.constructor!==Object)return!1;for(var i in t){if(c(t,i)&&c(r,i)&&(!n||t[i]!==l))return!0}return!1}function w(t){var r=[];for(var n in t)c(t,n)&&t[n]!==l&&r.push(n);return r}function b(t,r){r!==a&&t.push(r)}var y=function(t){return h("and",t)},O=function(t){return h("or",t)},j={compound:function(t,r,n){var i=(Array.isArray(r)?r:[r]).map((function(t){return n.parse(t)}));return new o(t.name,i)},field:function(t,r,n){return new f(t.name,n.field,r)},document:function(t,r){return new e(t.name,r)}},_=function(){function t(t,n){var i=this;void 0===n&&(n=d()),this.i=void 0,this.o=void 0,this.u=void 0,this.s=void 0,this.h=void 0,this.parse=this.parse.bind(this),this.s={operatorToConditionName:n.operatorToConditionName||v,defaultOperatorName:n.defaultOperatorName||"eq",mergeFinalConditions:n.mergeFinalConditions||y},this.i=Object.keys(t).reduce((function(n,e){return n[e]=r({name:i.s.operatorToConditionName(e)},t[e]),n}),{}),this.o=r({},n.fieldContext,{field:"",query:{},parse:this.parse,hasOperators:function(t){return p(t,i.i,n.useIgnoreValue)}}),this.u=r({},n.documentContext,{parse:this.parse,query:{}}),this.h=n.useIgnoreValue?w:Object.keys}var n=t.prototype;return n.setParse=function(t){this.parse=t,this.o.parse=t,this.u.parse=t},n.parseField=function(t,r,n,i){var e=this.i[r];if(!e)throw new Error('Unsupported operator "'+r+'"');if("field"!==e.type)throw new Error("Unexpected "+e.type+' operator "'+r+'" at field level');return this.o.field=t,this.o.query=i,this.parseInstruction(e,n,this.o)},n.parseInstruction=function(t,r,n){return"function"==typeof t.validate&&t.validate(t,r),(t.parse||j[t.type])(t,r,n)},n.parseFieldOperators=function(t,r){for(var n=[],i=this.h(r),e=0,o=i.length;e<o;e++){var u=i[e];if(!this.i[u])throw new Error('Field query for "'+t+'" may contain only operators or a plain object as a value');b(n,this.parseField(t,u,r[u],r))}return n},n.parse=function(t){var r=[],n=this.h(t);this.u.query=t;for(var i=0,e=n.length;i<e;i++){var o=n[i],u=t[o],f=this.i[o];if(f){if("document"!==f.type&&"compound"!==f.type)throw new Error('Cannot use parsing instruction for operator "'+o+'" in "document" context as it is supposed to be used in  "'+f.type+'" context');b(r,this.parseInstruction(f,u,this.u))}else this.o.hasOperators(u)?r.push.apply(r,this.parseFieldOperators(o,u)):b(r,this.parseField(o,this.s.defaultOperatorName,u,t))}return this.s.mergeFinalConditions(r)},t}();function m(t,r){var n=t[r];if("function"!=typeof n)throw new Error('Unable to interpret "'+r+'" condition. Did you forget to register interpreter for it?');return n}function g(t){return t.operator}function E(t,n){var i,e=n,o=e&&e.getInterpreterName||g;switch(e?e.numberOfArguments:0){case 1:i=function(r){var n=o(r,e);return m(t,n)(r,u)};break;case 3:i=function(r,n,i){var f=o(r,e);return m(t,f)(r,n,i,u)};break;default:i=function(r,n){var i=o(r,e);return m(t,i)(r,n,u)}}var u=r({},e,{interpret:i});return u.interpret}function x(t,r){return function(n){for(var i=arguments.length,e=new Array(i>1?i-1:0),o=1;o<i;o++)e[o-1]=arguments[o];var u=t.apply(void 0,[n].concat(e)),f=r.bind(null,u);return f.ast=u,f}}var q=_.prototype.parseInstruction;
-//# sourceMappingURL=index.js.map
-
-
-/***/ }),
-
-/***/ "./node_modules/@ucast/js/dist/es5m/index.js":
-/*!***************************************************!*\
-  !*** ./node_modules/@ucast/js/dist/es5m/index.js ***!
-  \***************************************************/
-/*! exports provided: all, allInterpreters, and, compare, createGetter, createJsInterpreter, elemMatch, eq, exists, getObjectField, getObjectFieldCursor, gt, gte, interpret, lt, lte, mod, ne, nin, nor, not, or, regex, size, where, within */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "all", function() { return E; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "allInterpreters", function() { return U; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "and", function() { return d; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "compare", function() { return y; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "createGetter", function() { return v; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "createJsInterpreter", function() { return l; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "elemMatch", function() { return M; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "eq", function() { return p; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "exists", function() { return _; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getObjectField", function() { return a; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getObjectFieldCursor", function() { return c; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "gt", function() { return j; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "gte", function() { return w; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "interpret", function() { return k; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "lt", function() { return h; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "lte", function() { return s; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "mod", function() { return x; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ne", function() { return A; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "nin", function() { return z; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "nor", function() { return m; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "not", function() { return g; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "or", function() { return b; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "regex", function() { return N; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "size", function() { return O; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "where", function() { return S; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "within", function() { return q; });
-/* harmony import */ var _ucast_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ucast/core */ "./node_modules/@ucast/core/dist/es5m/index.js");
-function t(r,n,t){for(var u=0,e=r.length;u<e;u++)if(0===t(r[u],n))return!0;return!1}function u(r,n){return Array.isArray(r)&&Number.isNaN(Number(n))}function e(r,n,t){if(!u(r,n))return t(r,n);for(var e=[],o=0;o<r.length;o++){var i=t(r[o],n);void 0!==i&&(e=e.concat(i))}return e}function o(r){return function(n,t,u){var e=u.get(t,n.field);return Array.isArray(e)?e.some((function(t){return r(n,t,u)})):r(n,e,u)}}function i(){return(i=Object.assign||function(r){for(var n=1;n<arguments.length;n++){var t=arguments[n];for(var u in t)Object.prototype.hasOwnProperty.call(t,u)&&(r[u]=t[u])}return r}).apply(this,arguments)}var f=function(r,n){return r[n]};function c(r,n,t){var u=n.lastIndexOf(".");return-1===u?[r,n]:[t(r,n.slice(0,u)),n.slice(u+1)]}function a(n,t,u){if(void 0===u&&(u=f),t===_ucast_core__WEBPACK_IMPORTED_MODULE_0__["ITSELF"])return n;if(!n)throw new Error('Unable to get field "'+t+'" out of '+String(n)+".");return function(r,n,t){if(-1===n.indexOf("."))return e(r,n,t);for(var u=n.split("."),o=r,i=0,f=u.length;i<f;i++)if(!(o=e(o,u[i],t))||"object"!=typeof o)return o;return o}(n,t,u)}function v(r){return function(n,t){return a(n,t,r)}}function y(r,n){return r===n?0:r>n?1:-1}function l(r,t){return void 0===t&&(t={}),Object(_ucast_core__WEBPACK_IMPORTED_MODULE_0__["createInterpreter"])(r,i({get:a,compare:y},t))}var b=function(r,n,t){var u=t.interpret;return r.value.some((function(r){return u(r,n)}))},m=function(r,n,t){return!b(r,n,t)},d=function(r,n,t){var u=t.interpret;return r.value.every((function(r){return u(r,n)}))},g=function(r,n,t){return!(0,t.interpret)(r.value[0],n)},p=function(r,n,u){var e=u.compare,o=(0,u.get)(n,r.field);return Array.isArray(o)&&!Array.isArray(r.value)?t(o,r.value,e):0===e(o,r.value)},A=function(r,n,t){return!p(r,n,t)},s=o((function(r,n,t){var u=t.compare(n,r.value);return 0===u||-1===u})),h=o((function(r,n,t){return-1===t.compare(n,r.value)})),j=o((function(r,n,t){return 1===t.compare(n,r.value)})),w=o((function(r,n,t){var u=t.compare(n,r.value);return 0===u||1===u})),_=function(n,t,e){var o=e.get;if(n.field===_ucast_core__WEBPACK_IMPORTED_MODULE_0__["ITSELF"])return void 0!==t;var i=c(t,n.field,o),f=i[0],a=i[1],v=function(r){return!!r&&r.hasOwnProperty(a)===n.value};return u(f,a)?f.some(v):v(f)},x=o((function(r,n){return"number"==typeof n&&n%r.value[0]===r.value[1]})),O=function(n,t,e){var o=e.get,i=c(t,n.field,o),f=i[0],a=i[1],v=function(r){var t=o(r,a);return Array.isArray(t)&&t.length===n.value};return n.field!==_ucast_core__WEBPACK_IMPORTED_MODULE_0__["ITSELF"]&&u(f,a)?f.some(v):v(f)},N=o((function(r,n){return"string"==typeof n&&r.value.test(n)})),q=o((function(r,n,u){var e=u.compare;return t(r.value,n,e)})),z=function(r,n,t){return!q(r,n,t)},E=function(r,n,u){var e=u.compare,o=(0,u.get)(n,r.field);return Array.isArray(o)&&r.value.every((function(r){return t(o,r,e)}))},M=function(r,n,t){var u=t.interpret,e=(0,t.get)(n,r.field);return Array.isArray(e)&&e.some((function(n){return u(r.value,n)}))},S=function(r,n){return r.value.call(n)},U=i({},Object.freeze({__proto__:null,or:b,nor:m,and:d,not:g,eq:p,ne:A,lte:s,lt:h,gt:j,gte:w,exists:_,mod:x,size:O,regex:N,within:q,nin:z,all:E,elemMatch:M,where:S}),{in:q}),k=l(U);
-//# sourceMappingURL=index.js.map
-
-
-/***/ }),
-
-/***/ "./node_modules/@ucast/mongo/dist/es5m/index.js":
-/*!******************************************************!*\
-  !*** ./node_modules/@ucast/mongo/dist/es5m/index.js ***!
-  \******************************************************/
-/*! exports provided: defaultParsers, $all, $and, $elemMatch, $eq, $exists, $gt, $gte, $in, $lt, $lte, $mod, $ne, $nin, $nor, $not, $options, $or, $regex, $size, $where, MongoQueryParser, allParsingInstructions */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$all", function() { return x; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$and", function() { return p; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$elemMatch", function() { return v; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$eq", function() { return O; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$exists", function() { return m; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$gt", function() { return b; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$gte", function() { return g; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$in", function() { return y; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$lt", function() { return E; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$lte", function() { return j; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$mod", function() { return h; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$ne", function() { return R; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$nin", function() { return $; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$nor", function() { return l; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$not", function() { return d; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$options", function() { return q; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$or", function() { return s; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$regex", function() { return _; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$size", function() { return w; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "$where", function() { return A; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "MongoQueryParser", function() { return P; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "allParsingInstructions", function() { return z; });
-/* harmony import */ var _ucast_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ucast/core */ "./node_modules/@ucast/core/dist/es5m/index.js");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "defaultParsers", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["defaultInstructionParsers"]; });
-
-function f(e,t){if(!Array.isArray(t))throw new Error('"'+e.name+'" expects value to be an array')}function u(e,t){if(f(e,t),!t.length)throw new Error('"'+e.name+'" expects to have at least one element in array')}var c=function(e){return function(t,r){if(typeof r!==e)throw new Error('"'+t.name+'" expects value to be a "'+e+'"')}},p={type:"compound",validate:u,parse:function(t,r,n){var o=n.parse,a=r.map((function(e){return o(e)}));return Object(_ucast_core__WEBPACK_IMPORTED_MODULE_0__["optimizedCompoundCondition"])(t.name,a)}},s=p,l={type:"compound",validate:u},d={type:"field",validate:function(e,t){if(!(t&&(t instanceof RegExp||t.constructor===Object)))throw new Error('"'+e.name+'" expects to receive either regular expression or object of field operators')},parse:function(e,n,o){var a=n instanceof RegExp?new _ucast_core__WEBPACK_IMPORTED_MODULE_0__["FieldCondition"]("regex",o.field,n):o.parse(n,o);return new _ucast_core__WEBPACK_IMPORTED_MODULE_0__["CompoundCondition"](e.name,[a])}},v={type:"field",validate:function(e,t){if(!t||t.constructor!==Object)throw new Error('"'+e.name+'" expects to receive an object with nested query or field level operators')},parse:function(e,r,o){var a=o.parse,i=o.field,f=(0,o.hasOperators)(r)?a(r,{field:_ucast_core__WEBPACK_IMPORTED_MODULE_0__["ITSELF"]}):a(r);return new _ucast_core__WEBPACK_IMPORTED_MODULE_0__["FieldCondition"](e.name,i,f)}},w={type:"field",validate:c("number")},y={type:"field",validate:f},$=y,x=y,h={type:"field",validate:function(e,t){if(!Array.isArray(t)||2!==t.length)throw new Error('"'+e.name+'" expects an array with 2 numeric elements')}},m={type:"field",validate:c("boolean")},g={type:"field",validate:function(e,t){if(!("string"==typeof t||"number"==typeof t||t instanceof Date))throw new Error('"'+e.name+'" expects value to be comparable (i.e., string, number or date)')}},b=g,E=b,j=b,O={type:"field"},R=O,_={type:"field",validate:function(e,t){if(!(t instanceof RegExp)&&"string"!=typeof t)throw new Error('"'+e.name+'" expects value to be a regular expression or a string that represents regular expression')},parse:function(e,r,n){var o="string"==typeof r?new RegExp(r,n.query.$options||""):r;return new _ucast_core__WEBPACK_IMPORTED_MODULE_0__["FieldCondition"](e.name,n.field,o)}},q={type:"field",parse:function(){return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["NULL_CONDITION"]}},A={type:"document",validate:c("function")},N=Object.freeze({__proto__:null,$and:p,$or:s,$nor:l,$not:d,$elemMatch:v,$size:w,$in:y,$nin:$,$all:x,$mod:h,$exists:m,$gte:g,$gt:b,$lt:E,$lte:j,$eq:O,$ne:R,$regex:_,$options:q,$where:A});var P=function(e){var t,r;function n(t){return e.call(this,t,{defaultOperatorName:"$eq",operatorToConditionName:function(e){return e.slice(1)}})||this}return r=e,(t=n).prototype=Object.create(r.prototype),t.prototype.constructor=t,t.__proto__=r,n.prototype.parse=function(t,r){return r&&r.field?Object(_ucast_core__WEBPACK_IMPORTED_MODULE_0__["buildAnd"])(this.parseFieldOperators(r.field,t)):e.prototype.parse.call(this,t)},n}(_ucast_core__WEBPACK_IMPORTED_MODULE_0__["ObjectQueryParser"]),z=N;
-//# sourceMappingURL=index.js.map
-
-
-/***/ }),
-
-/***/ "./node_modules/@ucast/mongo2js/dist/es5m/index.js":
-/*!*********************************************************!*\
-  !*** ./node_modules/@ucast/mongo2js/dist/es5m/index.js ***!
-  \*********************************************************/
-/*! exports provided: CompoundCondition, Condition, DocumentCondition, FieldCondition, ITSELF, NULL_CONDITION, ObjectQueryParser, buildAnd, buildOr, createInterpreter, createTranslatorFactory, defaultInstructionParsers, hasOperators, identity, ignoreValue, isCompound, object, optimizedCompoundCondition, parseInstruction, defaultParsers, $all, $and, $elemMatch, $eq, $exists, $gt, $gte, $in, $lt, $lte, $mod, $ne, $nin, $nor, $not, $options, $or, $regex, $size, $where, MongoQueryParser, allParsingInstructions, all, allInterpreters, and, compare, createGetter, createJsInterpreter, elemMatch, eq, exists, getObjectField, getObjectFieldCursor, gt, gte, interpret, lt, lte, mod, ne, nin, nor, not, or, regex, size, where, within, createFactory, filter, guard, squire */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "createFactory", function() { return p; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "filter", function() { return d; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "guard", function() { return s; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "squire", function() { return v; });
-/* harmony import */ var _ucast_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ucast/core */ "./node_modules/@ucast/core/dist/es5m/index.js");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "CompoundCondition", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["CompoundCondition"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "Condition", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["Condition"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "DocumentCondition", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["DocumentCondition"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "FieldCondition", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["FieldCondition"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "ITSELF", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["ITSELF"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "NULL_CONDITION", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["NULL_CONDITION"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "ObjectQueryParser", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["ObjectQueryParser"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "buildAnd", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["buildAnd"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "buildOr", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["buildOr"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "createInterpreter", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["createInterpreter"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "createTranslatorFactory", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["createTranslatorFactory"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "defaultInstructionParsers", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["defaultInstructionParsers"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "hasOperators", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["hasOperators"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "identity", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["identity"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "ignoreValue", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["ignoreValue"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "isCompound", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["isCompound"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "object", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["object"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "optimizedCompoundCondition", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["optimizedCompoundCondition"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "parseInstruction", function() { return _ucast_core__WEBPACK_IMPORTED_MODULE_0__["parseInstruction"]; });
-
-/* harmony import */ var _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ucast/mongo */ "./node_modules/@ucast/mongo/dist/es5m/index.js");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "defaultParsers", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["defaultParsers"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$all", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$all"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$and", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$and"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$elemMatch", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$elemMatch"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$eq", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$eq"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$exists", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$exists"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$gt", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$gt"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$gte", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$gte"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$in", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$in"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$lt", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$lt"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$lte", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$lte"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$mod", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$mod"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$ne", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$ne"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$nin", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$nin"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$nor", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$nor"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$not", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$not"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$options", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$options"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$or", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$or"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$regex", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$regex"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$size", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$size"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "$where", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["$where"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "MongoQueryParser", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["MongoQueryParser"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "allParsingInstructions", function() { return _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["allParsingInstructions"]; });
-
-/* harmony import */ var _ucast_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ucast/js */ "./node_modules/@ucast/js/dist/es5m/index.js");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "all", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["all"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "allInterpreters", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["allInterpreters"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "and", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["and"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "compare", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["compare"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "createGetter", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["createGetter"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "createJsInterpreter", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["createJsInterpreter"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "elemMatch", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["elemMatch"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "eq", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["eq"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "exists", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["exists"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "getObjectField", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["getObjectField"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "getObjectFieldCursor", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["getObjectFieldCursor"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "gt", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["gt"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "gte", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["gte"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "interpret", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["interpret"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "lt", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["lt"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "lte", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["lte"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "mod", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["mod"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "ne", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["ne"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "nin", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["nin"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "nor", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["nor"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "not", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["not"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "or", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["or"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "regex", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["regex"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "size", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["size"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "where", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["where"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "within", function() { return _ucast_js__WEBPACK_IMPORTED_MODULE_2__["within"]; });
-
-function c(){return(c=Object.assign||function(r){for(var t=1;t<arguments.length;t++){var o=arguments[t];for(var n in o)Object.prototype.hasOwnProperty.call(o,n)&&(r[n]=o[n])}return r}).apply(this,arguments)}function a(r){return r instanceof Date?r.getTime():r&&"function"==typeof r.toJSON?r.toJSON():r}var m=function(r,t){return Object(_ucast_js__WEBPACK_IMPORTED_MODULE_2__["compare"])(a(r),a(t))};function p(n,e,i){var u=new _ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["MongoQueryParser"](n),a=Object(_ucast_js__WEBPACK_IMPORTED_MODULE_2__["createJsInterpreter"])(e,c({compare:m},i));if(i&&i.forPrimitives){var p={field:_ucast_core__WEBPACK_IMPORTED_MODULE_0__["ITSELF"]},s=u.parse;u.setParse((function(r){return s(r,p)}))}return Object(_ucast_core__WEBPACK_IMPORTED_MODULE_0__["createTranslatorFactory"])(u.parse,a)}var s=p(_ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["allParsingInstructions"],_ucast_js__WEBPACK_IMPORTED_MODULE_2__["allInterpreters"]),v=p(["$and","$or"].reduce((function(r,t){return r[t]=c({},r[t],{type:"field"}),r}),c({},_ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["allParsingInstructions"],{$nor:c({},_ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["allParsingInstructions"].$nor,{type:"field",parse:_ucast_mongo__WEBPACK_IMPORTED_MODULE_1__["defaultParsers"].compound})})),_ucast_js__WEBPACK_IMPORTED_MODULE_2__["allInterpreters"],{forPrimitives:!0}),d=s;
-//# sourceMappingURL=index.js.map
-
-
-/***/ }),
-
 /***/ "./node_modules/axios/index.js":
 /*!*************************************!*\
   !*** ./node_modules/axios/index.js ***!
@@ -2532,7 +2209,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _NavBar_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NavBar.vue */ "./resources/js/components/NavBar.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _NavBar_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NavBar.vue */ "./resources/js/components/NavBar.vue");
 //
 //
 //
@@ -2605,14 +2283,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    NavBar: _NavBar_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+    NavBar: _NavBar_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   props: ['source', 'user'],
   data: function data() {
     return {
-      drawer: false,
+      drawer: true,
       MainNavLinks: [{
         title: 'Check in',
         icon: 'mdi-airport',
@@ -2788,7 +2467,8 @@ __webpack_require__.r(__webpack_exports__);
   },
   created: function created() {
     //console.log(this.user)
-    this.$store.state.uuid = this.user.client_id;
+    this.$store.state.uuid = this.user.client_id; //this.$store.dispatch('getAbilities')
+
     if (this.$store.state.products.length == 0) this.$store.dispatch('fetchProducts');
   },
   methods: {
@@ -2800,20 +2480,25 @@ __webpack_require__.r(__webpack_exports__);
       }).then(function () {
         return location.assign('/');
       });
+    },
+    checkGate: function checkGate(gate) {
+      console.log(this.$store.state.rules);
+      console.log(gate);
+      console.log(this.$store.state.rules.includes(gate));
+      return this.$store.state.rules.includes(gate);
     }
   },
   watch: {
     $route: {
       handler: function handler() {
-        var _this = this;
-
-        // -> /api root very important for nested routes!
-        axios.get('/api/abilities').then(function (response) {
-          _this.$ability.update([{
-            subject: 'all',
-            actions: response.data.data
-          }]);
-        });
+        this.$store.dispatch('getAbilities'); // -> /api root very important for nested routes!
+        // axios.get('/api/abilities').then(response => {
+        //   // this.$ability.update([
+        //   //   { subject: 'all', actions: response.data.data }
+        //   // ])
+        //   // can(response.data.data, 'all')
+        //   // this.$ability.update(rules)
+        // })
       },
       immediate: true
     }
@@ -4098,6 +3783,13 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -4139,7 +3831,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     navLinks: {
@@ -4149,22 +3841,11 @@ __webpack_require__.r(__webpack_exports__);
       }
     }
   },
-  data: function data() {
-    return {//drawer: false,
-      // menu : {
-      //   header : "Reports", 
-      //     items : [
-      //       { path: '/instructorsreport', title: 'Totals by Person' },
-      //               // { path: '/rangedetail', title: 'Total Count by Day' },
-      //               // { path: '/canceled', title: 'Canceled' },
-      //               //{ path: '/dailyreport', title: 'Daily Report' },
-      //               { path: '/dailyreportrange', title: 'Totals by Date'},
-      //               { path : '/pckgsales', title : 'Packages Sales by Source' },
-      //               { path : 'componentslog', title : 'Rig Components Log' },
-      //               { path : 'resourceslog', title : 'Purchases' }
-      //             ]
-      //           },
-    };
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rules'])),
+  methods: {
+    checkGate: function checkGate(gate) {
+      return this.rules.includes(gate);
+    }
   }
 });
 
@@ -5813,6 +5494,7 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -12101,7 +11783,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.payment .v-stepper__wrapper { height: auto !important;}*/\n.basket { margin-bottom: 5em\n}\n/*form .paid .v-list-item__content { display: none }*/\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
+exports.push([module.i, "\n.basket { margin-bottom: 5em\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%; max-width: 80%;\n  justify-content: flex-start\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
 
 // exports
 
@@ -32047,8 +31729,14 @@ var render = function() {
             : _vm._e(),
           _vm._v(" "),
           _vm.inSettings
-            ? _c("NavBar", { attrs: { navLinks: _vm.SettingsNavLinks } })
-            : _c("NavBar", { attrs: { navLinks: _vm.MainNavLinks } })
+            ? _c("NavBar", {
+                attrs: { navLinks: _vm.SettingsNavLinks },
+                on: { "check-Gate": _vm.checkGate }
+              })
+            : _c("NavBar", {
+                attrs: { navLinks: _vm.MainNavLinks },
+                on: { "check-Gate": _vm.checkGate }
+              })
         ],
         1
       ),
@@ -33565,80 +33253,80 @@ var render = function() {
     { attrs: { dense: "" } },
     [
       _vm._l(_vm.navLinks, function(item, i) {
-        return [
-          item.children
-            ? _c(
-                "v-list-group",
-                {
-                  attrs: { value: true, "prepend-icon": item.icon },
-                  scopedSlots: _vm._u(
-                    [
-                      {
-                        key: "activator",
-                        fn: function() {
-                          return [
-                            _c("v-list-item-title", [
-                              _vm._v(_vm._s(item.title))
-                            ])
-                          ]
-                        },
-                        proxy: true
-                      }
-                    ],
-                    null,
-                    true
-                  )
-                },
-                [
-                  _vm._v(" "),
-                  _vm._l(item.children, function(child) {
-                    return child.gate === undefined ||
-                      _vm.$can(child.gate) ||
-                      _vm.$can("*")
-                      ? _c(
-                          "v-list-item",
+        return _vm.rules.length > 0
+          ? [
+              item.children
+                ? _c(
+                    "v-list-group",
+                    {
+                      attrs: { value: true, "prepend-icon": item.icon },
+                      scopedSlots: _vm._u(
+                        [
                           {
-                            key: child.title,
-                            attrs: { to: child.path, link: "" }
-                          },
-                          [
-                            _c("v-list-item-content", [
-                              _vm._v(
-                                "\n                          " +
-                                  _vm._s(item.gate) +
-                                  " "
-                              ),
-                              _c("br"),
-                              _vm._v(
-                                "\n                        " +
-                                  _vm._s(child.title)
-                              )
-                            ])
-                          ],
-                          1
+                            key: "activator",
+                            fn: function() {
+                              return [
+                                _c("v-list-item-title", [
+                                  _vm._v(_vm._s(item.title))
+                                ])
+                              ]
+                            },
+                            proxy: true
+                          }
+                        ],
+                        null,
+                        true
+                      )
+                    },
+                    [
+                      _vm._v(" "),
+                      _vm._l(item.children, function(child) {
+                        return child.gate === undefined ||
+                          _vm.checkGate(child.gate)
+                          ? _c(
+                              "v-list-item",
+                              {
+                                key: child.title,
+                                attrs: { to: child.path, link: "" }
+                              },
+                              [
+                                _c("v-list-item-content", [
+                                  _vm._v(
+                                    "\n                        " +
+                                      _vm._s(child.title)
+                                  )
+                                ])
+                              ],
+                              1
+                            )
+                          : _vm._e()
+                      })
+                    ],
+                    2
+                  )
+                : item.gate === undefined || _vm.checkGate(item.gate)
+                ? _c(
+                    "v-list-item",
+                    { key: "item-" + i, attrs: { to: item.path, link: "" } },
+                    [
+                      _c(
+                        "v-list-item-action",
+                        [_c("v-icon", [_vm._v(_vm._s(item.icon))])],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c("v-list-item-content", [
+                        _vm._v(
+                          "\n                              " +
+                            _vm._s(item.title)
                         )
-                      : _vm._e()
-                  })
-                ],
-                2
-              )
-            : item.gate === undefined || _vm.$can(item.gate) || _vm.$can("*")
-            ? _c(
-                "v-list-item",
-                { key: "item-" + i, attrs: { to: item.path, link: "" } },
-                [
-                  _c(
-                    "v-list-item-action",
-                    [_c("v-icon", [_vm._v(_vm._s(item.icon))])],
+                      ])
+                    ],
                     1
-                  ),
-                  _vm._v(" "),
-                  _c("v-list-item-content", [_vm._v(_vm._s(item.title))])
-                ],
-                1
-              )
-            : _vm._e()
-        ]
+                  )
+                : _vm._e()
+            ]
+          : _vm._e()
       })
     ],
     2
@@ -104306,11 +103994,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./router */ "./resources/js/router.js");
 /* harmony import */ var _store__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./store */ "./resources/js/store/index.js");
-/* harmony import */ var _casl_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @casl/vue */ "./node_modules/@casl/vue/dist/es5m/index.js");
-/* harmony import */ var _services_ability__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./services/ability */ "./resources/js/services/ability.js");
-/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vuetify */ "./node_modules/vuetify/dist/vuetify.js");
-/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(vuetify__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _components_App__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/App */ "./resources/js/components/App.vue");
+/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vuetify */ "./node_modules/vuetify/dist/vuetify.js");
+/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vuetify__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _components_App__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/App */ "./resources/js/components/App.vue");
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -104325,8 +104011,8 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 
 
-
-
+ // import { abilitiesPlugin } from '@casl/vue';
+// import ability from './services/ability';
 
 
 
@@ -104334,10 +104020,7 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 window.Vue = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.config.productionTip = false;
-vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuetify__WEBPACK_IMPORTED_MODULE_5___default.a);
-vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(_casl_vue__WEBPACK_IMPORTED_MODULE_3__["abilitiesPlugin"], _services_ability__WEBPACK_IMPORTED_MODULE_7__["default"], {
-  useGlobalProperties: true
-});
+vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuetify__WEBPACK_IMPORTED_MODULE_3___default.a); // Vue.use(abilitiesPlugin, store.getters.ability)
 
 Date.prototype.addDays = function (days) {
   var date = new Date(this.valueOf());
@@ -104432,10 +104115,10 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
 
 var app = new vue__WEBPACK_IMPORTED_MODULE_0___default.a({
   el: '#app',
-  vuetify: new vuetify__WEBPACK_IMPORTED_MODULE_5___default.a({//theme: {dark : true }
+  vuetify: new vuetify__WEBPACK_IMPORTED_MODULE_3___default.a({//theme: {dark : true }
   }),
   components: {
-    App: _components_App__WEBPACK_IMPORTED_MODULE_6__["default"]
+    App: _components_App__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   router: _router__WEBPACK_IMPORTED_MODULE_1__["default"],
   store: _store__WEBPACK_IMPORTED_MODULE_2__["default"],
@@ -107587,30 +107270,6 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
 
 /***/ }),
 
-/***/ "./resources/js/services/ability.js":
-/*!******************************************!*\
-  !*** ./resources/js/services/ability.js ***!
-  \******************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _casl_ability__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @casl/ability */ "./node_modules/@casl/ability/dist/es5m/index.js");
-
-/**
- * Defines how to detect object's type: https://stalniy.github.io/casl/v4/en/guide/define-rules
- */
-
-var _AbilityBuilder = new _casl_ability__WEBPACK_IMPORTED_MODULE_0__["AbilityBuilder"](_casl_ability__WEBPACK_IMPORTED_MODULE_0__["Ability"]),
-    can = _AbilityBuilder.can,
-    cannot = _AbilityBuilder.cannot,
-    build = _AbilityBuilder.build;
-
-/* harmony default export */ __webpack_exports__["default"] = (build());
-
-/***/ }),
-
 /***/ "./resources/js/store/index.js":
 /*!*************************************!*\
   !*** ./resources/js/store/index.js ***!
@@ -107632,11 +107291,15 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
- //import Api from '@/services/api'
+ // import { Ability } from '@casl/ability'
+// import abilityPlugin from './ability'
+//import Api from '@/services/api'
 
 vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__["default"]);
 /* harmony default export */ __webpack_exports__["default"] = (new vuex__WEBPACK_IMPORTED_MODULE_2__["default"].Store({
+  // plugins : [abilityPlugin] ,
   state: {
+    rules: [],
     agents: [],
     instructors: [],
     customers: [],
@@ -107811,17 +107474,27 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     SET_transactions: function SET_transactions(state, transactions) {
       state.transactions = transactions;
+    },
+    updateAbilities: function updateAbilities(state, abilities) {
+      // console.log(abilities)
+      state.rules = abilities;
     }
   },
   actions: {
-    fetchSalesReportbyRange: function fetchSalesReportbyRange(_ref, filter) {
+    getAbilities: function getAbilities(_ref) {
+      var commit = _ref.commit;
+      axios.get('/api/abilities').then(function (response) {
+        commit('updateAbilities', response.data);
+      });
+    },
+    fetchSalesReportbyRange: function fetchSalesReportbyRange(_ref2, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
         var commit, params, rsales, salesbyrange;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                commit = _ref.commit;
+                commit = _ref2.commit;
                 params = {
                   filter: filter
                 };
@@ -107843,14 +107516,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee);
       }))();
     },
-    fetchSalesReportbyDate: function fetchSalesReportbyDate(_ref2, filter) {
+    fetchSalesReportbyDate: function fetchSalesReportbyDate(_ref3, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
         var commit, params, rsales, dailysales;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
-                commit = _ref2.commit;
+                commit = _ref3.commit;
                 params = {
                   filter: filter
                 };
@@ -107870,14 +107543,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee2);
       }))();
     },
-    fetchTransactions: function fetchTransactions(_ref3, filter) {
+    fetchTransactions: function fetchTransactions(_ref4, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
         var commit, params, rsales, transactions;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
-                commit = _ref3.commit;
+                commit = _ref4.commit;
                 params = {
                   filter: filter
                 };
@@ -107899,14 +107572,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee3);
       }))();
     },
-    fetchPacksReportbyDate: function fetchPacksReportbyDate(_ref4, filter) {
+    fetchPacksReportbyDate: function fetchPacksReportbyDate(_ref5, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
         var commit, params, rpacks, dailypacks;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
-                commit = _ref4.commit;
+                commit = _ref5.commit;
                 params = {
                   filter: filter
                 };
@@ -107926,14 +107599,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee4);
       }))();
     },
-    fetchPlainReportbyDate: function fetchPlainReportbyDate(_ref5, filter) {
+    fetchPlainReportbyDate: function fetchPlainReportbyDate(_ref6, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
         var commit, params, rflights, flights, rResource, resources;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                commit = _ref5.commit;
+                commit = _ref6.commit;
                 params = {
                   filter: filter
                 };
@@ -107960,14 +107633,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee5);
       }))();
     },
-    fetchProducts: function fetchProducts(_ref6) {
+    fetchProducts: function fetchProducts(_ref7) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
         var commit, response, products;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
           while (1) {
             switch (_context6.prev = _context6.next) {
               case 0:
-                commit = _ref6.commit;
+                commit = _ref7.commit;
                 _context6.next = 3;
                 return axios.get("/api/products");
 
@@ -107984,14 +107657,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee6);
       }))();
     },
-    fetchAgents: function fetchAgents(_ref7) {
+    fetchAgents: function fetchAgents(_ref8) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
         var commit, response, agents;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
-                commit = _ref7.commit;
+                commit = _ref8.commit;
                 _context7.next = 3;
                 return axios.get("/api/agents");
 
@@ -108008,14 +107681,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee7);
       }))();
     },
-    fetchData: function fetchData(_ref8) {
+    fetchData: function fetchData(_ref9) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
         var commit, rCustomers, customers;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
           while (1) {
             switch (_context8.prev = _context8.next) {
               case 0:
-                commit = _ref8.commit;
+                commit = _ref9.commit;
                 _context8.next = 3;
                 return axios.get("/api/customers");
 
@@ -108034,14 +107707,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee8);
       }))();
     },
-    fetchCustomersWithAddons: function fetchCustomersWithAddons(_ref9) {
+    fetchCustomersWithAddons: function fetchCustomersWithAddons(_ref10) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
         var commit, rCustomers, customers;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
           while (1) {
             switch (_context9.prev = _context9.next) {
               case 0:
-                commit = _ref9.commit;
+                commit = _ref10.commit;
                 _context9.next = 3;
                 return axios.get("/api/customers/withaddons");
 
@@ -108058,14 +107731,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee9);
       }))();
     },
-    fetchAllMerch: function fetchAllMerch(_ref10) {
+    fetchAllMerch: function fetchAllMerch(_ref11) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
         var commit, rMerch, merch;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
           while (1) {
             switch (_context10.prev = _context10.next) {
               case 0:
-                commit = _ref10.commit;
+                commit = _ref11.commit;
                 _context10.next = 3;
                 return axios.get("/api/merch/all");
 
@@ -108082,14 +107755,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee10);
       }))();
     },
-    fetchInstructors: function fetchInstructors(_ref11) {
+    fetchInstructors: function fetchInstructors(_ref12) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee11() {
         var commit, respInstructors, instructors;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee11$(_context11) {
           while (1) {
             switch (_context11.prev = _context11.next) {
               case 0:
-                commit = _ref11.commit;
+                commit = _ref12.commit;
                 _context11.next = 3;
                 return axios.get("/api/instructors");
 
@@ -108106,14 +107779,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee11);
       }))();
     },
-    fetchPackers: function fetchPackers(_ref12) {
+    fetchPackers: function fetchPackers(_ref13) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee12() {
         var commit, respPackers, packers;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee12$(_context12) {
           while (1) {
             switch (_context12.prev = _context12.next) {
               case 0:
-                commit = _ref12.commit;
+                commit = _ref13.commit;
                 _context12.next = 3;
                 return axios.get("/api/packers");
 
@@ -108130,14 +107803,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee12);
       }))();
     },
-    fetchAddons: function fetchAddons(_ref13) {
+    fetchAddons: function fetchAddons(_ref14) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee13() {
         var commit, rAddons, addons;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee13$(_context13) {
           while (1) {
             switch (_context13.prev = _context13.next) {
               case 0:
-                commit = _ref13.commit;
+                commit = _ref14.commit;
                 _context13.next = 3;
                 return axios.get("/api/merch/addons");
 
@@ -108154,14 +107827,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee13);
       }))();
     },
-    fetchMerch: function fetchMerch(_ref14) {
+    fetchMerch: function fetchMerch(_ref15) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14() {
         var commit, rMerch, merch;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
           while (1) {
             switch (_context14.prev = _context14.next) {
               case 0:
-                commit = _ref14.commit;
+                commit = _ref15.commit;
                 _context14.next = 3;
                 return axios.get("/api/merch/merch");
 
@@ -108178,14 +107851,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee14);
       }))();
     },
-    fetchManifestData: function fetchManifestData(_ref15) {
+    fetchManifestData: function fetchManifestData(_ref16) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee15() {
         var commit, rPilot, pilots, rPlain, plains;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee15$(_context15) {
           while (1) {
             switch (_context15.prev = _context15.next) {
               case 0:
-                commit = _ref15.commit;
+                commit = _ref16.commit;
                 _context15.next = 3;
                 return axios.get("/api/pilots");
 
@@ -108209,14 +107882,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee15);
       }))();
     },
-    fetchPlains: function fetchPlains(_ref16) {
+    fetchPlains: function fetchPlains(_ref17) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee16() {
         var commit, rPlain, plains;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee16$(_context16) {
           while (1) {
             switch (_context16.prev = _context16.next) {
               case 0:
-                commit = _ref16.commit;
+                commit = _ref17.commit;
                 _context16.next = 3;
                 return axios.get("/api/plains");
 
@@ -108233,14 +107906,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee16);
       }))();
     },
-    fetchPilots: function fetchPilots(_ref17) {
+    fetchPilots: function fetchPilots(_ref18) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee17() {
         var commit, rPilot, pilots;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee17$(_context17) {
           while (1) {
             switch (_context17.prev = _context17.next) {
               case 0:
-                commit = _ref17.commit;
+                commit = _ref18.commit;
                 _context17.next = 3;
                 return axios.get("/api/pilots");
 
@@ -108257,14 +107930,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee17);
       }))();
     },
-    reloadManifest: function reloadManifest(_ref18) {
+    reloadManifest: function reloadManifest(_ref19) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee18() {
         var commit, rflights, flights, rcheckedIn, checkedin;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee18$(_context18) {
           while (1) {
             switch (_context18.prev = _context18.next) {
               case 0:
-                commit = _ref18.commit;
+                commit = _ref19.commit;
                 _context18.next = 3;
                 return axios.get("/api/flights/today");
 
@@ -108288,14 +107961,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee18);
       }))();
     },
-    reloadCheckedIn: function reloadCheckedIn(_ref19) {
+    reloadCheckedIn: function reloadCheckedIn(_ref20) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee19() {
         var commit, rcheckedIn, checkedin;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee19$(_context19) {
           while (1) {
             switch (_context19.prev = _context19.next) {
               case 0:
-                commit = _ref19.commit;
+                commit = _ref20.commit;
                 _context19.next = 3;
                 return axios.get("/api/jumps/checked-in");
 
@@ -108312,14 +107985,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee19);
       }))();
     },
-    getFlightsbyDate: function getFlightsbyDate(_ref20, filter) {
+    getFlightsbyDate: function getFlightsbyDate(_ref21, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee20() {
         var commit, params, rflights, flights;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee20$(_context20) {
           while (1) {
             switch (_context20.prev = _context20.next) {
               case 0:
-                commit = _ref20.commit;
+                commit = _ref21.commit;
                 params = {
                   filter: filter
                 };
@@ -108339,14 +108012,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee20);
       }))();
     },
-    fetchCustomerMerch: function fetchCustomerMerch(_ref21, filter) {
+    fetchCustomerMerch: function fetchCustomerMerch(_ref22, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee21() {
         var commit, params, rMerch, bill;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee21$(_context21) {
           while (1) {
             switch (_context21.prev = _context21.next) {
               case 0:
-                commit = _ref21.commit;
+                commit = _ref22.commit;
                 params = {
                   filter: filter
                 };
@@ -108366,14 +108039,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee21);
       }))();
     },
-    fetchJumpsbyRange: function fetchJumpsbyRange(_ref22, filter) {
+    fetchJumpsbyRange: function fetchJumpsbyRange(_ref23, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee22() {
         var commit, params, rTotals, totals;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee22$(_context22) {
           while (1) {
             switch (_context22.prev = _context22.next) {
               case 0:
-                commit = _ref22.commit;
+                commit = _ref23.commit;
                 params = {
                   filter: filter
                 };
@@ -108395,14 +108068,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee22);
       }))();
     },
-    fetchPackingJobsbyPacker: function fetchPackingJobsbyPacker(_ref23, filter) {
+    fetchPackingJobsbyPacker: function fetchPackingJobsbyPacker(_ref24, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee23() {
         var commit, params, rTotals, totalsbypacker;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee23$(_context23) {
           while (1) {
             switch (_context23.prev = _context23.next) {
               case 0:
-                commit = _ref23.commit;
+                commit = _ref24.commit;
                 params = {
                   filter: filter
                 };
@@ -108424,14 +108097,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee23);
       }))();
     },
-    fetchDetailJobsbyPacker: function fetchDetailJobsbyPacker(_ref24, filter) {
+    fetchDetailJobsbyPacker: function fetchDetailJobsbyPacker(_ref25, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee24() {
         var commit, params, rTotals, detailbypacker;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee24$(_context24) {
           while (1) {
             switch (_context24.prev = _context24.next) {
               case 0:
-                commit = _ref24.commit;
+                commit = _ref25.commit;
                 params = {
                   filter: filter
                 };
@@ -108453,14 +108126,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee24);
       }))();
     },
-    fetchPackingJobsReport: function fetchPackingJobsReport(_ref25, filter) {
+    fetchPackingJobsReport: function fetchPackingJobsReport(_ref26, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee25() {
         var commit, params, rTotals, packingjobs;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee25$(_context25) {
           while (1) {
             switch (_context25.prev = _context25.next) {
               case 0:
-                commit = _ref25.commit;
+                commit = _ref26.commit;
                 params = {
                   filter: filter
                 };
@@ -108482,14 +108155,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee25);
       }))();
     },
-    fetchPckgbySource: function fetchPckgbySource(_ref26, filter) {
+    fetchPckgbySource: function fetchPckgbySource(_ref27, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee26() {
         var commit, params, rTotals, totalsbysource;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee26$(_context26) {
           while (1) {
             switch (_context26.prev = _context26.next) {
               case 0:
-                commit = _ref26.commit;
+                commit = _ref27.commit;
                 params = {
                   filter: filter
                 };
@@ -108511,14 +108184,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee26);
       }))();
     },
-    fetchLoadsbyRange: function fetchLoadsbyRange(_ref27, filter) {
+    fetchLoadsbyRange: function fetchLoadsbyRange(_ref28, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee27() {
         var commit, params, rTotals, totals;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee27$(_context27) {
           while (1) {
             switch (_context27.prev = _context27.next) {
               case 0:
-                commit = _ref27.commit;
+                commit = _ref28.commit;
                 params = {
                   filter: filter
                 };
@@ -108540,14 +108213,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee27);
       }))();
     },
-    fetchJumpsbyInstructor: function fetchJumpsbyInstructor(_ref28, filter) {
+    fetchJumpsbyInstructor: function fetchJumpsbyInstructor(_ref29, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee28() {
         var commit, params, rDetail, detail;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee28$(_context28) {
           while (1) {
             switch (_context28.prev = _context28.next) {
               case 0:
-                commit = _ref28.commit;
+                commit = _ref29.commit;
                 params = {
                   filter: filter
                 };
@@ -108569,14 +108242,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee28);
       }))();
     },
-    fetchLoadsbyPilot: function fetchLoadsbyPilot(_ref29, filter) {
+    fetchLoadsbyPilot: function fetchLoadsbyPilot(_ref30, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee29() {
         var commit, params, rDetail, detail;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee29$(_context29) {
           while (1) {
             switch (_context29.prev = _context29.next) {
               case 0:
-                commit = _ref29.commit;
+                commit = _ref30.commit;
                 params = {
                   filter: filter
                 };
@@ -108598,14 +108271,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee29);
       }))();
     },
-    fetchLogsbyPlain: function fetchLogsbyPlain(_ref30, filter) {
+    fetchLogsbyPlain: function fetchLogsbyPlain(_ref31, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee30() {
         var commit, params, rDetail, logsbyplainrange;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee30$(_context30) {
           while (1) {
             switch (_context30.prev = _context30.next) {
               case 0:
-                commit = _ref30.commit;
+                commit = _ref31.commit;
                 params = {
                   filter: filter
                 };
@@ -108630,14 +108303,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee30);
       }))();
     },
-    fetchCanceledJumps: function fetchCanceledJumps(_ref31, filter) {
+    fetchCanceledJumps: function fetchCanceledJumps(_ref32, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee31() {
         var commit, rCanceled, canceled;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee31$(_context31) {
           while (1) {
             switch (_context31.prev = _context31.next) {
               case 0:
-                commit = _ref31.commit;
+                commit = _ref32.commit;
                 _context31.next = 3;
                 return axios.get("/api/jumps/canceled");
 
@@ -108654,14 +108327,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee31);
       }))();
     },
-    fetchComponentsLogbyDate: function fetchComponentsLogbyDate(_ref32, filter) {
+    fetchComponentsLogbyDate: function fetchComponentsLogbyDate(_ref33, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee32() {
         var commit, params;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee32$(_context32) {
           while (1) {
             switch (_context32.prev = _context32.next) {
               case 0:
-                commit = _ref32.commit;
+                commit = _ref33.commit;
                 params = {
                   filter: filter
                 };
@@ -108681,14 +108354,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee32);
       }))();
     },
-    fetchResourcesLogbyDate: function fetchResourcesLogbyDate(_ref33, filter) {
+    fetchResourcesLogbyDate: function fetchResourcesLogbyDate(_ref34, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee33() {
         var commit, params;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee33$(_context33) {
           while (1) {
             switch (_context33.prev = _context33.next) {
               case 0:
-                commit = _ref33.commit;
+                commit = _ref34.commit;
                 params = {
                   filter: filter
                 };
@@ -108708,14 +108381,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee33);
       }))();
     },
-    fetchResults: function fetchResults(_ref34, filter) {
+    fetchResults: function fetchResults(_ref35, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee34() {
         var commit, params;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee34$(_context34) {
           while (1) {
             switch (_context34.prev = _context34.next) {
               case 0:
-                commit = _ref34.commit;
+                commit = _ref35.commit;
                 params = {
                   filter: filter
                 };
@@ -108735,14 +108408,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee34);
       }))();
     },
-    fetchJumps: function fetchJumps(_ref35, filter) {
+    fetchJumps: function fetchJumps(_ref36, filter) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee35() {
         var commit, params;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee35$(_context35) {
           while (1) {
             switch (_context35.prev = _context35.next) {
               case 0:
-                commit = _ref35.commit;
+                commit = _ref36.commit;
                 params = {
                   filter: filter
                 };
@@ -108762,14 +108435,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee35);
       }))();
     },
-    fetchResources: function fetchResources(_ref36) {
+    fetchResources: function fetchResources(_ref37) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee36() {
         var commit, rResource, resources;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee36$(_context36) {
           while (1) {
             switch (_context36.prev = _context36.next) {
               case 0:
-                commit = _ref36.commit;
+                commit = _ref37.commit;
                 _context36.next = 3;
                 return axios.get("/api/resources");
 
@@ -108786,14 +108459,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee36);
       }))();
     },
-    fetchComponents: function fetchComponents(_ref37) {
+    fetchComponents: function fetchComponents(_ref38) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee37() {
         var commit, rComponents, components;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee37$(_context37) {
           while (1) {
             switch (_context37.prev = _context37.next) {
               case 0:
-                commit = _ref37.commit;
+                commit = _ref38.commit;
                 _context37.next = 3;
                 return axios.get("/api/components");
 
@@ -108810,14 +108483,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee37);
       }))();
     },
-    fetchComponentTypes: function fetchComponentTypes(_ref38) {
+    fetchComponentTypes: function fetchComponentTypes(_ref39) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee38() {
         var commit, rComponents, componentTypes;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee38$(_context38) {
           while (1) {
             switch (_context38.prev = _context38.next) {
               case 0:
-                commit = _ref38.commit;
+                commit = _ref39.commit;
                 _context38.next = 3;
                 return axios.get("/api/componentTypes");
 
@@ -108834,14 +108507,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee38);
       }))();
     },
-    fetchRigs: function fetchRigs(_ref39) {
+    fetchRigs: function fetchRigs(_ref40) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee39() {
         var commit, rRigs, rigs;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee39$(_context39) {
           while (1) {
             switch (_context39.prev = _context39.next) {
               case 0:
-                commit = _ref39.commit;
+                commit = _ref40.commit;
                 _context39.next = 3;
                 return axios.get("/api/rigs");
 
@@ -108861,6 +108534,14 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
   },
   modules: {},
   getters: {
+    ability: function ability() {
+      //return new Ability()
+      return new Ability([], {
+        subjectName: function subjectName() {
+          return 'Jumps';
+        }
+      });
+    },
     oil_log: function oil_log(state) {
       return state.resources_logs.filter(function (r) {
         return r.resource_id == 1;
