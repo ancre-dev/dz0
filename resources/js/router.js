@@ -48,6 +48,21 @@ let router = new VueRouter({
             component: Home, 
             name : 'check-in',
 
+            beforeEnter (to, from, next) {
+
+
+                if (store.getters.ability.lenght == 0 ||
+                    !store.getters.ability.includes('checkin-access')
+                    ){
+
+                    next({ name : "dailyreport"})
+
+                } else {
+                        next()
+                }
+
+            }
+
             
         },
         { path : '/transactions', component : Transactions, name : 'transactions' },
@@ -121,11 +136,20 @@ let router = new VueRouter({
 
 // router.beforeEach((to, from, next) => {
 
-//     console.log("next", next)
+//     // console.log("next", next)
+//     // console.log("to", to)
 
-//     console.log(store.getters('getAbilities'))
+//      console.log(router.app.$store.getters.ability)
+//     if(router.app.$store.getters.ability.length == 0) {
 
-//     next()
+//         //next({ name : 'dailyreport'})
+//         router.push('/dailyreport');
+
+//     } else {
+//         next({ name : 'check-in' })
+//     }
+
+//     //next({ name : 'check-in' })
 
 //     //storeInit.then((next)).catch( e => { console.log(e) })
 
