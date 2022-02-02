@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
+import store from './store/index.js'
 
 //Views
 import NotFound from './components/NotFound'
@@ -39,15 +40,21 @@ const View = { template: '<router-view></router-view>' }
 
 Vue.use(VueRouter)
 
-export default new VueRouter({
+let router = new VueRouter({
     mode: 'history',
     routes: [
-        { path: '/home', component: Home, name : 'check-in' },
+        { 
+            path: '/home', 
+            component: Home, 
+            name : 'check-in',
+
+            
+        },
         { path : '/transactions', component : Transactions, name : 'transactions' },
         { path : '/jumps', component : Jumps, name : 'jumps' },
         { path: '/manifest', component: Manifest, name : 'manifest' },
         { path: '/results', component: Results, name : 'jumps-search' },
-        {path : '/rigs', component : Rig, name : 'rigs' },
+        { path : '/rigs', component : Rig, name : 'rigs' },
         
         { 
             path: '/settings', 
@@ -89,9 +96,56 @@ export default new VueRouter({
         
         { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },
         { path : '/componentslog', component : ComponentsLog, name : 'componentslog' },
-        
         { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog' },
+
+        { path: '/notfound', component: NotFound, name : 'notfound' },
         
         
     ]
 })
+
+// router.beforeResolve((to, from, next) => {
+
+// //console.log(this.$store.state.rules)
+
+// console.log(router.app.$store.getters.ability)
+
+//   // if (  ) next({ name: 'Login' })
+
+//   // else next()
+// })
+
+//export async function on
+
+
+
+// router.beforeEach((to, from, next) => {
+
+//     console.log("next", next)
+
+//     console.log(store.getters('getAbilities'))
+
+//     next()
+
+//     //storeInit.then((next)).catch( e => { console.log(e) })
+
+    
+
+// })
+
+
+
+// async function checkAbilities (gate) {
+
+//     store.dispatch('getAbilities').then(() =>{
+
+//         //console.log()
+//         return response.data
+
+
+//     })
+
+// }
+
+export default router
+

@@ -39,9 +39,9 @@
         </v-btn>
 
         <NavBar v-if="inSettings"
-             :navLinks="SettingsNavLinks" @check-Gate="checkGate"/> 
+             :navLinks="SettingsNavLinks"/> 
 
-            <NavBar v-else :navLinks="MainNavLinks" @check-Gate="checkGate"/> 
+            <NavBar v-else :navLinks="MainNavLinks"/> 
             
             <template v-if="!inSettings" v-slot:append>
                 <div class="pa-2">
@@ -295,7 +295,9 @@ export default {
 
         this.$store.state.uuid = this.user.client_id
 
-        //this.$store.dispatch('getAbilities')
+        
+       // if (this.$store.state.rules.lenght == 0) 
+        this.$store.dispatch('getAbilities')
         
         if ( this.$store.state.products.length == 0)
         this.$store.dispatch('fetchProducts')
@@ -312,9 +314,11 @@ export default {
         },
 
         checkGate(gate) {
-            console.log(this.$store.state.rules)
- console.log(gate)
- console.log(this.$store.state.rules.includes(gate))
+
+ //            console.log(this.$store.state.rules)
+ // console.log(gate)
+ // console.log(this.$store.state.rules.includes(gate))
+
         return this.$store.state.rules.includes(gate)
 
       }
@@ -325,7 +329,7 @@ export default {
     $route: {
       handler() {
 
-        this.$store.dispatch('getAbilities')
+        //this.$store.dispatch('getAbilities')
         // -> /api root very important for nested routes!
         // axios.get('/api/abilities').then(response => {
 

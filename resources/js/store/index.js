@@ -265,9 +265,11 @@ export default new Vuex.Store({
     },
 
     actions: {
-         getAbilities({ commit }){
 
-                axios.get('/api/abilities').then(response => {
+
+        async getAbilities({ commit }){
+
+              await  axios.get('/api/abilities').then(response => {
 
                         commit('updateAbilities', response.data)
 
@@ -773,9 +775,9 @@ export default new Vuex.Store({
 
     getters: {
 
-        ability() {
+        ability : state => {
           //return new Ability()
-          return new Ability([], { subjectName: () => 'Jumps' })
+          return state.rules
         },
 
         oil_log : state => {
