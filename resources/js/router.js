@@ -48,110 +48,26 @@ let router = new VueRouter({
             component: Home, 
             name : 'check-in',
 
-            beforeEnter (to, from, next) {
+            // beforeEnter (to, from, next) {
 
+            //     if (store.getters.ability.includes('checkin-access')) {
 
-                if (store.getters.ability.lenght == 0 ||
-                    !store.getters.ability.includes('checkin-access')
-                    ){
+            //         next()
 
-                    next({ name : "dailyreport"})
+            //     } else {
 
-                } else {
-                        next()
-                }
+            //         next({ name : "dailyreport"})
+            //     }
 
-            }
+            // }
 
             
         },
-        { path : '/transactions', component : Transactions, name : 'transactions',
-
-            beforeEnter (to, from, next) {
-
-
-                    if (store.getters.ability.lenght == 0 ||
-                        !store.getters.ability.includes('sales-access')
-                        ){
-
-                        next({ name : "dailyreport"})
-
-                    } else {
-                            next()
-                    }
-
-                }
-
-         },
-        { path : '/jumps', component : Jumps, name : 'jumps',
-
-                beforeEnter (to, from, next) {
-
-
-                    if (store.getters.ability.lenght == 0 ||
-                        !store.getters.ability.includes('checkin-access')
-                        ){
-
-                        next({ name : "dailyreport"})
-
-                    } else {
-                            next()
-                    }
-
-                }
-         },
-
-        { path: '/manifest', component: Manifest, name : 'manifest',
-
-            beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('manifest-access')
-                            ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-             },
-
-        { path: '/results', component: Results, name : 'jumps-search',
-            beforeEnter (to, from, next) {
-
-
-                    if (store.getters.ability.lenght == 0 ||
-                        !store.getters.ability.includes('checkin-access')
-                        ){
-
-                        next({ name : "dailyreport"})
-
-                    } else {
-                            next()
-                    }
-
-                }
-         },
-
-        { path : '/rigs', component : Rig, name : 'rigs',
-
-                beforeEnter (to, from, next) {
-
-
-                    if (store.getters.ability.lenght == 0 ||
-                        !store.getters.ability.includes('gear-tracking-access') ){
-
-                        next({ name : "dailyreport"})
-
-                    } else {
-                            next()
-                    }
-
-                }
-         },
+        { path : '/transactions', component : Transactions, name : 'transactions' },
+        { path : '/jumps', component : Jumps, name : 'jumps' },
+        { path: '/manifest', component: Manifest, name : 'manifest' },
+        { path: '/results', component: Results, name : 'jumps-search' },
+        { path : '/rigs', component : Rig, name : 'rigs' },
         
         { 
             path: '/settings', 
@@ -160,162 +76,16 @@ let router = new VueRouter({
             component: View, 
             redirect : { name : 'settings-dashboard' },
             children : [
-                { path: 'dashboard', component: Dashboard, name : 'settings-dashboard',
-
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-
-                 },
-                { path: 'agents', component: Agent, name : 'agents',
-
-                beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path: 'instructors', component: Instructor, name : 'instructors',
-
-                beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path: 'addons', component: Addons, name: 'addons',
-
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path: 'merch', component: Merch, name : 'merch',
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path: 'pilots', component: Pilot, name : 'pilots',
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path: 'aircrafts', component: Plain, name : 'aircrafts',
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path: 'products', component: Product, name : 'products',
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path: 'resources', component: Resource, name : 'resources',
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
-                { path : 'packers', component : Packer, name : 'packers',
-
-                    beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-                 },
+                { path: 'dashboard', component: Dashboard, name : 'settings-dashboard' },
+                { path: 'agents', component: Agent, name : 'agents' },
+                { path: 'instructors', component: Instructor, name : 'instructors' },
+                { path: 'addons', component: Addons, name: 'addons', },
+                { path: 'merch', component: Merch, name : 'merch' },
+                { path: 'pilots', component: Pilot, name : 'pilots' },
+                { path: 'aircrafts', component: Plain, name : 'aircrafts' },
+                { path: 'products', component: Product, name : 'products' },
+                { path: 'resources', component: Resource, name : 'resources' },
+                { path : 'packers', component : Packer, name : 'packers' },
 
             ]
         },
@@ -337,61 +107,86 @@ let router = new VueRouter({
         {path : '/dailyreportrange', component: ReportbyDateRange, name : 'dailyreportrange'},
         //{path : '/components', component: rigComponent },
         
-        { path : '/pckgsales', component : PckgSales, name : 'pckgsales',
-
-            beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('settings-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-
-
-         },
-        { path : '/componentslog', component : ComponentsLog, name : 'componentslog',
-
-            beforeEnter (to, from, next) {
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('gear-tracking-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-         },
-        { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog',
-
-            beforeEnter (to, from, next) {
-
-
-                        if (store.getters.ability.lenght == 0 ||
-                            !store.getters.ability.includes('sales-access') ){
-
-                            next({ name : "dailyreport"})
-
-                        } else {
-                                next()
-                        }
-
-                    }
-         },
+        { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },
+        { path : '/componentslog', component : ComponentsLog, name : 'componentslog' },
+        { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog' },
 
         { path: '/notfound', component: NotFound, name : 'notfound' },
         
         
     ]
 })
+
+// router.beforeResolve((to, from, next) => {
+
+// //console.log(this.$store.state.rules)
+
+// console.log(router.app.$store.getters.ability)
+
+//   // if (  ) next({ name: 'Login' })
+
+//   // else next()
+// })
+
+//export async function on
+
+
+async function checkAbilities () {
+
+    let rules = await axios.get('getAbilities')
+
+    return rules
+
+}
+
+
+router.beforeEach((to, from, next) => {
+
+    
+
+//console.log(rules)
+//console.log("to.path", to.path) 
+console.log("next", next) 
+//console.log("from", from) 
+
+if ( to.path !== '/login' ) {
+
+let rules = []
+    
+
+    store.dispatch('getAbilities').then(() => {
+
+        console.log(store.getters.ability)
+
+            if(rules.lenght == 0 ) {
+
+                console.log(to)
+
+                next({ name : 'dailyreport' })
+
+            } else {
+
+                console.log(next) 
+
+        //        next()
+            }
+        
+    })
+
+    
+
+
+
+
+}
+ 
+
+
+    
+
+})
+
+
 
 
 export default router

@@ -296,8 +296,8 @@ export default {
         this.$store.state.uuid = this.user.client_id
 
         
-       // if (this.$store.state.rules.lenght == 0) 
-        this.$store.dispatch('getAbilities')
+        // if (this.$store.state.rules.lenght == 0) 
+        // this.$store.dispatch('getAbilities')
         
         if ( this.$store.state.products.length == 0)
         this.$store.dispatch('fetchProducts')

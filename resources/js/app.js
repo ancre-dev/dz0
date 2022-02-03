@@ -162,23 +162,26 @@ Vue.mixin({
 
 import App from './components/App'
 
-const app = new Vue({
-    el: '#app',
-    vuetify: new Vuetify ({
-      //theme: {dark : true }
+//store.dispatch('getAbilities').then( function(){
 
-    }),
-    components: {
-        App
-    },
-    router,
-    store,
-    methods : {
+    const app = new Vue({
+      el: '#app',
+      vuetify: new Vuetify ({
+        //theme: {dark : true }
+
+      }),
+      components: {
+          App
+      },
+      router,
+      store,
+      methods : {
+
+        }
+    })
+
+//})
 
 
-      
-
-    }
-});
 
 
