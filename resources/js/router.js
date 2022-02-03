@@ -47,27 +47,25 @@ let router = new VueRouter({
             path: '/home', 
             component: Home, 
             name : 'check-in',
-
-            // beforeEnter (to, from, next) {
-
-            //     if (store.getters.ability.includes('checkin-access')) {
-
-            //         next()
-
-            //     } else {
-
-            //         next({ name : "dailyreport"})
-            //     }
-
-            // }
-
+            meta : { gate : 'checkin-access'}
             
         },
-        { path : '/transactions', component : Transactions, name : 'transactions' },
-        { path : '/jumps', component : Jumps, name : 'jumps' },
-        { path: '/manifest', component: Manifest, name : 'manifest' },
-        { path: '/results', component: Results, name : 'jumps-search' },
-        { path : '/rigs', component : Rig, name : 'rigs' },
+        { path : '/transactions', component : Transactions, name : 'transactions',
+        meta : { gate : 'sales-access'}
+         },
+        { path : '/jumps', component : Jumps, name : 'jumps', 
+        meta : { gate : 'checkin-access'} 
+        },
+
+        { path: '/manifest', component: Manifest, name : 'manifest',
+        meta : { gate : 'manifest-access'}
+         },
+        { path: '/results', component: Results, name : 'jumps-search',
+        meta : { gate : 'checkin-access'}
+         },
+        { path : '/rigs', component : Rig, name : 'rigs',
+        meta : { gate : 'gear-tracking-access'}
+         },
         
         { 
             path: '/settings', 
@@ -76,16 +74,36 @@ let router = new VueRouter({
             component: View, 
             redirect : { name : 'settings-dashboard' },
             children : [
-                { path: 'dashboard', component: Dashboard, name : 'settings-dashboard' },
-                { path: 'agents', component: Agent, name : 'agents' },
-                { path: 'instructors', component: Instructor, name : 'instructors' },
-                { path: 'addons', component: Addons, name: 'addons', },
-                { path: 'merch', component: Merch, name : 'merch' },
-                { path: 'pilots', component: Pilot, name : 'pilots' },
-                { path: 'aircrafts', component: Plain, name : 'aircrafts' },
-                { path: 'products', component: Product, name : 'products' },
-                { path: 'resources', component: Resource, name : 'resources' },
-                { path : 'packers', component : Packer, name : 'packers' },
+                { path: 'dashboard', component: Dashboard, name : 'settings-dashboard',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'agents', component: Agent, name : 'agents',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'instructors', component: Instructor, name : 'instructors',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'addons', component: Addons, name: 'addons',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'merch', component: Merch, name : 'merch',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'pilots', component: Pilot, name : 'pilots',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'aircrafts', component: Plain, name : 'aircrafts',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'products', component: Product, name : 'products',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'resources', component: Resource, name : 'resources',
+                meta : { gate : 'settings-access'}
+                 },
+                { path : 'packers', component : Packer, name : 'packers',
+                meta : { gate : 'settings-access'}
+                 },
 
             ]
         },
@@ -107,9 +125,15 @@ let router = new VueRouter({
         {path : '/dailyreportrange', component: ReportbyDateRange, name : 'dailyreportrange'},
         //{path : '/components', component: rigComponent },
         
-        { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },
-        { path : '/componentslog', component : ComponentsLog, name : 'componentslog' },
-        { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog' },
+        { path : '/pckgsales', component : PckgSales, name : 'pckgsales',
+        meta : { gate : 'sales-access'}
+         },
+        { path : '/componentslog', component : ComponentsLog, name : 'componentslog',
+        meta : { gate : 'gear-tracking-access'}
+         },
+        { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog',
+        meta : { gate : 'gear-tracking-access'}
+         },
 
         { path: '/notfound', component: NotFound, name : 'notfound' },
         
@@ -117,76 +141,32 @@ let router = new VueRouter({
     ]
 })
 
-// router.beforeResolve((to, from, next) => {
-
-// //console.log(this.$store.state.rules)
-
-// console.log(router.app.$store.getters.ability)
-
-//   // if (  ) next({ name: 'Login' })
-
-//   // else next()
-// })
-
-//export async function on
-
-
-async function checkAbilities () {
-
-    let rules = await axios.get('getAbilities')
-
-    return rules
-
-}
-
 
 router.beforeEach((to, from, next) => {
 
-    
 
-//console.log(rules)
-//console.log("to.path", to.path) 
-console.log("next", next) 
-//console.log("from", from) 
+    if ( to.path !== '/login' ) {
 
-if ( to.path !== '/login' ) {
-
-let rules = []
-    
-
-    store.dispatch('getAbilities').then(() => {
-
-        console.log(store.getters.ability)
-
-            if(rules.lenght == 0 ) {
-
-                console.log(to)
-
-                next({ name : 'dailyreport' })
-
-            } else {
-
-                console.log(next) 
-
-        //        next()
-            }
         
-    })
+        store.dispatch('getAbilities').then(() => {
+            
+            let gate = to.meta.gate
 
-    
+                if( gate !== undefined && !store.getters.ability.includes(gate) ) {
 
+                    next({ name : 'dailyreport' })
 
+                } else {
+                    
+                    next()
+                }
+            
+        })
 
-
-}
- 
-
-
+    }
     
 
 })
-
-
 
 
 export default router

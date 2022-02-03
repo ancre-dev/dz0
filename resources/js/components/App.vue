@@ -290,14 +290,8 @@ export default {
 
     created() {
 
-        //console.log(this.user)
-
-
         this.$store.state.uuid = this.user.client_id
 
-        
-        // if (this.$store.state.rules.lenght == 0) 
-        // this.$store.dispatch('getAbilities')
         
         if ( this.$store.state.products.length == 0)
         this.$store.dispatch('fetchProducts')
@@ -313,40 +307,8 @@ export default {
         .then(() => location.assign('/'))
         },
 
-        checkGate(gate) {
-
- //            console.log(this.$store.state.rules)
- // console.log(gate)
- // console.log(this.$store.state.rules.includes(gate))
-
-        return this.$store.state.rules.includes(gate)
-
-      }
     },
 
-    watch: {
-
-    $route: {
-      handler() {
-
-        //this.$store.dispatch('getAbilities')
-        // -> /api root very important for nested routes!
-        // axios.get('/api/abilities').then(response => {
-
-        //   // this.$ability.update([
-        //   //   { subject: 'all', actions: response.data.data }
-        //   // ])
-
-          
-
-        //   // can(response.data.data, 'all')
-
-        //   // this.$ability.update(rules)
-
-        // })
-      },
-      immediate: true
-    }
-  }
+   
 }
 </script>

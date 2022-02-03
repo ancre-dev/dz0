@@ -2466,10 +2466,7 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   created: function created() {
-    //console.log(this.user)
-    this.$store.state.uuid = this.user.client_id; // if (this.$store.state.rules.lenght == 0) 
-    // this.$store.dispatch('getAbilities')
-
+    this.$store.state.uuid = this.user.client_id;
     if (this.$store.state.products.length == 0) this.$store.dispatch('fetchProducts');
   },
   methods: {
@@ -2481,27 +2478,6 @@ __webpack_require__.r(__webpack_exports__);
       }).then(function () {
         return location.assign('/');
       });
-    },
-    checkGate: function checkGate(gate) {
-      //            console.log(this.$store.state.rules)
-      // console.log(gate)
-      // console.log(this.$store.state.rules.includes(gate))
-      return this.$store.state.rules.includes(gate);
-    }
-  },
-  watch: {
-    $route: {
-      handler: function handler() {//this.$store.dispatch('getAbilities')
-        // -> /api root very important for nested routes!
-        // axios.get('/api/abilities').then(response => {
-        //   // this.$ability.update([
-        //   //   { subject: 'all', actions: response.data.data }
-        //   // ])
-        //   // can(response.data.data, 'all')
-        //   // this.$ability.update(rules)
-        // })
-      },
-      immediate: true
     }
   }
 });
@@ -107107,41 +107083,33 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.esm.js");
-/* harmony import */ var _store_index_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./store/index.js */ "./resources/js/store/index.js");
-/* harmony import */ var _components_NotFound__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/NotFound */ "./resources/js/components/NotFound.vue");
-/* harmony import */ var _pages_Agent__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./pages/Agent */ "./resources/js/pages/Agent.vue");
-/* harmony import */ var _pages_Home__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pages/Home */ "./resources/js/pages/Home.vue");
-/* harmony import */ var _pages_Instructor__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./pages/Instructor */ "./resources/js/pages/Instructor.vue");
-/* harmony import */ var _pages_Addons__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./pages/Addons */ "./resources/js/pages/Addons.vue");
-/* harmony import */ var _pages_Merch__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./pages/Merch */ "./resources/js/pages/Merch.vue");
-/* harmony import */ var _pages_Pilot__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./pages/Pilot */ "./resources/js/pages/Pilot.vue");
-/* harmony import */ var _pages_Plain__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./pages/Plain */ "./resources/js/pages/Plain.vue");
-/* harmony import */ var _pages_Manifest__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./pages/Manifest */ "./resources/js/pages/Manifest.vue");
-/* harmony import */ var _pages_Results__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./pages/Results */ "./resources/js/pages/Results.vue");
-/* harmony import */ var _pages_Dashboard__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./pages/Dashboard */ "./resources/js/pages/Dashboard.vue");
-/* harmony import */ var _pages_Product__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./pages/Product */ "./resources/js/pages/Product.vue");
-/* harmony import */ var _reports_InstructorsReport__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./reports/InstructorsReport */ "./resources/js/reports/InstructorsReport.vue");
-/* harmony import */ var _pages_Resource__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./pages/Resource */ "./resources/js/pages/Resource.vue");
-/* harmony import */ var _reports_DailyReport__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./reports/DailyReport */ "./resources/js/reports/DailyReport.vue");
-/* harmony import */ var _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./reports/ReportbyDateRange */ "./resources/js/reports/ReportbyDateRange.vue");
-/* harmony import */ var _pages_Rig__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./pages/Rig */ "./resources/js/pages/Rig.vue");
-/* harmony import */ var _reports_PckgSales__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./reports/PckgSales */ "./resources/js/reports/PckgSales.vue");
-/* harmony import */ var _reports_ComponentsLog__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./reports/ComponentsLog */ "./resources/js/reports/ComponentsLog.vue");
-/* harmony import */ var _pages_Packer__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./pages/Packer */ "./resources/js/pages/Packer.vue");
-/* harmony import */ var _reports_ResourcesLog__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./reports/ResourcesLog */ "./resources/js/reports/ResourcesLog.vue");
-/* harmony import */ var _reports_Transactions__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./reports/Transactions */ "./resources/js/reports/Transactions.vue");
-/* harmony import */ var _pages_Jumps__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./pages/Jumps */ "./resources/js/pages/Jumps.vue");
-
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.esm.js");
+/* harmony import */ var _store_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./store/index.js */ "./resources/js/store/index.js");
+/* harmony import */ var _components_NotFound__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/NotFound */ "./resources/js/components/NotFound.vue");
+/* harmony import */ var _pages_Agent__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./pages/Agent */ "./resources/js/pages/Agent.vue");
+/* harmony import */ var _pages_Home__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./pages/Home */ "./resources/js/pages/Home.vue");
+/* harmony import */ var _pages_Instructor__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pages/Instructor */ "./resources/js/pages/Instructor.vue");
+/* harmony import */ var _pages_Addons__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./pages/Addons */ "./resources/js/pages/Addons.vue");
+/* harmony import */ var _pages_Merch__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./pages/Merch */ "./resources/js/pages/Merch.vue");
+/* harmony import */ var _pages_Pilot__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./pages/Pilot */ "./resources/js/pages/Pilot.vue");
+/* harmony import */ var _pages_Plain__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./pages/Plain */ "./resources/js/pages/Plain.vue");
+/* harmony import */ var _pages_Manifest__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./pages/Manifest */ "./resources/js/pages/Manifest.vue");
+/* harmony import */ var _pages_Results__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./pages/Results */ "./resources/js/pages/Results.vue");
+/* harmony import */ var _pages_Dashboard__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./pages/Dashboard */ "./resources/js/pages/Dashboard.vue");
+/* harmony import */ var _pages_Product__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./pages/Product */ "./resources/js/pages/Product.vue");
+/* harmony import */ var _reports_InstructorsReport__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./reports/InstructorsReport */ "./resources/js/reports/InstructorsReport.vue");
+/* harmony import */ var _pages_Resource__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./pages/Resource */ "./resources/js/pages/Resource.vue");
+/* harmony import */ var _reports_DailyReport__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./reports/DailyReport */ "./resources/js/reports/DailyReport.vue");
+/* harmony import */ var _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./reports/ReportbyDateRange */ "./resources/js/reports/ReportbyDateRange.vue");
+/* harmony import */ var _pages_Rig__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./pages/Rig */ "./resources/js/pages/Rig.vue");
+/* harmony import */ var _reports_PckgSales__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./reports/PckgSales */ "./resources/js/reports/PckgSales.vue");
+/* harmony import */ var _reports_ComponentsLog__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./reports/ComponentsLog */ "./resources/js/reports/ComponentsLog.vue");
+/* harmony import */ var _pages_Packer__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./pages/Packer */ "./resources/js/pages/Packer.vue");
+/* harmony import */ var _reports_ResourcesLog__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./reports/ResourcesLog */ "./resources/js/reports/ResourcesLog.vue");
+/* harmony import */ var _reports_Transactions__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./reports/Transactions */ "./resources/js/reports/Transactions.vue");
+/* harmony import */ var _pages_Jumps__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./pages/Jumps */ "./resources/js/pages/Jumps.vue");
 
 
  //Views
@@ -107180,40 +107148,51 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 var View = {
   template: '<router-view></router-view>'
 };
-vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vue_router__WEBPACK_IMPORTED_MODULE_2__["default"]);
-var router = new vue_router__WEBPACK_IMPORTED_MODULE_2__["default"]({
+vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]);
+var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
   mode: 'history',
   routes: [{
     path: '/home',
-    component: _pages_Home__WEBPACK_IMPORTED_MODULE_6__["default"],
-    name: 'check-in' // beforeEnter (to, from, next) {
-    //     if (store.getters.ability.includes('checkin-access')) {
-    //         next()
-    //     } else {
-    //         next({ name : "dailyreport"})
-    //     }
-    // }
-
+    component: _pages_Home__WEBPACK_IMPORTED_MODULE_5__["default"],
+    name: 'check-in',
+    meta: {
+      gate: 'checkin-access'
+    }
   }, {
     path: '/transactions',
-    component: _reports_Transactions__WEBPACK_IMPORTED_MODULE_25__["default"],
-    name: 'transactions'
+    component: _reports_Transactions__WEBPACK_IMPORTED_MODULE_24__["default"],
+    name: 'transactions',
+    meta: {
+      gate: 'sales-access'
+    }
   }, {
     path: '/jumps',
-    component: _pages_Jumps__WEBPACK_IMPORTED_MODULE_26__["default"],
-    name: 'jumps'
+    component: _pages_Jumps__WEBPACK_IMPORTED_MODULE_25__["default"],
+    name: 'jumps',
+    meta: {
+      gate: 'checkin-access'
+    }
   }, {
     path: '/manifest',
-    component: _pages_Manifest__WEBPACK_IMPORTED_MODULE_12__["default"],
-    name: 'manifest'
+    component: _pages_Manifest__WEBPACK_IMPORTED_MODULE_11__["default"],
+    name: 'manifest',
+    meta: {
+      gate: 'manifest-access'
+    }
   }, {
     path: '/results',
-    component: _pages_Results__WEBPACK_IMPORTED_MODULE_13__["default"],
-    name: 'jumps-search'
+    component: _pages_Results__WEBPACK_IMPORTED_MODULE_12__["default"],
+    name: 'jumps-search',
+    meta: {
+      gate: 'checkin-access'
+    }
   }, {
     path: '/rigs',
-    component: _pages_Rig__WEBPACK_IMPORTED_MODULE_20__["default"],
-    name: 'rigs'
+    component: _pages_Rig__WEBPACK_IMPORTED_MODULE_19__["default"],
+    name: 'rigs',
+    meta: {
+      gate: 'gear-tracking-access'
+    }
   }, {
     path: '/settings',
     name: 'settings',
@@ -107223,44 +107202,74 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_2__["default"]({
     },
     children: [{
       path: 'dashboard',
-      component: _pages_Dashboard__WEBPACK_IMPORTED_MODULE_14__["default"],
-      name: 'settings-dashboard'
+      component: _pages_Dashboard__WEBPACK_IMPORTED_MODULE_13__["default"],
+      name: 'settings-dashboard',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'agents',
-      component: _pages_Agent__WEBPACK_IMPORTED_MODULE_5__["default"],
-      name: 'agents'
+      component: _pages_Agent__WEBPACK_IMPORTED_MODULE_4__["default"],
+      name: 'agents',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'instructors',
-      component: _pages_Instructor__WEBPACK_IMPORTED_MODULE_7__["default"],
-      name: 'instructors'
+      component: _pages_Instructor__WEBPACK_IMPORTED_MODULE_6__["default"],
+      name: 'instructors',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'addons',
-      component: _pages_Addons__WEBPACK_IMPORTED_MODULE_8__["default"],
-      name: 'addons'
+      component: _pages_Addons__WEBPACK_IMPORTED_MODULE_7__["default"],
+      name: 'addons',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'merch',
-      component: _pages_Merch__WEBPACK_IMPORTED_MODULE_9__["default"],
-      name: 'merch'
+      component: _pages_Merch__WEBPACK_IMPORTED_MODULE_8__["default"],
+      name: 'merch',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'pilots',
-      component: _pages_Pilot__WEBPACK_IMPORTED_MODULE_10__["default"],
-      name: 'pilots'
+      component: _pages_Pilot__WEBPACK_IMPORTED_MODULE_9__["default"],
+      name: 'pilots',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'aircrafts',
-      component: _pages_Plain__WEBPACK_IMPORTED_MODULE_11__["default"],
-      name: 'aircrafts'
+      component: _pages_Plain__WEBPACK_IMPORTED_MODULE_10__["default"],
+      name: 'aircrafts',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'products',
-      component: _pages_Product__WEBPACK_IMPORTED_MODULE_15__["default"],
-      name: 'products'
+      component: _pages_Product__WEBPACK_IMPORTED_MODULE_14__["default"],
+      name: 'products',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'resources',
-      component: _pages_Resource__WEBPACK_IMPORTED_MODULE_17__["default"],
-      name: 'resources'
+      component: _pages_Resource__WEBPACK_IMPORTED_MODULE_16__["default"],
+      name: 'resources',
+      meta: {
+        gate: 'settings-access'
+      }
     }, {
       path: 'packers',
-      component: _pages_Packer__WEBPACK_IMPORTED_MODULE_23__["default"],
-      name: 'packers'
+      component: _pages_Packer__WEBPACK_IMPORTED_MODULE_22__["default"],
+      name: 'packers',
+      meta: {
+        gate: 'settings-access'
+      }
     }]
   }, // { path: '/cart/:customer_id', component: Cart,  props: true },
   // { path: '/totals/:type/:year', component: Totals,  props: true },
@@ -107269,88 +107278,56 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_2__["default"]({
   //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
   {
     path: '/instructorsreport',
-    component: _reports_InstructorsReport__WEBPACK_IMPORTED_MODULE_16__["default"],
+    component: _reports_InstructorsReport__WEBPACK_IMPORTED_MODULE_15__["default"],
     name: 'rangereport'
   }, //{ path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
   {
     path: '/dailyreport',
-    component: _reports_DailyReport__WEBPACK_IMPORTED_MODULE_18__["default"],
+    component: _reports_DailyReport__WEBPACK_IMPORTED_MODULE_17__["default"],
     name: 'dailyreport'
   }, {
     path: '/dailyreportrange',
-    component: _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_19__["default"],
+    component: _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_18__["default"],
     name: 'dailyreportrange'
   }, //{path : '/components', component: rigComponent },
   {
     path: '/pckgsales',
-    component: _reports_PckgSales__WEBPACK_IMPORTED_MODULE_21__["default"],
-    name: 'pckgsales'
+    component: _reports_PckgSales__WEBPACK_IMPORTED_MODULE_20__["default"],
+    name: 'pckgsales',
+    meta: {
+      gate: 'sales-access'
+    }
   }, {
     path: '/componentslog',
-    component: _reports_ComponentsLog__WEBPACK_IMPORTED_MODULE_22__["default"],
-    name: 'componentslog'
+    component: _reports_ComponentsLog__WEBPACK_IMPORTED_MODULE_21__["default"],
+    name: 'componentslog',
+    meta: {
+      gate: 'gear-tracking-access'
+    }
   }, {
     path: '/resourceslog',
-    component: _reports_ResourcesLog__WEBPACK_IMPORTED_MODULE_24__["default"],
-    name: 'resourceslog'
+    component: _reports_ResourcesLog__WEBPACK_IMPORTED_MODULE_23__["default"],
+    name: 'resourceslog',
+    meta: {
+      gate: 'gear-tracking-access'
+    }
   }, {
     path: '/notfound',
-    component: _components_NotFound__WEBPACK_IMPORTED_MODULE_4__["default"],
+    component: _components_NotFound__WEBPACK_IMPORTED_MODULE_3__["default"],
     name: 'notfound'
   }]
-}); // router.beforeResolve((to, from, next) => {
-// //console.log(this.$store.state.rules)
-// console.log(router.app.$store.getters.ability)
-//   // if (  ) next({ name: 'Login' })
-//   // else next()
-// })
-//export async function on
-
-function checkAbilities() {
-  return _checkAbilities.apply(this, arguments);
-}
-
-function _checkAbilities() {
-  _checkAbilities = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-    var rules;
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
-      while (1) {
-        switch (_context.prev = _context.next) {
-          case 0:
-            _context.next = 2;
-            return axios.get('getAbilities');
-
-          case 2:
-            rules = _context.sent;
-            return _context.abrupt("return", rules);
-
-          case 4:
-          case "end":
-            return _context.stop();
-        }
-      }
-    }, _callee);
-  }));
-  return _checkAbilities.apply(this, arguments);
-}
-
+});
 router.beforeEach(function (to, from, next) {
-  //console.log(rules)
-  //console.log("to.path", to.path) 
-  console.log("next", next); //console.log("from", from) 
-
   if (to.path !== '/login') {
-    var rules = [];
-    _store_index_js__WEBPACK_IMPORTED_MODULE_3__["default"].dispatch('getAbilities').then(function () {
-      console.log(_store_index_js__WEBPACK_IMPORTED_MODULE_3__["default"].getters.ability);
+    _store_index_js__WEBPACK_IMPORTED_MODULE_2__["default"].dispatch('getAbilities').then(function () {
+      var gate = to.meta.gate;
 
-      if (rules.lenght == 0) {
-        console.log(to);
+      if (gate !== undefined && !_store_index_js__WEBPACK_IMPORTED_MODULE_2__["default"].getters.ability.includes(gate)) {
         next({
           name: 'dailyreport'
         });
       } else {
-        console.log(next); //        next()
+        next();
       }
     });
   }
