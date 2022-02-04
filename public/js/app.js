@@ -10418,6 +10418,37 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -10449,17 +10480,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       isEditing: null,
       editedItem: {
         name: '',
-        status: 1
+        status: 1,
+        roles: [],
+        password: ''
       },
       nameRules: [function (v) {
-        return !!v || 'Name is required';
+        return !!v || ' Required';
       }]
     };
   },
   mounted: function mounted() {
     if (this.users.length == 0) this.$store.dispatch('fetchUsers');
+    if (this.roles.length == 0) this.$store.dispatch('fetchRoles');
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails'])), {}, {
+    isAdmin: function isAdmin() {
+      return this.editedItem.roles.includes('admin');
+    },
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New User' : 'Edit User';
     }
@@ -10470,6 +10507,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    // submitbtn() {
+    //   //this.$refs.form.validate();
+    //   console.log(this.checkUniqueEmail())
+    //   return this.checkUniqueEmail()
+    // },
     edit: function edit(item) {
       this.editedIndex = this.users.indexOf(item);
       this.editedItem = Object.assign({}, item);
@@ -10505,6 +10547,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       }
     },
+    // checkUniqueEmail() {
+    //   axios.put('/api/users/checkUniqueEmail/' + this.editedItem.email)
+    //           .then( response => {
+    //               return "Already exist"
+    //           })
+    //           .catch( err => {
+    //               return true
+    //           })
+    // },
     updateStatus: function updateStatus(item) {
       var _this3 = this;
 
@@ -40368,7 +40419,7 @@ var render = function() {
                     [
                       _c("v-toolbar-title", [
                         _c("span", { staticClass: "headline" }, [
-                          _vm._v("New Packer")
+                          _vm._v(_vm._s(_vm.formTitle))
                         ])
                       ]),
                       _vm._v(" "),
@@ -42683,7 +42734,7 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                item.name !== "admin" || item.name !== "manager"
+                item.name !== "admin" && item.name !== "manager"
                   ? _c(
                       "v-btn",
                       {
@@ -42794,7 +42845,7 @@ var render = function() {
                     [
                       _c("v-toolbar-title", [
                         _c("span", { staticClass: "headline" }, [
-                          _vm._v("New User")
+                          _vm._v(_vm._s(_vm.formTitle))
                         ])
                       ]),
                       _vm._v(" "),
@@ -42810,25 +42861,25 @@ var render = function() {
                         "v-container",
                         [
                           _c(
-                            "v-row",
+                            "v-form",
+                            {
+                              ref: "form",
+                              staticClass: "row",
+                              model: {
+                                value: _vm.valid,
+                                callback: function($$v) {
+                                  _vm.valid = $$v
+                                },
+                                expression: "valid"
+                              }
+                            },
                             [
                               _c(
-                                "v-form",
-                                {
-                                  ref: "form",
-                                  staticClass: "row",
-                                  model: {
-                                    value: _vm.valid,
-                                    callback: function($$v) {
-                                      _vm.valid = $$v
-                                    },
-                                    expression: "valid"
-                                  }
-                                },
+                                "v-row",
                                 [
                                   _c(
                                     "v-col",
-                                    { attrs: { cols: "12", md: "12" } },
+                                    { attrs: { cols: "6", md: "6" } },
                                     [
                                       _c("v-text-field", {
                                         attrs: {
@@ -42850,10 +42901,116 @@ var render = function() {
                                       })
                                     ],
                                     1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "6", md: "6" } },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          type: "email",
+                                          label: "Email",
+                                          rules: _vm.nameRules,
+                                          required: ""
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.email,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "email",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.email"
+                                        }
+                                      })
+                                    ],
+                                    1
                                   )
                                 ],
                                 1
-                              )
+                              ),
+                              _vm._v(" "),
+                              _vm.editedIndex === -1
+                                ? _c(
+                                    "v-row",
+                                    [
+                                      _c(
+                                        "v-col",
+                                        { attrs: { cols: "6", md: "6" } },
+                                        [
+                                          _c("v-text-field", {
+                                            attrs: {
+                                              label: "Password",
+                                              rules: _vm.nameRules,
+                                              required: ""
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.password,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "password",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.password"
+                                            }
+                                          })
+                                        ],
+                                        1
+                                      ),
+                                      _c(
+                                        "v-col",
+                                        { attrs: { cols: "6", md: "6" } },
+                                        [
+                                          _c("v-text-field", {
+                                            attrs: {
+                                              label: "Confirm Password",
+                                              required: ""
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.confirm,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "confirm",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.confirm"
+                                            }
+                                          })
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              (_vm.editedIndex > -1 && !_vm.isAdmin) ||
+                              _vm.editedIndex === -1
+                                ? _c("v-select", {
+                                    attrs: {
+                                      items: _vm.role_names,
+                                      label: "Roles",
+                                      multiple: "",
+                                      chips: "",
+                                      hint: "Add or remove roles to this user",
+                                      "persistent-hint": ""
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.roles,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "roles", $$v)
+                                      },
+                                      expression: "editedItem.roles"
+                                    }
+                                  })
+                                : _vm._e()
                             ],
                             1
                           )
@@ -108399,7 +108556,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
   }]
 });
 router.beforeEach(function (to, from, next) {
-  if (to.path !== '/login') {
+  if (to.path !== '/login' && to.path !== '/register') {
     _store_index_js__WEBPACK_IMPORTED_MODULE_2__["default"].dispatch('getAbilities').then(function () {
       var gate = to.meta.gate;
 
@@ -109755,6 +109912,18 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     ability: function ability(state) {
       //return new Ability()
       return state.rules;
+    },
+    emails: function emails(state) {
+      return state.users.map(function (u) {
+        return u.email;
+      });
+    },
+    role_names: function role_names(state) {
+      var roles = state.roles.map(function (r) {
+        return r.name;
+      });
+      roles.shift();
+      return roles;
     },
     oil_log: function oil_log(state) {
       return state.resources_logs.filter(function (r) {

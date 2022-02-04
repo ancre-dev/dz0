@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
+Route::post('customers/{uuid}', 'CustomerController@store');
+// Route::put('users/checkUniqueEmail/{email}','UsersController@checkUniqueEmail');
 
 Route::group(['middleware' => ['auth:sanctum']], function() {
 
@@ -26,6 +28,8 @@ Route::group(['middleware' => ['auth:sanctum']], function() {
     Route::apiResource('/roles','RolesController');
     Route::apiResource('/abilities','AbilitiesController');
 
+
+    
 
     Route::get('jumps/totals', 'JumpController@totals');
     Route::get('jumps/totalsbysource', 'JumpController@totalsbysource');
@@ -48,9 +52,6 @@ Route::group(['middleware' => ['auth:sanctum']], function() {
     Route::post('jumps/unassign/{id}', 'JumpController@unassign');
     Route::post('jumps/assignInstructor/{id}', 'JumpController@assignInstructor');
     Route::post('jumps/removeInstructor/{id}', 'JumpController@removeInstructor');
-
-
-    Route::post('customers/{uuid}', 'CustomerController@store');
 
     Route::get('customers/setBillTimes', 'CustomerController@setBillTimes');
     Route::put('customers/sendCertificates', 'CustomerController@sendCertificates');

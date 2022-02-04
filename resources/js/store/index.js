@@ -806,6 +806,21 @@ export default new Vuex.Store({
           return state.rules
         },
 
+        emails : state => {
+
+            return state.users.map( function(u) { return u.email } )
+
+        },
+
+        role_names : state => {
+
+            var roles = state.roles.map( function (r) {return r.name} )
+
+            roles.shift()
+            return  roles
+
+        },
+
         oil_log : state => {
 
             return state.resources_logs.filter(function (r) {

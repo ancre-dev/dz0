@@ -9,25 +9,55 @@
                 <v-card color="lighten-1">
                     <v-toolbar>
                         <v-toolbar-title>
-                            <span class="headline">New User</span>
+                            <span class="headline">{{formTitle}}</span>
                         </v-toolbar-title>
                         <v-spacer></v-spacer>
                     </v-toolbar>
                     <v-card-text>
                         <v-container>
+                            <v-form ref="form" v-model="valid" class="row">
                             <v-row>
-                                <v-form ref="form" v-model="valid" class="row">
-                                    <v-col cols="12" md="12">
+                                
+                                    <v-col cols="6" md="6">
                                         <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
                                     </v-col>
-                                    
-                                </v-form>
+                                <v-col cols="6" md="6">
+                                        <v-text-field
+                                        type="email"
+                                         label="Email" v-model="editedItem.email" :rules="nameRules" required></v-text-field>
+                                    </v-col>
+                                
                             </v-row>
+
+
+                            <v-row v-if="editedIndex === -1">
+                                <v-col cols="6" md="6">
+                                    <v-text-field label="Password" v-model="editedItem.password" :rules="nameRules" required></v-text-field>
+                                </v-col><v-col cols="6" md="6">
+
+                                    <v-text-field label="Confirm Password" v-model="editedItem.confirm" required></v-text-field>
+                                </v-col>
+
+                            </v-row>
+
+                              <v-select v-if="(editedIndex > -1 && !isAdmin) || editedIndex === -1"
+                                  v-model="editedItem.roles"
+                                  :items="role_names"
+                                  label="Roles"
+                                  multiple
+                                  chips
+                                  hint="Add or remove roles to this user"
+                                  persistent-hint
+                                ></v-select>
+
+
+                            </v-form>
                         </v-container>
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
                         <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
+                        <!-- <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn> -->
                         <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
                     </v-card-actions>
                 </v-card>
@@ -64,6 +94,7 @@
 
 <script>
     import { mapState } from 'vuex'
+    import { mapGetters } from 'vuex'
 
     export default {
         data() {
@@ -83,23 +114,38 @@
                 isEditing: null,
                 editedItem: {
                     name : '',
-                    status : 1
+                    status : 1,
+                    roles : [],
+                    password : ''
 
                 },
                 nameRules: [
-                    v => !!v || 'Name is required',
+                    v => !!v || ' Required',
                 ],
+
+
             }
         },
 
         mounted () {
             if( this.users.length == 0 )
             this.$store.dispatch('fetchUsers')
+
+            if( this.roles.length == 0 )
+            this.$store.dispatch('fetchRoles')
         },
 
 
         computed: {
-            ...mapState(['users']),
+            ...mapState(['users','roles']),
+            ...mapGetters(['role_names','emails']),
+
+
+            isAdmin() {
+
+                return this.editedItem.roles.includes('admin')
+
+            },
 
             formTitle () {
                 return this.editedIndex === -1 ? 'New User' : 'Edit User'
@@ -113,6 +159,12 @@
         },
         
         methods: {
+            // submitbtn() {
+            //   //this.$refs.form.validate();
+
+            //   console.log(this.checkUniqueEmail())
+            //   return this.checkUniqueEmail()
+            // },
 
             edit(item) { 
 
@@ -167,6 +219,20 @@
                 }
 
               },
+
+              // checkUniqueEmail() {
+
+              //   axios.put('/api/users/checkUniqueEmail/' + this.editedItem.email)
+              //           .then( response => {
+
+              //               return "Already exist"
+                            
+              //           })
+              //           .catch( err => {
+              //               return true
+              //           })
+
+              // },
 
               updateStatus(item) {
 

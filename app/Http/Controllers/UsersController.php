@@ -35,7 +35,14 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
-        return User::create($request->all);
+       // return User::create($request->all);
+
+        return User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'client_id' => $data['client_id'],
+            'password' => Hash::make($data['password']),
+        ]);
     }
 
     /**
@@ -47,6 +54,21 @@ class UsersController extends Controller
     public function show($id)
     {
         //
+    }
+
+
+    public function checkUniqueEmail($email) {
+
+        
+        // if () {
+
+        //      return true;
+
+        // } else {
+        //     return false;
+        // }
+
+        return "error string";
     }
 
     /**
