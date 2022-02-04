@@ -72,11 +72,20 @@ export default new Vuex.Store({
         detailbypacker: [],
         packingjobs :  [],
         resources_logs : [],
-        transactions :[]
+        transactions :[],
+        users : [],
+        roles : []
 
     },
 
         mutations: {
+            SET_ROLES (state, roles) {
+                state.roles = roles
+            },
+
+            SET_USERS (state, users) {
+                state.users = users
+            },
 
             SET_PACKERS (state, packers) {
                 state.packers = packers
@@ -405,6 +414,8 @@ export default new Vuex.Store({
             const instructors = respInstructors.data
             commit('SET_INTRUCTORS', instructors)
         },
+
+
 
 
         async fetchPackers({commit}) {
@@ -766,6 +777,21 @@ export default new Vuex.Store({
             const rigs = rRigs.data
             commit('SET_RIGS', rigs)
 
+        },
+
+
+        async fetchUsers({commit}) {
+
+            const respUsers = await axios.get(`/api/users`)
+            const users = respUsers.data
+            commit('SET_USERS', users)
+        },
+
+        async fetchRoles({commit}) {
+
+            const respRoles = await axios.get(`/api/roles`)
+            const roles = respRoles.data
+            commit('SET_ROLES', roles)
         },
 
     },

@@ -3,6 +3,7 @@
 
 namespace App\Http\Controllers;
 use App\User;
+use Bouncer;
 
 use Illuminate\Http\Request;
 
@@ -15,7 +16,15 @@ class UsersController extends Controller
      */
     public function index()
     {
-        return User::all();
+        $users = User::all();
+
+        $users->map(function ($u) {
+               
+                $u["roles"] = $u->getRoles();
+
+            });
+
+        return $users;
     }
 
     /**
@@ -26,7 +35,7 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return User::create($request->all);
     }
 
     /**
@@ -49,7 +58,7 @@ class UsersController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        return User::find($id)->update($request->all());
     }
 
     /**
@@ -60,6 +69,6 @@ class UsersController extends Controller
      */
     public function destroy($id)
     {
-        //
+        
     }
 }

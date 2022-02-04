@@ -43,7 +43,7 @@
 
             <NavBar v-else :navLinks="MainNavLinks"/> 
             
-            <template v-if="!inSettings" v-slot:append>
+            <template v-if="!inSettings && checkGate('settings-access')" v-slot:append>
                 <div class="pa-2">
                     <v-btn block to="/settings">
                         <v-icon>mdi-cog-outline</v-icon> &nbsp; Settings
@@ -274,6 +274,27 @@ export default {
                      ]
 
                     },
+
+                    {
+                    title: 'Users Management',
+                     icon: 'mdi-account-group',
+                     // path: { name : 'check-in' },
+                     gate: 'users-mgmt',
+
+                     children : [
+                        {
+                         title: 'Users',
+                         path: { name: 'users' },
+                         gate: 'users-mgmt',
+                       },
+                       {
+                         title: 'Roles',
+                         path: { name: 'roles' },
+                         gate: 'users-mgmt',
+                       },
+                     ]
+
+                    }
             ]
         
 

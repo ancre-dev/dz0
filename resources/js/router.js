@@ -35,6 +35,8 @@ import Packer from './pages/Packer'
 import ResourcesLog from './reports/ResourcesLog'
 import Transactions from './reports/Transactions'
 import Jumps from './pages/Jumps'
+import User from './pages/User'
+import Role from './pages/Role'
 
 const View = { template: '<router-view></router-view>' }
 
@@ -104,6 +106,12 @@ let router = new VueRouter({
                 { path : 'packers', component : Packer, name : 'packers',
                 meta : { gate : 'settings-access'}
                  },
+                { path : 'users', component : User, name : 'users',
+                meta : { gate : 'users-mgmt'}
+                 },
+                { path : 'roles', component : Role, name : 'roles',
+                meta : { gate : 'users-mgmt'}
+                 },
 
             ]
         },
@@ -135,6 +143,8 @@ let router = new VueRouter({
         meta : { gate : 'gear-tracking-access'}
          },
 
+         
+
         { path: '/notfound', component: NotFound, name : 'notfound' },
         
         
@@ -145,7 +155,7 @@ let router = new VueRouter({
 router.beforeEach((to, from, next) => {
 
 
-    if ( to.path !== '/login' ) {
+    if ( to.path !== '/login') {
 
         
         store.dispatch('getAbilities').then(() => {

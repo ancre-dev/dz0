@@ -19,6 +19,9 @@ class AbilitiesController extends Controller
     {
 
 
+         Bouncer::allow('test title')->to('sales-access');
+        //  Bouncer::allow('pilot')->to('aircraft-logs-mgmt');
+        //  Bouncer::allow('packer')->to('packing-jobs-mgmt');
 
 
         if (Bouncer::is(auth()->user())->a('admin','manager'))

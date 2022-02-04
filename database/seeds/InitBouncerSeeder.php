@@ -15,16 +15,23 @@ class InitBouncerSeeder extends Seeder
     {
         Bouncer::allow('admin')->everything();
 
-        Bouncer::allow('manager')->everything();
-        Bouncer::forbid('manager')->toManage(User::class);
+        // Bouncer::allow('manager')->everything();
+        // Bouncer::forbid('manager')->toManage(User::class);
+
+        Bouncer::allow('admin')->to('users-mgmt');
 
         Bouncer::allow('manager')->to('settings-access');
         Bouncer::allow('manager')->to('sales-access');
         Bouncer::allow('manager')->to('void-transaction');
         Bouncer::allow('manager')->to('load-undo');
 
-        Bouncer::allow('pilot')->toManage(AircraftLogs::class);
-        Bouncer::allow('packer')->toManage(PackingJob::class);
+        // Bouncer::allow('pilot')->toManage(AircraftLogs::class);
+        // Bouncer::allow('packer')->toManage(PackingJob::class);
+
+        
+         Bouncer::allow('pilot')->to('aircraft-logs-mgmt');
+         Bouncer::allow('packer')->to('packing-jobs-mgmt');
+
 
         Bouncer::assign('admin')->to([1, 10]);
         Bouncer::assign('manager')->to([11, 12]);

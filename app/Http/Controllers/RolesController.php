@@ -1,10 +1,13 @@
 <?php
-
+namespace App\Http\Controllers;
 use Silber\Bouncer\Database\Ability;
 use Silber\Bouncer\Database\Role;
-namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+
+use Bouncer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RolesController extends Controller
 {
@@ -15,7 +18,18 @@ class RolesController extends Controller
      */
     public function index()
     {
-        //
+        
+        $roles = Role::with('abilities')->get();
+
+        $roles->map(function($r){
+
+            $r['rules'] = collect($r->abilities)->pluck('name')->all();
+        });
+
+        return $roles;
+
+
+        
     }
 
     /**
@@ -26,7 +40,12 @@ class RolesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $name = str_replace(' ', '-',$request->title);
+
+
+        return Bouncer::allow($name)->to($request->rules);
+
+
     }
 
     /**
@@ -37,7 +56,7 @@ class RolesController extends Controller
      */
     public function show($id)
     {
-        //
+        //return Role::with('abilities')->get();
     }
 
     /**
@@ -49,7 +68,15 @@ class RolesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+
+        $role = Role::find($id);
+        $rules = $role->getAbilities()->pluck('name');
+
+        Bouncer::disallow($role->name)->to($rules);
+        Bouncer::allow($role->name)->to($request->rules);
+
+        return $rules;
+
     }
 
     /**

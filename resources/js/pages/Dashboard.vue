@@ -11,7 +11,7 @@
               :key="menu.header"
               
       >
-       <v-card>
+       <v-card v-if="menu.gate === undefined || checkGate(menu.gate) ">
          <v-subheader :inset="true">
             {{menu.header}}
           </v-subheader>
@@ -54,6 +54,7 @@
 
 
 <script>
+  import { mapGetters } from 'vuex'
   export default {
     data () {
       return {
@@ -83,9 +84,11 @@
            },
            { 
             header : "Users Management", 
+            gate : 'users-mgmt',
             
             items : [
-              // { title: 'Packages',  path : 'Products' },
+               { title: 'Users',  path : '/settings/users' },
+               { title: 'Roles',  path : '/settings/roles' },
               ]
             }
 

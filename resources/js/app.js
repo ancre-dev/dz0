@@ -144,7 +144,7 @@ Vue.mixin({
         return [year, month, day].join('-');
     },
 
-    getInitials(name){
+    getInitials(name) {
 
         let rgx = new RegExp(/(\p{L}{1})\p{L}+/, 'gu');
 
@@ -155,14 +155,18 @@ Vue.mixin({
         ).toUpperCase();
 
         return initials
+    },
+
+    checkGate(gate) {
+
+      return this.$store.getters.ability.includes(gate)
+
     }
 
   },
 })
 
 import App from './components/App'
-
-//store.dispatch('getAbilities').then( function(){
 
     const app = new Vue({
       el: '#app',
@@ -179,9 +183,6 @@ import App from './components/App'
 
         }
     })
-
-//})
-
 
 
 
