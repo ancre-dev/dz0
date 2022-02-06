@@ -2584,60 +2584,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -7836,6 +7782,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -10239,8 +10186,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'title'
-      }, // { text: '', align: 'start', sortable: true, value: 'status' },
-      {
+      }, {
+        text: 'Abilities',
+        align: 'start',
+        sortable: true,
+        value: 'rules'
+      }, {
         text: '',
         align: 'start',
         sortable: true,
@@ -12138,7 +12089,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n /*.purchased.v-list{ padding : 0;  }*/\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided .v-list-item__content, .canceled .v-list-item__content, .refunded .v-list-item__content { text-decoration: line-through;\n}\n.pending .v-list-item__content { font-style: italic\n}\n.deleted { display: none\n}\n.credit { display: inline;\n}\n\n /* */\n.purchased .v-list-item__content>* { flex: none\n}\n ", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n /*.purchased.v-list{ padding : 0;  }*/\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided .v-list-item__content, .canceled .v-list-item__content, .refunded .v-list-item__content { text-decoration: line-through;\n}\n.pending .v-list-item__content { font-style: italic\n}\n.deleted { display: none\n}\n.credit { display: inline;\n}\n\n /* */\n.purchased .v-list-item__content>* { flex: none\n}\n ", ""]);
 
 // exports
 
@@ -32356,63 +32307,65 @@ var render = function() {
                     ? _c(
                         "v-list-item-avatar",
                         [
-                          _c(
-                            "v-avatar",
-                            { attrs: { tile: "" } },
-                            [
-                              item.category != "split" &&
-                              item.category != "pckg"
-                                ? _c(
-                                    "v-btn",
-                                    {
-                                      staticClass: "red--text",
-                                      attrs: { icon: "" },
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.voidItem(item)
-                                        }
-                                      }
-                                    },
-                                    [
-                                      item.pivot.paymentMethod == "CC"
-                                        ? _c("v-icon", [
-                                            _vm._v("mdi-credit-card-refund")
-                                          ])
-                                        : _c("v-icon", [
-                                            _vm._v("mdi-cash-refund")
-                                          ])
-                                    ],
-                                    1
-                                  )
-                                : _vm._e(),
-                              _vm._v(" "),
-                              item.category == "pckg"
-                                ? _c(
-                                    "v-btn",
-                                    {
-                                      staticClass: "red--text",
-                                      attrs: { icon: "" },
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.refund(item)
-                                        }
-                                      }
-                                    },
-                                    [
-                                      item.pivot.paymentMethod == "CC"
-                                        ? _c("v-icon", [
-                                            _vm._v("mdi-credit-card-refund")
-                                          ])
-                                        : _c("v-icon", [
-                                            _vm._v("mdi-cash-refund")
-                                          ])
-                                    ],
-                                    1
-                                  )
-                                : _vm._e()
-                            ],
-                            1
-                          )
+                          _vm.checkGate("void-transaction")
+                            ? _c(
+                                "v-avatar",
+                                { attrs: { tile: "" } },
+                                [
+                                  item.category != "split" &&
+                                  item.category != "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "red--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.voidItem(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.pivot.paymentMethod == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-refund")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-refund")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e(),
+                                  _vm._v(" "),
+                                  item.category == "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "red--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.refund(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.pivot.paymentMethod == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-refund")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-refund")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            : _vm._e()
                         ],
                         1
                       )
@@ -39454,7 +39407,8 @@ var render = function() {
                                                   _vm._v(" "),
                                                   _c("v-spacer"),
                                                   _vm._v(" "),
-                                                  flight.status == 4
+                                                  flight.status == 4 &&
+                                                  _vm.checkGate("load-undo")
                                                     ? _c(
                                                         "v-btn",
                                                         {

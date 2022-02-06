@@ -82,7 +82,7 @@
                 headers: [
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'title', },
-                    // { text: '', align: 'start', sortable: true, value: 'status' },
+                     { text: 'Abilities', align: 'start', sortable: true, value: 'rules' },
                     { text: '', align: 'start', sortable: true, value: 'actions' },
                 ],
 

@@ -298,7 +298,8 @@
                           </v-toolbar-title>
                           <v-spacer></v-spacer>
                           
-                          <v-btn small icon class="white--text" v-if="flight.status == 4" icon @click="unland(flight.id)"><v-icon>mdi-undo-variant</v-icon></v-btn>
+                          <v-btn small icon class="white--text" 
+                          v-if="flight.status == 4 && checkGate('load-undo')" icon @click="unland(flight.id)"><v-icon>mdi-undo-variant</v-icon></v-btn>
 
                           <v-btn small icon class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
                     

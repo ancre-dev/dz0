@@ -14,51 +14,6 @@
 
                </v-list-item-content>
 
-                    <!-- <v-list-item-content>
-                         paid
-                         
-                       
-                       </v-list-item-content> -->
-
-                    <!-- <v-list-item-content>
-                         {{ item.pivot.paymentMethod }}
-                       </v-list-item-content> -->
-
-              <!-- <v-list-item-content>
-
-               <span class="credit">
-                 <span class="green--text">-${{item.price}}</span>
-               </span>
-
-               </v-list-item-content> -->
-
-
-               <!-- <v-list-item-action>
-
-               <span class="credit">
-                 <span class="green--text">-${{item.price}}</span>
-               </span>
-
-               </v-list-item-action> -->
-
-
-             
-             <!--  <v-list-item-avatar v-if="item.pivot.paymentStatus === 'paid' && status >= 2">
-                       <v-avatar 
-                   tile
-                 > 
-                   <v-btn @click="voidItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon><v-icon>mdi-cash-refund</v-icon></v-btn>
-                 </v-avatar>
-                   </v-list-item-avatar> -->
-
-                    <!-- <v-list-item-avatar v-else-if="status == 1 || item.pivot.paymentStatus == 'pending'"
-                   tile>
-             
-                      <v-avatar
-                      > 
-             <v-btn @click="deleteItem(item)" v-if="item.category != 'ow' && item.category != 'pckg' && item.category != 'split'" icon class="red--text"><v-icon>mdi-delete-forever</v-icon></v-btn>
-                      </v-avatar>
-                    </v-list-item-avatar> -->
            </v-list-item>
 
 
@@ -81,19 +36,10 @@
                       <span>{{item.pivot.notes}}</span> &nbsp; <strong> ${{item.pivot.price}}</strong>
                       </v-list-item-content>
 
-                  
-                       <!-- <v-list-item-content>
-                         {{ item.pivot.paymentStatus }}
-                       </v-list-item-content> -->
-
-
-                    <!-- <v-list-item-content>
-                ${{item.pivot.price}} 
-                      </v-list-item-content> -->
              
               <v-list-item-avatar v-if="item.pivot.paymentStatus === 'paid'">
                        <v-avatar 
-                   tile
+                   tile v-if="checkGate('void-transaction')"
                  > 
 
                    <v-btn class="red--text" @click="voidItem(item)" v-if="item.category != 'split' && item.category != 'pckg'" icon>
