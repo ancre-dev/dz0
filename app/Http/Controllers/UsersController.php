@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\User;
 use Bouncer;
 
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 
 class UsersController extends Controller
@@ -35,14 +36,15 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
-       // return User::create($request->all);
 
-        return User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'client_id' => $data['client_id'],
-            'password' => Hash::make($data['password']),
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'client_id' => $request->client_id,
+            'password' => Hash::make($request->password),
         ]);
+
+        return Bouncer::sync($user)->roles($request->roles);
     }
 
     /**
@@ -57,19 +59,19 @@ class UsersController extends Controller
     }
 
 
-    public function checkUniqueEmail($email) {
+    // public function checkUniqueEmail($email) {
 
         
-        // if () {
+    //     // if () {
 
-        //      return true;
+    //     //      return true;
 
-        // } else {
-        //     return false;
-        // }
+    //     // } else {
+    //     //     return false;
+    //     // }
 
-        return "error string";
-    }
+    //     return "error string";
+    // }
 
     /**
      * Update the specified resource in storage.
@@ -80,7 +82,15 @@ class UsersController extends Controller
      */
     public function update(Request $request, $id)
     {
-        return User::find($id)->update($request->all());
+         
+        $user = User::find($id);
+        $user->update($request->all());
+
+        //$ab = $user->getRoles();
+
+        //Bouncer::retract($ab)->from($user);
+       return Bouncer::sync($user)->roles($request->roles);
+
     }
 
     /**

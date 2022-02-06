@@ -22,9 +22,14 @@
                                         <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
                                     </v-col>
                                 <v-col cols="6" md="6">
-                                        <v-text-field
+                                        <v-text-field 
+                                        :disabled="editedIndex > -1"
                                         type="email"
-                                         label="Email" v-model="editedItem.email" :rules="nameRules" required></v-text-field>
+                                         label="Email" 
+                                         v-model="editedItem.email"
+                                          :rules="emailRules" 
+                                          @change="resetForm"
+                                          :error-messages="emailErrorMsg" required></v-text-field>
                                     </v-col>
                                 
                             </v-row>
@@ -32,10 +37,10 @@
 
                             <v-row v-if="editedIndex === -1">
                                 <v-col cols="6" md="6">
-                                    <v-text-field label="Password" v-model="editedItem.password" :rules="nameRules" required></v-text-field>
+                                    <v-text-field label="Password" v-model="editedItem.password" :rules="passwordRules" required></v-text-field>
                                 </v-col><v-col cols="6" md="6">
 
-                                    <v-text-field label="Confirm Password" v-model="editedItem.confirm" required></v-text-field>
+                                   <!--  <v-text-field label="Confirm Password" v-model="editedItem.confirm" required></v-text-field> -->
                                 </v-col>
 
                             </v-row>
@@ -114,14 +119,29 @@
                 isEditing: null,
                 editedItem: {
                     name : '',
+                    email: '',
                     status : 1,
                     roles : [],
-                    password : ''
+                    password : '',
+                    client_id : null
 
                 },
-                nameRules: [
+                nameRules : [
                     v => !!v || ' Required',
                 ],
+
+                emailRules: [ 
+                        v => !!v || 'Email is required', 
+                        v => /.+@.+/.test(v) || 'E-mail must be valid' 
+                    ],
+
+                passwordRules: [ 
+                   v => !!v || 'Password is required', 
+                   v => (v && v.length >= 6) || 'Password must have 6+ characters' 
+                ],
+
+
+                emailErrorMsg : ""
 
 
             }
@@ -137,11 +157,12 @@
 
 
         computed: {
-            ...mapState(['users','roles']),
+            ...mapState(['users','roles','uuid']),
             ...mapGetters(['role_names','emails']),
 
 
-            isAdmin() {
+
+            isAdmin () {
 
                 return this.editedItem.roles.includes('admin')
 
@@ -156,15 +177,27 @@
             dialog (val) {
                 val || this.close()
             },
+
+
         },
         
         methods: {
-            // submitbtn() {
-            //   //this.$refs.form.validate();
+            resetForm () {
 
-            //   console.log(this.checkUniqueEmail())
-            //   return this.checkUniqueEmail()
-            // },
+                //console.log("on change")
+
+                if (this.emailErrorMsg !== "")
+                    this.$refs.form.resetValidation()
+                    this.emailErrorMsg = ""
+                    this.valid = true
+            },
+
+
+            isEmailUnique () {
+
+                return this.emails.includes(this.editedItem.email)
+
+            },
 
             edit(item) { 
 
@@ -186,36 +219,49 @@
 
               save () {
 
-                if (this.editedIndex > -1) {
+                if (this.editedIndex == -1 && this.emails.includes(this.editedItem.email)) {
 
 
-                    axios.put('/api/users/' + this.editedItem.id, this.editedItem)
+                    this.emailErrorMsg =   "This email has been used"
+
+
+                } else {
+
+                    this.editedItem.client_id = this.uuid
+
+
+                    if (this.editedIndex > -1) {
+
+
+                        axios.put('/api/users/' + this.editedItem.id, this.editedItem)
+                            .then( response => {
+
+                                Object.assign(this.users[this.editedIndex], this.editedItem)
+                                this.close();
+                                
+                            })
+                            .catch( err => {
+                                console.log( err )
+                            })
+
+                      
+                    } else {
+
+
+                        axios.post('/api/users', this.editedItem)
                         .then( response => {
 
-                            Object.assign(this.users[this.editedIndex], this.editedItem)
+                            this.users.push(this.editedItem)
+
                             this.close();
                             
                         })
                         .catch( err => {
                             console.log( err )
                         })
+                      
+                    }
 
-                  
-                } else {
-
-
-                    axios.post('/api/users', this.editedItem)
-                    .then( response => {
-
-                        this.users.push(this.editedItem)
-
-                        this.close();
-                        
-                    })
-                    .catch( err => {
-                        console.log( err )
-                    })
-                  
                 }
 
               },

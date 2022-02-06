@@ -10448,6 +10448,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10480,20 +10485,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       isEditing: null,
       editedItem: {
         name: '',
+        email: '',
         status: 1,
         roles: [],
-        password: ''
+        password: '',
+        client_id: null
       },
       nameRules: [function (v) {
         return !!v || ' Required';
-      }]
+      }],
+      emailRules: [function (v) {
+        return !!v || 'Email is required';
+      }, function (v) {
+        return /.+@.+/.test(v) || 'E-mail must be valid';
+      }],
+      passwordRules: [function (v) {
+        return !!v || 'Password is required';
+      }, function (v) {
+        return v && v.length >= 6 || 'Password must have 6+ characters';
+      }],
+      emailErrorMsg: ""
     };
   },
   mounted: function mounted() {
     if (this.users.length == 0) this.$store.dispatch('fetchUsers');
     if (this.roles.length == 0) this.$store.dispatch('fetchRoles');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails'])), {}, {
     isAdmin: function isAdmin() {
       return this.editedItem.roles.includes('admin');
     },
@@ -10507,11 +10525,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
-    // submitbtn() {
-    //   //this.$refs.form.validate();
-    //   console.log(this.checkUniqueEmail())
-    //   return this.checkUniqueEmail()
-    // },
+    resetForm: function resetForm() {
+      //console.log("on change")
+      if (this.emailErrorMsg !== "") this.$refs.form.resetValidation();
+      this.emailErrorMsg = "";
+      this.valid = true;
+    },
+    isEmailUnique: function isEmailUnique() {
+      return this.emails.includes(this.editedItem.email);
+    },
     edit: function edit(item) {
       this.editedIndex = this.users.indexOf(item);
       this.editedItem = Object.assign({}, item);
@@ -10529,22 +10551,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this2 = this;
 
-      if (this.editedIndex > -1) {
-        axios.put('/api/users/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.users[_this2.editedIndex], _this2.editedItem);
-
-          _this2.close();
-        })["catch"](function (err) {
-          console.log(err);
-        });
+      if (this.editedIndex == -1 && this.emails.includes(this.editedItem.email)) {
+        this.emailErrorMsg = "This email has been used";
       } else {
-        axios.post('/api/users', this.editedItem).then(function (response) {
-          _this2.users.push(_this2.editedItem);
+        this.editedItem.client_id = this.uuid;
 
-          _this2.close();
-        })["catch"](function (err) {
-          console.log(err);
-        });
+        if (this.editedIndex > -1) {
+          axios.put('/api/users/' + this.editedItem.id, this.editedItem).then(function (response) {
+            Object.assign(_this2.users[_this2.editedIndex], _this2.editedItem);
+
+            _this2.close();
+          })["catch"](function (err) {
+            console.log(err);
+          });
+        } else {
+          axios.post('/api/users', this.editedItem).then(function (response) {
+            _this2.users.push(_this2.editedItem);
+
+            _this2.close();
+          })["catch"](function (err) {
+            console.log(err);
+          });
+        }
       }
     },
     // checkUniqueEmail() {
@@ -42909,11 +42937,14 @@ var render = function() {
                                     [
                                       _c("v-text-field", {
                                         attrs: {
+                                          disabled: _vm.editedIndex > -1,
                                           type: "email",
                                           label: "Email",
-                                          rules: _vm.nameRules,
+                                          rules: _vm.emailRules,
+                                          "error-messages": _vm.emailErrorMsg,
                                           required: ""
                                         },
+                                        on: { change: _vm.resetForm },
                                         model: {
                                           value: _vm.editedItem.email,
                                           callback: function($$v) {
@@ -42944,7 +42975,7 @@ var render = function() {
                                           _c("v-text-field", {
                                             attrs: {
                                               label: "Password",
-                                              rules: _vm.nameRules,
+                                              rules: _vm.passwordRules,
                                               required: ""
                                             },
                                             model: {
@@ -42962,30 +42993,9 @@ var render = function() {
                                         ],
                                         1
                                       ),
-                                      _c(
-                                        "v-col",
-                                        { attrs: { cols: "6", md: "6" } },
-                                        [
-                                          _c("v-text-field", {
-                                            attrs: {
-                                              label: "Confirm Password",
-                                              required: ""
-                                            },
-                                            model: {
-                                              value: _vm.editedItem.confirm,
-                                              callback: function($$v) {
-                                                _vm.$set(
-                                                  _vm.editedItem,
-                                                  "confirm",
-                                                  $$v
-                                                )
-                                              },
-                                              expression: "editedItem.confirm"
-                                            }
-                                          })
-                                        ],
-                                        1
-                                      )
+                                      _c("v-col", {
+                                        attrs: { cols: "6", md: "6" }
+                                      })
                                     ],
                                     1
                                   )
