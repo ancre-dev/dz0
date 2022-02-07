@@ -61,9 +61,9 @@ import { mapState } from 'vuex'
 
     methods : {
 
-      checkGate(gate) {
-              return this.rules.includes(gate)
-        },
+      // checkGate(gate) {
+      //         return this.rules.includes(gate)
+      //   },
       
 
     }

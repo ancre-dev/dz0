@@ -3783,10 +3783,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rules'])),
-  methods: {
-    checkGate: function checkGate(gate) {
-      return this.rules.includes(gate);
-    }
+  methods: {// checkGate(gate) {
+    //         return this.rules.includes(gate)
+    //   },
   }
 });
 
