@@ -14,9 +14,11 @@
         "goldspecdigital/laravel-eloquent-uuid": "^8.0",
         "guzzlehttp/guzzle": "^7.3",
         "laravel/framework": "^8.0",
+        "laravel/sanctum": "^2.14",
         "laravel/tinker": "^2.0",
         "laravel/ui": "^3.0",
-        "mikehaertl/php-pdftk": "^0.9.0"
+        "mikehaertl/php-pdftk": "^0.9.0",
+        "silber/bouncer": "v1.0.0-rc.11"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",
@@ -40,10 +42,14 @@
             "App\\": "app/"
         },
         "classmap": [
-            "database/seeds",
+            "database/seeders",
             "database/factories"
         ]
     },
+
+    
+
+
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/"

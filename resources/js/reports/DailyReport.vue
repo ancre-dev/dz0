@@ -3,7 +3,8 @@
         <v-main class="pa-2 report_detail" fluid>
 
           <h1>Daily Report</h1>
-          <section>
+
+          <section v-if="checkGate('sales-access')">
             <v-row>
               <v-col cols="12" md="4">
                 <v-subheader>Notes</v-subheader>
@@ -28,15 +29,17 @@
             </v-row>
           </section>
 
-          <DailySales @logSales="openDialog" @editSalesReport="edit"/>
+          <DailySales v-if="checkGate('sales-access')"
+           @logSales="openDialog" @editSalesReport="edit"/>
+
           <v-subheader>Staff</v-subheader>
           Under Construction
 
-          <AircraftLogs />
-          <PackingJobs />
+          <AircraftLogs v-if="checkGate('aircrafts-log-mgmt')" />
+          <PackingJobs v-if="checkGate('packing-jobs-mgmt')" />
           <DayPicker @reloadData="loadData"/>
 
-  <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
+  <v-dialog v-if="checkGate('sales-access')" v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
       <v-form v-model="valid" @submit.prevent="save">
                     <v-card>
                         <v-card-text>
@@ -190,7 +193,10 @@
         },
 
         mounted () {
+          if (this.checkGate('sales-access'))
           this.$store.dispatch('fetchSalesReportbyDate', 'today')
+
+          this.checkGate('aircrafts-log-mgmt')
           this.$store.dispatch('fetchPlainReportbyDate', 'today')
           
         },
@@ -381,8 +387,13 @@
                 
                 this.viewingToday = date.isToday() ? true : false
 
+                if (checkGate('sales-access'))
                 this.$store.dispatch('fetchSalesReportbyDate', day)
+
+                if (checkGate('aircrafts-log-mgmt'))
                 this.$store.dispatch('fetchPlainReportbyDate', day)
+
+                if (checkGate('packing-jobs-mgmt'))
                 this.$store.dispatch('fetchPacksReportbyDate', day)
           }, 
 

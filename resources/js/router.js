@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
+import store from './store/index.js'
 
 //Views
 import NotFound from './components/NotFound'
@@ -34,30 +35,90 @@ import Packer from './pages/Packer'
 import ResourcesLog from './reports/ResourcesLog'
 import Transactions from './reports/Transactions'
 import Jumps from './pages/Jumps'
+import User from './pages/User'
+import Role from './pages/Role'
 
+const View = { template: '<router-view></router-view>' }
 
 Vue.use(VueRouter)
 
-export default new VueRouter({
+let router = new VueRouter({
     mode: 'history',
     routes: [
+        { 
+            path: '/home', 
+            component: Home, 
+            name : 'check-in',
+            meta : { gate : 'checkin-access'}
+            
+        },
+        { path : '/transactions', component : Transactions, name : 'transactions',
+        meta : { gate : 'sales-access'}
+         },
+        { path : '/jumps', component : Jumps, name : 'jumps', 
+        meta : { gate : 'checkin-access'} 
+        },
 
-        { path : '/jumps', component : Jumps, name : 'jumps' },
-        //{ path: '/customers', component: Customer },
-        { path: '/agents', component: Agent },
-        { path: '/home', component: Home },
-        { path: '/instructors', component: Instructor },
-        //{ path: '/reception', component: Reception },
-        // { path: '/totals', component: Totals },
-        // { path: '/canceled', component: Canceled },
-        { path: '/addons', component: Addons },
-        { path: '/merch', component: Merch },
-        { path: '/pilots', component: Pilot },
-        { path: '/aircrafts', component: Plain },
-        { path: '/manifest', component: Manifest },
-        { path: '/results', component: Results },
-        { path: '/settings', component: Dashboard },
-        { path: '/products', component: Product },
+        { path: '/manifest', component: Manifest, name : 'manifest',
+        meta : { gate : 'manifest-access'}
+         },
+        { path: '/results', component: Results, name : 'jumps-search',
+        meta : { gate : 'checkin-access'}
+         },
+        { path : '/rigs', component : Rig, name : 'rigs',
+        meta : { gate : 'gear-tracking-access'}
+         },
+        
+        { 
+            path: '/settings', 
+            name : 'settings', 
+
+            component: View, 
+            redirect : { name : 'settings-dashboard' },
+            children : [
+                { path: 'dashboard', component: Dashboard, name : 'settings-dashboard',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'agents', component: Agent, name : 'agents',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'instructors', component: Instructor, name : 'instructors',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'addons', component: Addons, name: 'addons',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'merch', component: Merch, name : 'merch',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'pilots', component: Pilot, name : 'pilots',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'aircrafts', component: Plain, name : 'aircrafts',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'products', component: Product, name : 'products',
+                meta : { gate : 'settings-access'}
+                 },
+                { path: 'resources', component: Resource, name : 'resources',
+                meta : { gate : 'settings-access'}
+                 },
+                { path : 'packers', component : Packer, name : 'packers',
+                meta : { gate : 'settings-access'}
+                 },
+                { path : 'users', component : User, name : 'users',
+                meta : { gate : 'users-mgmt'}
+                 },
+                { path : 'roles', component : Role, name : 'roles',
+                meta : { gate : 'users-mgmt'}
+                 },
+
+            ]
+        },
+
+
+        
+
         // { path: '/cart/:customer_id', component: Cart,  props: true },
         // { path: '/totals/:type/:year', component: Totals,  props: true },
         // { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
@@ -67,16 +128,56 @@ export default new VueRouter({
         { path: '/instructorsreport', component: InstructorsReport, name : 'rangereport' },
         //{ path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
 
-        { path: '/resources', component: Resource },
-        {path : '/dailyreport', component: DailyReport },
-        {path : '/dailyreportrange', component: ReportbyDateRange},
+        
+        {path : '/dailyreport', component: DailyReport, name : 'dailyreport' },
+        {path : '/dailyreportrange', component: ReportbyDateRange, name : 'dailyreportrange'},
         //{path : '/components', component: rigComponent },
-        {path : '/rigs', component : Rig },
-        { path : '/pckgsales', component : PckgSales, name : 'pckgsales' },
-        { path : '/componentslog', component : ComponentsLog, name : 'componentslog' },
-        { path : '/packers', component : Packer, name : 'packer' },
-        { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog' },
-        { path : '/transactions', component : Transactions, name : 'transactions' },
+        
+        { path : '/pckgsales', component : PckgSales, name : 'pckgsales',
+        meta : { gate : 'sales-access'}
+         },
+        { path : '/componentslog', component : ComponentsLog, name : 'componentslog',
+        meta : { gate : 'gear-tracking-access'}
+         },
+        { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog',
+        meta : { gate : 'gear-tracking-access'}
+         },
+
+         
+
+        { path: '/notfound', component: NotFound, name : 'notfound' },
+        
         
     ]
 })
+
+
+router.beforeEach((to, from, next) => {
+
+
+    if ( to.path !== '/login' && to.path !== '/register') {
+
+        
+        store.dispatch('getAbilities').then(() => {
+            
+            let gate = to.meta.gate
+
+                if( gate !== undefined && !store.getters.ability.includes(gate) ) {
+
+                    next({ name : 'dailyreport' })
+
+                } else {
+                    
+                    next()
+                }
+            
+        })
+
+    }
+    
+
+})
+
+
+export default router
+

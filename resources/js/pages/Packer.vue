@@ -9,7 +9,7 @@
                 <v-card color="lighten-1">
                     <v-toolbar>
                         <v-toolbar-title>
-                            <span class="headline">New Packer</span>
+                            <span class="headline">{{formTitle}}</span>
                         </v-toolbar-title>
                         <v-spacer></v-spacer>
                     </v-toolbar>

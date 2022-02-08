@@ -47,6 +47,8 @@
 
 p.extras { max-width: 110px; }
 
+.v-toolbar__items.upper-corner { align-items:center }
+
 @media (min-width: 768px) {
 
  .inline-form { display: flex; justify-content: space-around; }
@@ -71,4 +73,4 @@ p.extras { max-width: 110px; }
  .filters .v-input { max-width: 19% }
 }
 
-
+div.dashboard { display: flex; flex-wrap: wrap; }

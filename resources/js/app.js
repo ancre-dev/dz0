@@ -1,6 +1,10 @@
 import Vue from 'vue'
 import router from './router'
 import store from './store'
+
+// import { abilitiesPlugin } from '@casl/vue';
+// import ability from './services/ability';
+
 import Vuetify from 'vuetify'
 
 
@@ -10,6 +14,7 @@ window.Vue = require('vue');
 Vue.config.productionTip = false
 
 Vue.use(Vuetify)
+// Vue.use(abilitiesPlugin, store.getters.ability)
 
 Date.prototype.addDays = function (days) {
   let date = new Date(this.valueOf());
@@ -139,26 +144,45 @@ Vue.mixin({
         return [year, month, day].join('-');
     },
 
+    getInitials(name) {
+
+        let rgx = new RegExp(/(\p{L}{1})\p{L}+/, 'gu');
+
+        let initials = [...name.matchAll(rgx)] || [];
+
+        initials = (
+          (initials.shift()?.[1] || '') + (initials.pop()?.[1] || '')
+        ).toUpperCase();
+
+        return initials
+    },
+
+    checkGate(gate) {
+
+      return this.$store.getters.ability.includes(gate)
+
+    }
 
   },
 })
 
 import App from './components/App'
 
-const app = new Vue({
-    el: '#app',
-    vuetify: new Vuetify ({
-      //theme: {dark : true }
+    const app = new Vue({
+      el: '#app',
+      vuetify: new Vuetify ({
+        //theme: {dark : true }
 
-    }),
-    components: {
-        App
-    },
-    router,
-    store,
-    methods : {
+      }),
+      components: {
+          App
+      },
+      router,
+      store,
+      methods : {
 
-    }
-});
+        }
+    })
+
 
 

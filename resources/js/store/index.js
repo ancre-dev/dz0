@@ -1,12 +1,17 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
+// import { Ability } from '@casl/ability'
+// import abilityPlugin from './ability'
 
 //import Api from '@/services/api'
 
 Vue.use(Vuex)
 
 export default new Vuex.Store({
+    // plugins : [abilityPlugin] ,
+
     state: {
+        rules : [],
         agents: [],
         instructors: [],
         customers: [],
@@ -67,11 +72,20 @@ export default new Vuex.Store({
         detailbypacker: [],
         packingjobs :  [],
         resources_logs : [],
-        transactions :[]
+        transactions :[],
+        users : [],
+        roles : []
 
     },
 
         mutations: {
+            SET_ROLES (state, roles) {
+                state.roles = roles
+            },
+
+            SET_USERS (state, users) {
+                state.users = users
+            },
 
             SET_PACKERS (state, packers) {
                 state.packers = packers
@@ -245,6 +259,14 @@ export default new Vuex.Store({
 
         SET_transactions(state, transactions) {
             state.transactions = transactions
+        },
+
+
+        updateAbilities(state, abilities) {
+
+            // console.log(abilities)
+            state.rules = abilities
+
         }
 
 
@@ -252,6 +274,17 @@ export default new Vuex.Store({
     },
 
     actions: {
+
+
+        async getAbilities({ commit }){
+
+              await  axios.get('/api/abilities').then(response => {
+
+                        commit('updateAbilities', response.data)
+
+                })
+                
+        },
 
         async fetchSalesReportbyRange ({ commit }, filter) {
 
@@ -278,6 +311,7 @@ export default new Vuex.Store({
             commit('SET_DAILYREPORT', dailysales)
 
         },
+
 
 
         async fetchTransactions ({ commit }, filter) {
@@ -380,6 +414,8 @@ export default new Vuex.Store({
             const instructors = respInstructors.data
             commit('SET_INTRUCTORS', instructors)
         },
+
+
 
 
         async fetchPackers({commit}) {
@@ -743,12 +779,69 @@ export default new Vuex.Store({
 
         },
 
+
+        async fetchUsers({commit}) {
+
+            const respUsers = await axios.get(`/api/users`)
+            const users = respUsers.data
+            commit('SET_USERS', users)
+        },
+
+        async fetchRoles({commit}) {
+
+            const respRoles = await axios.get(`/api/roles`)
+            const roles = respRoles.data
+            commit('SET_ROLES', roles)
+        },
+
     },
 
     modules: {
     },
 
     getters: {
+
+        instructorObjs : state => {
+            return state.instructors.filter (function (i){
+                return i.user_id == null
+            })
+
+        },
+
+        packerObjs : state => {
+            return state.packers.filter (function (i){
+                return i.user_id == null
+            })
+
+        },
+
+        pilotObjs : state => {
+            return state.pilots.filter (function (i){
+                return i.user_id == null
+            })
+
+        },
+
+
+        ability : state => {
+          //return new Ability()
+          return state.rules
+        },
+
+        emails : state => {
+
+            return state.users.map( function(u) { return u.email } )
+
+        },
+
+        role_names : state => {
+
+            var roles = state.roles.map( function (r) {return r.name} )
+
+            roles.shift()
+            return  roles
+
+        },
 
         oil_log : state => {
 
