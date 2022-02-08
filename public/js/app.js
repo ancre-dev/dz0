@@ -10403,6 +10403,42 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10439,7 +10475,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         status: 1,
         roles: [],
         password: '',
-        client_id: null
+        client_id: null,
+        instructor: null,
+        packer: null,
+        pilot: null
       },
       nameRules: [function (v) {
         return !!v || ' Required';
@@ -10454,14 +10493,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }, function (v) {
         return v && v.length >= 6 || 'Password must have 6+ characters';
       }],
-      emailErrorMsg: ""
+      emailErrorMsg: "",
+      isInstructor: false,
+      isPilot: false,
+      isPacker: false
     };
   },
   mounted: function mounted() {
     if (this.users.length == 0) this.$store.dispatch('fetchUsers');
     if (this.roles.length == 0) this.$store.dispatch('fetchRoles');
+    if (this.instructors.length == 0) this.$store.dispatch('fetchInstructors');
+    if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
+    if (this.pilots.length == 0) this.$store.dispatch('fetchPilots');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid', 'instructors', 'pilots', 'packers'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails', 'instructorObjs', 'pilotObjs', 'packerObjs'])), {}, {
     isAdmin: function isAdmin() {
       return this.editedItem.roles.includes('admin');
     },
@@ -10475,6 +10520,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    checkMainRoles: function checkMainRoles(val) {
+      this.editedItem.instructor_id = null;
+      this.editedItem.packer_id = null;
+      this.editedItem.pilot_id = null;
+      this.isInstructor = val.includes('instructor');
+      this.isPilot = val.includes('pilot');
+      this.isPacker = val.includes('packer');
+    },
     resetForm: function resetForm() {
       //console.log("on change")
       if (this.emailErrorMsg !== "") this.$refs.form.resetValidation();
@@ -10492,6 +10545,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     close: function close() {
       var _this = this;
 
+      this.isInstructor = false;
+      this.isPilot = false;
+      this.isPacker = false;
       this.dialog = false;
       this.$nextTick(function () {
         _this.editedItem = Object.assign({}, _this.defaultItem);
@@ -42923,7 +42979,7 @@ var render = function() {
                                     [
                                       _c(
                                         "v-col",
-                                        { attrs: { cols: "6", md: "6" } },
+                                        { attrs: { cols: "12", md: "12" } },
                                         [
                                           _c("v-text-field", {
                                             attrs: {
@@ -42965,6 +43021,7 @@ var render = function() {
                                       hint: "Add or remove roles to this user",
                                       "persistent-hint": ""
                                     },
+                                    on: { change: _vm.checkMainRoles },
                                     model: {
                                       value: _vm.editedItem.roles,
                                       callback: function($$v) {
@@ -42973,7 +43030,89 @@ var render = function() {
                                       expression: "editedItem.roles"
                                     }
                                   })
-                                : _vm._e()
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _c(
+                                "v-row",
+                                [
+                                  _c(
+                                    "v-col",
+                                    [
+                                      _vm.isInstructor
+                                        ? _c("v-select", {
+                                            attrs: {
+                                              items: _vm.instructorObjs,
+                                              label: "Select an Instructor",
+                                              "item-text": "name",
+                                              "item-value": "id",
+                                              rules: _vm.nameRules
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.instructor,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "instructor",
+                                                  $$v
+                                                )
+                                              },
+                                              expression:
+                                                "editedItem.instructor"
+                                            }
+                                          })
+                                        : _vm._e(),
+                                      _vm._v(" "),
+                                      _vm.isPilot
+                                        ? _c("v-select", {
+                                            attrs: {
+                                              items: _vm.pilotObjs,
+                                              "item-text": "name",
+                                              "item-value": "id",
+                                              label: "Select a Pilot",
+                                              rules: _vm.nameRules
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.pilot,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "pilot",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.pilot"
+                                            }
+                                          })
+                                        : _vm._e(),
+                                      _vm._v(" "),
+                                      _vm.isPacker
+                                        ? _c("v-select", {
+                                            attrs: {
+                                              items: _vm.packerObjs,
+                                              "item-text": "name",
+                                              "item-value": "id",
+                                              label: "Select a Packer",
+                                              rules: _vm.nameRules
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.packer,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "packer",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.packer"
+                                            }
+                                          })
+                                        : _vm._e()
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
                             ],
                             1
                           )
@@ -109872,6 +110011,21 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
   },
   modules: {},
   getters: {
+    instructorObjs: function instructorObjs(state) {
+      return state.instructors.filter(function (i) {
+        return i.user_id == null;
+      });
+    },
+    packerObjs: function packerObjs(state) {
+      return state.packers.filter(function (i) {
+        return i.user_id == null;
+      });
+    },
+    pilotObjs: function pilotObjs(state) {
+      return state.pilots.filter(function (i) {
+        return i.user_id == null;
+      });
+    },
     ability: function ability(state) {
       //return new Ability()
       return state.rules;

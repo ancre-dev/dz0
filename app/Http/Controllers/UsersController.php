@@ -1,8 +1,9 @@
 <?php
-
-
 namespace App\Http\Controllers;
 use App\User;
+use App\Pilot;
+use App\Packer;
+use App\Instructor;
 use Bouncer;
 
 use Illuminate\Support\Facades\Hash;
@@ -17,7 +18,7 @@ class UsersController extends Controller
      */
     public function index()
     {
-        $users = User::all();
+        $users = User::with(['instructor','pilot','packer'])->get();
 
         $users->map(function ($u) {
                
@@ -43,6 +44,8 @@ class UsersController extends Controller
             'client_id' => $request->client_id,
             'password' => Hash::make($request->password),
         ]);
+
+        $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
         return Bouncer::sync($user)->roles($request->roles);
     }
@@ -86,10 +89,36 @@ class UsersController extends Controller
         $user = User::find($id);
         $user->update($request->all());
 
-        //$ab = $user->getRoles();
+        $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
-        //Bouncer::retract($ab)->from($user);
        return Bouncer::sync($user)->roles($request->roles);
+
+    
+    }
+
+    private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
+
+        if($instructor_id) {
+
+            $instructor = Instructor::find($instructor_id);
+             $user->instructor()->save($instructor);
+
+        }
+
+        if( $pilot_id ) {
+
+            $pilot = Pilot::find($pilot_id);
+             $user->pilot()->save($pilot);
+            
+        }
+
+        if( $packer_id ) {
+
+            $packer = Packer::find($packer_id);
+             $user->packer()->save($packer);
+            
+        }
+
 
     }
 

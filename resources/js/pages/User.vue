@@ -36,7 +36,7 @@
 
 
                             <v-row v-if="editedIndex === -1">
-                                <v-col cols="6" md="6">
+                                <v-col cols="12" md="12">
                                     <v-text-field label="Password" v-model="editedItem.password" :rules="passwordRules" required></v-text-field>
                                 </v-col><v-col cols="6" md="6">
 
@@ -53,7 +53,43 @@
                                   chips
                                   hint="Add or remove roles to this user"
                                   persistent-hint
+                                  @change="checkMainRoles"
                                 ></v-select>
+
+
+                                 <v-row>
+                                     <v-col>
+                                         <v-select 
+                                         v-if="isInstructor"
+                                          v-model="editedItem.instructor"
+                                          :items="instructorObjs"
+                                          label="Select an Instructor"
+                                          item-text="name"
+                                          item-value="id"
+                                          
+                                          :rules="nameRules" ></v-select>
+
+                                          <v-select
+                                          v-if="isPilot"
+                                          v-model="editedItem.pilot"
+                                          :items="pilotObjs"
+                                          item-text="name"
+                                          item-value="id"
+                                          label="Select a Pilot"
+                                          :rules="nameRules"
+                                                                         ></v-select>
+                                                                         <v-select
+                                          v-if="isPacker"
+                                          v-model="editedItem.packer"
+                                          :items="packerObjs"
+                                          item-text="name"
+                                          item-value="id"
+                                          label="Select a Packer"
+                                          :rules="nameRules"
+                                                                         ></v-select>
+                                     </v-col>
+                                 </v-row>
+
 
 
                             </v-form>
@@ -123,7 +159,10 @@
                     status : 1,
                     roles : [],
                     password : '',
-                    client_id : null
+                    client_id : null,
+                    instructor : null,
+                    packer : null,
+                    pilot : null
 
                 },
                 nameRules : [
@@ -141,24 +180,37 @@
                 ],
 
 
-                emailErrorMsg : ""
+                emailErrorMsg : "",
 
+                isInstructor : false,
+                isPilot : false,
+                isPacker : false
 
             }
         },
 
         mounted () {
+
             if( this.users.length == 0 )
             this.$store.dispatch('fetchUsers')
 
             if( this.roles.length == 0 )
             this.$store.dispatch('fetchRoles')
+
+            if (this.instructors.length == 0)
+            this.$store.dispatch('fetchInstructors')
+
+            if (this.packers.length == 0)
+                this.$store.dispatch('fetchPackers')
+
+            if (this.pilots.length == 0)
+                this.$store.dispatch('fetchPilots')
         },
 
 
         computed: {
-            ...mapState(['users','roles','uuid']),
-            ...mapGetters(['role_names','emails']),
+            ...mapState(['users','roles','uuid','instructors','pilots','packers']),
+            ...mapGetters(['role_names','emails','instructorObjs','pilotObjs','packerObjs']),
 
 
 
@@ -182,6 +234,21 @@
         },
         
         methods: {
+
+            checkMainRoles (val) {
+
+                this.editedItem.instructor_id = null
+                this.editedItem.packer_id = null
+                this.editedItem.pilot_id = null
+
+                this.isInstructor = val.includes('instructor')
+                this.isPilot = val.includes('pilot')
+                this.isPacker = val.includes('packer')
+
+
+            },
+
+
             resetForm () {
 
                 //console.log("on change")
@@ -208,6 +275,11 @@
             },
 
             close () {
+
+            this.isInstructor = false
+            this.isPilot = false
+            this.isPacker = false
+
                 this.dialog = false
                 this.$nextTick(() => {
                   this.editedItem = Object.assign({}, this.defaultItem)

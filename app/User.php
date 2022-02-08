@@ -38,4 +38,16 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function instructor() {
+        return $this->hasOne('App\Instructor');
+    }
+
+    public function pilot() {
+        return $this->hasOne('App\Pilot');
+    }
+
+    public function packer() {
+        return $this->hasOne('App\Packer');
+    }
 }

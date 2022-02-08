@@ -43,7 +43,21 @@ class RolesController extends Controller
         $name = str_replace(' ', '-',$request->title);
 
 
-        return Bouncer::allow($name)->to($request->rules);
+
+        if($request->rules)
+
+        {
+            return Bouncer::allow($name)->to($request->rules);
+
+        } else {
+
+            Bouncer::role()->firstOrCreate([
+                'name' => $name,
+                'title' => $request->title,
+            ]);
+
+        }
+
 
 
     }
@@ -70,6 +84,8 @@ class RolesController extends Controller
     {
 
         $role = Role::find($id);
+        $role->update($request->all());
+
         $rules = $role->getAbilities()->pluck('name');
 
         Bouncer::disallow($role->name)->to($rules);

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Bouncer;
@@ -17,12 +16,7 @@ class AbilitiesController extends Controller
      */
     public function index()
     {
-
-
-         // Bouncer::allow('test title')->to('sales-access');
-        //  Bouncer::allow('pilot')->to('aircraft-logs-mgmt');
-        //  Bouncer::allow('packer')->to('packing-jobs-mgmt');
-
+        
 
         if (Bouncer::is(auth()->user())->a('admin','manager'))
 
