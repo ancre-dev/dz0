@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('customers/{uuid}', 'CustomerController@store');
 // Route::put('users/checkUniqueEmail/{email}','UsersController@checkUniqueEmail');
 
-// Route::group(['middleware' => ['auth:sanctum']], function() {
+Route::group(['middleware' => ['auth:sanctum']], function() {
 
 
     Route::apiResource('/users','UsersController');
@@ -131,4 +131,4 @@ Route::post('customers/{uuid}', 'CustomerController@store');
     Route::apiResource('/packs', 'PackController');
 
 
-// });
+});

@@ -15,7 +15,7 @@ return [
 
     'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
         '%s%s',
-        'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,138.68.47.77:80,dz0.test,ancre.dev::1',
+        'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,138.68.47.77:80,138.68.47.77,dz0.test,ancre.dev::1',
         env('APP_URL') ? ','.parse_url(env('APP_URL'), PHP_URL_HOST) : ''
     ))),
 
