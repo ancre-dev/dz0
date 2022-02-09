@@ -89,7 +89,7 @@ class UsersController extends Controller
         $user = User::find($id);
         $user->update($request->all());
 
-        $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
+     return $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
        return Bouncer::sync($user)->roles($request->roles);
 
@@ -97,6 +97,8 @@ class UsersController extends Controller
     }
 
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
+
+        return $user;
 
         if($instructor_id) {
 
@@ -115,6 +117,8 @@ class UsersController extends Controller
         if( $packer_id ) {
 
             $packer = Packer::find($packer_id);
+
+            return $packer;
              $user->packer()->save($packer);
             
         }

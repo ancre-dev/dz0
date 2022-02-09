@@ -311,6 +311,7 @@ export default {
 
     created() {
 
+        this.$store.state.user = this.user
         this.$store.state.uuid = this.user.client_id
 
         

@@ -47,7 +47,11 @@
 
                               <v-select v-if="(editedIndex > -1 && !isAdmin) || editedIndex === -1"
                                   v-model="editedItem.roles"
-                                  :items="role_names"
+                                  :items="roles"
+
+                                  item-disabled="disabled"
+                                  item-text="name"
+                                  item-value="name"
                                   label="Roles"
                                   multiple
                                   chips
@@ -223,6 +227,28 @@
             formTitle () {
                 return this.editedIndex === -1 ? 'New User' : 'Edit User'
             },
+
+            disabledRoles() {
+
+                let disabledRoles = []
+
+
+                if ( this.editedIndex > 1 ) {
+                    if (this.editedItem.roles.includes('instructor'))
+                    disabledRoles.push('instructor')
+
+                    if (this.editedItem.roles.includes('pilot'))
+                    disabledRoles.push('pilot')
+
+                    if (this.editedItem.roles.includes('packer'))
+                    disabledRoles.push('packer')
+                }
+
+
+
+                return disabledRoles
+                
+            }
         },
 
         watch: {
@@ -241,12 +267,17 @@
                 this.editedItem.packer_id = null
                 this.editedItem.pilot_id = null
 
-                this.isInstructor = val.includes('instructor')
-                this.isPilot = val.includes('pilot')
-                this.isPacker = val.includes('packer')
+                if (this.editedIndex == -1) {
 
+                    this.isInstructor = val.includes('instructor')
+                    this.isPilot = val.includes('pilot')
+                    this.isPacker = val.includes('packer')
 
+                }
             },
+
+
+
 
 
             resetForm () {
@@ -268,8 +299,25 @@
 
             edit(item) { 
 
-                this.editedIndex = this.users.indexOf(item);
+                this.editedIndex = this.users.indexOf(item)
                 this.editedItem = Object.assign({}, item)
+
+
+
+                    this.roles.map(function(r){
+
+                      if  ( r.name == 'instructor' && item.roles.includes('instructor') )
+                        r.disabled = true
+
+                    if  ( r.name == 'pilot' && item.roles.includes('pilot') )
+                        r.disabled = true
+
+                    if  ( r.name == 'packer' && item.roles.includes('packer') )
+                        r.disabled = true
+
+                    })
+
+
 
                 this.dialog = true
             },
@@ -279,6 +327,8 @@
             this.isInstructor = false
             this.isPilot = false
             this.isPacker = false
+
+            this.roles.map(function(r){ r.disabled = false })
 
                 this.dialog = false
                 this.$nextTick(() => {

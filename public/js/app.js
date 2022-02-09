@@ -2484,6 +2484,7 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   created: function created() {
+    this.$store.state.user = this.user;
     this.$store.state.uuid = this.user.client_id;
     if (this.$store.state.products.length == 0) this.$store.dispatch('fetchProducts');
   },
@@ -10439,6 +10440,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10512,6 +10517,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     formTitle: function formTitle() {
       return this.editedIndex === -1 ? 'New User' : 'Edit User';
+    },
+    disabledRoles: function disabledRoles() {
+      var disabledRoles = [];
+
+      if (this.editedIndex > 1) {
+        if (this.editedItem.roles.includes('instructor')) disabledRoles.push('instructor');
+        if (this.editedItem.roles.includes('pilot')) disabledRoles.push('pilot');
+        if (this.editedItem.roles.includes('packer')) disabledRoles.push('packer');
+      }
+
+      return disabledRoles;
     }
   }),
   watch: {
@@ -10524,9 +10540,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.instructor_id = null;
       this.editedItem.packer_id = null;
       this.editedItem.pilot_id = null;
-      this.isInstructor = val.includes('instructor');
-      this.isPilot = val.includes('pilot');
-      this.isPacker = val.includes('packer');
+
+      if (this.editedIndex == -1) {
+        this.isInstructor = val.includes('instructor');
+        this.isPilot = val.includes('pilot');
+        this.isPacker = val.includes('packer');
+      }
     },
     resetForm: function resetForm() {
       //console.log("on change")
@@ -10540,6 +10559,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     edit: function edit(item) {
       this.editedIndex = this.users.indexOf(item);
       this.editedItem = Object.assign({}, item);
+      this.roles.map(function (r) {
+        if (r.name == 'instructor' && item.roles.includes('instructor')) r.disabled = true;
+        if (r.name == 'pilot' && item.roles.includes('pilot')) r.disabled = true;
+        if (r.name == 'packer' && item.roles.includes('packer')) r.disabled = true;
+      });
       this.dialog = true;
     },
     close: function close() {
@@ -10548,6 +10572,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.isInstructor = false;
       this.isPilot = false;
       this.isPacker = false;
+      this.roles.map(function (r) {
+        r.disabled = false;
+      });
       this.dialog = false;
       this.$nextTick(function () {
         _this.editedItem = Object.assign({}, _this.defaultItem);
@@ -43014,7 +43041,10 @@ var render = function() {
                               _vm.editedIndex === -1
                                 ? _c("v-select", {
                                     attrs: {
-                                      items: _vm.role_names,
+                                      items: _vm.roles,
+                                      "item-disabled": "disabled",
+                                      "item-text": "name",
+                                      "item-value": "name",
                                       label: "Roles",
                                       multiple: "",
                                       chips: "",
@@ -108760,7 +108790,8 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     resources_logs: [],
     transactions: [],
     users: [],
-    roles: []
+    roles: [],
+    user: {}
   },
   mutations: {
     SET_ROLES: function SET_ROLES(state, roles) {

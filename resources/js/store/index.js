@@ -74,7 +74,8 @@ export default new Vuex.Store({
         resources_logs : [],
         transactions :[],
         users : [],
-        roles : []
+        roles : [],
+        user : {}
 
     },
 
