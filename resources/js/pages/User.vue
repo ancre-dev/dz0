@@ -50,7 +50,7 @@
                                   :items="roles"
 
                                   item-disabled="disabled"
-                                  item-text="name"
+                                  item-text="title"
                                   item-value="name"
                                   label="Roles"
                                   multiple

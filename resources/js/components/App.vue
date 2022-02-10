@@ -81,7 +81,7 @@ export default {
          NavBar
      },
 
-    props: ['source','user'],
+    props: ['source','user','roles'],
 
     data: () => ({
 
@@ -313,6 +313,7 @@ export default {
 
         this.$store.state.user = this.user
         this.$store.state.uuid = this.user.client_id
+        this.$store.state.user.roles = this.roles
 
         
         if ( this.$store.state.products.length == 0)

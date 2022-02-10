@@ -217,6 +217,7 @@
 
 <script>
     import { mapState } from 'vuex'
+    import { mapGetters } from 'vuex'
 
 
     export default {
@@ -282,7 +283,11 @@
         mounted () {
 
           this.$store.dispatch('fetchPacksReportbyDate', 'today')
+
           this.$store.dispatch('fetchRigs')
+
+          if (this.packers.length == 0)
+          this.$store.dispatch('fetchPackers')
 
           
         },
@@ -290,9 +295,10 @@
 
         computed: {
 
-          ...mapState(['dailypacks']),
+          ...mapState(['dailypacks','dailysales','user','packers']),
+          ...mapGetters(['activePackers']),
 
-          ...mapState(['dailysales']),
+          
 
           onlineRigs() {
 
@@ -313,9 +319,6 @@
            },
 
 
-           activePackers() {
-            return this.$store.getters.activePackers
-           },
 
 
            packJobs() {
@@ -355,11 +358,7 @@
            },
 
 
-            // discrepancy () {
-
-            //   return ( this.totalJobs && this.totalJumps ) ? (this.totalJumps - this.totalJobs) : 0
-
-            // },
+            
 
             formTitle () {
 
@@ -440,6 +439,12 @@
 
            this.editedItem.packedRigs = this.makeFields()
 
+           if(this.activePackers.length == 1) {
+
+                  this.editedItem.packer_id = this.activePackers[0].id                  
+
+                }
+
             this.dialog = true
           },
 
@@ -450,8 +455,17 @@
                 item.packedRigs = this.makeFields()
 
                 this.editedItem = Object.assign({}, item)
+
+                if(this.activePackers.length == 1) {
+
+                  this.editedItem.packer_id = this.activePackers[0].id                  
+
+                }
+
                 this.dialog = true
             },
+
+
 
             getRigIDsByPacker(packerJobs) {
 

@@ -2288,7 +2288,7 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     NavBar: _NavBar_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
-  props: ['source', 'user'],
+  props: ['source', 'user', 'roles'],
   data: function data() {
     return {
       drawer: true,
@@ -2486,6 +2486,7 @@ __webpack_require__.r(__webpack_exports__);
   created: function created() {
     this.$store.state.user = this.user;
     this.$store.state.uuid = this.user.client_id;
+    this.$store.state.user.roles = this.roles;
     if (this.$store.state.products.length == 0) this.$store.dispatch('fetchProducts');
   },
   methods: {
@@ -4047,6 +4048,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -4122,8 +4124,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('fetchPacksReportbyDate', 'today');
     this.$store.dispatch('fetchRigs');
+    if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailypacks'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailypacks', 'dailysales', 'user', 'packers'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['activePackers'])), {}, {
     onlineRigs: function onlineRigs() {
       return this.$store.getters.onlineRigs;
     },
@@ -4136,9 +4139,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     packsReport: function packsReport() {
       return this.$store.getters.dailyPacksReport || null;
-    },
-    activePackers: function activePackers() {
-      return this.$store.getters.activePackers;
     },
     packJobs: function packJobs() {
       return this.$store.getters.packs || null;
@@ -4158,9 +4158,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.discrepancy = this.totalJumps ? totalJobs - this.totalJumps.Complete : 0;
       return totalJobs || 0;
     },
-    // discrepancy () {
-    //   return ( this.totalJobs && this.totalJumps ) ? (this.totalJumps - this.totalJobs) : 0
-    // },
     formTitle: function formTitle() {
       return this.rigIDsByPacker.length == 0 ? 'Add Packing Jobs' : 'Add Packing Jobs to ' + this.editedItem.name;
     },
@@ -4208,12 +4205,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     logInfo: function logInfo(item) {
       this.editedItem.packedRigs = this.makeFields();
+
+      if (this.activePackers.length == 1) {
+        this.editedItem.packer_id = this.activePackers[0].id;
+      }
+
       this.dialog = true;
     },
     editReport: function editReport(item) {
       this.editedIndex = this.packsReport.indexOf(item);
       item.packedRigs = this.makeFields();
       this.editedItem = Object.assign({}, item);
+
+      if (this.activePackers.length == 1) {
+        this.editedItem.packer_id = this.activePackers[0].id;
+      }
+
       this.dialog = true;
     },
     getRigIDsByPacker: function getRigIDsByPacker(packerJobs) {
@@ -43043,7 +43050,7 @@ var render = function() {
                                     attrs: {
                                       items: _vm.roles,
                                       "item-disabled": "disabled",
-                                      "item-text": "name",
+                                      "item-text": "title",
                                       "item-value": "name",
                                       label: "Roles",
                                       multiple: "",
@@ -110130,7 +110137,16 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       return state.dailypacks.packsReport;
     },
     activePackers: function activePackers(state) {
-      return state.dailypacks.packers;
+      var activePackers = state.dailypacks.packers || [],
+          user_id = state.user.id;
+
+      if (state.user.roles.includes('packer')) {
+        return state.packers.filter(function (r) {
+          return r.user_id == user_id;
+        });
+      }
+
+      return activePackers;
     },
     activePilots: function activePilots(state) {
       return state.pilots.filter(function (f) {

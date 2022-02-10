@@ -946,7 +946,21 @@ export default new Vuex.Store({
 
         activePackers : state => {
 
-            return state.dailypacks.packers
+            let activePackers = state.dailypacks.packers || [],
+
+            user_id = state.user.id
+
+            if ( state.user.roles.includes('packer') ){
+
+            
+                return state.packers.filter(function(r){
+
+                    return r.user_id == user_id
+                }) 
+                
+           }
+
+            return activePackers
             
         },
 
