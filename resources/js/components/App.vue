@@ -292,6 +292,11 @@ export default {
                          path: { name: 'roles' },
                          gate: 'users-mgmt',
                        },
+                       {
+                         title: 'Tasks',
+                         path: { name: 'tasks' },
+                         gate: 'users-mgmt',
+                       },
                      ]
 
                     }

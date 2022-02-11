@@ -89,6 +89,7 @@
             items : [
                { title: 'Users',  path : '/settings/users' },
                { title: 'Roles',  path : '/settings/roles' },
+               { title: 'Tasks',  path : '/settings/tasks' },
               ]
             }
 

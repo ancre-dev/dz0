@@ -75,11 +75,16 @@ export default new Vuex.Store({
         transactions :[],
         users : [],
         roles : [],
-        user : {}
+        user : {},
+        tasks : []
 
     },
 
         mutations: {
+            SET_TASKS (state, tasks) {
+                state.tasks = tasks
+            },
+
             SET_ROLES (state, roles) {
                 state.roles = roles
             },
@@ -793,6 +798,13 @@ export default new Vuex.Store({
             const respRoles = await axios.get(`/api/roles`)
             const roles = respRoles.data
             commit('SET_ROLES', roles)
+        },
+
+        async fetchTasks({commit}) {
+
+            const respTasks = await axios.get(`/api/tasks`)
+            const tasks = respTasks.data
+            commit('SET_TASKS', tasks)
         },
 
     },

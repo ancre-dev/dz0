@@ -18,6 +18,6 @@ class Merch extends Model
 
      public function customers()
     {
-        return $this->belongsToMany('App\Customer','bills');
+        return $this->belongsToMany('App\Customer','bills')->withPivot('paymentMethod','paymentStatus','price','notes')->withTimestamps();
     }
 }

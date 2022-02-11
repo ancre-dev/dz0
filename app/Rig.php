@@ -18,9 +18,5 @@ class Rig extends Model
 	{
 	    return $this->belongsToMany('App\Component');
 	}
-
-	
-
-
 	
 }

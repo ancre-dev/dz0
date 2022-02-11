@@ -2471,6 +2471,12 @@ __webpack_require__.r(__webpack_exports__);
             name: 'roles'
           },
           gate: 'users-mgmt'
+        }, {
+          title: 'Tasks',
+          path: {
+            name: 'tasks'
+          },
+          gate: 'users-mgmt'
         }]
       }]
     };
@@ -5406,6 +5412,9 @@ __webpack_require__.r(__webpack_exports__);
         }, {
           title: 'Roles',
           path: '/settings/roles'
+        }, {
+          title: 'Tasks',
+          path: '/settings/tasks'
         }]
       } // { 
       //   header : "Bookeo", 
@@ -10296,6 +10305,210 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Task.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/Task.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      headers: [{
+        text: '',
+        value: 'data-table-expand'
+      }, {
+        text: 'Name',
+        align: 'start',
+        sortable: true,
+        value: 'name'
+      }, {
+        text: 'Type',
+        align: 'start',
+        sortable: true,
+        value: 'type'
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'actions'
+      }],
+      dialog: false,
+      editedIndex: -1,
+      valid: true,
+      lazy: true,
+      isEditing: null,
+      editedItem: {
+        name: '',
+        type: ''
+      },
+      nameRules: [function (v) {
+        return !!v || 'Required';
+      }]
+    };
+  },
+  mounted: function mounted() {
+    if (this.tasks.length == 0) this.$store.dispatch('fetchTasks');
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['tasks'])), {}, {
+    formTitle: function formTitle() {
+      return this.editedIndex === -1 ? 'New Task' : 'Edit Task';
+    }
+  }),
+  watch: {
+    dialog: function dialog(val) {
+      val || this.close();
+    }
+  },
+  methods: {
+    edit: function edit(item) {
+      this.editedIndex = this.tasks.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      this.dialog = true;
+    },
+    close: function close() {
+      var _this = this;
+
+      this.dialog = false;
+      this.$nextTick(function () {
+        _this.editedItem = Object.assign({}, _this.defaultItem);
+        _this.editedIndex = -1;
+      });
+    },
+    save: function save() {
+      var _this2 = this;
+
+      if (this.editedIndex > -1) {
+        axios.put('/api/tasks/' + this.editedItem.id, this.editedItem).then(function (response) {
+          Object.assign(_this2.tasks[_this2.editedIndex], _this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      } else {
+        axios.post('/api/tasks', this.editedItem).then(function (response) {
+          _this2.tasks.push(_this2.editedItem);
+
+          _this2.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
+    },
+    updateStatus: function updateStatus(item) {
+      var _this3 = this;
+
+      this.editedIndex = this.tasks.indexOf(item);
+      this.editedItem = Object.assign({}, item);
+      axios.put('/api/tasks/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
+        _this3.close();
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    deleteTask: function deleteTask(id) {
+      var _this4 = this;
+
+      confirm('Are you sure you want to delete this Task? This action can not be undone') && axios["delete"]('/api/tasks/' + id).then(function (response) {
+        var index = _this4.tasks.map(function (f) {
+          return f.id;
+        }).indexOf(id);
+
+        _this4.$store.state.tasks.splice(index, 1);
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/User.vue?vue&type=script&lang=js&":
 /*!**********************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/User.vue?vue&type=script&lang=js& ***!
@@ -10312,6 +10525,32 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -10476,7 +10715,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
-      dialog: false,
+      dialog: true,
       editedIndex: -1,
       valid: true,
       lazy: true,
@@ -10490,7 +10729,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         client_id: null,
         instructor: null,
         packer: null,
-        pilot: null
+        pilot: null,
+        tasks: []
       },
       nameRules: [function (v) {
         return !!v || ' Required';
@@ -10517,8 +10757,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     if (this.instructors.length == 0) this.$store.dispatch('fetchInstructors');
     if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
     if (this.pilots.length == 0) this.$store.dispatch('fetchPilots');
+    if (this.tasks.length == 0) this.$store.dispatch('fetchTasks');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid', 'instructors', 'pilots', 'packers'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails', 'instructorObjs', 'pilotObjs', 'packerObjs'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid', 'instructors', 'pilots', 'packers', 'tasks'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails', 'instructorObjs', 'pilotObjs', 'packerObjs'])), {}, {
     isAdmin: function isAdmin() {
       return this.editedItem.roles.includes('admin');
     },
@@ -10571,6 +10812,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (r.name == 'pilot' && item.roles.includes('pilot')) r.disabled = true;
         if (r.name == 'packer' && item.roles.includes('packer')) r.disabled = true;
       });
+      item.tasks.map(function (t) {
+        if (t.pivot) t.price = t.pivot.price;
+      });
       this.dialog = true;
     },
     close: function close() {
@@ -10581,6 +10825,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.isPacker = false;
       this.roles.map(function (r) {
         r.disabled = false;
+      });
+      this.tasks.map(function (t) {
+        t.price = 0;
       });
       this.dialog = false;
       this.$nextTick(function () {
@@ -42840,6 +43087,283 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Task.vue?vue&type=template&id=aab4d3e4&":
+/*!**************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/Task.vue?vue&type=template&id=aab4d3e4& ***!
+  \**************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-main",
+    { staticClass: "pa-2", attrs: { fluid: "" } },
+    [
+      _c("h1", [_vm._v("Tasks")]),
+      _vm._v(" "),
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-dialog",
+            {
+              attrs: { persistent: "", "max-width": "600px" },
+              on: {
+                keydown: function($event) {
+                  if (
+                    !$event.type.indexOf("key") &&
+                    _vm._k($event.keyCode, "esc", 27, $event.key, [
+                      "Esc",
+                      "Escape"
+                    ])
+                  ) {
+                    return null
+                  }
+                  _vm.dialog = false
+                }
+              },
+              scopedSlots: _vm._u([
+                {
+                  key: "activator",
+                  fn: function(ref) {
+                    var on = ref.on
+                    return [
+                      _c(
+                        "v-btn",
+                        _vm._g({ attrs: { color: "primary", dark: "" } }, on),
+                        [_vm._v("Add new Task")]
+                      )
+                    ]
+                  }
+                }
+              ]),
+              model: {
+                value: _vm.dialog,
+                callback: function($$v) {
+                  _vm.dialog = $$v
+                },
+                expression: "dialog"
+              }
+            },
+            [
+              _vm._v(" "),
+              _c(
+                "v-card",
+                { attrs: { color: "lighten-1" } },
+                [
+                  _c(
+                    "v-toolbar",
+                    [
+                      _c("v-toolbar-title", [
+                        _c("span", { staticClass: "headline" }, [
+                          _vm._v(_vm._s(_vm.formTitle))
+                        ])
+                      ]),
+                      _vm._v(" "),
+                      _c("v-spacer")
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-text",
+                    [
+                      _c(
+                        "v-container",
+                        [
+                          _c(
+                            "v-row",
+                            [
+                              _c(
+                                "v-form",
+                                {
+                                  ref: "form",
+                                  staticClass: "row",
+                                  model: {
+                                    value: _vm.valid,
+                                    callback: function($$v) {
+                                      _vm.valid = $$v
+                                    },
+                                    expression: "valid"
+                                  }
+                                },
+                                [
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12", md: "12" } },
+                                    [
+                                      _c(
+                                        "v-radio-group",
+                                        {
+                                          staticClass: "inline-radiogroup",
+                                          attrs: { label: "Type of price" },
+                                          model: {
+                                            value: _vm.editedItem.type,
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                _vm.editedItem,
+                                                "type",
+                                                $$v
+                                              )
+                                            },
+                                            expression: "editedItem.type"
+                                          }
+                                        },
+                                        [
+                                          _c("v-radio", {
+                                            attrs: {
+                                              label: "Fixed",
+                                              value: "fixed"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("v-radio", {
+                                            attrs: {
+                                              "float-right": "",
+                                              label: "Per hr",
+                                              value: "hr"
+                                            }
+                                          })
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      label: "Name",
+                                      rules: _vm.nameRules,
+                                      required: ""
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.name,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "name", $$v)
+                                      },
+                                      expression: "editedItem.name"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-actions",
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "blue darken-1", text: "" },
+                          on: { click: _vm.close }
+                        },
+                        [_vm._v("Cancel")]
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: {
+                            color: "blue darken-1",
+                            type: "submit",
+                            disabled: !_vm.valid
+                          },
+                          on: { click: _vm.save }
+                        },
+                        [_vm._v("Save")]
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("v-data-table", {
+        staticClass: "elevation-1",
+        attrs: { headers: _vm.headers, items: _vm.tasks, "items-per-page": 10 },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.edit(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-pencil")
+                    ])
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "", color: "red" },
+                    on: {
+                      click: function($event) {
+                        return _vm.deleteTask(item.id)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-delete-forever")
+                    ])
+                  ],
+                  1
+                )
+              ]
+            }
+          }
+        ])
+      })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/User.vue?vue&type=template&id=99948d58&":
 /*!**************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/pages/User.vue?vue&type=template&id=99948d58& ***!
@@ -42867,7 +43391,7 @@ var render = function() {
           _c(
             "v-dialog",
             {
-              attrs: { persistent: "", "max-width": "600px" },
+              attrs: { persistent: "", "max-width": "900px" },
               on: {
                 keydown: function($event) {
                   if (
@@ -42935,7 +43459,6 @@ var render = function() {
                             "v-form",
                             {
                               ref: "form",
-                              staticClass: "row",
                               model: {
                                 value: _vm.valid,
                                 callback: function($$v) {
@@ -42950,7 +43473,7 @@ var render = function() {
                                 [
                                   _c(
                                     "v-col",
-                                    { attrs: { cols: "6", md: "6" } },
+                                    { attrs: { cols: "8", md: "8" } },
                                     [
                                       _c("v-text-field", {
                                         attrs: {
@@ -42969,15 +43492,8 @@ var render = function() {
                                           },
                                           expression: "editedItem.name"
                                         }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { attrs: { cols: "6", md: "6" } },
-                                    [
+                                      }),
+                                      _vm._v(" "),
                                       _c("v-text-field", {
                                         attrs: {
                                           disabled: _vm.editedIndex > -1,
@@ -42999,82 +43515,57 @@ var render = function() {
                                           },
                                           expression: "editedItem.email"
                                         }
-                                      })
-                                    ],
-                                    1
-                                  )
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _vm.editedIndex === -1
-                                ? _c(
-                                    "v-row",
-                                    [
-                                      _c(
-                                        "v-col",
-                                        { attrs: { cols: "12", md: "12" } },
-                                        [
-                                          _c("v-text-field", {
+                                      }),
+                                      _vm._v(" "),
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          label: "Password",
+                                          rules: _vm.passwordRules,
+                                          required: ""
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.password,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "password",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.password"
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      (_vm.editedIndex > -1 && !_vm.isAdmin) ||
+                                      _vm.editedIndex === -1
+                                        ? _c("v-select", {
                                             attrs: {
-                                              label: "Password",
-                                              rules: _vm.passwordRules,
-                                              required: ""
+                                              items: _vm.roles,
+                                              "item-disabled": "disabled",
+                                              "item-text": "title",
+                                              "item-value": "name",
+                                              label: "Roles",
+                                              multiple: "",
+                                              chips: "",
+                                              hint:
+                                                "Add or remove roles to this user",
+                                              "persistent-hint": ""
                                             },
+                                            on: { change: _vm.checkMainRoles },
                                             model: {
-                                              value: _vm.editedItem.password,
+                                              value: _vm.editedItem.roles,
                                               callback: function($$v) {
                                                 _vm.$set(
                                                   _vm.editedItem,
-                                                  "password",
+                                                  "roles",
                                                   $$v
                                                 )
                                               },
-                                              expression: "editedItem.password"
+                                              expression: "editedItem.roles"
                                             }
                                           })
-                                        ],
-                                        1
-                                      ),
-                                      _c("v-col", {
-                                        attrs: { cols: "6", md: "6" }
-                                      })
-                                    ],
-                                    1
-                                  )
-                                : _vm._e(),
-                              _vm._v(" "),
-                              (_vm.editedIndex > -1 && !_vm.isAdmin) ||
-                              _vm.editedIndex === -1
-                                ? _c("v-select", {
-                                    attrs: {
-                                      items: _vm.roles,
-                                      "item-disabled": "disabled",
-                                      "item-text": "title",
-                                      "item-value": "name",
-                                      label: "Roles",
-                                      multiple: "",
-                                      chips: "",
-                                      hint: "Add or remove roles to this user",
-                                      "persistent-hint": ""
-                                    },
-                                    on: { change: _vm.checkMainRoles },
-                                    model: {
-                                      value: _vm.editedItem.roles,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.editedItem, "roles", $$v)
-                                      },
-                                      expression: "editedItem.roles"
-                                    }
-                                  })
-                                : _vm._e(),
-                              _vm._v(" "),
-                              _c(
-                                "v-row",
-                                [
-                                  _c(
-                                    "v-col",
-                                    [
+                                        : _vm._e(),
+                                      _vm._v(" "),
                                       _vm.isInstructor
                                         ? _c("v-select", {
                                             attrs: {
@@ -43143,8 +43634,102 @@ var render = function() {
                                               expression: "editedItem.packer"
                                             }
                                           })
-                                        : _vm._e()
+                                        : _vm._e(),
+                                      _vm._v(" "),
+                                      _c("v-select", {
+                                        attrs: {
+                                          items: _vm.tasks,
+                                          "item-text": "name",
+                                          label: "Tasks",
+                                          multiple: "",
+                                          chips: "",
+                                          hint:
+                                            "Add or remove tasks to this user",
+                                          "persistent-hint": "",
+                                          "return-object": ""
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.tasks,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "tasks",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.tasks"
+                                        }
+                                      })
                                     ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "4", md: "4" } },
+                                    _vm._l(_vm.editedItem.tasks, function(
+                                      task
+                                    ) {
+                                      return _vm.editedItem.tasks.length > 0
+                                        ? _c(
+                                            "v-row",
+                                            {
+                                              key: task.id,
+                                              staticClass:
+                                                "inline-numberfield-list",
+                                              attrs: { value: task.name }
+                                            },
+                                            [
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  attrs: { cols: "6", md: "6" }
+                                                },
+                                                [
+                                                  _vm._v(
+                                                    " \n                                " +
+                                                      _vm._s(task.name) +
+                                                      "\n                                "
+                                                  )
+                                                ]
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  attrs: { cols: "6", md: "6" }
+                                                },
+                                                [
+                                                  _c("v-text-field", {
+                                                    attrs: {
+                                                      type: "number",
+                                                      hint: task.type,
+                                                      rules: _vm.nameRules,
+                                                      required: "",
+                                                      "persistent-hint": "",
+                                                      "prepend-icon":
+                                                        "mdi-currency-usd"
+                                                    },
+                                                    model: {
+                                                      value: task.price,
+                                                      callback: function($$v) {
+                                                        _vm.$set(
+                                                          task,
+                                                          "price",
+                                                          _vm._n($$v)
+                                                        )
+                                                      },
+                                                      expression: "task.price"
+                                                    }
+                                                  })
+                                                ],
+                                                1
+                                              )
+                                            ],
+                                            1
+                                          )
+                                        : _vm._e()
+                                    }),
                                     1
                                   )
                                 ],
@@ -107845,6 +108430,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/pages/Task.vue":
+/*!*************************************!*\
+  !*** ./resources/js/pages/Task.vue ***!
+  \*************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Task_vue_vue_type_template_id_aab4d3e4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Task.vue?vue&type=template&id=aab4d3e4& */ "./resources/js/pages/Task.vue?vue&type=template&id=aab4d3e4&");
+/* harmony import */ var _Task_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Task.vue?vue&type=script&lang=js& */ "./resources/js/pages/Task.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Task_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Task_vue_vue_type_template_id_aab4d3e4___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Task_vue_vue_type_template_id_aab4d3e4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/pages/Task.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/pages/Task.vue?vue&type=script&lang=js&":
+/*!**************************************************************!*\
+  !*** ./resources/js/pages/Task.vue?vue&type=script&lang=js& ***!
+  \**************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Task_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Task.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Task.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Task_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/pages/Task.vue?vue&type=template&id=aab4d3e4&":
+/*!********************************************************************!*\
+  !*** ./resources/js/pages/Task.vue?vue&type=template&id=aab4d3e4& ***!
+  \********************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Task_vue_vue_type_template_id_aab4d3e4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Task.vue?vue&type=template&id=aab4d3e4& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/pages/Task.vue?vue&type=template&id=aab4d3e4&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Task_vue_vue_type_template_id_aab4d3e4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Task_vue_vue_type_template_id_aab4d3e4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/pages/User.vue":
 /*!*************************************!*\
   !*** ./resources/js/pages/User.vue ***!
@@ -108471,6 +109125,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pages_Jumps__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./pages/Jumps */ "./resources/js/pages/Jumps.vue");
 /* harmony import */ var _pages_User__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./pages/User */ "./resources/js/pages/User.vue");
 /* harmony import */ var _pages_Role__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./pages/Role */ "./resources/js/pages/Role.vue");
+/* harmony import */ var _pages_Task__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./pages/Task */ "./resources/js/pages/Task.vue");
 
 
  //Views
@@ -108498,6 +109153,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
  //import rigComponent from './pages/Component'
+
 
 
 
@@ -108644,6 +109300,13 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
       path: 'roles',
       component: _pages_Role__WEBPACK_IMPORTED_MODULE_27__["default"],
       name: 'roles',
+      meta: {
+        gate: 'users-mgmt'
+      }
+    }, {
+      path: 'tasks',
+      component: _pages_Task__WEBPACK_IMPORTED_MODULE_28__["default"],
+      name: 'tasks',
       meta: {
         gate: 'users-mgmt'
       }
@@ -108798,9 +109461,13 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     transactions: [],
     users: [],
     roles: [],
-    user: {}
+    user: {},
+    tasks: []
   },
   mutations: {
+    SET_TASKS: function SET_TASKS(state, tasks) {
+      state.tasks = tasks;
+    },
     SET_ROLES: function SET_ROLES(state, roles) {
       state.roles = roles;
     },
@@ -110044,6 +110711,30 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
             }
           }
         }, _callee42);
+      }))();
+    },
+    fetchTasks: function fetchTasks(_ref43) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee43() {
+        var commit, respTasks, tasks;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee43$(_context43) {
+          while (1) {
+            switch (_context43.prev = _context43.next) {
+              case 0:
+                commit = _ref43.commit;
+                _context43.next = 3;
+                return axios.get("/api/tasks");
+
+              case 3:
+                respTasks = _context43.sent;
+                tasks = respTasks.data;
+                commit('SET_TASKS', tasks);
+
+              case 6:
+              case "end":
+                return _context43.stop();
+            }
+          }
+        }, _callee43);
       }))();
     }
   },

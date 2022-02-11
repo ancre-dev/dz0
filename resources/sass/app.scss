@@ -9,9 +9,13 @@
 @import '~vuetify/dist/vuetify.min.css';
 @import '~@mdi/font/css/materialdesignicons.min.css';
 
+.inline-numberfield-list .col-6 { padding: 0 }
+
 .v-list-group__items {
     text-indent: 1.8em;
 }
+
+.inline-radiogroup legend { width: auto }
 
 .report_detail td { text-align: left }
 .report_detail .v-text-field__details 

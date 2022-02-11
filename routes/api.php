@@ -27,9 +27,7 @@ Route::group(['middleware' => ['auth:sanctum']], function() {
     Route::apiResource('/users','UsersController');
     Route::apiResource('/roles','RolesController');
     Route::apiResource('/abilities','AbilitiesController');
-
-
-    
+    Route::apiResource('/tasks','TasksController');
 
     Route::get('jumps/totals', 'JumpController@totals');
     Route::get('jumps/totalsbysource', 'JumpController@totalsbysource');

@@ -2,7 +2,7 @@
     <v-main class="pa-2" fluid>
         <h1>Users</h1>
         <v-row>
-            <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
+            <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="900px">
                 <template v-slot:activator="{ on }">
                     <v-btn color="primary" dark v-on="on">Add new User</v-btn>
                 </template>
@@ -15,86 +15,112 @@
                     </v-toolbar>
                     <v-card-text>
                         <v-container>
-                            <v-form ref="form" v-model="valid" class="row">
-                            <v-row>
+                            <v-form ref="form" v-model="valid">
+                            
                                 
-                                    <v-col cols="6" md="6">
-                                        <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
+                                  
+                                        <v-row>
+                                            <v-col cols="8" md="8">
+                                                <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
+                                                                                   
+                                                <v-text-field 
+                                                :disabled="editedIndex > -1"
+                                                type="email"
+                                                 label="Email" 
+                                                 v-model="editedItem.email"
+                                                  :rules="emailRules" 
+                                                  @change="resetForm"
+                                                  :error-messages="emailErrorMsg" required></v-text-field>
+                                                                                   
+                                                                            
+                                                
+                                                <v-text-field label="Password" v-model="editedItem.password" :rules="passwordRules" required></v-text-field>
+                                                      <v-select v-if="(editedIndex > -1 && !isAdmin) || editedIndex === -1"
+                                                                                  v-model="editedItem.roles"
+                                                                                  :items="roles"
+                                                
+                                                                                  item-disabled="disabled"
+                                                                                  item-text="title"
+                                                                                  item-value="name"
+                                                                                  label="Roles"
+                                                                                  multiple
+                                                                                  chips
+                                                                                  hint="Add or remove roles to this user"
+                                                                                  persistent-hint
+                                                                                  @change="checkMainRoles"
+                                                                                ></v-select>
+                                                
+                                                                             
+                                                
+                                                 <v-select 
+                                                 v-if="isInstructor"
+                                                  v-model="editedItem.instructor"
+                                                  :items="instructorObjs"
+                                                  label="Select an Instructor"
+                                                  item-text="name"
+                                                  item-value="id"
+                                                  
+                                                  :rules="nameRules" ></v-select>
+                                                
+                                                  <v-select
+                                                  v-if="isPilot"
+                                                  v-model="editedItem.pilot"
+                                                  :items="pilotObjs"
+                                                  item-text="name"
+                                                  item-value="id"
+                                                  label="Select a Pilot"
+                                                  :rules="nameRules"
+                                                                                 ></v-select>
+                                                <v-select
+                                                  v-if="isPacker"
+                                                  v-model="editedItem.packer"
+                                                  :items="packerObjs"
+                                                  item-text="name"
+                                                  item-value="id"
+                                                  label="Select a Packer"
+                                                  :rules="nameRules"
+                                                                                 ></v-select>
+                                                
+                                                <v-select 
+                                                                                  v-model="editedItem.tasks"
+                                                                                  :items="tasks"
+                                                                                  item-text="name"
+                                                                                  label="Tasks"
+                                                                                  multiple
+                                                                                  chips
+                                                                                  hint="Add or remove tasks to this user"
+                                                                                  persistent-hint
+                                                                                  return-object
+                                                                                ></v-select>
+                                            </v-col>
+                                                                        
+                                            <v-col cols="4" md="4">
+                                                  
+                    <v-row class="inline-numberfield-list" v-if="editedItem.tasks.length > 0" v-for="task in editedItem.tasks"
+                                                                        :value="task.name"
+                                                                        :key="task.id"
+                                                                      >
+                        <v-col cols="6" md="6"> 
+                                    {{task.name}}
                                     </v-col>
-                                <v-col cols="6" md="6">
-                                        <v-text-field 
-                                        :disabled="editedIndex > -1"
-                                        type="email"
-                                         label="Email" 
-                                         v-model="editedItem.email"
-                                          :rules="emailRules" 
-                                          @change="resetForm"
-                                          :error-messages="emailErrorMsg" required></v-text-field>
+                        <v-col cols="6" md="6"> 
+                                   
+                                    <v-text-field 
+                                                             
+                                    type="number" 
+                                    
+                                    :hint="task.type" 
+                                    v-model.number="task.price" 
+                                    :rules="nameRules" required
+                                    persistent-hint
+                                    prepend-icon="mdi-currency-usd"
+                                                            ></v-text-field>
                                     </v-col>
                                 
-                            </v-row>
-
-
-                            <v-row v-if="editedIndex === -1">
-                                <v-col cols="12" md="12">
-                                    <v-text-field label="Password" v-model="editedItem.password" :rules="passwordRules" required></v-text-field>
-                                </v-col><v-col cols="6" md="6">
-
-                                   <!--  <v-text-field label="Confirm Password" v-model="editedItem.confirm" required></v-text-field> -->
-                                </v-col>
-
-                            </v-row>
-
-                              <v-select v-if="(editedIndex > -1 && !isAdmin) || editedIndex === -1"
-                                  v-model="editedItem.roles"
-                                  :items="roles"
-
-                                  item-disabled="disabled"
-                                  item-text="title"
-                                  item-value="name"
-                                  label="Roles"
-                                  multiple
-                                  chips
-                                  hint="Add or remove roles to this user"
-                                  persistent-hint
-                                  @change="checkMainRoles"
-                                ></v-select>
-
-
-                                 <v-row>
-                                     <v-col>
-                                         <v-select 
-                                         v-if="isInstructor"
-                                          v-model="editedItem.instructor"
-                                          :items="instructorObjs"
-                                          label="Select an Instructor"
-                                          item-text="name"
-                                          item-value="id"
-                                          
-                                          :rules="nameRules" ></v-select>
-
-                                          <v-select
-                                          v-if="isPilot"
-                                          v-model="editedItem.pilot"
-                                          :items="pilotObjs"
-                                          item-text="name"
-                                          item-value="id"
-                                          label="Select a Pilot"
-                                          :rules="nameRules"
-                                                                         ></v-select>
-                                                                         <v-select
-                                          v-if="isPacker"
-                                          v-model="editedItem.packer"
-                                          :items="packerObjs"
-                                          item-text="name"
-                                          item-value="id"
-                                          label="Select a Packer"
-                                          :rules="nameRules"
-                                                                         ></v-select>
-                                     </v-col>
-                                 </v-row>
-
-
+                       
+                         </v-row>
+                                            </v-col>
+                                        </v-row>
 
                             </v-form>
                         </v-container>
@@ -152,7 +178,7 @@
                     { text: '', align: 'start', sortable: true, value: 'actions' },
                 ],
 
-                dialog: false,
+                dialog: true,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -166,7 +192,8 @@
                     client_id : null,
                     instructor : null,
                     packer : null,
-                    pilot : null
+                    pilot : null,
+                    tasks : []
 
                 },
                 nameRules : [
@@ -209,11 +236,14 @@
 
             if (this.pilots.length == 0)
                 this.$store.dispatch('fetchPilots')
+
+            if (this.tasks.length == 0)
+                this.$store.dispatch('fetchTasks')
         },
 
 
         computed: {
-            ...mapState(['users','roles','uuid','instructors','pilots','packers']),
+            ...mapState(['users','roles','uuid','instructors','pilots','packers','tasks']),
             ...mapGetters(['role_names','emails','instructorObjs','pilotObjs','packerObjs']),
 
 
@@ -318,6 +348,12 @@
                     })
 
 
+                    item.tasks.map(function(t) {
+                        if (t.pivot)
+                        t.price = t.pivot.price
+                    })
+
+
 
                 this.dialog = true
             },
@@ -329,7 +365,7 @@
             this.isPacker = false
 
             this.roles.map(function(r){ r.disabled = false })
-
+            this.tasks.map(function(t){ t.price = 0 })
                 this.dialog = false
                 this.$nextTick(() => {
                   this.editedItem = Object.assign({}, this.defaultItem)

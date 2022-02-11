@@ -18,7 +18,7 @@ class UsersController extends Controller
      */
     public function index()
     {
-        $users = User::with(['instructor','pilot','packer'])->get();
+        $users = User::with(['instructor','pilot','packer','tasks'])->get();
 
         $users->map(function ($u) {
                
@@ -46,6 +46,14 @@ class UsersController extends Controller
         ]);
 
         $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
+
+
+        $tasks = [];
+        foreach ($request->tasks as $t) {
+            $tasks[$t['id']] = ['price' => $t['price']];
+        }
+
+        $user->tasks()->attach($tasks);
 
         return Bouncer::sync($user)->roles($request->roles);
     }
@@ -89,8 +97,15 @@ class UsersController extends Controller
         $user = User::find($id);
         $user->update($request->all());
 
-     return $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
+        $tasks = [];
+        foreach ($request->tasks as $t) {
+            $tasks[$t['id']] = ['price' => $t['price']];
+        }
+
+        $user->tasks()->sync($tasks);
+
+      $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
        return Bouncer::sync($user)->roles($request->roles);
 
     
@@ -98,7 +113,7 @@ class UsersController extends Controller
 
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
 
-        return $user;
+       // return $user;
 
         if($instructor_id) {
 
@@ -118,7 +133,7 @@ class UsersController extends Controller
 
             $packer = Packer::find($packer_id);
 
-            return $packer;
+
              $user->packer()->save($packer);
             
         }

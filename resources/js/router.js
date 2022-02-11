@@ -37,6 +37,7 @@ import Transactions from './reports/Transactions'
 import Jumps from './pages/Jumps'
 import User from './pages/User'
 import Role from './pages/Role'
+import Task from './pages/Task'
 
 const View = { template: '<router-view></router-view>' }
 
@@ -110,6 +111,10 @@ let router = new VueRouter({
                 meta : { gate : 'users-mgmt'}
                  },
                 { path : 'roles', component : Role, name : 'roles',
+                meta : { gate : 'users-mgmt'}
+                 },
+
+                 { path : 'tasks', component : Task, name : 'tasks',
                 meta : { gate : 'users-mgmt'}
                  },
 

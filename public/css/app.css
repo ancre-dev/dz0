@@ -10936,8 +10936,16 @@ a.text-dark:focus {
   }
 }
 
+.inline-numberfield-list .col-6 {
+  padding: 0;
+}
+
 .v-list-group__items {
   text-indent: 1.8em;
+}
+
+.inline-radiogroup legend {
+  width: auto;
 }
 
 .report_detail td {

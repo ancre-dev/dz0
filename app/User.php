@@ -50,4 +50,10 @@ class User extends Authenticatable
     public function packer() {
         return $this->hasOne('App\Packer');
     }
+
+
+    public function tasks()
+    {
+        return $this->belongsToMany('App\Task','task_user')->withPivot('price');
+    }
 }
