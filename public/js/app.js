@@ -10815,7 +10815,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       item.tasks.map(function (t) {
         if (t.pivot) t.price = t.pivot.price;
       });
-      this.dialog = true;
+      this.dialog = false;
     },
     close: function close() {
       var _this = this;

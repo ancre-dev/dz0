@@ -355,7 +355,8 @@
 
 
 
-                this.dialog = true
+                this.dialog = false
+                
             },
 
             close () {
