@@ -119,12 +119,6 @@
     
 </template>
 
-<style>
-p.reason { margin-bottom: 2em; text-align: right; }
-
-hr.spacer { margin-bottom: 4em }
-.report_bar { margin-top: 2em }
-</style>
 <script>
     import { mapState } from 'vuex'
     import allTransactionsByDate from '../components/allTransactionsByDate.vue'

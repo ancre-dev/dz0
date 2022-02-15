@@ -53,6 +53,16 @@ p.extras { max-width: 110px; }
 
 .v-toolbar__items.upper-corner { align-items:center }
 
+.report_detail td { text-align: left; }
+.no-footer-table .v-data-footer { display: none; }
+.short-field { max-width: 45% }
+.inline-form legend { margin-top: 2em }
+
+p.reason { margin-bottom: 2em; text-align: right; }
+
+hr.spacer { margin-bottom: 4em }
+.report_bar { margin-top: 2em }
+
 @media (min-width: 768px) {
 
  .inline-form { display: flex; justify-content: space-around; }

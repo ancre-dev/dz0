@@ -58,10 +58,7 @@ return $sales;
      */
     public function show($date)
     {
-
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d');
-
-       
 
         $totalSalesQ = "SELECT SUM( IF(paymentMethod = 'CC', `price`,0)) as ccSales, 
             SUM( IF(paymentMethod = 'prepaid', `price`,0)) as prepaidSales,

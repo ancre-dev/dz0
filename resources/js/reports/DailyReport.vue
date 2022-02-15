@@ -4,9 +4,9 @@
 
           <h1>Daily Report</h1>
 
-          <section v-if="checkGate('sales-access')">
+          <section >
             <v-row>
-              <v-col cols="12" md="4">
+              <v-col cols="12" md="4" v-if="checkGate('sales-access')">
                 <v-subheader>Notes</v-subheader>
                 <p v-if="currentDateSales">{{currentDateSales.report}}</p>
 
@@ -29,14 +29,13 @@
             </v-row>
           </section>
 
-          <DailySales v-if="checkGate('sales-access')"
-           @logSales="openDialog" @editSalesReport="edit"/>
+          <!-- <DailySales v-if="checkGate('sales-access')"
+           @logSales="openDialog" @editSalesReport="edit"/> -->
 
-          <v-subheader>Staff</v-subheader>
-          Under Construction
+          <Staff />
 
           <AircraftLogs v-if="checkGate('aircrafts-log-mgmt')" />
-          <PackingJobs v-if="checkGate('packing-jobs-mgmt')" />
+          <!-- <PackingJobs v-if="checkGate('packing-jobs-mgmt')" /> --> 
           <DayPicker @reloadData="loadData"/>
 
   <v-dialog v-if="checkGate('sales-access')" v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
@@ -121,25 +120,19 @@
         </v-main>
     
 </template>
-<style>
-.report_detail td { text-align: left; }
-/*.report_detail .v-subheader { color: #000000; }*/
-.no-footer-table .v-data-footer { display: none; }
-.short-field { max-width: 45% }
-.inline-form legend { margin-top: 2em }
-</style>
 <script>
     import { mapState } from 'vuex'
     import AircraftLogs from '../components/AircraftLogs.vue'
     import DailySales from '../components/DailySales.vue'
     import DayPicker from '../components/DayPicker.vue'
     import PackingJobs from '../components/PackingJobs.vue'
+    import Staff from '../components/Staff'
     
     
 
     export default {
 
-      components : { AircraftLogs, DailySales, DayPicker, PackingJobs }, 
+      components : { AircraftLogs, DailySales, DayPicker, PackingJobs, Staff}, 
 
       // props : { id : {type : String, default : "0" }},
     

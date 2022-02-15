@@ -76,11 +76,17 @@ export default new Vuex.Store({
         users : [],
         roles : [],
         user : {},
-        tasks : []
+        tasks : [],
+        wages : [],
 
     },
 
         mutations: {
+
+            SET_WAGESBYDAY (state, wages) {
+                state.wages = wages
+            },
+
             SET_TASKS (state, tasks) {
                 state.tasks = tasks
             },
@@ -305,6 +311,19 @@ export default new Vuex.Store({
 
         },
 
+        async fetchWagesReportbyDate ({ commit }, filter) {
+
+             let params = {
+                filter
+            };
+
+            const rwages = await axios.get(`/api/wages/` + params.filter )
+            const dailywages = rwages.data 
+
+            commit('SET_WAGESBYDAY', dailywages)
+
+        },
+
         async fetchSalesReportbyDate ({ commit }, filter) {
 
              let params = {
@@ -315,6 +334,20 @@ export default new Vuex.Store({
             const dailysales = rsales.data 
 
             commit('SET_DAILYREPORT', dailysales)
+
+        },
+
+
+        async fetchSalesReportbyDate ({ commit }, filter) {
+
+             let params = {
+                filter
+            };
+
+            const rwages = await axios.get(`/api/wages/` + params.filter )
+            const dailywages = rwages.data 
+
+            commit('SET_DAILYREPORT', dailywages)
 
         },
 

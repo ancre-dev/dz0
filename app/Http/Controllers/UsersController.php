@@ -17,8 +17,20 @@ class UsersController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {
-        $users = User::with(['instructor','pilot','packer','tasks'])->get();
+    {   
+        $user = Auth()->user();
+
+        if($user->isNotAn('admin')) {
+
+            $users = User::with(['instructor','pilot','packer','tasks'])
+            ->where('id','=',$user->id)
+            ->get();
+
+        } else {
+
+            $users = User::with(['instructor','pilot','packer','tasks'])->get();
+        }
+
 
         $users->map(function ($u) {
                
@@ -69,20 +81,6 @@ class UsersController extends Controller
         //
     }
 
-
-    // public function checkUniqueEmail($email) {
-
-        
-    //     // if () {
-
-    //     //      return true;
-
-    //     // } else {
-    //     //     return false;
-    //     // }
-
-    //     return "error string";
-    // }
 
     /**
      * Update the specified resource in storage.

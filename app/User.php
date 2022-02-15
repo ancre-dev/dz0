@@ -56,4 +56,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany('App\Task','task_user')->withPivot('price');
     }
+
+
+    public function wages()
+    {
+        return $this->hasMany('App\Wage','task_wage');
+    }
 }

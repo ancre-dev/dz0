@@ -39,6 +39,7 @@ import User from './pages/User'
 import Role from './pages/Role'
 import Task from './pages/Task'
 
+
 const View = { template: '<router-view></router-view>' }
 
 Vue.use(VueRouter)

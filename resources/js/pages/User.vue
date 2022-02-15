@@ -178,7 +178,7 @@
                     { text: '', align: 'start', sortable: true, value: 'actions' },
                 ],
 
-                dialog: true,
+                dialog: false,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -347,16 +347,14 @@
 
                     })
 
-
                     item.tasks.map(function(t) {
                         if (t.pivot)
                         t.price = t.pivot.price
                     })
 
 
+                this.dialog = true
 
-                this.dialog = false
-                
             },
 
             close () {
