@@ -4699,32 +4699,97 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
       dialog: false,
       valid: true,
+      headers: [{
+        text: 'Name',
+        align: 'start',
+        sortable: true,
+        value: 'user.name'
+      }, {
+        text: 'Start Time',
+        align: 'start',
+        sortable: true,
+        value: 'start_time'
+      }, {
+        text: 'Finish Time',
+        align: 'start',
+        sortable: true,
+        value: 'end_time'
+      }, {
+        text: 'Break',
+        align: 'start',
+        sortable: true,
+        value: 'break'
+      }, {
+        text: 'Not working/DownTime',
+        align: 'start',
+        sortable: true,
+        value: 'notworking'
+      }, {
+        text: 'Completed Tasks',
+        align: 'start',
+        sortable: true,
+        value: 'tasks'
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'actions'
+      }],
+      editedIndex: -1,
       editedItem: {
         user_id: null,
         start_time: '',
         end_time: '',
         "break": 0,
         notworking: 0,
-        tasks: []
+        tasks: [],
+        workDate: '',
+        other: ''
       },
       nameRules: [function (v) {
-        return !!v || 'Name is required';
+        return !!v || 'Required';
       }]
     };
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages', 'users'])), {}, {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages', 'users', 'currentDate'])), {}, {
     user_tasks: function user_tasks() {
       var user_id = this.editedItem.user_id,
           userInd = this.users.findIndex(function (u) {
         return u.id == user_id;
       });
       return user_id ? this.users[userInd].tasks : [];
+    },
+    notLoggedUsers: function notLoggedUsers() {
+      var loggedUserIds = this.wages.map(function (w) {
+        return w.user.id;
+      });
+      return this.users.filter(function (u) {
+        return !loggedUserIds.includes(u.id);
+      });
     }
   }),
   mounted: function mounted() {
@@ -4756,6 +4821,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this2 = this;
 
+      this.editedItem.workDate = this.currentDate;
+
       if (this.editedIndex > -1) {
         axios.put('/api/wages/' + this.editedItem.id, this.editedItem).then(function (response) {
           Object.assign(_this2.wages[_this2.editedIndex], _this2.editedItem);
@@ -4766,7 +4833,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       } else {
         axios.post('/api/wages', this.editedItem).then(function (response) {
-          _this2.wages.push(_this2.editedItem);
+          _this2.$store.dispatch('fetchWagesReportbyDate', 'today'); //this.wages.push(this.editedItem)
+
 
           _this2.close();
         })["catch"](function (err) {
@@ -10891,9 +10959,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -11042,7 +11107,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     save: function save() {
       var _this2 = this;
 
-      if (this.editedIndex == -1 && this.emails.includes(this.editedItem.email)) {
+      if (this.editedIndex === -1 && this.emails.includes(this.editedItem.email)) {
         this.emailErrorMsg = "This email has been used";
       } else {
         this.editedItem.client_id = this.uuid;
@@ -11051,6 +11116,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           axios.put('/api/users/' + this.editedItem.id, this.editedItem).then(function (response) {
             Object.assign(_this2.users[_this2.editedIndex], _this2.editedItem);
 
+            _this2.$store.dispatch('fetchUsers');
+
             _this2.close();
           })["catch"](function (err) {
             console.log(err);
@@ -11058,6 +11125,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         } else {
           axios.post('/api/users', this.editedItem).then(function (response) {
             _this2.users.push(_this2.editedItem);
+
+            _this2.$store.dispatch('fetchUsers');
 
             _this2.close();
           })["catch"](function (err) {
@@ -11405,9 +11474,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
+    // console.log(this.checkGate('sales-access'),'mounted')
     if (this.checkGate('sales-access')) this.$store.dispatch('fetchSalesReportbyDate', 'today');
-    this.checkGate('aircrafts-log-mgmt');
-    this.$store.dispatch('fetchPlainReportbyDate', 'today');
+    if (this.checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPlainReportbyDate', 'today');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
     dayTotals: function dayTotals() {
@@ -11516,9 +11585,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     loadData: function loadData(day) {
       var date = new Date(day + "T00:00:00");
       this.viewingToday = date.isToday() ? true : false;
-      if (checkGate('sales-access')) this.$store.dispatch('fetchSalesReportbyDate', day);
-      if (checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPlainReportbyDate', day);
-      if (checkGate('packing-jobs-mgmt')) this.$store.dispatch('fetchPacksReportbyDate', day);
+      if (this.checkGate('sales-access')) this.$store.dispatch('fetchSalesReportbyDate', day);
+      if (this.checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPlainReportbyDate', day);
+      if (this.checkGate('packing-jobs-mgmt')) this.$store.dispatch('fetchPacksReportbyDate', day);
+      this.$store.dispatch('fetchWagesReportbyDate', day);
     }
   }
 });
@@ -35300,16 +35370,18 @@ var render = function() {
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
-          _c(
-            "v-btn",
-            {
-              staticClass: "blue--text",
-              attrs: { icon: "", color: "accent-2" },
-              on: { click: _vm.openDialog }
-            },
-            [_c("v-icon", [_vm._v("mdi-clipboard-edit-outline")])],
-            1
-          )
+          _vm.notLoggedUsers.length > 0
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "blue--text",
+                  attrs: { icon: "", color: "accent-2" },
+                  on: { click: _vm.openDialog }
+                },
+                [_c("v-icon", [_vm._v("mdi-account-clock-outline")])],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -35368,22 +35440,28 @@ var render = function() {
                                 "v-col",
                                 { attrs: { cols: "12", md: "12" } },
                                 [
-                                  _c("v-select", {
-                                    attrs: {
-                                      items: _vm.users,
-                                      "item-text": "name",
-                                      "item-value": "id",
-                                      placeholder: "Select someone",
-                                      rules: _vm.nameRules
-                                    },
-                                    model: {
-                                      value: _vm.editedItem.user_id,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.editedItem, "user_id", $$v)
-                                      },
-                                      expression: "editedItem.user_id"
-                                    }
-                                  })
+                                  _vm.editedIndex === -1
+                                    ? _c("v-select", {
+                                        attrs: {
+                                          items: _vm.notLoggedUsers,
+                                          "item-text": "name",
+                                          "item-value": "id",
+                                          placeholder: "Select someone",
+                                          rules: _vm.nameRules
+                                        },
+                                        model: {
+                                          value: _vm.editedItem.user_id,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.editedItem,
+                                              "user_id",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "editedItem.user_id"
+                                        }
+                                      })
+                                    : _vm._e()
                                 ],
                                 1
                               )
@@ -35518,9 +35596,9 @@ var render = function() {
                                       items: _vm.user_tasks,
                                       "item-text": "name",
                                       "item-value": "id",
-                                      placeholder: "Completed tasks",
+                                      placeholder: "Type in",
+                                      label: "Completed tasks",
                                       "hide-no-data": "",
-                                      rules: _vm.nameRules,
                                       "prepend-icon": "mdi-magnify"
                                     },
                                     model: {
@@ -35529,6 +35607,21 @@ var render = function() {
                                         _vm.$set(_vm.editedItem, "tasks", $$v)
                                       },
                                       expression: "editedItem.tasks"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      label: "Other",
+                                      "persistent-hint": "",
+                                      hint: "Any other tasks not listed above"
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.other,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "other", $$v)
+                                      },
+                                      expression: "editedItem.other"
                                     }
                                   })
                                 ],
@@ -35581,7 +35674,55 @@ var render = function() {
           )
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _c("v-data-table", {
+        staticClass: "elevation-1",
+        attrs: { headers: _vm.headers, items: _vm.wages, "items-per-page": 10 },
+        scopedSlots: _vm._u([
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.edit(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-pencil")
+                    ])
+                  ],
+                  1
+                )
+              ]
+            }
+          },
+          {
+            key: "item.tasks",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm._l(item.tasks, function(task) {
+                  return [
+                    _c("span", [_vm._v(_vm._s(task.name))]),
+                    _vm._v(" \n                ")
+                  ]
+                }),
+                _vm._v(" "),
+                _c("p", [_vm._v(_vm._s(item.other))])
+              ]
+            }
+          }
+        ])
+      })
     ],
     1
   )
@@ -43940,24 +44081,26 @@ var render = function() {
                                         }
                                       }),
                                       _vm._v(" "),
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          label: "Password",
-                                          rules: _vm.passwordRules,
-                                          required: ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.password,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "password",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.password"
-                                        }
-                                      }),
+                                      _vm.editedIndex === -1
+                                        ? _c("v-text-field", {
+                                            attrs: {
+                                              label: "Password",
+                                              rules: _vm.passwordRules,
+                                              required: ""
+                                            },
+                                            model: {
+                                              value: _vm.editedItem.password,
+                                              callback: function($$v) {
+                                                _vm.$set(
+                                                  _vm.editedItem,
+                                                  "password",
+                                                  $$v
+                                                )
+                                              },
+                                              expression: "editedItem.password"
+                                            }
+                                          })
+                                        : _vm._e(),
                                       _vm._v(" "),
                                       (_vm.editedIndex > -1 && !_vm.isAdmin) ||
                                       _vm.editedIndex === -1
@@ -44209,7 +44352,7 @@ var render = function() {
       _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
-        attrs: { headers: _vm.headers, items: _vm.users, "items-per-page": 10 },
+        attrs: { headers: _vm.headers, items: _vm.users, "items-per-page": 50 },
         scopedSlots: _vm._u([
           {
             key: "item.actions",
@@ -44407,9 +44550,17 @@ var render = function() {
         1
       ),
       _vm._v(" "),
+      _vm.checkGate("sales-access")
+        ? _c("DailySales", {
+            on: { logSales: _vm.openDialog, editSalesReport: _vm.edit }
+          })
+        : _vm._e(),
+      _vm._v(" "),
       _c("Staff"),
       _vm._v(" "),
       _vm.checkGate("aircrafts-log-mgmt") ? _c("AircraftLogs") : _vm._e(),
+      _vm._v(" "),
+      _vm.checkGate("packing-jobs-mgmt") ? _c("PackingJobs") : _vm._e(),
       _vm._v(" "),
       _c("DayPicker", { on: { reloadData: _vm.loadData } }),
       _vm._v(" "),
@@ -109837,10 +109988,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 
 
-var _actions;
-
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
@@ -110052,7 +110199,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       state.rules = abilities;
     }
   },
-  actions: (_actions = {
+  actions: {
     getAbilities: function getAbilities(_ref) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
         var commit;
@@ -110156,1054 +110303,1076 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
           }
         }, _callee4);
       }))();
+    },
+    // async fetchSalesReportbyDate ({ commit }, filter) {
+    //      let params = {
+    //         filter
+    //     };
+    //     const rwages = await axios.get(`/api/wages/` + params.filter )
+    //     const dailywages = rwages.data 
+    //     commit('SET_DAILYREPORT', dailywages)
+    // },
+    fetchTransactions: function fetchTransactions(_ref5, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
+        var commit, params, rsales, transactions;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
+          while (1) {
+            switch (_context5.prev = _context5.next) {
+              case 0:
+                commit = _ref5.commit;
+                params = {
+                  filter: filter
+                };
+                _context5.next = 4;
+                return axios.get("/api/sales/transactions/", {
+                  params: params
+                });
+
+              case 4:
+                rsales = _context5.sent;
+                transactions = rsales.data;
+                commit('SET_transactions', transactions);
+
+              case 7:
+              case "end":
+                return _context5.stop();
+            }
+          }
+        }, _callee5);
+      }))();
+    },
+    fetchPacksReportbyDate: function fetchPacksReportbyDate(_ref6, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
+        var commit, params, rpacks, dailypacks;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+          while (1) {
+            switch (_context6.prev = _context6.next) {
+              case 0:
+                commit = _ref6.commit;
+                params = {
+                  filter: filter
+                };
+                _context6.next = 4;
+                return axios.get("/api/packing_jobs/" + params.filter);
+
+              case 4:
+                rpacks = _context6.sent;
+                dailypacks = rpacks.data;
+                commit('SET_DAILYPACKS', dailypacks);
+
+              case 7:
+              case "end":
+                return _context6.stop();
+            }
+          }
+        }, _callee6);
+      }))();
+    },
+    fetchPlainReportbyDate: function fetchPlainReportbyDate(_ref7, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
+        var commit, params, rflights, flights, rResource, resources;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
+          while (1) {
+            switch (_context7.prev = _context7.next) {
+              case 0:
+                commit = _ref7.commit;
+                params = {
+                  filter: filter
+                };
+                _context7.next = 4;
+                return axios.get("/api/aircraft_logs/byDate/" + params.filter);
+
+              case 4:
+                rflights = _context7.sent;
+                flights = rflights.data;
+                commit('SET_PLAINLOGS', flights);
+                _context7.next = 9;
+                return axios.get("/api/resources");
+
+              case 9:
+                rResource = _context7.sent;
+                resources = rResource.data;
+                commit('SET_RESOURCE', resources);
+
+              case 12:
+              case "end":
+                return _context7.stop();
+            }
+          }
+        }, _callee7);
+      }))();
+    },
+    fetchProducts: function fetchProducts(_ref8) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
+        var commit, response, products;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
+          while (1) {
+            switch (_context8.prev = _context8.next) {
+              case 0:
+                commit = _ref8.commit;
+                _context8.next = 3;
+                return axios.get("/api/products");
+
+              case 3:
+                response = _context8.sent;
+                products = response.data;
+                commit('SET_PRODUCTS', products);
+
+              case 6:
+              case "end":
+                return _context8.stop();
+            }
+          }
+        }, _callee8);
+      }))();
+    },
+    fetchAgents: function fetchAgents(_ref9) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
+        var commit, response, agents;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
+          while (1) {
+            switch (_context9.prev = _context9.next) {
+              case 0:
+                commit = _ref9.commit;
+                _context9.next = 3;
+                return axios.get("/api/agents");
+
+              case 3:
+                response = _context9.sent;
+                agents = response.data;
+                commit('SET_AGENTS', agents);
+
+              case 6:
+              case "end":
+                return _context9.stop();
+            }
+          }
+        }, _callee9);
+      }))();
+    },
+    fetchData: function fetchData(_ref10) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
+        var commit, rCustomers, customers;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
+          while (1) {
+            switch (_context10.prev = _context10.next) {
+              case 0:
+                commit = _ref10.commit;
+                _context10.next = 3;
+                return axios.get("/api/customers");
+
+              case 3:
+                rCustomers = _context10.sent;
+                customers = rCustomers.data;
+                commit('SET_CUSTOMERS', customers); // const rJumps = await axios.get(`/api/jumps/booked`)
+                // const jumps = rJumps.data
+                // commit('SET_JUMPS', jumps)
+
+              case 6:
+              case "end":
+                return _context10.stop();
+            }
+          }
+        }, _callee10);
+      }))();
+    },
+    fetchCustomersWithAddons: function fetchCustomersWithAddons(_ref11) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee11() {
+        var commit, rCustomers, customers;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee11$(_context11) {
+          while (1) {
+            switch (_context11.prev = _context11.next) {
+              case 0:
+                commit = _ref11.commit;
+                _context11.next = 3;
+                return axios.get("/api/customers/withaddons");
+
+              case 3:
+                rCustomers = _context11.sent;
+                customers = rCustomers.data;
+                commit('SET_CUSTOMERS', customers);
+
+              case 6:
+              case "end":
+                return _context11.stop();
+            }
+          }
+        }, _callee11);
+      }))();
+    },
+    fetchAllMerch: function fetchAllMerch(_ref12) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee12() {
+        var commit, rMerch, merch;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee12$(_context12) {
+          while (1) {
+            switch (_context12.prev = _context12.next) {
+              case 0:
+                commit = _ref12.commit;
+                _context12.next = 3;
+                return axios.get("/api/merch/all");
+
+              case 3:
+                rMerch = _context12.sent;
+                merch = rMerch.data;
+                commit('SET_MERCH', merch);
+
+              case 6:
+              case "end":
+                return _context12.stop();
+            }
+          }
+        }, _callee12);
+      }))();
+    },
+    fetchInstructors: function fetchInstructors(_ref13) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee13() {
+        var commit, respInstructors, instructors;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee13$(_context13) {
+          while (1) {
+            switch (_context13.prev = _context13.next) {
+              case 0:
+                commit = _ref13.commit;
+                _context13.next = 3;
+                return axios.get("/api/instructors");
+
+              case 3:
+                respInstructors = _context13.sent;
+                instructors = respInstructors.data;
+                commit('SET_INTRUCTORS', instructors);
+
+              case 6:
+              case "end":
+                return _context13.stop();
+            }
+          }
+        }, _callee13);
+      }))();
+    },
+    fetchPackers: function fetchPackers(_ref14) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14() {
+        var commit, respPackers, packers;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
+          while (1) {
+            switch (_context14.prev = _context14.next) {
+              case 0:
+                commit = _ref14.commit;
+                _context14.next = 3;
+                return axios.get("/api/packers");
+
+              case 3:
+                respPackers = _context14.sent;
+                packers = respPackers.data;
+                commit('SET_PACKERS', packers);
+
+              case 6:
+              case "end":
+                return _context14.stop();
+            }
+          }
+        }, _callee14);
+      }))();
+    },
+    fetchAddons: function fetchAddons(_ref15) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee15() {
+        var commit, rAddons, addons;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee15$(_context15) {
+          while (1) {
+            switch (_context15.prev = _context15.next) {
+              case 0:
+                commit = _ref15.commit;
+                _context15.next = 3;
+                return axios.get("/api/merch/addons");
+
+              case 3:
+                rAddons = _context15.sent;
+                addons = rAddons.data;
+                commit('SET_ADDONS', addons);
+
+              case 6:
+              case "end":
+                return _context15.stop();
+            }
+          }
+        }, _callee15);
+      }))();
+    },
+    fetchMerch: function fetchMerch(_ref16) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee16() {
+        var commit, rMerch, merch;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee16$(_context16) {
+          while (1) {
+            switch (_context16.prev = _context16.next) {
+              case 0:
+                commit = _ref16.commit;
+                _context16.next = 3;
+                return axios.get("/api/merch/merch");
+
+              case 3:
+                rMerch = _context16.sent;
+                merch = rMerch.data;
+                commit('SET_MERCH', merch);
+
+              case 6:
+              case "end":
+                return _context16.stop();
+            }
+          }
+        }, _callee16);
+      }))();
+    },
+    fetchManifestData: function fetchManifestData(_ref17) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee17() {
+        var commit, rPilot, pilots, rPlain, plains;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee17$(_context17) {
+          while (1) {
+            switch (_context17.prev = _context17.next) {
+              case 0:
+                commit = _ref17.commit;
+                _context17.next = 3;
+                return axios.get("/api/pilots");
+
+              case 3:
+                rPilot = _context17.sent;
+                pilots = rPilot.data;
+                commit('SET_PILOT', pilots);
+                _context17.next = 8;
+                return axios.get("/api/plains");
+
+              case 8:
+                rPlain = _context17.sent;
+                plains = rPlain.data;
+                commit('SET_PLAIN', plains);
+
+              case 11:
+              case "end":
+                return _context17.stop();
+            }
+          }
+        }, _callee17);
+      }))();
+    },
+    fetchPlains: function fetchPlains(_ref18) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee18() {
+        var commit, rPlain, plains;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee18$(_context18) {
+          while (1) {
+            switch (_context18.prev = _context18.next) {
+              case 0:
+                commit = _ref18.commit;
+                _context18.next = 3;
+                return axios.get("/api/plains");
+
+              case 3:
+                rPlain = _context18.sent;
+                plains = rPlain.data;
+                commit('SET_PLAIN', plains);
+
+              case 6:
+              case "end":
+                return _context18.stop();
+            }
+          }
+        }, _callee18);
+      }))();
+    },
+    fetchPilots: function fetchPilots(_ref19) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee19() {
+        var commit, rPilot, pilots;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee19$(_context19) {
+          while (1) {
+            switch (_context19.prev = _context19.next) {
+              case 0:
+                commit = _ref19.commit;
+                _context19.next = 3;
+                return axios.get("/api/pilots");
+
+              case 3:
+                rPilot = _context19.sent;
+                pilots = rPilot.data;
+                commit('SET_PILOT', pilots);
+
+              case 6:
+              case "end":
+                return _context19.stop();
+            }
+          }
+        }, _callee19);
+      }))();
+    },
+    reloadManifest: function reloadManifest(_ref20) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee20() {
+        var commit, rflights, flights, rcheckedIn, checkedin;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee20$(_context20) {
+          while (1) {
+            switch (_context20.prev = _context20.next) {
+              case 0:
+                commit = _ref20.commit;
+                _context20.next = 3;
+                return axios.get("/api/flights/today");
+
+              case 3:
+                rflights = _context20.sent;
+                flights = rflights.data;
+                commit('SET_FLIGHTS', flights);
+                _context20.next = 8;
+                return axios.get("/api/jumps/checked-in");
+
+              case 8:
+                rcheckedIn = _context20.sent;
+                checkedin = rcheckedIn.data;
+                commit('SET_CHECKEDIN', checkedin);
+
+              case 11:
+              case "end":
+                return _context20.stop();
+            }
+          }
+        }, _callee20);
+      }))();
+    },
+    reloadCheckedIn: function reloadCheckedIn(_ref21) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee21() {
+        var commit, rcheckedIn, checkedin;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee21$(_context21) {
+          while (1) {
+            switch (_context21.prev = _context21.next) {
+              case 0:
+                commit = _ref21.commit;
+                _context21.next = 3;
+                return axios.get("/api/jumps/checked-in");
+
+              case 3:
+                rcheckedIn = _context21.sent;
+                checkedin = rcheckedIn.data;
+                commit('SET_CHECKEDIN', checkedin);
+
+              case 6:
+              case "end":
+                return _context21.stop();
+            }
+          }
+        }, _callee21);
+      }))();
+    },
+    getFlightsbyDate: function getFlightsbyDate(_ref22, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee22() {
+        var commit, params, rflights, flights;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee22$(_context22) {
+          while (1) {
+            switch (_context22.prev = _context22.next) {
+              case 0:
+                commit = _ref22.commit;
+                params = {
+                  filter: filter
+                };
+                _context22.next = 4;
+                return axios.get("/api/flights/" + params.filter);
+
+              case 4:
+                rflights = _context22.sent;
+                flights = rflights.data;
+                commit('SET_FLIGHTS', flights);
+
+              case 7:
+              case "end":
+                return _context22.stop();
+            }
+          }
+        }, _callee22);
+      }))();
+    },
+    fetchCustomerMerch: function fetchCustomerMerch(_ref23, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee23() {
+        var commit, params, rMerch, bill;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee23$(_context23) {
+          while (1) {
+            switch (_context23.prev = _context23.next) {
+              case 0:
+                commit = _ref23.commit;
+                params = {
+                  filter: filter
+                };
+                _context23.next = 4;
+                return axios.get("/api/customers/getmerch/" + params.filter);
+
+              case 4:
+                rMerch = _context23.sent;
+                bill = rMerch.data;
+                commit('SET_BILL', bill);
+
+              case 7:
+              case "end":
+                return _context23.stop();
+            }
+          }
+        }, _callee23);
+      }))();
+    },
+    fetchJumpsbyRange: function fetchJumpsbyRange(_ref24, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee24() {
+        var commit, params, rTotals, totals;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee24$(_context24) {
+          while (1) {
+            switch (_context24.prev = _context24.next) {
+              case 0:
+                commit = _ref24.commit;
+                params = {
+                  filter: filter
+                };
+                _context24.next = 4;
+                return axios.get("/api/jumps/totals", {
+                  params: params
+                });
+
+              case 4:
+                rTotals = _context24.sent;
+                totals = rTotals.data;
+                commit('SET_TOTALS', totals);
+
+              case 7:
+              case "end":
+                return _context24.stop();
+            }
+          }
+        }, _callee24);
+      }))();
+    },
+    fetchPackingJobsbyPacker: function fetchPackingJobsbyPacker(_ref25, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee25() {
+        var commit, params, rTotals, totalsbypacker;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee25$(_context25) {
+          while (1) {
+            switch (_context25.prev = _context25.next) {
+              case 0:
+                commit = _ref25.commit;
+                params = {
+                  filter: filter
+                };
+                _context25.next = 4;
+                return axios.get("/api/packing_jobs/totalsbypacker", {
+                  params: params
+                });
+
+              case 4:
+                rTotals = _context25.sent;
+                totalsbypacker = rTotals.data;
+                commit('SET_TOTALSBYPACKER', totalsbypacker);
+
+              case 7:
+              case "end":
+                return _context25.stop();
+            }
+          }
+        }, _callee25);
+      }))();
+    },
+    fetchDetailJobsbyPacker: function fetchDetailJobsbyPacker(_ref26, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee26() {
+        var commit, params, rTotals, detailbypacker;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee26$(_context26) {
+          while (1) {
+            switch (_context26.prev = _context26.next) {
+              case 0:
+                commit = _ref26.commit;
+                params = {
+                  filter: filter
+                };
+                _context26.next = 4;
+                return axios.get("/api/packing_jobs/detailbypacker", {
+                  params: params
+                });
+
+              case 4:
+                rTotals = _context26.sent;
+                detailbypacker = rTotals.data;
+                commit('SET_DETAILBYPACKER', detailbypacker);
+
+              case 7:
+              case "end":
+                return _context26.stop();
+            }
+          }
+        }, _callee26);
+      }))();
+    },
+    fetchPackingJobsReport: function fetchPackingJobsReport(_ref27, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee27() {
+        var commit, params, rTotals, packingjobs;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee27$(_context27) {
+          while (1) {
+            switch (_context27.prev = _context27.next) {
+              case 0:
+                commit = _ref27.commit;
+                params = {
+                  filter: filter
+                };
+                _context27.next = 4;
+                return axios.get("/api/packing_jobs", {
+                  params: params
+                });
+
+              case 4:
+                rTotals = _context27.sent;
+                packingjobs = rTotals.data;
+                commit('SET_PACKINGJOBSREPORT', packingjobs);
+
+              case 7:
+              case "end":
+                return _context27.stop();
+            }
+          }
+        }, _callee27);
+      }))();
+    },
+    fetchPckgbySource: function fetchPckgbySource(_ref28, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee28() {
+        var commit, params, rTotals, totalsbysource;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee28$(_context28) {
+          while (1) {
+            switch (_context28.prev = _context28.next) {
+              case 0:
+                commit = _ref28.commit;
+                params = {
+                  filter: filter
+                };
+                _context28.next = 4;
+                return axios.get("/api/jumps/totalsbysource", {
+                  params: params
+                });
+
+              case 4:
+                rTotals = _context28.sent;
+                totalsbysource = rTotals.data;
+                commit('SET_TOTALSBYSOURCE', totalsbysource);
+
+              case 7:
+              case "end":
+                return _context28.stop();
+            }
+          }
+        }, _callee28);
+      }))();
+    },
+    fetchLoadsbyRange: function fetchLoadsbyRange(_ref29, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee29() {
+        var commit, params, rTotals, totals;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee29$(_context29) {
+          while (1) {
+            switch (_context29.prev = _context29.next) {
+              case 0:
+                commit = _ref29.commit;
+                params = {
+                  filter: filter
+                };
+                _context29.next = 4;
+                return axios.get("/api/flights/totals", {
+                  params: params
+                });
+
+              case 4:
+                rTotals = _context29.sent;
+                totals = rTotals.data;
+                commit('SET_TOTAL_LOADS', totals);
+
+              case 7:
+              case "end":
+                return _context29.stop();
+            }
+          }
+        }, _callee29);
+      }))();
+    },
+    fetchJumpsbyInstructor: function fetchJumpsbyInstructor(_ref30, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee30() {
+        var commit, params, rDetail, detail;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee30$(_context30) {
+          while (1) {
+            switch (_context30.prev = _context30.next) {
+              case 0:
+                commit = _ref30.commit;
+                params = {
+                  filter: filter
+                };
+                _context30.next = 4;
+                return axios.get("/api/instructors/detail", {
+                  params: params
+                });
+
+              case 4:
+                rDetail = _context30.sent;
+                detail = rDetail.data;
+                commit('SET_DETAIL', detail);
+
+              case 7:
+              case "end":
+                return _context30.stop();
+            }
+          }
+        }, _callee30);
+      }))();
+    },
+    fetchLoadsbyPilot: function fetchLoadsbyPilot(_ref31, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee31() {
+        var commit, params, rDetail, detail;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee31$(_context31) {
+          while (1) {
+            switch (_context31.prev = _context31.next) {
+              case 0:
+                commit = _ref31.commit;
+                params = {
+                  filter: filter
+                };
+                _context31.next = 4;
+                return axios.get("/api/pilots/detail", {
+                  params: params
+                });
+
+              case 4:
+                rDetail = _context31.sent;
+                detail = rDetail.data;
+                commit('SET_PILOTS_DETAIL', detail);
+
+              case 7:
+              case "end":
+                return _context31.stop();
+            }
+          }
+        }, _callee31);
+      }))();
+    },
+    fetchLogsbyPlain: function fetchLogsbyPlain(_ref32, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee32() {
+        var commit, params, rDetail, logsbyplainrange;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee32$(_context32) {
+          while (1) {
+            switch (_context32.prev = _context32.next) {
+              case 0:
+                commit = _ref32.commit;
+                params = {
+                  filter: filter
+                };
+                _context32.next = 4;
+                return axios.get("/api/aircraft_logs", {
+                  params: params
+                });
+
+              case 4:
+                rDetail = _context32.sent;
+                logsbyplainrange = rDetail.data;
+                logsbyplainrange.forEach(function (el) {
+                  el.timeXLoad = (el.tach_hrs / el.timeXLoad).toFixed(1);
+                });
+                commit('SET_LOGSBYPLAIN', logsbyplainrange);
+
+              case 8:
+              case "end":
+                return _context32.stop();
+            }
+          }
+        }, _callee32);
+      }))();
+    },
+    fetchCanceledJumps: function fetchCanceledJumps(_ref33, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee33() {
+        var commit, rCanceled, canceled;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee33$(_context33) {
+          while (1) {
+            switch (_context33.prev = _context33.next) {
+              case 0:
+                commit = _ref33.commit;
+                _context33.next = 3;
+                return axios.get("/api/jumps/canceled");
+
+              case 3:
+                rCanceled = _context33.sent;
+                canceled = rCanceled.data;
+                commit('SET_CANCELED', canceled);
+
+              case 6:
+              case "end":
+                return _context33.stop();
+            }
+          }
+        }, _callee33);
+      }))();
+    },
+    fetchComponentsLogbyDate: function fetchComponentsLogbyDate(_ref34, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee34() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee34$(_context34) {
+          while (1) {
+            switch (_context34.prev = _context34.next) {
+              case 0:
+                commit = _ref34.commit;
+                params = {
+                  filter: filter
+                };
+                axios.get("/api/component_logs", {
+                  params: params
+                }).then(function (res) {
+                  commit('SET_COMPLOGS', res.data);
+                })["catch"](function (err) {
+                  console.log(err);
+                });
+
+              case 3:
+              case "end":
+                return _context34.stop();
+            }
+          }
+        }, _callee34);
+      }))();
+    },
+    fetchResourcesLogbyDate: function fetchResourcesLogbyDate(_ref35, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee35() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee35$(_context35) {
+          while (1) {
+            switch (_context35.prev = _context35.next) {
+              case 0:
+                commit = _ref35.commit;
+                params = {
+                  filter: filter
+                };
+                axios.get("/api/resource_logs", {
+                  params: params
+                }).then(function (res) {
+                  commit('SET_RESLOGS', res.data);
+                })["catch"](function (err) {
+                  console.log(err);
+                });
+
+              case 3:
+              case "end":
+                return _context35.stop();
+            }
+          }
+        }, _callee35);
+      }))();
+    },
+    fetchResults: function fetchResults(_ref36, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee36() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee36$(_context36) {
+          while (1) {
+            switch (_context36.prev = _context36.next) {
+              case 0:
+                commit = _ref36.commit;
+                params = {
+                  filter: filter
+                };
+                axios.get("/api/jumps/search", {
+                  params: params
+                }).then(function (res) {
+                  commit('SET_RESULTS', res.data); //console.log('request sent successfully')
+                })["catch"](function (err) {
+                  console.log(err);
+                });
+
+              case 3:
+              case "end":
+                return _context36.stop();
+            }
+          }
+        }, _callee36);
+      }))();
+    },
+    fetchJumps: function fetchJumps(_ref37, filter) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee37() {
+        var commit, params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee37$(_context37) {
+          while (1) {
+            switch (_context37.prev = _context37.next) {
+              case 0:
+                commit = _ref37.commit;
+                params = {
+                  filter: filter
+                };
+                axios.get("/api/jumps/all", {
+                  params: params
+                }).then(function (res) {
+                  commit('SET_RESULTS', res.data); //console.log('request sent successfully')
+                })["catch"](function (err) {
+                  console.log(err);
+                });
+
+              case 3:
+              case "end":
+                return _context37.stop();
+            }
+          }
+        }, _callee37);
+      }))();
+    },
+    fetchResources: function fetchResources(_ref38) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee38() {
+        var commit, rResource, resources;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee38$(_context38) {
+          while (1) {
+            switch (_context38.prev = _context38.next) {
+              case 0:
+                commit = _ref38.commit;
+                _context38.next = 3;
+                return axios.get("/api/resources");
+
+              case 3:
+                rResource = _context38.sent;
+                resources = rResource.data;
+                commit('SET_RESOURCE', resources);
+
+              case 6:
+              case "end":
+                return _context38.stop();
+            }
+          }
+        }, _callee38);
+      }))();
+    },
+    fetchComponents: function fetchComponents(_ref39) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee39() {
+        var commit, rComponents, components;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee39$(_context39) {
+          while (1) {
+            switch (_context39.prev = _context39.next) {
+              case 0:
+                commit = _ref39.commit;
+                _context39.next = 3;
+                return axios.get("/api/components");
+
+              case 3:
+                rComponents = _context39.sent;
+                components = rComponents.data;
+                commit('SET_COMPONENTS', components);
+
+              case 6:
+              case "end":
+                return _context39.stop();
+            }
+          }
+        }, _callee39);
+      }))();
+    },
+    fetchComponentTypes: function fetchComponentTypes(_ref40) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee40() {
+        var commit, rComponents, componentTypes;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee40$(_context40) {
+          while (1) {
+            switch (_context40.prev = _context40.next) {
+              case 0:
+                commit = _ref40.commit;
+                _context40.next = 3;
+                return axios.get("/api/componentTypes");
+
+              case 3:
+                rComponents = _context40.sent;
+                componentTypes = rComponents.data;
+                commit('SET_COMPONENT_TYPES', componentTypes);
+
+              case 6:
+              case "end":
+                return _context40.stop();
+            }
+          }
+        }, _callee40);
+      }))();
+    },
+    fetchRigs: function fetchRigs(_ref41) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee41() {
+        var commit, rRigs, rigs;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee41$(_context41) {
+          while (1) {
+            switch (_context41.prev = _context41.next) {
+              case 0:
+                commit = _ref41.commit;
+                _context41.next = 3;
+                return axios.get("/api/rigs");
+
+              case 3:
+                rRigs = _context41.sent;
+                rigs = rRigs.data;
+                commit('SET_RIGS', rigs);
+
+              case 6:
+              case "end":
+                return _context41.stop();
+            }
+          }
+        }, _callee41);
+      }))();
+    },
+    fetchUsers: function fetchUsers(_ref42) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee42() {
+        var commit, respUsers, users;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee42$(_context42) {
+          while (1) {
+            switch (_context42.prev = _context42.next) {
+              case 0:
+                commit = _ref42.commit;
+                _context42.next = 3;
+                return axios.get("/api/users");
+
+              case 3:
+                respUsers = _context42.sent;
+                users = respUsers.data;
+                commit('SET_USERS', users);
+
+              case 6:
+              case "end":
+                return _context42.stop();
+            }
+          }
+        }, _callee42);
+      }))();
+    },
+    fetchRoles: function fetchRoles(_ref43) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee43() {
+        var commit, respRoles, roles;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee43$(_context43) {
+          while (1) {
+            switch (_context43.prev = _context43.next) {
+              case 0:
+                commit = _ref43.commit;
+                _context43.next = 3;
+                return axios.get("/api/roles");
+
+              case 3:
+                respRoles = _context43.sent;
+                roles = respRoles.data;
+                commit('SET_ROLES', roles);
+
+              case 6:
+              case "end":
+                return _context43.stop();
+            }
+          }
+        }, _callee43);
+      }))();
+    },
+    fetchTasks: function fetchTasks(_ref44) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee44() {
+        var commit, respTasks, tasks;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee44$(_context44) {
+          while (1) {
+            switch (_context44.prev = _context44.next) {
+              case 0:
+                commit = _ref44.commit;
+                _context44.next = 3;
+                return axios.get("/api/tasks");
+
+              case 3:
+                respTasks = _context44.sent;
+                tasks = respTasks.data;
+                commit('SET_TASKS', tasks);
+
+              case 6:
+              case "end":
+                return _context44.stop();
+            }
+          }
+        }, _callee44);
+      }))();
     }
-  }, _defineProperty(_actions, "fetchSalesReportbyDate", function fetchSalesReportbyDate(_ref5, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-      var commit, params, rwages, dailywages;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
-        while (1) {
-          switch (_context5.prev = _context5.next) {
-            case 0:
-              commit = _ref5.commit;
-              params = {
-                filter: filter
-              };
-              _context5.next = 4;
-              return axios.get("/api/wages/" + params.filter);
-
-            case 4:
-              rwages = _context5.sent;
-              dailywages = rwages.data;
-              commit('SET_DAILYREPORT', dailywages);
-
-            case 7:
-            case "end":
-              return _context5.stop();
-          }
-        }
-      }, _callee5);
-    }))();
-  }), _defineProperty(_actions, "fetchTransactions", function fetchTransactions(_ref6, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-      var commit, params, rsales, transactions;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
-        while (1) {
-          switch (_context6.prev = _context6.next) {
-            case 0:
-              commit = _ref6.commit;
-              params = {
-                filter: filter
-              };
-              _context6.next = 4;
-              return axios.get("/api/sales/transactions/", {
-                params: params
-              });
-
-            case 4:
-              rsales = _context6.sent;
-              transactions = rsales.data;
-              commit('SET_transactions', transactions);
-
-            case 7:
-            case "end":
-              return _context6.stop();
-          }
-        }
-      }, _callee6);
-    }))();
-  }), _defineProperty(_actions, "fetchPacksReportbyDate", function fetchPacksReportbyDate(_ref7, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-      var commit, params, rpacks, dailypacks;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
-        while (1) {
-          switch (_context7.prev = _context7.next) {
-            case 0:
-              commit = _ref7.commit;
-              params = {
-                filter: filter
-              };
-              _context7.next = 4;
-              return axios.get("/api/packing_jobs/" + params.filter);
-
-            case 4:
-              rpacks = _context7.sent;
-              dailypacks = rpacks.data;
-              commit('SET_DAILYPACKS', dailypacks);
-
-            case 7:
-            case "end":
-              return _context7.stop();
-          }
-        }
-      }, _callee7);
-    }))();
-  }), _defineProperty(_actions, "fetchPlainReportbyDate", function fetchPlainReportbyDate(_ref8, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
-      var commit, params, rflights, flights, rResource, resources;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
-        while (1) {
-          switch (_context8.prev = _context8.next) {
-            case 0:
-              commit = _ref8.commit;
-              params = {
-                filter: filter
-              };
-              _context8.next = 4;
-              return axios.get("/api/aircraft_logs/byDate/" + params.filter);
-
-            case 4:
-              rflights = _context8.sent;
-              flights = rflights.data;
-              commit('SET_PLAINLOGS', flights);
-              _context8.next = 9;
-              return axios.get("/api/resources");
-
-            case 9:
-              rResource = _context8.sent;
-              resources = rResource.data;
-              commit('SET_RESOURCE', resources);
-
-            case 12:
-            case "end":
-              return _context8.stop();
-          }
-        }
-      }, _callee8);
-    }))();
-  }), _defineProperty(_actions, "fetchProducts", function fetchProducts(_ref9) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
-      var commit, response, products;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
-        while (1) {
-          switch (_context9.prev = _context9.next) {
-            case 0:
-              commit = _ref9.commit;
-              _context9.next = 3;
-              return axios.get("/api/products");
-
-            case 3:
-              response = _context9.sent;
-              products = response.data;
-              commit('SET_PRODUCTS', products);
-
-            case 6:
-            case "end":
-              return _context9.stop();
-          }
-        }
-      }, _callee9);
-    }))();
-  }), _defineProperty(_actions, "fetchAgents", function fetchAgents(_ref10) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
-      var commit, response, agents;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
-        while (1) {
-          switch (_context10.prev = _context10.next) {
-            case 0:
-              commit = _ref10.commit;
-              _context10.next = 3;
-              return axios.get("/api/agents");
-
-            case 3:
-              response = _context10.sent;
-              agents = response.data;
-              commit('SET_AGENTS', agents);
-
-            case 6:
-            case "end":
-              return _context10.stop();
-          }
-        }
-      }, _callee10);
-    }))();
-  }), _defineProperty(_actions, "fetchData", function fetchData(_ref11) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee11() {
-      var commit, rCustomers, customers;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee11$(_context11) {
-        while (1) {
-          switch (_context11.prev = _context11.next) {
-            case 0:
-              commit = _ref11.commit;
-              _context11.next = 3;
-              return axios.get("/api/customers");
-
-            case 3:
-              rCustomers = _context11.sent;
-              customers = rCustomers.data;
-              commit('SET_CUSTOMERS', customers); // const rJumps = await axios.get(`/api/jumps/booked`)
-              // const jumps = rJumps.data
-              // commit('SET_JUMPS', jumps)
-
-            case 6:
-            case "end":
-              return _context11.stop();
-          }
-        }
-      }, _callee11);
-    }))();
-  }), _defineProperty(_actions, "fetchCustomersWithAddons", function fetchCustomersWithAddons(_ref12) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee12() {
-      var commit, rCustomers, customers;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee12$(_context12) {
-        while (1) {
-          switch (_context12.prev = _context12.next) {
-            case 0:
-              commit = _ref12.commit;
-              _context12.next = 3;
-              return axios.get("/api/customers/withaddons");
-
-            case 3:
-              rCustomers = _context12.sent;
-              customers = rCustomers.data;
-              commit('SET_CUSTOMERS', customers);
-
-            case 6:
-            case "end":
-              return _context12.stop();
-          }
-        }
-      }, _callee12);
-    }))();
-  }), _defineProperty(_actions, "fetchAllMerch", function fetchAllMerch(_ref13) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee13() {
-      var commit, rMerch, merch;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee13$(_context13) {
-        while (1) {
-          switch (_context13.prev = _context13.next) {
-            case 0:
-              commit = _ref13.commit;
-              _context13.next = 3;
-              return axios.get("/api/merch/all");
-
-            case 3:
-              rMerch = _context13.sent;
-              merch = rMerch.data;
-              commit('SET_MERCH', merch);
-
-            case 6:
-            case "end":
-              return _context13.stop();
-          }
-        }
-      }, _callee13);
-    }))();
-  }), _defineProperty(_actions, "fetchInstructors", function fetchInstructors(_ref14) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14() {
-      var commit, respInstructors, instructors;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
-        while (1) {
-          switch (_context14.prev = _context14.next) {
-            case 0:
-              commit = _ref14.commit;
-              _context14.next = 3;
-              return axios.get("/api/instructors");
-
-            case 3:
-              respInstructors = _context14.sent;
-              instructors = respInstructors.data;
-              commit('SET_INTRUCTORS', instructors);
-
-            case 6:
-            case "end":
-              return _context14.stop();
-          }
-        }
-      }, _callee14);
-    }))();
-  }), _defineProperty(_actions, "fetchPackers", function fetchPackers(_ref15) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee15() {
-      var commit, respPackers, packers;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee15$(_context15) {
-        while (1) {
-          switch (_context15.prev = _context15.next) {
-            case 0:
-              commit = _ref15.commit;
-              _context15.next = 3;
-              return axios.get("/api/packers");
-
-            case 3:
-              respPackers = _context15.sent;
-              packers = respPackers.data;
-              commit('SET_PACKERS', packers);
-
-            case 6:
-            case "end":
-              return _context15.stop();
-          }
-        }
-      }, _callee15);
-    }))();
-  }), _defineProperty(_actions, "fetchAddons", function fetchAddons(_ref16) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee16() {
-      var commit, rAddons, addons;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee16$(_context16) {
-        while (1) {
-          switch (_context16.prev = _context16.next) {
-            case 0:
-              commit = _ref16.commit;
-              _context16.next = 3;
-              return axios.get("/api/merch/addons");
-
-            case 3:
-              rAddons = _context16.sent;
-              addons = rAddons.data;
-              commit('SET_ADDONS', addons);
-
-            case 6:
-            case "end":
-              return _context16.stop();
-          }
-        }
-      }, _callee16);
-    }))();
-  }), _defineProperty(_actions, "fetchMerch", function fetchMerch(_ref17) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee17() {
-      var commit, rMerch, merch;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee17$(_context17) {
-        while (1) {
-          switch (_context17.prev = _context17.next) {
-            case 0:
-              commit = _ref17.commit;
-              _context17.next = 3;
-              return axios.get("/api/merch/merch");
-
-            case 3:
-              rMerch = _context17.sent;
-              merch = rMerch.data;
-              commit('SET_MERCH', merch);
-
-            case 6:
-            case "end":
-              return _context17.stop();
-          }
-        }
-      }, _callee17);
-    }))();
-  }), _defineProperty(_actions, "fetchManifestData", function fetchManifestData(_ref18) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee18() {
-      var commit, rPilot, pilots, rPlain, plains;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee18$(_context18) {
-        while (1) {
-          switch (_context18.prev = _context18.next) {
-            case 0:
-              commit = _ref18.commit;
-              _context18.next = 3;
-              return axios.get("/api/pilots");
-
-            case 3:
-              rPilot = _context18.sent;
-              pilots = rPilot.data;
-              commit('SET_PILOT', pilots);
-              _context18.next = 8;
-              return axios.get("/api/plains");
-
-            case 8:
-              rPlain = _context18.sent;
-              plains = rPlain.data;
-              commit('SET_PLAIN', plains);
-
-            case 11:
-            case "end":
-              return _context18.stop();
-          }
-        }
-      }, _callee18);
-    }))();
-  }), _defineProperty(_actions, "fetchPlains", function fetchPlains(_ref19) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee19() {
-      var commit, rPlain, plains;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee19$(_context19) {
-        while (1) {
-          switch (_context19.prev = _context19.next) {
-            case 0:
-              commit = _ref19.commit;
-              _context19.next = 3;
-              return axios.get("/api/plains");
-
-            case 3:
-              rPlain = _context19.sent;
-              plains = rPlain.data;
-              commit('SET_PLAIN', plains);
-
-            case 6:
-            case "end":
-              return _context19.stop();
-          }
-        }
-      }, _callee19);
-    }))();
-  }), _defineProperty(_actions, "fetchPilots", function fetchPilots(_ref20) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee20() {
-      var commit, rPilot, pilots;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee20$(_context20) {
-        while (1) {
-          switch (_context20.prev = _context20.next) {
-            case 0:
-              commit = _ref20.commit;
-              _context20.next = 3;
-              return axios.get("/api/pilots");
-
-            case 3:
-              rPilot = _context20.sent;
-              pilots = rPilot.data;
-              commit('SET_PILOT', pilots);
-
-            case 6:
-            case "end":
-              return _context20.stop();
-          }
-        }
-      }, _callee20);
-    }))();
-  }), _defineProperty(_actions, "reloadManifest", function reloadManifest(_ref21) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee21() {
-      var commit, rflights, flights, rcheckedIn, checkedin;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee21$(_context21) {
-        while (1) {
-          switch (_context21.prev = _context21.next) {
-            case 0:
-              commit = _ref21.commit;
-              _context21.next = 3;
-              return axios.get("/api/flights/today");
-
-            case 3:
-              rflights = _context21.sent;
-              flights = rflights.data;
-              commit('SET_FLIGHTS', flights);
-              _context21.next = 8;
-              return axios.get("/api/jumps/checked-in");
-
-            case 8:
-              rcheckedIn = _context21.sent;
-              checkedin = rcheckedIn.data;
-              commit('SET_CHECKEDIN', checkedin);
-
-            case 11:
-            case "end":
-              return _context21.stop();
-          }
-        }
-      }, _callee21);
-    }))();
-  }), _defineProperty(_actions, "reloadCheckedIn", function reloadCheckedIn(_ref22) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee22() {
-      var commit, rcheckedIn, checkedin;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee22$(_context22) {
-        while (1) {
-          switch (_context22.prev = _context22.next) {
-            case 0:
-              commit = _ref22.commit;
-              _context22.next = 3;
-              return axios.get("/api/jumps/checked-in");
-
-            case 3:
-              rcheckedIn = _context22.sent;
-              checkedin = rcheckedIn.data;
-              commit('SET_CHECKEDIN', checkedin);
-
-            case 6:
-            case "end":
-              return _context22.stop();
-          }
-        }
-      }, _callee22);
-    }))();
-  }), _defineProperty(_actions, "getFlightsbyDate", function getFlightsbyDate(_ref23, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee23() {
-      var commit, params, rflights, flights;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee23$(_context23) {
-        while (1) {
-          switch (_context23.prev = _context23.next) {
-            case 0:
-              commit = _ref23.commit;
-              params = {
-                filter: filter
-              };
-              _context23.next = 4;
-              return axios.get("/api/flights/" + params.filter);
-
-            case 4:
-              rflights = _context23.sent;
-              flights = rflights.data;
-              commit('SET_FLIGHTS', flights);
-
-            case 7:
-            case "end":
-              return _context23.stop();
-          }
-        }
-      }, _callee23);
-    }))();
-  }), _defineProperty(_actions, "fetchCustomerMerch", function fetchCustomerMerch(_ref24, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee24() {
-      var commit, params, rMerch, bill;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee24$(_context24) {
-        while (1) {
-          switch (_context24.prev = _context24.next) {
-            case 0:
-              commit = _ref24.commit;
-              params = {
-                filter: filter
-              };
-              _context24.next = 4;
-              return axios.get("/api/customers/getmerch/" + params.filter);
-
-            case 4:
-              rMerch = _context24.sent;
-              bill = rMerch.data;
-              commit('SET_BILL', bill);
-
-            case 7:
-            case "end":
-              return _context24.stop();
-          }
-        }
-      }, _callee24);
-    }))();
-  }), _defineProperty(_actions, "fetchJumpsbyRange", function fetchJumpsbyRange(_ref25, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee25() {
-      var commit, params, rTotals, totals;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee25$(_context25) {
-        while (1) {
-          switch (_context25.prev = _context25.next) {
-            case 0:
-              commit = _ref25.commit;
-              params = {
-                filter: filter
-              };
-              _context25.next = 4;
-              return axios.get("/api/jumps/totals", {
-                params: params
-              });
-
-            case 4:
-              rTotals = _context25.sent;
-              totals = rTotals.data;
-              commit('SET_TOTALS', totals);
-
-            case 7:
-            case "end":
-              return _context25.stop();
-          }
-        }
-      }, _callee25);
-    }))();
-  }), _defineProperty(_actions, "fetchPackingJobsbyPacker", function fetchPackingJobsbyPacker(_ref26, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee26() {
-      var commit, params, rTotals, totalsbypacker;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee26$(_context26) {
-        while (1) {
-          switch (_context26.prev = _context26.next) {
-            case 0:
-              commit = _ref26.commit;
-              params = {
-                filter: filter
-              };
-              _context26.next = 4;
-              return axios.get("/api/packing_jobs/totalsbypacker", {
-                params: params
-              });
-
-            case 4:
-              rTotals = _context26.sent;
-              totalsbypacker = rTotals.data;
-              commit('SET_TOTALSBYPACKER', totalsbypacker);
-
-            case 7:
-            case "end":
-              return _context26.stop();
-          }
-        }
-      }, _callee26);
-    }))();
-  }), _defineProperty(_actions, "fetchDetailJobsbyPacker", function fetchDetailJobsbyPacker(_ref27, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee27() {
-      var commit, params, rTotals, detailbypacker;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee27$(_context27) {
-        while (1) {
-          switch (_context27.prev = _context27.next) {
-            case 0:
-              commit = _ref27.commit;
-              params = {
-                filter: filter
-              };
-              _context27.next = 4;
-              return axios.get("/api/packing_jobs/detailbypacker", {
-                params: params
-              });
-
-            case 4:
-              rTotals = _context27.sent;
-              detailbypacker = rTotals.data;
-              commit('SET_DETAILBYPACKER', detailbypacker);
-
-            case 7:
-            case "end":
-              return _context27.stop();
-          }
-        }
-      }, _callee27);
-    }))();
-  }), _defineProperty(_actions, "fetchPackingJobsReport", function fetchPackingJobsReport(_ref28, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee28() {
-      var commit, params, rTotals, packingjobs;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee28$(_context28) {
-        while (1) {
-          switch (_context28.prev = _context28.next) {
-            case 0:
-              commit = _ref28.commit;
-              params = {
-                filter: filter
-              };
-              _context28.next = 4;
-              return axios.get("/api/packing_jobs", {
-                params: params
-              });
-
-            case 4:
-              rTotals = _context28.sent;
-              packingjobs = rTotals.data;
-              commit('SET_PACKINGJOBSREPORT', packingjobs);
-
-            case 7:
-            case "end":
-              return _context28.stop();
-          }
-        }
-      }, _callee28);
-    }))();
-  }), _defineProperty(_actions, "fetchPckgbySource", function fetchPckgbySource(_ref29, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee29() {
-      var commit, params, rTotals, totalsbysource;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee29$(_context29) {
-        while (1) {
-          switch (_context29.prev = _context29.next) {
-            case 0:
-              commit = _ref29.commit;
-              params = {
-                filter: filter
-              };
-              _context29.next = 4;
-              return axios.get("/api/jumps/totalsbysource", {
-                params: params
-              });
-
-            case 4:
-              rTotals = _context29.sent;
-              totalsbysource = rTotals.data;
-              commit('SET_TOTALSBYSOURCE', totalsbysource);
-
-            case 7:
-            case "end":
-              return _context29.stop();
-          }
-        }
-      }, _callee29);
-    }))();
-  }), _defineProperty(_actions, "fetchLoadsbyRange", function fetchLoadsbyRange(_ref30, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee30() {
-      var commit, params, rTotals, totals;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee30$(_context30) {
-        while (1) {
-          switch (_context30.prev = _context30.next) {
-            case 0:
-              commit = _ref30.commit;
-              params = {
-                filter: filter
-              };
-              _context30.next = 4;
-              return axios.get("/api/flights/totals", {
-                params: params
-              });
-
-            case 4:
-              rTotals = _context30.sent;
-              totals = rTotals.data;
-              commit('SET_TOTAL_LOADS', totals);
-
-            case 7:
-            case "end":
-              return _context30.stop();
-          }
-        }
-      }, _callee30);
-    }))();
-  }), _defineProperty(_actions, "fetchJumpsbyInstructor", function fetchJumpsbyInstructor(_ref31, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee31() {
-      var commit, params, rDetail, detail;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee31$(_context31) {
-        while (1) {
-          switch (_context31.prev = _context31.next) {
-            case 0:
-              commit = _ref31.commit;
-              params = {
-                filter: filter
-              };
-              _context31.next = 4;
-              return axios.get("/api/instructors/detail", {
-                params: params
-              });
-
-            case 4:
-              rDetail = _context31.sent;
-              detail = rDetail.data;
-              commit('SET_DETAIL', detail);
-
-            case 7:
-            case "end":
-              return _context31.stop();
-          }
-        }
-      }, _callee31);
-    }))();
-  }), _defineProperty(_actions, "fetchLoadsbyPilot", function fetchLoadsbyPilot(_ref32, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee32() {
-      var commit, params, rDetail, detail;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee32$(_context32) {
-        while (1) {
-          switch (_context32.prev = _context32.next) {
-            case 0:
-              commit = _ref32.commit;
-              params = {
-                filter: filter
-              };
-              _context32.next = 4;
-              return axios.get("/api/pilots/detail", {
-                params: params
-              });
-
-            case 4:
-              rDetail = _context32.sent;
-              detail = rDetail.data;
-              commit('SET_PILOTS_DETAIL', detail);
-
-            case 7:
-            case "end":
-              return _context32.stop();
-          }
-        }
-      }, _callee32);
-    }))();
-  }), _defineProperty(_actions, "fetchLogsbyPlain", function fetchLogsbyPlain(_ref33, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee33() {
-      var commit, params, rDetail, logsbyplainrange;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee33$(_context33) {
-        while (1) {
-          switch (_context33.prev = _context33.next) {
-            case 0:
-              commit = _ref33.commit;
-              params = {
-                filter: filter
-              };
-              _context33.next = 4;
-              return axios.get("/api/aircraft_logs", {
-                params: params
-              });
-
-            case 4:
-              rDetail = _context33.sent;
-              logsbyplainrange = rDetail.data;
-              logsbyplainrange.forEach(function (el) {
-                el.timeXLoad = (el.tach_hrs / el.timeXLoad).toFixed(1);
-              });
-              commit('SET_LOGSBYPLAIN', logsbyplainrange);
-
-            case 8:
-            case "end":
-              return _context33.stop();
-          }
-        }
-      }, _callee33);
-    }))();
-  }), _defineProperty(_actions, "fetchCanceledJumps", function fetchCanceledJumps(_ref34, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee34() {
-      var commit, rCanceled, canceled;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee34$(_context34) {
-        while (1) {
-          switch (_context34.prev = _context34.next) {
-            case 0:
-              commit = _ref34.commit;
-              _context34.next = 3;
-              return axios.get("/api/jumps/canceled");
-
-            case 3:
-              rCanceled = _context34.sent;
-              canceled = rCanceled.data;
-              commit('SET_CANCELED', canceled);
-
-            case 6:
-            case "end":
-              return _context34.stop();
-          }
-        }
-      }, _callee34);
-    }))();
-  }), _defineProperty(_actions, "fetchComponentsLogbyDate", function fetchComponentsLogbyDate(_ref35, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee35() {
-      var commit, params;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee35$(_context35) {
-        while (1) {
-          switch (_context35.prev = _context35.next) {
-            case 0:
-              commit = _ref35.commit;
-              params = {
-                filter: filter
-              };
-              axios.get("/api/component_logs", {
-                params: params
-              }).then(function (res) {
-                commit('SET_COMPLOGS', res.data);
-              })["catch"](function (err) {
-                console.log(err);
-              });
-
-            case 3:
-            case "end":
-              return _context35.stop();
-          }
-        }
-      }, _callee35);
-    }))();
-  }), _defineProperty(_actions, "fetchResourcesLogbyDate", function fetchResourcesLogbyDate(_ref36, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee36() {
-      var commit, params;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee36$(_context36) {
-        while (1) {
-          switch (_context36.prev = _context36.next) {
-            case 0:
-              commit = _ref36.commit;
-              params = {
-                filter: filter
-              };
-              axios.get("/api/resource_logs", {
-                params: params
-              }).then(function (res) {
-                commit('SET_RESLOGS', res.data);
-              })["catch"](function (err) {
-                console.log(err);
-              });
-
-            case 3:
-            case "end":
-              return _context36.stop();
-          }
-        }
-      }, _callee36);
-    }))();
-  }), _defineProperty(_actions, "fetchResults", function fetchResults(_ref37, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee37() {
-      var commit, params;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee37$(_context37) {
-        while (1) {
-          switch (_context37.prev = _context37.next) {
-            case 0:
-              commit = _ref37.commit;
-              params = {
-                filter: filter
-              };
-              axios.get("/api/jumps/search", {
-                params: params
-              }).then(function (res) {
-                commit('SET_RESULTS', res.data); //console.log('request sent successfully')
-              })["catch"](function (err) {
-                console.log(err);
-              });
-
-            case 3:
-            case "end":
-              return _context37.stop();
-          }
-        }
-      }, _callee37);
-    }))();
-  }), _defineProperty(_actions, "fetchJumps", function fetchJumps(_ref38, filter) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee38() {
-      var commit, params;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee38$(_context38) {
-        while (1) {
-          switch (_context38.prev = _context38.next) {
-            case 0:
-              commit = _ref38.commit;
-              params = {
-                filter: filter
-              };
-              axios.get("/api/jumps/all", {
-                params: params
-              }).then(function (res) {
-                commit('SET_RESULTS', res.data); //console.log('request sent successfully')
-              })["catch"](function (err) {
-                console.log(err);
-              });
-
-            case 3:
-            case "end":
-              return _context38.stop();
-          }
-        }
-      }, _callee38);
-    }))();
-  }), _defineProperty(_actions, "fetchResources", function fetchResources(_ref39) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee39() {
-      var commit, rResource, resources;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee39$(_context39) {
-        while (1) {
-          switch (_context39.prev = _context39.next) {
-            case 0:
-              commit = _ref39.commit;
-              _context39.next = 3;
-              return axios.get("/api/resources");
-
-            case 3:
-              rResource = _context39.sent;
-              resources = rResource.data;
-              commit('SET_RESOURCE', resources);
-
-            case 6:
-            case "end":
-              return _context39.stop();
-          }
-        }
-      }, _callee39);
-    }))();
-  }), _defineProperty(_actions, "fetchComponents", function fetchComponents(_ref40) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee40() {
-      var commit, rComponents, components;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee40$(_context40) {
-        while (1) {
-          switch (_context40.prev = _context40.next) {
-            case 0:
-              commit = _ref40.commit;
-              _context40.next = 3;
-              return axios.get("/api/components");
-
-            case 3:
-              rComponents = _context40.sent;
-              components = rComponents.data;
-              commit('SET_COMPONENTS', components);
-
-            case 6:
-            case "end":
-              return _context40.stop();
-          }
-        }
-      }, _callee40);
-    }))();
-  }), _defineProperty(_actions, "fetchComponentTypes", function fetchComponentTypes(_ref41) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee41() {
-      var commit, rComponents, componentTypes;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee41$(_context41) {
-        while (1) {
-          switch (_context41.prev = _context41.next) {
-            case 0:
-              commit = _ref41.commit;
-              _context41.next = 3;
-              return axios.get("/api/componentTypes");
-
-            case 3:
-              rComponents = _context41.sent;
-              componentTypes = rComponents.data;
-              commit('SET_COMPONENT_TYPES', componentTypes);
-
-            case 6:
-            case "end":
-              return _context41.stop();
-          }
-        }
-      }, _callee41);
-    }))();
-  }), _defineProperty(_actions, "fetchRigs", function fetchRigs(_ref42) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee42() {
-      var commit, rRigs, rigs;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee42$(_context42) {
-        while (1) {
-          switch (_context42.prev = _context42.next) {
-            case 0:
-              commit = _ref42.commit;
-              _context42.next = 3;
-              return axios.get("/api/rigs");
-
-            case 3:
-              rRigs = _context42.sent;
-              rigs = rRigs.data;
-              commit('SET_RIGS', rigs);
-
-            case 6:
-            case "end":
-              return _context42.stop();
-          }
-        }
-      }, _callee42);
-    }))();
-  }), _defineProperty(_actions, "fetchUsers", function fetchUsers(_ref43) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee43() {
-      var commit, respUsers, users;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee43$(_context43) {
-        while (1) {
-          switch (_context43.prev = _context43.next) {
-            case 0:
-              commit = _ref43.commit;
-              _context43.next = 3;
-              return axios.get("/api/users");
-
-            case 3:
-              respUsers = _context43.sent;
-              users = respUsers.data;
-              commit('SET_USERS', users);
-
-            case 6:
-            case "end":
-              return _context43.stop();
-          }
-        }
-      }, _callee43);
-    }))();
-  }), _defineProperty(_actions, "fetchRoles", function fetchRoles(_ref44) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee44() {
-      var commit, respRoles, roles;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee44$(_context44) {
-        while (1) {
-          switch (_context44.prev = _context44.next) {
-            case 0:
-              commit = _ref44.commit;
-              _context44.next = 3;
-              return axios.get("/api/roles");
-
-            case 3:
-              respRoles = _context44.sent;
-              roles = respRoles.data;
-              commit('SET_ROLES', roles);
-
-            case 6:
-            case "end":
-              return _context44.stop();
-          }
-        }
-      }, _callee44);
-    }))();
-  }), _defineProperty(_actions, "fetchTasks", function fetchTasks(_ref45) {
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee45() {
-      var commit, respTasks, tasks;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee45$(_context45) {
-        while (1) {
-          switch (_context45.prev = _context45.next) {
-            case 0:
-              commit = _ref45.commit;
-              _context45.next = 3;
-              return axios.get("/api/tasks");
-
-            case 3:
-              respTasks = _context45.sent;
-              tasks = respTasks.data;
-              commit('SET_TASKS', tasks);
-
-            case 6:
-            case "end":
-              return _context45.stop();
-          }
-        }
-      }, _callee45);
-    }))();
-  }), _actions),
+  },
   modules: {},
   getters: {
     instructorObjs: function instructorObjs(state) {

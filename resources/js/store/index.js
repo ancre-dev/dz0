@@ -338,18 +338,18 @@ export default new Vuex.Store({
         },
 
 
-        async fetchSalesReportbyDate ({ commit }, filter) {
+        // async fetchSalesReportbyDate ({ commit }, filter) {
 
-             let params = {
-                filter
-            };
+        //      let params = {
+        //         filter
+        //     };
 
-            const rwages = await axios.get(`/api/wages/` + params.filter )
-            const dailywages = rwages.data 
+        //     const rwages = await axios.get(`/api/wages/` + params.filter )
+        //     const dailywages = rwages.data 
 
-            commit('SET_DAILYREPORT', dailywages)
+        //     commit('SET_DAILYREPORT', dailywages)
 
-        },
+        // },
 
 
 

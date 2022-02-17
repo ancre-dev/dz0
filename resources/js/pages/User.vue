@@ -16,9 +16,6 @@
                     <v-card-text>
                         <v-container>
                             <v-form ref="form" v-model="valid">
-                            
-                                
-                                  
                                         <v-row>
                                             <v-col cols="8" md="8">
                                                 <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
@@ -34,7 +31,7 @@
                                                                                    
                                                                             
                                                 
-                                                <v-text-field label="Password" v-model="editedItem.password" :rules="passwordRules" required></v-text-field>
+                                                <v-text-field v-if="editedIndex === -1" label="Password" v-model="editedItem.password" :rules="passwordRules" required></v-text-field>
                                                       <v-select v-if="(editedIndex > -1 && !isAdmin) || editedIndex === -1"
                                                                                   v-model="editedItem.roles"
                                                                                   :items="roles"
@@ -138,7 +135,7 @@
         <v-data-table
             :headers="headers"
             :items="users"
-            :items-per-page="10"
+            :items-per-page="50"
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
@@ -376,7 +373,7 @@
 
               save () {
 
-                if (this.editedIndex == -1 && this.emails.includes(this.editedItem.email)) {
+                if (this.editedIndex === -1 && this.emails.includes(this.editedItem.email)) {
 
 
                     this.emailErrorMsg =   "This email has been used"
@@ -394,6 +391,7 @@
                             .then( response => {
 
                                 Object.assign(this.users[this.editedIndex], this.editedItem)
+                                this.$store.dispatch('fetchUsers')
                                 this.close();
                                 
                             })
@@ -409,7 +407,7 @@
                         .then( response => {
 
                             this.users.push(this.editedItem)
-
+                            this.$store.dispatch('fetchUsers')
                             this.close();
                             
                         })

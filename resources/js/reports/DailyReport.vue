@@ -29,13 +29,13 @@
             </v-row>
           </section>
 
-          <!-- <DailySales v-if="checkGate('sales-access')"
-           @logSales="openDialog" @editSalesReport="edit"/> -->
+          <DailySales v-if="checkGate('sales-access')"
+           @logSales="openDialog" @editSalesReport="edit"/>
 
           <Staff />
 
           <AircraftLogs v-if="checkGate('aircrafts-log-mgmt')" />
-          <!-- <PackingJobs v-if="checkGate('packing-jobs-mgmt')" /> --> 
+          <PackingJobs v-if="checkGate('packing-jobs-mgmt')" /> 
           <DayPicker @reloadData="loadData"/>
 
   <v-dialog v-if="checkGate('sales-access')" v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
@@ -186,10 +186,12 @@
         },
 
         mounted () {
+         // console.log(this.checkGate('sales-access'),'mounted')
+
           if (this.checkGate('sales-access'))
           this.$store.dispatch('fetchSalesReportbyDate', 'today')
 
-          this.checkGate('aircrafts-log-mgmt')
+          if (this.checkGate('aircrafts-log-mgmt'))
           this.$store.dispatch('fetchPlainReportbyDate', 'today')
           
         },
@@ -380,14 +382,16 @@
                 
                 this.viewingToday = date.isToday() ? true : false
 
-                if (checkGate('sales-access'))
+                if (this.checkGate('sales-access'))
                 this.$store.dispatch('fetchSalesReportbyDate', day)
 
-                if (checkGate('aircrafts-log-mgmt'))
+                if (this.checkGate('aircrafts-log-mgmt'))
                 this.$store.dispatch('fetchPlainReportbyDate', day)
 
-                if (checkGate('packing-jobs-mgmt'))
+                if (this.checkGate('packing-jobs-mgmt'))
                 this.$store.dispatch('fetchPacksReportbyDate', day)
+
+                this.$store.dispatch('fetchWagesReportbyDate', day)
           }, 
 
       

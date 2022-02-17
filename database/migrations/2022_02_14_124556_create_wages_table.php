@@ -18,6 +18,7 @@ class CreateWagesTable extends Migration
 
             $table->integer('jumps')->default(0);
             $table->integer('packs')->default(0);
+            $table->integer('flights')->default(0);
             $table->integer('wc1')->default(0);
             $table->float('wc2')->default(0);
             $table->float('amount_owed')->default(0);
@@ -29,6 +30,10 @@ class CreateWagesTable extends Migration
             $table->float('notworking')->nullable();
             $table->string('detail')->nullable();
             $table->date('workDate')->nullable();
+            $table->float('hrs')->default(0);
+            $table->string('other')->nullable();
+
+
 
             $table->foreignId('user_id')->nullable()->constrained();
 

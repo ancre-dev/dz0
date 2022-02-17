@@ -7,11 +7,12 @@
               <v-spacer></v-spacer>
               
               <v-btn @click="openDialog"
+              v-if="notLoggedUsers.length > 0"
                   icon
                   color="accent-2"
                   class="blue--text"
                 >
-                  <v-icon>mdi-clipboard-edit-outline</v-icon>
+                  <v-icon>mdi-account-clock-outline</v-icon>
                 </v-btn>
       
          <!--  <v-btn
@@ -23,9 +24,6 @@
             </v-toolbar>
 
 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-                <!-- <template v-slot:activator="{ on }">
-                    <v-btn color="primary" dark v-on="on">Add new Pilot</v-btn>
-                </template> -->
                 <v-card color="lighten-1">
                   <!--   <v-toolbar>
                         <v-toolbar-title>
@@ -37,22 +35,19 @@
                         <v-container>
                             <v-form ref="form" v-model="valid">
                             <v-row>
-                                    <v-col cols="12" md="12">
+                                <v-col cols="12" md="12">
 
-                                        <!-- :readonly="users.length == 1" -->
-                                        <v-select 
+                                    <v-select v-if="editedIndex === -1"
                                         v-model="editedItem.user_id"
-                                            :items="users"
+                                            :items="notLoggedUsers"
                                             item-text="name"
                                             item-value="id"
                                             placeholder="Select someone"
                                             :rules="nameRules"
                                         >
 
-                                         </v-select>
-                                    </v-col>
-                                   
-                                
+                                    </v-select>
+                                </v-col>
                             </v-row>
                             <v-row>
                                     <v-col cols="6" md="6">
@@ -87,16 +82,18 @@
                                             :items="user_tasks"
                                             item-text="name"
                                             item-value="id"
-                                            placeholder="Completed tasks"
+                                            placeholder="Type in"
+                                            label="Completed tasks"
                                             hide-no-data
-                                            :rules="nameRules"
                                             prepend-icon="mdi-magnify"
                                         >
-
                                          </v-autocomplete>
+                                         <v-text-field label="Other" v-model="editedItem.other" persistent-hint
+                                         hint="Any other tasks not listed above"
+                                        ></v-text-field>
+
+
                                     </v-col>
-                                   
-                                
                             </v-row>
 
                             </v-form>
@@ -109,6 +106,27 @@
                     </v-card-actions>
                 </v-card>
             </v-dialog>
+
+            <v-data-table
+            :headers="headers"
+            :items="wages"
+            :items-per-page="10"
+            class="elevation-1">
+                <template v-slot:item.actions="{ item }">
+                    <v-btn icon small @click="edit(item)">
+                      <v-icon center>mdi-pencil</v-icon> 
+                    </v-btn>
+                </template>
+
+            <template v-slot:item.tasks="{ item }">
+
+                <template v-for="task in item.tasks">
+                    <span>{{task.name}}</span>&nbsp;
+                </template>
+                <p>{{item.other}}</p>
+                </template>
+
+            </v-data-table>
   </section>
 </template>
 
@@ -121,17 +139,30 @@
                 dialog : false,
                 valid : true,
 
+                headers : [
+                { text: 'Name', align: 'start', sortable: true, value: 'user.name', },
+                { text: 'Start Time', align: 'start', sortable: true, value: 'start_time', },
+                { text: 'Finish Time', align: 'start', sortable: true, value: 'end_time', },
+                { text: 'Break', align: 'start', sortable: true, value: 'break' },
+                { text: 'Not working/DownTime', align: 'start', sortable: true, value: 'notworking' },
+                { text: 'Completed Tasks', align: 'start', sortable: true, value: 'tasks' },
+                { text: '', align: 'start', sortable: true, value: 'actions' },
+                ],
+
+                editedIndex : -1,
                 editedItem : {
                     user_id : null,
                     start_time : '',
                     end_time : '',
                     break : 0,
                     notworking : 0,
-                    tasks : []
+                    tasks : [],
+                    workDate : '',
+                    other : ''
                 },
 
                 nameRules: [
-                    v => !!v || 'Name is required',
+                    v => !!v || 'Required',
                 ],
             }
         },
@@ -139,7 +170,7 @@
            
 
             computed : {
-                ...mapState(['wages','users']),
+                ...mapState(['wages','users','currentDate']),
 
 
                 user_tasks() {
@@ -153,7 +184,28 @@
 
                     return user_id  ? this.users[userInd].tasks : []
 
+                },
+
+
+
+                notLoggedUsers() {
+
+                   let loggedUserIds = this.wages.map(function(w){
+
+                        return w.user.id
+
+                    })
+
+
+                  return this.users.filter(function(u){
+                        
+                            return !loggedUserIds.includes(u.id)
+
+                   })
                 }
+
+
+
 
             },
 
@@ -181,9 +233,7 @@
 
 
                 if(this.users.length === 1) {
-
                   this.editedItem.user_id = this.users[0].id
-
                 }
 
                 this.dialog = true
@@ -202,6 +252,8 @@
 
 
               save () {
+
+                this.editedItem.workDate = this.currentDate
 
                 if (this.editedIndex > -1) {
 
@@ -224,7 +276,9 @@
                     axios.post('/api/wages', this.editedItem)
                     .then( response => {
 
-                        this.wages.push(this.editedItem)
+                        this.$store.dispatch('fetchWagesReportbyDate','today')
+
+                        //this.wages.push(this.editedItem)
 
                         this.close();
                         

@@ -115,21 +115,21 @@ class UsersController extends Controller
 
         if($instructor_id) {
 
-            $instructor = Instructor::find($instructor_id);
+            $instructor = Instructor::find($instructor_id)->first();
              $user->instructor()->save($instructor);
 
         }
 
         if( $pilot_id ) {
 
-            $pilot = Pilot::find($pilot_id);
+            $pilot = Pilot::find($pilot_id)->first();
              $user->pilot()->save($pilot);
             
         }
 
         if( $packer_id ) {
 
-            $packer = Packer::find($packer_id);
+            $packer = Packer::find($packer_id)->first();
 
 
              $user->packer()->save($packer);
