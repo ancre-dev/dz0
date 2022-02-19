@@ -1275,6 +1275,7 @@ import Bill from '../components/Bill.vue'
                   this.saved = false
                   this.step = 1
                   this.forLater = false
+                  this.loading = false
                   this.basket.billItems = []
 
                 })
@@ -1290,8 +1291,10 @@ import Bill from '../components/Bill.vue'
 
               this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price
 
+console.log(this.formTitle)
                   if( this.formTitle !=='New Jump' ) {
 
+console.log('shouldnt see this')
 
                     //Im not sure how to do this correctly
                     //this.basket.customer_id = this.editedItem.customer_id
@@ -1321,6 +1324,8 @@ import Bill from '../components/Bill.vue'
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
 
+response.data[0].jumpId = response.data[0].id
+console.log(response.data[0])
 
                           this.$store.dispatch('fetchData')
 
@@ -1336,7 +1341,6 @@ import Bill from '../components/Bill.vue'
 
                         } 
 
-                        // else { this.step = 2 }
                         
                      })
                      .catch( err => {
@@ -1417,6 +1421,8 @@ import Bill from '../components/Bill.vue'
               this.readyToPay = true
               this.step = 3
 
+              console.log("this.editedItem",this.editedItem)
+
             },
 
             setItemValue(val) { //called on change
@@ -1488,7 +1494,7 @@ import Bill from '../components/Bill.vue'
                       { billItems : allItems })
                           .then( response => {
 
-                           // console.log(response.data)
+                           
 
                           this.close()
                           //location.reload()
@@ -1594,6 +1600,7 @@ import Bill from '../components/Bill.vue'
                            this.editedItem.status = this.editedItem.status == 1 ? 2 : this.editedItem.status //checkin if not checked in yet
                             this.jumps.splice(this.editedIndex, 1)
                         }
+
                             this.save()
                             //this.$store.dispatch('fetchCustomersWithAddons')
                             //this.$store.dispatch('fetchData')

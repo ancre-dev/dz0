@@ -23,10 +23,13 @@
 
 
                                     <v-col cols="12" md="12">
-                                    <v-radio-group class="inline-radiogroup" v-model="editedItem.type" label="Type of price">
+                                    <v-radio-group 
+                                    :rules="nameRules"
+                                     class="inline-radiogroup" v-model="editedItem.type" label="Type of price">
                                         <v-radio
                                           label="Fixed"
                                           value="fixed"
+                                          selected
                                         ></v-radio>
                                         <v-radio float-right
                                           label="Per hr"
@@ -91,7 +94,7 @@
                 isEditing: null,
                 editedItem: {
                     name : '',
-                    type : ''
+                    type : 'fixed'
 
                 },
                 nameRules: [

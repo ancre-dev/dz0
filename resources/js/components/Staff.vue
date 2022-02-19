@@ -51,22 +51,27 @@
                             </v-row>
                             <v-row>
                                     <v-col cols="6" md="6">
-                                        <v-text-field label="Start Time" v-model="editedItem.start_time" :rules="nameRules" required type="time"
+                                        <v-text-field label="Start Time" v-model="editedItem.start_time" required type="time"
                                         ></v-text-field>
                                     </v-col>
                                     <v-col cols="6" md="6">
-                                        <v-text-field label="End Time" v-model="editedItem.end_time" :rules="nameRules" required type="time"
+                                        
+                                        <v-text-field 
+                                        :rules="requiredIfStartTime"
+                                         label="End Time" v-model="editedItem.end_time" type="time"
                                         ></v-text-field>
                                     </v-col>
                                 
                             </v-row>
                             <v-row>
                                     <v-col cols="6" md="6">
-                                        <v-text-field label="Break" v-model="editedItem.break"  type="number" hint="in minutes"
+                                        <v-text-field label="Break" v-model.number="editedItem.break"  type="number"
+                                        hint="enter time in min" persistent-hint
                                         ></v-text-field>
                                     </v-col>
                                     <v-col cols="6" md="6">
-                                        <v-text-field label="Not Working/Down Time" v-model="editedItem.notworking"  type="number"
+                                        <v-text-field label="Not Working/Down Time" v-model.number="editedItem.notworking"  type="number"
+                                        hint="enter time in min" persistent-hint
                                         ></v-text-field>
                                     </v-col>
                                 
@@ -86,6 +91,7 @@
                                             label="Completed tasks"
                                             hide-no-data
                                             prepend-icon="mdi-magnify"
+                                            :rules="nameRules"
                                         >
                                          </v-autocomplete>
                                          <v-text-field label="Other" v-model="editedItem.other" persistent-hint
@@ -152,8 +158,8 @@
                 editedIndex : -1,
                 editedItem : {
                     user_id : null,
-                    start_time : '',
-                    end_time : '',
+                    start_time : null,
+                    end_time : null,
                     break : 0,
                     notworking : 0,
                     tasks : [],
@@ -164,6 +170,8 @@
                 nameRules: [
                     v => !!v || 'Required',
                 ],
+
+
             }
         },
 
@@ -171,6 +179,20 @@
 
             computed : {
                 ...mapState(['wages','users','currentDate']),
+
+
+                requiredIfStartTime() {
+                  return [
+                    (v) => {
+                        console.log(this.start_time)
+                      if (this.start_time && !v) {
+                        console.log("1");
+                        return "Last Name is required";
+                      }
+                      return true;
+                    }
+                  ];
+                },
 
 
                 user_tasks() {

@@ -7,7 +7,11 @@ use App\Flight;
 use App\Pack;
 use App\Packer;
 use App\User;
+use App\Task;
+use App\Instructor;
+use App\Pilot;
 
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Bouncer;
@@ -23,12 +27,12 @@ class WagesController extends Controller
     {
         $user = Auth()->user();
 
-        if (Bouncer::is($user)->a('admin', 'manager') )
+        if (Bouncer::is($user)->a('admin') )
         { 
             return Wage::with('tasks')->get(); 
 
         } else {
-// WHERE DATE(startTime) = '".$filter_date."'";
+
             return Wage::with('tasks')->where('user_id','=',Auth()->user()->id)->get(); 
         }
 
@@ -58,21 +62,56 @@ class WagesController extends Controller
 
         $user = User::find($wage->user_id);
 
+        $start = new Carbon($wage->start_time);
+        $end = new Carbon($wage->end_time);
+        $total_mins = $end->diffInMinutes($start) - intval($wage->break) - intval($wage->notworking);
+        $total_hrs = $total_mins/60;
+
+        $totals['hrs'] = $total_hrs;
+        $owed = 0;
+
+        $pack_price = $jump_price = $load_price = 0;
+
+
+        $completedTasksIds = $wage->tasks->pluck('id')->toArray();
+
+        foreach ($user->tasks as $t) {
+
+
+            if (in_array($t['id'], $completedTasksIds)) {
+            
+                        $price = $t['pivot']['price'];
+                        $owed = $t['type'] == 'hr' ? $owed + ($price * $total_hrs) : $owed + $price;
+
+                        $pack_price = $t['name'] == 'pack' ? $price : 0;
+                        $jump_price = $t['name'] == 'jump' ? $price : 0;
+                        $load_price = $t['name'] == 'load' ? $price : 0;
+                    }
+
+        }
+
+        $totals['amount_owed'] = $owed;
+        return $totals;
+        //$wage->update($totals);
+
         if (Bouncer::is($user)->a('instructor') ) {
 
 
-            $completeJumps = Jump::where('status','=',4)
-            ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
-            ->whereRaw("DATE(startTime) = '".$wage->workDate."'")
-            ->get([
-                DB::raw('COUNT(jumps.id) as completeJumps, SUM( IF(weight >= 210, 1, 0)) as wc, SUM( IF(weight >= 230, weight - 230, 0) ) as wc2'),
-            ]);
+            $completeJumps = Jump::where([
+                ['status','=',4],
+                ['instructor_id', '=',]
+            ])
+                ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
+                ->whereRaw("DATE(startTime) = '".$wage->workDate."'")
+                ->get([
+                    DB::raw('COUNT(jumps.id) as completeJumps, SUM( IF(weight >= 210, 1, 0)) as wc, SUM( IF(weight >= 230, weight - 230, 0) ) as wc2'),
+                ])->first();
 
 
             $wage->update([
-                'jumps' => $completeJumps[0]->completeJumps,
-                'wc1' => $completeJumps[0]->wc1,
-                'wc2' => $completeJumps[0]->wc2,
+                'jumps' => $completeJumps->completeJumps,
+                'wc1' => $completeJumps->wc1,
+                'wc2' => $completeJumps->wc2,
             ]);
 
 
@@ -88,7 +127,6 @@ class WagesController extends Controller
                 'flights' => $completeLoads,
 
             ]);
-
             
         }
 
@@ -136,7 +174,11 @@ class WagesController extends Controller
         $wage = Wage::find($id);
         $wage->update($request->all());
 
-        return $wage->tasks()->sync($request->tasks);
+        $wage->tasks()->sync($request->tasks);
+
+        return $this->getAmountOwed($wage);
+
+        
     }
 
     /**

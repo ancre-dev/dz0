@@ -4717,6 +4717,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -4762,8 +4768,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       editedIndex: -1,
       editedItem: {
         user_id: null,
-        start_time: '',
-        end_time: '',
+        start_time: null,
+        end_time: null,
         "break": 0,
         notworking: 0,
         tasks: [],
@@ -4776,6 +4782,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages', 'users', 'currentDate'])), {}, {
+    requiredIfStartTime: function requiredIfStartTime() {
+      var _this = this;
+
+      return [function (v) {
+        console.log(_this.start_time);
+
+        if (_this.start_time && !v) {
+          console.log("1");
+          return "Last Name is required";
+        }
+
+        return true;
+      }];
+    },
     user_tasks: function user_tasks() {
       var user_id = this.editedItem.user_id,
           userInd = this.users.findIndex(function (u) {
@@ -4810,33 +4830,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.dialog = true;
     },
     close: function close() {
-      var _this = this;
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.editedItem.workDate = this.currentDate;
 
       if (this.editedIndex > -1) {
         axios.put('/api/wages/' + this.editedItem.id, this.editedItem).then(function (response) {
-          Object.assign(_this2.wages[_this2.editedIndex], _this2.editedItem);
+          Object.assign(_this3.wages[_this3.editedIndex], _this3.editedItem);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
         axios.post('/api/wages', this.editedItem).then(function (response) {
-          _this2.$store.dispatch('fetchWagesReportbyDate', 'today'); //this.wages.push(this.editedItem)
+          _this3.$store.dispatch('fetchWagesReportbyDate', 'today'); //this.wages.push(this.editedItem)
 
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -10666,6 +10686,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -10696,7 +10719,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       isEditing: null,
       editedItem: {
         name: '',
-        type: ''
+        type: 'fixed'
       },
       nameRules: [function (v) {
         return !!v || 'Required';
@@ -35479,7 +35502,6 @@ var render = function() {
                                   _c("v-text-field", {
                                     attrs: {
                                       label: "Start Time",
-                                      rules: _vm.nameRules,
                                       required: "",
                                       type: "time"
                                     },
@@ -35505,9 +35527,8 @@ var render = function() {
                                 [
                                   _c("v-text-field", {
                                     attrs: {
+                                      rules: _vm.requiredIfStartTime,
                                       label: "End Time",
-                                      rules: _vm.nameRules,
-                                      required: "",
                                       type: "time"
                                     },
                                     model: {
@@ -35540,12 +35561,17 @@ var render = function() {
                                     attrs: {
                                       label: "Break",
                                       type: "number",
-                                      hint: "in minutes"
+                                      hint: "enter time in min",
+                                      "persistent-hint": ""
                                     },
                                     model: {
                                       value: _vm.editedItem.break,
                                       callback: function($$v) {
-                                        _vm.$set(_vm.editedItem, "break", $$v)
+                                        _vm.$set(
+                                          _vm.editedItem,
+                                          "break",
+                                          _vm._n($$v)
+                                        )
                                       },
                                       expression: "editedItem.break"
                                     }
@@ -35561,7 +35587,9 @@ var render = function() {
                                   _c("v-text-field", {
                                     attrs: {
                                       label: "Not Working/Down Time",
-                                      type: "number"
+                                      type: "number",
+                                      hint: "enter time in min",
+                                      "persistent-hint": ""
                                     },
                                     model: {
                                       value: _vm.editedItem.notworking,
@@ -35569,7 +35597,7 @@ var render = function() {
                                         _vm.$set(
                                           _vm.editedItem,
                                           "notworking",
-                                          $$v
+                                          _vm._n($$v)
                                         )
                                       },
                                       expression: "editedItem.notworking"
@@ -35599,7 +35627,8 @@ var render = function() {
                                       placeholder: "Type in",
                                       label: "Completed tasks",
                                       "hide-no-data": "",
-                                      "prepend-icon": "mdi-magnify"
+                                      "prepend-icon": "mdi-magnify",
+                                      rules: _vm.nameRules
                                     },
                                     model: {
                                       value: _vm.editedItem.tasks,
@@ -43767,7 +43796,10 @@ var render = function() {
                                         "v-radio-group",
                                         {
                                           staticClass: "inline-radiogroup",
-                                          attrs: { label: "Type of price" },
+                                          attrs: {
+                                            rules: _vm.nameRules,
+                                            label: "Type of price"
+                                          },
                                           model: {
                                             value: _vm.editedItem.type,
                                             callback: function($$v) {
@@ -43784,7 +43816,8 @@ var render = function() {
                                           _c("v-radio", {
                                             attrs: {
                                               label: "Fixed",
-                                              value: "fixed"
+                                              value: "fixed",
+                                              selected: ""
                                             }
                                           }),
                                           _vm._v(" "),
@@ -44550,17 +44583,7 @@ var render = function() {
         1
       ),
       _vm._v(" "),
-      _vm.checkGate("sales-access")
-        ? _c("DailySales", {
-            on: { logSales: _vm.openDialog, editSalesReport: _vm.edit }
-          })
-        : _vm._e(),
-      _vm._v(" "),
       _c("Staff"),
-      _vm._v(" "),
-      _vm.checkGate("aircrafts-log-mgmt") ? _c("AircraftLogs") : _vm._e(),
-      _vm._v(" "),
-      _vm.checkGate("packing-jobs-mgmt") ? _c("PackingJobs") : _vm._e(),
       _vm._v(" "),
       _c("DayPicker", { on: { reloadData: _vm.loadData } }),
       _vm._v(" "),
