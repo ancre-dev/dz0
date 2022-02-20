@@ -109,9 +109,18 @@ class UsersController extends Controller
     
     }
 
+
+    public function updateStatus(Request $request, $id)
+    {
+        $user = User::find($id);
+         $user->update(['status' => $request->status]);
+
+         
+         return $user;
+    }
+
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
 
-       // return $user;
 
         if($instructor_id) {
 

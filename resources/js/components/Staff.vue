@@ -184,9 +184,9 @@
                 requiredIfStartTime() {
                   return [
                     (v) => {
-                        console.log(this.start_time)
+                        
                       if (this.start_time && !v) {
-                        console.log("1");
+                        
                         return "Last Name is required";
                       }
                       return true;
@@ -204,7 +204,9 @@
                     })
 
 
-                    return user_id  ? this.users[userInd].tasks : []
+                    return user_id  ? this.users[userInd].tasks.filter(function(t){
+                        return t.type !== 'auto'
+                    }) : []
 
                 },
 

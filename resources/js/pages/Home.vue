@@ -844,19 +844,19 @@ import Bill from '../components/Bill.vue'
 
 
             min_dob () {
-              var d = new Date();
+              var d = new Date()
 
               d.setFullYear(d.getFullYear() - 18)
               var month = '' + (d.getMonth() + 1),
               day = '' + d.getDate(),
-              year = d.getFullYear();
+              year = d.getFullYear()
 
               if (month.length < 2) 
                   month = '0' + month;
               if (day.length < 2) 
                   day = '0' + day;
 
-              return [year, month, day].join('-');
+              return [year, month, day].join('-')
             },
 
 
@@ -884,7 +884,6 @@ import Bill from '../components/Bill.vue'
 
             allGroupItems() {
   
-              //creturn this.groupPayJumpers
 
             let all = this.groupPayJumpers.reduce((a, { merch }) => [...a, ...merch], [])
 
@@ -1122,9 +1121,9 @@ import Bill from '../components/Bill.vue'
 
         watch: {
 
-          groupPaymentIDs (val) {
-            console.log(val)
-          },
+          // groupPaymentIDs (val) {
+          //   console.log(val)
+          // },
 
 
           dialog (val) {
@@ -1291,10 +1290,10 @@ import Bill from '../components/Bill.vue'
 
               this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price
 
-console.log(this.formTitle)
+
                   if( this.formTitle !=='New Jump' ) {
 
-console.log('shouldnt see this')
+
 
                     //Im not sure how to do this correctly
                     //this.basket.customer_id = this.editedItem.customer_id
@@ -1324,11 +1323,9 @@ console.log('shouldnt see this')
                      axios.post('/api/jumps', this.editedItem)
                      .then( response => {
 
-response.data[0].jumpId = response.data[0].id
-console.log(response.data[0])
+                          response.data[0].jumpId = response.data[0].id
 
                           this.$store.dispatch('fetchData')
-
                           this.checkIn(response.data[0])
 
 
@@ -1420,8 +1417,6 @@ console.log(response.data[0])
               this.basket.billItems = []
               this.readyToPay = true
               this.step = 3
-
-              console.log("this.editedItem",this.editedItem)
 
             },
 

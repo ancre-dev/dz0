@@ -1,14 +1,9 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
-// import { Ability } from '@casl/ability'
-// import abilityPlugin from './ability'
-
-//import Api from '@/services/api'
 
 Vue.use(Vuex)
 
 export default new Vuex.Store({
-    // plugins : [abilityPlugin] ,
 
     state: {
         rules : [],

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Wage extends Model
 {
-    protected $fillable = ['amount_owed', 'amount_paid', 'break', 'detail', 'end_time', 'jumps', 'notworking', 'over_under', 'packs', 'start_time', 'user_id', 'wc1', 'wc2', 'workDate','hrs','other','flights'];
+    protected $fillable = ['amount_owed', 'break', 'end_time', 'notworking','start_time', 'user_id', 'workDate','hrs','other'];
 
     public function tasks()
     {

@@ -149,13 +149,13 @@
 
                 </template>
 
-                <!-- <template v-slot:item.status="{ item }">
+                <template v-slot:item.status="{ item }">
                     <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
                                   v-model="item.status"
                                   inset
                                   :label="getUserSwitchLabel(item.status)"
                             ></v-switch>
-                </template> -->
+                </template>
             </v-data-table>
     </v-main>
 </template>
@@ -171,7 +171,7 @@
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
                     { text: 'Roles', align: 'start', sortable: true, value: 'roles', },
-                    // { text: '', align: 'start', sortable: true, value: 'status' },
+                     { text: '', align: 'start', sortable: true, value: 'status' },
                     { text: '', align: 'start', sortable: true, value: 'actions' },
                 ],
 
@@ -182,6 +182,7 @@
                 isEditing: null,
                 editedItem: {
                     name : '',
+                    status : true,
                     email: '',
                     status : 1,
                     roles : [],
@@ -308,8 +309,6 @@
 
 
             resetForm () {
-
-                //console.log("on change")
 
                 if (this.emailErrorMsg !== "")
                     this.$refs.form.resetValidation()

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
-    protected $fillable = ["name","type"];
+    protected $fillable = ["name","type","status"];
 
     
     public function user()

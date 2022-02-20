@@ -18,7 +18,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email', 'password','client_id'
+        'name', 'email', 'password','client_id','status'
     ];
 
     /**
@@ -61,5 +61,10 @@ class User extends Authenticatable
     public function wages()
     {
         return $this->hasMany('App\Wage','task_wage');
+    }
+
+    public function wages_reports()
+    {
+        return $this->hasMany('App\Wage\WagesReport','wages_reports');
     }
 }

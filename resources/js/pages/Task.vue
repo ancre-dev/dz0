@@ -60,17 +60,41 @@
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
-                <v-btn icon small @click="edit(item)">
+                <v-btn v-if="item.type != 'auto'" icon small @click="edit(item)">
                   <v-icon center>mdi-pencil</v-icon> 
                 </v-btn>
 
-                <v-btn icon small color="red" @click="deleteTask(item.id)">
+                <v-btn v-if="item.type != 'auto'" icon small color="red" @click="deleteTask(item.id)">
                   <v-icon center>mdi-delete-forever</v-icon> 
                 </v-btn>
 
                 </template>
+            <template v-slot:item.status="{ item }">
+                    <v-switch v-if="item.type != 'auto'" :success="item.status == 1 ? true : false" @change="updateStatus(item)"
+                                  v-model="item.status"
+                                  inset
+                                  :label="getUserSwitchLabel(item.status)"
+                            ></v-switch>
+                </template>
 
             </v-data-table>
+
+            <v-snackbar
+                v-model="snackbar"
+              >
+                {{ snackbartext }} 
+
+                <template v-slot:action="{ attrs }">
+                  <v-btn
+                    color="orange"
+                    text
+                    v-bind="attrs"
+                    @click="snackbar = false"
+                  >
+                    Close
+                  </v-btn>
+                </template>
+              </v-snackbar>
     </v-main>
 </template>
 
@@ -84,18 +108,21 @@
                     { text: '', value: 'data-table-expand' },
                     { text: 'Name', align: 'start', sortable: true, value: 'name', },
                     { text: 'Type', align: 'start', sortable: true, value: 'type' },
+                    { text: '', align: 'start', sortable: true, value: 'status' },
                     { text: '', align: 'start', sortable: true, value: 'actions' },
                 ],
 
                 dialog: false,
+                snackbar : false,
+                snackbartext : 'Cannot Delete this task. It is already being used',
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
                 isEditing: null,
                 editedItem: {
                     name : '',
-                    type : 'fixed'
-
+                    type : 'fixed',
+                    status : true,
                 },
                 nameRules: [
                     v => !!v || 'Required',
@@ -209,6 +236,7 @@
                             this.$store.state.tasks.splice(index, 1)
                         })
                         .catch( err => {
+                            this.snackbar = true
                             console.log( err )
                         })
               }

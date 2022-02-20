@@ -29,13 +29,13 @@
             </v-row>
           </section>
 
-          <!-- <DailySales v-if="checkGate('sales-access')"
-           @logSales="openDialog" @editSalesReport="edit"/> -->
+          <DailySales v-if="checkGate('sales-access')"
+           @logSales="openDialog" @editSalesReport="edit"/>
 
           <Staff />
 
-          <!-- <AircraftLogs v-if="checkGate('aircrafts-log-mgmt')" />
-          <PackingJobs v-if="checkGate('packing-jobs-mgmt')" />  -->
+          <AircraftLogs v-if="checkGate('aircrafts-log-mgmt')" />
+          <PackingJobs v-if="checkGate('packing-jobs-mgmt')" /> 
           <DayPicker @reloadData="loadData"/>
 
   <v-dialog v-if="checkGate('sales-access')" v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">

@@ -50,6 +50,16 @@ class TasksController extends Controller
         return Task::find($id)->update($request->all());
     }
 
+
+    public function updateStatus(Request $request, $id)
+    {
+        $task = Task::find($id);
+         $task->update(['status' => $request->status]);
+
+         
+         return $task;
+    }
+
     /**
      * Remove the specified resource from storage.
      *

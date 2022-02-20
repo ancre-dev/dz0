@@ -4786,10 +4786,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this = this;
 
       return [function (v) {
-        console.log(_this.start_time);
-
         if (_this.start_time && !v) {
-          console.log("1");
           return "Last Name is required";
         }
 
@@ -4801,7 +4798,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           userInd = this.users.findIndex(function (u) {
         return u.id == user_id;
       });
-      return user_id ? this.users[userInd].tasks : [];
+      return user_id ? this.users[userInd].tasks.filter(function (t) {
+        return t.type !== 'auto';
+      }) : [];
     },
     notLoggedUsers: function notLoggedUsers() {
       var loggedUserIds = this.wages.map(function (w) {
@@ -6585,7 +6584,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     allGroupItems: function allGroupItems() {
-      //creturn this.groupPayJumpers
       var all = this.groupPayJumpers.reduce(function (a, _ref) {
         var merch = _ref.merch;
         return [].concat(_toConsumableArray(a), _toConsumableArray(merch));
@@ -6718,9 +6716,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    groupPaymentIDs: function groupPaymentIDs(val) {
-      console.log(val);
-    },
+    // groupPaymentIDs (val) {
+    //   console.log(val)
+    // },
     dialog: function dialog(val) {
       val || this.close();
     },
@@ -6806,6 +6804,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this5.saved = false;
         _this5.step = 1;
         _this5.forLater = false;
+        _this5.loading = false;
         _this5.basket.billItems = [];
       });
     },
@@ -6833,6 +6832,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
         this.editedItem.client_id = this.$store.state.uuid;
         axios.post('/api/jumps', this.editedItem).then(function (response) {
+          response.data[0].jumpId = response.data[0].id;
+
           _this6.$store.dispatch('fetchData');
 
           _this6.checkIn(response.data[0]);
@@ -6841,8 +6842,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
           if (_this6.forLater == true) {
             _this6.close();
-          } // else { this.step = 2 }
-
+          }
         })["catch"](function (err) {
           console.log(err);
         });
@@ -6936,7 +6936,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        // console.log(response.data)
         _this8.close(); //location.reload()
 
       })["catch"](function (err) {
@@ -10689,6 +10688,30 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -10710,16 +10733,24 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: '',
         align: 'start',
         sortable: true,
+        value: 'status'
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
         value: 'actions'
       }],
       dialog: false,
+      snackbar: false,
+      snackbartext: 'Cannot Delete this task. It is already being used',
       editedIndex: -1,
       valid: true,
       lazy: true,
       isEditing: null,
       editedItem: {
         name: '',
-        type: 'fixed'
+        type: 'fixed',
+        status: true
       },
       nameRules: [function (v) {
         return !!v || 'Required';
@@ -10796,6 +10827,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this4.$store.state.tasks.splice(index, 1);
       })["catch"](function (err) {
+        _this4.snackbar = true;
         console.log(err);
       });
     }
@@ -10986,6 +11018,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
+    var _editedItem;
+
     return {
       headers: [{
         text: '',
@@ -11000,8 +11034,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'roles'
-      }, // { text: '', align: 'start', sortable: true, value: 'status' },
-      {
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'status'
+      }, {
         text: '',
         align: 'start',
         sortable: true,
@@ -11012,18 +11050,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       valid: true,
       lazy: true,
       isEditing: null,
-      editedItem: {
+      editedItem: (_editedItem = {
         name: '',
-        email: '',
-        status: 1,
-        roles: [],
-        password: '',
-        client_id: null,
-        instructor: null,
-        packer: null,
-        pilot: null,
-        tasks: []
-      },
+        status: true,
+        email: ''
+      }, _defineProperty(_editedItem, "status", 1), _defineProperty(_editedItem, "roles", []), _defineProperty(_editedItem, "password", ''), _defineProperty(_editedItem, "client_id", null), _defineProperty(_editedItem, "instructor", null), _defineProperty(_editedItem, "packer", null), _defineProperty(_editedItem, "pilot", null), _defineProperty(_editedItem, "tasks", []), _editedItem),
       nameRules: [function (v) {
         return !!v || ' Required';
       }],
@@ -11088,7 +11119,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     resetForm: function resetForm() {
-      //console.log("on change")
       if (this.emailErrorMsg !== "") this.$refs.form.resetValidation();
       this.emailErrorMsg = "";
       this.valid = true;
@@ -43910,46 +43940,124 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                _c(
-                  "v-btn",
-                  {
-                    attrs: { icon: "", small: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.edit(item)
-                      }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { center: "" } }, [
-                      _vm._v("mdi-pencil")
-                    ])
-                  ],
-                  1
-                ),
+                item.type != "auto"
+                  ? _c(
+                      "v-btn",
+                      {
+                        attrs: { icon: "", small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.edit(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-pencil")
+                        ])
+                      ],
+                      1
+                    )
+                  : _vm._e(),
                 _vm._v(" "),
-                _c(
-                  "v-btn",
-                  {
-                    attrs: { icon: "", small: "", color: "red" },
-                    on: {
-                      click: function($event) {
-                        return _vm.deleteTask(item.id)
+                item.type != "auto"
+                  ? _c(
+                      "v-btn",
+                      {
+                        attrs: { icon: "", small: "", color: "red" },
+                        on: {
+                          click: function($event) {
+                            return _vm.deleteTask(item.id)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-delete-forever")
+                        ])
+                      ],
+                      1
+                    )
+                  : _vm._e()
+              ]
+            }
+          },
+          {
+            key: "item.status",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                item.type != "auto"
+                  ? _c("v-switch", {
+                      attrs: {
+                        success: item.status == 1 ? true : false,
+                        inset: "",
+                        label: _vm.getUserSwitchLabel(item.status)
+                      },
+                      on: {
+                        change: function($event) {
+                          return _vm.updateStatus(item)
+                        }
+                      },
+                      model: {
+                        value: item.status,
+                        callback: function($$v) {
+                          _vm.$set(item, "status", $$v)
+                        },
+                        expression: "item.status"
                       }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { center: "" } }, [
-                      _vm._v("mdi-delete-forever")
-                    ])
-                  ],
-                  1
-                )
+                    })
+                  : _vm._e()
               ]
             }
           }
         ])
-      })
+      }),
+      _vm._v(" "),
+      _c(
+        "v-snackbar",
+        {
+          scopedSlots: _vm._u([
+            {
+              key: "action",
+              fn: function(ref) {
+                var attrs = ref.attrs
+                return [
+                  _c(
+                    "v-btn",
+                    _vm._b(
+                      {
+                        attrs: { color: "orange", text: "" },
+                        on: {
+                          click: function($event) {
+                            _vm.snackbar = false
+                          }
+                        }
+                      },
+                      "v-btn",
+                      attrs,
+                      false
+                    ),
+                    [_vm._v("\n                Close\n              ")]
+                  )
+                ]
+              }
+            }
+          ]),
+          model: {
+            value: _vm.snackbar,
+            callback: function($$v) {
+              _vm.snackbar = $$v
+            },
+            expression: "snackbar"
+          }
+        },
+        [
+          _vm._v(
+            "\n            " + _vm._s(_vm.snackbartext) + " \n\n            "
+          )
+        ]
+      )
     ],
     1
   )
@@ -44411,6 +44519,33 @@ var render = function() {
                 )
               ]
             }
+          },
+          {
+            key: "item.status",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c("v-switch", {
+                  attrs: {
+                    success: item.status == 1 ? true : false,
+                    inset: "",
+                    label: _vm.getUserSwitchLabel(item.status)
+                  },
+                  on: {
+                    change: function($event) {
+                      return _vm.updateStatus(item)
+                    }
+                  },
+                  model: {
+                    value: item.status,
+                    callback: function($$v) {
+                      _vm.$set(item, "status", $$v)
+                    },
+                    expression: "item.status"
+                  }
+                })
+              ]
+            }
           }
         ])
       })
@@ -44583,7 +44718,17 @@ var render = function() {
         1
       ),
       _vm._v(" "),
+      _vm.checkGate("sales-access")
+        ? _c("DailySales", {
+            on: { logSales: _vm.openDialog, editSalesReport: _vm.edit }
+          })
+        : _vm._e(),
+      _vm._v(" "),
       _c("Staff"),
+      _vm._v(" "),
+      _vm.checkGate("aircrafts-log-mgmt") ? _c("AircraftLogs") : _vm._e(),
+      _vm._v(" "),
+      _vm.checkGate("packing-jobs-mgmt") ? _c("PackingJobs") : _vm._e(),
       _vm._v(" "),
       _c("DayPicker", { on: { reloadData: _vm.loadData } }),
       _vm._v(" "),
@@ -110016,13 +110161,9 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
- // import { Ability } from '@casl/ability'
-// import abilityPlugin from './ability'
-//import Api from '@/services/api'
 
 vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__["default"]);
 /* harmony default export */ __webpack_exports__["default"] = (new vuex__WEBPACK_IMPORTED_MODULE_2__["default"].Store({
-  // plugins : [abilityPlugin] ,
   state: {
     rules: [],
     agents: [],
