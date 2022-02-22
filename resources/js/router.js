@@ -38,6 +38,7 @@ import Jumps from './pages/Jumps'
 import User from './pages/User'
 import Role from './pages/Role'
 import Task from './pages/Task'
+import WagesReport from './reports/WagesReport'
 
 
 const View = { template: '<router-view></router-view>' }
@@ -148,6 +149,11 @@ let router = new VueRouter({
         { path : '/resourceslog', component : ResourcesLog, name : 'resourceslog',
         meta : { gate : 'gear-tracking-access'}
          },
+         { path : '/wagesreport', component : WagesReport, name : 'wagesreport',
+        meta : { gate : 'users-mgmt'}
+         },
+
+         
 
          
 

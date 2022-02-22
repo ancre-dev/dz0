@@ -97,6 +97,7 @@ class UsersController extends Controller
 
 
         $tasks = [];
+        
         foreach ($request->tasks as $t) {
             $tasks[$t['id']] = ['price' => $t['price']];
         }

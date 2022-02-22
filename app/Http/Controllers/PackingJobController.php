@@ -37,36 +37,6 @@ class PackingJobController extends Controller
         
     }
 
-//   public function totalsbypacker(Request $request) {
-
-//     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
-
-//      $cols = 'packers.name';
-
-//         $rigs = Rig::all()->each(function($r) use (&$cols){
-
-//             $rigName = str_replace(" ","_", $r->name);
-
-//             $cols = $cols . ", SUM(IF(rigs.id = ". $r->id .", packs.jobs,0)) AS " . $rigName;
-
-//         });
-
-
-// DB::enableQueryLog(); // Enable query log
-  
-//          DB::table('packing_jobs')
-//         ->leftJoin('packs','packing_jobs.packDate','=','packs.packDate')
-//         ->leftJoin('rigs','packs.rig_id','=','rigs.id')
-//         ->leftJoin('packers','packs.packer_id','=','packers.id')
-//         ->whereRaw('date(packs.packDate) >= "'.$filter->range[0].'" AND date(packs.packDate) <= "'.$filter->range[1].'"')
-//         ->groupBy('packs.packer_id')
-//         ->get([DB::raw($cols)]); 
-
-
-// dd(DB::getQueryLog()); 
-
-//   }
-
 
 
 

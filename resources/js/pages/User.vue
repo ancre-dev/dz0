@@ -31,7 +31,12 @@
                                                                                    
                                                                             
                                                 
-                                                <v-text-field v-if="editedIndex === -1" label="Password" v-model="editedItem.password" :rules="passwordRules" required></v-text-field>
+                                                <v-text-field v-if="editedIndex === -1" 
+                                                label="Password"
+                                                hint="6 or + characters"
+                                                persistent-hint
+                                                v-model="editedItem.password"
+                                                :rules="passwordRules" counter required></v-text-field>
                                                       <v-select v-if="(editedIndex > -1 && !isAdmin) || editedIndex === -1"
                                                                                   v-model="editedItem.roles"
                                                                                   :items="roles"
@@ -220,7 +225,7 @@
 
         mounted () {
 
-            if( this.users.length == 0 )
+            //if( this.users.length == 0 )
             this.$store.dispatch('fetchUsers')
 
             if( this.roles.length == 0 )
@@ -235,7 +240,7 @@
             if (this.pilots.length == 0)
                 this.$store.dispatch('fetchPilots')
 
-            if (this.tasks.length == 0)
+            //if (this.tasks.length == 0)
                 this.$store.dispatch('fetchTasks')
         },
 

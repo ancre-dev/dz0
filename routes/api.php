@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('customers/{uuid}', 'CustomerController@store');
 // Route::put('users/checkUniqueEmail/{email}','UsersController@checkUniqueEmail');
 Route::apiResource('/wages','WagesController');
+Route::apiResource('/wages_reports','WagesReportController');
 
  Route::group(['middleware' => ['auth:sanctum']], function() {
 

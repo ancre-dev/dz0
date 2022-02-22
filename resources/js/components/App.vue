@@ -145,6 +145,13 @@ export default {
                      //path: { name: 'rigs' },
                      
                      children: [
+                     
+                     {
+                         title: 'Wages',
+                         //icon: 'perm_data_setting',
+                         path: { name: 'wagesreport' },
+                         
+                       },
                        {
                          title: 'Totals by Person',
                          //icon: 'perm_data_setting',

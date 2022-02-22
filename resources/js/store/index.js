@@ -73,10 +73,20 @@ export default new Vuex.Store({
         user : {},
         tasks : [],
         wages : [],
+        wagesbyrange : [],
+        wages_reports : []
+
 
     },
 
         mutations: {
+            SET_WAGESREPORTS (state, wages) {
+                state.wages_reports = wages
+            },
+
+            SET_WAGESRANGE (state, wages) {
+                state.wagesbyrange = wages
+            },
 
             SET_WAGESBYDAY (state, wages) {
                 state.wages = wages
@@ -295,14 +305,44 @@ export default new Vuex.Store({
 
         async fetchSalesReportbyRange ({ commit }, filter) {
 
+
+
              let params = {
                 filter
-            };
+            }
 
             const rsales = await axios.get(`/api/sales/`, {params} )
             const salesbyrange = rsales.data 
 
             commit('SET_SALESREPORT', salesbyrange)
+
+        },
+
+
+        async fetchWagesbyRange ({ commit }, filter) {
+
+             let params = {
+                filter
+            }
+
+            const rsales = await axios.get(`/api/wages`, {params} )
+            const wagesbyrange = rsales.data 
+
+            commit('SET_WAGESRANGE', wagesbyrange)
+
+        },
+
+        
+        async fetchWagesReportsbyRange ({ commit }, filter) {
+
+             let params = {
+                filter
+            }
+
+            const rsales = await axios.get(`/api/wages_reports`, {params} )
+            const wagesbyrange = rsales.data 
+
+            commit('SET_WAGESREPORTS', wagesbyrange)
 
         },
 

@@ -29,24 +29,39 @@ class WagesController extends Controller
         // $user = Auth()->user();
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
+
+        
         // if (Bouncer::is($user)->a('admin') )
         // { 
         // } else {
 
           
         // }
+        $cols = "w.user_id as user_id";
+        $miscTasksCols = "";
 
-           $q = "SELECT u.id, u.name, 
+        $tasks = Task::where([
+            ['status',1],
+            ['type','fixed']
+        ])->each(function($r) use (&$cols, &$miscTasksCols){
+
+            $taskName = strlen($r->name) == 1 ?  $r->name : str_replace(" ","_", $r->name);
+            $cols = $cols . ", SUM(IF(tw.task_id = ". $r->id .", 1,0)) AS " . $taskName;
+            $miscTasksCols = $miscTasksCols . ", " . $taskName;
+
+        });
+
+           $q = "SELECT u.id as user_id, u.name, 
             IFNULL(J.jumps, 0) as jumps, J.wc, J.wc2, 
             IFNULL(PK.packs, 0) as packs, 
             IFNULL(completeLoads, 0) as loads, 
-             A.hrs, F.oil_change, F.test,
+             ROUND(A.hrs,3) as hrs".$miscTasksCols.",
             ROUND(
                 (IFNULL(PK.packs, 0) * IFNULL(T.packPrice, 0) ) +
-             IFNULL(J.jumps,0) * IFNULL(T.jumpPrice,0) +
-             (IFNULL(completeLoads,0) * IFNULL(T.loadPrice,0)) +
-              IFNULL(A.amount_owed,0)
-              , 3) as totalOwed
+                IFNULL(J.jumps,0) * IFNULL(T.jumpPrice,0) +
+                (IFNULL(completeLoads,0) * IFNULL(T.loadPrice,0)) +
+                IFNULL(A.amount_owed,0)
+              , 3) as amount_owed, 0 as amount_paid, 0 as over_under, NULL as detail
             FROM users u
             LEFT OUTER JOIN 
             (
@@ -57,8 +72,7 @@ class WagesController extends Controller
             ) AS A  ON A.user_id = u.id 
             LEFT OUTER JOIN 
             (
-            SELECT w.user_id as user_id, SUM( if(tw.task_id = 1, 1, 0) ) AS 'oil_change',
-                SUM( if(tw.task_id = 2, 1, 0) ) AS 'test'
+            SELECT ".$cols." 
                 FROM wages w
             INNER JOIN task_wage tw ON tw.wage_id = w.id
             WHERE workDate >= '".$filter->range[0]."' AND workDate <= '".$filter->range[1]."'
@@ -132,7 +146,7 @@ class WagesController extends Controller
 
         $wage->tasks()->attach($request->tasks);
 
-        return this->getAmountOwed($wage);
+        return $this->getAmountOwed($wage);
 
         
 

@@ -42,13 +42,10 @@ import { mapState } from 'vuex'
     },
 
     computed: {
-
-
-
+      
       dateRangeText () {
         return this.range.join(' ~ ')
 
-        //return this.$store.getters.dateRangeText
         }
       },
 

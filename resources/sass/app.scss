@@ -9,6 +9,19 @@
 @import '~vuetify/dist/vuetify.min.css';
 @import '~@mdi/font/css/materialdesignicons.min.css';
 
+
+.wagesForm thead tr th:first-child,
+.wagesForm tbody tr td:first-child
+ {
+    display: none;
+}
+
+.editedRow {
+     font-style: italic;
+    background-color : #FFF8E1;
+}
+
+
 .inline-numberfield-list .col-6 { padding: 0 }
 
 .v-list-group__items {

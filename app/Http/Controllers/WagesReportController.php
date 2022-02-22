@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\WagesReport;
+
 use Illuminate\Http\Request;
+
 
 class WagesReportController extends Controller
 {
@@ -13,7 +16,7 @@ class WagesReportController extends Controller
      */
     public function index()
     {
-        //
+        return WagesReport::with('user')->get();
     }
 
     /**
@@ -24,8 +27,36 @@ class WagesReportController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $s = $request->startDate;
+        $e = $request->endDate;
+
+        $reportFields = ['amount_owed', 'amount_paid',  'detail', 'jumps',  'over_under', 'packs', 'user_id', 'wc1', 'wc2','hrs','flights'];
+
+            $wages =  $request->wages;
+
+            $reports = [];
+
+        collect($wages)->each(function($w) use (&$reportFields, &$reports, &$s, &$e){
+
+        
+            foreach($reportFields  as $f) {
+
+                if(array_key_exists($f, $w)) {
+
+                    $report[$f] = $w[$f];
+                }
+
+            }
+
+            $report['startDate'] = $s;
+            $report['endDate'] = $e;
+
+            $reports[] = $report;
+        });
+
+        return WagesReport::insert($reports);
+     
+}
 
     /**
      * Display the specified resource.
@@ -47,7 +78,8 @@ class WagesReportController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $report = WagesReport::find($id);
+        return $report->update($request->all());
     }
 
     /**
