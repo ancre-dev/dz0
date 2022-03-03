@@ -16,8 +16,8 @@ class CreateWagesReportsTable extends Migration
         Schema::create('wages_reports', function (Blueprint $table) {
             $table->id();
 
-            $table->date('startDate')->nullable();
-            $table->date('endDate')->nullable();
+            $table->date('startDate');
+            $table->date('endDate');
             $table->integer('jumps')->default(0);
             $table->integer('packs')->default(0);
             $table->integer('flights')->default(0);
@@ -29,7 +29,7 @@ class CreateWagesReportsTable extends Migration
             $table->string('detail')->nullable();
             $table->float('hrs')->default(0);
 
-            $table->foreignId('user_id')->nullable()->constrained();
+            $table->foreignId('user_id')->constrained();
             $table->timestamps();
         });
     }

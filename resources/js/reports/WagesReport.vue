@@ -13,15 +13,11 @@
                               ></v-date-picker>
                        </v-dialog>
                         <v-spacer></v-spacer>
-                        <RangePicker />
+                        <RangePicker @reloadData="loadData" />
                     </v-toolbar>
 
         <v-row>
-             
-
             <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="auto">
-            
-               
                 <v-card color="lighten-1">
                     <v-toolbar>
                         <v-toolbar-title>
@@ -35,7 +31,7 @@
                             <v-row>
                                 
                                     
-         <!-- <v-data-table v-if="wagesbyrange.length > 0"
+         <v-data-table v-if="wagesbyrange.length > 0"
             :headers="formHeaders"
             :items="wagesbyrange"
             :items-per-page="50"
@@ -74,7 +70,7 @@
                         </template>
                     </v-edit-dialog>
                 </template>
-            </v-data-table> --> 
+            </v-data-table> 
                             </v-row>
                         </v-container>
                     </v-card-text>
@@ -328,9 +324,6 @@
 
                     axios.put('/api/wages_reports/' + this.editedItem.id, this.editedItem)
                         .then( response => {
-
-
-
                             // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
                             this.close()
                             

@@ -4,6 +4,7 @@ use App\User;
 use App\Pilot;
 use App\Packer;
 use App\Instructor;
+use App\Task;
 use Bouncer;
 
 use Illuminate\Support\Facades\Hash;
@@ -60,12 +61,12 @@ class UsersController extends Controller
         $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
 
-        $tasks = [];
-        foreach ($request->tasks as $t) {
-            $tasks[$t['id']] = ['price' => $t['price']];
-        }
+        // $tasks = [];
+        // foreach ($request->tasks as $t) {
+        //     $tasks[$t['id']] = ['price' => $t['price']];
+        // }
 
-        $user->tasks()->attach($tasks);
+        // $user->tasks()->attach($tasks);
 
         return Bouncer::sync($user)->roles($request->roles);
     }
@@ -96,19 +97,38 @@ class UsersController extends Controller
         $user->update($request->all());
 
 
+        // $tasks = [];
+        
+        // foreach ($request->tasks as $t) {
+        //     $tasks[$t['id']] = ['price' => $t['price']];
+        // }
+
+        // $user->tasks()->sync($tasks);
+
+        $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
+
+        return Bouncer::sync($user)->roles($request->roles);
+
+    
+    }
+
+    public function updateTasks(Request $request, $id)
+    {
+         
+        $user = User::find($id);
+        // $user->update($request->all());
+
+
         $tasks = [];
         
         foreach ($request->tasks as $t) {
             $tasks[$t['id']] = ['price' => $t['price']];
         }
+      
+       return $user->tasks()->sync($tasks);
 
-        $user->tasks()->sync($tasks);
-
-      $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
-       return Bouncer::sync($user)->roles($request->roles);
-
-    
     }
+
 
 
     public function updateStatus(Request $request, $id)
@@ -117,16 +137,23 @@ class UsersController extends Controller
          $user->update(['status' => $request->status]);
 
          
-         return $user;
+        return $user;
     }
 
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
 
 
+         //$tasks = [];
+
         if($instructor_id) {
 
             $instructor = Instructor::find($instructor_id)->first();
              $user->instructor()->save($instructor);
+
+             $autoTasks = Task::where('name','jump')
+             ->orWhere('name','wc')
+             ->orWhere('name','lb')
+             ->pluck('id');
 
         }
 
@@ -134,20 +161,34 @@ class UsersController extends Controller
 
             $pilot = Pilot::find($pilot_id)->first();
              $user->pilot()->save($pilot);
+
+
+             $autoTasks = Task::where('name','load')->pluck('id');
             
         }
 
         if( $packer_id ) {
 
             $packer = Packer::find($packer_id)->first();
-
-
              $user->packer()->save($packer);
+
+             $autoTasks = Task::where('name','pack')->pluck('id');
             
         }
 
 
+        // foreach ($request->tasks as $t) {
+        //     $tasks[$t['id']] = ['price' => $t['price']];
+        // }
+
+        if ($autoTasks)
+        { $user->tasks()->syncWithoutDetaching($autoTasks); }
+
+
     }
+
+
+
 
     /**
      * Remove the specified resource from storage.

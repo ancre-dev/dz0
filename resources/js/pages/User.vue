@@ -17,7 +17,7 @@
                         <v-container>
                             <v-form ref="form" v-model="valid">
                                         <v-row>
-                                            <v-col cols="8" md="8">
+                                            <v-col cols="12" md="12">
                                                 <v-text-field label="Name" v-model="editedItem.name" :rules="nameRules" required></v-text-field>
                                                                                    
                                                 <v-text-field 
@@ -82,22 +82,53 @@
                                                   label="Select a Packer"
                                                   :rules="nameRules"
                                                                                  ></v-select>
-                                                
-                                                <v-select 
-                                                                                  v-model="editedItem.tasks"
-                                                                                  :items="tasks"
-                                                                                  item-text="name"
-                                                                                  label="Tasks"
-                                                                                  multiple
-                                                                                  chips
-                                                                                  hint="Add or remove tasks to this user"
-                                                                                  persistent-hint
-                                                                                  return-object
-                                                                                ></v-select>
+                                         
                                             </v-col>
                                                                         
-                                            <v-col cols="4" md="4">
-                                                  
+          
+                                        </v-row>
+
+                            </v-form>
+                        </v-container>
+                    </v-card-text>
+                    <v-card-actions>
+                        <v-spacer></v-spacer>
+                        <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
+                        <!-- <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn> -->
+                        <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
+                    </v-card-actions>
+                </v-card>
+            </v-dialog>
+        </v-row>
+
+<v-dialog v-model="tasksDialog" @keydown.esc="tasksDialog = false" persistent max-width="900px">
+                
+                <v-card color="lighten-1">
+                    <v-toolbar>
+                        <v-toolbar-title>
+                            <span class="headline">Task's prices for {{editedItem.name}} </span>
+                        </v-toolbar-title>
+                        <v-spacer></v-spacer>
+                    </v-toolbar>
+                    <v-card-text>
+                        <v-container>
+                            <v-form ref="form" v-model="valid">
+                                        <v-row>
+                                                                        
+                                            <v-col cols="12" md="12">
+         <v-select 
+
+
+                                                    v-model="editedItem.tasks"
+                                                    :items="tasks"
+                                                    item-text="name"
+                                                    label="Tasks"
+                                                    multiple
+                                                    chips
+                                                    hint="Add or remove tasks to this user"
+                                                    persistent-hint
+                                                    return-object
+                                                    ></v-select>
                     <v-row class="inline-numberfield-list" v-if="editedItem.tasks.length > 0" v-for="task in editedItem.tasks"
                                                                         :value="task.name"
                                                                         :key="task.id"
@@ -131,11 +162,10 @@
                         <v-spacer></v-spacer>
                         <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
                         <!-- <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn> -->
-                        <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
+                        <v-btn color="blue darken-1" type="submit" @click="saveTasks" :disabled="!valid">Save</v-btn>
                     </v-card-actions>
                 </v-card>
             </v-dialog>
-        </v-row>
 
         <v-data-table
             :headers="headers"
@@ -148,9 +178,9 @@
                   <v-icon center>mdi-pencil</v-icon> 
                 </v-btn>
 
-                <!-- <v-btn icon small color="red" @click="deleteUser(item.id)">
-                  <v-icon center>mdi-delete-forever</v-icon> 
-                </v-btn> -->
+                <v-btn icon small @click="editTasks(item)">
+                  <v-icon center>mdi-account-cash</v-icon> 
+                </v-btn>
 
                 </template>
 
@@ -169,6 +199,7 @@
     import { mapState } from 'vuex'
     import { mapGetters } from 'vuex'
 
+
     export default {
         data() {
             return {
@@ -181,6 +212,7 @@
                 ],
 
                 dialog: false,
+                tasksDialog : false,
                 editedIndex: -1,
                 valid: true,
                 lazy: true,
@@ -348,15 +380,32 @@
 
                     })
 
-                    item.tasks.map(function(t) {
-                        if (t.pivot)
-                        t.price = t.pivot.price
-                    })
+                    // item.tasks.map(function(t) {
+                    //     if (t.pivot)
+                    //     t.price = t.pivot.price
+                    // })
 
 
                 this.dialog = true
 
             },
+
+            editTasks (item) {
+
+
+                this.editedIndex = this.users.indexOf(item)
+                this.editedItem = Object.assign({}, item)
+
+                item.tasks.map(function(t) {
+                        if (t.pivot)
+                        t.price = t.pivot.price
+                    })
+
+
+                this.tasksDialog = true
+
+            },
+
 
             close () {
 
@@ -367,6 +416,8 @@
             this.roles.map(function(r){ r.disabled = false })
             this.tasks.map(function(t){ t.price = 0 })
                 this.dialog = false
+                this.tasksDialog = false
+
                 this.$nextTick(() => {
                   this.editedItem = Object.assign({}, this.defaultItem)
                   this.editedIndex = -1
@@ -422,6 +473,24 @@
                     }
 
                 }
+
+              },
+
+
+              saveTasks (){
+
+
+                axios.put('/api/users/updateTasks/' + this.editedItem.id, this.editedItem)
+                        .then( response => {
+
+                            this.$store.dispatch('fetchUsers')
+                            
+                            this.close()
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
 
               },
 

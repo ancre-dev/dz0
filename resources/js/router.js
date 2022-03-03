@@ -41,6 +41,7 @@ import Task from './pages/Task'
 import WagesReport from './reports/WagesReport'
 
 
+
 const View = { template: '<router-view></router-view>' }
 
 Vue.use(VueRouter)

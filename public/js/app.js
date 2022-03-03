@@ -11025,6 +11025,36 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -11057,6 +11087,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: 'actions'
       }],
       dialog: false,
+      tasksDialog: false,
       editedIndex: -1,
       valid: true,
       lazy: true,
@@ -11146,11 +11177,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (r.name == 'instructor' && item.roles.includes('instructor')) r.disabled = true;
         if (r.name == 'pilot' && item.roles.includes('pilot')) r.disabled = true;
         if (r.name == 'packer' && item.roles.includes('packer')) r.disabled = true;
-      });
+      }); // item.tasks.map(function(t) {
+      //     if (t.pivot)
+      //     t.price = t.pivot.price
+      // })
+
+      this.dialog = true;
+    },
+    editTasks: function editTasks(item) {
+      this.editedIndex = this.users.indexOf(item);
+      this.editedItem = Object.assign({}, item);
       item.tasks.map(function (t) {
         if (t.pivot) t.price = t.pivot.price;
       });
-      this.dialog = true;
+      this.tasksDialog = true;
     },
     close: function close() {
       var _this = this;
@@ -11165,6 +11205,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         t.price = 0;
       });
       this.dialog = false;
+      this.tasksDialog = false;
       this.$nextTick(function () {
         _this.editedItem = Object.assign({}, _this.defaultItem);
         _this.editedIndex = -1;
@@ -11201,6 +11242,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         }
       }
     },
+    saveTasks: function saveTasks() {
+      var _this3 = this;
+
+      axios.put('/api/users/updateTasks/' + this.editedItem.id, this.editedItem).then(function (response) {
+        _this3.$store.dispatch('fetchUsers');
+
+        _this3.close();
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
     // checkUniqueEmail() {
     //   axios.put('/api/users/checkUniqueEmail/' + this.editedItem.email)
     //           .then( response => {
@@ -11211,25 +11263,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     //           })
     // },
     updateStatus: function updateStatus(item) {
-      var _this3 = this;
+      var _this4 = this;
 
       this.editedIndex = this.users.indexOf(item);
       this.editedItem = Object.assign({}, item);
       axios.put('/api/users/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this3.close();
+        _this4.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     deleteUser: function deleteUser(id) {
-      var _this4 = this;
+      var _this5 = this;
 
       confirm('Are you sure you want to delete this User? This action can not be undone') && axios["delete"]('/api/users/' + id).then(function (response) {
-        var index = _this4.users.map(function (f) {
+        var index = _this5.users.map(function (f) {
           return f.id;
         }).indexOf(id);
 
-        _this4.$store.state.users.splice(index, 1);
+        _this5.$store.state.users.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -12746,10 +12798,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
 //
 //
 //
@@ -44579,7 +44627,7 @@ var render = function() {
                                 [
                                   _c(
                                     "v-col",
-                                    { attrs: { cols: "8", md: "8" } },
+                                    { attrs: { cols: "12", md: "12" } },
                                     [
                                       _c("v-text-field", {
                                         attrs: {
@@ -44745,102 +44793,8 @@ var render = function() {
                                               expression: "editedItem.packer"
                                             }
                                           })
-                                        : _vm._e(),
-                                      _vm._v(" "),
-                                      _c("v-select", {
-                                        attrs: {
-                                          items: _vm.tasks,
-                                          "item-text": "name",
-                                          label: "Tasks",
-                                          multiple: "",
-                                          chips: "",
-                                          hint:
-                                            "Add or remove tasks to this user",
-                                          "persistent-hint": "",
-                                          "return-object": ""
-                                        },
-                                        model: {
-                                          value: _vm.editedItem.tasks,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "tasks",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "editedItem.tasks"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { attrs: { cols: "4", md: "4" } },
-                                    _vm._l(_vm.editedItem.tasks, function(
-                                      task
-                                    ) {
-                                      return _vm.editedItem.tasks.length > 0
-                                        ? _c(
-                                            "v-row",
-                                            {
-                                              key: task.id,
-                                              staticClass:
-                                                "inline-numberfield-list",
-                                              attrs: { value: task.name }
-                                            },
-                                            [
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: { cols: "6", md: "6" }
-                                                },
-                                                [
-                                                  _vm._v(
-                                                    " \n                                " +
-                                                      _vm._s(task.name) +
-                                                      "\n                                "
-                                                  )
-                                                ]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: { cols: "6", md: "6" }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      type: "number",
-                                                      hint: task.type,
-                                                      rules: _vm.nameRules,
-                                                      required: "",
-                                                      "persistent-hint": "",
-                                                      "prepend-icon":
-                                                        "mdi-currency-usd"
-                                                    },
-                                                    model: {
-                                                      value: task.price,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          task,
-                                                          "price",
-                                                          _vm._n($$v)
-                                                        )
-                                                      },
-                                                      expression: "task.price"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
                                         : _vm._e()
-                                    }),
+                                    ],
                                     1
                                   )
                                 ],
@@ -44895,6 +44849,205 @@ var render = function() {
         1
       ),
       _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          attrs: { persistent: "", "max-width": "900px" },
+          on: {
+            keydown: function($event) {
+              if (
+                !$event.type.indexOf("key") &&
+                _vm._k($event.keyCode, "esc", 27, $event.key, ["Esc", "Escape"])
+              ) {
+                return null
+              }
+              _vm.tasksDialog = false
+            }
+          },
+          model: {
+            value: _vm.tasksDialog,
+            callback: function($$v) {
+              _vm.tasksDialog = $$v
+            },
+            expression: "tasksDialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            { attrs: { color: "lighten-1" } },
+            [
+              _c(
+                "v-toolbar",
+                [
+                  _c("v-toolbar-title", [
+                    _c("span", { staticClass: "headline" }, [
+                      _vm._v(
+                        "Task's prices for " + _vm._s(_vm.editedItem.name) + " "
+                      )
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("v-spacer")
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-text",
+                [
+                  _c(
+                    "v-container",
+                    [
+                      _c(
+                        "v-form",
+                        {
+                          ref: "form",
+                          model: {
+                            value: _vm.valid,
+                            callback: function($$v) {
+                              _vm.valid = $$v
+                            },
+                            expression: "valid"
+                          }
+                        },
+                        [
+                          _c(
+                            "v-row",
+                            [
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "12", md: "12" } },
+                                [
+                                  _c("v-select", {
+                                    attrs: {
+                                      items: _vm.tasks,
+                                      "item-text": "name",
+                                      label: "Tasks",
+                                      multiple: "",
+                                      chips: "",
+                                      hint: "Add or remove tasks to this user",
+                                      "persistent-hint": "",
+                                      "return-object": ""
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.tasks,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "tasks", $$v)
+                                      },
+                                      expression: "editedItem.tasks"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm._l(_vm.editedItem.tasks, function(task) {
+                                    return _vm.editedItem.tasks.length > 0
+                                      ? _c(
+                                          "v-row",
+                                          {
+                                            key: task.id,
+                                            staticClass:
+                                              "inline-numberfield-list",
+                                            attrs: { value: task.name }
+                                          },
+                                          [
+                                            _c(
+                                              "v-col",
+                                              { attrs: { cols: "6", md: "6" } },
+                                              [
+                                                _vm._v(
+                                                  " \n                                    " +
+                                                    _vm._s(task.name) +
+                                                    "\n                                    "
+                                                )
+                                              ]
+                                            ),
+                                            _vm._v(" "),
+                                            _c(
+                                              "v-col",
+                                              { attrs: { cols: "6", md: "6" } },
+                                              [
+                                                _c("v-text-field", {
+                                                  attrs: {
+                                                    type: "number",
+                                                    hint: task.type,
+                                                    rules: _vm.nameRules,
+                                                    required: "",
+                                                    "persistent-hint": "",
+                                                    "prepend-icon":
+                                                      "mdi-currency-usd"
+                                                  },
+                                                  model: {
+                                                    value: task.price,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        task,
+                                                        "price",
+                                                        _vm._n($$v)
+                                                      )
+                                                    },
+                                                    expression: "task.price"
+                                                  }
+                                                })
+                                              ],
+                                              1
+                                            )
+                                          ],
+                                          1
+                                        )
+                                      : _vm._e()
+                                  })
+                                ],
+                                2
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "blue darken-1", text: "" },
+                      on: { click: _vm.close }
+                    },
+                    [_vm._v("Cancel")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: {
+                        color: "blue darken-1",
+                        type: "submit",
+                        disabled: !_vm.valid
+                      },
+                      on: { click: _vm.saveTasks }
+                    },
+                    [_vm._v("Save")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
       _c("v-data-table", {
         staticClass: "elevation-1",
         attrs: { headers: _vm.headers, items: _vm.users, "items-per-page": 50 },
@@ -44917,6 +45070,24 @@ var render = function() {
                   [
                     _c("v-icon", { attrs: { center: "" } }, [
                       _vm._v("mdi-pencil")
+                    ])
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.editTasks(item)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-account-cash")
                     ])
                   ],
                   1
@@ -46795,7 +46966,7 @@ var render = function() {
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
-          _c("RangePicker")
+          _c("RangePicker", { on: { reloadData: _vm.loadData } })
         ],
         1
       ),
@@ -46874,7 +47045,219 @@ var render = function() {
                     [
                       _c(
                         "v-card-text",
-                        [_c("v-container", [_c("v-row")], 1)],
+                        [
+                          _c(
+                            "v-container",
+                            [
+                              _c(
+                                "v-row",
+                                [
+                                  _vm.wagesbyrange.length > 0
+                                    ? _c("v-data-table", {
+                                        staticClass: "elevation-1 wagesForm",
+                                        attrs: {
+                                          headers: _vm.formHeaders,
+                                          items: _vm.wagesbyrange,
+                                          "items-per-page": 50,
+                                          loading: _vm.loadingForm
+                                        },
+                                        scopedSlots: _vm._u(
+                                          [
+                                            {
+                                              key: "item.amount_paid",
+                                              fn: function(props) {
+                                                return [
+                                                  _c(
+                                                    "v-edit-dialog",
+                                                    {
+                                                      attrs: {
+                                                        "return-value":
+                                                          props.item.amount_paid
+                                                      },
+                                                      on: {
+                                                        "update:returnValue": function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.$set(
+                                                            props.item,
+                                                            "amount_paid",
+                                                            $event
+                                                          )
+                                                        },
+                                                        "update:return-value": function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.$set(
+                                                            props.item,
+                                                            "amount_paid",
+                                                            $event
+                                                          )
+                                                        },
+                                                        save: function($event) {
+                                                          return _vm.addIndex(
+                                                            props.item
+                                                          )
+                                                        }
+                                                      },
+                                                      scopedSlots: _vm._u(
+                                                        [
+                                                          {
+                                                            key: "input",
+                                                            fn: function() {
+                                                              return [
+                                                                _c(
+                                                                  "v-text-field",
+                                                                  {
+                                                                    attrs: {
+                                                                      label:
+                                                                        "Edit",
+                                                                      "single-line":
+                                                                        "",
+                                                                      type:
+                                                                        "number"
+                                                                    },
+                                                                    model: {
+                                                                      value:
+                                                                        props
+                                                                          .item
+                                                                          .amount_paid,
+                                                                      callback: function(
+                                                                        $$v
+                                                                      ) {
+                                                                        _vm.$set(
+                                                                          props.item,
+                                                                          "amount_paid",
+                                                                          $$v
+                                                                        )
+                                                                      },
+                                                                      expression:
+                                                                        "props.item.amount_paid"
+                                                                    }
+                                                                  }
+                                                                )
+                                                              ]
+                                                            },
+                                                            proxy: true
+                                                          }
+                                                        ],
+                                                        null,
+                                                        true
+                                                      )
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                    " +
+                                                          _vm._s(
+                                                            props.item
+                                                              .amount_paid
+                                                          ) +
+                                                          "\n                    "
+                                                      )
+                                                    ]
+                                                  )
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              key: "item.detail",
+                                              fn: function(props) {
+                                                return [
+                                                  _c(
+                                                    "v-edit-dialog",
+                                                    {
+                                                      attrs: {
+                                                        "return-value":
+                                                          props.item.detail
+                                                      },
+                                                      on: {
+                                                        "update:returnValue": function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.$set(
+                                                            props.item,
+                                                            "detail",
+                                                            $event
+                                                          )
+                                                        },
+                                                        "update:return-value": function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.$set(
+                                                            props.item,
+                                                            "detail",
+                                                            $event
+                                                          )
+                                                        },
+                                                        open: _vm.edit
+                                                      },
+                                                      scopedSlots: _vm._u(
+                                                        [
+                                                          {
+                                                            key: "input",
+                                                            fn: function() {
+                                                              return [
+                                                                _c(
+                                                                  "v-text-field",
+                                                                  {
+                                                                    attrs: {
+                                                                      label:
+                                                                        "Reason for pay over or under"
+                                                                    },
+                                                                    model: {
+                                                                      value:
+                                                                        props
+                                                                          .item
+                                                                          .detail,
+                                                                      callback: function(
+                                                                        $$v
+                                                                      ) {
+                                                                        _vm.$set(
+                                                                          props.item,
+                                                                          "detail",
+                                                                          $$v
+                                                                        )
+                                                                      },
+                                                                      expression:
+                                                                        "props.item.detail"
+                                                                    }
+                                                                  }
+                                                                )
+                                                              ]
+                                                            },
+                                                            proxy: true
+                                                          }
+                                                        ],
+                                                        null,
+                                                        true
+                                                      )
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                    " +
+                                                          _vm._s(
+                                                            props.item.detail
+                                                          ) +
+                                                          "\n                    "
+                                                      )
+                                                    ]
+                                                  )
+                                                ]
+                                              }
+                                            }
+                                          ],
+                                          null,
+                                          false,
+                                          493443742
+                                        )
+                                      })
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
                         1
                       )
                     ],

@@ -20,8 +20,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('customers/{uuid}', 'CustomerController@store');
 // Route::put('users/checkUniqueEmail/{email}','UsersController@checkUniqueEmail');
-Route::apiResource('/wages','WagesController');
-Route::apiResource('/wages_reports','WagesReportController');
+
 
  Route::group(['middleware' => ['auth:sanctum']], function() {
 
@@ -30,10 +29,13 @@ Route::apiResource('/wages_reports','WagesReportController');
     Route::apiResource('/roles','RolesController');
     Route::apiResource('/abilities','AbilitiesController');
     Route::apiResource('/tasks','TasksController');
-    // Route::apiResource('/wages','WagesController');
+    
+    Route::apiResource('/wages','WagesController');
+    Route::apiResource('/wages_reports','WagesReportController');
 
     Route::put('tasks/updateStatus/{id}','TasksController@updateStatus');
     Route::put('users/updateStatus/{id}','UsersController@updateStatus');
+    Route::put('users/updateTasks/{id}','UsersController@updateTasks');
 
     Route::get('jumps/totals', 'JumpController@totals');
     Route::get('jumps/totalsbysource', 'JumpController@totalsbysource');
