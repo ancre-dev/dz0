@@ -293,27 +293,7 @@
                 return this.editedIndex === -1 ? 'New User' : 'Edit User'
             },
 
-            disabledRoles() {
 
-                let disabledRoles = []
-
-
-                if ( this.editedIndex > 1 ) {
-                    if (this.editedItem.roles.includes('instructor'))
-                    disabledRoles.push('instructor')
-
-                    if (this.editedItem.roles.includes('pilot'))
-                    disabledRoles.push('pilot')
-
-                    if (this.editedItem.roles.includes('packer'))
-                    disabledRoles.push('packer')
-                }
-
-
-
-                return disabledRoles
-                
-            }
         },
 
         watch: {
@@ -328,17 +308,12 @@
 
             checkMainRoles (val) {
 
-                this.editedItem.instructor_id = null
-                this.editedItem.packer_id = null
-                this.editedItem.pilot_id = null
 
-                if (this.editedIndex == -1) {
+                    this.isInstructor = val.includes('instructor') && !this.editedItem.instructor
+                    this.isPilot = val.includes('pilot') && !this.editedItem.pilot
+                    this.isPacker = val.includes('packer') && !this.editedItem.packer
 
-                    this.isInstructor = val.includes('instructor')
-                    this.isPilot = val.includes('pilot')
-                    this.isPacker = val.includes('packer')
-
-                }
+                // } 
             },
 
 
