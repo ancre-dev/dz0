@@ -18,7 +18,7 @@ class AddStatusColum extends Migration
         });
 
         Schema::table('tasks', function (Blueprint $table) {
-            $table->tinyInteger('status')->default(1)->after('name');
+            $table->tinyInteger('type')->default(1)->after('status');
         });
     }
 
@@ -34,7 +34,7 @@ class AddStatusColum extends Migration
         });
 
         Schema::table('tasks', function (Blueprint $table) {
-            $table->dropColumn('status');
+            $table->dropColumn('type');
         });
     }
 }

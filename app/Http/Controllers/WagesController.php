@@ -28,8 +28,6 @@ class WagesController extends Controller
 
         // $user = Auth()->user();
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
-
-
         
         // if (Bouncer::is($user)->a('admin') )
         // { 
