@@ -129,12 +129,16 @@
                                                     persistent-hint
                                                     return-object
                                                     ></v-select>
-                    <v-row class="inline-numberfield-list" v-if="editedItem.tasks.length > 0" v-for="task in editedItem.tasks"
+
+                    
+                                            </v-col>
+                                        </v-row>
+                                <v-row class="inline-numberfield-list" v-if="editedItem.tasks.length > 0" v-for="task in editedItem.tasks"
                                                                         :value="task.name"
                                                                         :key="task.id"
                                                                       >
-                        <v-col cols="6" md="6"> 
-                                    {{task.name}}
+                        <v-col cols="2" md="2"> 
+                                    <v-label>{{task.name}}</v-label>
                                     </v-col>
                         <v-col cols="6" md="6"> 
                                    
@@ -152,8 +156,6 @@
                                 
                        
                          </v-row>
-                                            </v-col>
-                                        </v-row>
 
                             </v-form>
                         </v-container>
@@ -308,16 +310,11 @@
 
             checkMainRoles (val) {
 
-
                     this.isInstructor = val.includes('instructor') && !this.editedItem.instructor
                     this.isPilot = val.includes('pilot') && !this.editedItem.pilot
                     this.isPacker = val.includes('packer') && !this.editedItem.packer
 
-                // } 
             },
-
-
-
 
 
             resetForm () {

@@ -11055,6 +11055,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -11143,7 +11145,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     checkMainRoles: function checkMainRoles(val) {
       this.isInstructor = val.includes('instructor') && !this.editedItem.instructor;
       this.isPilot = val.includes('pilot') && !this.editedItem.pilot;
-      this.isPacker = val.includes('packer') && !this.editedItem.packer; // } 
+      this.isPacker = val.includes('packer') && !this.editedItem.packer;
     },
     resetForm: function resetForm() {
       if (this.emailErrorMsg !== "") this.$refs.form.resetValidation();
@@ -44920,73 +44922,70 @@ var render = function() {
                                       },
                                       expression: "editedItem.tasks"
                                     }
-                                  }),
-                                  _vm._v(" "),
-                                  _vm._l(_vm.editedItem.tasks, function(task) {
-                                    return _vm.editedItem.tasks.length > 0
-                                      ? _c(
-                                          "v-row",
-                                          {
-                                            key: task.id,
-                                            staticClass:
-                                              "inline-numberfield-list",
-                                            attrs: { value: task.name }
-                                          },
-                                          [
-                                            _c(
-                                              "v-col",
-                                              { attrs: { cols: "6", md: "6" } },
-                                              [
-                                                _vm._v(
-                                                  " \n                                    " +
-                                                    _vm._s(task.name) +
-                                                    "\n                                    "
-                                                )
-                                              ]
-                                            ),
-                                            _vm._v(" "),
-                                            _c(
-                                              "v-col",
-                                              { attrs: { cols: "6", md: "6" } },
-                                              [
-                                                _c("v-text-field", {
-                                                  attrs: {
-                                                    type: "number",
-                                                    hint: task.type,
-                                                    rules: _vm.nameRules,
-                                                    required: "",
-                                                    "persistent-hint": "",
-                                                    "prepend-icon":
-                                                      "mdi-currency-usd"
-                                                  },
-                                                  model: {
-                                                    value: task.price,
-                                                    callback: function($$v) {
-                                                      _vm.$set(
-                                                        task,
-                                                        "price",
-                                                        _vm._n($$v)
-                                                      )
-                                                    },
-                                                    expression: "task.price"
-                                                  }
-                                                })
-                                              ],
-                                              1
-                                            )
-                                          ],
-                                          1
-                                        )
-                                      : _vm._e()
                                   })
                                 ],
-                                2
+                                1
                               )
                             ],
                             1
-                          )
+                          ),
+                          _vm._v(" "),
+                          _vm._l(_vm.editedItem.tasks, function(task) {
+                            return _vm.editedItem.tasks.length > 0
+                              ? _c(
+                                  "v-row",
+                                  {
+                                    key: task.id,
+                                    staticClass: "inline-numberfield-list",
+                                    attrs: { value: task.name }
+                                  },
+                                  [
+                                    _c(
+                                      "v-col",
+                                      { attrs: { cols: "2", md: "2" } },
+                                      [
+                                        _c("v-label", [
+                                          _vm._v(_vm._s(task.name))
+                                        ])
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c(
+                                      "v-col",
+                                      { attrs: { cols: "6", md: "6" } },
+                                      [
+                                        _c("v-text-field", {
+                                          attrs: {
+                                            type: "number",
+                                            hint: task.type,
+                                            rules: _vm.nameRules,
+                                            required: "",
+                                            "persistent-hint": "",
+                                            "prepend-icon": "mdi-currency-usd"
+                                          },
+                                          model: {
+                                            value: task.price,
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                task,
+                                                "price",
+                                                _vm._n($$v)
+                                              )
+                                            },
+                                            expression: "task.price"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              : _vm._e()
+                          })
                         ],
-                        1
+                        2
                       )
                     ],
                     1

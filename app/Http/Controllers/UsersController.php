@@ -60,14 +60,6 @@ class UsersController extends Controller
 
         $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
-
-        // $tasks = [];
-        // foreach ($request->tasks as $t) {
-        //     $tasks[$t['id']] = ['price' => $t['price']];
-        // }
-
-        // $user->tasks()->attach($tasks);
-
         return Bouncer::sync($user)->roles($request->roles);
     }
 
@@ -96,15 +88,6 @@ class UsersController extends Controller
         $user = User::find($id);
         $user->update($request->all());
 
-
-        // $tasks = [];
-        
-        // foreach ($request->tasks as $t) {
-        //     $tasks[$t['id']] = ['price' => $t['price']];
-        // }
-
-        // $user->tasks()->sync($tasks);
-
         $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
         return Bouncer::sync($user)->roles($request->roles);
@@ -116,8 +99,6 @@ class UsersController extends Controller
     {
          
         $user = User::find($id);
-        // $user->update($request->all());
-
 
         $tasks = [];
         
@@ -142,8 +123,6 @@ class UsersController extends Controller
 
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
 
-
-         //$tasks = [];
 
         if($instructor_id) {
 
@@ -176,10 +155,6 @@ class UsersController extends Controller
             
         }
 
-
-        // foreach ($request->tasks as $t) {
-        //     $tasks[$t['id']] = ['price' => $t['price']];
-        // }
 
         if ($autoTasks)
         { $user->tasks()->syncWithoutDetaching($autoTasks); }
