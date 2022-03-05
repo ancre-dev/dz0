@@ -15,9 +15,9 @@ class RemoveClientIdColumn extends Migration
     {
         
 
-        Schema::table('tasks', function (Blueprint $table) {
-            $table->dropColumn('client_id');
-        });
+        // Schema::table('tasks', function (Blueprint $table) {
+        //     $table->dropColumn('client_id');
+        // });
 
       
     }
