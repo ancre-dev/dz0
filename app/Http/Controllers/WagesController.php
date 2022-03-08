@@ -29,12 +29,7 @@ class WagesController extends Controller
         // $user = Auth()->user();
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
         
-        // if (Bouncer::is($user)->a('admin') )
-        // { 
-        // } else {
-
-          
-        // }
+      
         $cols = "w.user_id as user_id";
         $miscTasksCols = "";
 
@@ -111,13 +106,14 @@ class WagesController extends Controller
             LEFT OUTER JOIN 
 
             (SELECT  tu.user_id, 
-                SUM(IF(tu.task_id = 3,tu.price, 0)) as jumpPrice, 
-                SUM(IF(tu.task_id = 4,tu.price, 0)) as loadPrice,
-                SUM(IF(tu.task_id = 5,tu.price, 0)) as wcPrice,
-                SUM(IF(tu.task_id = 6,tu.price, 0)) as lbPrice,
-                SUM(IF(tu.task_id = 7,tu.price, 0)) as packPrice 
+                SUM(IF(t.name = 'jump',tu.price, 0)) as jumpPrice, 
+                SUM(IF(t.name = 'load',tu.price, 0)) as loadPrice,
+                SUM(IF(t.name = 'wc',tu.price, 0)) as wcPrice,
+                SUM(IF(t.name = 'lb',tu.price, 0)) as lbPrice,
+                SUM(IF(t.name = 'pack',tu.price, 0)) as packPrice 
             FROM task_user tu
-            WHERE tu.task_id IN (3, 4, 5, 6, 7)
+            LEFT JOIN tasks t ON t.id = tu.task_id
+            WHERE  t.type = 'auto'
             GROUP BY tu.user_id
             ) AS T ON T.user_id = u.id 
 
@@ -248,6 +244,10 @@ class WagesController extends Controller
 
     public function report(Request $request) {
 
-        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+        $filter = isset($request->filter) ? json_decode($request->filter) : null;
+
+        
+
+
     }
 }

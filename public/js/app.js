@@ -8819,7 +8819,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
+    this.$store.dispatch('fetchPackers');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packers'])), {}, {
     formTitle: function formTitle() {
@@ -11117,13 +11117,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    //if( this.users.length == 0 )
     this.$store.dispatch('fetchUsers');
-    if (this.roles.length == 0) this.$store.dispatch('fetchRoles');
-    if (this.instructors.length == 0) this.$store.dispatch('fetchInstructors');
-    if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
-    if (this.pilots.length == 0) this.$store.dispatch('fetchPilots'); //if (this.tasks.length == 0)
-
+    this.$store.dispatch('fetchRoles');
+    this.$store.dispatch('fetchInstructors');
+    this.$store.dispatch('fetchPackers');
+    this.$store.dispatch('fetchPilots');
     this.$store.dispatch('fetchTasks');
   },
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid', 'instructors', 'pilots', 'packers', 'tasks'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails', 'instructorObjs', 'pilotObjs', 'packerObjs'])), {}, {

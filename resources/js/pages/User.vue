@@ -258,28 +258,18 @@
         },
 
         mounted () {
-
-            //if( this.users.length == 0 )
+            
             this.$store.dispatch('fetchUsers')
-
-            if( this.roles.length == 0 )
             this.$store.dispatch('fetchRoles')
-
-            if (this.instructors.length == 0)
             this.$store.dispatch('fetchInstructors')
-
-            if (this.packers.length == 0)
-                this.$store.dispatch('fetchPackers')
-
-            if (this.pilots.length == 0)
-                this.$store.dispatch('fetchPilots')
-
-            //if (this.tasks.length == 0)
-                this.$store.dispatch('fetchTasks')
+            this.$store.dispatch('fetchPackers')
+            this.$store.dispatch('fetchPilots')
+            this.$store.dispatch('fetchTasks')
         },
 
 
         computed: {
+            
             ...mapState(['users','roles','uuid','instructors','pilots','packers','tasks']),
             ...mapGetters(['role_names','emails','instructorObjs','pilotObjs','packerObjs']),
 

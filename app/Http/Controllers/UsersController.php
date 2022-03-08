@@ -134,6 +134,9 @@ class UsersController extends Controller
              ->orWhere('name','lb')
              ->pluck('id');
 
+
+             $user->tasks()->syncWithoutDetaching($autoTasks); 
+
         }
 
         if( $pilot_id ) {
@@ -141,8 +144,9 @@ class UsersController extends Controller
             $pilot = Pilot::find($pilot_id)->first();
              $user->pilot()->save($pilot);
 
-
              $autoTasks = Task::where('name','load')->pluck('id');
+
+             $user->tasks()->syncWithoutDetaching($autoTasks); 
             
         }
 
@@ -152,12 +156,13 @@ class UsersController extends Controller
              $user->packer()->save($packer);
 
              $autoTasks = Task::where('name','pack')->pluck('id');
+
+             $user->tasks()->syncWithoutDetaching($autoTasks); 
             
         }
 
 
-        if ($autoTasks)
-        { $user->tasks()->syncWithoutDetaching($autoTasks); }
+        
 
 
     }

@@ -92,7 +92,7 @@
         },
 
         mounted () {
-            if( this.packers.length == 0 )
+            
             this.$store.dispatch('fetchPackers')
         },
 
@@ -156,7 +156,7 @@
 
                         this.packers.push(this.editedItem)
 
-                        this.close();
+                        this.close()
                         
                     })
                     .catch( err => {
@@ -175,7 +175,7 @@
                 axios.put('/api/packers/updateStatus/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                             
-                            this.close();
+                            this.close()
                             
                         })
                         .catch( err => {
