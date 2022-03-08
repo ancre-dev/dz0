@@ -55,18 +55,8 @@ import { mapState } from 'vuex'
     computed : {
 
       ...mapState(['rules'])
-      
 
     },
-
-    methods : {
-
-      // checkGate(gate) {
-      //         return this.rules.includes(gate)
-      //   },
-      
-
-    }
 
   }
 </script>

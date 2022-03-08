@@ -110,11 +110,14 @@ class WagesController extends Controller
              
             LEFT OUTER JOIN 
 
-            (SELECT SUM(IF(tu.task_id = 6,tu.price, 0)) as packPrice, tu.user_id,
-            SUM(IF(tu.task_id = 7,tu.price, 0)) as jumpPrice,
-            SUM(IF(tu.task_id = 10,tu.price, 0)) as loadPrice
+            (SELECT  tu.user_id, 
+                SUM(IF(tu.task_id = 3,tu.price, 0)) as jumpPrice, 
+                SUM(IF(tu.task_id = 4,tu.price, 0)) as loadPrice,
+                SUM(IF(tu.task_id = 5,tu.price, 0)) as wcPrice,
+                SUM(IF(tu.task_id = 6,tu.price, 0)) as lbPrice,
+                SUM(IF(tu.task_id = 7,tu.price, 0)) as packPrice 
             FROM task_user tu
-            WHERE tu.task_id IN (6, 7, 10)
+            WHERE tu.task_id IN (3, 4, 5, 6, 7)
             GROUP BY tu.user_id
             ) AS T ON T.user_id = u.id 
 

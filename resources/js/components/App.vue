@@ -22,10 +22,9 @@
             <v-icon>mdi-logout-variant</v-icon>
           </v-btn>
 
-          <!-- <v-divider vertical></v-divider> -->
+          
         </v-toolbar-items>
 
-       <!--  <v-app-bar-nav-icon></v-app-bar-nav-icon> -->
       </v-toolbar>
 
 
@@ -150,18 +149,21 @@ export default {
                          title: 'Wages',
                          //icon: 'perm_data_setting',
                          path: { name: 'wagesreport' },
+                         gate: 'users-mgmt',
                          
                        },
                        {
                          title: 'Totals by Person',
                          //icon: 'perm_data_setting',
                          path: { name: 'rangereport' },
+                         gate: 'users-mgmt',
                          
                        },
                        {
                          title: 'Totals by Date',
                          //icon: 'group',
                          path: { name: 'dailyreportrange' },
+                         gate: 'users-mgmt',
                          
                        },
                        {

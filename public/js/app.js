@@ -2281,7 +2281,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2342,19 +2341,22 @@ __webpack_require__.r(__webpack_exports__);
           //icon: 'perm_data_setting',
           path: {
             name: 'wagesreport'
-          }
+          },
+          gate: 'users-mgmt'
         }, {
           title: 'Totals by Person',
           //icon: 'perm_data_setting',
           path: {
             name: 'rangereport'
-          }
+          },
+          gate: 'users-mgmt'
         }, {
           title: 'Totals by Date',
           //icon: 'group',
           path: {
             name: 'dailyreportrange'
-          }
+          },
+          gate: 'users-mgmt'
         }, {
           title: 'Package Sales',
           //icon: 'person',
@@ -3790,11 +3792,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     }
   },
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rules'])),
-  methods: {// checkGate(gate) {
-    //         return this.rules.includes(gate)
-    //   },
-  }
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rules']))
 });
 
 /***/ }),
