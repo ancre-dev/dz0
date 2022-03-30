@@ -111010,15 +111010,14 @@ __webpack_require__.r(__webpack_exports__);
 /*!**********************************************!*\
   !*** ./resources/js/reports/WagesReport.vue ***!
   \**********************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _WagesReport_vue_vue_type_template_id_4403b061___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./WagesReport.vue?vue&type=template&id=4403b061& */ "./resources/js/reports/WagesReport.vue?vue&type=template&id=4403b061&");
 /* harmony import */ var _WagesReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./WagesReport.vue?vue&type=script&lang=js& */ "./resources/js/reports/WagesReport.vue?vue&type=script&lang=js&");
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _WagesReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _WagesReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -111048,7 +111047,7 @@ component.options.__file = "resources/js/reports/WagesReport.vue"
 /*!***********************************************************************!*\
   !*** ./resources/js/reports/WagesReport.vue?vue&type=script&lang=js& ***!
   \***********************************************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -111356,7 +111355,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
   }]
 });
 router.beforeEach(function (to, from, next) {
-  if (to.path !== '/login' && to.path !== '/register') {
+  if (to.path !== '/login' && to.path !== '/register' && to.path !== '/password/reset') {
     _store_index_js__WEBPACK_IMPORTED_MODULE_2__["default"].dispatch('getAbilities').then(function () {
       var gate = to.meta.gate;
 
