@@ -2847,6 +2847,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2859,6 +2865,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'component_type.name'
       }, {
+        text: 'Jumps',
+        align: 'start',
+        sortable: true,
+        value: 'jumpNumCheck'
+      }, {
         text: 'Number',
         align: 'start',
         sortable: true,
@@ -2868,16 +2879,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'SN'
-      }, {
-        text: 'Jumps Check',
+      }, // { text: 'Jumps Left', align: 'start', sortable: true, value: 'jumpsLeft' }, 
+      {
+        text: 'Next Inspection',
         align: 'start',
         sortable: true,
-        value: 'jumpNumCheck'
-      }, {
-        text: 'Jumps Left',
-        align: 'start',
-        sortable: true,
-        value: 'jumpsLeft'
+        value: 'nextInspectionDate'
       }, {
         text: 'Last Check',
         align: 'start',
@@ -2889,21 +2896,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'lastCheckNotes'
       }, {
-        text: 'Next Inspection',
-        align: 'start',
-        sortable: true,
-        value: 'nextInspectionDate'
-      }, {
         text: 'Description',
         align: 'start',
         sortable: true,
         value: 'description'
-      }, {
-        text: '',
-        align: 'start',
-        sortable: true,
-        value: 'status'
-      }],
+      } // { text: '', align: 'start', sortable: true, value: 'status' }                
+      ],
       filter: "",
       dialog: false,
       editedIndex: -1,
@@ -2933,7 +2931,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('fetchComponents');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs'])), {}, {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components', 'componentTypes', 'rigs'])), {}, {
+    // ...mapState(['']),
+    // ...mapState(['']),
     rigsDropBox: function rigsDropBox() {
       var allItems = [{
         id: null,
@@ -2952,6 +2952,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           var ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
           return ID == selectedRig;
         });
+      }
+    },
+    allExpandedComps: {
+      get: function get() {
+        return this.components || [];
+      },
+      set: function set() {
+        return [];
       }
     },
     formTitle: function formTitle() {
@@ -8094,6 +8102,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -10150,6 +10160,34 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10158,8 +10196,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   data: function data() {
     return {
-      headers: [//  
-      {
+      headers: [{
         text: 'Rig',
         align: 'start',
         sortable: true,
@@ -10174,17 +10211,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'start',
         sortable: true,
         value: 'jumps_left'
-      }, {
-        text: '',
-        align: 'start',
-        sortable: true,
-        value: 'status'
-      }, {
-        text: '',
-        align: 'start',
-        sortable: true,
-        value: 'actions'
-      }],
+      } // { text: '', align: 'start', sortable: true, value: 'status', },
+      // { text: '', align: 'start', sortable: true, value: 'actions', },
+      ],
       snackbar: false,
       snackbartext: "This Rig has Offline Components",
       dialog: false,
@@ -10232,7 +10261,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchRigs');
     this.$store.dispatch('fetchComponentTypes');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['componentTypes'])), {}, {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs', 'components', 'componentTypes'])), {}, {
+    expandedRigs: {
+      get: function get() {
+        return this.rigs;
+      },
+      set: function set(expanded) {
+        return expanded;
+      }
+    },
     available: function available() {
       return this.components.filter(function (c) {
         return c.rigs.length == 0;
@@ -13310,7 +13347,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow-y: scroll;\n}\n.v-avatar h3 { margin-bottom: 0\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.selectedJumps .v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n      max-width: 1400px;\n}\n}\n@media (max-width: 480px) {\n.load-summary { grid-template-columns: repeat(2, 1fr)\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Click here to drop a jumper\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
+exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow-y: scroll;\n}\n.v-avatar h3 { margin-bottom: 0\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.selectedJumps .v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n      max-width: 1400px;\n}\n}\n@media (max-width: 480px) {\n.fixed-bar { height: auto!important; background-color: #ccc;\n}\n.load-summary { grid-template-columns: repeat(2, 1fr)\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Click here to drop a jumper\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
 
 // exports
 
@@ -33788,28 +33825,16 @@ var render = function() {
           search: _vm.filter,
           headers: _vm.headers,
           items: _vm.componentsByRig,
-          "items-per-page": 25
+          "items-per-page": 25,
+          expanded: _vm.allExpandedComps,
+          "show-expand": ""
+        },
+        on: {
+          "update:expanded": function($event) {
+            _vm.allExpandedComps = $event
+          }
         },
         scopedSlots: _vm._u([
-          {
-            key: "item.type",
-            fn: function(ref) {
-              var item = ref.item
-              return [
-                _vm._v(
-                  "\n                " +
-                    _vm._s(item.component_type.name) +
-                    " - " +
-                    _vm._s(item.name) +
-                    " "
-                ),
-                _c("br"),
-                _vm._v(" "),
-                _c("small", [_vm._v("SN:")]),
-                _vm._v(" " + _vm._s(item.SN) + " \n            ")
-              ]
-            }
-          },
           {
             key: "item.lastInspectionDate",
             fn: function(ref) {
@@ -33858,86 +33883,97 @@ var render = function() {
             }
           },
           {
-            key: "item.status",
+            key: "expanded-item",
             fn: function(ref) {
+              var headers = ref.headers
               var item = ref.item
               return [
-                _c("v-switch", {
-                  attrs: {
-                    success: item.status == 1 ? true : false,
-                    inset: "",
-                    label: _vm.getSwitchLabel(item.status)
-                  },
-                  on: {
-                    change: function($event) {
-                      return _vm.updateStatus(item)
-                    }
-                  },
-                  model: {
-                    value: item.status,
-                    callback: function($$v) {
-                      _vm.$set(item, "status", $$v)
-                    },
-                    expression: "item.status"
-                  }
-                }),
-                _vm._v(" "),
                 _c(
-                  "v-btn",
+                  "td",
                   {
-                    staticClass: "blue--text",
-                    attrs: { icon: "", small: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.reset(item)
-                      }
-                    }
+                    staticClass: "expanded-actions",
+                    attrs: { colspan: headers.length }
                   },
                   [
-                    _c("v-icon", { attrs: { center: "" } }, [
-                      _vm._v("mdi-update")
-                    ])
-                  ],
-                  1
-                ),
-                _vm._v(" "),
-                _c(
-                  "v-btn",
-                  {
-                    attrs: { icon: "", small: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.edit(item)
+                    _c("v-switch", {
+                      attrs: {
+                        success: item.status == 1 ? true : false,
+                        inset: "",
+                        label: _vm.getSwitchLabel(item.status)
+                      },
+                      on: {
+                        change: function($event) {
+                          return _vm.updateStatus(item)
+                        }
+                      },
+                      model: {
+                        value: item.status,
+                        callback: function($$v) {
+                          _vm.$set(item, "status", $$v)
+                        },
+                        expression: "item.status"
                       }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { center: "" } }, [
-                      _vm._v("mdi-pencil")
-                    ])
-                  ],
-                  1
-                ),
-                _vm._v(" "),
-                _c(
-                  "v-btn",
-                  {
-                    attrs: {
-                      disabled: item.status == 1,
-                      icon: "",
-                      small: "",
-                      color: "red"
-                    },
-                    on: {
-                      click: function($event) {
-                        return _vm.deleteComponent(item.id)
-                      }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { center: "" } }, [
-                      _vm._v("mdi-delete-forever")
-                    ])
+                    }),
+                    _vm._v(" "),
+                    _c(
+                      "v-btn",
+                      {
+                        staticClass: "blue--text",
+                        attrs: { icon: "", small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.reset(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-update")
+                        ])
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-btn",
+                      {
+                        attrs: { icon: "", small: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.edit(item)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-pencil")
+                        ])
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-btn",
+                      {
+                        attrs: {
+                          disabled: item.status == 1,
+                          icon: "",
+                          small: "",
+                          color: "red"
+                        },
+                        on: {
+                          click: function($event) {
+                            return _vm.deleteComponent(item.id)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { center: "" } }, [
+                          _vm._v("mdi-delete-forever")
+                        ])
+                      ],
+                      1
+                    )
                   ],
                   1
                 )
@@ -33949,13 +33985,13 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                _vm._v(
-                  "\n            " +
-                    _vm._s(item.jumps || 0) +
-                    " / " +
-                    _vm._s(item.jumpNumCheck) +
-                    "\n        "
-                )
+                _c("b", [_vm._v(_vm._s(item.jumps || 0))]),
+                _vm._v(" / "),
+                _c("sub", [_vm._v(_vm._s(item.jumpNumCheck))]),
+                _vm._v(" "),
+                _c("small", { staticClass: "leftJumps" }, [
+                  _vm._v(_vm._s(item.jumpsLeft) + " left")
+                ])
               ]
             }
           }
@@ -43490,7 +43526,15 @@ var render = function() {
                 attrs: {
                   headers: _vm.headers,
                   items: _vm.rigs,
+                  expanded: _vm.expandedRigs,
+                  "item-key": "name",
+                  "show-expand": "",
                   "items-per-page": 20
+                },
+                on: {
+                  "update:expanded": function($event) {
+                    _vm.expandedRigs = $event
+                  }
                 },
                 scopedSlots: _vm._u([
                   {
@@ -43516,99 +43560,104 @@ var render = function() {
                     }
                   },
                   {
-                    key: "item.actions",
+                    key: "expanded-item",
                     fn: function(ref) {
+                      var headers = ref.headers
                       var item = ref.item
                       return [
                         _c(
-                          "v-btn",
+                          "td",
                           {
-                            attrs: { icon: "", small: "" },
-                            on: {
-                              click: function($event) {
-                                return _vm.edit(item)
-                              }
-                            }
+                            staticClass: "expanded-actions",
+                            attrs: { colspan: headers.length }
                           },
                           [
-                            _c("v-icon", { attrs: { center: "" } }, [
-                              _vm._v("mdi-pencil")
-                            ])
-                          ],
-                          1
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "v-btn",
-                          {
-                            attrs: {
-                              disabled: item.status == 1,
-                              icon: "",
-                              small: "",
-                              color: "red"
-                            },
-                            on: {
-                              click: function($event) {
-                                return _vm.deleteRig(item.id)
+                            _c("v-switch", {
+                              attrs: {
+                                disabled:
+                                  item.components.length <
+                                    _vm.componentTypes.length &&
+                                  item.status == 0,
+                                success: item.status == 1 ? true : false,
+                                inset: "",
+                                label: _vm.getSwitchLabel(item.status)
+                              },
+                              on: {
+                                change: function($event) {
+                                  return _vm.updateRigStatus(item)
+                                }
+                              },
+                              model: {
+                                value: item.status,
+                                callback: function($$v) {
+                                  _vm.$set(item, "status", $$v)
+                                },
+                                expression: "item.status"
                               }
-                            }
-                          },
-                          [
-                            _c("v-icon", { attrs: { center: "" } }, [
-                              _vm._v("mdi-delete-forever")
-                            ])
-                          ],
-                          1
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "v-btn",
-                          {
-                            staticClass: "blue--text",
-                            attrs: { icon: "", small: "" },
-                            on: {
-                              click: function($event) {
-                                return _vm.reset(item)
-                              }
-                            }
-                          },
-                          [
-                            _c("v-icon", { attrs: { center: "" } }, [
-                              _vm._v("mdi-update")
-                            ])
+                            }),
+                            _vm._v(" "),
+                            _c(
+                              "v-btn",
+                              {
+                                attrs: { icon: "", small: "" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.edit(item)
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { center: "" } }, [
+                                  _vm._v("mdi-pencil")
+                                ])
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-btn",
+                              {
+                                attrs: {
+                                  disabled: item.status == 1,
+                                  icon: "",
+                                  small: "",
+                                  color: "red"
+                                },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.deleteRig(item.id)
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { center: "" } }, [
+                                  _vm._v("mdi-delete-forever")
+                                ])
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-btn",
+                              {
+                                staticClass: "blue--text",
+                                attrs: { icon: "", small: "" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.reset(item)
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { center: "" } }, [
+                                  _vm._v("mdi-update")
+                                ])
+                              ],
+                              1
+                            )
                           ],
                           1
                         )
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.status",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c("v-switch", {
-                          attrs: {
-                            disabled:
-                              item.components.length <
-                                _vm.componentTypes.length && item.status == 0,
-                            success: item.status == 1 ? true : false,
-                            inset: "",
-                            label: _vm.getSwitchLabel(item.status)
-                          },
-                          on: {
-                            change: function($event) {
-                              return _vm.updateRigStatus(item)
-                            }
-                          },
-                          model: {
-                            value: item.status,
-                            callback: function($$v) {
-                              _vm.$set(item, "status", $$v)
-                            },
-                            expression: "item.status"
-                          }
-                        })
                       ]
                     }
                   }

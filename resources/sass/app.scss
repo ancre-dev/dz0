@@ -10,6 +10,14 @@
 @import '~@mdi/font/css/materialdesignicons.min.css';
 
 
+.expanded-actions {
+    text-align: right;
+    line-height: 5;
+}
+
+small.leftJumps { display: block; font-style: italic } 
+.expanded-actions .v-input--selection-controls.v-input { float : left; width : 50%; }
+
 .wagesForm thead tr th:first-child,
 .wagesForm tbody tr td:first-child
  {
@@ -98,6 +106,10 @@ hr.spacer { margin-bottom: 4em }
  .fixed-bar .inline-form { width: 100% }
 
  .filters .v-input { max-width: 19% }
+}
+
+.fixed-bar .v-toolbar__content, .fixed-bar .v-toolbar__extension {
+    height : auto!important;
 }
 
 div.dashboard { display: flex; flex-wrap: wrap; }

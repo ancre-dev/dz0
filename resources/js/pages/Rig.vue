@@ -8,9 +8,13 @@
             lg="4"
         >
         <v-btn @click="dialog = true" color="primary">Add Rig</v-btn>
+
             <v-data-table
                 :headers="headers"
                 :items="rigs"
+                :expanded.sync="expandedRigs"
+                item-key="name"
+                show-expand
                 :items-per-page="20"
                 class="elevation-1">
 
@@ -18,7 +22,7 @@
                     {{new Date(item.upcoming_inspection).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
                 </template>
 
-                <template v-slot:item.actions="{ item }">
+                <!-- <template v-slot:item.actions="{ item }">
             
                     <v-btn icon small @click="edit(item)">
                       <v-icon center>mdi-pencil</v-icon> 
@@ -29,15 +33,39 @@
                     <v-btn icon small class="blue--text" @click="reset(item)">
                       <v-icon center>mdi-update</v-icon>
                       </v-btn>
-                </template>
+                </template> -->
             
-                    <template v-slot:item.status="{ item }">
+                    <!-- <template v-slot:item.status="{ item }">
 
                         <v-switch :disabled="(item.components.length < componentTypes.length) && item.status == 0 " :success="item.status == 1 ? true : false" @change="updateRigStatus(item)"
                               v-model="item.status"
                               inset
                               :label="getSwitchLabel(item.status)"
                             ></v-switch>
+                    </template> -->
+
+                    <template v-slot:expanded-item="{ headers, item }">
+                      <td :colspan="headers.length" class="expanded-actions">
+                    
+                    <v-switch :disabled="(item.components.length < componentTypes.length) && item.status == 0 " :success="item.status == 1 ? true : false" @change="updateRigStatus(item)"
+                              v-model="item.status"
+                              inset
+                              :label="getSwitchLabel(item.status)"
+                            ></v-switch>   
+
+                        <v-btn icon small @click="edit(item)">
+                      <v-icon center>mdi-pencil</v-icon> 
+                    </v-btn>
+                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteRig(item.id)">
+                      <v-icon center>mdi-delete-forever</v-icon> 
+                    </v-btn>
+                    <v-btn icon small class="blue--text" @click="reset(item)">
+                      <v-icon center>mdi-update</v-icon>
+                      </v-btn>
+
+                       
+
+                      </td>
                     </template>
                 </v-data-table>
                 </v-col>
@@ -142,12 +170,12 @@
         data() {
             return {
                 headers: [
-                    //  
+                    
                     { text: 'Rig', align: 'start', sortable: true, value: 'rig', },
                     { text: 'Upcoming Inspection', align: 'start', sortable: true, value: 'upcoming_inspection', }, 
                     { text: 'Jumps Left', align: 'start', sortable: true, value: 'jumps_left', }, 
-                     { text: '', align: 'start', sortable: true, value: 'status', },
-                    { text: '', align: 'start', sortable: true, value: 'actions', },
+                    // { text: '', align: 'start', sortable: true, value: 'status', },
+                    // { text: '', align: 'start', sortable: true, value: 'actions', },
                 ],
 
                 snackbar : false,
@@ -203,10 +231,19 @@
         },
 
         computed: {
-            ...mapState(['rigs']),
-            ...mapState(['components']),
-            ...mapState(['componentTypes']),
+            ...mapState(['rigs','components','componentTypes']),
 
+
+
+            expandedRigs : {
+                get () {
+                    return this.rigs
+                },
+
+                set(expanded) {
+                    return expanded
+                }
+            },
 
             available() {
 
@@ -288,7 +325,7 @@
                     axios.put('/api/rigs/updateStatus/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                                             
-                                this.close();
+                                this.close()
                                             
                         })
                         .catch( err => {

@@ -425,6 +425,8 @@
 
 @media (max-width: 480px) {
 
+  .fixed-bar { height: auto!important; background-color: #ccc; }
+
 .load-summary { grid-template-columns: repeat(2, 1fr)  }
 
 }

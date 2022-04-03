@@ -10936,6 +10936,21 @@ a.text-dark:focus {
   }
 }
 
+.expanded-actions {
+  text-align: right;
+  line-height: 5;
+}
+
+small.leftJumps {
+  display: block;
+  font-style: italic;
+}
+
+.expanded-actions .v-input--selection-controls.v-input {
+  float: left;
+  width: 50%;
+}
+
 .wagesForm thead tr th:first-child,
 .wagesForm tbody tr td:first-child {
   display: none;
@@ -11080,6 +11095,11 @@ hr.spacer {
   .filters .v-input {
     max-width: 19%;
   }
+}
+
+.fixed-bar .v-toolbar__content,
+.fixed-bar .v-toolbar__extension {
+  height: auto !important;
 }
 
 div.dashboard {

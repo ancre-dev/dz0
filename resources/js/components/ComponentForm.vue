@@ -116,15 +116,16 @@
             :headers="headers"
             :items="componentsByRig"
             :items-per-page="25"
+            :expanded.sync="allExpandedComps"
+            show-expand
             class="elevation-1">
                 
 
-                <template v-slot:item.type="{ item }">
+               <!--  <template v-slot:item.type="{ item }">
                     {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} 
-                </template>
+                </template> -->
 
                 
-
                 <template v-slot:item.lastInspectionDate="{ item }">
                     <span v-if="item.lastInspectionDate">{{new Date(item.lastInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
                     
@@ -135,29 +136,34 @@
                     
                 </template>
 
-                <template v-slot:item.status="{ item }">
-                        <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
-                              v-model="item.status"
-                              inset
-                              :label="getSwitchLabel(item.status)"
-                        ></v-switch>
+                <template v-slot:expanded-item="{ headers, item }">
 
-                    <v-btn icon small class="blue--text" @click="reset(item)">
-                      <v-icon center>mdi-update</v-icon>
-                    </v-btn>
+                        <td :colspan="headers.length" class="expanded-actions">
 
-                    <v-btn icon small @click="edit(item)">
-                      <v-icon center>mdi-pencil</v-icon> 
-                    </v-btn>
-
-                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteComponent(item.id)">
-                      <v-icon center>mdi-delete-forever</v-icon> 
-                    </v-btn>
+                            <v-switch :success="item.status == 1 ? true : false" @change="updateStatus(item)"
+                                  v-model="item.status"
+                                  inset
+                                  :label="getSwitchLabel(item.status)"
+                            ></v-switch>
+                            
+                                                <v-btn icon small class="blue--text" @click="reset(item)">
+                                                  <v-icon center>mdi-update</v-icon>
+                                                </v-btn>
+                            
+                                                <v-btn icon small @click="edit(item)">
+                                                  <v-icon center>mdi-pencil</v-icon> 
+                                                </v-btn>
+                            
+                                                <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteComponent(item.id)">
+                                                  <v-icon center>mdi-delete-forever</v-icon> 
+                                                </v-btn>
+                        </td>
                 </template>
 
 
                 <template v-slot:item.jumpNumCheck="{item}">
-                {{item.jumps || 0 }} / {{item.jumpNumCheck}}
+                <b>{{item.jumps || 0 }}</b> / <sub>{{item.jumpNumCheck}}</sub>
+                <small class="leftJumps">{{item.jumpsLeft}} left</small>
             </template>
 
         </v-data-table>
@@ -178,17 +184,19 @@
                 //{ text: 'ID', align: 'start', sortable: true, value: 'id', }, 
                     // { text: ' ', align: 'start', sortable: true, value: 'type', }, 
                     { text: 'Type', align: 'start', sortable: true, value: 'component_type.name', }, 
+                    { text: 'Jumps', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
+                    
                     { text: 'Number', align: 'start', sortable: true, value: 'name', },
                     { text: 'SN', align: 'start', sortable: true, value: 'SN', },
-                    { text: 'Jumps Check', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
-                    { text: 'Jumps Left', align: 'start', sortable: true, value: 'jumpsLeft' }, 
-                     
+                    
+                    // { text: 'Jumps Left', align: 'start', sortable: true, value: 'jumpsLeft' }, 
+                    { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', }, 
                      { text: 'Last Check', align: 'start', sortable: true, value: 'lastInspectionDate', },
                      { text: 'Check Notes', align: 'start', sortable: true, value: 'lastCheckNotes', },
                     
-                     { text: 'Next Inspection', align: 'start', sortable: true, value: 'nextInspectionDate', },
+                     
                     { text: 'Description', align: 'start', sortable: true, value: 'description', },
-                    { text: '', align: 'start', sortable: true, value: 'status' }                    
+                    // { text: '', align: 'start', sortable: true, value: 'status' }                
                 ],
                 filter: "",
                 dialog: false,
@@ -230,9 +238,11 @@
 
 
         computed: {
-            ...mapState(['components']),
-            ...mapState(['componentTypes']),
-            ...mapState(['rigs']),
+            ...mapState(['components','componentTypes','rigs']),
+            // ...mapState(['']),
+            // ...mapState(['']),
+
+
 
             rigsDropBox() {
                 
@@ -265,6 +275,24 @@
                 }
 
             },
+
+
+            allExpandedComps : {
+
+
+                get()  {
+                    return this.components || []
+                },
+
+
+                set() {
+                    return []
+                }
+
+
+
+            },
+
 
             formTitle () {
                 return this.editedIndex === -1 ? 'New Component' : 'Edit Component'
