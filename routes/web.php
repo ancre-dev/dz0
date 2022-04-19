@@ -55,5 +55,9 @@ Route::get('/jumpCompleted', function () {
 Auth::routes();
 
 
+// Route::get('/{vue_capture?}', function () {
+//    return view('app');
+//  })->where('vue_capture', '[\/\w\.-]*');
+
 Route::get('/{any}','HomeController@index')->where('any', '.*');
 

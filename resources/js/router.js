@@ -168,7 +168,14 @@ let router = new VueRouter({
 router.beforeEach((to, from, next) => {
 
 
-    if ( to.path !== '/login' && to.path !== '/register' && to.path !== '/password/reset') {
+//console.log(to.path.startsWith('/password'))
+
+
+    if ( to.path !== '/login' && to.path !== '/register' && 
+
+        to.path.startsWith('/password') === false ) {
+
+        //to.path !== '/password/reset') {
 
         
         store.dispatch('getAbilities').then(() => {

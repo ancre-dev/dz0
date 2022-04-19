@@ -11,7 +11,12 @@
     </head>
     <body>
         <div class="flex-center position-ref full-height" id="app">
+            
+            
+            @if ( null !== Auth::user())
+
             <App :user='@json(Auth::user())' :roles='@json(Auth::user()->getRoles())'></App>
+            @endif
         </div>
         <script src="{{ mix('js/app.js') }}" ></script>
     </body>

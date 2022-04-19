@@ -111409,7 +111409,9 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
   }]
 });
 router.beforeEach(function (to, from, next) {
-  if (to.path !== '/login' && to.path !== '/register' && to.path !== '/password/reset') {
+  //console.log(to.path.startsWith('/password'))
+  if (to.path !== '/login' && to.path !== '/register' && to.path.startsWith('/password') === false) {
+    //to.path !== '/password/reset') {
     _store_index_js__WEBPACK_IMPORTED_MODULE_2__["default"].dispatch('getAbilities').then(function () {
       var gate = to.meta.gate;
 
