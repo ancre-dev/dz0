@@ -18,7 +18,7 @@
                                 item-text="rig"
                                 item-value="id"
                               ></v-select>
-                    <v-btn @click="dialog = true" color="primary" dark>Add Component</v-btn>
+            <v-btn @click="dialog = true" color="primary" dark>Add Component</v-btn>
           </fieldset>
             </v-toolbar>
 
@@ -117,14 +117,13 @@
             :items="componentsByRig"
             :items-per-page="25"
             :expanded.sync="allExpandedComps"
+            :item-class="row_classes" 
             show-expand
             class="elevation-1">
-                
 
                <!--  <template v-slot:item.type="{ item }">
                     {{item.component_type.name}} - {{item.name}} <br /> <small>SN:</small> {{ item.SN }} 
                 </template> -->
-
                 
                 <template v-slot:item.lastInspectionDate="{ item }">
                     <span v-if="item.lastInspectionDate">{{new Date(item.lastInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
@@ -132,7 +131,7 @@
                 </template>
 
                 <template v-slot:item.nextInspectionDate="{ item }">
-                    {{new Date(item.nextInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
+                    <span v-if="item.nextInspectionDate">{{new Date(item.nextInspectionDate).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
                     
                 </template>
 
@@ -146,24 +145,24 @@
                                   :label="getSwitchLabel(item.status)"
                             ></v-switch>
                             
-                                                <v-btn icon small class="blue--text" @click="reset(item)">
-                                                  <v-icon center>mdi-update</v-icon>
+                            <v-btn icon small class="blue--text" @click="reset(item)">
+                                <v-icon center>mdi-update</v-icon>
                                                 </v-btn>
                             
-                                                <v-btn icon small @click="edit(item)">
-                                                  <v-icon center>mdi-pencil</v-icon> 
+                            <v-btn icon small @click="edit(item)">
+                                <v-icon center>mdi-pencil</v-icon> 
                                                 </v-btn>
                             
-                                                <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteComponent(item.id)">
-                                                  <v-icon center>mdi-delete-forever</v-icon> 
+                            <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteComponent(item.id)">
+                                <v-icon center>mdi-delete-forever</v-icon> 
                                                 </v-btn>
                         </td>
                 </template>
 
 
                 <template v-slot:item.jumpNumCheck="{item}">
-                <b>{{item.jumps || 0 }}</b> / <sub>{{item.jumpNumCheck}}</sub>
-                <small class="leftJumps">{{item.jumpsLeft}} left</small>
+                <span class="jumpsCount"><b>{{item.jumps || 0 }}</b>/<small>{{item.jumpNumCheck}}</small></span>
+                <span v-if="item.jumpsLeft" class="jumpsCount">{{item.jumpsLeft}} left</span>
             </template>
 
         </v-data-table>
@@ -185,7 +184,7 @@
                     // { text: ' ', align: 'start', sortable: true, value: 'type', }, 
                     { text: 'Type', align: 'start', sortable: true, value: 'component_type.name', }, 
                     { text: 'Jumps', align: 'start', sortable: true, value: 'jumpNumCheck', }, 
-                    
+
                     { text: 'Number', align: 'start', sortable: true, value: 'name', },
                     { text: 'SN', align: 'start', sortable: true, value: 'SN', },
                     
@@ -239,9 +238,6 @@
 
         computed: {
             ...mapState(['components','componentTypes','rigs']),
-            // ...mapState(['']),
-            // ...mapState(['']),
-
 
 
             rigsDropBox() {
@@ -259,7 +255,8 @@
                 if( !this.selectedRig ) {
 
                 return this.components.filter(function(c) {
-                    return c.rigs.length == 0
+
+                    return c.rig_id == 0
                   })
 
                 } else {
@@ -268,8 +265,7 @@
                 
                     return this.components.filter(function(c) {
 
-                        const ID = c.rigs.length > 0 ? c.rigs[0].id : 0
-
+                        const ID = c.rig ? c.rig.id : 0
                         return ID == selectedRig
                       })
                 }
@@ -309,6 +305,31 @@
         
         methods: {
 
+            row_classes(item) {
+
+
+                
+            let InspDate = new Date(item.nextInspectionDate +'T23:59:00')
+
+                if ( InspDate.isWithinWeek() || (item.jumpsLeft && item.jumpsLeft <= 5 && item.jumpsLeft > 0) ) {
+
+
+                     return 'amber'
+
+                } else if ( InspDate.isPast() || item.jumpsLeft <= 0 ) {
+
+
+
+                  return 'red lighten-1'
+
+                } else {
+
+                    return ""
+                }
+
+           
+            },
+
             showSnack(item) {
                   this.$emit('showSnack', item)
 
@@ -320,11 +341,11 @@
                 this.editedItem = Object.assign({}, item)
 
 
-                const rid_id = item.rigs.length > 0 ? item.rigs[0].id : 0,
+                const rid_id = c.rig ? item.rig.id : 0,
 
                 offline = this.components.filter(function(c) {
 
-                        const rig_ID = c.rigs.length > 0 ? c.rigs[0].id : 0
+                        const rig_ID = c.rig ? c.rig.id : 0
                         return rig_ID == rid_id && c.status == 0
 
                       })
@@ -357,7 +378,7 @@
                                 })
                                }
 
-                            this.close();
+                            this.close()
                             
                         })
                         .catch( err => {
@@ -405,7 +426,7 @@
 
                                 Object.assign(this.components[this.editedIndex], this.editedItem)
                             
-                            this.close();
+                            this.close()
                             
                         })
                         .catch( err => {
@@ -425,7 +446,7 @@
                                 this.$store.dispatch('fetchComponents') 
                         
 
-                        this.close();
+                        this.close()
                         
                     })
                     .catch( err => {
@@ -464,8 +485,7 @@
                         this.editedItem.lastCheckNotes = checkNotes
 
 
-                        axios.put('/api/components/reset/' + this.editedItem.id, this.editedItem)
-                                                .then( response => {
+                        axios.put('/api/components/reset/' + this.editedItem.id, this.editedItem).then( response => {
                         
 
                         this.editedItem.nextInspectionDate = response.data.nextInspectionDate
@@ -474,24 +494,23 @@
                         this.editedItem.jumpsLeft = response.data.jumpsLeft
 
 
-
                             Object.assign(this.components[this.editedIndex], this.editedItem)
 
 
-                            if (this.editedItem.rigs.length > 0 )
+                            if (this.editedItem.rig.length > 0 )
                                 { this.$store.dispatch('fetchRigs') }
 
-                                            this.close();
+                                    this.close()
                                                     
-                                                })
-                                                .catch( err => {
-                                                    console.log( err )
-                                                })
+                                })
+                                    .catch( err => {
+                                        console.log( err )
+                                })
 
 
 
                   } else {
-                    console.log("Canceled by user");
+                    console.log("Canceled by user")
                   }
 
               }

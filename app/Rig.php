@@ -16,7 +16,7 @@ class Rig extends Model
 
     public function components()
 	{
-	    return $this->belongsToMany('App\Component');
+	    return $this->hasMany('App\Component');
 	}
 	
 }

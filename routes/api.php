@@ -20,7 +20,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('customers/{uuid}', 'CustomerController@store');
 // Route::put('users/checkUniqueEmail/{email}','UsersController@checkUniqueEmail');
-
+Route::apiResource('/components', 'ComponentController');
+Route::apiResource('/rigs','RigController');
 
  Route::group(['middleware' => ['auth:sanctum']], function() {
 
@@ -129,8 +130,8 @@ Route::post('customers/{uuid}', 'CustomerController@store');
     Route::apiResource('/aircraft_logs', 'AircraftLogController');
 
     Route::apiResource('/componentTypes', 'ComponentTypeController');
-    Route::apiResource('/components', 'ComponentController');
-    Route::apiResource('/rigs','RigController');
+    // Route::apiResource('/components', 'ComponentController');
+    //Route::apiResource('/rigs','RigController');
     Route::apiResource('/component_logs', 'ComponentLogController');
     Route::apiResource('/packing_jobs', 'PackingJobController');
     Route::apiResource('/packers', 'PackerController');

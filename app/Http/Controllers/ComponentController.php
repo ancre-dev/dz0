@@ -22,7 +22,12 @@ class ComponentController extends Controller
     public function index()
 
     {
-         return Component::with('component_type','rigs')->get();
+        //DB::enableQueryLog(); // Enable query log
+         return Component::with('component_type','rig')
+         ->orderBy('jumpsLeft','ASC')
+         ->orderBy('nextInspectionDate','ASC')
+         ->get();
+          //dd(DB::getQueryLog()); 
     }
 
 
@@ -34,9 +39,12 @@ class ComponentController extends Controller
         $packedRigs = collect($request->all())->each(function ($packedRig, $k) use($action){
 
              
-            $components = Component::whereHas('rigs', function (Builder $query) use ($packedRig, $action) {
-                $query->where('rigs.id', $packedRig['rig_id']);
-            })->get(); 
+            // $components = Component::whereHas('rigs', function (Builder $query) use ($packedRig, $action) {
+            //     $query->where('rigs.id', $packedRig['rig_id']);
+            // })->get(); 
+
+
+            $components = Component::where('rig_id','=',$packedRig['rig_id'])->get();
 
             $jobs = $packedRig['jobs'];
 

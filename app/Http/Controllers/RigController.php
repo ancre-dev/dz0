@@ -28,9 +28,12 @@ class RigController extends Controller
         
 
 
+       //return 
+
+       //return DB::table('rigs')
        return Rig::with('components')
-        ->leftJoin('component_rig','rigs.id','=','component_rig.rig_id')
-        ->leftJoin('components','component_rig.component_id','=','components.id')
+        //->leftJoin('rigs','rigs.id','=','components.rig_id')
+        ->leftJoin('components','components.rig_id','=','rigs.id')
         ->leftJoin('component_types','component_types.id','=','components.component_type_id')
         ->orderBy('components.nextInspectionDate','ASC')
         ->groupBy('rigs.id')
@@ -56,13 +59,9 @@ class RigController extends Controller
 
         $rig = Rig::create($request->all());
 
-        // $components =  DB::table('components') 
-        // ->whereIn("id",)->get();
 
-         $rig->components()->attach($request->componentIDs); 
+        Component::whereIn('id',$request->componentIDs)->update(['rig_id' => $rig->id]);
 
-        // $rig->refresh();
-        //return $rig->components();
         return $rig;
     }
 
@@ -88,7 +87,8 @@ class RigController extends Controller
     {
         $rig = Rig::find($id);
         $rig->update($request->all());
-        $rig->components()->sync($request->componentIDs);
+
+        Component::whereIn('id',$request->componentIDs)->update(['rig_id' => $id]);
 
         return $rig;
     }
@@ -115,7 +115,8 @@ class RigController extends Controller
 
         $today = date('Y-m-d');
 
-        return $rig->components()->where('jumpNumCheck','=',25)->each(function ($component, $k) 
+        //return $rig->components()->where('jumpNumCheck','=',25)
+        return Component::where('rig_id','=', $id )->each(function ($component, $k) 
 
             use($today, $lastCheckNotes) {        
 
@@ -246,7 +247,9 @@ class RigController extends Controller
     {
         $rig = Rig::find($id);
 
-        $rig->components()->detach();
+        //$rig->components()->detach();
+        Component::where('rig_id','=',$id)->update(['rig_id' => 0]);
+        
         return $rig->destroy($id);
     }
 }

@@ -54,5 +54,6 @@ Route::get('/jumpCompleted', function () {
 
 Auth::routes();
 
+
 Route::get('/{any}','HomeController@index')->where('any', '.*');
 

@@ -18,31 +18,10 @@
                 :items-per-page="20"
                 class="elevation-1">
 
-                <template v-slot:item.upcoming_inspection="{ item }">                
-                    {{new Date(item.upcoming_inspection).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}
+                <template v-slot:item.upcoming_inspection="{ item }">  
+
+                    <span v-if="item.upcoming_inspection">{{new Date(item.upcoming_inspection).toLocaleString("en-AU",  { timeZone : "UTC", year: 'numeric', month: 'short', day: 'numeric' })}}</span>
                 </template>
-
-                <!-- <template v-slot:item.actions="{ item }">
-            
-                    <v-btn icon small @click="edit(item)">
-                      <v-icon center>mdi-pencil</v-icon> 
-                    </v-btn>
-                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteRig(item.id)">
-                      <v-icon center>mdi-delete-forever</v-icon> 
-                    </v-btn>
-                    <v-btn icon small class="blue--text" @click="reset(item)">
-                      <v-icon center>mdi-update</v-icon>
-                      </v-btn>
-                </template> -->
-            
-                    <!-- <template v-slot:item.status="{ item }">
-
-                        <v-switch :disabled="(item.components.length < componentTypes.length) && item.status == 0 " :success="item.status == 1 ? true : false" @change="updateRigStatus(item)"
-                              v-model="item.status"
-                              inset
-                              :label="getSwitchLabel(item.status)"
-                            ></v-switch>
-                    </template> -->
 
                     <template v-slot:expanded-item="{ headers, item }">
                       <td :colspan="headers.length" class="expanded-actions">
@@ -52,18 +31,18 @@
                               inset
                               :label="getSwitchLabel(item.status)"
                             ></v-switch>   
-
-                        <v-btn icon small @click="edit(item)">
-                      <v-icon center>mdi-pencil</v-icon> 
-                    </v-btn>
-                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteRig(item.id)">
-                      <v-icon center>mdi-delete-forever</v-icon> 
-                    </v-btn>
                     <v-btn icon small class="blue--text" @click="reset(item)">
                       <v-icon center>mdi-update</v-icon>
                       </v-btn>
 
-                       
+                    <v-btn icon small @click="edit(item)">
+                      <v-icon center>mdi-pencil</v-icon> 
+                    </v-btn>
+
+                    <v-btn :disabled="item.status == 1" icon small color="red" @click="deleteRig(item.id)">
+                      <v-icon center>mdi-delete-forever</v-icon> 
+                    </v-btn>
+                    
 
                       </td>
                     </template>
@@ -227,6 +206,7 @@
 
         mounted () {
             this.$store.dispatch('fetchRigs')
+            // this.$store.dispatch('fetchComponents')
             this.$store.dispatch('fetchComponentTypes')
         },
 
@@ -248,7 +228,7 @@
             available() {
 
             return this.components.filter(function(c) {
-                return c.rigs.length == 0
+                return c.rig_id == 0
               }) 
 
 
@@ -261,7 +241,7 @@
                 
                 return this.components.filter(function(c) {
 
-                    const ID = c.rigs.length > 0 ? c.rigs[0].id : 0
+                    const ID = c.rig.length > 0 ? c.rig[0].id : 0
                     return ID == rig_id
                 })
 
@@ -304,7 +284,7 @@
 
                 const offline = this.components.filter(function(c) {
 
-                    const ID = c.rigs.length > 0 ? c.rigs[0].id : 0
+                    const ID = c.rig_id != 0 ? c.rig_id : 0
 
                     return ID == item.id && c.status == 0
                 })
@@ -394,7 +374,6 @@
 
 
                 this.editedItem.client_id = this.$store.state.uuid
-
                 this.editedItem.componentIDs  = Object.values(this.selComponents) 
 
 
@@ -416,7 +395,7 @@
                         this.$store.dispatch('fetchRigs')
                         this.$store.dispatch('fetchComponents')
                             
-                        this.close();
+                        this.close()
                             
                     })
                         .catch( err => {
@@ -427,18 +406,13 @@
                 } else {
 
                     this.editedItem.name = this.editedItem.name ? this.editedItem.name : " "
-
-
-
-
-
                     axios.post('/api/rigs', this.editedItem)
                     .then( response => {
 
                             this.$store.dispatch('fetchComponents')
                             this.$store.dispatch('fetchRigs')
 
-                        this.close();
+                        this.close()
                         
                     })
                     .catch( err => {
@@ -479,17 +453,16 @@
 
 
                         axios.put('/api/rigs/reset/' + this.editedItem.id, this.editedItem)
-                                                .then( response => {
+                            .then( response => {
                             
-                                 this.$store.dispatch('fetchRigs') 
-                                 this.$store.dispatch('fetchComponents')
+                                this.$store.dispatch('fetchRigs') 
+                                this.$store.dispatch('fetchComponents')
 
-                                    this.close();
+                                this.close()
                                                     
-                                                })
-                                                .catch( err => {
-                                                    console.log( err )
-                                                })
+                        }).catch( err => {
+                            console.log( err )
+                        })
 
 
 

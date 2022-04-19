@@ -1,10 +1,6 @@
 import Vue from 'vue'
 import router from './router'
 import store from './store'
-
-// import { abilitiesPlugin } from '@casl/vue';
-// import ability from './services/ability';
-
 import Vuetify from 'vuetify'
 
 
@@ -14,25 +10,38 @@ window.Vue = require('vue');
 Vue.config.productionTip = false
 
 Vue.use(Vuetify)
-// Vue.use(abilitiesPlugin, store.getters.ability)
+
+Date.prototype.isWithinWeek = function (txtDate){
+  
+  var today = new Date(),
+   nextWeek = Date.parse(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7))
+
+
+  if (Date.parse(this) >= Date.parse(today) && Date.parse(this) <= nextWeek) {
+    return true 
+  } else {
+    return false
+  }
+
+}
 
 Date.prototype.addDays = function (days) {
   let date = new Date(this.valueOf());
   date.setDate(date.getDate() + days);
-  return date;
+  return date
 }
 
 
 
 Date.prototype.yyyymmdd = function() {
-  var mm = this.getMonth() + 1; // getMonth() is zero-based
-  var dd = this.getDate();
+  var mm = this.getMonth() + 1, // getMonth() is zero-based
+   dd = this.getDate();
 
   return [this.getFullYear(),
           (mm>9 ? '' : '0') + mm,
           (dd>9 ? '' : '0') + dd
          ].join('-');
-};
+}
 
 
 Date.prototype.isToday = function () {
@@ -40,16 +49,16 @@ Date.prototype.isToday = function () {
     const today = new Date()
 
     return this.getDate() === today.getDate() &&
-    this.getMonth() === today.getMonth() &&
-    this.getFullYear() === today.getFullYear();
-};
+          this.getMonth() === today.getMonth() &&
+        this.getFullYear() === today.getFullYear()
+}
 
 
 Date.prototype.isPast = function () {
 
     const today = new Date()
     return this.getTime() < today.getTime()
-};
+}
 
 Vue.mixin({
   methods: {
@@ -60,8 +69,8 @@ Vue.mixin({
             },
 
         getHeaders(items) {
-              let s = new Set();
-              var f;
+              let s = new Set()
+              var f
 
 
               items.forEach(item => {
@@ -134,14 +143,14 @@ Vue.mixin({
         var d = new Date(date),
             month = '' + (d.getMonth() + 1),
             day = '' + d.getDate(),
-            year = d.getFullYear();
+            year = d.getFullYear()
 
         if (month.length < 2) 
-            month = '0' + month;
+            month = '0' + month
         if (day.length < 2) 
-            day = '0' + day;
+            day = '0' + day
 
-        return [year, month, day].join('-');
+        return [year, month, day].join('-')
     },
 
     getInitials(name) {

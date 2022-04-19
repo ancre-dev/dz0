@@ -10,12 +10,16 @@
 @import '~@mdi/font/css/materialdesignicons.min.css';
 
 
-.expanded-actions {
+.theme--light.v-data-table>.v-data-table__wrapper>table>tbody>tr:not(:last-child)>td:last-child.expanded-actions, .expanded-actions {
     text-align: right;
     line-height: 5;
+    border-bottom: 1px solid #999;
 }
 
-small.leftJumps { display: block; font-style: italic } 
+span.leftJumps { display: block; font-style: italic } 
+
+span.jumpsCount{ display:block; min-width : 4em }
+
 .expanded-actions .v-input--selection-controls.v-input { float : left; width : 50%; }
 
 .wagesForm thead tr th:first-child,

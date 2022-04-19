@@ -2852,7 +2852,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -2932,8 +2931,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchComponents');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['components', 'componentTypes', 'rigs'])), {}, {
-    // ...mapState(['']),
-    // ...mapState(['']),
     rigsDropBox: function rigsDropBox() {
       var allItems = [{
         id: null,
@@ -2944,12 +2941,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     componentsByRig: function componentsByRig() {
       if (!this.selectedRig) {
         return this.components.filter(function (c) {
-          return c.rigs.length == 0;
+          return c.rig_id == 0;
         });
       } else {
         var selectedRig = this.selectedRig;
         return this.components.filter(function (c) {
-          var ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+          var ID = c.rig ? c.rig.id : 0;
           return ID == selectedRig;
         });
       }
@@ -2972,6 +2969,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    row_classes: function row_classes(item) {
+      var InspDate = new Date(item.nextInspectionDate + 'T23:59:00');
+
+      if (InspDate.isWithinWeek() || item.jumpsLeft && item.jumpsLeft <= 5 && item.jumpsLeft > 0) {
+        return 'amber';
+      } else if (InspDate.isPast() || item.jumpsLeft <= 0) {
+        return 'red lighten-1';
+      } else {
+        return "";
+      }
+    },
     showSnack: function showSnack(item) {
       this.$emit('showSnack', item);
     },
@@ -2980,9 +2988,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       this.editedIndex = this.components.indexOf(item);
       this.editedItem = Object.assign({}, item);
-      var rid_id = item.rigs.length > 0 ? item.rigs[0].id : 0,
+      var rid_id = c.rig ? item.rig.id : 0,
           offline = this.components.filter(function (c) {
-        var rig_ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+        var rig_ID = c.rig ? c.rig.id : 0;
         return rig_ID == rid_id && c.status == 0;
       });
       this.editedItem.updateRig = true;
@@ -3078,7 +3086,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           _this5.editedItem.jumpsLeft = response.data.jumpsLeft;
           Object.assign(_this5.components[_this5.editedIndex], _this5.editedItem);
 
-          if (_this5.editedItem.rigs.length > 0) {
+          if (_this5.editedItem.rig.length > 0) {
             _this5.$store.dispatch('fetchRigs');
           }
 
@@ -10167,27 +10175,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10258,7 +10245,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchRigs');
+    this.$store.dispatch('fetchRigs'); // this.$store.dispatch('fetchComponents')
+
     this.$store.dispatch('fetchComponentTypes');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['rigs', 'components', 'componentTypes'])), {}, {
@@ -10272,13 +10260,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     available: function available() {
       return this.components.filter(function (c) {
-        return c.rigs.length == 0;
+        return c.rig_id == 0;
       });
     },
     componentsByRig: function componentsByRig() {
       var rig_id = this.editedItem.id;
       return this.components.filter(function (c) {
-        var ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+        var ID = c.rig.length > 0 ? c.rig[0].id : 0;
         return ID == rig_id;
       });
     },
@@ -10302,7 +10290,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this = this;
 
       var offline = this.components.filter(function (c) {
-        var ID = c.rigs.length > 0 ? c.rigs[0].id : 0;
+        var ID = c.rig_id != 0 ? c.rig_id : 0;
         return ID == item.id && c.status == 0;
       });
 
@@ -13347,7 +13335,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow-y: scroll;\n}\n.v-avatar h3 { margin-bottom: 0\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.selectedJumps .v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n      max-width: 1400px;\n}\n}\n@media (max-width: 480px) {\n.fixed-bar { height: auto!important; background-color: #ccc;\n}\n.load-summary { grid-template-columns: repeat(2, 1fr)\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Click here to drop a jumper\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
+exports.push([module.i, "\n.v-bottom-sheet.v-dialog { overflow-y: scroll;\n}\n.v-avatar h3 { margin-bottom: 0\n}\n.v-bottom-sheet h2 { display: inline;\n}\n.load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em\n}\n.v-card .v-list-item div {\n  list-style: none; text-align: left; padding-left: 0; width: 100%\n}\n.v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%;\n}\n.selectedJumps .v-list-item span { display: block;\n}\nspan.instructorName { font-style: italic;\n}\n.checkedin .v-list-item { padding: 0\n}\n.container.container--fluid { padding-left:  0; padding-right: 0\n}\n@media (min-width: 1200px) {\n.container {\n      max-width: 1400px;\n}\n}\n@media (max-width: 678px) {\n.fixed-bar { height: auto!important; background-color: #ccc;\n}\n.load-summary { grid-template-columns: repeat(2, 1fr)\n}\n}\n.load_info {\n  text-align: left;\n}\n.load_info span, .load_info time { display: block; text-align: left;\n}\n.load_info .v-chip__content { font-weight: bold\n}\ntime { display: block; text-align: left;  line-height: 1.5; padding: 0.5em 0\n}\n.load_info span:before, time:before {\n    font-size: 83%;\n    top: -5px;\n}\n.load_info li { width: 50%;\n}\n.depart:before { content: \"Departed: \"\n}\n.land:before { content: \"Landed: \"\n}\n.v-slide-group__content { border: 1px dotted #FFFFFF\n}\n.v-slide-group__content:empty, .v-slide-group__content:empty:hover{ min-height: 4vh;\n}\n.v-slide-group__content:empty:before, .v-slide-group__content:empty:hover {  content: \"Click here to drop a jumper\"; color: #999; text-indent: 1em;\n}\n.deep-purple .v-slide-group__content:empty:before { color: #FFFFFF\n}\n.load-title .v-toolbar__title { color: #FFFFFF\n}\n.float-right { float: right;\n}\n.v-chip.v-size--default { height: inherit;\n}\n.v-card p { text-align: left;\n}\nh4 .v-btn:not(.v-btn--round).v-size--small { min-width: auto; padding: 0 3px;\n}\nh4 { text-align: right;\n}\n.landed_group button.v-chip__close { display: none;\n}\n.landed_group .v-chip--disabled { opacity: 1\n}\n.fixed-bar {\n  position: sticky;\n  position: -webkit-sticky; /* for Safari */\n  top: 6em;\n  z-index: 2;\n}\n.selectedJumps.fixed-bar {\n  top: 12em;\n}\n.v-item-group .col-12.minified.hidden {\n  display: none;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 600ms, visibility 600ms;\n}\n.v-item-group .col-12.minified {\n  display: block;\n  opacity: 1;\n  visibility: visible;\n}\n", ""]);
 
 // exports
 
@@ -33827,6 +33815,7 @@ var render = function() {
           items: _vm.componentsByRig,
           "items-per-page": 25,
           expanded: _vm.allExpandedComps,
+          "item-class": _vm.row_classes,
           "show-expand": ""
         },
         on: {
@@ -33864,21 +33853,22 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                _vm._v(
-                  "\n                " +
-                    _vm._s(
-                      new Date(item.nextInspectionDate).toLocaleString(
-                        "en-AU",
-                        {
-                          timeZone: "UTC",
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric"
-                        }
+                item.nextInspectionDate
+                  ? _c("span", [
+                      _vm._v(
+                        _vm._s(
+                          new Date(
+                            item.nextInspectionDate
+                          ).toLocaleString("en-AU", {
+                            timeZone: "UTC",
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric"
+                          })
+                        )
                       )
-                    ) +
-                    "\n                \n            "
-                )
+                    ])
+                  : _vm._e()
               ]
             }
           },
@@ -33985,13 +33975,17 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                _c("b", [_vm._v(_vm._s(item.jumps || 0))]),
-                _vm._v(" / "),
-                _c("sub", [_vm._v(_vm._s(item.jumpNumCheck))]),
+                _c("span", { staticClass: "jumpsCount" }, [
+                  _c("b", [_vm._v(_vm._s(item.jumps || 0))]),
+                  _vm._v("/"),
+                  _c("small", [_vm._v(_vm._s(item.jumpNumCheck))])
+                ]),
                 _vm._v(" "),
-                _c("small", { staticClass: "leftJumps" }, [
-                  _vm._v(_vm._s(item.jumpsLeft) + " left")
-                ])
+                item.jumpsLeft
+                  ? _c("span", { staticClass: "jumpsCount" }, [
+                      _vm._v(_vm._s(item.jumpsLeft) + " left")
+                    ])
+                  : _vm._e()
               ]
             }
           }
@@ -43542,20 +43536,22 @@ var render = function() {
                     fn: function(ref) {
                       var item = ref.item
                       return [
-                        _vm._v(
-                          "                \n                    " +
-                            _vm._s(
-                              new Date(
-                                item.upcoming_inspection
-                              ).toLocaleString("en-AU", {
-                                timeZone: "UTC",
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric"
-                              })
-                            ) +
-                            "\n                "
-                        )
+                        item.upcoming_inspection
+                          ? _c("span", [
+                              _vm._v(
+                                _vm._s(
+                                  new Date(
+                                    item.upcoming_inspection
+                                  ).toLocaleString("en-AU", {
+                                    timeZone: "UTC",
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric"
+                                  })
+                                )
+                              )
+                            ])
+                          : _vm._e()
                       ]
                     }
                   },
@@ -43599,6 +43595,25 @@ var render = function() {
                             _c(
                               "v-btn",
                               {
+                                staticClass: "blue--text",
+                                attrs: { icon: "", small: "" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.reset(item)
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { center: "" } }, [
+                                  _vm._v("mdi-update")
+                                ])
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-btn",
+                              {
                                 attrs: { icon: "", small: "" },
                                 on: {
                                   click: function($event) {
@@ -43632,25 +43647,6 @@ var render = function() {
                               [
                                 _c("v-icon", { attrs: { center: "" } }, [
                                   _vm._v("mdi-delete-forever")
-                                ])
-                              ],
-                              1
-                            ),
-                            _vm._v(" "),
-                            _c(
-                              "v-btn",
-                              {
-                                staticClass: "blue--text",
-                                attrs: { icon: "", small: "" },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.reset(item)
-                                  }
-                                }
-                              },
-                              [
-                                _c("v-icon", { attrs: { center: "" } }, [
-                                  _vm._v("mdi-update")
                                 ])
                               ],
                               1
@@ -107736,8 +107732,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 
 
- // import { abilitiesPlugin } from '@casl/vue';
-// import ability from './services/ability';
 
 
 
@@ -107745,7 +107739,18 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 window.Vue = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.config.productionTip = false;
-vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuetify__WEBPACK_IMPORTED_MODULE_3___default.a); // Vue.use(abilitiesPlugin, store.getters.ability)
+vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuetify__WEBPACK_IMPORTED_MODULE_3___default.a);
+
+Date.prototype.isWithinWeek = function (txtDate) {
+  var today = new Date(),
+      nextWeek = Date.parse(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7));
+
+  if (Date.parse(this) >= Date.parse(today) && Date.parse(this) <= nextWeek) {
+    return true;
+  } else {
+    return false;
+  }
+};
 
 Date.prototype.addDays = function (days) {
   var date = new Date(this.valueOf());
@@ -107754,9 +107759,9 @@ Date.prototype.addDays = function (days) {
 };
 
 Date.prototype.yyyymmdd = function () {
-  var mm = this.getMonth() + 1; // getMonth() is zero-based
-
-  var dd = this.getDate();
+  var mm = this.getMonth() + 1,
+      // getMonth() is zero-based
+  dd = this.getDate();
   return [this.getFullYear(), (mm > 9 ? '' : '0') + mm, (dd > 9 ? '' : '0') + dd].join('-');
 };
 
