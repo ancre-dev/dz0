@@ -2280,7 +2280,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2326,7 +2325,7 @@ __webpack_require__.r(__webpack_exports__);
         },
         gate: 'sales-access'
       }, {
-        title: 'Rigs',
+        title: 'Gear Tracking',
         icon: 'mdi-folder-cog-outline',
         path: {
           name: 'rigs'

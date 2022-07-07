@@ -31,7 +31,6 @@
     </v-app-bar>
 
     <v-navigation-drawer v-model="drawer" app>
-
             
         <v-btn block to="/home" v-if="inSettings">
             <v-icon>mdi-keyboard-backspace</v-icon> &nbsp; Back
@@ -130,7 +129,7 @@ export default {
 
                     {
 
-                     title: 'Rigs',
+                     title: 'Gear Tracking',
                      icon: 'mdi-folder-cog-outline',
                      path: { name: 'rigs' },
                      gate: 'gear-tracking-access',
