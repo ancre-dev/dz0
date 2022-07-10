@@ -2147,7 +2147,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         // this.editedResource = Object.assign({}, item)
         this.editedResource.qty = qty;
         this.editedResource.resource_id = item.id;
-        axios.post('/api/resource_logs/', this.editedResource).then(function (response) {
+        axios.post('/api/resource_logs', this.editedResource).then(function (response) {
           _this.$store.dispatch('fetchResources');
         });
       } else {
@@ -10880,6 +10880,7 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -44720,7 +44721,7 @@ var render = function() {
                                           })
                                         : _vm._e(),
                                       _vm._v(" "),
-                                      (_vm.editedIndex > -1 && !_vm.isAdmin) ||
+                                      _vm.editedIndex > -1 ||
                                       _vm.editedIndex === -1
                                         ? _c("v-select", {
                                             attrs: {

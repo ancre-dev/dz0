@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Resource extends Model
 {
-    protected $fillable = ['name','unit','qty','category','client_id'];
+    protected $fillable = ['name','unit','qty','category'];
 
 
     public function client()

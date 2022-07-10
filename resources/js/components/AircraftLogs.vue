@@ -221,7 +221,7 @@
                         this.editedResource.qty = qty 
                         this.editedResource.resource_id = item.id
 
-                        axios.post('/api/resource_logs/', this.editedResource)
+                        axios.post('/api/resource_logs', this.editedResource)
                                                 .then( response => {
                         
                         this.$store.dispatch('fetchResources')

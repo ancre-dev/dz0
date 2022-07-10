@@ -9,7 +9,7 @@ class Rig extends Model
 
 	// ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
 	
-    protected $fillable = ["name","status","client_id"];
+    protected $fillable = ["name","status"];
 
 
 

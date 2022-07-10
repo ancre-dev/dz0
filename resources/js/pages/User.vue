@@ -37,7 +37,8 @@
                                                 persistent-hint
                                                 v-model="editedItem.password"
                                                 :rules="passwordRules" counter required></v-text-field>
-                                                      <v-select v-if="(editedIndex > -1 && !isAdmin) || editedIndex === -1"
+                                                 <!-- && !isAdmin -->
+                                                      <v-select v-if="(editedIndex > -1) || editedIndex === -1"
                                                                                   v-model="editedItem.roles"
                                                                                   :items="roles"
                                                 

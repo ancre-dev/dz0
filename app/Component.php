@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Component extends Model
 {
-    protected $fillable = ["name", "component_type_id","type", "SN", "madeDate", "jumpNumCheck","jumps","jumpsLeft", "interval", "intervalType","description","status","lastInspectionDate","lastCheckNotes","nextInspectionDate"];
+    protected $fillable = ["name", "component_type_id","type", "SN", "madeDate", "jumpNumCheck","jumps","jumpsLeft", "interval", "intervalType","description","status","lastInspectionDate","lastCheckNotes","nextInspectionDate","rig_id"];
 
 
 	public function rig()
