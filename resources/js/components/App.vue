@@ -325,7 +325,7 @@ export default {
     created() {
 
         this.$store.state.user = this.user
-        this.$store.state.uuid = this.user.client_id
+        this.$store.state.uuid = "5f7f5299-b4a9-4995-9b25-531a402e32f8"
         this.$store.state.user.roles = this.roles
 
         
