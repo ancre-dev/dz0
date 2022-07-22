@@ -7,6 +7,7 @@ use App\Instructor;
 use App\Task;
 use Bouncer;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 
@@ -57,6 +58,7 @@ class UsersController extends Controller
             'client_id' => $request->client_id,
             'password' => Hash::make($request->password),
         ]);
+
 
         $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
@@ -124,10 +126,12 @@ class UsersController extends Controller
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
 
 
+
         if($instructor_id) {
 
-            $instructor = Instructor::find($instructor_id)->first();
-             $user->instructor()->save($instructor);
+
+            $instructor = Instructor::find($instructor_id);
+            $instructor->user()->associate($user)->save();
 
              $autoTasks = Task::where('name','jump')
              ->orWhere('name','wc')
@@ -141,19 +145,19 @@ class UsersController extends Controller
 
         if( $pilot_id ) {
 
-            $pilot = Pilot::find($pilot_id)->first();
-             $user->pilot()->save($pilot);
 
-             $autoTasks = Task::where('name','load')->pluck('id');
+            $pilot = Pilot::find($pilot_id);
+            $pilot->user()->associate($user)->save();
 
-             $user->tasks()->syncWithoutDetaching($autoTasks); 
+            $autoTasks = Task::where('name','load')->pluck('id');
+            $user->tasks()->syncWithoutDetaching($autoTasks); 
             
         }
 
         if( $packer_id ) {
 
-            $packer = Packer::find($packer_id)->first();
-             $user->packer()->save($packer);
+            $packer = Packer::find($packer_id);
+            $packer->user()->associate($packer)->save();
 
              $autoTasks = Task::where('name','pack')->pluck('id');
 
