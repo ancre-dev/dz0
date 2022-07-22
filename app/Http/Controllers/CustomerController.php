@@ -7,6 +7,8 @@ use App\Product;
 use App\Jump;
 use App\Load;
 use App\Client;
+use App\Merch;
+
 use Illuminate\Http\Request;
 use mikehaertl\pdftk\Pdf;  
 use Illuminate\Support\Facades\Auth;
@@ -472,35 +474,17 @@ class CustomerController extends Controller
     public function void(Request $request, $id)
     {
 
-        $customer = Customer::find($id);
-
         $merch_id = $request->item["id"];
-            
-
-            $affected = DB::table('bills')
-                ->where('merch_id', '=', $request->item["id"])
-                ->where('customer_id', '=', $id)->get();
-
-
-            $affected =  $affected->update([
-                'paymentStatus' => 'refunded',
-                'price' => -$affected->price
-
-            ]);
-
-
-
-        //IF im just removing from cart at checkin
-
-            $stock = DB::table('merches')
-              ->whereIn('id', [$merch_id])
-              ->where('category','=','merch')
-              ->increment('qty');
         
+        $stock = Merch::find($merch_id);
+        $stock->where('category','=','merch')->increment('qty');
 
-        return $affected;
-         
+        return Customer::find($id)->merch()->updateExistingPivot($merch_id,[
+                'paymentStatus' => 'refunded',
+                'price' => $request->item["pivot"]["price"]
+            ]);
     }
+
 
     public function refundJump($id)
     {

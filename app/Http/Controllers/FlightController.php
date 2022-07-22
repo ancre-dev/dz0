@@ -39,7 +39,6 @@ class FlightController extends Controller
         collect($flights)->map(function ($c) {
 
             if ($c->assigned_jumps ) {
-                //var_dump();
                     $c->assigned_jumps = $c->assigned_jumps ? json_decode($c->assigned_jumps, true) : array();
             }   
                 
