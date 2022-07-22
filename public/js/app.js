@@ -8104,13 +8104,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -41228,6 +41221,16 @@ var render = function() {
                                                 "v-row",
                                                 [
                                                   _c("v-col", [
+                                                    _c("span", [
+                                                      _vm._v(
+                                                        _vm._s(
+                                                          _vm.checkGate(
+                                                            "load-undo"
+                                                          )
+                                                        )
+                                                      )
+                                                    ]),
+                                                    _vm._v(" "),
                                                     _c(
                                                       "p",
                                                       [
@@ -41245,7 +41248,11 @@ var render = function() {
                                                           "v-btn",
                                                           {
                                                             attrs: {
-                                                              disabled: !_vm.viewingToday,
+                                                              disabled:
+                                                                !_vm.viewingToday &&
+                                                                !_vm.checkGate(
+                                                                  "load-undo"
+                                                                ),
                                                               icon: "",
                                                               depressed: "",
                                                               small: ""

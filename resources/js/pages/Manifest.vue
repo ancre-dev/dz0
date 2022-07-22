@@ -76,9 +76,6 @@
                 </v-chip-group>
                              
               </v-col>
-
-
-
         </v-list-item-content>
               
             </v-list-item>
@@ -194,15 +191,11 @@
         md="3"
         lg="3"
       >
-
-
         <v-card
           class="pa-2 selectedJumps fixed-bar"
           outlined
           tile
         >
-         
-        
       
         <v-list-item-group v-model="selectedJumps">
             <template v-for="(item, i) in checkedin">
@@ -324,7 +317,7 @@
                             </v-btn>
                             <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
                             
-                            <v-btn :loading="sendingEmail" :disabled="!viewingToday" @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
+                            <v-btn :loading="sendingEmail" :disabled="!viewingToday " @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
                               <v-icon>mdi-airplane-landing</v-icon> Land
                             </v-btn>
                             <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
@@ -353,8 +346,8 @@
                   
                     <v-row>
                       <v-col>
-                  
-                        <p><strong>Notes:</strong> {{flight.notes}} <v-btn :disabled="!viewingToday" icon depressed small @click="edit(flight)">
+                  <span>{{checkGate('load-undo')}}</span>
+                        <p><strong>Notes:</strong> {{flight.notes}} <v-btn :disabled="!viewingToday && !checkGate('load-undo')" icon depressed small @click="edit(flight)">
                               <v-icon center>mdi-pencil</v-icon> 
                             </v-btn ></p>
                       </v-col>
