@@ -11628,7 +11628,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     cashTotal: function cashTotal() {
       var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0,
           cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0;
-      return cashSales + cashStart;
+      return cashSales + cashStart || 0;
     },
     cashDiscrepancy: function cashDiscrepancy() {
       var cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0;

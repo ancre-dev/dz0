@@ -260,7 +260,7 @@
               cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0
 
 
-             return  cashSales + cashStart
+             return  cashSales + cashStart || 0
             
           },
 
