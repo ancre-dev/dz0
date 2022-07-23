@@ -346,7 +346,6 @@
                   
                     <v-row>
                       <v-col>
-                  <span>{{checkGate('load-undo')}}</span>
                         <p><strong>Notes:</strong> {{flight.notes}} <v-btn :disabled="!viewingToday && !checkGate('load-undo')" icon depressed small @click="edit(flight)">
                               <v-icon center>mdi-pencil</v-icon> 
                             </v-btn ></p>

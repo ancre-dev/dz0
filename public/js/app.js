@@ -8103,7 +8103,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -41221,16 +41220,6 @@ var render = function() {
                                                 "v-row",
                                                 [
                                                   _c("v-col", [
-                                                    _c("span", [
-                                                      _vm._v(
-                                                        _vm._s(
-                                                          _vm.checkGate(
-                                                            "load-undo"
-                                                          )
-                                                        )
-                                                      )
-                                                    ]),
-                                                    _vm._v(" "),
                                                     _c(
                                                       "p",
                                                       [
