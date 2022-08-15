@@ -80,7 +80,7 @@ class WagesController extends Controller
                 LEFT JOIN customers c ON c.id = j.customer_id
                 LEFT JOIN instructors i ON i.id = j.instructor_id   
                 
-                WHERE DATE(startTime) >= '".$filter->range[0]."' AND DATE(startTime) <= '".$filter->range[1]."' 
+                WHERE DATE(startTime) >= '".$filter->range[0]."' AND DATE(startTime) <= '".$filter->range[1]."' AND j.status = 4 
                 GROUP BY i.user_id
                 
             ) AS J ON J.user_id = u.id
@@ -90,7 +90,7 @@ class WagesController extends Controller
             (SELECT COUNT(f.id) as completeLoads, i.user_id, MAX(i.id) 
                 FROM flights f 
                 LEFT JOIN pilots i ON i.id = f.pilot_id 
-                WHERE DATE(f.created_at) >= '".$filter->range[0]."' AND DATE(f.created_at) <= '".$filter->range[1]."' 
+                WHERE DATE(f.created_at) >= '".$filter->range[0]."' AND DATE(f.created_at) <= '".$filter->range[1]."' AND f.status = 4 
                 GROUP BY i.id
                 
                 ) AS L ON L.user_id = u.id
