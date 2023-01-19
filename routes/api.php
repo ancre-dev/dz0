@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 // });
 
 Route::post('customers/{uuid}', 'CustomerController@store');
+Route::post('customers/import/{uuid}', 'CustomerController@import');
 // Route::put('users/checkUniqueEmail/{email}','UsersController@checkUniqueEmail');
 Route::apiResource('/components', 'ComponentController');
 Route::apiResource('/rigs','RigController');
@@ -72,7 +73,7 @@ Route::apiResource('/rigs','RigController');
     Route::put('customers/void/{id}', 'CustomerController@void');
     Route::put('customers/refundJump/{id}', 'CustomerController@refundJump');
     Route::put('customers/payTogether', 'CustomerController@payTogether');
-    Route::post('customers/import/{uuid}', 'CustomerController@import');
+    
     Route::post('customers/storeWalkin/{uuid}', 'CustomerController@storeWalkin');
 
 

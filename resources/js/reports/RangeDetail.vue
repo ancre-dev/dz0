@@ -160,6 +160,7 @@
         },
 
         mounted () {
+          console.log("MOUNTED  ___RangeDetail    ")
 
           if ( this.instructors.length == 0)
           this.$store.dispatch('fetchInstructors')

@@ -2350,7 +2350,7 @@ __webpack_require__.r(__webpack_exports__);
           },
           gate: 'users-mgmt'
         }, {
-          title: 'Totals by Date',
+          title: 'DropZone Overview',
           //icon: 'group',
           path: {
             name: 'dailyreportrange'
@@ -12253,13 +12253,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -12387,6 +12380,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         align: 'left',
         value: "startTime"
       }, {
+        text: "Name",
+        align: 'left',
+        value: "name"
+      }, {
         text: "Jumps",
         align: 'left',
         value: "jumps"
@@ -12403,6 +12400,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Date",
         align: 'left',
         value: "loadDate"
+      }, {
+        text: "Name",
+        align: 'left',
+        value: "name"
       }, {
         text: "Loads",
         align: 'left',
@@ -12453,20 +12454,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.getHeaders(this.detailbypacker);
     },
     detailbyID: function detailbyID() {
-      if (this.detail.length > 0) return this.getDetailbyID(this.currentInstructor);else return [];
-    },
-    loadsByPilot: function loadsByPilot() {
       var _this = this;
 
-      return this.pilots_detail.filter(function (detail) {
-        return detail.id == _this.currentPilot;
-      });
+      var jumpsByInstructor = this.currentInstructor ? this.detail.filter(function (detail) {
+        return detail.id == _this.currentInstructor;
+      }) : this.detail;
+      return jumpsByInstructor;
     },
-    jobsByPacker: function jobsByPacker() {
+    loadsByPilot: function loadsByPilot() {
       var _this2 = this;
 
+      var loadsbypilot = this.currentPilot ? this.pilots_detail.filter(function (detail) {
+        return detail.id == _this2.currentPilot;
+      }) : this.pilots_detail;
+      return loadsbypilot;
+    },
+    jobsByPacker: function jobsByPacker() {
+      var _this3 = this;
+
       return this.detailbypacker.filter(function (detail) {
-        return detail.id == _this2.currentPacker;
+        return detail.id == _this3.currentPacker;
       });
     },
     expanded: {
@@ -12478,13 +12485,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     logsByPlain: function logsByPlain() {
-      var _this3 = this;
+      var _this4 = this;
 
       var logsbyplainrange = this.currentPlain ? this.logsbyplainrange.filter(function (detail) {
-        return detail.plain_id == _this3.currentPlain;
+        return detail.plain_id == _this4.currentPlain;
       }) : this.logsbyplainrange;
       logsbyplainrange = this.currentPilot ? logsbyplainrange.filter(function (detail) {
-        return detail.pilot_id == _this3.currentPilot;
+        return detail.pilot_id == _this4.currentPilot;
       }) : logsbyplainrange;
       return logsbyplainrange;
     }
@@ -46121,6 +46128,8 @@ var render = function() {
                               )
                             ]),
                             _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(item.name))]),
+                            _vm._v(" "),
                             _c("td", [_vm._v(_vm._s(item.jumps))]),
                             _vm._v(" "),
                             _c("td", [_vm._v(_vm._s(item.wc))]),
@@ -46137,6 +46146,8 @@ var render = function() {
                   _c("template", { slot: "body.append" }, [
                     _c("tr", { staticClass: "pink--text" }, [
                       _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
+                      _vm._v(" "),
+                      _c("th", { staticClass: "title" }, [_vm._v(" ")]),
                       _vm._v(" "),
                       _c("th", { staticClass: "title" }, [
                         _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "jumps")))
@@ -46214,6 +46225,8 @@ var render = function() {
                               )
                             ]),
                             _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(item.name))]),
+                            _vm._v(" "),
                             _c("td", [_vm._v(_vm._s(item.completed))])
                           ])
                         ]
@@ -46226,6 +46239,8 @@ var render = function() {
                   _c("template", { slot: "body.append" }, [
                     _c("tr", { staticClass: "pink--text" }, [
                       _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
+                      _vm._v(" "),
+                      _c("th", { staticClass: "title" }, [_vm._v(" ")]),
                       _vm._v(" "),
                       _c("th", { staticClass: "title" }, [
                         _vm._v(_vm._s(_vm.sum(_vm.loadsByPilot, "completed")))
@@ -107758,7 +107773,7 @@ Date.prototype.yyyymmdd = function () {
   var mm = this.getMonth() + 1,
       // getMonth() is zero-based
   dd = this.getDate();
-  return [this.getFullYear(), (mm > 9 ? '' : '0') + mm, (dd > 9 ? '' : '0') + dd].join('-');
+  return [this.getFullYear(), (mm > 9 ? "" : "0") + mm, (dd > 9 ? "" : "0") + dd].join("-");
 };
 
 Date.prototype.isToday = function () {
@@ -107774,7 +107789,7 @@ Date.prototype.isPast = function () {
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
   methods: {
     getUserSwitchLabel: function getUserSwitchLabel(val) {
-      return val ? 'Active' : 'Inactive';
+      return val ? "Active" : "Inactive";
     },
     getHeaders: function getHeaders(items) {
       var s = new Set();
@@ -107821,19 +107836,19 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
     },
     formatDate: function formatDate(date) {
       var d = new Date(date),
-          month = '' + (d.getMonth() + 1),
-          day = '' + d.getDate(),
+          month = "" + (d.getMonth() + 1),
+          day = "" + d.getDate(),
           year = d.getFullYear();
-      if (month.length < 2) month = '0' + month;
-      if (day.length < 2) day = '0' + day;
-      return [year, month, day].join('-');
+      if (month.length < 2) month = "0" + month;
+      if (day.length < 2) day = "0" + day;
+      return [year, month, day].join("-");
     },
     getInitials: function getInitials(name) {
       var _initials$shift, _initials$pop;
 
-      var rgx = new RegExp(/(\p{L}{1})\p{L}+/, 'gu');
+      var rgx = new RegExp(/(\p{L}{1})\p{L}+/, "gu");
       var initials = _toConsumableArray(name.matchAll(rgx)) || [];
-      initials = ((((_initials$shift = initials.shift()) === null || _initials$shift === void 0 ? void 0 : _initials$shift[1]) || '') + (((_initials$pop = initials.pop()) === null || _initials$pop === void 0 ? void 0 : _initials$pop[1]) || '')).toUpperCase();
+      initials = ((((_initials$shift = initials.shift()) === null || _initials$shift === void 0 ? void 0 : _initials$shift[1]) || "") + (((_initials$pop = initials.pop()) === null || _initials$pop === void 0 ? void 0 : _initials$pop[1]) || "")).toUpperCase();
       return initials;
     },
     checkGate: function checkGate(gate) {
@@ -107843,7 +107858,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
 });
 
 var app = new vue__WEBPACK_IMPORTED_MODULE_0___default.a({
-  el: '#app',
+  el: "#app",
   vuetify: new vuetify__WEBPACK_IMPORTED_MODULE_3___default.a({//theme: {dark : true }
   }),
   components: {

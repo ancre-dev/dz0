@@ -159,7 +159,7 @@ export default {
                          
                        },
                        {
-                         title: 'Totals by Date',
+                         title: 'DropZone Overview',
                          //icon: 'group',
                          path: { name: 'dailyreportrange' },
                          gate: 'users-mgmt',
@@ -323,7 +323,6 @@ export default {
 
 
     created() {
-
         this.$store.state.user = this.user
         this.$store.state.uuid = "5f7f5299-b4a9-4995-9b25-531a402e32f8"
         this.$store.state.user.roles = this.roles
