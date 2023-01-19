@@ -125,8 +125,6 @@ class UsersController extends Controller
 
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
 
-
-
         if($instructor_id) {
 
 
@@ -164,15 +162,19 @@ class UsersController extends Controller
              $user->tasks()->syncWithoutDetaching($autoTasks); 
             
         }
-
-
-        
-
-
     }
 
 
+    public function resetPassword(Request $request, $id)  {
+        
+        $new = Hash::make($request->password);
+        $user = User::find($id);
+         $user->update(['password' => $new]);
 
+         
+        return $user;
+        
+    }
 
     /**
      * Remove the specified resource from storage.

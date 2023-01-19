@@ -38,6 +38,7 @@ Route::apiResource('/rigs','RigController');
     Route::put('tasks/updateStatus/{id}','TasksController@updateStatus');
     Route::put('users/updateStatus/{id}','UsersController@updateStatus');
     Route::put('users/updateTasks/{id}','UsersController@updateTasks');
+    Route::put('users/resetPassword/{id}','UsersController@resetPassword');
 
     Route::get('jumps/totals', 'JumpController@totals');
     Route::get('jumps/totalsbysource', 'JumpController@totalsbysource');

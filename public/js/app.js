@@ -11072,6 +11072,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -11251,35 +11255,41 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log(err);
       });
     },
-    // checkUniqueEmail() {
-    //   axios.put('/api/users/checkUniqueEmail/' + this.editedItem.email)
-    //           .then( response => {
-    //               return "Already exist"
-    //           })
-    //           .catch( err => {
-    //               return true
-    //           })
-    // },
-    updateStatus: function updateStatus(item) {
+    resetPassword: function resetPassword(id) {
       var _this4 = this;
+
+      var newPwd = prompt('Enter new password');
+
+      if (newPwd) {
+        axios.put('/api/users/resetPassword/' + id, {
+          'password': newPwd
+        }).then(function (response) {
+          _this4.close();
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
+    },
+    updateStatus: function updateStatus(item) {
+      var _this5 = this;
 
       this.editedIndex = this.users.indexOf(item);
       this.editedItem = Object.assign({}, item);
       axios.put('/api/users/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this4.close();
+        _this5.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     deleteUser: function deleteUser(id) {
-      var _this5 = this;
+      var _this6 = this;
 
       confirm('Are you sure you want to delete this User? This action can not be undone') && axios["delete"]('/api/users/' + id).then(function (response) {
-        var index = _this5.users.map(function (f) {
+        var index = _this6.users.map(function (f) {
           return f.id;
         }).indexOf(id);
 
-        _this5.$store.state.users.splice(index, 1);
+        _this6.$store.state.users.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -45114,6 +45124,24 @@ var render = function() {
                   [
                     _c("v-icon", { attrs: { center: "" } }, [
                       _vm._v("mdi-account-cash")
+                    ])
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.resetPassword(item.id)
+                      }
+                    }
+                  },
+                  [
+                    _c("v-icon", { attrs: { center: "" } }, [
+                      _vm._v("mdi-lock-reset")
                     ])
                   ],
                   1

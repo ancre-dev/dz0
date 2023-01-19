@@ -177,13 +177,17 @@
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
-                <v-btn icon small @click="edit(item)">
-                  <v-icon center>mdi-pencil</v-icon> 
-                </v-btn>
+                    <v-btn icon small @click="edit(item)">
+                    <v-icon center>mdi-pencil</v-icon> 
+                    </v-btn>
 
-                <v-btn icon small @click="editTasks(item)">
-                  <v-icon center>mdi-account-cash</v-icon> 
-                </v-btn>
+                    <v-btn icon small @click="editTasks(item)">
+                    <v-icon center>mdi-account-cash</v-icon> 
+                    </v-btn>
+
+                    <v-btn icon small @click="resetPassword(item.id)">
+                        <v-icon center>mdi-lock-reset</v-icon> 
+                        </v-btn>
 
                 </template>
 
@@ -457,19 +461,25 @@
 
               },
 
-              // checkUniqueEmail() {
+              resetPassword(id) {
 
-              //   axios.put('/api/users/checkUniqueEmail/' + this.editedItem.email)
-              //           .then( response => {
+                const newPwd = prompt('Enter new password') 
 
-              //               return "Already exist"
+                if(newPwd) 
+                {
+                    axios.put('/api/users/resetPassword/' + id, {'password' : newPwd })
+                        .then( response => {
                             
-              //           })
-              //           .catch( err => {
-              //               return true
-              //           })
+                            this.close()
+                            
+                        })
+                        .catch( err => {
+                            console.log( err )
+                        })
+                    }
 
-              // },
+
+              },
 
               updateStatus(item) {
 
@@ -479,7 +489,7 @@
                 axios.put('/api/users/updateStatus/' + this.editedItem.id, this.editedItem)
                         .then( response => {
                             
-                            this.close();
+                            this.close()
                             
                         })
                         .catch( err => {
