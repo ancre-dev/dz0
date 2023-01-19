@@ -49,17 +49,6 @@
                   </template>
           </v-data-table>
 
-
-<!-- <v-row>
-
-                <v-col cols="12" md="4">
-         
-                  
-                </v-col>
-                <v-col cols="12" md="8">
-                  
-                </v-col>
-              </v-row> -->
                           
               <v-row>
                 <v-col cols="12" md="6">
@@ -83,6 +72,7 @@
                               <td>
                                 {{new Date(item.startTime).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
                                </td>
+                               <td>{{item.name}}</td>
                               <td>{{item.jumps}}</td>
                               <td>{{item.wc}}</td>
                               <td>{{item.wc2}}</td>
@@ -92,6 +82,7 @@
                      <template slot="body.append">
                           <tr class="pink--text">
                               <th class="title">Totals</th>
+                              <th class="title">&nbsp;</th>
                               <th class="title">{{ sum(detailbyID, 'jumps') }}</th>
                               <th class="title">{{ sum(detailbyID, 'wc') }}</th>
                               <th class="title">{{ sum(detailbyID, 'wc2') }}</th>
@@ -124,12 +115,14 @@
                               <td>
                                 {{new Date(item.loadDate).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
                                </td>
+                               <td>{{item.name}}</td>
                               <td>{{item.completed}}</td>
                           </tr>
                       </template>
                      <template slot="body.append">
                           <tr class="pink--text">
                               <th class="title">Totals</th>
+                              <th class="title">&nbsp;</th>
                               <th class="title">{{ sum(loadsByPilot, 'completed') }}</th>
                               
                           </tr>
@@ -339,6 +332,7 @@
 
               headers : [
                   {text : "Date", align: 'left', value: "startTime"},
+                  {text : "Name", align: 'left', value: "name"},
                   {text : "Jumps", align: 'left', value: "jumps"},
                   {text : "WC", align: 'left', value: "wc"},
                   {text : "lb/wc1", align: 'left', value: "wc2"},
@@ -347,6 +341,7 @@
 
               loadsHeaders : [
                 {text : "Date", align: 'left', value: "loadDate"},
+                {text : "Name", align: 'left', value: "name"},
                 { text : "Loads", align: 'left', value: "total" }
               ],
 
@@ -445,17 +440,15 @@
 
           detailbyID () {
 
-            if (this.detail.length > 0)
-
-           return this.getDetailbyID(this.currentInstructor)
-
-         else return []
+        var jumpsByInstructor = this.currentInstructor ? this.detail.filter(detail => detail.id == this.currentInstructor) : this.detail
+        return jumpsByInstructor
           },
 
 
           loadsByPilot() {
 
-            return this.pilots_detail.filter(detail => detail.id == this.currentPilot)
+            var loadsbypilot = this.currentPilot ? this.pilots_detail.filter(detail => detail.id == this.currentPilot) : this.pilots_detail
+            return loadsbypilot
           },
 
           jobsByPacker() {
