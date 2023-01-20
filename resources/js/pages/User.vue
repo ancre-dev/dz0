@@ -187,7 +187,9 @@
 
                     <v-btn icon small @click="resetPassword(item.id)">
                         <v-icon center>mdi-lock-reset</v-icon> 
-                        </v-btn>
+                    </v-btn>
+                    <v-btn icon small class="red--text"
+                          @click="deleteUser(item.id)"><v-icon>mdi-delete-forever</v-icon></v-btn>
 
                 </template>
 

@@ -54,17 +54,17 @@ class User extends Authenticatable
 
     public function tasks()
     {
-        return $this->belongsToMany('App\Task','task_user')->withPivot('price');
+        return $this->belongsToMany('App\Task')->withPivot('price');
     }
 
 
     public function wages()
     {
-        return $this->hasMany('App\Wage','task_wage');
+        return $this->hasMany('App\Wage');
     }
 
     public function wages_reports()
     {
-        return $this->hasMany('App\Wage\WagesReport','wages_reports');
+        return $this->hasMany('App\Models\WagesReport');
     }
 }

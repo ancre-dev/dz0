@@ -3,7 +3,7 @@
         <v-toolbar flat> 
              <v-dialog @keydown.esc="datePicker = false" v-model="datePicker">
                  <template v-slot:activator="{ on }" >
-                    <v-btn color="primary" dark v-on="on">Add new Report</v-btn>
+                    <v-btn color="primary" dark v-on="on">New Report</v-btn>
                 </template>
                         <v-date-picker
                                 v-model="range"
@@ -173,9 +173,6 @@
                     { text: 'Paid', align: 'start', sortable: true, value: 'amount_paid' },
                     { text: 'Over or Under', align: 'start', sortable: true, value: 'over_under' },
                     { text: 'Detail', align: 'start', sortable: true, value: 'detail' },
-
-
-
                     { text: '', align: 'start', sortable: true, value: 'actions' },
                 ],
                 datePicker : false,

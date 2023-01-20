@@ -184,6 +184,11 @@ class UsersController extends Controller
      */
     public function destroy($id)
     {
-        
+        $user = User::find($id);
+        $user->wages_reports()->delete();
+        $user->wages()->delete();
+        $user->tasks()->delete();
+       
+        return $user->delete(['cascade' => true]);
     }
 }

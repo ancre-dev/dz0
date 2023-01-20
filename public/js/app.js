@@ -11076,6 +11076,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -45145,6 +45147,21 @@ var render = function() {
                     ])
                   ],
                   1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-btn",
+                  {
+                    staticClass: "red--text",
+                    attrs: { icon: "", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.deleteUser(item.id)
+                      }
+                    }
+                  },
+                  [_c("v-icon", [_vm._v("mdi-delete-forever")])],
+                  1
                 )
               ]
             }
@@ -46996,7 +47013,7 @@ var render = function() {
                       _c(
                         "v-btn",
                         _vm._g({ attrs: { color: "primary", dark: "" } }, on),
-                        [_vm._v("Add new Report")]
+                        [_vm._v("New Report")]
                       )
                     ]
                   }
