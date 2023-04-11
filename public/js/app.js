@@ -4487,17 +4487,17 @@ __webpack_require__.r(__webpack_exports__);
   props: ['range'],
   data: function data() {
     return {
-      //range : this.$route.name == 'pckgsales' ? this.getCurrentMonth() : this.getDefaultWeek(),
+      selectedRange: this.range || this.getDefaultWeek(),
       dialog: false
     };
   },
   computed: {
     dateRangeText: function dateRangeText() {
-      return this.range.join(' ~ ');
+      return this.selectedRange.join(' ~ ');
     }
   },
   watch: {
-    range: function range(val) {
+    selectedRange: function selectedRange(val) {
       if (val.length == 2) {
         //if the two dates have been selected
         this.$emit('reloadData', val);
@@ -4506,8 +4506,8 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
-    loadData: function loadData(range) {
-      this.$emit('reloadData', range);
+    loadData: function loadData(selectedRange) {
+      this.$emit('reloadData', selectedRange);
     }
   }
 });
@@ -7442,11 +7442,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         value: 'notes'
       }],
       name: '',
-      // date_filter : {
-      //   type : 'range',
-      //   start: '',
-      //   end: ''
-      // },
       statusOpts: [{
         id: -1,
         text: "Cancelled after Take Off"
@@ -7469,7 +7464,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Landed"
       }],
       transportOpts: [null, 'Bus', 'Airplane', 'Self Drive'],
-      //paymentMethodOpts : [null,'CC','Cash','prepaid','refunded'],
       filters: {
         selectedCodes: [],
         status: [],
@@ -12799,9 +12793,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
 //
 //
 //
@@ -36082,11 +36073,11 @@ var render = function() {
           _c("v-date-picker", {
             attrs: { range: "", "first-day-of-week": 4, "picker-date": "" },
             model: {
-              value: _vm.range,
+              value: _vm.selectedRange,
               callback: function($$v) {
-                _vm.range = $$v
+                _vm.selectedRange = $$v
               },
-              expression: "range"
+              expression: "selectedRange"
             }
           })
         ],
@@ -40176,10 +40167,7 @@ var render = function() {
                     }
                   }),
                   _vm._v(" "),
-                  _c("RangePicker", {
-                    attrs: { range: this.getDefaultWeek() },
-                    on: { reloadData: _vm.loadData }
-                  })
+                  _c("RangePicker", { on: { reloadData: _vm.loadData } })
                 ],
                 1
               )
@@ -47335,10 +47323,6 @@ var render = function() {
         "v-toolbar",
         { attrs: { flat: "" } },
         [
-          _c("strong", [
-            _vm._v("STRONG " + _vm._s(_vm.$route.params.range) + " ")
-          ]),
-          _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
           _c("RangePicker", {

@@ -2,9 +2,6 @@
     <v-main class="pa-2" fluid>
         
         <v-toolbar flat> 
-            
-            <strong>STRONG {{ $route.params.range }} </strong>
-
                         <v-spacer></v-spacer>
                         <RangePicker @reloadData="loadData" :range="selectedRange" />
         </v-toolbar>

@@ -14,7 +14,7 @@
                      
                    ></v-text-field>
                   
-                        <RangePicker @reloadData="loadData" :range="this.getDefaultWeek()"/>
+                   <RangePicker @reloadData="loadData"/>
                 
                 </v-col>
               </v-row>
@@ -151,12 +151,6 @@
                 ],
       name: '',
 
-      // date_filter : {
-      //   type : 'range',
-      //   start: '',
-      //   end: ''
-      // },
-
       statusOpts : [
           { id : -1, text: "Cancelled after Take Off"},
           { id : 0, text: "Cancelled DZ/Weather"},
@@ -166,10 +160,6 @@
           { id : 4, text: "Landed"},
       ],
       transportOpts : [null,'Bus','Airplane','Self Drive'],
-      //paymentMethodOpts : [null,'CC','Cash','prepaid','refunded'],
-
-
-
       filters : {
          selectedCodes : [],
             status : [],
@@ -178,7 +168,7 @@
             agent : [],
             instructor : []
 
-          }
+          },
     }),
 
     mounted () {

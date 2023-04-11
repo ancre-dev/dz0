@@ -11,7 +11,7 @@
    
    <v-dialog @keydown.esc="dialog = false" v-model="dialog">
     <v-date-picker
-            v-model="range"
+            v-model="selectedRange"
             range
             :first-day-of-week="4"
             picker-date
@@ -27,7 +27,7 @@ import { mapState } from 'vuex'
     
     data() {
             return {
-              //range : this.$route.name == 'pckgsales' ? this.getCurrentMonth() : this.getDefaultWeek(),
+              selectedRange : this.range || this.getDefaultWeek(),
               dialog : false
             }
         },
@@ -35,7 +35,7 @@ import { mapState } from 'vuex'
     computed: {
       dateRangeText () {
 
-        return this.range.join(' ~ ')
+        return this.selectedRange.join(' ~ ')
 
         }
       },
@@ -43,7 +43,7 @@ import { mapState } from 'vuex'
 
       watch: {
 
-          range (val) {
+        selectedRange (val) {
             
             if (val.length == 2) { //if the two dates have been selected
 
@@ -57,7 +57,7 @@ import { mapState } from 'vuex'
 
         methods : {
 
-            loadData(range) { this.$emit('reloadData', range) }
+            loadData(selectedRange) { this.$emit('reloadData', selectedRange) }
         }
     
   }
