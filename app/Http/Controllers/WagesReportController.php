@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\WagesReport;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 
 class WagesReportController extends Controller
@@ -13,9 +14,33 @@ class WagesReportController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        return WagesReport::with('user')->get();
+        if( isset($request->range) ){
+
+            return WagesReport::with('user')->get();        
+
+        } else {
+        
+            return WagesReport::with('user')
+            ->groupBy('startDate')
+            ->orderBy('startDate','DESC')
+            ->limit(8)
+            ->get([
+                'startDate',
+                'endDate'
+            ]);
+
+        }
+    }
+
+    public function grouped()
+    {
+        
+        return WagesReport::with('user')->groupBy('startDate')->get([
+            'startDate',
+            'endDate'
+        ]);
     }
 
     /**
@@ -63,9 +88,10 @@ class WagesReportController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($startDate)
     {
-        //
+
+        return WagesReport::with('user')->where(['startDate' => $startDate])->get();
     }
 
     /**

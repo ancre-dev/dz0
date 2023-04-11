@@ -11,7 +11,7 @@
                        label="Filter Component Checks"
                        
                      ></v-text-field>
-                  <RangePicker @reloadData="loadData"/>
+                  <RangePicker @reloadData="loadData" :range="this.getCurrentMonth()"/>
                 </v-col>
               </v-row>
                           

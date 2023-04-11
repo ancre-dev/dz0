@@ -1,6 +1,6 @@
 <template>
     <v-main class="pa-2 range-report" fluid>
-<RangePicker @reloadData="loadData"/>
+<RangePicker @reloadData="loadData" :range="this.getDefaultWeek()" />
 
 <v-subheader>Sales</v-subheader>
     

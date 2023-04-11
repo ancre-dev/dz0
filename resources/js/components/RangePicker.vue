@@ -1,7 +1,5 @@
 <template>
  <div class="range-picker">
-   <!-- <v-toolbar flat> -->
-  
     <v-text-field
             v-model="dateRangeText"
             label="Currently viewing data for"
@@ -25,25 +23,18 @@
 <script>
 import { mapState } from 'vuex'
   export default {
-
+    props : ['range'],
     
     data() {
             return {
-
-              range : this.$route.name == 'pckgsales' ? this.getCurrentMonth() : this.getDefaultWeek(),
+              //range : this.$route.name == 'pckgsales' ? this.getCurrentMonth() : this.getDefaultWeek(),
               dialog : false
-             
             }
         },
 
-    mounted ()  {
-     //this.range = this.getDefaultWeek()
-
-    },
-
     computed: {
-      
       dateRangeText () {
+
         return this.range.join(' ~ ')
 
         }
@@ -53,20 +44,16 @@ import { mapState } from 'vuex'
       watch: {
 
           range (val) {
-
             
             if (val.length == 2) { //if the two dates have been selected
 
-            
                 this.$emit('reloadData', val)
-              //this.reloadData(val)
-              this.dialog = false
+                this.dialog = false
 
             }
           }
             
         },
-
 
         methods : {
 

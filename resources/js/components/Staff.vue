@@ -14,23 +14,11 @@
                 >
                   <v-icon>mdi-account-clock-outline</v-icon>
                 </v-btn>
-      
-         <!--  <v-btn
-                  icon
-                  class="blue--text"
-                >
-                  <v-icon>mdi-clipboard-edit</v-icon>
-                </v-btn> -->
+
             </v-toolbar>
 
 <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
                 <v-card color="lighten-1">
-                  <!--   <v-toolbar>
-                        <v-toolbar-title>
-                            <span class="headline">New Pilot</span>
-                        </v-toolbar-title>
-                        <v-spacer></v-spacer>
-                    </v-toolbar> -->
                     <v-card-text>
                         <v-container>
                             <v-form ref="form" v-model="valid">

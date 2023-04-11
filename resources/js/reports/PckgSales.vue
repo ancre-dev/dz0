@@ -2,7 +2,7 @@
     
             <v-main class="pa-2 pcksgreport" fluid>
 
-            <RangePicker @reloadData="loadData"/>
+            <RangePicker @reloadData="loadData" :range="this.getCurrentMonth()"/>
 
             <v-subheader>Package Sales by Source</v-subheader>
               <v-data-table

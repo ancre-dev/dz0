@@ -2,7 +2,7 @@
     
             <v-main class="pa-2" fluid>
 
-            <RangePicker @reloadData="loadData"/>
+            <RangePicker @reloadData="loadData" :range="this.getDefaultWeek()"/>
 
             <v-row>
               <v-col

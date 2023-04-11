@@ -28,7 +28,6 @@ class WagesController extends Controller
 
         // $user = Auth()->user();
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
-        
       
         $cols = "w.user_id as user_id";
         $miscTasksCols = "";
@@ -45,7 +44,7 @@ class WagesController extends Controller
         });
 
            $q = "SELECT u.id as user_id, u.name, 
-            IFNULL(J.jumps, 0) as jumps, J.wc, J.wc2, 
+            IFNULL(J.jumps, 0) as jumps, J.wc, J.wc2, J.tips, J.tips_cc, 
             IFNULL(PK.packs, 0) as packs, 
             IFNULL(completeLoads, 0) as loads, 
              ROUND(A.hrs,3) as hrs".$miscTasksCols.",
@@ -53,7 +52,10 @@ class WagesController extends Controller
                 (IFNULL(PK.packs, 0) * IFNULL(T.packPrice, 0) ) +
                 IFNULL(J.jumps,0) * IFNULL(T.jumpPrice,0) +
                 (IFNULL(completeLoads,0) * IFNULL(T.loadPrice,0)) +
-                IFNULL(A.amount_owed,0)
+                IFNULL(A.amount_owed,0) +
+                IFNULL(J.tips_cc,0) +
+                ( IFNULL(J.wc,0) * IFNULL(T.wcPrice,0) ) +
+                ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) ) 
               , 3) as amount_owed, 0 as amount_paid, 0 as over_under, NULL as detail
             FROM users u
             LEFT OUTER JOIN 
@@ -74,11 +76,12 @@ class WagesController extends Controller
 
             LEFT OUTER JOIN 
             (
-            SELECT COUNT(j.id) as jumps, i.user_id as user_id, SUM( IF(c.weight >= 210, 1, 0)) as wc, SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2
+            SELECT COUNT(j.id) as jumps, i.user_id as user_id, SUM( IF(c.weight >= 210, 1, 0)) as wc, SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2, SUM(b.price) as tips, SUM(b.price)*.97 as tips_cc  
 
                 FROM jumps j 
                 LEFT JOIN customers c ON c.id = j.customer_id
-                LEFT JOIN instructors i ON i.id = j.instructor_id   
+                LEFT JOIN instructors i ON i.id = j.instructor_id 
+                LEFT JOIN bills b ON b.customer_id = j.customer_id AND merch_id = 198 AND DATE(b.created_at) >= '".$filter->range[0]."' AND DATE(b.created_at) <= '".$filter->range[1]."'   
                 
                 WHERE DATE(startTime) >= '".$filter->range[0]."' AND DATE(startTime) <= '".$filter->range[1]."' AND j.status = 4 
                 GROUP BY i.user_id

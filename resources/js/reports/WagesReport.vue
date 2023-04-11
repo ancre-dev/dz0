@@ -1,26 +1,21 @@
 <template>
     <v-main class="pa-2" fluid>
+        
         <v-toolbar flat> 
-             <v-dialog @keydown.esc="datePicker = false" v-model="datePicker">
-                 <template v-slot:activator="{ on }" >
-                    <v-btn color="primary" dark v-on="on">New Report</v-btn>
-                </template>
-                        <v-date-picker
-                                v-model="range"
-                                range
-                                :first-day-of-week="4"
-                                picker-date
-                              ></v-date-picker>
-                       </v-dialog>
+            
+            <strong>STRONG {{ $route.params.range }} </strong>
+
                         <v-spacer></v-spacer>
-                        <RangePicker @reloadData="loadData" />
-                    </v-toolbar>
+                        <RangePicker @reloadData="loadData" :range="selectedRange" />
+        </v-toolbar>
 
         <v-row>
+            <!--
             <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="auto">
                 <v-card color="lighten-1">
                     <v-toolbar>
                         <v-toolbar-title>
+                            
                             <span class="headline">New Report</span> from {{dateRangeText}}
                         </v-toolbar-title>
                         <v-spacer></v-spacer>
@@ -82,7 +77,7 @@
                     </v-card-actions>
                 </v-card>
                 
-            </v-dialog>
+            </v-dialog> -->
         </v-row>
 
         <v-data-table
@@ -156,10 +151,11 @@
     import RangePicker from '../components/RangePicker.vue'
 
     export default {
+        props : ['range'],
         components : { RangePicker },
         data() {
             return {
-                range : [],
+                //range : [],
                 headers: [
                     { text: '', value: 'data-table-expand' },
                     { text: 'Dates', align: 'start', sortable: true, value: 'startDate', },
@@ -167,6 +163,7 @@
                     { text: 'Jumps', align: 'start', sortable: true, value: 'jumps', },
                     { text: 'Packs', align: 'start', sortable: true, value: 'packs' },
                     { text: 'Loads', align: 'start', sortable: true, value: 'flights' },
+                    { text: 'Hrs', align: 'start', sortable: true, value: 'hrs' },
                     { text: 'WC', align: 'start', sortable: true, value: 'wc' },
                     { text: 'lb/wc', align: 'start', sortable: true, value: 'wc2' },
                     { text: 'Owed', align: 'start', sortable: true, value: 'amount_owed' },
@@ -199,16 +196,23 @@
 
         mounted () {
             // if( this.wages_reports.length == 0 )
-             this.$store.dispatch('fetchWagesReportsbyRange', {
-                range : this.getDefaultWeek()
+
+            let r = this.range.split('_')
+            
+              this.$store.dispatch('fetchWagesReportsbyRange', {
+                range : r
                 
             })
         },
 
 
+
         computed: {
             ...mapState(['wages_reports','wagesbyrange']),
            
+            selectedRange() {
+                return this.range.split('_')
+            },
 
             dateRangeText () {
                 return this.range.join(' to ')
@@ -341,7 +345,7 @@
                       //  this.wages_reports.push(this.editedItem)
                             this.wages_reports = response.data
 
-                        this.close();
+                        this.close()
                         
                     })
                     .catch( err => {

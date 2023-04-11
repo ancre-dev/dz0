@@ -14,7 +14,7 @@
                      
                    ></v-text-field>
                   
-                        <RangePicker @reloadData="loadData"/>
+                        <RangePicker @reloadData="loadData" :range="this.getDefaultWeek()"/>
                 
                 </v-col>
               </v-row>
