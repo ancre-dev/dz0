@@ -98,29 +98,37 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
         
-        //DB::enableQueryLog(); // Enable query log
+        
         $allTransactions = DB::select( DB::raw($allTransactionsQ));
 
-//dd(DB::getQueryLog()); 
+
         $meta['totalSales'] = $totalSales[0];
         $meta['totalJumps'] = $dailyJumpsCount[0];
         $meta['totalLoads'] = $dailyLoadsCount[0];
         $meta['allTransactions'] = $allTransactions;
 
+         //$salesReportsFlag = "IF(DATE(saleDate) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
+
+
+         $salesReportsFlag = "CASE WHEN saleDate = '".$filter_date."' THEN TRUE ELSE NULL END currentDate,
+                            CASE WHEN saleDate < '".$filter_date."' THEN TRUE ELSE NULL END prevDate";
         
-
-         $salesReportsFlag = "IF(DATE(saleDate) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
-
-         
-
-        
-          $saleReports = Sale::whereRaw("DATE(saleDate) <= '".$filter_date."'")
+         //DB::enableQueryLog(); // Enable query log
+          $saleReports = Sale::whereRaw("saleDate <= '".$filter_date."'")
           ->orderBy('saleDate',"DESC")
           ->take(2)
         ->get(["*", DB::raw($salesReportsFlag)]);
- 
-        $meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');
-       
+
+        //dd(DB::getQueryLog()); 
+
+        $currentDate = collect($saleReports)->where('currentDate','=',1)->first();
+        $prevDate = collect($saleReports)->where('prevDate','=',1)->first();
+        
+        //$meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');
+        $meta['salesReport']['currentDate'] = $currentDate;
+        $meta['salesReport']['prevDate'] = $prevDate;
+
+        //$meta['salesReport'] = $currentDate;
 
         return $meta;
 

@@ -10,7 +10,7 @@
         >
           <v-btn color="primary" dark @click.stop="dialog = true"><v-icon>mdi-plus</v-icon> <span class="text">Add Jump</span></v-btn>
     
-          <v-btn  @click.stop="newWalkIn()"><v-icon>mdi-basket-plus</v-icon> <span class="text">Walk In</span></v-btn>
+          <v-btn  @click.stop="newWalkIn()"><v-icon>mdi-basket-plus</v-icon> <span class="text">Merch Sale</span></v-btn>
           <v-spacer></v-spacer>
 
     <v-btn :disabled="groupPayJumpers.length < 1" :loading="loading" color="green" @click.stop="groupDialog = true"><v-icon>mdi-playlist-check</v-icon> <span class="text">Pay Together</span></v-btn>
