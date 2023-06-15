@@ -30,7 +30,7 @@ class SaleController extends Controller
         $sales = DB::select( DB::raw($q));
        // dd(DB::getQueryLog());
 
-return $sales;
+    return $sales;
         // return  Sale::whereRaw("DATE(created_at) between '".$filter->range[0]."' and '".$filter->range[1]."'")
         // ->get(["*"]); 
     }
@@ -60,9 +60,10 @@ return $sales;
     {
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d');
 
-        $totalSalesQ = "SELECT SUM( IF(paymentMethod = 'CC', `price`,0)) as ccSales, 
-            SUM( IF(paymentMethod = 'prepaid', `price`,0)) as prepaidSales,
-            SUM( IF(paymentMethod = 'Cash', `price`,0)) as cashSales
+        $totalSalesQ = "SELECT 
+            IFNULL( SUM( IF(paymentMethod = 'CC', `price`,0)), 0) as ccSales, 
+            IFNULL( SUM( IF(paymentMethod = 'prepaid', `price`,0)), 0) as prepaidSales,
+            IFNULL( SUM( IF(paymentMethod = 'Cash', `price`,0)), 0) as cashSales
             FROM `bills` 
             WHERE DATE(created_at) = '".$filter_date."' AND paymentStatus = 'paid'";
 
@@ -93,8 +94,10 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         
                 WHERE DATE(bills.created_at) = '" . $filter_date."'";
 
-        
+         //DB::enableQueryLog(); // Enable query log
         $totalSales = DB::select( DB::raw($totalSalesQ));
+       // dd(DB::getQueryLog()); 
+
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
         
@@ -113,13 +116,13 @@ c.fullName , m.category, m.code, j.creationAgent as agent
          $salesReportsFlag = "CASE WHEN saleDate = '".$filter_date."' THEN TRUE ELSE NULL END currentDate,
                             CASE WHEN saleDate < '".$filter_date."' THEN TRUE ELSE NULL END prevDate";
         
-         //DB::enableQueryLog(); // Enable query log
+        
           $saleReports = Sale::whereRaw("saleDate <= '".$filter_date."'")
           ->orderBy('saleDate',"DESC")
           ->take(2)
         ->get(["*", DB::raw($salesReportsFlag)]);
 
-        //dd(DB::getQueryLog()); 
+        
 
         $currentDate = collect($saleReports)->where('currentDate','=',1)->first();
         $prevDate = collect($saleReports)->where('prevDate','=',1)->first();
