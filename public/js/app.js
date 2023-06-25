@@ -3111,8 +3111,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-/* harmony import */ var _components_allTransactionsByDate_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/allTransactionsByDate.vue */ "./resources/js/components/allTransactionsByDate.vue");
+/* harmony import */ var _components_allTransactionsByDate_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../components/allTransactionsByDate.vue */ "./resources/js/components/allTransactionsByDate.vue");
 //
 //
 //
@@ -3234,11 +3233,37 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    allTransactionsByDate: _components_allTransactionsByDate_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    allTransactionsByDate: _components_allTransactionsByDate_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
   // props : ['dailysales'],
   data: function data() {
@@ -3270,14 +3295,9 @@ __webpack_require__.r(__webpack_exports__);
         value: "Start",
         sortable: false
       }, {
-        text: "On Hand",
-        align: 'left',
-        value: "onHand",
-        sortable: false
-      }, {
-        text: "Discrepancy",
-        align: 'left',
-        value: "cashDiscrepancy",
+        text: "Total Calculated",
+        align: 'right',
+        value: "total",
         sortable: false
       }],
       onHandHeaders: [{
@@ -3312,25 +3332,32 @@ __webpack_require__.r(__webpack_exports__);
         sortable: false
       }],
       cashOutHeaders: [{
+        text: "Tomorrow Start",
+        align: 'left',
+        value: "cashTomoStart",
+        sortable: false
+      }, {
         text: "Deposited",
         align: 'left',
         value: "deposited",
         sortable: false
       }, {
-        text: "Tomorrow Start",
-        align: 'left',
-        value: "cashTomoStart",
+        text: "Total on Hand",
+        align: 'right',
+        value: "onHand",
         sortable: false
       }]
     };
   },
-  mounted: function mounted() {},
   computed: {
     isToday: function isToday() {
       return this.$store.state.isToday;
     },
     calculatedDailySales: function calculatedDailySales() {
       return this.$store.getters.calculatedDailySales;
+    },
+    safe: function safe() {
+      return this.$store.getters.safe;
     },
     dailySalesReport: function dailySalesReport() {
       return this.$store.getters.dailySalesReport;
@@ -3355,14 +3382,13 @@ __webpack_require__.r(__webpack_exports__);
       return this.currentDateSales ? this.currentDateSales.ones * 1 + this.currentDateSales.fives * 5 + this.currentDateSales.tens * 10 + this.currentDateSales.twenties * 20 + this.currentDateSales.fifties * 50 + this.currentDateSales.hundreds * 100 : 0;
     },
     cashItems: function cashItems() {
-      var cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
-          cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0,
-          cashDiscrepancy = this.currentDateSales ? this.currentDateSales.cashDiscrepancy : 0;
+      var cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0;
+      var cashStart = this.prevDateSales ? parseFloat(this.prevDateSales.cashTomoStart) : 0;
+      var total = cashSales != 0 ? cashSales + cashStart : cashStart;
       return [{
-        "Start": cashStart,
-        "onHand": this.onHand,
         "cashSales": cashSales,
-        "cashDiscrepancy": cashDiscrepancy
+        "Start": cashStart,
+        "total": total
       }];
     },
     cashOutItems: function cashOutItems() {
@@ -3370,8 +3396,12 @@ __webpack_require__.r(__webpack_exports__);
           cashTomoStart = this.currentDateSales ? this.currentDateSales.cashTomoStart : 0;
       return [{
         "deposited": deposited,
-        "cashTomoStart": cashTomoStart
+        "cashTomoStart": cashTomoStart,
+        "onHand": this.onHand
       }];
+    },
+    cashDiscrepancy: function cashDiscrepancy() {
+      return this.currentDateSales ? this.currentDateSales.cashDiscrepancy : 0;
     },
     onHandItems: function onHandItems() {
       if (this.currentDateSales) {
@@ -3401,13 +3431,18 @@ __webpack_require__.r(__webpack_exports__);
       }
     }
   },
-  watch: {},
   methods: {
     openlogSales: function openlogSales() {
       this.$emit('logSales');
     },
     editSalesReport: function editSalesReport(currentDateItem) {
       this.$emit('editSalesReport', currentDateItem);
+    },
+    bankTotalInSafe: function bankTotalInSafe(currentDateItem) {
+      var currentDate = Object.assign({}, currentDateItem);
+      currentDate.banked = this.safe.totalInSafe;
+      console.log("bankTotalInSafe", currentDate);
+      this.$emit('bankTotalInSafe', currentDate);
     }
   }
 });
@@ -8210,11 +8245,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (status == 3) return "green darken-2";
       if (status == 4) return "blue";
     },
-    // sum (items, prop){
-    //       return items.reduce( function(a, b){
-    //             return a + b[prop];
-    //         }, 0);
-    //     },
     getflightInstructors: function getflightInstructors(jumps) {
       return jumps.map(function (j) {
         return j.instructorId;
@@ -11502,7 +11532,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -11517,7 +11546,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     PackingJobs: _components_PackingJobs_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
     Staff: _components_Staff__WEBPACK_IMPORTED_MODULE_5__["default"]
   },
-  // props : { id : {type : String, default : "0" }},
   data: function data() {
     return {
       countsHeaders: [{
@@ -11553,7 +11581,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }],
       viewingToday: true,
       dialog: false,
-      // dialogNotes :false,
       editedIndex: -1,
       valid: true,
       editedItem: {
@@ -11571,16 +11598,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         ccNotes: "",
         report: "",
         tomoStart: 0,
-        client_id: this.$store.state.uuid
+        client_id: this.$store.state.uuid,
+        banked: 0
       },
-      //onlyNotes : false,
       req: [function (v) {
         return !!v || 'Required';
       }]
     };
   },
   mounted: function mounted() {
-    // console.log(this.checkGate('sales-access'),'mounted')
     if (this.checkGate('sales-access')) this.$store.dispatch('fetchSalesReportbyDate', 'today');
     if (this.checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPlainReportbyDate', 'today');
   },
@@ -11621,7 +11647,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return cashSales + cashStart || 0;
     },
     cashDiscrepancy: function cashDiscrepancy() {
-      var cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0;
+      //const cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0
+      var cashDiscrepancy = this.cashTotal - this.onHand;
       this.editedItem.cashDiscrepancy = cashDiscrepancy;
       return cashDiscrepancy;
     },
@@ -11635,33 +11662,39 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return tomoStart;
     }
   }),
-  //   watch : { 
-  //     valid(val) {
-  //       console.log("val", val)
-  //     }
-  // },
   methods: {
     openDialog: function openDialog() {
       this.dialog = true;
     },
     edit: function edit(item) {
-      // console.log(item)
-      //this.editedIndex = this.sales.indexOf(item);
       this.editedIndex = 0;
       this.editedItem = Object.assign({}, item);
       this.dialog = true;
     },
-    close: function close() {
+    bank: function bank(item) {
       var _this = this;
+
+      this.editedIndex = 0;
+      this.editedItem = Object.assign({}, item);
+      axios.put('/api/sales/bank/' + this.editedItem.id, this.editedItem).then(function (response) {
+        _this.$store.dispatch('fetchSalesReportbyDate', _this.$store.state.currentDate);
+
+        _this.close();
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    close: function close() {
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.editedItem.ccTerminal = this.editedItem.ccTerminal == "" ? 0 : this.editedItem.ccTerminal;
       this.editedItem.deposited = this.editedItem.deposited == "" ? 0 : this.editedItem.deposited;
@@ -11671,18 +11704,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       if (this.editedIndex > -1) {
         axios.put('/api/sales/' + this.editedItem.id, this.editedItem).then(function (response) {
-          _this2.$store.dispatch('fetchSalesReportbyDate', _this2.$store.state.currentDate);
+          _this3.$store.dispatch('fetchSalesReportbyDate', _this3.$store.state.currentDate);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       } else {
         axios.post('/api/sales', this.editedItem).then(function (response) {
-          //this.sales.push(this.editedItem)
-          _this2.$store.dispatch('fetchSalesReportbyDate', _this2.$store.state.currentDate);
+          _this3.$store.dispatch('fetchSalesReportbyDate', _this3.$store.state.currentDate);
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -12793,6 +12825,22 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -34506,25 +34554,23 @@ var render = function() {
                           }
                         },
                         {
-                          key: "item.onHand",
+                          key: "item.Start",
                           fn: function(ref) {
                             var item = ref.item
                             return [
                               _c("span", [
-                                _vm._v("$ " + _vm._s(item.onHand || 0) + " ")
+                                _vm._v("$ " + _vm._s(item.Start || 0) + " ")
                               ])
                             ]
                           }
                         },
                         {
-                          key: "item.cashDiscrepancy",
+                          key: "item.total",
                           fn: function(ref) {
                             var item = ref.item
                             return [
-                              _c("span", [
-                                _vm._v(
-                                  "$ " + _vm._s(item.cashDiscrepancy || 0) + " "
-                                )
+                              _c("strong", [
+                                _vm._v("$ " + _vm._s(item.total || 0) + " ")
                               ])
                             ]
                           }
@@ -34532,15 +34578,9 @@ var render = function() {
                       ],
                       null,
                       false,
-                      1587924736
+                      1514630943
                     )
                   })
-                : _vm._e(),
-              _vm._v(" "),
-              _vm.currentDateSales
-                ? _c("p", { staticClass: "reason" }, [
-                    _vm._v(_vm._s(_vm.currentDateSales.cashNotes))
-                  ])
                 : _vm._e(),
               _vm._v(" "),
               _c(
@@ -34599,9 +34639,95 @@ var render = function() {
                         ])
                       ]
                     }
+                  },
+                  {
+                    key: "item.onHand",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("strong", [
+                          _vm._v("$ " + _vm._s(item.onHand || 0) + " ")
+                        ])
+                      ]
+                    }
                   }
                 ])
-              })
+              }),
+              _vm._v(" "),
+              _c("ul", { staticClass: "cash" }, [
+                _c("li", [
+                  _vm._v("Discrepancy "),
+                  _c("span", [_vm._v("$ " + _vm._s(this.cashDiscrepancy || 0))])
+                ]),
+                _vm._v(" "),
+                _vm.currentDateSales
+                  ? _c("li", [_vm._v(_vm._s(_vm.currentDateSales.cashNotes))])
+                  : _vm._e()
+              ]),
+              _vm._v(" "),
+              _vm.checkGate("users-mgmt")
+                ? _c("ul", { staticClass: "cash" }, [
+                    _c("li", [
+                      _vm._v("Safe "),
+                      _vm.safe
+                        ? _c("span", [
+                            _vm._v("$ " + _vm._s(_vm.safe.totalInSafe))
+                          ])
+                        : _vm._e()
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "li",
+                      [
+                        _vm.safe
+                          ? _c("span", [
+                              _vm._v(
+                                "\n        Last time banked\n        " +
+                                  _vm._s(
+                                    new Date(
+                                      this.safe.lastTimeBanked
+                                    ).toLocaleString("en-AU", {
+                                      timeZone: "UTC",
+                                      weekday: "short",
+                                      year: "numeric",
+                                      month: "short",
+                                      day: "numeric"
+                                    })
+                                  ) +
+                                  "\n      "
+                              )
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _c(
+                          "v-btn",
+                          {
+                            staticClass: "blue--text",
+                            attrs: {
+                              color: "accent-2",
+                              disabled:
+                                _vm.isToday &&
+                                ((_vm.currentDateSales &&
+                                  _vm.currentDateSales.length == 0) ||
+                                  !_vm.currentDateSales)
+                            },
+                            on: {
+                              click: function($event) {
+                                return _vm.bankTotalInSafe(_vm.currentDateSales)
+                              }
+                            }
+                          },
+                          [
+                            _c("v-icon", [_vm._v("mdi-safe")]),
+                            _vm._v(" Bank\n")
+                          ],
+                          1
+                        )
+                      ],
+                      1
+                    )
+                  ])
+                : _vm._e()
             ],
             1
           )
@@ -37776,7 +37902,9 @@ var render = function() {
                     [
                       _c("v-icon", [_vm._v("mdi-basket-plus")]),
                       _vm._v(" "),
-                      _c("span", { staticClass: "text" }, [_vm._v("Walk In")])
+                      _c("span", { staticClass: "text" }, [
+                        _vm._v("Merch Sale")
+                      ])
                     ],
                     1
                   ),
@@ -45683,7 +45811,11 @@ var render = function() {
       _vm._v(" "),
       _vm.checkGate("sales-access")
         ? _c("DailySales", {
-            on: { logSales: _vm.openDialog, editSalesReport: _vm.edit }
+            on: {
+              logSales: _vm.openDialog,
+              editSalesReport: _vm.edit,
+              bankTotalInSafe: _vm.bank
+            }
           })
         : _vm._e(),
       _vm._v(" "),
@@ -47216,7 +47348,7 @@ var render = function() {
         {
           attrs: {
             search: _vm.filter,
-            "items-per-page": 50,
+            "items-per-page": -1,
             headers: _vm.headers,
             items: _vm.transactions,
             "item-key": "id"
@@ -113702,6 +113834,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       });
     },
     calculatedDailySales: function calculatedDailySales(state) {
+      state.dailysales.totalSales;
       return state.dailysales.totalSales;
     },
     dailySalesReport: function dailySalesReport(state) {
@@ -113712,6 +113845,9 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     },
     dailyPacksReport: function dailyPacksReport(state) {
       return state.dailypacks.packsReport;
+    },
+    safe: function safe(state) {
+      return state.dailysales.safe;
     },
     activePackers: function activePackers(state) {
       var activePackers = state.dailypacks.packers || [],

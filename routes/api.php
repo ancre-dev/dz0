@@ -109,6 +109,7 @@ Route::apiResource('/rigs','RigController');
     Route::get('/packing_jobs/detailbypacker', 'PackingJobController@detailbypacker');
 
     Route::get('sales/transactions', 'SaleController@transactions');
+    Route::put('sales/bank/{id}','SaleController@bank');
 
     Route::apiResource('/agents', 'AgentController');
     Route::apiResource('/addons', 'AddonController');

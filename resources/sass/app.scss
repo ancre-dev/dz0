@@ -2,118 +2,204 @@
 //@import url('https://fonts.googleapis.com/css?family=Nunito');
 
 // Variables
-@import 'variables';
+@import "variables";
 
 // Bootstrap
-@import '~bootstrap/scss/bootstrap';
-@import '~vuetify/dist/vuetify.min.css';
-@import '~@mdi/font/css/materialdesignicons.min.css';
+@import "~bootstrap/scss/bootstrap";
+@import "~vuetify/dist/vuetify.min.css";
+@import "~@mdi/font/css/materialdesignicons.min.css";
 
-
-.theme--light.v-data-table>.v-data-table__wrapper>table>tbody>tr:not(:last-child)>td:last-child.expanded-actions, .expanded-actions {
+.theme--light.v-data-table
+    > .v-data-table__wrapper
+    > table
+    > tbody
+    > tr:not(:last-child)
+    > td:last-child.expanded-actions,
+.expanded-actions {
     text-align: right;
     line-height: 5;
     border-bottom: 1px solid #999;
 }
 
-span.leftJumps { display: block; font-style: italic } 
+span.leftJumps {
+    display: block;
+    font-style: italic;
+}
 
-span.jumpsCount{ display:block; min-width : 4em }
+span.jumpsCount {
+    display: block;
+    min-width: 4em;
+}
 
-.expanded-actions .v-input--selection-controls.v-input { float : left; width : 50%; }
+.expanded-actions .v-input--selection-controls.v-input {
+    float: left;
+    width: 50%;
+}
 
 .wagesForm thead tr th:first-child,
-.wagesForm tbody tr td:first-child
- {
+.wagesForm tbody tr td:first-child {
     display: none;
 }
 
 .editedRow {
-     font-style: italic;
-    background-color : #FFF8E1;
+    font-style: italic;
+    background-color: #fff8e1;
 }
 
-
-.inline-numberfield-list .col-6 { padding: 0 }
+.inline-numberfield-list .col-6 {
+    padding: 0;
+}
 
 .v-list-group__items {
     text-indent: 1.8em;
 }
 
-.inline-radiogroup legend { width: auto }
+.inline-radiogroup legend {
+    width: auto;
+}
 
-.report_detail td { text-align: left }
-.report_detail .v-text-field__details 
-{ display: none }
+.report_detail td {
+    text-align: left;
+}
+.report_detail .v-text-field__details {
+    display: none;
+}
 
-.space { margin: 2em auto }
-.notes sub { color: #999 }
+.space {
+    margin: 2em auto;
+}
+.notes sub {
+    color: #999;
+}
 .notes p {
     margin-top: 0.5em;
 }
-  .v-application .align-right .text-start,
-  .v-application .align-right th.title
-   {
-      text-align: right !important  }
+.v-application .align-right .text-start,
+.v-application .align-right th.title {
+    text-align: right !important;
+}
 
-
-
-  ul.notes { display: grid; 
-    grid-template-columns: repeat(3, 1fr);
+ul.notes,
+ul.cash {
+    display: grid;
     grid-gap: 1em;
     list-style: none;
-    line-height: 1.5
-  }
+    line-height: 1.5;
+}
+
+ul.notes {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+ul.cash {
+    grid-template-columns: repeat(1, 1fr);
+    padding-right: 1em;
+    margin-top: 1em;
+    border-top: 1px solid gainsboro;
+    padding-top: 1em;
+}
+
+ul.cash li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
 
 .pcksgreport {
-.pink--text th.title:first-child,
- table .mdi-close,
- #detail-btn
- { display: none; }
+    .pink--text th.title:first-child,
+    table .mdi-close,
+    #detail-btn {
+        display: none;
+    }
 }
 
-.v-card__actions.inline-form { display: block; }
+.v-card__actions.inline-form {
+    display: block;
+}
 
-p.extras { max-width: 110px; }
+p.extras {
+    max-width: 110px;
+}
 
-.v-toolbar__items.upper-corner { align-items:center }
+.v-toolbar__items.upper-corner {
+    align-items: center;
+}
 
-.report_detail td { text-align: left; }
-.no-footer-table .v-data-footer { display: none; }
-.short-field { max-width: 45% }
-.inline-form legend { margin-top: 2em }
+.report_detail td {
+    text-align: left;
+}
+.no-footer-table .v-data-footer {
+    display: none;
+}
+.short-field {
+    max-width: 45%;
+}
+.inline-form legend {
+    margin-top: 2em;
+}
 
-p.reason { margin-bottom: 2em; text-align: right; }
+p.reason {
+    margin-bottom: 2em;
+    text-align: right;
+}
 
-hr.spacer { margin-bottom: 4em }
-.report_bar { margin-top: 2em }
+hr.spacer {
+    margin-bottom: 4em;
+}
+.report_bar {
+    margin-top: 2em;
+}
 
 @media (min-width: 768px) {
+    .inline-form {
+        display: flex;
+        justify-content: space-around;
+    }
 
- .inline-form { display: flex; justify-content: space-around; }
+    .range-picker {
+        min-width: 50%;
+        cursor: pointer;
+    }
+    // .range-picker .v-text-field>.v-input__control>.v-input__slot,
+    // .range-picker .v-text-field>.v-input__control>.v-input__slot input
+    //  { cursor: pointer; }
 
- .range-picker { min-width: 50%; cursor: pointer; }
- // .range-picker .v-text-field>.v-input__control>.v-input__slot,
- // .range-picker .v-text-field>.v-input__control>.v-input__slot input
- //  { cursor: pointer; }
+    // fieldset
+    .inline-form .v-input {
+        max-width: 47%;
+    }
+    .inline-form.input-4 .v-input {
+        max-width: 20%;
+    }
+    .inline-form.input-6 .v-input {
+        max-width: 15%;
+    }
+    .inline-form.input-3 .v-input {
+        max-width: 30%;
+    }
+    .inline-form.input-38 .v-input {
+        max-width: 38%;
+    }
 
- // fieldset
- .inline-form .v-input { max-width: 47% }
- .inline-form.input-4 .v-input { max-width: 20% }
- .inline-form.input-6 .v-input { max-width: 15% }
- .inline-form.input-3 .v-input { max-width: 30% }
- .inline-form.input-38 .v-input { max-width: 38% }
+    .inline-form .range-picker .v-input {
+        max-width: 100%;
+    }
 
-.inline-form .range-picker .v-input { max-width: 100%; } 
+    .fixed-bar .inline-form {
+        width: 100%;
+    }
 
-
- .fixed-bar .inline-form { width: 100% }
-
- .filters .v-input { max-width: 19% }
+    .filters .v-input {
+        max-width: 19%;
+    }
 }
 
-.fixed-bar .v-toolbar__content, .fixed-bar .v-toolbar__extension {
-    height : auto!important;
+.fixed-bar .v-toolbar__content,
+.fixed-bar .v-toolbar__extension {
+    height: auto !important;
 }
 
-div.dashboard { display: flex; flex-wrap: wrap; }
+div.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+}

@@ -1,10 +1,9 @@
 <template>
-    
         <v-main class="pa-2 report_detail" fluid>
 
           <h1>Daily Report</h1>
 
-          <section >
+          <section>
             <v-row>
               <v-col cols="12" md="4" v-if="checkGate('sales-access')">
                 <v-subheader>Notes</v-subheader>
@@ -30,7 +29,7 @@
           </section>
 
           <DailySales v-if="checkGate('sales-access')"
-           @logSales="openDialog" @editSalesReport="edit"/>
+           @logSales="openDialog" @editSalesReport="edit" @bankTotalInSafe="bank"/>
 
           <Staff />
 
@@ -133,11 +132,8 @@
     export default {
 
       components : { AircraftLogs, DailySales, DayPicker, PackingJobs, Staff}, 
-
-      // props : { id : {type : String, default : "0" }},
     
         data() {
-
 
             return {
 
@@ -154,7 +150,6 @@
               viewingToday : true,
 
               dialog: false,
-              // dialogNotes :false,
               editedIndex: -1,
               valid: true,
 
@@ -173,10 +168,9 @@
                 ccNotes : "",
                 report : "",
                 tomoStart : 0,
-                client_id : this.$store.state.uuid
+                client_id : this.$store.state.uuid,
+                banked : 0
               },
-
-              //onlyNotes : false,
 
               req: [
                         v => !!v || 'Required',
@@ -186,7 +180,6 @@
         },
 
         mounted () {
-         // console.log(this.checkGate('sales-access'),'mounted')
 
           if (this.checkGate('sales-access'))
           this.$store.dispatch('fetchSalesReportbyDate', 'today')
@@ -268,10 +261,13 @@
           cashDiscrepancy () {
 
 
-            const cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0
+            //const cashDiscrepancy = this.onHand != 0 ? this.cashTotal - this.onHand : 0
+
+            const cashDiscrepancy = this.cashTotal - this.onHand
 
             this.editedItem.cashDiscrepancy = cashDiscrepancy
             return cashDiscrepancy
+
 
           },
 
@@ -296,12 +292,6 @@
 
         },
 
-      //   watch : { 
-      //     valid(val) {
-      //       console.log("val", val)
-      //     }
-      // },
-
         methods: {
 
           openDialog() {
@@ -311,14 +301,28 @@
 
           edit(item) { 
 
-           // console.log(item)
-
-                //this.editedIndex = this.sales.indexOf(item);
                 this.editedIndex = 0
                 this.editedItem = Object.assign({}, item)
-
                 this.dialog = true
             },
+
+          bank(item) {
+
+            this.editedIndex = 0
+            this.editedItem = Object.assign({}, item)
+            
+            axios.put('/api/sales/bank/' + this.editedItem.id, this.editedItem)
+                            .then( response => {
+                            
+                              this.$store.dispatch('fetchSalesReportbyDate', this.$store.state.currentDate)
+
+                                this.close()
+                                                    
+                        }).catch( err => {
+                            console.log( err )
+                        })
+
+          },
 
             close () {
                 this.dialog = false
@@ -347,7 +351,7 @@
                         .then( response => {
 
                             this.$store.dispatch('fetchSalesReportbyDate', this.$store.state.currentDate)
-                            this.close();
+                            this.close()
                             
                         })
                         .catch( err => {
@@ -361,9 +365,8 @@
                     axios.post('/api/sales', this.editedItem)
                     .then( response => {
 
-                        //this.sales.push(this.editedItem)
                       this.$store.dispatch('fetchSalesReportbyDate', this.$store.state.currentDate)
-                        this.close();
+                        this.close()
                         
                     })
                     .catch( err => {

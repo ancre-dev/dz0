@@ -72,15 +72,16 @@
   <template v-slot:item.cashSales="{item}">
        <span>$ {{item.cashSales || 0}} </span>
    </template>
-   <template v-slot:item.onHand="{item}">
-       <span>$ {{item.onHand || 0}} </span>
-   </template>
-   <template v-slot:item.cashDiscrepancy="{item}">
-       <span>$ {{item.cashDiscrepancy || 0}} </span>
-   </template>
+   <template v-slot:item.Start="{item}">
+    <span>$ {{item.Start || 0}} </span>
+</template>
+<template v-slot:item.total="{item}">
+  <strong>$ {{item.total || 0}} </strong>
+</template>
+
               </v-data-table>
 
-    <p v-if="currentDateSales" class="reason">{{currentDateSales.cashNotes}}</p>
+    
 
     <v-data-table 
     class="no-footer-table"
@@ -102,16 +103,42 @@
               </v-data-table>
     <v-data-table 
       class="no-footer-table"
-                  :headers="cashOutHeaders" 
-                  :items="cashOutItems"
-                  >
-                 <template v-slot:item.deposited="{item}">
+      :headers="cashOutHeaders" 
+      :items="cashOutItems"
+        >
+      <template v-slot:item.deposited="{item}">
        <span>$ {{item.deposited || 0}} </span>
-   </template>
-   <template v-slot:item.cashTomoStart="{item}">
-       <span>$ {{item.cashTomoStart || 0}} </span>
-   </template>
-              </v-data-table>
+      </template>
+      <template v-slot:item.cashTomoStart="{item}">
+          <span>$ {{item.cashTomoStart || 0}} </span>
+      </template>
+      <template v-slot:item.onHand="{item}">
+        <strong>$ {{item.onHand || 0}} </strong>
+        </template>
+    </v-data-table>
+    
+    <ul class="cash">
+      <li>Discrepancy <span>$ {{this.cashDiscrepancy || 0 }}</span></li>
+      <li v-if="currentDateSales">{{currentDateSales.cashNotes}}</li>
+  </ul>
+  
+  <ul class="cash" v-if="checkGate('users-mgmt')">
+    <li>Safe <span v-if="safe">$ {{ safe.totalInSafe }}</span></li>
+    <li>
+      <span v-if="safe">
+        Last time banked
+        {{ new Date(this.safe.lastTimeBanked).toLocaleString("en-AU",  { timeZone : "UTC", weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}}
+      </span>
+      <v-btn
+      @click="bankTotalInSafe(currentDateSales)"
+  color="accent-2"
+  class="blue--text"
+  :disabled="isToday && ((currentDateSales && currentDateSales.length == 0) || !currentDateSales)"
+  >
+  <v-icon>mdi-safe</v-icon> Bank
+</v-btn>
+    </li>
+</ul>
   </v-col>
   
 </v-row>         
@@ -119,8 +146,7 @@
     
 </template>
 
-<script>
-    import { mapState } from 'vuex'
+<script>    
     import allTransactionsByDate from '../components/allTransactionsByDate.vue'
 
     export default {
@@ -130,7 +156,6 @@
        // props : ['dailysales'],
       
         data() {
-
 
             return {
 
@@ -145,8 +170,7 @@
 
                   { text : "Calculated", align: 'left', value: "cashSales", sortable: false },
                   { text : "Start", align: 'left', value: "Start", sortable: false },
-                  { text : "On Hand", align: 'left', value: "onHand", sortable: false },
-                  { text : "Discrepancy", align: 'left', value: "cashDiscrepancy", sortable: false },
+                  { text : "Total Calculated", align: 'right', value: "total", sortable: false },
                   
               ],
 
@@ -162,18 +186,13 @@
               ],
 
               cashOutHeaders : [
-
+                { text : "Tomorrow Start", align: 'left', value: "cashTomoStart", sortable: false },
                   { text : "Deposited", align: 'left', value: "deposited", sortable: false },
-                  { text : "Tomorrow Start", align: 'left', value: "cashTomoStart", sortable: false },
+                  { text : "Total on Hand", align: 'right', value: "onHand", sortable: false },
               ],
 
              
             }
-        },
-
-        mounted () {
-
-
         },
 
 
@@ -188,6 +207,10 @@
                 return this.$store.getters.calculatedDailySales
           },
 
+          safe () {
+
+                return this.$store.getters.safe
+          },
 
           dailySalesReport() {
                 return this.$store.getters.dailySalesReport
@@ -218,14 +241,16 @@
           },
 
           cashItems() {
+            
+              const cashSales = this.calculatedDailySales ? parseFloat(this.calculatedDailySales.cashSales) : 0
+              const  cashStart = this.prevDateSales ? parseFloat(this.prevDateSales.cashTomoStart) : 0
+              const total = cashSales != 0 ? cashSales + cashStart : cashStart
 
-            const cashSales = this.calculatedDailySales ? this.calculatedDailySales.cashSales : 0,
-
-              cashStart = this.prevDateSales ? this.prevDateSales.cashTomoStart : 0,
-              cashDiscrepancy = this.currentDateSales ? this.currentDateSales.cashDiscrepancy : 0
-
-
-            return [{"Start" : cashStart,"onHand": this.onHand, "cashSales": cashSales, "cashDiscrepancy" : cashDiscrepancy}]
+            return [{
+              "cashSales": cashSales, 
+              "Start" : cashStart,
+              "total": total
+            }]
 
           },
 
@@ -234,12 +259,17 @@
             const deposited = this.currentDateSales ? this.currentDateSales.deposited : 0,
             cashTomoStart = this.currentDateSales ? this.currentDateSales.cashTomoStart : 0
 
-            return [{"deposited" : deposited, "cashTomoStart" : cashTomoStart
+            return [{
+              "deposited" : deposited, 
+              "cashTomoStart" : cashTomoStart,
+              "onHand": this.onHand, 
              }]
 
           },
 
-          
+          cashDiscrepancy() {
+            return this.currentDateSales ? this.currentDateSales.cashDiscrepancy : 0
+          },
 
           onHandItems() {
 
@@ -285,14 +315,7 @@
         },
 
 
-        watch : { 
-
-
-      },
-        
-
         methods: {
-
 
           openlogSales() {
             this.$emit('logSales')
@@ -303,10 +326,17 @@
 
             this.$emit('editSalesReport',currentDateItem)
 
+          },
 
+          bankTotalInSafe(currentDateItem) {
+
+            const currentDate = Object.assign({}, currentDateItem)
+            currentDate.banked = this.safe.totalInSafe
+
+            console.log("bankTotalInSafe", currentDate)
+            this.$emit('bankTotalInSafe',currentDate)
           }
-      
-        
+  
         }
     }
 </script>

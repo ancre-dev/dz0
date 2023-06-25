@@ -21,7 +21,7 @@
 
         <v-data-table 
         :search="filter"
-        :items-per-page="50"
+        :items-per-page="-1"
         @current-items="getFiltered"
                         :headers="headers" 
                         :items="transactions" item-key="id">

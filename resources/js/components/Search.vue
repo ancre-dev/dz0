@@ -15,7 +15,6 @@
             :search-input.sync="search"
             hide-no-data
             hide-selected
-            hide-no-data
             item-text="fullName"
             item-value="id"
             placeholder="Only jumpers booked for today appear on this search"

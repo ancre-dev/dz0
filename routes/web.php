@@ -18,7 +18,6 @@ Route::get('/', function () {
 });
 
 Route::get('/fillwaiver/{pdf}/{customer}','CustomerController@fill');
-
 Route::get('/getCertificate/{customer}','CustomerController@getCertificate');
 Route::get('/bookeointegration','ClientController@update');   
 
@@ -30,7 +29,6 @@ Route::get('/jumpCompleted', function () {
 
     $jumpers = DB::table('customers')
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
-            //->whereDate('startTime', '=', date('Y-m-d'))
             ->where('customer_id',[297])
             //->where('jumps.status', '=', 4)
             ->get([

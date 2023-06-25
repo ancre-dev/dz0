@@ -2,6 +2,20 @@
     <v-main class="pa-2" fluid>
         
         <v-toolbar flat> 
+            <!-- <v-autocomplete
+            v-model="selectedResult"
+            :items="results"
+            :loading="isLoading"
+            :search-input.sync="search"
+            hide-no-data
+            hide-selected
+            item-text="fullName"
+            item-value="id"
+            placeholder="Only jumpers booked for today appear on this search"
+            prepend-icon="mdi-database-search"
+            return-object
+            autofocus
+          ></v-autocomplete> -->
                         <v-spacer></v-spacer>
                         <RangePicker @reloadData="loadData" :range="selectedRange" />
         </v-toolbar>
@@ -91,6 +105,8 @@
                 <!-- <v-btn icon small color="red" @click="deleteReport(item.id)">
                   <v-icon center>mdi-delete-forever</v-icon> 
                 </v-btn> -->
+
+                
 
                 </template>
                 <template v-slot:item.startDate="{ item }">

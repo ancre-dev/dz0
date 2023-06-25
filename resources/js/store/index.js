@@ -865,6 +865,8 @@ export default new Vuex.Store({
         },
 
         calculatedDailySales: state => {
+            state.dailysales.totalSales;
+
             return state.dailysales.totalSales;
         },
 
@@ -878,6 +880,10 @@ export default new Vuex.Store({
 
         dailyPacksReport: state => {
             return state.dailypacks.packsReport;
+        },
+
+        safe: state => {
+            return state.dailysales.safe;
         },
 
         activePackers: state => {

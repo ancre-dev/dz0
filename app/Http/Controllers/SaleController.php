@@ -31,8 +31,7 @@ class SaleController extends Controller
        // dd(DB::getQueryLog());
 
     return $sales;
-        // return  Sale::whereRaw("DATE(created_at) between '".$filter->range[0]."' and '".$filter->range[1]."'")
-        // ->get(["*"]); 
+     
     }
 
     /**
@@ -44,7 +43,6 @@ class SaleController extends Controller
     public function store(Request $request)
     {
 
-        //return $request->tomoStart;
         if (Sale::create($request->all())) {
                 return $request->all();
             }
@@ -94,44 +92,48 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         
                 WHERE DATE(bills.created_at) = '" . $filter_date."'";
 
-         //DB::enableQueryLog(); // Enable query log
+         
         $totalSales = DB::select( DB::raw($totalSalesQ));
-       // dd(DB::getQueryLog()); 
+       
 
         $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
         $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
-        
-        
         $allTransactions = DB::select( DB::raw($allTransactionsQ));
-
 
         $meta['totalSales'] = $totalSales[0];
         $meta['totalJumps'] = $dailyJumpsCount[0];
         $meta['totalLoads'] = $dailyLoadsCount[0];
         $meta['allTransactions'] = $allTransactions;
 
-         //$salesReportsFlag = "IF(DATE(saleDate) = '".$filter_date."', 'currentDate','prevDate' ) as reportDateFlag";
-
-
          $salesReportsFlag = "CASE WHEN saleDate = '".$filter_date."' THEN TRUE ELSE NULL END currentDate,
                             CASE WHEN saleDate < '".$filter_date."' THEN TRUE ELSE NULL END prevDate";
-        
         
           $saleReports = Sale::whereRaw("saleDate <= '".$filter_date."'")
           ->orderBy('saleDate',"DESC")
           ->take(2)
         ->get(["*", DB::raw($salesReportsFlag)]);
 
-        
 
         $currentDate = collect($saleReports)->where('currentDate','=',1)->first();
         $prevDate = collect($saleReports)->where('prevDate','=',1)->first();
         
-        //$meta['salesReport'] = collect($saleReports)->keyBy('reportDateFlag');
         $meta['salesReport']['currentDate'] = $currentDate;
         $meta['salesReport']['prevDate'] = $prevDate;
 
-        //$meta['salesReport'] = $currentDate;
+
+        $lastTimeBanked = Sale::where('banked','!=',0)->orderBy('saleDate','DESC')->first();
+
+        //DB::enableQueryLog(); // Enable query log
+        $totalInSafeQ = "SELECT SUM(sales.deposited) as totalInSafe
+        from sales
+         WHERE saleDate > '" . $lastTimeBanked['saleDate'] . "'";
+         //dd(DB::getQueryLog());
+
+         $safe = DB::select( DB::raw($totalInSafeQ));
+        
+        $meta['safe']['lastTimeBanked'] = $lastTimeBanked['saleDate'];
+        $meta['safe']['amountBanked'] = $lastTimeBanked['banked'];
+        $meta['safe']['totalInSafe'] = $safe[0]->totalInSafe;
 
         return $meta;
 
@@ -167,6 +169,17 @@ c.fullName , m.category, m.code, j.creationAgent as agent
          $sale = Sale::find($id);
         return $sale->update($request->all());
     }
+
+
+    public function bank(Request $request, $id)
+    {
+         $sale = Sale::find($id);
+         $sale->update(['banked' => $request->banked]);
+         //return $request->banked;
+        return $sale;
+    }
+
+
 
     /**
      * Remove the specified resource from storage.

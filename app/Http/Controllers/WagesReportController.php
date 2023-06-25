@@ -19,14 +19,12 @@ class WagesReportController extends Controller
         if( isset($request->range) ){
             $filter = json_decode($request->range);
 
-            //dd($filter);
-            //return $request->range;
-             DB::enableQueryLog(); // Enable query log
+             //DB::enableQueryLog(); // Enable query log
             return WagesReport::with('user')
             ->where('startDate','>=', $filter->range[0])
             ->where('endDate','<=', $filter->range[1])
             ->get();        
-             dd(DB::getQueryLog());
+             //dd(DB::getQueryLog());
 
         } else {
         

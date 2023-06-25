@@ -10965,7 +10965,7 @@ span.jumpsCount {
 
 .editedRow {
   font-style: italic;
-  background-color: #FFF8E1;
+  background-color: #fff8e1;
 }
 
 .inline-numberfield-list .col-6 {
@@ -11005,12 +11005,30 @@ span.jumpsCount {
   text-align: right !important;
 }
 
-ul.notes {
+ul.notes,
+ul.cash {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   grid-gap: 1em;
   list-style: none;
   line-height: 1.5;
+}
+
+ul.notes {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+ul.cash {
+  grid-template-columns: repeat(1, 1fr);
+  padding-right: 1em;
+  margin-top: 1em;
+  border-top: 1px solid gainsboro;
+  padding-top: 1em;
+}
+
+ul.cash li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
 }
 
 .pcksgreport .pink--text th.title:first-child,
