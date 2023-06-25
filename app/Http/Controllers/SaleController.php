@@ -121,19 +121,28 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         $meta['salesReport']['prevDate'] = $prevDate;
 
 
-        $lastTimeBanked = Sale::where('banked','!=',0)->orderBy('saleDate','DESC')->first();
-
-        //DB::enableQueryLog(); // Enable query log
-        $totalInSafeQ = "SELECT SUM(sales.deposited) as totalInSafe
-        from sales
-         WHERE saleDate > '" . $lastTimeBanked['saleDate'] . "'";
-         //dd(DB::getQueryLog());
-
-         $safe = DB::select( DB::raw($totalInSafeQ));
+        $lastTimeBankedObj = Sale::where('banked','!=',0)->orderBy('saleDate','DESC')->first();
+        $bankedDate = $lastTimeBankedObj ? $lastTimeBankedObj['saleDate'] : NULL;
         
-        $meta['safe']['lastTimeBanked'] = $lastTimeBanked['saleDate'];
-        $meta['safe']['amountBanked'] = $lastTimeBanked['banked'];
-        $meta['safe']['totalInSafe'] = $safe[0]->totalInSafe;
+
+        if($lastTimeBankedObj)
+         { 
+            //DB::enableQueryLog(); // Enable query log
+            $totalInSafeQ = "SELECT SUM(sales.deposited) as totalInSafe
+            from sales
+            WHERE saleDate > '" . $bankedDate . "'";
+            //dd(DB::getQueryLog());
+            $safe = DB::select( DB::raw($totalInSafeQ)); 
+        }
+         else 
+         { $safe = Sale::where('deposited','!=',0)->orderBy('saleDate','DESC')->first(); }
+
+        $totalInSafe = $lastTimeBankedObj ? $safe[0]->totalInSafe : $safe->deposited;
+        $amountBanked = $lastTimeBankedObj ? $lastTimeBankedObj['banked'] : 0;
+        
+        $meta['safe']['lastTimeBanked'] = $bankedDate;
+        $meta['safe']['amountBanked'] = $amountBanked;
+        $meta['safe']['totalInSafe'] = $totalInSafe;
 
         return $meta;
 
