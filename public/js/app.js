@@ -3441,7 +3441,6 @@ __webpack_require__.r(__webpack_exports__);
     bankTotalInSafe: function bankTotalInSafe(currentDateItem) {
       var currentDate = Object.assign({}, currentDateItem);
       currentDate.banked = this.safe.totalInSafe;
-      console.log("bankTotalInSafe", currentDate);
       this.$emit('bankTotalInSafe', currentDate);
     }
   }
@@ -12242,39 +12241,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -12349,53 +12315,58 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Total Calc",
         align: 'left',
         value: "totalSales",
-        sortable: false
+        sortable: true
       }, {
         text: "Prepaid",
         align: 'left',
         value: "PP_Sales",
-        sortable: false
+        sortable: true
       }, {
         text: "CC",
         align: 'left',
         value: "calcCCSales",
-        sortable: false
+        sortable: true
       }, {
         text: "Terminal",
         align: 'left',
         value: "ccTerminal",
-        sortable: false
+        sortable: true
       }, {
         text: "CC Disc",
         align: 'left',
         value: "ccDiscrepancy",
-        sortable: false
+        sortable: true
       }, {
         text: "Cash",
         align: 'left',
         value: "calcCashSales",
-        sortable: false
+        sortable: true
       }, {
         text: "Total",
         align: 'left',
         value: "cashTotal",
-        sortable: false
+        sortable: true
       }, // { text : "Start", align: 'left', value: "cashStart", sortable : false },
       {
         text: "On Hand",
         align: 'left',
         value: "cashOnHand",
-        sortable: false
+        sortable: true
       }, {
         text: "Cash Disc",
         align: 'left',
         value: "cashDiscrepancy",
-        sortable: false
+        sortable: true
       }, {
         text: "Deposited",
         align: 'left',
         value: "deposited",
-        sortable: false
+        sortable: true
+      }, {
+        text: "Banked",
+        align: 'left',
+        value: "banked",
+        sortable: true
       }],
       headers: [{
         text: "Date",
@@ -12463,12 +12434,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     });
   },
   computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['logsbyplainrange'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots_detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detailbypacker'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packingjobs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packers'])), {}, {
-    // pilots() {
-    //   return this.$store.state.pilots.unshift({
-    //     id : 0,
-    //     name : 'All'
-    //   })
-    // },
     packingJobsHeaders: function packingJobsHeaders() {
       return this.getHeaders(this.packingjobs);
     },
@@ -34706,10 +34671,9 @@ var render = function() {
                             attrs: {
                               color: "accent-2",
                               disabled:
-                                _vm.isToday &&
-                                ((_vm.currentDateSales &&
+                                (_vm.currentDateSales &&
                                   _vm.currentDateSales.length == 0) ||
-                                  !_vm.currentDateSales)
+                                !_vm.currentDateSales
                             },
                             on: {
                               click: function($event) {
@@ -44607,7 +44571,7 @@ var render = function() {
             fn: function(ref) {
               var item = ref.item
               return [
-                item.name !== "admin" && item.name !== "manager"
+                item.name !== "admin"
                   ? _c(
                       "v-btn",
                       {
@@ -46450,7 +46414,7 @@ var render = function() {
           attrs: {
             headers: _vm.salesHeaders,
             items: _vm.salesreport,
-            "items-per-page": 31,
+            "items-per-page": 50,
             "show-expand": "",
             expanded: _vm.expanded
           },
@@ -46473,6 +46437,7 @@ var render = function() {
                         _c("ul", { staticClass: "notes" }, [
                           _c("li", [
                             _c("sub", [_vm._v("Notes")]),
+                            _vm._v(" "),
                             _c("p", [_vm._v(_vm._s(item.Notes))])
                           ]),
                           _vm._v(" "),
@@ -46499,7 +46464,7 @@ var render = function() {
                 var item = ref.item
                 return [
                   _vm._v(
-                    "\n                " +
+                    "\n      " +
                       _vm._s(
                         new Date(item.T_Date).toLocaleString("en-AU", {
                           timeZone: "UTC",
@@ -46509,7 +46474,7 @@ var render = function() {
                           day: "numeric"
                         })
                       ) +
-                      "\n            "
+                      "\n    "
                   )
                 ]
               }
@@ -46565,6 +46530,10 @@ var render = function() {
               _vm._v(" "),
               _c("th", { staticClass: "title" }, [
                 _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "deposited")))
+              ]),
+              _vm._v(" "),
+              _c("th", { staticClass: "title" }, [
+                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "banked")))
               ])
             ])
           ])
@@ -46615,19 +46584,20 @@ var render = function() {
                           _c("tr", [
                             _c("td", [
                               _vm._v(
-                                "\n                                " +
+                                "\n              " +
                                   _vm._s(
-                                    new Date(
-                                      item.startTime
-                                    ).toLocaleString("en-AU", {
-                                      timeZone: "UTC",
-                                      weekday: "short",
-                                      year: "numeric",
-                                      month: "short",
-                                      day: "numeric"
-                                    })
+                                    new Date(item.startTime).toLocaleString(
+                                      "en-AU",
+                                      {
+                                        timeZone: "UTC",
+                                        weekday: "short",
+                                        year: "numeric",
+                                        month: "short",
+                                        day: "numeric"
+                                      }
+                                    )
                                   ) +
-                                  "\n                               "
+                                  "\n            "
                               )
                             ]),
                             _vm._v(" "),
@@ -46712,19 +46682,20 @@ var render = function() {
                           _c("tr", [
                             _c("td", [
                               _vm._v(
-                                "\n                                " +
+                                "\n              " +
                                   _vm._s(
-                                    new Date(
-                                      item.loadDate
-                                    ).toLocaleString("en-AU", {
-                                      timeZone: "UTC",
-                                      weekday: "short",
-                                      year: "numeric",
-                                      month: "short",
-                                      day: "numeric"
-                                    })
+                                    new Date(item.loadDate).toLocaleString(
+                                      "en-AU",
+                                      {
+                                        timeZone: "UTC",
+                                        weekday: "short",
+                                        year: "numeric",
+                                        month: "short",
+                                        day: "numeric"
+                                      }
+                                    )
                                   ) +
-                                  "\n                               "
+                                  "\n            "
                               )
                             ]),
                             _vm._v(" "),
@@ -46820,7 +46791,7 @@ var render = function() {
           attrs: {
             headers: _vm.logHeaders,
             items: _vm.logsByPlain,
-            "items-per-page": 10,
+            "items-per-page": 50,
             flat: ""
           },
           scopedSlots: _vm._u([
@@ -46830,7 +46801,7 @@ var render = function() {
                 var item = ref.item
                 return [
                   _vm._v(
-                    "\n                " +
+                    "\n      " +
                       _vm._s(
                         new Date(item.loadDate).toLocaleString("en-AU", {
                           timeZone: "UTC",
@@ -46840,7 +46811,7 @@ var render = function() {
                           day: "numeric"
                         })
                       ) +
-                      "\n            "
+                      "\n    "
                   )
                 ]
               }
@@ -46986,7 +46957,7 @@ var render = function() {
                 {
                   attrs: {
                     headers: _vm.packingJobsHeaders,
-                    "no-data-text": "Change the Date Period to see data",
+                    "no-data-text": "Change the Date Period to see information",
                     items: _vm.packingjobs
                   },
                   scopedSlots: _vm._u([
@@ -46996,7 +46967,7 @@ var render = function() {
                         var item = ref.item
                         return [
                           _vm._v(
-                            "\n                                " +
+                            "\n          " +
                               _vm._s(
                                 new Date(item.packDate).toLocaleString(
                                   "en-AU",
@@ -47009,7 +46980,7 @@ var render = function() {
                                   }
                                 )
                               ) +
-                              "\n\n                      "
+                              "\n\n        "
                           )
                         ]
                       }
@@ -47025,13 +46996,13 @@ var render = function() {
                       _vm._l(_vm.packingJobsHeaders, function(item, index) {
                         return _c("th", { staticClass: "title" }, [
                           _vm._v(
-                            "\n" +
+                            "\n              " +
                               _vm._s(
                                 index > 0 && index <= 3
                                   ? _vm.sum(_vm.packingjobs, item.value)
                                   : " "
                               ) +
-                              "\n                          "
+                              " "
                           )
                         ])
                       }),
@@ -47092,7 +47063,7 @@ var render = function() {
                         var item = ref.item
                         return [
                           _vm._v(
-                            "\n                                " +
+                            "\n          " +
                               _vm._s(
                                 new Date(item.packDate).toLocaleString(
                                   "en-AU",
@@ -47105,7 +47076,7 @@ var render = function() {
                                   }
                                 )
                               ) +
-                              "\n\n                      "
+                              "\n\n        "
                           )
                         ]
                       }
@@ -47125,13 +47096,13 @@ var render = function() {
                       ) {
                         return _c("th", { staticClass: "title" }, [
                           _vm._v(
-                            "\n" +
+                            "\n              " +
                               _vm._s(
                                 index > 1
                                   ? _vm.sum(_vm.jobsByPacker, item.value)
                                   : " "
                               ) +
-                              "\n                          "
+                              "\n            "
                           )
                         ])
                       }),
@@ -108578,7 +108549,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.mixin({
         return a + (parseFloat(b[prop]) || 0);
       }, 0);
       var avg = total / items.length;
-      return avg.toFixed(2);
+      return avg.toFixed(2) || 0;
     },
     formatDate: function formatDate(date) {
       var d = new Date(date),

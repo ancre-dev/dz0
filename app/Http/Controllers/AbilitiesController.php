@@ -18,7 +18,7 @@ class AbilitiesController extends Controller
     {
         
 
-        if (Bouncer::is(auth()->user())->a('admin','manager'))
+        if (Bouncer::is(auth()->user())->a('admin'))
 
             return Ability::all()->pluck('name');
 

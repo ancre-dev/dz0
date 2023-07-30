@@ -51,7 +51,7 @@
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 
-                <v-btn v-if="item.name !== 'admin' && item.name !== 'manager'" icon small @click="edit(item)">
+                <v-btn v-if="item.name !== 'admin'" icon small @click="edit(item)">
                   <v-icon center>mdi-pencil</v-icon> 
                 </v-btn>
 

@@ -115,10 +115,10 @@ Vue.mixin({
             var total = items.reduce(function(a, b) {
                 return a + (parseFloat(b[prop]) || 0);
             }, 0);
-
+            
             var avg = total / items.length;
 
-            return avg.toFixed(2);
+            return avg.toFixed(2) || 0;
         },
 
         formatDate(date) {

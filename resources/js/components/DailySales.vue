@@ -133,7 +133,7 @@
       @click="bankTotalInSafe(currentDateSales)"
   color="accent-2"
   class="blue--text"
-  :disabled="isToday && ((currentDateSales && currentDateSales.length == 0) || !currentDateSales)"
+  :disabled="((currentDateSales && currentDateSales.length == 0) || !currentDateSales)"
   >
   <v-icon>mdi-safe</v-icon> Bank
 </v-btn>
@@ -333,7 +333,6 @@
             const currentDate = Object.assign({}, currentDateItem)
             currentDate.banked = this.safe.totalInSafe
 
-            console.log("bankTotalInSafe", currentDate)
             this.$emit('bankTotalInSafe',currentDate)
           }
   
