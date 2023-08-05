@@ -101,11 +101,15 @@ class UsersController extends Controller
     {
          
         $user = User::find($id);
+        $user->update(['hourly_rate' => $request->hourly_rate]);
 
         $tasks = [];
         
         foreach ($request->tasks as $t) {
+                if( $t['type'] == 'fixed' )
             $tasks[$t['id']] = ['price' => $t['price']];
+            else
+            $tasks[$t['id']] = ['price' => 0];
         }
       
        return $user->tasks()->sync($tasks);

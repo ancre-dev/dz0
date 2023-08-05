@@ -55,12 +55,13 @@ class WagesController extends Controller
                 IFNULL(A.amount_owed,0) +
                 IFNULL(J.tips_cc,0) +
                 ( IFNULL(J.wc,0) * IFNULL(T.wcPrice,0) ) +
-                ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) ) 
+                ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) ) + 
+                ( hourly_rate * ROUND(A.hrs,3) )
               , 3) as amount_owed, 0 as amount_paid, 0 as over_under, NULL as detail
             FROM users u
             LEFT OUTER JOIN 
             (
-            SELECT w.user_id, SUM(amount_owed) AS amount_owed, SUM(w.hrs) hrs
+            SELECT w.user_id, SUM(amount_owed) AS amount_owed, SUM(w.hrs) hrs  
             FROM wages w
             WHERE workDate >= '".$filter->range[0]."' AND workDate <= '".$filter->range[1]."' 
             GROUP BY w.user_id
@@ -127,9 +128,6 @@ class WagesController extends Controller
             // dd(DB::getQueryLog());
 
         return $wages;
-
-
-
     }
 
     /**
@@ -166,20 +164,17 @@ class WagesController extends Controller
         $owed = 0;
 
         $completedTasksIds = $wage->tasks->pluck('id')->toArray();
-
+        
         foreach ($user->tasks as $t) {
 
 
             if (in_array($t['id'], $completedTasksIds)) {
             
                         $price = $t['pivot']['price'];
-                        $owed = $t['type'] == 'hr' ? $owed + ($price * $total_hrs) : $owed + $price;
+                        $owed = $t['type'] == 'fixed' ? $owed + $price : $owed + 0;
                     }
-
-        }
-
-        $totals['amount_owed'] = $owed;
-        
+                    
+        }  
         return $wage->update($totals);
     }
 
@@ -225,6 +220,8 @@ class WagesController extends Controller
     {
         $wage = Wage::find($id);
         $wage->update($request->all());
+
+        //return $request->tasks->pluck('id');
 
         $wage->tasks()->sync($request->tasks);
 
