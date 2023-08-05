@@ -53,15 +53,15 @@ class WagesController extends Controller
                 IFNULL(J.jumps,0) * IFNULL(T.jumpPrice,0) +
                 (IFNULL(completeLoads,0) * IFNULL(T.loadPrice,0)) +
                 IFNULL(A.amount_owed,0) +
+                ( IFNULL(A.hrs,0) * hourly_rate ) +
                 IFNULL(J.tips_cc,0) +
                 ( IFNULL(J.wc,0) * IFNULL(T.wcPrice,0) ) +
-                ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) ) + 
-                ( hourly_rate * ROUND(A.hrs,3) )
+                ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) ) 
               , 3) as amount_owed, 0 as amount_paid, 0 as over_under, NULL as detail
             FROM users u
             LEFT OUTER JOIN 
             (
-            SELECT w.user_id, SUM(amount_owed) AS amount_owed, SUM(w.hrs) hrs  
+            SELECT w.user_id, SUM(amount_owed) AS amount_owed, IFNULL(SUM(w.hrs),0) hrs  
             FROM wages w
             WHERE workDate >= '".$filter->range[0]."' AND workDate <= '".$filter->range[1]."' 
             GROUP BY w.user_id
