@@ -2024,26 +2024,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  // props : { id : {type : String, default : "0" }},
   data: function data() {
     return {
       headers: [{
@@ -6256,124 +6238,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
- // import Search from '../components/Search.vue'
 
 
 
@@ -6382,7 +6246,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    // Search,
     WithAddons: _components_WithAddons_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     FilterMerch: _components_FilterMerch_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     Purchased: _components_Purchased_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
@@ -6395,6 +6258,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     return {
       dialog: false,
       forLater: false,
+      errorMessage: false,
+      errorURL: "",
+      errorText: "",
       headers: [{
         text: '',
         value: 'group',
@@ -6648,9 +6514,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     price: {
       get: function get() {
         var discount = this.editedItem.discount !== "" ? parseFloat(this.editedItem.discount) : 0;
-        var pckg_price = this.editedItem.code ? this.selProdObject.price : 0; //pckg_price = this.editedItem.bookingNumber ? this.editedItem.price : pckg_price
-        //pckg_price = this.editedItem.price ? this.editedItem.price : pckg_price
-
+        var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
         pckg_price = this.pckgCredit > 0 ? pckg_price - this.pckgCredit : pckg_price;
         return discount != 0 ? pckg_price - discount : pckg_price;
@@ -6715,9 +6579,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   }),
   watch: {
-    // groupPaymentIDs (val) {
-    //   console.log(val)
-    // },
     dialog: function dialog(val) {
       val || this.close();
     },
@@ -6765,7 +6626,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         _this4.jumps.splice(index, 1);
       })["catch"](function (err) {
-        console.log(err);
+        _this4.errorMessage = err;
+        _this4.errorText = err.response.request.response;
+        _this4.errorURL = err.response.request.responseURL;
       });
     },
     checkIn: function checkIn(item) {
@@ -6815,17 +6678,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price;
 
       if (this.formTitle !== 'New Jump') {
-        //Im not sure how to do this correctly
-        //this.basket.customer_id = this.editedItem.customer_id
         axios.put('/api/jumps/' + this.editedItem.jumpId, this.editedItem).then(function (response) {
-          //this.basket.customer_id = response.data.id
           _this6.saved = true;
 
           if (_this6.forLater == true) {
             _this6.close();
           }
         })["catch"](function (err) {
-          console.log(err);
+          _this6.errorMessage = err;
+          _this6.errorText = err.response.request.response;
+          _this6.errorURL = err.response.request.responseURL;
+
+          _this6.close();
         });
       } else {
         this.editedItem.discount = !("discount" in this.editedItem) ? 0 : this.editedItem.discount;
@@ -6843,7 +6707,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
             _this6.close();
           }
         })["catch"](function (err) {
-          console.log(err);
+          _this6.errorMessage = err;
+          _this6.errorText = err.response.request.response;
+          _this6.errorURL = err.response.request.responseURL;
+
+          _this6.close();
         });
       }
 
@@ -6909,6 +6777,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.pay();
     },
     payTogether: function payTogether() {
+      var _this8 = this;
+
       this.loading = true;
       this.groupPayJumpers.forEach(function (el) {
         el.status = 2;
@@ -6918,11 +6788,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }).then(function (response) {
         location.reload();
       })["catch"](function (err) {
-        console.log(err);
+        _this8.errorMessage = err;
+        _this8.errorText = err.response.request.response;
+        _this8.errorURL = err.response.request.responseURL;
+        _this8.groupDialog = false;
       });
     },
     walkInPay: function walkInPay() {
-      var _this8 = this;
+      var _this9 = this;
 
       this.loading = true;
       var selectedMethod = this.editedItem.paymentMethod,
@@ -6935,20 +6808,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        _this8.close(); //location.reload()
-
+        _this9.close();
       })["catch"](function (err) {
-        console.log(err);
+        _this9.errorMessage = err;
+        _this9.errorText = err.response.request.response;
+        _this9.errorURL = err.response.request.responseURL;
+
+        _this9.close();
       });
     },
     pay: function pay() {
-      var _this9 = this;
+      var _this10 = this;
 
       this.loading = true;
 
       if (this.editedItem.status == 1) {
         var pckg = this.pckgs.find(function (x) {
-          return x.name === _this9.selProdObject.name;
+          return x.name === _this10.selProdObject.name;
         });
         pckg.price = this.editedItem.price = this.price; //package Price after discounts
 
@@ -6957,17 +6833,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         var addBookingCharges = true;
 
         if (!this.newJump) {
-          //console.log("this.editedItem.creditedItems", this.editedItem.creditedItems)
           if (this.editedItem.creditedItems && this.editedItem.creditedItems.length > 0) {
             addBookingCharges = false;
           }
-        } //console.log(addBookingCharges)
-
+        }
 
         if (addBookingCharges) // Don't charge for pckg if credit
           this.basket.bookingItems.push(pckg); //package
-        // console.log("owCredit pay()", this.owCredit) 
-        // return false
 
         if (this.overweight > 0 && this.owCredit == 0) {
           this.owSurcharge[0].price = this.overweight;
@@ -6983,16 +6855,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           prepaidBooking = this.editedItem.prepaidBooking,
           allItems = this.allItems,
           group = this.editedItem.group;
-      this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod; //console.log("allItems", allItems)
-
+      this.editedItem.paymentMethod = prepaidBooking ? 'prepaid' : this.editedItem.paymentMethod;
       allItems.forEach(function (el) {
         el.paymentMethod = el.category !== 'split' ? selectedMethod : 'Cash';
 
         if (group == 0) {
-          el.paymentStatus = el.paymentStatus == "pending" ? "paid" : el.paymentStatus;
-        } //el.paymentStatus = prepaidBooking && el.category === 'pckg' ? 'prepaid' : el.paymentStatus
-        //This is so I can query the same column from reports
-
+          el.paymentStatus = el.paymentStatus == 'pending' ? 'paid' : el.paymentStatus;
+        }
 
         el.paymentMethod = prepaidBooking && el.category == 'pckg' ? 'prepaid' : el.paymentMethod;
         el.notes = el.notes ? el.notes : el.name;
@@ -7000,21 +6869,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/customers/shop/' + this.basket.customer_id, {
         billItems: allItems
       }).then(function (response) {
-        if (_this9.editedItem.group == 0) {
-          _this9.editedItem.status = _this9.editedItem.status == 1 ? 2 : _this9.editedItem.status; //checkin if not checked in yet
+        if (_this10.editedItem.group == 0) {
+          _this10.editedItem.status = _this10.editedItem.status == 1 ? 2 : _this10.editedItem.status; //checkin if not checked in yet
 
-          _this9.jumps.splice(_this9.editedIndex, 1);
+          _this10.jumps.splice(_this10.editedIndex, 1);
         }
 
-        _this9.save(); //this.$store.dispatch('fetchCustomersWithAddons')
-        //this.$store.dispatch('fetchData')
+        _this10.save();
 
-
-        _this9.close();
+        _this10.close();
 
         location.reload();
       })["catch"](function (err) {
-        console.log(err);
+        _this10.errorMessage = err;
+        _this10.errorText = err.response.request.response;
+        _this10.errorURL = err.response.request.responseURL;
+
+        _this10.close();
       });
     }
   }
@@ -13431,7 +13302,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.stock em { text-transform: capitalize }*/\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.stock em { text-transform: capitalize }*/\n", ""]);
 
 // exports
 
@@ -13564,7 +13435,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.basket { margin-bottom: 5em\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n    justify-content: space-around;\nlabel { margin:0;\n}\n}\n.discount .v-input input:disabled {\n    color: transparent;\n}\nh3 { text-align: right;\n}\n.hidden { display: none;\n}\na:hover, a:focus { text-decoration: none;\n}\ninput[type=datetime-local], .date-time-field { width: 80%; max-width: 80%;\n  justify-content: flex-start\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\n@media only screen \nand (min-device-width : 768px) \nand (max-device-width : 1024px)  {\nform .v-input--radio-group--column .v-input--radio-group__input {\n flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input { flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn { margin-right: 1%\n}\n@media only screen \nand (max-width : 480px) {\nspan.text { display: none\n}\n}\n@media only screen  and (orientation: landscape) and (max-device-width : 480px)  {\nspan.text { display: none\n}\n}\n\n", ""]);
+exports.push([module.i, "\n.basket {\n  margin-bottom: 5em\n}\n.v-input--radio-group--column .v-input--radio-group__input {\n  flex-direction: row;\n  justify-content: space-around;\nlabel {\n    margin: 0;\n}\n}\n.discount .v-input input:disabled {\n  color: transparent;\n}\nh3 {\n  text-align: right;\n}\n.hidden {\n  display: none;\n}\na:hover,\na:focus {\n  text-decoration: none;\n}\ninput[type=datetime-local],\n.date-time-field {\n  width: 80%;\n  max-width: 80%;\n  justify-content: flex-start\n}\n.method.v-input--radio-group--column .v-input--radio-group__input {\n  flex-direction: column;\n}\n@media only screen and (min-device-width : 768px) and (max-device-width : 1024px) {\nform .v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: column;\n}\nform .v-card__actions .v-input--radio-group--column .v-input--radio-group__input {\n    flex-direction: row;\n}\n}\n.v-toolbar__content .v-btn {\n  margin-right: 1%\n}\n@media only screen and (max-width : 480px) {\nspan.text {\n    display: none\n}\n}\n@media only screen and (orientation: landscape) and (max-device-width : 480px) {\nspan.text {\n    display: none\n}\n}\n", ""]);
 
 // exports
 
@@ -33097,11 +32968,11 @@ var render = function() {
                       var item = ref.item
                       return [
                         _vm._v(
-                          "\n\n                    " +
+                          "\n\n          " +
                             _vm._s(item.qty) +
                             " " +
                             _vm._s(item.unit) +
-                            "\n                    \n                  "
+                            "\n\n        "
                         )
                       ]
                     }
@@ -37737,6 +37608,41 @@ var render = function() {
             "v-col",
             [
               _c(
+                "v-alert",
+                {
+                  attrs: { type: "error", title: "System Error" },
+                  model: {
+                    value: _vm.errorMessage,
+                    callback: function($$v) {
+                      _vm.errorMessage = $$v
+                    },
+                    expression: "errorMessage"
+                  }
+                },
+                [
+                  _c("strong", [_vm._v("error URL: ")]),
+                  _vm._v(" " + _vm._s(this.errorURL) + "\n        "),
+                  _c("p", [
+                    _vm._v(
+                      "\n          " + _vm._s(this.errorText) + "\n        "
+                    )
+                  ])
+                ]
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-col",
+            [
+              _c(
                 "v-toolbar",
                 { attrs: { flat: "" } },
                 [
@@ -37754,7 +37660,9 @@ var render = function() {
                     [
                       _c("v-icon", [_vm._v("mdi-plus")]),
                       _vm._v(" "),
-                      _c("span", { staticClass: "text" }, [_vm._v("Add Jump")])
+                      _c("span", { staticClass: "text" }, [
+                        _vm._v("Add\n            Jump")
+                      ])
                     ],
                     1
                   ),
@@ -37800,7 +37708,7 @@ var render = function() {
                       _c("v-icon", [_vm._v("mdi-playlist-check")]),
                       _vm._v(" "),
                       _c("span", { staticClass: "text" }, [
-                        _vm._v("Pay Together")
+                        _vm._v("Pay\n            Together")
                       ])
                     ],
                     1
@@ -37837,7 +37745,9 @@ var render = function() {
                         "v-card",
                         [
                           _c("v-card-title", [
-                            _vm._v("\n Group Payment\n      ")
+                            _vm._v(
+                              "\n              Group Payment\n            "
+                            )
                           ]),
                           _vm._v(" "),
                           _c(
@@ -38047,11 +37957,11 @@ var render = function() {
                                         [
                                           _vm._v(
                                             _vm._s(_vm.formTitle) +
-                                              " \n                            " +
+                                              "\n                    " +
                                               _vm._s(_vm.editedItem.code) +
                                               " - " +
                                               _vm._s(_vm.editedItem.fullName) +
-                                              "\n                            \n                         "
+                                              "\n\n                    "
                                           ),
                                           _vm.editedItem.bookingNumber
                                             ? _c("small", [
@@ -38671,7 +38581,11 @@ var render = function() {
                                                         color: "green darken-3"
                                                       }
                                                     },
-                                                    [_vm._v("Get Waiver")]
+                                                    [
+                                                      _vm._v(
+                                                        "Get\n                        Waiver"
+                                                      )
+                                                    ]
                                                   )
                                                 : _vm._e(),
                                               _vm._v(" "),
@@ -38785,7 +38699,7 @@ var render = function() {
                                             "v-card-actions",
                                             [
                                               _vm._v(
-                                                "\n                  Total: "
+                                                "\n                      Total: "
                                               ),
                                               _c("strong", [
                                                 _vm._v(
@@ -38890,7 +38804,7 @@ var render = function() {
                                                             ),
                                                             [
                                                               _vm._v(
-                                                                "\n                                              \n                                              " +
+                                                                "\n\n                            " +
                                                                   _vm._s(
                                                                     data.item
                                                                       .name
@@ -38900,7 +38814,7 @@ var render = function() {
                                                                     data.item
                                                                       .price
                                                                   ) +
-                                                                  "\n                                            "
+                                                                  "\n                          "
                                                               )
                                                             ]
                                                           )
@@ -38935,7 +38849,7 @@ var render = function() {
                                                             ),
                                                             [
                                                               _vm._v(
-                                                                "\n                                                \n                                                " +
+                                                                "\n\n                            " +
                                                                   _vm._s(
                                                                     data.item
                                                                       .name
@@ -38955,12 +38869,12 @@ var render = function() {
                                                                     data.item
                                                                       .size
                                                                   ) +
-                                                                  " $ " +
+                                                                  " $\n                            " +
                                                                   _vm._s(
                                                                     data.item
                                                                       .price
                                                                   ) +
-                                                                  "\n                                              "
+                                                                  "\n                          "
                                                               )
                                                             ]
                                                           )
@@ -38997,7 +38911,7 @@ var render = function() {
                                                             "v-list-item-content",
                                                             [
                                                               _vm._v(
-                                                                "\n                                              " +
+                                                                "\n                            " +
                                                                   _vm._s(
                                                                     data.item
                                                                       .name
@@ -39017,12 +38931,12 @@ var render = function() {
                                                                     data.item
                                                                       .size
                                                                   ) +
-                                                                  " $ " +
+                                                                  " $\n                            " +
                                                                   _vm._s(
                                                                     data.item
                                                                       .price
                                                                   ) +
-                                                                  "\n                                            "
+                                                                  "\n                          "
                                                               )
                                                             ]
                                                           )
@@ -39158,14 +39072,14 @@ var render = function() {
                                                                       "v-list-item-content",
                                                                       [
                                                                         _vm._v(
-                                                                          "\n                                          Enter an amount betwen 20 and " +
+                                                                          "\n                              Enter an amount betwen 20 and " +
                                                                             _vm._s(
                                                                               _vm
                                                                                 .editedItem
                                                                                 .price -
                                                                                 20
                                                                             ) +
-                                                                            "\n                                        \n                                        "
+                                                                            "\n\n                            "
                                                                         )
                                                                       ]
                                                                     ),
@@ -39471,7 +39385,7 @@ var render = function() {
                                                 },
                                                 [
                                                   _vm._v(
-                                                    "Balance:\n                                                        "
+                                                    "Balance:\n                        "
                                                   ),
                                                   _c("strong", [
                                                     _vm._v(
