@@ -72,7 +72,9 @@ Route::apiResource('/rigs','RigController');
     Route::get('customers/getmerch/{id}', 'CustomerController@getmerch');
     Route::put('customers/shop/{id}', 'CustomerController@shop');
     Route::put('customers/void/{id}', 'CustomerController@void');
+    Route::put('customers/undoVoid/{id}', 'CustomerController@undoVoid');
     Route::put('customers/refundJump/{id}', 'CustomerController@refundJump');
+    Route::put('customers/undoRefundJump/{id}', 'CustomerController@undoRefundJump');
     Route::put('customers/payTogether', 'CustomerController@payTogether');
     
     Route::post('customers/storeWalkin/{uuid}', 'CustomerController@storeWalkin');
@@ -109,6 +111,8 @@ Route::apiResource('/rigs','RigController');
     Route::get('/packing_jobs/detailbypacker', 'PackingJobController@detailbypacker');
 
     Route::get('sales/transactions', 'SaleController@transactions');
+    Route::put('sales/voidTransaction/{id}', 'SaleController@voidTransaction');
+    Route::put('sales/undoVoidTransaction/{id}', 'SaleController@undoVoidTransaction');
     Route::put('sales/bank/{id}','SaleController@bank');
 
     Route::apiResource('/agents', 'AgentController');

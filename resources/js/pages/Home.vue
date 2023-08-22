@@ -32,16 +32,6 @@
 
               <v-form @submit.prevent="payTogether" v-model="valid">
                 <v-card-text>
-                  <!-- <v-select v-model="payer"
-                  :items="groupPayJumpers"
-                                      
-                                      item-text="fullName"
-                                      item-value="customer_id"
-                                      label="Select who is paying"
-                                      :rules="req"
-                                      >
-              </v-select> -->
-
                   <v-data-table class="no-footer-table" :headers="groupHeaders" :items="allGroupItems" item-key="id">
 
                     <template v-slot:item.price="{ item }">
@@ -396,8 +386,8 @@
 
             <template v-slot:item.actions="{ item }">
 
-              <v-btn v-if="item.group == 0" icon color="green" class="mx-2" @click="checkIn(item)">
-                <v-icon>mdi-book-check</v-icon>
+              <v-btn v-if="item.group == 0" icon color="primary" class="mx-2" @click="checkIn(item)">
+                <v-icon>mdi-account-check</v-icon>
               </v-btn>
 
             </template>

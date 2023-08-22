@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Sale;
+use App\Merch;
+use App\Customer;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -153,8 +155,8 @@ c.fullName , m.category, m.code, j.creationAgent as agent
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
-          $allTransactionsQ = 'SELECT bills.created_at, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as price, IF(bills.notes IS NULL, m.name, bills.notes) as itemName, bills.paymentMethod as method, bills.paymentStatus as status, 
-c.fullName , m.category, m.code, j.creationAgent as agent
+          $allTransactionsQ = 'SELECT bills.id, bills.customer_id, bills.created_at, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as price, IF(bills.notes IS NULL, m.name, bills.notes) as itemName, bills.paymentMethod as method, bills.paymentStatus as status, 
+c.fullName , m.category, m.code, j.creationAgent as agent,  bills.merch_id as amend 
         FROM `bills` 
         LEFT JOIN merches m ON m.id = bills.merch_id
         LEFT JOIN customers c ON c.id = bills.customer_id
@@ -165,6 +167,35 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         return DB::select( DB::raw($allTransactionsQ));
 
     }
+
+    public function voidTransaction(Request $request, $id) {
+        
+        $merch_id = $request->item["amend"]; // see query above: amend = merch_id
+        
+        $stock = Merch::find($merch_id);
+        $stock->where('category','=','merch')->increment('qty');
+
+        return Customer::find($id)->merch()->updateExistingPivot($merch_id,[
+                'paymentStatus' => 'refunded',
+            ]);
+
+    }
+
+
+    public function undoVoidTransaction(Request $request, $id) {
+        
+        $merch_id = $request->item["amend"]; // see query above: amend = merch_id
+        
+        $stock = Merch::find($merch_id);
+        $stock->where('category','=','merch')->decrement('qty');
+
+        return Customer::find($id)->merch()->updateExistingPivot($merch_id,[
+                'paymentStatus' => 'paid',
+            ]);
+
+    }
+
+    
 
     /**
      * Update the specified resource in storage.

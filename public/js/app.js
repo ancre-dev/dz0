@@ -2182,6 +2182,127 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['item', 'items'],
+  methods: {
+    refund: function refund(item) {
+      var _this = this;
+
+      var index = this.items.indexOf(item);
+      item.status = 'refunded'; // confirm('Are you sure you want to cancel this item?') && 
+
+      axios.put('/api/customers/refundJump/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        //this.$store.dispatch('fetchData')
+        //this.$store.dispatch('fetchCustomersWithAddons')
+        Object.assign(_this.$store.state.transactions[index], item); //Object.assign(this.items[this.editedIndex], this.editedItem)
+      })["catch"](function (err) {
+        _this.errorMessage = err;
+        _this.errorText = err.response.request.response;
+        _this.errorURL = err.response.request.responseURL;
+      });
+    },
+    undoRefund: function undoRefund(item) {
+      var _this2 = this;
+
+      var index = this.items.indexOf(item);
+      item.status = 'paid'; // confirm('Are you sure you want to cancel this item?') && 
+
+      axios.put('/api/customers/undoRefundJump/' + item.customer_id, {
+        item: item
+      }).then(function (response) {//this.$store.dispatch('fetchData')
+        //this.$store.dispatch('fetchCustomersWithAddons')
+      })["catch"](function (err) {
+        _this2.errorMessage = err;
+        _this2.errorText = err.response.request.response;
+        _this2.errorURL = err.response.request.responseURL;
+      });
+    },
+    voidItem: function voidItem(item) {
+      var _this3 = this;
+
+      var index = this.items.indexOf(item); // confirm('Are you sure you want to cancel this item?') && 
+
+      axios.put('/api/sales/voidTransaction/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        item.status = 'refunded';
+      })["catch"](function (err) {
+        _this3.errorMessage = err;
+        _this3.errorText = err.response.request.response;
+        _this3.errorURL = err.response.request.responseURL;
+      });
+    },
+    undoVoidItem: function undoVoidItem(item) {
+      var _this4 = this;
+
+      var index = this.items.indexOf(item);
+      axios.put('/api/sales/undoVoidTransaction/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        item.status = 'paid';
+      })["catch"](function (err) {
+        _this4.errorMessage = err;
+        _this4.errorText = err.response.request.response;
+        _this4.errorURL = err.response.request.responseURL;
+      });
+    },
+    isPast: function isPast(transactionDate) {
+      var today = new Date().yyyymmdd();
+      today = new Date(today + "T00:00:00");
+      transactionDate = new Date(transactionDate).yyyymmdd();
+      transactionDate = new Date(transactionDate + "T00:00:00");
+      return transactionDate.getTime() < today.getTime();
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/App.vue?vue&type=script&lang=js&":
 /*!**************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/App.vue?vue&type=script&lang=js& ***!
@@ -2581,6 +2702,44 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -2593,38 +2752,75 @@ __webpack_require__.r(__webpack_exports__);
       axios.put('/api/customers/refundJump/' + this.customer_id, {
         item: item
       }).then(function (response) {
-        console.log(response.data);
-
         _this.$store.dispatch('fetchData'); //this.$store.dispatch('fetchCustomersWithAddons')
 
       })["catch"](function (err) {
-        console.log(err);
+        _this.errorMessage = err;
+        _this.errorText = err.response.request.response;
+        _this.errorURL = err.response.request.responseURL;
+      });
+    },
+    undoRefund: function undoRefund(item) {
+      var _this2 = this;
+
+      var index = this.items.indexOf(item);
+      item.pivot.paymentStatus = 'paid'; // confirm('Are you sure you want to cancel this item?') && 
+
+      axios.put('/api/customers/undoRefundJump/' + this.customer_id, {
+        item: item
+      }).then(function (response) {
+        _this2.$store.dispatch('fetchData'); //this.$store.dispatch('fetchCustomersWithAddons')
+
+      })["catch"](function (err) {
+        _this2.errorMessage = err;
+        _this2.errorText = err.response.request.response;
+        _this2.errorURL = err.response.request.responseURL;
       });
     },
     voidItem: function voidItem(item) {
-      var index = this.items.indexOf(item);
-      item.pivot.paymentStatus = 'refunded'; // confirm('Are you sure you want to cancel this item?') && 
+      var _this3 = this;
+
+      var index = this.items.indexOf(item); // confirm('Are you sure you want to cancel this item?') && 
 
       axios.put('/api/customers/void/' + this.customer_id, {
         item: item
-      }).then(function (response) {// console.log(response.data)
+      }).then(function (response) {
+        item.pivot.paymentStatus = 'refunded';
       })["catch"](function (err) {
-        console.log(err);
+        _this3.errorMessage = err;
+        _this3.errorText = err.response.request.response;
+        _this3.errorURL = err.response.request.responseURL;
+      });
+    },
+    undoVoidItem: function undoVoidItem(item) {
+      var _this4 = this;
+
+      var index = this.items.indexOf(item);
+      axios.put('/api/customers/undoVoid/' + this.customer_id, {
+        item: item
+      }).then(function (response) {
+        item.pivot.paymentStatus = 'paid';
+      })["catch"](function (err) {
+        _this4.errorMessage = err;
+        _this4.errorText = err.response.request.response;
+        _this4.errorURL = err.response.request.responseURL;
       });
     },
     deleteItem: function deleteItem(item) {
-      var _this2 = this;
+      var _this5 = this;
 
       var index = this.items.indexOf(item);
       item.paymentStatus = 'deleted';
       axios.put('/api/customers/void/' + this.customer_id, {
         item: item
       }).then(function (response) {
-        _this2.items.splice(index, 1);
+        _this5.items.splice(index, 1);
 
-        _this2.$emit('removefromBasket', item);
+        _this5.$emit('removefromBasket', item);
       })["catch"](function (err) {
-        console.log(err);
+        _this5.errorMessage = err;
+        _this5.errorText = err.response.request.response;
+        _this5.errorURL = err.response.request.responseURL;
       });
     },
     removefromBasket: function removefromBasket(item) {
@@ -4428,6 +4624,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['items', 'customer_id', 'status'],
   methods: {
@@ -5735,16 +5939,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -12454,6 +12648,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/RangePicker.vue */ "./resources/js/components/RangePicker.vue");
+/* harmony import */ var _components_AmendTransaction_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/AmendTransaction.vue */ "./resources/js/components/AmendTransaction.vue");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -12511,14 +12706,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    AmendTransaction: _components_AmendTransaction_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
     return {
@@ -12533,11 +12727,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     });
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['transactions'])), {}, {
-    filtered: function filtered() {
-      return this.getFiltered();
-    },
     headers: function headers() {
-      return this.getHeaders(this.transactions);
+      var headers = this.getHeaders(this.transactions);
+      var id = headers.shift();
+      var customer_id = headers.shift();
+      return headers;
     }
   }),
   methods: {
@@ -13321,7 +13515,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n /*.purchased.v-list{ padding : 0;  }*/\n.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto;\n}\n.voided .v-list-item__content, .canceled .v-list-item__content, .refunded .v-list-item__content { text-decoration: line-through;\n}\n.pending .v-list-item__content { font-style: italic\n}\n.deleted { display: none\n}\n.credit { display: inline;\n}\n\n /* */\n.purchased .v-list-item__content>* { flex: none\n}\n ", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*.purchased.v-list{ padding : 0;  }*/\n.v-data-table__expanded__content .purchased.v-list {\n  max-width: 85%;\n  margin: auto;\n}\n.voided .v-list-item__content,\n.canceled .v-list-item__content,\n.refunded .v-list-item__content {\n  text-decoration: line-through;\n}\n.pending .v-list-item__content {\n  font-style: italic\n}\n.deleted {\n  display: none\n}\n.credit {\n  display: inline;\n}\n\n/* */\n.purchased .v-list-item__content>* {\n  flex: none\n}\n", ""]);
 
 // exports
 
@@ -13378,7 +13572,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.purchased.v-list{ padding : 0;\n}\n/*.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto; }*/\n.voided, .canceled { text-decoration: line-through;\n}\n.deleted { display: none\n}\n.credit .v-list-item__content { display: inline;\n}\n.v-list-item .credit span { display: inline;\n}\n\n ", ""]);
+exports.push([module.i, "\n.purchased.v-list {\n\tpadding: 0;\n}\n\n/*.v-data-table__expanded__content .purchased.v-list { max-width: 85%; margin: auto; }*/\n.voided,\n.canceled {\n\ttext-decoration: line-through;\n}\n.deleted {\n\tdisplay: none\n}\n.credit .v-list-item__content {\n\tdisplay: inline;\n}\n.v-list-item .credit span {\n\tdisplay: inline;\n}\n", ""]);
 
 // exports
 
@@ -33175,6 +33369,128 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", [
+    _vm.item.status === "paid"
+      ? _c(
+          "div",
+          [
+            _vm.item.category != "split" && _vm.item.category != "pckg"
+              ? _c(
+                  "v-btn",
+                  {
+                    staticClass: "red--text",
+                    attrs: { icon: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.voidItem(_vm.item)
+                      }
+                    }
+                  },
+                  [
+                    _vm.item.method == "CC"
+                      ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
+                      : _c("v-icon", [_vm._v("mdi-cash-refund")])
+                  ],
+                  1
+                )
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.item.category == "pckg"
+              ? _c(
+                  "v-btn",
+                  {
+                    staticClass: "red--text",
+                    attrs: { icon: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.refund(_vm.item)
+                      }
+                    }
+                  },
+                  [
+                    _vm.item.method == "CC"
+                      ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
+                      : _c("v-icon", [_vm._v("mdi-cash-refund")])
+                  ],
+                  1
+                )
+              : _vm._e()
+          ],
+          1
+        )
+      : _vm.item.status != "paid"
+      ? _c(
+          "div",
+          [
+            _vm.item.category != "split" && _vm.item.category != "pckg"
+              ? _c(
+                  "v-btn",
+                  {
+                    staticClass: "green--text",
+                    attrs: { icon: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.undoVoidItem(_vm.item)
+                      }
+                    }
+                  },
+                  [
+                    _vm.item.method == "CC"
+                      ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
+                      : _c("v-icon", [_vm._v("mdi-cash-plus")])
+                  ],
+                  1
+                )
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.item.category == "pckg"
+              ? _c(
+                  "v-btn",
+                  {
+                    staticClass: "green--text",
+                    attrs: { icon: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.undoRefund(_vm.item)
+                      }
+                    }
+                  },
+                  [
+                    _vm.item.method == "CC"
+                      ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
+                      : _c("v-icon", [_vm._v("mdi-cash-plus")])
+                  ],
+                  1
+                )
+              : _vm._e()
+          ],
+          1
+        )
+      : _vm._e()
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/App.vue?vue&type=template&id=332fccf4&":
 /*!******************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/App.vue?vue&type=template&id=332fccf4& ***!
@@ -33377,15 +33693,16 @@ var render = function() {
                       _c("small", [
                         _vm._v(
                           _vm._s(
-                            new Date(
-                              item.pivot.created_at
-                            ).toLocaleString("en-AU", {
-                              timeZone: "UTC",
-                              weekday: "short",
-                              year: "numeric",
-                              month: "short",
-                              day: "numeric"
-                            })
+                            new Date(item.pivot.created_at).toLocaleString(
+                              "en-AU",
+                              {
+                                timeZone: "UTC",
+                                weekday: "short",
+                                year: "numeric",
+                                month: "short",
+                                day: "numeric"
+                              }
+                            )
                           )
                         )
                       ])
@@ -33404,16 +33721,18 @@ var render = function() {
                         _c("span", [
                           _vm._v(
                             _vm._s(item.pivot.notes) +
-                              "  " +
+                              " " +
                               _vm._s(item.m_l) +
-                              "  " +
+                              " " +
                               _vm._s(item.colour) +
-                              "  " +
+                              " " +
                               _vm._s(item.size)
                           )
                         ]),
                         _vm._v("   "),
-                        _c("strong", [_vm._v(" $" + _vm._s(item.price))])
+                        _c("strong", [
+                          _vm._v("\n          $" + _vm._s(item.price))
+                        ])
                       ])
                     : item.category === "tips"
                     ? _c("v-list-item-content", [
@@ -33491,6 +33810,72 @@ var render = function() {
                                               ])
                                             : _c("v-icon", [
                                                 _vm._v("mdi-cash-refund")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            : _vm._e()
+                        ],
+                        1
+                      )
+                    : item.pivot.paymentStatus != "paid"
+                    ? _c(
+                        "v-list-item-avatar",
+                        [
+                          _vm.checkGate("void-transaction")
+                            ? _c(
+                                "v-avatar",
+                                { attrs: { tile: "" } },
+                                [
+                                  item.category != "split" &&
+                                  item.category != "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "green--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.undoVoidItem(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.pivot.paymentMethod == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-plus")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-plus")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e(),
+                                  _vm._v(" "),
+                                  item.category == "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "green--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.undoRefund(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.pivot.paymentMethod == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-plus")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-plus")
                                               ])
                                         ],
                                         1
@@ -35748,11 +36133,11 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\n\t                                 \t        " +
+                        "\n\n\t\t\t\t\t" +
                           _vm._s(item.name) +
                           " $" +
                           _vm._s(item.price) +
-                          "\n\t                                 \t      "
+                          "\n\t\t\t\t"
                       )
                     ])
                   ]
@@ -35760,17 +36145,17 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
+                        "\n\n\t\t\t\t\t" +
                           _vm._s(item.name) +
-                          "  " +
+                          " " +
                           _vm._s(item.m_l) +
-                          "  " +
+                          " " +
                           _vm._s(item.colour) +
-                          "  " +
+                          " " +
                           _vm._s(item.size) +
                           " $" +
                           _vm._s(item.price) +
-                          "\n\t                                 \t          \n\t                                 \t        "
+                          "\n\n\t\t\t\t"
                       )
                     ])
                   ]
@@ -35778,13 +36163,13 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
+                        "\n\n\t\t\t\t\t" +
                           _vm._s(item.name) +
                           " " +
                           _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
-                          "\n\t                                 \t        "
+                          "\n\t\t\t\t"
                       )
                     ])
                   ]
@@ -35792,11 +36177,11 @@ var render = function() {
                 ? [
                     _c("v-list-item-content", [
                       _vm._v(
-                        "\n\t                                 \t          \n\t                                 \t          " +
+                        "\n\n\t\t\t\t\t" +
                           _vm._s(item.notes) +
                           " $" +
                           _vm._s(item.price) +
-                          "\n\t                                 \t        "
+                          "\n\t\t\t\t"
                       )
                     ])
                   ]
@@ -39639,14 +40024,14 @@ var render = function() {
                                   "v-btn",
                                   {
                                     staticClass: "mx-2",
-                                    attrs: { icon: "", color: "green" },
+                                    attrs: { icon: "", color: "primary" },
                                     on: {
                                       click: function($event) {
                                         return _vm.checkIn(item)
                                       }
                                     }
                                   },
-                                  [_c("v-icon", [_vm._v("mdi-book-check")])],
+                                  [_c("v-icon", [_vm._v("mdi-account-check")])],
                                   1
                                 )
                               : _vm._e()
@@ -47246,6 +47631,19 @@ var render = function() {
           on: { "current-items": _vm.getFiltered },
           scopedSlots: _vm._u([
             {
+              key: "item.amend",
+              fn: function(ref) {
+                var item = ref.item
+                return [
+                  _vm.checkGate("void-transaction")
+                    ? _c("AmendTransaction", {
+                        attrs: { item: item, items: _vm.transactions }
+                      })
+                    : _vm._e()
+                ]
+              }
+            },
+            {
               key: "item.price",
               fn: function(ref) {
                 var item = ref.item
@@ -47296,6 +47694,7 @@ var render = function() {
           ])
         },
         [
+          _vm._v(" "),
           _vm._v(" "),
           _vm._v(" "),
           _vm._v(" "),
@@ -108642,6 +109041,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AircraftLogs_vue_vue_type_template_id_6873df50___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AircraftLogs_vue_vue_type_template_id_6873df50___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/AmendTransaction.vue":
+/*!******************************************************!*\
+  !*** ./resources/js/components/AmendTransaction.vue ***!
+  \******************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AmendTransaction.vue?vue&type=template&id=0b58c5cc& */ "./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&");
+/* harmony import */ var _AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AmendTransaction.vue?vue&type=script&lang=js& */ "./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/AmendTransaction.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************!*\
+  !*** ./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./AmendTransaction.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&":
+/*!*************************************************************************************!*\
+  !*** ./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc& ***!
+  \*************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./AmendTransaction.vue?vue&type=template&id=0b58c5cc& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

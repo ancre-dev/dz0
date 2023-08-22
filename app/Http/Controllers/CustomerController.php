@@ -470,7 +470,7 @@ class CustomerController extends Controller
     }
 
 
-
+    //same in SaleController voidTransaction
     public function void(Request $request, $id)
     {
 
@@ -483,6 +483,20 @@ class CustomerController extends Controller
                 'paymentStatus' => 'refunded',
                 'price' => $request->item["pivot"]["price"]
             ]);
+    }
+
+
+    public function undoVoid(Request $request, $id) {
+
+        $merch_id = $request->item["id"];
+
+        $stock = Merch::find($merch_id);
+        $stock->where('category','=','merch')->decrement('qty');
+
+        return Customer::find($id)->merch()->updateExistingPivot($merch_id,[
+                'paymentStatus' => 'paid',
+            ]);
+
     }
 
 
@@ -504,8 +518,6 @@ class CustomerController extends Controller
                 }
         }
 
-
-
                 $affected = DB::table('bills')
                 ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
                 ->where('bills.customer_id', '=', $id)
@@ -523,17 +535,35 @@ class CustomerController extends Controller
     }
 
 
+    public function undoRefundJump($id)
+    {
+
+
+        $customer = Customer::find($id);
+
+
+
+                $affected = DB::table('bills')
+                ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
+                ->where('bills.customer_id', '=', $id)
+                ->where('merches.category','=','pckg')
+              ->update(['paymentStatus' => 'paid']);
+
+
+
+        $jump = Jump::where('customer_id','=',$id)->update([
+            'paymentMethod' => 'paid'
+        ]);
+
+        return $jump;
+
+    }
+
 
 
     public function refund($id) {
 
         $customer = Customer::find($id);
-
-
-        // $purchased = DB::table('merches')
-        //       ->whereIn('id', $customer->merch->pluck('id'))
-        //       ->where('category','!=','merch')
-        //       ->pluck('id');
 
         $jump = Jump::where('customer_id','=',$id);
         $jump->update([
@@ -747,30 +777,4 @@ class CustomerController extends Controller
     }
 
 
-
-    // public function setBillTimes() {
-
-
-    //     $jumps = DB::table('jumps')->whereDate('startTime', '<=', '2021-01-23')->get();
-
-    //     // return Customer::with(['jumps' => function ($query) {
-    //     //     return $query->whereDate('created_at', '<', '2021-01-23')
-            
-    //     // }])->get();
-
-
-    //     foreach ($jumps as $c => $v) {
-
-    //         $affected = DB::table('bills')
-    //                 ->where('customer_id', '=', [$v->customer_id])
-    //           ->update(['created_at' => $v->startTime]);
-    //     }
-
-        
-    //     return $jumps;
-        
-
-
-
-    // }
 }
