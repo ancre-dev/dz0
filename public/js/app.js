@@ -2225,8 +2225,26 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['item', 'items'],
+  data: function data() {
+    return {
+      savingPaymentMethod: false
+    };
+  },
+  computed: {
+    paymentMethods: function paymentMethods() {
+      var m = ['CC', 'Cash'];
+
+      if (this.item.category == 'pckg') {
+        m.push('prepaid');
+      }
+
+      return m;
+    }
+  },
   methods: {
     refund: function refund(item) {
       var _this = this;
@@ -2237,9 +2255,7 @@ __webpack_require__.r(__webpack_exports__);
       axios.put('/api/customers/refundJump/' + item.customer_id, {
         item: item
       }).then(function (response) {
-        //this.$store.dispatch('fetchData')
-        //this.$store.dispatch('fetchCustomersWithAddons')
-        Object.assign(_this.$store.state.transactions[index], item); //Object.assign(this.items[this.editedIndex], this.editedItem)
+        Object.assign(_this.$store.state.transactions[index], item);
       })["catch"](function (err) {
         _this.errorMessage = err;
         _this.errorText = err.response.request.response;
@@ -2250,12 +2266,11 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
 
       var index = this.items.indexOf(item);
-      item.status = 'paid'; // confirm('Are you sure you want to cancel this item?') && 
-
+      item.status = 'paid';
       axios.put('/api/customers/undoRefundJump/' + item.customer_id, {
         item: item
-      }).then(function (response) {//this.$store.dispatch('fetchData')
-        //this.$store.dispatch('fetchCustomersWithAddons')
+      }).then(function (response) {
+        Object.assign(_this2.$store.state.transactions[index], item);
       })["catch"](function (err) {
         _this2.errorMessage = err;
         _this2.errorText = err.response.request.response;
@@ -2264,8 +2279,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     voidItem: function voidItem(item) {
       var _this3 = this;
-
-      var index = this.items.indexOf(item); // confirm('Are you sure you want to cancel this item?') && 
 
       axios.put('/api/sales/voidTransaction/' + item.customer_id, {
         item: item
@@ -2280,7 +2293,6 @@ __webpack_require__.r(__webpack_exports__);
     undoVoidItem: function undoVoidItem(item) {
       var _this4 = this;
 
-      var index = this.items.indexOf(item);
       axios.put('/api/sales/undoVoidTransaction/' + item.customer_id, {
         item: item
       }).then(function (response) {
@@ -2289,6 +2301,22 @@ __webpack_require__.r(__webpack_exports__);
         _this4.errorMessage = err;
         _this4.errorText = err.response.request.response;
         _this4.errorURL = err.response.request.responseURL;
+      });
+    },
+    changePaymentMethod: function changePaymentMethod(item) {
+      var _this5 = this;
+
+      var index = this.items.indexOf(item);
+      this.savingPaymentMethod = true;
+      axios.put('/api/customers/changePaymentMethod/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        _this5.savingPaymentMethod = false;
+        Object.assign(_this5.$store.state.transactions[index], item);
+      })["catch"](function (err) {
+        _this5.errorMessage = err;
+        _this5.errorText = err.response.request.response;
+        _this5.errorURL = err.response.request.responseURL;
       });
     },
     isPast: function isPast(transactionDate) {
@@ -33384,105 +33412,132 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("div", [
-    _vm.item.status === "paid"
-      ? _c(
-          "div",
-          [
-            _vm.item.category != "split" && _vm.item.category != "pckg"
-              ? _c(
-                  "v-btn",
-                  {
-                    staticClass: "red--text",
-                    attrs: { icon: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.voidItem(_vm.item)
+  return _c(
+    "v-container",
+    { staticClass: "controls" },
+    [
+      _vm.item.status === "paid"
+        ? _c(
+            "div",
+            { staticClass: "v-text-field" },
+            [
+              _vm.item.category != "split" && _vm.item.category != "pckg"
+                ? _c(
+                    "v-btn",
+                    {
+                      staticClass: "red--text",
+                      attrs: { icon: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.voidItem(_vm.item)
+                        }
                       }
-                    }
-                  },
-                  [
-                    _vm.item.method == "CC"
-                      ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
-                      : _c("v-icon", [_vm._v("mdi-cash-refund")])
-                  ],
-                  1
-                )
-              : _vm._e(),
-            _vm._v(" "),
-            _vm.item.category == "pckg"
-              ? _c(
-                  "v-btn",
-                  {
-                    staticClass: "red--text",
-                    attrs: { icon: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.refund(_vm.item)
+                    },
+                    [
+                      _vm.item.method == "CC"
+                        ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
+                        : _c("v-icon", [_vm._v("mdi-cash-refund")])
+                    ],
+                    1
+                  )
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.item.category == "pckg"
+                ? _c(
+                    "v-btn",
+                    {
+                      staticClass: "red--text",
+                      attrs: { icon: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.refund(_vm.item)
+                        }
                       }
-                    }
-                  },
-                  [
-                    _vm.item.method == "CC"
-                      ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
-                      : _c("v-icon", [_vm._v("mdi-cash-refund")])
-                  ],
-                  1
-                )
-              : _vm._e()
-          ],
-          1
-        )
-      : _vm.item.status != "paid"
-      ? _c(
-          "div",
-          [
-            _vm.item.category != "split" && _vm.item.category != "pckg"
-              ? _c(
-                  "v-btn",
-                  {
-                    staticClass: "green--text",
-                    attrs: { icon: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.undoVoidItem(_vm.item)
+                    },
+                    [
+                      _vm.item.method == "CC"
+                        ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
+                        : _c("v-icon", [_vm._v("mdi-cash-refund")])
+                    ],
+                    1
+                  )
+                : _vm._e()
+            ],
+            1
+          )
+        : _vm.item.status != "paid"
+        ? _c(
+            "div",
+            { staticClass: "v-text-field" },
+            [
+              _vm.item.category != "split" && _vm.item.category != "pckg"
+                ? _c(
+                    "v-btn",
+                    {
+                      staticClass: "green--text",
+                      attrs: { icon: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.undoVoidItem(_vm.item)
+                        }
                       }
-                    }
-                  },
-                  [
-                    _vm.item.method == "CC"
-                      ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
-                      : _c("v-icon", [_vm._v("mdi-cash-plus")])
-                  ],
-                  1
-                )
-              : _vm._e(),
-            _vm._v(" "),
-            _vm.item.category == "pckg"
-              ? _c(
-                  "v-btn",
-                  {
-                    staticClass: "green--text",
-                    attrs: { icon: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.undoRefund(_vm.item)
+                    },
+                    [
+                      _vm.item.method == "CC"
+                        ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
+                        : _c("v-icon", [_vm._v("mdi-cash-plus")])
+                    ],
+                    1
+                  )
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.item.category == "pckg"
+                ? _c(
+                    "v-btn",
+                    {
+                      staticClass: "green--text",
+                      attrs: { icon: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.undoRefund(_vm.item)
+                        }
                       }
-                    }
-                  },
-                  [
-                    _vm.item.method == "CC"
-                      ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
-                      : _c("v-icon", [_vm._v("mdi-cash-plus")])
-                  ],
-                  1
-                )
-              : _vm._e()
-          ],
-          1
-        )
-      : _vm._e()
-  ])
+                    },
+                    [
+                      _vm.item.method == "CC"
+                        ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
+                        : _c("v-icon", [_vm._v("mdi-cash-plus")])
+                    ],
+                    1
+                  )
+                : _vm._e()
+            ],
+            1
+          )
+        : _vm._e(),
+      _vm._v(" "),
+      _c("v-select", {
+        attrs: {
+          items: _vm.paymentMethods,
+          width: "30px",
+          loading: _vm.savingPaymentMethod
+        },
+        on: {
+          change: function($event) {
+            return _vm.changePaymentMethod(_vm.item)
+          }
+        },
+        model: {
+          value: _vm.item.method,
+          callback: function($$v) {
+            _vm.$set(_vm.item, "method", $$v)
+          },
+          expression: "item.method"
+        }
+      })
+    ],
+    1
+  )
 }
 var staticRenderFns = []
 render._withStripped = true

@@ -439,7 +439,7 @@ class CustomerController extends Controller
 
         foreach ($charges as $ch) {
 
-//var_dump($ch);            
+        
 
              $ch['paymentMethod'] = $ch['paymentMethod'] ? $ch['paymentMethod'] : "CC";
 
@@ -537,19 +537,13 @@ class CustomerController extends Controller
 
     public function undoRefundJump($id)
     {
-
-
         $customer = Customer::find($id);
-
-
 
                 $affected = DB::table('bills')
                 ->leftJoin('merches', 'bills.merch_id', '=', 'merches.id')
                 ->where('bills.customer_id', '=', $id)
                 ->where('merches.category','=','pckg')
               ->update(['paymentStatus' => 'paid']);
-
-
 
         $jump = Jump::where('customer_id','=',$id)->update([
             'paymentMethod' => 'paid'
@@ -559,7 +553,21 @@ class CustomerController extends Controller
 
     }
 
+    public function changePaymentMethod(Request $request, $id){
 
+        $merch_id = $request->item["amend"];
+        $method = $request->item["method"];
+
+        if (Jump::where('customer_id','=',$id)->update([
+            'paymentMethod' => $method
+        ]))
+        return Customer::find($id)->merch()->updateExistingPivot($merch_id,[
+            'paymentMethod' => $method,
+        ]);
+
+    }
+
+    
 
     public function refund($id) {
 

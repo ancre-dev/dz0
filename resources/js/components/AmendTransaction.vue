@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <div v-if="item.status === 'paid'">
+  <v-container class="controls">
+    <div v-if="item.status === 'paid'" class="v-text-field">
 
       <v-btn class="red--text" @click="voidItem(item)" v-if="item.category != 'split' && item.category != 'pckg'" icon>
         <v-icon v-if="item.method == 'CC'">mdi-credit-card-refund</v-icon>
@@ -14,7 +14,7 @@
     </div>
 
 
-    <div v-else-if="item.status != 'paid'">
+    <div v-else-if="item.status != 'paid'" class="v-text-field">
 
       <v-btn class="green--text" @click="undoVoidItem(item)" v-if="item.category != 'split' && item.category != 'pckg'"
         icon>
@@ -28,7 +28,9 @@
       </v-btn>
     </div>
 
-  </div>
+    <v-select :items="paymentMethods" v-model="item.method" width="30px" :loading="savingPaymentMethod"
+      @change="changePaymentMethod(item)" />
+  </v-container>
 </template>
 
 
@@ -36,6 +38,26 @@
 
 export default {
   props: ['item', 'items'],
+
+  data() {
+    return {
+      savingPaymentMethod: false
+    }
+  },
+
+  computed: {
+    paymentMethods() {
+
+      let m = ['CC', 'Cash']
+
+      if (this.item.category == 'pckg') {
+        m.push('prepaid')
+      }
+
+      return m
+
+    }
+  },
 
   methods: {
 
@@ -48,12 +70,7 @@ export default {
       // confirm('Are you sure you want to cancel this item?') && 
       axios.put('/api/customers/refundJump/' + item.customer_id, { item: item })
         .then(response => {
-
-
-          //this.$store.dispatch('fetchData')
-          //this.$store.dispatch('fetchCustomersWithAddons')
           Object.assign(this.$store.state.transactions[index], item)
-          //Object.assign(this.items[this.editedIndex], this.editedItem)
 
         }).catch(err => {
 
@@ -69,13 +86,10 @@ export default {
 
       item.status = 'paid'
 
-      // confirm('Are you sure you want to cancel this item?') && 
+
       axios.put('/api/customers/undoRefundJump/' + item.customer_id, { item: item })
         .then(response => {
-
-          //this.$store.dispatch('fetchData')
-          //this.$store.dispatch('fetchCustomersWithAddons')
-
+          Object.assign(this.$store.state.transactions[index], item)
         }).catch(err => {
 
           this.errorMessage = err
@@ -87,9 +101,6 @@ export default {
 
     voidItem(item) {
 
-      const index = this.items.indexOf(item)
-
-      // confirm('Are you sure you want to cancel this item?') && 
       axios.put('/api/sales/voidTransaction/' + item.customer_id, { item: item })
         .then(response => {
 
@@ -105,7 +116,6 @@ export default {
     },
 
     undoVoidItem(item) {
-      const index = this.items.indexOf(item)
 
       axios.put('/api/sales/undoVoidTransaction/' + item.customer_id, { item: item })
         .then(response => {
@@ -118,6 +128,26 @@ export default {
           this.errorText = err.response.request.response
           this.errorURL = err.response.request.responseURL
         })
+    },
+
+    changePaymentMethod(item) {
+
+      const index = this.items.indexOf(item)
+
+      this.savingPaymentMethod = true
+
+      axios.put('/api/customers/changePaymentMethod/' + item.customer_id, { item: item })
+        .then(response => {
+          this.savingPaymentMethod = false
+          Object.assign(this.$store.state.transactions[index], item)
+
+        }).catch(err => {
+
+          this.errorMessage = err
+          this.errorText = err.response.request.response
+          this.errorURL = err.response.request.responseURL
+        })
+
     },
 
 

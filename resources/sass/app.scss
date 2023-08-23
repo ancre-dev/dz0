@@ -203,3 +203,11 @@ div.dashboard {
     display: flex;
     flex-wrap: wrap;
 }
+
+.controls { 
+    display: flex;
+
+    .v-input.v-select { width: 80px; font-size: 14px; }
+
+
+}

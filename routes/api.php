@@ -76,6 +76,7 @@ Route::apiResource('/rigs','RigController');
     Route::put('customers/refundJump/{id}', 'CustomerController@refundJump');
     Route::put('customers/undoRefundJump/{id}', 'CustomerController@undoRefundJump');
     Route::put('customers/payTogether', 'CustomerController@payTogether');
+    Route::put('customers/changePaymentMethod/{id}','CustomerController@changePaymentMethod' );
     
     Route::post('customers/storeWalkin/{uuid}', 'CustomerController@storeWalkin');
 
