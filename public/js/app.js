@@ -2182,155 +2182,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&":
-/*!***************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js& ***!
-  \***************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['item', 'items'],
-  data: function data() {
-    return {
-      savingPaymentMethod: false
-    };
-  },
-  computed: {
-    paymentMethods: function paymentMethods() {
-      var m = ['CC', 'Cash'];
-
-      if (this.item.category == 'pckg') {
-        m.push('prepaid');
-      }
-
-      return m;
-    }
-  },
-  methods: {
-    refund: function refund(item) {
-      var _this = this;
-
-      var index = this.items.indexOf(item);
-      item.status = 'refunded'; // confirm('Are you sure you want to cancel this item?') && 
-
-      axios.put('/api/customers/refundJump/' + item.customer_id, {
-        item: item
-      }).then(function (response) {
-        Object.assign(_this.$store.state.transactions[index], item);
-      })["catch"](function (err) {
-        _this.errorMessage = err;
-        _this.errorText = err.response.request.response;
-        _this.errorURL = err.response.request.responseURL;
-      });
-    },
-    undoRefund: function undoRefund(item) {
-      var _this2 = this;
-
-      var index = this.items.indexOf(item);
-      item.status = 'paid';
-      axios.put('/api/customers/undoRefundJump/' + item.customer_id, {
-        item: item
-      }).then(function (response) {
-        Object.assign(_this2.$store.state.transactions[index], item);
-      })["catch"](function (err) {
-        _this2.errorMessage = err;
-        _this2.errorText = err.response.request.response;
-        _this2.errorURL = err.response.request.responseURL;
-      });
-    },
-    voidItem: function voidItem(item) {
-      var _this3 = this;
-
-      axios.put('/api/sales/voidTransaction/' + item.customer_id, {
-        item: item
-      }).then(function (response) {
-        item.status = 'refunded';
-      })["catch"](function (err) {
-        _this3.errorMessage = err;
-        _this3.errorText = err.response.request.response;
-        _this3.errorURL = err.response.request.responseURL;
-      });
-    },
-    undoVoidItem: function undoVoidItem(item) {
-      var _this4 = this;
-
-      axios.put('/api/sales/undoVoidTransaction/' + item.customer_id, {
-        item: item
-      }).then(function (response) {
-        item.status = 'paid';
-      })["catch"](function (err) {
-        _this4.errorMessage = err;
-        _this4.errorText = err.response.request.response;
-        _this4.errorURL = err.response.request.responseURL;
-      });
-    },
-    changePaymentMethod: function changePaymentMethod(item) {
-      var _this5 = this;
-
-      var index = this.items.indexOf(item);
-      this.savingPaymentMethod = true;
-      axios.put('/api/customers/changePaymentMethod/' + item.customer_id, {
-        item: item
-      }).then(function (response) {
-        _this5.savingPaymentMethod = false;
-        Object.assign(_this5.$store.state.transactions[index], item);
-      })["catch"](function (err) {
-        _this5.errorMessage = err;
-        _this5.errorText = err.response.request.response;
-        _this5.errorURL = err.response.request.responseURL;
-      });
-    },
-    isPast: function isPast(transactionDate) {
-      var today = new Date().yyyymmdd();
-      today = new Date(today + "T00:00:00");
-      transactionDate = new Date(transactionDate).yyyymmdd();
-      transactionDate = new Date(transactionDate + "T00:00:00");
-      return transactionDate.getTime() < today.getTime();
-    }
-  }
-});
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/App.vue?vue&type=script&lang=js&":
 /*!**************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/App.vue?vue&type=script&lang=js& ***!
@@ -4708,16 +4559,6 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -12676,7 +12517,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/RangePicker.vue */ "./resources/js/components/RangePicker.vue");
-/* harmony import */ var _components_AmendTransaction_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/AmendTransaction.vue */ "./resources/js/components/AmendTransaction.vue");
+var _methods;
+
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -12734,19 +12576,57 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
-
+ //import AmendTransaction from '../components/AmendTransaction.vue'
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    AmendTransaction: _components_AmendTransaction_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+    RangePicker: _components_RangePicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {
       dialog: false,
+      savingPaymentMethod: false,
       filter: '',
-      total: 0
+      total: 0,
+      filtered: []
     };
   },
   mounted: function mounted() {
@@ -12762,16 +12642,183 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return headers;
     }
   }),
-  methods: {
+  methods: (_methods = {
+    paymentMethods: function paymentMethods(item) {
+      var m = ['CC', 'Cash'];
+
+      if (item.category == 'pckg') {
+        m.push('prepaid');
+      }
+
+      return m;
+    },
     getFiltered: function getFiltered(e) {
+      //this.calculateTotal(e)
       this.total = this.sum(e, 'price');
+      this.filtered = e;
     },
     loadData: function loadData(range) {
       this.$store.dispatch('fetchTransactions', {
         range: range
       });
+    },
+    refund: function refund(item) {
+      var _this = this;
+
+      item.status = 'refunded';
+      axios.put('/api/customers/refundJump/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        _this.calculateTotal(item); //item.price = -item.price
+
+      })["catch"](function (err) {// this.errorMessage = err
+        // if (err) {
+        //   this.errorText = err.response.request.response
+        //   this.errorURL = err.response.request.responseURL
+        // }
+      });
+    },
+    undoRefund: function undoRefund(item) {
+      var _this2 = this;
+
+      item.status = 'paid';
+      axios.put('/api/customers/undoRefundJump/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        _this2.calculateTotal(item); //item.price = item.price * 1
+
+      })["catch"](function (err) {// this.errorMessage = err
+        // if (err) {
+        //   this.errorText = err.response.request.response
+        //   this.errorURL = err.response.request.responseURL
+        // }
+      });
+    },
+    voidItem: function voidItem(item) {
+      var _this3 = this;
+
+      item.status = 'refunded';
+      axios.put('/api/sales/voidTransaction/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        _this3.calculateTotal(item); //item.price = -item.price
+
+      })["catch"](function (err) {// this.errorMessage = err
+        // if (err) {
+        //   this.errorText = err.response.request.response
+        //   this.errorURL = err.response.request.responseURL
+        // }
+      });
+    },
+    undoVoidItem: function undoVoidItem(item) {
+      var _this4 = this;
+
+      item.status = 'paid';
+      axios.put('/api/sales/undoVoidTransaction/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        _this4.calculateTotal(item); //item.price = item.price * 1
+
+      })["catch"](function (err) {// this.errorMessage = err
+        // if (err) {
+        //   this.errorText = err.response.request.response
+        //   this.errorURL = err.response.request.responseURL
+        // }
+      });
+    },
+    changePaymentMethod: function changePaymentMethod(item) {
+      var _this5 = this;
+
+      this.savingPaymentMethod = true;
+      axios.put('/api/customers/changePaymentMethod/' + item.customer_id, {
+        item: item
+      }).then(function (response) {
+        _this5.savingPaymentMethod = false; //this.calculateTotal(item)
+      })["catch"](function (err) {// this.errorMessage = err
+        // if (err) {
+        //   this.errorText = err.response.request.response
+        //   this.errorURL = err.response.request.responseURL
+        // }
+      });
     }
-  }
+  }, _defineProperty(_methods, "refund", function refund(item) {
+    var _this6 = this;
+
+    item.status = 'refunded';
+    axios.put('/api/customers/refundJump/' + item.customer_id, {
+      item: item
+    }).then(function (response) {
+      _this6.calculateTotal(item); //item.price = -item.price
+
+    })["catch"](function (err) {// this.errorMessage = err
+      // if (err) {
+      //   this.errorText = err.response.request.response
+      //   this.errorURL = err.response.request.responseURL
+      // }
+    });
+  }), _defineProperty(_methods, "undoRefund", function undoRefund(item) {
+    var _this7 = this;
+
+    item.status = 'paid';
+    axios.put('/api/customers/undoRefundJump/' + item.customer_id, {
+      item: item
+    }).then(function (response) {
+      _this7.calculateTotal(item);
+    })["catch"](function (err) {// this.errorMessage = err
+      // if (err) {
+      //   this.errorText = err.response.request.response
+      //   this.errorURL = err.response.request.responseURL
+      // }
+    });
+  }), _defineProperty(_methods, "voidItem", function voidItem(item) {
+    var _this8 = this;
+
+    item.status = 'refunded';
+    axios.put('/api/sales/voidTransaction/' + item.customer_id, {
+      item: item
+    }).then(function (response) {
+      _this8.calculateTotal(item);
+    })["catch"](function (err) {// this.errorMessage = err
+      // if (err) {
+      //   this.errorText = err.response.request.response
+      //   this.errorURL = err.response.request.responseURL
+      // }
+    });
+  }), _defineProperty(_methods, "undoVoidItem", function undoVoidItem(item) {
+    var _this9 = this;
+
+    item.status = 'paid';
+    axios.put('/api/sales/undoVoidTransaction/' + item.customer_id, {
+      item: item
+    }).then(function (response) {
+      _this9.calculateTotal(item); //item.price = item.price * 1
+
+    })["catch"](function (err) {// this.errorMessage = err
+      // if (err) {
+      //   this.errorText = err.response.request.response
+      //   this.errorURL = err.response.request.responseURL
+      // }
+    });
+  }), _defineProperty(_methods, "changePaymentMethod", function changePaymentMethod(item) {
+    var _this10 = this;
+
+    this.savingPaymentMethod = true;
+    axios.put('/api/customers/changePaymentMethod/' + item.customer_id, {
+      item: item
+    }).then(function (response) {
+      _this10.savingPaymentMethod = false;
+    })["catch"](function (err) {// this.errorMessage = err
+      // if (err) {
+      //   this.errorText = err.response.request.response
+      //   this.errorURL = err.response.request.responseURL
+      // }
+    });
+  }), _defineProperty(_methods, "calculateTotal", function calculateTotal(item) {
+    var index = this.transactions.indexOf(item);
+    Object.assign(this.transactions[index], item); //because refunded items' price is negative
+
+    this.total = item.status == 'refunded' ? this.total + item.price : this.total - item.price;
+  }), _methods)
 });
 
 /***/ }),
@@ -33397,155 +33444,6 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&":
-/*!*******************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc& ***!
-  \*******************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "v-container",
-    { staticClass: "controls" },
-    [
-      _vm.item.status === "paid"
-        ? _c(
-            "div",
-            { staticClass: "v-text-field" },
-            [
-              _vm.item.category != "split" && _vm.item.category != "pckg"
-                ? _c(
-                    "v-btn",
-                    {
-                      staticClass: "red--text",
-                      attrs: { icon: "" },
-                      on: {
-                        click: function($event) {
-                          return _vm.voidItem(_vm.item)
-                        }
-                      }
-                    },
-                    [
-                      _vm.item.method == "CC"
-                        ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
-                        : _c("v-icon", [_vm._v("mdi-cash-refund")])
-                    ],
-                    1
-                  )
-                : _vm._e(),
-              _vm._v(" "),
-              _vm.item.category == "pckg"
-                ? _c(
-                    "v-btn",
-                    {
-                      staticClass: "red--text",
-                      attrs: { icon: "" },
-                      on: {
-                        click: function($event) {
-                          return _vm.refund(_vm.item)
-                        }
-                      }
-                    },
-                    [
-                      _vm.item.method == "CC"
-                        ? _c("v-icon", [_vm._v("mdi-credit-card-refund")])
-                        : _c("v-icon", [_vm._v("mdi-cash-refund")])
-                    ],
-                    1
-                  )
-                : _vm._e()
-            ],
-            1
-          )
-        : _vm.item.status != "paid"
-        ? _c(
-            "div",
-            { staticClass: "v-text-field" },
-            [
-              _vm.item.category != "split" && _vm.item.category != "pckg"
-                ? _c(
-                    "v-btn",
-                    {
-                      staticClass: "green--text",
-                      attrs: { icon: "" },
-                      on: {
-                        click: function($event) {
-                          return _vm.undoVoidItem(_vm.item)
-                        }
-                      }
-                    },
-                    [
-                      _vm.item.method == "CC"
-                        ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
-                        : _c("v-icon", [_vm._v("mdi-cash-plus")])
-                    ],
-                    1
-                  )
-                : _vm._e(),
-              _vm._v(" "),
-              _vm.item.category == "pckg"
-                ? _c(
-                    "v-btn",
-                    {
-                      staticClass: "green--text",
-                      attrs: { icon: "" },
-                      on: {
-                        click: function($event) {
-                          return _vm.undoRefund(_vm.item)
-                        }
-                      }
-                    },
-                    [
-                      _vm.item.method == "CC"
-                        ? _c("v-icon", [_vm._v("mdi-credit-card-plus")])
-                        : _c("v-icon", [_vm._v("mdi-cash-plus")])
-                    ],
-                    1
-                  )
-                : _vm._e()
-            ],
-            1
-          )
-        : _vm._e(),
-      _vm._v(" "),
-      _c("v-select", {
-        attrs: {
-          items: _vm.paymentMethods,
-          width: "30px",
-          loading: _vm.savingPaymentMethod
-        },
-        on: {
-          change: function($event) {
-            return _vm.changePaymentMethod(_vm.item)
-          }
-        },
-        model: {
-          value: _vm.item.method,
-          callback: function($$v) {
-            _vm.$set(_vm.item, "method", $$v)
-          },
-          expression: "item.method"
-        }
-      })
-    ],
-    1
-  )
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/App.vue?vue&type=template&id=332fccf4&":
 /*!******************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/App.vue?vue&type=template&id=332fccf4& ***!
@@ -47691,9 +47589,150 @@ var render = function() {
                 var item = ref.item
                 return [
                   _vm.checkGate("void-transaction")
-                    ? _c("AmendTransaction", {
-                        attrs: { item: item, items: _vm.transactions }
-                      })
+                    ? _c(
+                        "v-container",
+                        { staticClass: "controls" },
+                        [
+                          item.status === "paid"
+                            ? _c(
+                                "div",
+                                { staticClass: "v-text-field" },
+                                [
+                                  item.category != "split" &&
+                                  item.category != "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "red--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.voidItem(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.method == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-refund")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-refund")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e(),
+                                  _vm._v(" "),
+                                  item.category == "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "red--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.refund(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.method == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-refund")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-refund")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            : item.status != "paid"
+                            ? _c(
+                                "div",
+                                { staticClass: "v-text-field" },
+                                [
+                                  item.category != "split" &&
+                                  item.category != "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "green--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.undoVoidItem(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.method == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-plus")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-plus")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e(),
+                                  _vm._v(" "),
+                                  item.category == "pckg"
+                                    ? _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "green--text",
+                                          attrs: { icon: "" },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.undoRefund(item)
+                                            }
+                                          }
+                                        },
+                                        [
+                                          item.method == "CC"
+                                            ? _c("v-icon", [
+                                                _vm._v("mdi-credit-card-plus")
+                                              ])
+                                            : _c("v-icon", [
+                                                _vm._v("mdi-cash-plus")
+                                              ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _c("v-select", {
+                            attrs: {
+                              items: _vm.paymentMethods(item),
+                              width: "30px",
+                              loading: _vm.savingPaymentMethod
+                            },
+                            on: {
+                              change: function($event) {
+                                return _vm.changePaymentMethod(item)
+                              }
+                            },
+                            model: {
+                              value: item.method,
+                              callback: function($$v) {
+                                _vm.$set(item, "method", $$v)
+                              },
+                              expression: "item.method"
+                            }
+                          })
+                        ],
+                        1
+                      )
                     : _vm._e()
                 ]
               }
@@ -47702,7 +47741,13 @@ var render = function() {
               key: "item.price",
               fn: function(ref) {
                 var item = ref.item
-                return [_c("span", [_vm._v("$" + _vm._s(item.price) + " ")])]
+                return [
+                  item.status == "refunded"
+                    ? _c("span", [
+                        _vm._v("$" + _vm._s(-Math.abs(item.price)) + " ")
+                      ])
+                    : _c("span", [_vm._v("$" + _vm._s(item.price) + " ")])
+                ]
               }
             },
             {
@@ -109101,75 +109146,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/AmendTransaction.vue":
-/*!******************************************************!*\
-  !*** ./resources/js/components/AmendTransaction.vue ***!
-  \******************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AmendTransaction.vue?vue&type=template&id=0b58c5cc& */ "./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&");
-/* harmony import */ var _AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AmendTransaction.vue?vue&type=script&lang=js& */ "./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/components/AmendTransaction.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&":
-/*!*******************************************************************************!*\
-  !*** ./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js& ***!
-  \*******************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./AmendTransaction.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&":
-/*!*************************************************************************************!*\
-  !*** ./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc& ***!
-  \*************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./AmendTransaction.vue?vue&type=template&id=0b58c5cc& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/AmendTransaction.vue?vue&type=template&id=0b58c5cc&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AmendTransaction_vue_vue_type_template_id_0b58c5cc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
 /***/ "./resources/js/components/App.vue":
 /*!*****************************************!*\
   !*** ./resources/js/components/App.vue ***!
@@ -112906,6 +112882,13 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       state.packingjobs = packingjobs;
     },
     SET_transactions: function SET_transactions(state, transactions) {
+      transactions.forEach(function (el) {// if ('status' in el) {
+        //     el.price = el.status == 'refund' ? -el.price : el.price
+        // }
+        // if ('paymentStatus' in el){
+        //     el.price = el.paymentStatus == 'refund' ? -el.price : el.price
+        // }
+      });
       state.transactions = transactions;
     },
     updateAbilities: function updateAbilities(state, abilities) {

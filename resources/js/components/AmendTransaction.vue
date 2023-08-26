@@ -1,5 +1,5 @@
 <template>
-  <v-container class="controls">
+  <v-container class="controls" v-if="checkGate('void-transaction')">
     <div v-if="item.status === 'paid'" class="v-text-field">
 
       <v-btn class="red--text" @click="voidItem(item)" v-if="item.category != 'split' && item.category != 'pckg'" icon>
@@ -41,7 +41,10 @@ export default {
 
   data() {
     return {
-      savingPaymentMethod: false
+      savingPaymentMethod: false,
+      errorMessage: false,
+      errorText: "",
+      errorURL: ""
     }
   },
 
@@ -56,98 +59,133 @@ export default {
 
       return m
 
-    }
+    },
+
+
   },
 
   methods: {
 
     refund(item) {
 
-      const index = this.items.indexOf(item)
-
       item.status = 'refunded'
 
-      // confirm('Are you sure you want to cancel this item?') && 
       axios.put('/api/customers/refundJump/' + item.customer_id, { item: item })
         .then(response => {
-          Object.assign(this.$store.state.transactions[index], item)
+
+          this.calculateTotal(item)
+          //item.price = -item.price
 
         }).catch(err => {
 
-          this.errorMessage = err
-          this.errorText = err.response.request.response
-          this.errorURL = err.response.request.responseURL
+          // this.errorMessage = err
+          // if (err) {
+          //   this.errorText = err.response.request.response
+          //   this.errorURL = err.response.request.responseURL
+          // }
         })
     },
 
     undoRefund(item) {
-
-      const index = this.items.indexOf(item)
-
       item.status = 'paid'
 
 
       axios.put('/api/customers/undoRefundJump/' + item.customer_id, { item: item })
         .then(response => {
-          Object.assign(this.$store.state.transactions[index], item)
+
+          this.calculateTotal(item)
+          //item.price = item.price * 1
         }).catch(err => {
 
-          this.errorMessage = err
-          this.errorText = err.response.request.response
-          this.errorURL = err.response.request.responseURL
+          // this.errorMessage = err
+
+          // if (err) {
+          //   this.errorText = err.response.request.response
+          //   this.errorURL = err.response.request.responseURL
+          // }
         })
 
     },
 
     voidItem(item) {
 
+      item.status = 'refunded'
+
+
       axios.put('/api/sales/voidTransaction/' + item.customer_id, { item: item })
         .then(response => {
 
-          item.status = 'refunded'
+          this.calculateTotal(item)
+          //item.price = -item.price
 
         })
         .catch(err => {
-          this.errorMessage = err
-          this.errorText = err.response.request.response
-          this.errorURL = err.response.request.responseURL
+          // this.errorMessage = err
+          // if (err) {
+          //   this.errorText = err.response.request.response
+          //   this.errorURL = err.response.request.responseURL
+          // }
         })
 
     },
 
     undoVoidItem(item) {
 
+      item.status = 'paid'
+
       axios.put('/api/sales/undoVoidTransaction/' + item.customer_id, { item: item })
         .then(response => {
 
-          item.status = 'paid'
-
+          this.calculateTotal(item)
+          //item.price = item.price * 1
         })
         .catch(err => {
-          this.errorMessage = err
-          this.errorText = err.response.request.response
-          this.errorURL = err.response.request.responseURL
+          // this.errorMessage = err
+          // if (err) {
+          //   this.errorText = err.response.request.response
+          //   this.errorURL = err.response.request.responseURL
+          // }
         })
     },
 
     changePaymentMethod(item) {
 
-      const index = this.items.indexOf(item)
+
 
       this.savingPaymentMethod = true
 
       axios.put('/api/customers/changePaymentMethod/' + item.customer_id, { item: item })
         .then(response => {
-          this.savingPaymentMethod = false
-          Object.assign(this.$store.state.transactions[index], item)
 
+          this.savingPaymentMethod = false
+          //this.calculateTotal(item)
         }).catch(err => {
 
-          this.errorMessage = err
-          this.errorText = err.response.request.response
-          this.errorURL = err.response.request.responseURL
+          // this.errorMessage = err
+          // if (err) {
+          //   this.errorText = err.response.request.response
+          //   this.errorURL = err.response.request.responseURL
+          // }
         })
 
+    },
+
+    calculateTotal(item) {
+
+      const index = Object.assign(this.$store.state.transactions[index], item).indexOf(item)
+      Object.assign(this.$store.state.transactions[index], item)
+
+      const total = item.status == 'refunded' ? this.total + this.price : this.total - this.price
+      //const items = this.items
+      //Object.assign(items[index], item)
+
+      //const items = this.items
+      console.log("item b4 emiting price", item.price)
+      console.log("items b4 emiting ", items)
+
+      //const total = this.sum(items, 'price')
+
+      this.$emit('reCalculateTotal', item.price)
     },
 
 

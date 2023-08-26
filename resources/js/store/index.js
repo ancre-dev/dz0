@@ -281,6 +281,17 @@ export default new Vuex.Store({
         },
 
         SET_transactions(state, transactions) {
+
+            transactions.forEach(function(el) {
+                // if ('status' in el) {
+                //     el.price = el.status == 'refund' ? -el.price : el.price
+                // }
+
+                // if ('paymentStatus' in el){
+                //     el.price = el.paymentStatus == 'refund' ? -el.price : el.price
+                // }
+            });
+
             state.transactions = transactions;
         },
 

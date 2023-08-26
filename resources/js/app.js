@@ -110,6 +110,7 @@ Vue.mixin({
 
             return amount % 1 === 0 ? amount : amount.toFixed(2);
         },
+        
 
         avg(items, prop) {
             var total = items.reduce(function(a, b) {
