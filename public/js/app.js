@@ -112882,13 +112882,6 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
       state.packingjobs = packingjobs;
     },
     SET_transactions: function SET_transactions(state, transactions) {
-      transactions.forEach(function (el) {// if ('status' in el) {
-        //     el.price = el.status == 'refund' ? -el.price : el.price
-        // }
-        // if ('paymentStatus' in el){
-        //     el.price = el.paymentStatus == 'refund' ? -el.price : el.price
-        // }
-      });
       state.transactions = transactions;
     },
     updateAbilities: function updateAbilities(state, abilities) {
@@ -113103,7 +113096,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                   filter: filter
                 };
                 _context8.next = 4;
-                return axios.get("/api/sales/transactions/", {
+                return axios.get("/api/sales/transactions", {
                   params: params
                 });
 

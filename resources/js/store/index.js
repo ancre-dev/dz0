@@ -277,22 +277,12 @@ export default new Vuex.Store({
         },
 
         SET_PACKINGJOBSREPORT(state, packingjobs) {
-            state.packingjobs = packingjobs;
+            state.packingjobs = packingjobs
         },
 
         SET_transactions(state, transactions) {
 
-            transactions.forEach(function(el) {
-                // if ('status' in el) {
-                //     el.price = el.status == 'refund' ? -el.price : el.price
-                // }
-
-                // if ('paymentStatus' in el){
-                //     el.price = el.paymentStatus == 'refund' ? -el.price : el.price
-                // }
-            });
-
-            state.transactions = transactions;
+            state.transactions = transactions
         },
 
         updateAbilities(state, abilities) {
@@ -388,7 +378,7 @@ export default new Vuex.Store({
                 filter
             };
 
-            const rsales = await axios.get(`/api/sales/transactions/`, {
+            const rsales = await axios.get(`/api/sales/transactions`, {
                 params
             });
             const transactions = rsales.data;
