@@ -2191,8 +2191,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-/* harmony import */ var _NavBar_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NavBar.vue */ "./resources/js/components/NavBar.vue");
+/* harmony import */ var _NavBar_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NavBar.vue */ "./resources/js/components/NavBar.vue");
 //
 //
 //
@@ -2259,14 +2258,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-
+//import { mapActions, mapState, mapGetters } from 'vuex'
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    NavBar: _NavBar_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    NavBar: _NavBar_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
   props: ['source', 'user', 'roles'],
   data: function data() {
@@ -2316,7 +2312,6 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         title: 'Reports',
         icon: 'mdi-chart-box',
-        //path: { name: 'rigs' },
         children: [{
           title: 'Wages',
           //icon: 'perm_data_setting',
@@ -2337,7 +2332,7 @@ __webpack_require__.r(__webpack_exports__);
           path: {
             name: 'dailyreportrange'
           },
-          gate: 'users-mgmt'
+          gate: 'view-reports'
         }, {
           title: 'Package Sales',
           //icon: 'person',
@@ -3847,16 +3842,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -12080,11 +12065,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -12254,16 +12234,31 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('fetchSalesReportbyRange', {
-      range: this.getDefaultWeek()
+    var _this = this;
+
+    if (this.checkGate('sales-access')) {
+      this.$store.dispatch('fetchSalesReportbyRange', {
+        range: this.getDefaultWeek()
+      });
+    }
+
+    if (this.instructors.length == 0 && (this.user.roles.includes('instructor') || this.user.roles.includes('admin'))) this.$store.dispatch('fetchInstructors').then(function () {
+      if (_this.user.roles.includes('instructor')) {
+        _this.currentInstructor = _this.instructors.find(function (i) {
+          return i.user_id == _this.user.id;
+        }).id;
+      }
     });
-    if (this.instructors.length == 0) this.$store.dispatch('fetchInstructors');
     if (this.plains.length == 0) this.$store.dispatch('fetchPlains');
     if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
     if (this.pilots.length == 0) this.$store.dispatch('fetchPilots');
-    this.$store.dispatch('fetchJumpsbyInstructor', {
-      range: this.getDefaultWeek()
-    });
+
+    if (this.user.roles.includes('instructor') || this.user.roles.includes('admin')) {
+      this.$store.dispatch('fetchJumpsbyInstructor', {
+        range: this.getDefaultWeek()
+      });
+    }
+
     this.$store.dispatch('fetchLoadsbyPilot', {
       range: this.getDefaultWeek()
     });
@@ -12277,7 +12272,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       range: this.getDefaultWeek()
     });
   },
-  computed: _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['logsbyplainrange'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['plains'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['pilots_detail'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['instructors'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['detailbypacker'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packingjobs'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['packers'])), {}, {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['salesreport', 'logsbyplainrange', 'plains', 'pilots', 'detail', 'pilots_detail', 'instructors', 'detailbypacker', 'packingjobs', 'packers', 'user'])), {}, {
     packingJobsHeaders: function packingJobsHeaders() {
       return this.getHeaders(this.packingjobs);
     },
@@ -12285,26 +12280,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.getHeaders(this.detailbypacker);
     },
     detailbyID: function detailbyID() {
-      var _this = this;
+      var _this2 = this;
 
       var jumpsByInstructor = this.currentInstructor ? this.detail.filter(function (detail) {
-        return detail.id == _this.currentInstructor;
+        return detail.id == _this2.currentInstructor;
       }) : this.detail;
       return jumpsByInstructor;
     },
     loadsByPilot: function loadsByPilot() {
-      var _this2 = this;
+      var _this3 = this;
 
       var loadsbypilot = this.currentPilot ? this.pilots_detail.filter(function (detail) {
-        return detail.id == _this2.currentPilot;
+        return detail.id == _this3.currentPilot;
       }) : this.pilots_detail;
       return loadsbypilot;
     },
     jobsByPacker: function jobsByPacker() {
-      var _this3 = this;
+      var _this4 = this;
 
       return this.detailbypacker.filter(function (detail) {
-        return detail.id == _this3.currentPacker;
+        return detail.id == _this4.currentPacker;
       });
     },
     expanded: {
@@ -12316,41 +12311,43 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     logsByPlain: function logsByPlain() {
-      var _this4 = this;
+      var _this5 = this;
 
       var logsbyplainrange = this.currentPlain ? this.logsbyplainrange.filter(function (detail) {
-        return detail.plain_id == _this4.currentPlain;
+        return detail.plain_id == _this5.currentPlain;
       }) : this.logsbyplainrange;
       logsbyplainrange = this.currentPilot ? logsbyplainrange.filter(function (detail) {
-        return detail.pilot_id == _this4.currentPilot;
+        return detail.pilot_id == _this5.currentPilot;
       }) : logsbyplainrange;
       return logsbyplainrange;
     }
   }),
   methods: {
     loadData: function loadData(range) {
-      this.$store.dispatch('fetchSalesReportbyRange', {
-        range: range
-      });
+      if (this.checkGate('sales-access')) {
+        this.$store.dispatch('fetchSalesReportbyRange', {
+          range: range
+        });
+      }
+
       this.$store.dispatch('fetchLogsbyPlain', {
         range: range
       });
       this.$store.dispatch('fetchPackingJobsReport', {
         range: range
       });
-      this.$store.dispatch('fetchJumpsbyInstructor', {
-        range: range
-      });
+
+      if (this.user.roles.includes('instructor') || this.user.roles.includes('admin')) {
+        this.$store.dispatch('fetchJumpsbyInstructor', {
+          range: range
+        });
+      }
+
       this.$store.dispatch('fetchLoadsbyPilot', {
         range: range
       });
       this.$store.dispatch('fetchDetailJobsbyPacker', {
         range: range
-      });
-    },
-    getDetailbyID: function getDetailbyID(id) {
-      return this.detail.filter(function (detail) {
-        return detail.id == id;
       });
     }
   }
@@ -33533,7 +33530,7 @@ var render = function() {
                               { attrs: { block: "", to: "/settings" } },
                               [
                                 _c("v-icon", [_vm._v("mdi-cog-outline")]),
-                                _vm._v("   Settings\n                ")
+                                _vm._v("   Settings\n        ")
                               ],
                               1
                             )
@@ -35280,10 +35277,7 @@ var render = function() {
                               },
                               [
                                 _c("v-list-item-content", [
-                                  _vm._v(
-                                    "\n                        " +
-                                      _vm._s(child.title)
-                                  )
+                                  _vm._v("\n          " + _vm._s(child.title))
                                 ])
                               ],
                               1
@@ -35305,10 +35299,7 @@ var render = function() {
                       ),
                       _vm._v(" "),
                       _c("v-list-item-content", [
-                        _vm._v(
-                          "\n                              " +
-                            _vm._s(item.title)
-                        )
+                        _vm._v("\n        " + _vm._s(item.title))
                       ])
                     ],
                     1
@@ -46662,242 +46653,323 @@ var render = function() {
         on: { reloadData: _vm.loadData }
       }),
       _vm._v(" "),
-      _c("v-subheader", [_vm._v("Sales")]),
-      _vm._v(" "),
-      _c(
-        "v-data-table",
-        {
-          staticClass: "elevation-1",
-          attrs: {
-            headers: _vm.salesHeaders,
-            items: _vm.salesreport,
-            "items-per-page": 50,
-            "show-expand": "",
-            expanded: _vm.expanded
-          },
-          on: {
-            "update:expanded": function($event) {
-              _vm.expanded = $event
-            }
-          },
-          scopedSlots: _vm._u([
-            {
-              key: "expanded-item",
-              fn: function(ref) {
-                var salesHeaders = ref.salesHeaders
-                var item = ref.item
-                return [
-                  item.Notes != null ||
-                  item.ccNotes != null ||
-                  item.cashNotes != null
-                    ? _c("td", { attrs: { colspan: 12 } }, [
-                        _c("ul", { staticClass: "notes" }, [
-                          _c("li", [
-                            _c("sub", [_vm._v("Notes")]),
-                            _vm._v(" "),
-                            _c("p", [_vm._v(_vm._s(item.Notes))])
+      _vm.checkGate("sales-access")
+        ? _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                [
+                  _c("v-subheader", [_vm._v("Sales")]),
+                  _vm._v(" "),
+                  _c(
+                    "v-data-table",
+                    {
+                      staticClass: "elevation-1",
+                      attrs: {
+                        headers: _vm.salesHeaders,
+                        items: _vm.salesreport,
+                        "items-per-page": 50,
+                        "show-expand": "",
+                        expanded: _vm.expanded
+                      },
+                      on: {
+                        "update:expanded": function($event) {
+                          _vm.expanded = $event
+                        }
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "expanded-item",
+                            fn: function(ref) {
+                              var salesHeaders = ref.salesHeaders
+                              var item = ref.item
+                              return [
+                                item.Notes != null ||
+                                item.ccNotes != null ||
+                                item.cashNotes != null
+                                  ? _c("td", { attrs: { colspan: 12 } }, [
+                                      _c("ul", { staticClass: "notes" }, [
+                                        _c("li", [
+                                          _c("sub", [_vm._v("Notes")]),
+                                          _vm._v(" "),
+                                          _c("p", [_vm._v(_vm._s(item.Notes))])
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("li", [
+                                          _c("sub", [
+                                            _vm._v("Reason for CC Discrepancy")
+                                          ]),
+                                          _vm._v(" "),
+                                          _c("p", [
+                                            _vm._v(_vm._s(item.ccNotes))
+                                          ])
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("li", [
+                                          _c("sub", [
+                                            _vm._v(
+                                              "Reason for Cash Discrepancy"
+                                            )
+                                          ]),
+                                          _vm._v(" "),
+                                          _c("p", [
+                                            _vm._v(_vm._s(item.cashNotes))
+                                          ])
+                                        ])
+                                      ])
+                                    ])
+                                  : _vm._e()
+                              ]
+                            }
+                          },
+                          {
+                            key: "item.T_Date",
+                            fn: function(ref) {
+                              var item = ref.item
+                              return [
+                                _vm._v(
+                                  "\n          " +
+                                    _vm._s(
+                                      new Date(item.T_Date).toLocaleString(
+                                        "en-AU",
+                                        {
+                                          timeZone: "UTC",
+                                          weekday: "short",
+                                          year: "numeric",
+                                          month: "short",
+                                          day: "numeric"
+                                        }
+                                      )
+                                    ) +
+                                    "\n        "
+                                )
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        false,
+                        2003699127
+                      )
+                    },
+                    [
+                      _vm._v(" "),
+                      _vm._v(" "),
+                      _c("template", { slot: "body.append" }, [
+                        _c("tr", { staticClass: "pink--text" }, [
+                          _c("th", { staticClass: "text-start" }, [
+                            _vm._v(" ")
                           ]),
                           _vm._v(" "),
-                          _c("li", [
-                            _c("sub", [_vm._v("Reason for CC Discrepancy")]),
-                            _vm._v(" "),
-                            _c("p", [_vm._v(_vm._s(item.ccNotes))])
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v("Totals")
                           ]),
                           _vm._v(" "),
-                          _c("li", [
-                            _c("sub", [_vm._v("Reason for Cash Discrepancy")]),
-                            _vm._v(" "),
-                            _c("p", [_vm._v(_vm._s(item.cashNotes))])
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(_vm.sum(_vm.salesreport, "totalSales"))
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" + _vm._s(_vm.sum(_vm.salesreport, "PP_Sales"))
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(_vm.sum(_vm.salesreport, "calcCCSales"))
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(_vm.sum(_vm.salesreport, "ccTerminal"))
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(
+                                  _vm.sum(_vm.salesreport, "ccDiscrepancy")
+                                )
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(
+                                  _vm.sum(_vm.salesreport, "calcCashSales")
+                                )
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(_vm.sum(_vm.salesreport, "cashTotal"))
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(_vm.sum(_vm.salesreport, "cashOnHand"))
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(
+                                  _vm.sum(_vm.salesreport, "cashDiscrepancy")
+                                )
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(_vm.sum(_vm.salesreport, "deposited"))
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              "$" + _vm._s(_vm.sum(_vm.salesreport, "banked"))
+                            )
                           ])
                         ])
                       ])
-                    : _vm._e()
-                ]
-              }
-            },
-            {
-              key: "item.T_Date",
-              fn: function(ref) {
-                var item = ref.item
-                return [
-                  _vm._v(
-                    "\n      " +
-                      _vm._s(
-                        new Date(item.T_Date).toLocaleString("en-AU", {
-                          timeZone: "UTC",
-                          weekday: "short",
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric"
-                        })
-                      ) +
-                      "\n    "
+                    ],
+                    2
                   )
-                ]
-              }
-            }
-          ])
-        },
-        [
-          _vm._v(" "),
-          _vm._v(" "),
-          _c("template", { slot: "body.append" }, [
-            _c("tr", { staticClass: "pink--text" }, [
-              _c("th", { staticClass: "text-start" }, [_vm._v(" ")]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "totalSales")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "PP_Sales")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "calcCCSales")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "ccTerminal")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "ccDiscrepancy")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "calcCashSales")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "cashTotal")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "cashOnHand")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(
-                  "$" + _vm._s(_vm.sum(_vm.salesreport, "cashDiscrepancy"))
-                )
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "deposited")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v("$" + _vm._s(_vm.sum(_vm.salesreport, "banked")))
-              ])
-            ])
-          ])
-        ],
-        2
-      ),
+                ],
+                1
+              )
+            ],
+            1
+          )
+        : _vm._e(),
       _vm._v(" "),
       _c(
         "v-row",
         [
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "6" } },
-            [
-              _c("v-subheader", [_vm._v("Jumps")]),
-              _vm._v(" "),
-              _c("v-select", {
-                attrs: {
-                  items: _vm.instructors,
-                  "item-text": "name",
-                  "item-value": "id",
-                  label: "Select Instructor"
-                },
-                model: {
-                  value: _vm.currentInstructor,
-                  callback: function($$v) {
-                    _vm.currentInstructor = $$v
-                  },
-                  expression: "currentInstructor"
-                }
-              }),
-              _vm._v(" "),
-              _c(
-                "v-data-table",
-                {
-                  attrs: {
-                    "no-data-text": "Select an Instructor from the list above",
-                    headers: _vm.headers,
-                    items: _vm.detailbyID,
-                    "item-key": "id"
-                  },
-                  scopedSlots: _vm._u([
-                    {
-                      key: "item",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _c("tr", [
-                            _c("td", [
-                              _vm._v(
-                                "\n              " +
-                                  _vm._s(
-                                    new Date(item.startTime).toLocaleString(
-                                      "en-AU",
-                                      {
-                                        timeZone: "UTC",
-                                        weekday: "short",
-                                        year: "numeric",
-                                        month: "short",
-                                        day: "numeric"
-                                      }
-                                    )
-                                  ) +
-                                  "\n            "
-                              )
-                            ]),
-                            _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(item.name))]),
-                            _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(item.jumps))]),
-                            _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(item.wc))]),
-                            _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(item.wc2))])
-                          ])
-                        ]
-                      }
-                    }
-                  ])
-                },
+          _vm.user.roles.includes("instructor") ||
+          _vm.user.roles.includes("admin")
+            ? _c(
+                "v-col",
+                { attrs: { cols: "12", md: "6" } },
                 [
+                  _c("v-subheader", [_vm._v("Jumps")]),
                   _vm._v(" "),
-                  _c("template", { slot: "body.append" }, [
-                    _c("tr", { staticClass: "pink--text" }, [
-                      _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
+                  _c("v-select", {
+                    attrs: {
+                      items: _vm.instructors,
+                      "item-text": "name",
+                      "item-value": "id",
+                      label: "Select Instructor"
+                    },
+                    model: {
+                      value: _vm.currentInstructor,
+                      callback: function($$v) {
+                        _vm.currentInstructor = $$v
+                      },
+                      expression: "currentInstructor"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "v-data-table",
+                    {
+                      attrs: {
+                        "no-data-text":
+                          "Select an Instructor from the list above",
+                        headers: _vm.headers,
+                        items: _vm.detailbyID,
+                        "item-key": "id"
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "item",
+                            fn: function(ref) {
+                              var item = ref.item
+                              return [
+                                _c("tr", [
+                                  _c("td", [
+                                    _vm._v(
+                                      "\n              " +
+                                        _vm._s(
+                                          new Date(
+                                            item.startTime
+                                          ).toLocaleString("en-AU", {
+                                            timeZone: "UTC",
+                                            weekday: "short",
+                                            year: "numeric",
+                                            month: "short",
+                                            day: "numeric"
+                                          })
+                                        ) +
+                                        "\n            "
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [_vm._v(_vm._s(item.name))]),
+                                  _vm._v(" "),
+                                  _c("td", [_vm._v(_vm._s(item.jumps))]),
+                                  _vm._v(" "),
+                                  _c("td", [_vm._v(_vm._s(item.wc))]),
+                                  _vm._v(" "),
+                                  _c("td", [_vm._v(_vm._s(item.wc2))])
+                                ])
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        false,
+                        2970944068
+                      )
+                    },
+                    [
                       _vm._v(" "),
-                      _c("th", { staticClass: "title" }, [_vm._v(" ")]),
-                      _vm._v(" "),
-                      _c("th", { staticClass: "title" }, [
-                        _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "jumps")))
-                      ]),
-                      _vm._v(" "),
-                      _c("th", { staticClass: "title" }, [
-                        _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "wc")))
-                      ]),
-                      _vm._v(" "),
-                      _c("th", { staticClass: "title" }, [
-                        _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "wc2")))
+                      _c("template", { slot: "body.append" }, [
+                        _c("tr", { staticClass: "pink--text" }, [
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v("Totals")
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [_vm._v(" ")]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "jumps")))
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "wc")))
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(_vm._s(_vm.sum(_vm.detailbyID, "wc2")))
+                          ])
+                        ])
                       ])
-                    ])
-                  ])
+                    ],
+                    2
+                  )
                 ],
-                2
+                1
               )
-            ],
-            1
-          ),
+            : _vm._e(),
           _vm._v(" "),
           _c(
             "v-col",
@@ -112389,13 +112461,6 @@ __webpack_require__.r(__webpack_exports__);
 
  //Views
 
- // import Customer from './pages/Customer'
-// import Reception from './pages/Reception'
-
-
-
- //import Totals from './pages/Totals'
-//import Canceled from './pages/Canceled'
 
 
 
@@ -112404,14 +112469,13 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
- //import Cart from './pages/Cart'
-//import WeeklyJumps from './pages/WeeklyJumps'
-//import RangeDetail from './reports/RangeDetail'
 
 
 
 
- //import rigComponent from './pages/Component'
+
+
+
 
 
 
@@ -112572,17 +112636,11 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
         gate: "users-mgmt"
       }
     }]
-  }, // { path: '/cart/:customer_id', component: Cart,  props: true },
-  // { path: '/totals/:type/:year', component: Totals,  props: true },
-  // { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
-  //{ path: '/jumpsbydates', component: JumpsbyRange },
-  //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
-  {
+  }, {
     path: "/instructorsreport",
     component: _reports_InstructorsReport__WEBPACK_IMPORTED_MODULE_15__["default"],
     name: "rangereport"
-  }, //{ path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
-  {
+  }, {
     path: "/dailyreport",
     component: _reports_DailyReport__WEBPACK_IMPORTED_MODULE_17__["default"],
     name: "dailyreport"
@@ -112590,8 +112648,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
     path: "/dailyreportrange",
     component: _reports_ReportbyDateRange__WEBPACK_IMPORTED_MODULE_18__["default"],
     name: "dailyreportrange"
-  }, //{path : '/components', component: rigComponent },
-  {
+  }, {
     path: "/pckgsales",
     component: _reports_PckgSales__WEBPACK_IMPORTED_MODULE_20__["default"],
     name: "pckgsales",
@@ -112634,9 +112691,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
   }]
 });
 router.beforeEach(function (to, from, next) {
-  //console.log(to.path.startsWith('/password'))
   if (to.path !== "/login" && to.path !== "/register" && to.path.startsWith("/password") === false) {
-    //to.path !== '/password/reset') {
     _store_index_js__WEBPACK_IMPORTED_MODULE_2__["default"].dispatch("getAbilities").then(function () {
       var gate = to.meta.gate;
 

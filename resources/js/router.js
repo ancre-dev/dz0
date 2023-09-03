@@ -5,13 +5,9 @@ import store from "./store/index.js";
 //Views
 import NotFound from "./components/NotFound";
 
-// import Customer from './pages/Customer'
-// import Reception from './pages/Reception'
 import Agent from "./pages/Agent";
 import Home from "./pages/Home";
 import Instructor from "./pages/Instructor";
-//import Totals from './pages/Totals'
-//import Canceled from './pages/Canceled'
 import Addons from "./pages/Addons";
 import Merch from "./pages/Merch";
 import Pilot from "./pages/Pilot";
@@ -20,14 +16,12 @@ import Manifest from "./pages/Manifest";
 import Results from "./pages/Results";
 import Dashboard from "./pages/Dashboard";
 import Product from "./pages/Product";
-//import Cart from './pages/Cart'
-//import WeeklyJumps from './pages/WeeklyJumps'
-//import RangeDetail from './reports/RangeDetail'
+
 import InstructorsReport from "./reports/InstructorsReport";
 import Resource from "./pages/Resource";
 import DailyReport from "./reports/DailyReport";
 import ReportbyDateRange from "./reports/ReportbyDateRange";
-//import rigComponent from './pages/Component'
+
 import Rig from "./pages/Rig";
 import PckgSales from "./reports/PckgSales";
 import ComponentsLog from "./reports/ComponentsLog";
@@ -175,18 +169,12 @@ let router = new VueRouter({
             ]
         },
 
-        // { path: '/cart/:customer_id', component: Cart,  props: true },
-        // { path: '/totals/:type/:year', component: Totals,  props: true },
-        // { path: '/weeklyjumps', component: WeeklyJumps,  props: true },
-        //{ path: '/jumpsbydates', component: JumpsbyRange },
-        //{ path: '/rangereport/:type', component: ReportbyDateRange,  props: true },
-
         {
             path: "/instructorsreport",
             component: InstructorsReport,
             name: "rangereport"
         },
-        //{ path: '/rangedetail', component: RangeDetail, name : 'rangedetail' },
+        
 
         { path: "/dailyreport", component: DailyReport, name: "dailyreport" },
         {
@@ -194,7 +182,7 @@ let router = new VueRouter({
             component: ReportbyDateRange,
             name: "dailyreportrange"
         },
-        //{path : '/components', component: rigComponent },
+        
 
         {
             path: "/pckgsales",
@@ -233,14 +221,14 @@ let router = new VueRouter({
 });
 
 router.beforeEach((to, from, next) => {
-    //console.log(to.path.startsWith('/password'))
+    
 
     if (
         to.path !== "/login" &&
         to.path !== "/register" &&
         to.path.startsWith("/password") === false
     ) {
-        //to.path !== '/password/reset') {
+        
 
         store.dispatch("getAbilities").then(() => {
             let gate = to.meta.gate;

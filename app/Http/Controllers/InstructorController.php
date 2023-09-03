@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
 
+use Illuminate\Support\Facades\Auth;
+use Bouncer;
+
 class InstructorController extends Controller
 {
     /**
@@ -16,7 +19,12 @@ class InstructorController extends Controller
      */
     public function index()
     {
+        if (Bouncer::is(Auth::user())->an('instructor')) {
+            
+            return Instructor::where('user_id','=', Auth::user()->id)->get();
+        } else {
         return Instructor::orderBy('status','DESC')->get();
+        }
     }
 
 
@@ -51,6 +59,12 @@ class InstructorController extends Controller
         public function detail(Request $request)
     {
 
+        $filterLoggedInInstructor = " ";
+
+        if (Bouncer::is(Auth::user())->an('instructor'))
+
+        { $filterLoggedInInstructor = " AND i.user_id = " . Auth::user()->id; }
+
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
         $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps,
@@ -61,7 +75,8 @@ class InstructorController extends Controller
             LEFT join customers c ON j.customer_id = c.id
             INNER JOIN instructors i ON j.instructor_id = i.id
             
-        WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
+        WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4 
+        '.$filterLoggedInInstructor.' 
         GROUP BY date(j.startTime), j.instructor_id
         ORDER BY i.name, j.startTime DESC';
 
