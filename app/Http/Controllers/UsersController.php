@@ -106,10 +106,10 @@ class UsersController extends Controller
         $tasks = [];
         
         foreach ($request->tasks as $t) {
-                if( $t['type'] == 'fixed' )
-            $tasks[$t['id']] = ['price' => $t['price']];
-            else
+                if( $t['type'] == 'hr' )
             $tasks[$t['id']] = ['price' => 0];
+            else
+            $tasks[$t['id']] = ['price' => $t['price']];
         }
       
        return $user->tasks()->sync($tasks);
@@ -159,7 +159,7 @@ class UsersController extends Controller
         if( $packer_id ) {
 
             $packer = Packer::find($packer_id);
-            $packer->user()->associate($packer)->save();
+            $packer->user()->associate($user)->save();
 
              $autoTasks = Task::where('name','pack')->pluck('id');
 

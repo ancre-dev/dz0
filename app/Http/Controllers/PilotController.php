@@ -7,6 +7,8 @@ use App\Pilot;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Auth;
+use Bouncer;
 
 class PilotController extends Controller
 {
@@ -17,7 +19,12 @@ class PilotController extends Controller
      */
     public function index(Request $request)
     {
-        return Pilot::orderBy('status','DESC')->get();
+        if (Bouncer::is(Auth::user())->a('pilot')) {
+            //return Auth::user();
+            return Pilot::where('user_id','=', Auth::user()->id)->get();
+        }
+        else 
+        { return Pilot::orderBy('status','DESC')->get(); }
     }
 
     /**
@@ -48,16 +55,20 @@ class PilotController extends Controller
 
     public function detail(Request $request)
 
-    {
+    {   
+        $filterLoggedInPilot = " ";
+
+        if (Bouncer::is(Auth::user())->an('pilot'))
+
+        { $filterLoggedInPilot = " AND p.user_id = " . Auth::user()->id; }
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
-
-
 
         $query = 'SELECT date(f.created_at) as loadDate, p.id, p.name, COUNT(f.pilot_id) as completed
         from flights f
         INNER join pilots p ON p.id = f.pilot_id 
-        WHERE date(f.created_at) >= "'.$filter->range[0].'" AND date(f.created_at) <= "'.$filter->range[1].'" and f.status = 4
+        WHERE date(f.created_at) >= "'.$filter->range[0].'" AND date(f.created_at) <= "'.$filter->range[1].'" and f.status = 4 
+        '.$filterLoggedInPilot.' 
         GROUP BY date(f.created_at), f.pilot_id
         ORDER BY p.name, f.created_at DESC';
 //DB::enableQueryLog(); // Enable query log

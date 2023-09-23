@@ -762,26 +762,9 @@ export default new Vuex.Store({
     modules: {},
 
     getters: {
-        instructorObjs: state => {
-            return state.instructors.filter(function(i) {
-                return i.user_id == null;
-            });
-        },
-
-        packerObjs: state => {
-            return state.packers.filter(function(i) {
-                return i.user_id == null;
-            });
-        },
-
-        pilotObjs: state => {
-            return state.pilots.filter(function(i) {
-                return i.user_id == null;
-            });
-        },
+       
 
         ability: state => {
-            //return new Ability()
             return state.rules;
         },
 

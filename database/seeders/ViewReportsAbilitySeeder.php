@@ -23,6 +23,7 @@ class ViewReportsAbilitySeeder extends Seeder
         Bouncer::allow('packer')->to($ability);
         Bouncer::allow('pilot')->to($ability);
         Bouncer::allow('floor-staff')->to($ability);
-
+        
+        Bouncer::assign('packer')->to([21]);
     }
 }

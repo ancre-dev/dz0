@@ -92,8 +92,9 @@
                               item-value="code" :value="editedItem.code" label="Package">
                             </v-select>
 
-                            <v-text-field v-if="!editedItem.bookingNumber" class="date-time-field" type="datetime-local"
-                              v-model="editedItem.startTime" label="Date and Time" :rules="startTimeRules"></v-text-field>
+                            <v-text-field :min="currentDate" v-if="!editedItem.bookingNumber" class="date-time-field"
+                              type="datetime-local" v-model="editedItem.startTime" label="Date and Time"
+                              :rules="startTimeRules"></v-text-field>
                           </fieldset>
 
                         </v-col>
@@ -623,6 +624,7 @@ export default {
 
       countryCodeRules: [
         v => !!v || 'Country Code required',
+
       ],
 
       priceReq: [
@@ -652,18 +654,19 @@ export default {
   },
 
   computed: {
+    ...mapState(['products', 'agents']),
 
-    //...mapState(['jumps']),
-    ...mapState(['products']),
-    //...mapState(['customers']),
-    ...mapState(['agents']),
 
     jumps() {
       return this.$store.getters.booked
     },
 
+    currentDate() {
 
+      let now = new Date()
+      return now.yyyymmdd() + "T00:00:00"
 
+    },
     expanded: {
 
       get() {

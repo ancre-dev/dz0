@@ -45,10 +45,10 @@
                                         <v-select v-if="isPilot" v-model="editedItem.pilot" :items="pilotObjs"
                                             item-text="name" item-value="id" label="Select a Pilot"
                                             :rules="nameRules"></v-select>
+
                                         <v-select v-if="isPacker" v-model="editedItem.packer" :items="packerObjs"
                                             item-text="name" item-value="id" label="Select a Packer"
                                             :rules="nameRules"></v-select>
-
                                     </v-col>
 
 
@@ -92,12 +92,14 @@
                                 <v-row>
                                     <v-col col="6" md="6">
                                         <v-subheader>Fixed Price Tasks</v-subheader>
+
+
                                         <v-row class="inline-numberfield-list" v-if="editedItem.tasks.length > 0"
                                             v-for="task in editedItem.tasks" :value="task.name" :key="task.id">
-                                            <v-col cols="4" md="4" v-if="task.type == 'fixed'">
+                                            <v-col cols="4" md="4" v-if="task.type != 'hr'">
                                                 <v-label>{{ task.name }}</v-label>
                                             </v-col>
-                                            <v-col cols="4" md="4" v-if="task.type == 'fixed'">
+                                            <v-col cols="4" md="4" v-if="task.type != 'hr'">
                                                 <v-text-field type="number" :hint="task.type" v-model.number="task.price"
                                                     :rules="nameRules" required persistent-hint
                                                     prepend-icon="mdi-currency-usd"></v-text-field>
@@ -231,9 +233,50 @@ export default {
     computed: {
 
         ...mapState(['users', 'roles', 'uuid', 'instructors', 'pilots', 'packers', 'tasks']),
-        ...mapGetters(['role_names', 'emails', 'instructorObjs', 'pilotObjs', 'packerObjs']),
+        ...mapGetters(['role_names', 'emails']),
 
 
+        packerObjs() {
+
+            if (this.editedIndex == -1) {
+
+                return this.packers.filter(function (i) {
+                    return i.user_id == null
+                })
+            } else {
+                return this.packers.filter(p => p.user_id == this.editedItem.id) || this.packers.filter(function (i) {
+                    return i.user_id == null
+                })
+            }
+
+
+        },
+
+        instructorObjs() {
+            if (this.editedIndex == -1) {
+
+                return this.instructors.filter(function (i) {
+                    return i.user_id == null
+                })
+            } else {
+                return this.instructors.filter(p => p.user_id == this.editedItem.id) || this.instructors.filter(function (i) {
+                    return i.user_id == null
+                })
+            }
+        },
+
+        pilotObjs() {
+            if (this.editedIndex == -1) {
+
+                return this.instructors.filter(function (i) {
+                    return i.user_id == null
+                })
+            } else {
+                return this.instructors.filter(p => p.user_id == this.editedItem.id) || this.instructors.filter(function (i) {
+                    return i.user_id == null
+                })
+            }
+        },
 
         isAdmin() {
 
@@ -283,7 +326,6 @@ export default {
         },
 
         edit(item) {
-
             this.editedIndex = this.users.indexOf(item)
             this.editedItem = Object.assign({}, item)
 
@@ -297,9 +339,15 @@ export default {
                 if (r.name == 'pilot' && item.roles.includes('pilot'))
                     r.disabled = true
 
+
                 if (r.name == 'packer' && item.roles.includes('packer'))
                     r.disabled = true
+
             })
+
+            this.isPacker = item.roles.includes('packer')
+            this.isInstructor = item.roles.includes('instructor')
+            this.isPilot = item.roles.includes('pilot')
 
 
             this.dialog = true

@@ -53,8 +53,8 @@
     <v-row>
       <v-col cols="12" md="6" v-if="user.roles.includes('instructor') || user.roles.includes('admin')">
         <v-subheader>Jumps</v-subheader>
-        <v-select v-model="currentInstructor" :items="instructors" item-text="name" item-value="id"
-          label="Select Instructor">
+        <v-select :disabled="this.user.roles.includes('instructor')" v-model="currentInstructor" :items="instructors"
+          item-text="name" item-value="id" label="Select Instructor">
         </v-select>
 
 
@@ -89,10 +89,10 @@
       </v-col>
 
 
-      <v-col cols="12" md="6">
-
+      <v-col cols="12" md="6" v-if="checkGate('aircrafts-log-mgmt')">
         <v-subheader>Loads</v-subheader>
-        <v-select v-model="currentPilot" :items="pilots" item-text="name" item-value="id" label="Select Pilot">
+        <v-select v-model="currentPilot" :disabled="this.user.roles.includes('pilot')" :items="pilots" item-text="name"
+          item-value="id" label="Select Pilot">
         </v-select>
 
 
@@ -124,10 +124,12 @@
 
 
 
-    <v-subheader class="space">Aicrafts Log</v-subheader>
 
-    <v-row>
 
+    <v-row v-if="checkGate('aircrafts-log-mgmt')">
+      <v-col cols="12">
+        <v-subheader class="space">Aicrafts Log</v-subheader>
+      </v-col>
       <v-col cols="12" md="6">
         <v-select v-model="currentPlain" :items="plains" item-text="name" item-value="id" label="Select Aircraft">
         </v-select>
@@ -135,14 +137,16 @@
       </v-col>
       <v-col cols="12" md="6">
 
-        <v-select v-model="currentPilot" :items="pilots" item-text="name" item-value="id" label="Select Pilot">
+        <v-select v-model="currentPilot" :disabled="this.user.roles.includes('pilot')" :items="pilots" item-text="name"
+          item-value="id" label="Select Pilot">
         </v-select>
 
       </v-col>
     </v-row>
 
 
-    <v-data-table :headers="logHeaders" :items="logsByPlain" :items-per-page="50" flat>
+    <v-data-table :headers="logHeaders" :items="logsByPlain" :items-per-page="50" flat
+      v-if="checkGate('aircrafts-log-mgmt')">
       <template v-slot:item.loadDate="{ item }">
         {{ new Date(item.loadDate).toLocaleString("en-AU", {
           timeZone: "UTC", weekday: 'short', year: 'numeric', month:
@@ -176,7 +180,8 @@
         </tr>
       </template>
     </v-data-table>
-    <v-row>
+
+    <v-row v-if="checkGate('packing-jobs-mgmt')">
 
       <v-col cols="12" md="6">
 
@@ -338,20 +343,28 @@ export default {
             i.user_id == this.user.id
           ).id
 
-
-
         }
 
       })
 
-    if (this.plains.length == 0)
+    if (this.plains.length == 0 && this.checkGate('aircrafts-log-mgmt'))
       this.$store.dispatch('fetchPlains')
 
     if (this.packers.length == 0)
       this.$store.dispatch('fetchPackers')
 
-    if (this.pilots.length == 0)
-      this.$store.dispatch('fetchPilots')
+    if (this.pilots.length == 0 && this.checkGate('aircrafts-log-mgmt'))
+      this.$store.dispatch('fetchPilots').then(() => {
+
+        if (this.user.roles.includes('pilot')) {
+
+          this.currentPilot = this.pilots.find(p =>
+            p.user_id == this.user.id
+          ).id
+
+        }
+
+      })
 
     if (this.user.roles.includes('instructor') || this.user.roles.includes('admin')) {
       this.$store.dispatch('fetchJumpsbyInstructor', {
@@ -360,15 +373,18 @@ export default {
       })
     }
 
-    this.$store.dispatch('fetchLoadsbyPilot', {
-      range: this.getDefaultWeek()
+    if (this.user.roles.includes('pilot') || this.user.roles.includes('admin')) {
+      this.$store.dispatch('fetchLoadsbyPilot', {
+        range: this.getDefaultWeek()
 
-    })
+      })
+    }
 
-
-    this.$store.dispatch('fetchLogsbyPlain', {
-      range: this.getDefaultWeek()
-    })
+    if (this.checkGate('aircrafts-log-mgmt')) {
+      this.$store.dispatch('fetchLogsbyPlain', {
+        range: this.getDefaultWeek()
+      })
+    }
 
     this.$store.dispatch('fetchPackingJobsReport', {
       range: this.getDefaultWeek()
@@ -471,9 +487,12 @@ export default {
         })
       }
 
-      this.$store.dispatch('fetchLogsbyPlain', {
-        range: range
-      })
+
+      if (checkGate('aircrafts-log-mgmt')) {
+        this.$store.dispatch('fetchLogsbyPlain', {
+          range: range
+        })
+      }
 
       this.$store.dispatch('fetchPackingJobsReport', {
         range: range
@@ -485,10 +504,11 @@ export default {
         })
       }
 
-      this.$store.dispatch('fetchLoadsbyPilot', {
-        range: range
-      })
-
+      if (this.user.roles.includes('pilot') || this.user.roles.includes('admin')) {
+        this.$store.dispatch('fetchLoadsbyPilot', {
+          range: range
+        })
+      }
 
       this.$store.dispatch('fetchDetailJobsbyPacker', {
         range: range

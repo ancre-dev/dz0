@@ -69,7 +69,7 @@
                 <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="blue darken-1" text @click="close">Cancel</v-btn>
-                    <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid">Save</v-btn>
+                    <v-btn color="blue darken-1" type="submit" @click="save" :disabled="!valid || isSubmited">Save</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>
@@ -128,6 +128,7 @@ export default {
                 v => !!v || 'Required',
             ],
 
+            isSubmited: false
 
         }
     },
@@ -222,9 +223,8 @@ export default {
         save() {
 
             this.editedItem.workDate = this.currentDate
-
+            this.isSubmited = true
             if (this.editedIndex > -1) {
-
 
                 axios.put('/api/wages/' + this.editedItem.id, this.editedItem)
                     .then(response => {

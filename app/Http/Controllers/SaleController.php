@@ -9,6 +9,9 @@ use App\Customer;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Auth;
+use Bouncer;
+
 class SaleController extends Controller
 {
     /**
@@ -94,57 +97,61 @@ c.fullName , m.category, m.code, j.creationAgent as agent
         
                 WHERE DATE(bills.created_at) = '" . $filter_date."'";
 
-         
-        $totalSales = DB::select( DB::raw($totalSalesQ));
-       
+        
+            $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
+            $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
 
-        $dailyJumpsCount = DB::select( DB::raw($dailyJumpsCountQ));
-        $dailyLoadsCount = DB::select( DB::raw($dailyLoadsCountQ));
-        $allTransactions = DB::select( DB::raw($allTransactionsQ));
-
-        $meta['totalSales'] = $totalSales[0];
         $meta['totalJumps'] = $dailyJumpsCount[0];
         $meta['totalLoads'] = $dailyLoadsCount[0];
-        $meta['allTransactions'] = $allTransactions;
-
-         $salesReportsFlag = "CASE WHEN saleDate = '".$filter_date."' THEN TRUE ELSE NULL END currentDate,
-                            CASE WHEN saleDate < '".$filter_date."' THEN TRUE ELSE NULL END prevDate";
         
-          $saleReports = Sale::whereRaw("saleDate <= '".$filter_date."'")
-          ->orderBy('saleDate',"DESC")
-          ->take(2)
-        ->get(["*", DB::raw($salesReportsFlag)]);
-
-
-        $currentDate = collect($saleReports)->where('currentDate','=',1)->first();
-        $prevDate = collect($saleReports)->where('prevDate','=',1)->first();
-        
-        $meta['salesReport']['currentDate'] = $currentDate;
-        $meta['salesReport']['prevDate'] = $prevDate;
-
-
-        $lastTimeBankedObj = Sale::where('banked','!=',0)->orderBy('saleDate','DESC')->first();
-        $bankedDate = $lastTimeBankedObj ? $lastTimeBankedObj['saleDate'] : NULL;
+        if (Bouncer::can('sales-access')) {
+            $allTransactions = DB::select( DB::raw($allTransactionsQ));
+            $totalSales = DB::select( DB::raw($totalSalesQ));
+            $meta['totalSales'] = $totalSales[0];
+            $meta['allTransactions'] = $allTransactions;
         
 
-        if($lastTimeBankedObj)
-         { 
-            //DB::enableQueryLog(); // Enable query log
-            $totalInSafeQ = "SELECT SUM(sales.deposited) as totalInSafe
-            from sales
-            WHERE saleDate > '" . $bankedDate . "'";
-            //dd(DB::getQueryLog());
-            $safe = DB::select( DB::raw($totalInSafeQ)); 
+            $salesReportsFlag = "CASE WHEN saleDate = '".$filter_date."' THEN TRUE ELSE NULL END currentDate,
+                                CASE WHEN saleDate < '".$filter_date."' THEN TRUE ELSE NULL END prevDate";
+            
+            $saleReports = Sale::whereRaw("saleDate <= '".$filter_date."'")
+            ->orderBy('saleDate',"DESC")
+            ->take(2)
+            ->get(["*", DB::raw($salesReportsFlag)]);
+
+
+            $currentDate = collect($saleReports)->where('currentDate','=',1)->first();
+            $prevDate = collect($saleReports)->where('prevDate','=',1)->first();
+            
+            $meta['salesReport']['currentDate'] = $currentDate;
+            $meta['salesReport']['prevDate'] = $prevDate;
+        }   
+
+        if (Bouncer::can('users-mgmt')) {
+
+            $lastTimeBankedObj = Sale::where('banked','!=',0)->orderBy('saleDate','DESC')->first();
+            $bankedDate = $lastTimeBankedObj ? $lastTimeBankedObj['saleDate'] : NULL;
+            
+
+            if($lastTimeBankedObj)
+            { 
+                //DB::enableQueryLog(); // Enable query log
+                $totalInSafeQ = "SELECT SUM(sales.deposited) as totalInSafe
+                from sales
+                WHERE saleDate > '" . $bankedDate . "'";
+                //dd(DB::getQueryLog());
+                $safe = DB::select( DB::raw($totalInSafeQ)); 
+            }
+            else 
+            { $safe = Sale::where('deposited','!=',0)->orderBy('saleDate','DESC')->first(); }
+
+            $totalInSafe = $lastTimeBankedObj ? $safe[0]->totalInSafe : $safe->deposited;
+            $amountBanked = $lastTimeBankedObj ? $lastTimeBankedObj['banked'] : 0;
+            
+            $meta['safe']['lastTimeBanked'] = $bankedDate;
+            $meta['safe']['amountBanked'] = $amountBanked;
+            $meta['safe']['totalInSafe'] = $totalInSafe;
         }
-         else 
-         { $safe = Sale::where('deposited','!=',0)->orderBy('saleDate','DESC')->first(); }
-
-        $totalInSafe = $lastTimeBankedObj ? $safe[0]->totalInSafe : $safe->deposited;
-        $amountBanked = $lastTimeBankedObj ? $lastTimeBankedObj['banked'] : 0;
-        
-        $meta['safe']['lastTimeBanked'] = $bankedDate;
-        $meta['safe']['amountBanked'] = $amountBanked;
-        $meta['safe']['totalInSafe'] = $totalInSafe;
 
         return $meta;
 

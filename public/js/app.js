@@ -4824,7 +4824,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       },
       nameRules: [function (v) {
         return !!v || 'Required';
-      }]
+      }],
+      isSubmited: false
     };
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages', 'users', 'currentDate'])), {}, {
@@ -4879,6 +4880,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       this.editedItem.workDate = this.currentDate;
+      this.isSubmited = true;
 
       if (this.editedIndex > -1) {
         axios.put('/api/wages/' + this.editedItem.id, this.editedItem).then(function (response) {
@@ -6286,6 +6288,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -6433,9 +6436,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchAgents');
     if (this.merch.length == 0) this.$store.dispatch('fetchAllMerch');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['agents'])), {}, {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products', 'agents'])), {}, {
     jumps: function jumps() {
       return this.$store.getters.booked;
+    },
+    currentDate: function currentDate() {
+      var now = new Date();
+      return now.yyyymmdd() + "T00:00:00";
     },
     expanded: {
       get: function get() {
@@ -10918,6 +10925,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -10987,7 +10996,52 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchPilots');
     this.$store.dispatch('fetchTasks');
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid', 'instructors', 'pilots', 'packers', 'tasks'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails', 'instructorObjs', 'pilotObjs', 'packerObjs'])), {}, {
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['users', 'roles', 'uuid', 'instructors', 'pilots', 'packers', 'tasks'])), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])(['role_names', 'emails'])), {}, {
+    packerObjs: function packerObjs() {
+      var _this = this;
+
+      if (this.editedIndex == -1) {
+        return this.packers.filter(function (i) {
+          return i.user_id == null;
+        });
+      } else {
+        return this.packers.filter(function (p) {
+          return p.user_id == _this.editedItem.id;
+        }) || this.packers.filter(function (i) {
+          return i.user_id == null;
+        });
+      }
+    },
+    instructorObjs: function instructorObjs() {
+      var _this2 = this;
+
+      if (this.editedIndex == -1) {
+        return this.instructors.filter(function (i) {
+          return i.user_id == null;
+        });
+      } else {
+        return this.instructors.filter(function (p) {
+          return p.user_id == _this2.editedItem.id;
+        }) || this.instructors.filter(function (i) {
+          return i.user_id == null;
+        });
+      }
+    },
+    pilotObjs: function pilotObjs() {
+      var _this3 = this;
+
+      if (this.editedIndex == -1) {
+        return this.instructors.filter(function (i) {
+          return i.user_id == null;
+        });
+      } else {
+        return this.instructors.filter(function (p) {
+          return p.user_id == _this3.editedItem.id;
+        }) || this.instructors.filter(function (i) {
+          return i.user_id == null;
+        });
+      }
+    },
     isAdmin: function isAdmin() {
       return this.editedItem.roles.includes('admin');
     },
@@ -11022,6 +11076,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (r.name == 'pilot' && item.roles.includes('pilot')) r.disabled = true;
         if (r.name == 'packer' && item.roles.includes('packer')) r.disabled = true;
       });
+      this.isPacker = item.roles.includes('packer');
+      this.isInstructor = item.roles.includes('instructor');
+      this.isPilot = item.roles.includes('pilot');
       this.dialog = true;
     },
     editTasks: function editTasks(item) {
@@ -11033,7 +11090,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.tasksDialog = true;
     },
     close: function close() {
-      var _this = this;
+      var _this4 = this;
 
       this.isInstructor = false;
       this.isPilot = false;
@@ -11047,12 +11104,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.dialog = false;
       this.tasksDialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this4.editedItem = Object.assign({}, _this4.defaultItem);
+        _this4.editedIndex = -1;
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this5 = this;
 
       if (this.editedIndex === -1 && this.emails.includes(this.editedItem.email)) {
         this.emailErrorMsg = "This email has been used";
@@ -11061,21 +11118,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         if (this.editedIndex > -1) {
           axios.put('/api/users/' + this.editedItem.id, this.editedItem).then(function (response) {
-            Object.assign(_this2.users[_this2.editedIndex], _this2.editedItem);
+            Object.assign(_this5.users[_this5.editedIndex], _this5.editedItem);
 
-            _this2.$store.dispatch('fetchUsers');
+            _this5.$store.dispatch('fetchUsers');
 
-            _this2.close();
+            _this5.close();
           })["catch"](function (err) {
             console.log(err);
           });
         } else {
           axios.post('/api/users', this.editedItem).then(function (response) {
-            _this2.users.push(_this2.editedItem);
+            _this5.users.push(_this5.editedItem);
 
-            _this2.$store.dispatch('fetchUsers');
+            _this5.$store.dispatch('fetchUsers');
 
-            _this2.close();
+            _this5.close();
           })["catch"](function (err) {
             console.log(err);
           });
@@ -11083,18 +11140,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     saveTasks: function saveTasks() {
-      var _this3 = this;
+      var _this6 = this;
 
       axios.put('/api/users/updateTasks/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this3.$store.dispatch('fetchUsers');
+        _this6.$store.dispatch('fetchUsers');
 
-        _this3.close();
+        _this6.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     resetPassword: function resetPassword(id) {
-      var _this4 = this;
+      var _this7 = this;
 
       var newPwd = prompt('Enter new password');
 
@@ -11102,32 +11159,32 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.put('/api/users/resetPassword/' + id, {
           'password': newPwd
         }).then(function (response) {
-          _this4.close();
+          _this7.close();
         })["catch"](function (err) {
           console.log(err);
         });
       }
     },
     updateStatus: function updateStatus(item) {
-      var _this5 = this;
+      var _this8 = this;
 
       this.editedIndex = this.users.indexOf(item);
       this.editedItem = Object.assign({}, item);
       axios.put('/api/users/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this5.close();
+        _this8.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     deleteUser: function deleteUser(id) {
-      var _this6 = this;
+      var _this9 = this;
 
       confirm('Are you sure you want to delete this User? This action can not be undone') && axios["delete"]('/api/users/' + id).then(function (response) {
-        var index = _this6.users.map(function (f) {
+        var index = _this9.users.map(function (f) {
           return f.id;
         }).indexOf(id);
 
-        _this6.$store.state.users.splice(index, 1);
+        _this9.$store.state.users.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -11337,29 +11394,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -11435,7 +11469,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    if (this.checkGate('sales-access')) this.$store.dispatch('fetchSalesReportbyDate', 'today');
+    //if (this.checkGate('sales-access'))
+    this.$store.dispatch('fetchSalesReportbyDate', 'today');
     if (this.checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPlainReportbyDate', 'today');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['dailysales'])), {}, {
@@ -11550,8 +11585,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     loadData: function loadData(day) {
       var date = new Date(day + "T00:00:00");
-      this.viewingToday = date.isToday() ? true : false;
-      if (this.checkGate('sales-access')) this.$store.dispatch('fetchSalesReportbyDate', day);
+      this.viewingToday = date.isToday() ? true : false; //if (this.checkGate('sales-access'))
+
+      this.$store.dispatch('fetchSalesReportbyDate', day);
       if (this.checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPlainReportbyDate', day);
       if (this.checkGate('packing-jobs-mgmt')) this.$store.dispatch('fetchPacksReportbyDate', day);
       this.$store.dispatch('fetchWagesReportbyDate', day);
@@ -12065,6 +12101,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -12249,9 +12290,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         }).id;
       }
     });
-    if (this.plains.length == 0) this.$store.dispatch('fetchPlains');
+    if (this.plains.length == 0 && this.checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPlains');
     if (this.packers.length == 0) this.$store.dispatch('fetchPackers');
-    if (this.pilots.length == 0) this.$store.dispatch('fetchPilots');
+    if (this.pilots.length == 0 && this.checkGate('aircrafts-log-mgmt')) this.$store.dispatch('fetchPilots').then(function () {
+      if (_this.user.roles.includes('pilot')) {
+        _this.currentPilot = _this.pilots.find(function (p) {
+          return p.user_id == _this.user.id;
+        }).id;
+      }
+    });
 
     if (this.user.roles.includes('instructor') || this.user.roles.includes('admin')) {
       this.$store.dispatch('fetchJumpsbyInstructor', {
@@ -12259,12 +12306,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     }
 
-    this.$store.dispatch('fetchLoadsbyPilot', {
-      range: this.getDefaultWeek()
-    });
-    this.$store.dispatch('fetchLogsbyPlain', {
-      range: this.getDefaultWeek()
-    });
+    if (this.user.roles.includes('pilot') || this.user.roles.includes('admin')) {
+      this.$store.dispatch('fetchLoadsbyPilot', {
+        range: this.getDefaultWeek()
+      });
+    }
+
+    if (this.checkGate('aircrafts-log-mgmt')) {
+      this.$store.dispatch('fetchLogsbyPlain', {
+        range: this.getDefaultWeek()
+      });
+    }
+
     this.$store.dispatch('fetchPackingJobsReport', {
       range: this.getDefaultWeek()
     });
@@ -12330,9 +12383,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       }
 
-      this.$store.dispatch('fetchLogsbyPlain', {
-        range: range
-      });
+      if (checkGate('aircrafts-log-mgmt')) {
+        this.$store.dispatch('fetchLogsbyPlain', {
+          range: range
+        });
+      }
+
       this.$store.dispatch('fetchPackingJobsReport', {
         range: range
       });
@@ -12343,9 +12399,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       }
 
-      this.$store.dispatch('fetchLoadsbyPilot', {
-        range: range
-      });
+      if (this.user.roles.includes('pilot') || this.user.roles.includes('admin')) {
+        this.$store.dispatch('fetchLoadsbyPilot', {
+          range: range
+        });
+      }
+
       this.$store.dispatch('fetchDetailJobsbyPacker', {
         range: range
       });
@@ -36700,7 +36759,7 @@ var render = function() {
                       attrs: {
                         color: "blue darken-1",
                         type: "submit",
-                        disabled: !_vm.valid
+                        disabled: !_vm.valid || _vm.isSubmited
                       },
                       on: { click: _vm.save }
                     },
@@ -38362,6 +38421,8 @@ var render = function() {
                                                             staticClass:
                                                               "date-time-field",
                                                             attrs: {
+                                                              min:
+                                                                _vm.currentDate,
                                                               type:
                                                                 "datetime-local",
                                                               label:
@@ -45567,7 +45628,7 @@ var render = function() {
                                                 attrs: { value: task.name }
                                               },
                                               [
-                                                task.type == "fixed"
+                                                task.type != "hr"
                                                   ? _c(
                                                       "v-col",
                                                       {
@@ -45587,7 +45648,7 @@ var render = function() {
                                                     )
                                                   : _vm._e(),
                                                 _vm._v(" "),
-                                                task.type == "fixed"
+                                                task.type != "hr"
                                                   ? _c(
                                                       "v-col",
                                                       {
@@ -46873,6 +46934,7 @@ var render = function() {
                   _vm._v(" "),
                   _c("v-select", {
                     attrs: {
+                      disabled: this.user.roles.includes("instructor"),
                       items: _vm.instructors,
                       "item-text": "name",
                       "item-value": "id",
@@ -46971,482 +47033,527 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "6" } },
+          _vm.checkGate("aircrafts-log-mgmt")
+            ? _c(
+                "v-col",
+                { attrs: { cols: "12", md: "6" } },
+                [
+                  _c("v-subheader", [_vm._v("Loads")]),
+                  _vm._v(" "),
+                  _c("v-select", {
+                    attrs: {
+                      disabled: this.user.roles.includes("pilot"),
+                      items: _vm.pilots,
+                      "item-text": "name",
+                      "item-value": "id",
+                      label: "Select Pilot"
+                    },
+                    model: {
+                      value: _vm.currentPilot,
+                      callback: function($$v) {
+                        _vm.currentPilot = $$v
+                      },
+                      expression: "currentPilot"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "v-data-table",
+                    {
+                      attrs: {
+                        headers: _vm.loadsHeaders,
+                        "no-data-text": "Select a Pilot from the list above",
+                        items: _vm.loadsByPilot,
+                        "item-key": "id"
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "item",
+                            fn: function(ref) {
+                              var item = ref.item
+                              return [
+                                _c("tr", [
+                                  _c("td", [
+                                    _vm._v(
+                                      "\n              " +
+                                        _vm._s(
+                                          new Date(
+                                            item.loadDate
+                                          ).toLocaleString("en-AU", {
+                                            timeZone: "UTC",
+                                            weekday: "short",
+                                            year: "numeric",
+                                            month: "short",
+                                            day: "numeric"
+                                          })
+                                        ) +
+                                        "\n            "
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [_vm._v(_vm._s(item.name))]),
+                                  _vm._v(" "),
+                                  _c("td", [_vm._v(_vm._s(item.completed))])
+                                ])
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        false,
+                        823196717
+                      )
+                    },
+                    [
+                      _vm._v(" "),
+                      _c("template", { slot: "body.append" }, [
+                        _c("tr", { staticClass: "pink--text" }, [
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v("Totals")
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [_vm._v(" ")]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "title" }, [
+                            _vm._v(
+                              _vm._s(_vm.sum(_vm.loadsByPilot, "completed"))
+                            )
+                          ])
+                        ])
+                      ])
+                    ],
+                    2
+                  )
+                ],
+                1
+              )
+            : _vm._e()
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _vm.checkGate("aircrafts-log-mgmt")
+        ? _c(
+            "v-row",
             [
-              _c("v-subheader", [_vm._v("Loads")]),
-              _vm._v(" "),
-              _c("v-select", {
-                attrs: {
-                  items: _vm.pilots,
-                  "item-text": "name",
-                  "item-value": "id",
-                  label: "Select Pilot"
-                },
-                model: {
-                  value: _vm.currentPilot,
-                  callback: function($$v) {
-                    _vm.currentPilot = $$v
-                  },
-                  expression: "currentPilot"
-                }
-              }),
+              _c(
+                "v-col",
+                { attrs: { cols: "12" } },
+                [
+                  _c("v-subheader", { staticClass: "space" }, [
+                    _vm._v("Aicrafts Log")
+                  ])
+                ],
+                1
+              ),
               _vm._v(" "),
               _c(
-                "v-data-table",
-                {
-                  attrs: {
-                    headers: _vm.loadsHeaders,
-                    "no-data-text": "Select a Pilot from the list above",
-                    items: _vm.loadsByPilot,
-                    "item-key": "id"
+                "v-col",
+                { attrs: { cols: "12", md: "6" } },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      items: _vm.plains,
+                      "item-text": "name",
+                      "item-value": "id",
+                      label: "Select Aircraft"
+                    },
+                    model: {
+                      value: _vm.currentPlain,
+                      callback: function($$v) {
+                        _vm.currentPlain = $$v
+                      },
+                      expression: "currentPlain"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", md: "6" } },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      disabled: this.user.roles.includes("pilot"),
+                      items: _vm.pilots,
+                      "item-text": "name",
+                      "item-value": "id",
+                      label: "Select Pilot"
+                    },
+                    model: {
+                      value: _vm.currentPilot,
+                      callback: function($$v) {
+                        _vm.currentPilot = $$v
+                      },
+                      expression: "currentPilot"
+                    }
+                  })
+                ],
+                1
+              )
+            ],
+            1
+          )
+        : _vm._e(),
+      _vm._v(" "),
+      _vm.checkGate("aircrafts-log-mgmt")
+        ? _c(
+            "v-data-table",
+            {
+              attrs: {
+                headers: _vm.logHeaders,
+                items: _vm.logsByPlain,
+                "items-per-page": 50,
+                flat: ""
+              },
+              scopedSlots: _vm._u(
+                [
+                  {
+                    key: "item.loadDate",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _vm._v(
+                          "\n      " +
+                            _vm._s(
+                              new Date(item.loadDate).toLocaleString("en-AU", {
+                                timeZone: "UTC",
+                                weekday: "short",
+                                year: "numeric",
+                                month: "short",
+                                day: "numeric"
+                              })
+                            ) +
+                            "\n    "
+                        )
+                      ]
+                    }
                   },
-                  scopedSlots: _vm._u([
+                  {
+                    key: "item.oil",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        item.oil
+                          ? _c("span", [_vm._v(_vm._s(item.oil) + " qts")])
+                          : _vm._e()
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.fuel",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        item.fuel
+                          ? _c("span", [_vm._v(_vm._s(item.fuel) + " gal")])
+                          : _vm._e()
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.actions",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        !item.logID
+                          ? _c(
+                              "v-btn",
+                              {
+                                staticClass: "blue--text",
+                                attrs: { icon: "", small: "" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.logInfo(item)
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { left: "" } }, [
+                                  _vm._v("mdi-clipboard-edit-outline")
+                                ])
+                              ],
+                              1
+                            )
+                          : _c(
+                              "v-btn",
+                              {
+                                staticClass: "blue--text",
+                                attrs: { icon: "", small: "" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.edit(item)
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { center: "" } }, [
+                                  _vm._v("mdi-clipboard-edit")
+                                ])
+                              ],
+                              1
+                            )
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.tach_hrs",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [_vm._v(_vm._s(item.tach_hrs.toFixed(2)))]
+                    }
+                  }
+                ],
+                null,
+                false,
+                4148937726
+              )
+            },
+            [
+              _vm._v(" "),
+              _vm._v(" "),
+              _vm._v(" "),
+              _vm._v(" "),
+              _vm._v(" "),
+              _c("template", { slot: "body.append" }, [
+                _c("tr", { staticClass: "pink--text" }, [
+                  _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "hobbs")))
+                  ]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "tachtime")))
+                  ]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "oil")) + " qts")
+                  ]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "fuel")) + " gal")
+                  ]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [_vm._v("  ")]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [_vm._v("  ")]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "completeLoads")))
+                  ]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "tach_hrs")))
+                  ]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.avg(_vm.logsByPlain, "timeXLoad") || 0))
+                  ]),
+                  _vm._v(" "),
+                  _c("th", { staticClass: "title" }, [
+                    _vm._v(_vm._s(_vm.avg(_vm.logsByPlain, "fuelXLoad") || 0))
+                  ])
+                ])
+              ])
+            ],
+            2
+          )
+        : _vm._e(),
+      _vm._v(" "),
+      _vm.checkGate("packing-jobs-mgmt")
+        ? _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                { attrs: { cols: "12", md: "6" } },
+                [
+                  _c("v-subheader", [_vm._v("Packing Jobs by Date")]),
+                  _vm._v(" "),
+                  _c(
+                    "v-data-table",
                     {
-                      key: "item",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _c("tr", [
-                            _c("td", [
+                      attrs: {
+                        headers: _vm.packingJobsHeaders,
+                        "no-data-text":
+                          "Change the Date Period to see information",
+                        items: _vm.packingjobs
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "item.packDate",
+                            fn: function(ref) {
+                              var item = ref.item
+                              return [
+                                _vm._v(
+                                  "\n          " +
+                                    _vm._s(
+                                      new Date(item.packDate).toLocaleString(
+                                        "en-AU",
+                                        {
+                                          timeZone: "UTC",
+                                          weekday: "short",
+                                          year: "numeric",
+                                          month: "short",
+                                          day: "numeric"
+                                        }
+                                      )
+                                    ) +
+                                    "\n\n        "
+                                )
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        false,
+                        613521599
+                      )
+                    },
+                    [
+                      _vm._v(" "),
+                      _c("template", { slot: "body.append" }, [
+                        _c(
+                          "tr",
+                          { staticClass: "pink--text" },
+                          _vm._l(_vm.packingJobsHeaders, function(item, index) {
+                            return _c("th", { staticClass: "title" }, [
                               _vm._v(
                                 "\n              " +
                                   _vm._s(
-                                    new Date(item.loadDate).toLocaleString(
-                                      "en-AU",
-                                      {
-                                        timeZone: "UTC",
-                                        weekday: "short",
-                                        year: "numeric",
-                                        month: "short",
-                                        day: "numeric"
-                                      }
-                                    )
+                                    index > 0 && index <= 3
+                                      ? _vm.sum(_vm.packingjobs, item.value)
+                                      : " "
+                                  ) +
+                                  " "
+                              )
+                            ])
+                          }),
+                          0
+                        )
+                      ])
+                    ],
+                    2
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", md: "6" } },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      "max-width": "30%",
+                      items: _vm.packers,
+                      "item-text": "name",
+                      "item-value": "id",
+                      label: "Select Packer"
+                    },
+                    model: {
+                      value: _vm.currentPacker,
+                      callback: function($$v) {
+                        _vm.currentPacker = $$v
+                      },
+                      expression: "currentPacker"
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "v-data-table",
+                    {
+                      attrs: {
+                        headers: _vm.packingJobsbyRigHeaders,
+                        "no-data-text": "Select a Packer from the list above",
+                        items: _vm.jobsByPacker
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "item.total",
+                            fn: function(ref) {
+                              var item = ref.item
+                              return [
+                                _c(
+                                  "span",
+                                  { staticClass: "pink--text title" },
+                                  [_vm._v(_vm._s(item.total))]
+                                )
+                              ]
+                            }
+                          },
+                          {
+                            key: "item.packDate",
+                            fn: function(ref) {
+                              var item = ref.item
+                              return [
+                                _vm._v(
+                                  "\n          " +
+                                    _vm._s(
+                                      new Date(item.packDate).toLocaleString(
+                                        "en-AU",
+                                        {
+                                          timeZone: "UTC",
+                                          weekday: "short",
+                                          year: "numeric",
+                                          month: "short",
+                                          day: "numeric"
+                                        }
+                                      )
+                                    ) +
+                                    "\n\n        "
+                                )
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        false,
+                        765306853
+                      )
+                    },
+                    [
+                      _vm._v(" "),
+                      _vm._v(" "),
+                      _c("template", { slot: "body.append" }, [
+                        _c(
+                          "tr",
+                          { staticClass: "pink--text" },
+                          _vm._l(_vm.packingJobsbyRigHeaders, function(
+                            item,
+                            index
+                          ) {
+                            return _c("th", { staticClass: "title" }, [
+                              _vm._v(
+                                "\n              " +
+                                  _vm._s(
+                                    index > 1
+                                      ? _vm.sum(_vm.jobsByPacker, item.value)
+                                      : " "
                                   ) +
                                   "\n            "
                               )
-                            ]),
-                            _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(item.name))]),
-                            _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(item.completed))])
-                          ])
-                        ]
-                      }
-                    }
-                  ])
-                },
-                [
-                  _vm._v(" "),
-                  _c("template", { slot: "body.append" }, [
-                    _c("tr", { staticClass: "pink--text" }, [
-                      _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
-                      _vm._v(" "),
-                      _c("th", { staticClass: "title" }, [_vm._v(" ")]),
-                      _vm._v(" "),
-                      _c("th", { staticClass: "title" }, [
-                        _vm._v(_vm._s(_vm.sum(_vm.loadsByPilot, "completed")))
+                            ])
+                          }),
+                          0
+                        )
                       ])
-                    ])
-                  ])
-                ],
-                2
-              )
-            ],
-            1
-          )
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c("v-subheader", { staticClass: "space" }, [_vm._v("Aicrafts Log")]),
-      _vm._v(" "),
-      _c(
-        "v-row",
-        [
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "6" } },
-            [
-              _c("v-select", {
-                attrs: {
-                  items: _vm.plains,
-                  "item-text": "name",
-                  "item-value": "id",
-                  label: "Select Aircraft"
-                },
-                model: {
-                  value: _vm.currentPlain,
-                  callback: function($$v) {
-                    _vm.currentPlain = $$v
-                  },
-                  expression: "currentPlain"
-                }
-              })
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "6" } },
-            [
-              _c("v-select", {
-                attrs: {
-                  items: _vm.pilots,
-                  "item-text": "name",
-                  "item-value": "id",
-                  label: "Select Pilot"
-                },
-                model: {
-                  value: _vm.currentPilot,
-                  callback: function($$v) {
-                    _vm.currentPilot = $$v
-                  },
-                  expression: "currentPilot"
-                }
-              })
-            ],
-            1
-          )
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "v-data-table",
-        {
-          attrs: {
-            headers: _vm.logHeaders,
-            items: _vm.logsByPlain,
-            "items-per-page": 50,
-            flat: ""
-          },
-          scopedSlots: _vm._u([
-            {
-              key: "item.loadDate",
-              fn: function(ref) {
-                var item = ref.item
-                return [
-                  _vm._v(
-                    "\n      " +
-                      _vm._s(
-                        new Date(item.loadDate).toLocaleString("en-AU", {
-                          timeZone: "UTC",
-                          weekday: "short",
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric"
-                        })
-                      ) +
-                      "\n    "
+                    ],
+                    2
                   )
-                ]
-              }
-            },
-            {
-              key: "item.oil",
-              fn: function(ref) {
-                var item = ref.item
-                return [
-                  item.oil
-                    ? _c("span", [_vm._v(_vm._s(item.oil) + " qts")])
-                    : _vm._e()
-                ]
-              }
-            },
-            {
-              key: "item.fuel",
-              fn: function(ref) {
-                var item = ref.item
-                return [
-                  item.fuel
-                    ? _c("span", [_vm._v(_vm._s(item.fuel) + " gal")])
-                    : _vm._e()
-                ]
-              }
-            },
-            {
-              key: "item.actions",
-              fn: function(ref) {
-                var item = ref.item
-                return [
-                  !item.logID
-                    ? _c(
-                        "v-btn",
-                        {
-                          staticClass: "blue--text",
-                          attrs: { icon: "", small: "" },
-                          on: {
-                            click: function($event) {
-                              return _vm.logInfo(item)
-                            }
-                          }
-                        },
-                        [
-                          _c("v-icon", { attrs: { left: "" } }, [
-                            _vm._v("mdi-clipboard-edit-outline")
-                          ])
-                        ],
-                        1
-                      )
-                    : _c(
-                        "v-btn",
-                        {
-                          staticClass: "blue--text",
-                          attrs: { icon: "", small: "" },
-                          on: {
-                            click: function($event) {
-                              return _vm.edit(item)
-                            }
-                          }
-                        },
-                        [
-                          _c("v-icon", { attrs: { center: "" } }, [
-                            _vm._v("mdi-clipboard-edit")
-                          ])
-                        ],
-                        1
-                      )
-                ]
-              }
-            },
-            {
-              key: "item.tach_hrs",
-              fn: function(ref) {
-                var item = ref.item
-                return [_vm._v(_vm._s(item.tach_hrs.toFixed(2)))]
-              }
-            }
-          ])
-        },
-        [
-          _vm._v(" "),
-          _vm._v(" "),
-          _vm._v(" "),
-          _vm._v(" "),
-          _vm._v(" "),
-          _c("template", { slot: "body.append" }, [
-            _c("tr", { staticClass: "pink--text" }, [
-              _c("th", { staticClass: "title" }, [_vm._v("Totals")]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "hobbs")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "tachtime")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "oil")) + " qts")
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "fuel")) + " gal")
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [_vm._v("  ")]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [_vm._v("  ")]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "completeLoads")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.sum(_vm.logsByPlain, "tach_hrs")))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.avg(_vm.logsByPlain, "timeXLoad") || 0))
-              ]),
-              _vm._v(" "),
-              _c("th", { staticClass: "title" }, [
-                _vm._v(_vm._s(_vm.avg(_vm.logsByPlain, "fuelXLoad") || 0))
-              ])
-            ])
-          ])
-        ],
-        2
-      ),
-      _vm._v(" "),
-      _c(
-        "v-row",
-        [
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "6" } },
-            [
-              _c("v-subheader", [_vm._v("Packing Jobs by Date")]),
-              _vm._v(" "),
-              _c(
-                "v-data-table",
-                {
-                  attrs: {
-                    headers: _vm.packingJobsHeaders,
-                    "no-data-text": "Change the Date Period to see information",
-                    items: _vm.packingjobs
-                  },
-                  scopedSlots: _vm._u([
-                    {
-                      key: "item.packDate",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _vm._v(
-                            "\n          " +
-                              _vm._s(
-                                new Date(item.packDate).toLocaleString(
-                                  "en-AU",
-                                  {
-                                    timeZone: "UTC",
-                                    weekday: "short",
-                                    year: "numeric",
-                                    month: "short",
-                                    day: "numeric"
-                                  }
-                                )
-                              ) +
-                              "\n\n        "
-                          )
-                        ]
-                      }
-                    }
-                  ])
-                },
-                [
-                  _vm._v(" "),
-                  _c("template", { slot: "body.append" }, [
-                    _c(
-                      "tr",
-                      { staticClass: "pink--text" },
-                      _vm._l(_vm.packingJobsHeaders, function(item, index) {
-                        return _c("th", { staticClass: "title" }, [
-                          _vm._v(
-                            "\n              " +
-                              _vm._s(
-                                index > 0 && index <= 3
-                                  ? _vm.sum(_vm.packingjobs, item.value)
-                                  : " "
-                              ) +
-                              " "
-                          )
-                        ])
-                      }),
-                      0
-                    )
-                  ])
                 ],
-                2
-              )
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-col",
-            { attrs: { cols: "12", md: "6" } },
-            [
-              _c("v-select", {
-                attrs: {
-                  "max-width": "30%",
-                  items: _vm.packers,
-                  "item-text": "name",
-                  "item-value": "id",
-                  label: "Select Packer"
-                },
-                model: {
-                  value: _vm.currentPacker,
-                  callback: function($$v) {
-                    _vm.currentPacker = $$v
-                  },
-                  expression: "currentPacker"
-                }
-              }),
-              _vm._v(" "),
-              _c(
-                "v-data-table",
-                {
-                  attrs: {
-                    headers: _vm.packingJobsbyRigHeaders,
-                    "no-data-text": "Select a Packer from the list above",
-                    items: _vm.jobsByPacker
-                  },
-                  scopedSlots: _vm._u([
-                    {
-                      key: "item.total",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _c("span", { staticClass: "pink--text title" }, [
-                            _vm._v(_vm._s(item.total))
-                          ])
-                        ]
-                      }
-                    },
-                    {
-                      key: "item.packDate",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _vm._v(
-                            "\n          " +
-                              _vm._s(
-                                new Date(item.packDate).toLocaleString(
-                                  "en-AU",
-                                  {
-                                    timeZone: "UTC",
-                                    weekday: "short",
-                                    year: "numeric",
-                                    month: "short",
-                                    day: "numeric"
-                                  }
-                                )
-                              ) +
-                              "\n\n        "
-                          )
-                        ]
-                      }
-                    }
-                  ])
-                },
-                [
-                  _vm._v(" "),
-                  _vm._v(" "),
-                  _c("template", { slot: "body.append" }, [
-                    _c(
-                      "tr",
-                      { staticClass: "pink--text" },
-                      _vm._l(_vm.packingJobsbyRigHeaders, function(
-                        item,
-                        index
-                      ) {
-                        return _c("th", { staticClass: "title" }, [
-                          _vm._v(
-                            "\n              " +
-                              _vm._s(
-                                index > 1
-                                  ? _vm.sum(_vm.jobsByPacker, item.value)
-                                  : " "
-                              ) +
-                              "\n            "
-                          )
-                        ])
-                      }),
-                      0
-                    )
-                  ])
-                ],
-                2
+                1
               )
             ],
             1
           )
-        ],
-        1
-      )
+        : _vm._e()
     ],
     1
   )
@@ -114202,23 +114309,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
   },
   modules: {},
   getters: {
-    instructorObjs: function instructorObjs(state) {
-      return state.instructors.filter(function (i) {
-        return i.user_id == null;
-      });
-    },
-    packerObjs: function packerObjs(state) {
-      return state.packers.filter(function (i) {
-        return i.user_id == null;
-      });
-    },
-    pilotObjs: function pilotObjs(state) {
-      return state.pilots.filter(function (i) {
-        return i.user_id == null;
-      });
-    },
     ability: function ability(state) {
-      //return new Ability()
       return state.rules;
     },
     emails: function emails(state) {
