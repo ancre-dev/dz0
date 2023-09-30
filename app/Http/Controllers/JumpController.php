@@ -155,7 +155,6 @@ class JumpController extends Controller
 
         $jump_fields = ["overweight", "paymentMethod", "price", "tips", "transport", "agent_id", "code", "discount","instructor_id","notes","creationAgent","startTime",'client_id'];
 
-
         $customer = Customer::create($request->all());
         $jump = new Jump;
 
@@ -165,6 +164,9 @@ class JumpController extends Controller
          foreach ( $jump_fields as $j ) {
          
            $jump->$j = $request->$j;
+           if ($j == 'price' && !$request->$j) {
+            $jump->$j = 0;
+           }
        }
 
 
@@ -239,17 +241,6 @@ class JumpController extends Controller
             
         }
 
-        // if( $jump->status == 1) {
-
-        //    // $jump->status = 2; //checked-in
-                
-
-
-            
-        // } else {
-        //     $customer->merch()->sync($request->billItems);
-        // }
-        
 
         $jump->push();
         return $jump;

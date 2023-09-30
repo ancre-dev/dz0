@@ -886,7 +886,10 @@ export default {
 
         pckg_price = this.pckgCredit > 0 ? pckg_price - this.pckgCredit : pckg_price
 
-        return discount != 0 ? pckg_price - discount : pckg_price
+        pckg_price = discount != 0 ? pckg_price - discount : pckg_price
+
+        pckg_price = discount != 0 ? pckg_price - discount : pckg_price
+        return pckg_price || 0
 
       },
 
@@ -1147,6 +1150,7 @@ export default {
         this.forLater = false
         this.loading = false
         this.basket.billItems = []
+        this.allItems = []
 
       })
     },
@@ -1160,6 +1164,7 @@ export default {
 
 
       this.editedItem.price = this.editedItem.price ? this.editedItem.price : this.price
+
 
 
       if (this.formTitle !== 'New Jump') {

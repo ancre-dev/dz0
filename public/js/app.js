@@ -6572,7 +6572,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         var pckg_price = this.editedItem.code ? this.selProdObject.price : 0;
         pckg_price = this.splitPayBalance ? pckg_price - parseFloat(this.splitPayBalance.price) : pckg_price;
         pckg_price = this.pckgCredit > 0 ? pckg_price - this.pckgCredit : pckg_price;
-        return discount != 0 ? pckg_price - discount : pckg_price;
+        pckg_price = discount != 0 ? pckg_price - discount : pckg_price;
+        pckg_price = discount != 0 ? pckg_price - discount : pckg_price;
+        return pckg_price || 0;
       },
       set: function set(val) {
         this.editedItem.price = val;
@@ -6723,6 +6725,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this5.forLater = false;
         _this5.loading = false;
         _this5.basket.billItems = [];
+        _this5.allItems = [];
       });
     },
     save: function save() {
@@ -9683,44 +9686,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -9809,7 +9774,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: "Landed"
       }],
       transportOpts: [null, 'Bus', 'Airplane', 'Self Drive'],
-      paymentMethodOpts: [null, 'CC', 'Cash', 'prepaid', 'refunded'],
+      paymentMethodOpts: [null, 'CC', 'Cash', 'prepaid', 'refunded', 'paid'],
       filters: {
         selectedCodes: [],
         status: [],
