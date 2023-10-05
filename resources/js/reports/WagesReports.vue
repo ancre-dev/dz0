@@ -271,6 +271,8 @@ export default {
                     .then(response => {
                         // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
                         this.close()
+                        self.$router.push('/wagesreport/' + this.rangeSlug)
+
 
                     })
                     .catch(err => {
@@ -290,7 +292,7 @@ export default {
                         //this.$store.dispatch('fetchWagesReportsbyRange')
                         //  this.wages_reports.push(this.editedItem)
 
-                        this.wages_reports = response.data
+                        //this.wages_reports = response.data
 
                         this.close();
 

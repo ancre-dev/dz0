@@ -67,7 +67,9 @@
                             <span>${{ item.amount }} </span>
                         </template>
                     </v-data-table>
+                    <!-- {{ totals }} -->
                     <v-data-table hide-default-footer :headers="totalsHeaders" :items="totals" :items-per-page="-1">
+
                     </v-data-table>
                 </div>
             </v-col>
@@ -107,7 +109,12 @@ export default {
                 { text: '', align: 'start', sortable: true, value: 'actions' },
             ],
 
-
+            totalsHeaders: [
+                { text: 'Total', value: '1' },
+                { text: 'T/3', value: '3' },
+                { text: 'T/4', value: '4' },
+                { text: 'T/5', value: '5' },
+            ],
             datePicker: false,
             dialog: false,
             editedIndex: -1,
@@ -157,16 +164,32 @@ export default {
         },
 
         totals() {
-            let dividedBy = [3, 4, 5],
-                total = this.sum(this.staff_tips, 'amount')
+            let dividedBy = [1, 3, 4, 5],
+                total = this.sum(this.staff_tips, 'amount'),
+                amounts = [1, 0.97];
 
-            const totals = {}
-            dividedBy.forEach(e => {
-                totals[e] = (total / e).toFixed(2)
 
+
+            const array_totals = []
+
+
+            amounts.forEach(a => {
+                const totals = {}
+                let calc = a * total
+
+                dividedBy.forEach(e => {
+
+                    totals[e] = (calc / e).toFixed(2)
+
+                })
+
+                array_totals.push(totals)
             })
 
-            return [{ total: total, ...totals }]
+
+            return array_totals
+
+
 
         },
 
@@ -184,15 +207,15 @@ export default {
         },
 
         reportHeaders() {
-            return this.getHeaders(this.wages_reports)
+            return this.getHeaders(this.wages_report)
         },
 
         tipsHeaders() {
             return this.getHeaders(this.staff_tips)
         },
-        totalsHeaders() {
-            return this.getHeaders(this.totals)
-        }
+        // totalsHeaders() {
+        //     return this.getHeaders(this.totals)
+        // }
 
     },
 
@@ -219,12 +242,6 @@ export default {
 
     methods: {
 
-        // edited_classes (item) {
-
-        //     if (this.editedIndexes.includes(this.wagesbyrange.indexOf(item)))
-        //         return "editedRow"
-
-        // },
 
         addIndex(item) {
 

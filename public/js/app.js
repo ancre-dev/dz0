@@ -12937,6 +12937,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -13026,6 +13028,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
+      totalsHeaders: [{
+        text: 'Total',
+        value: '1'
+      }, {
+        text: 'T/3',
+        value: '3'
+      }, {
+        text: 'T/4',
+        value: '4'
+      }, {
+        text: 'T/5',
+        value: '5'
+      }],
       datePicker: false,
       dialog: false,
       editedIndex: -1,
@@ -13062,15 +13077,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     totals: function totals() {
-      var dividedBy = [3, 4, 5],
-          total = this.sum(this.staff_tips, 'amount');
-      var totals = {};
-      dividedBy.forEach(function (e) {
-        totals[e] = (total / e).toFixed(2);
+      var dividedBy = [1, 3, 4, 5],
+          total = this.sum(this.staff_tips, 'amount'),
+          amounts = [1, 0.97];
+      var array_totals = [];
+      amounts.forEach(function (a) {
+        var totals = {};
+        var calc = a * total;
+        dividedBy.forEach(function (e) {
+          totals[e] = (calc / e).toFixed(2);
+        });
+        array_totals.push(totals);
       });
-      return [_objectSpread({
-        total: total
-      }, totals)];
+      return array_totals;
     },
     selectedRange: function selectedRange() {
       return this.range.split('_');
@@ -13082,14 +13101,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.getHeaders(this.wagesbyrange);
     },
     reportHeaders: function reportHeaders() {
-      return this.getHeaders(this.wages_reports);
+      return this.getHeaders(this.wages_report);
     },
     tipsHeaders: function tipsHeaders() {
       return this.getHeaders(this.staff_tips);
-    },
-    totalsHeaders: function totalsHeaders() {
-      return this.getHeaders(this.totals);
-    }
+    } // totalsHeaders() {
+    //     return this.getHeaders(this.totals)
+    // }
+
   }),
   watch: {
     dialog: function dialog(val) {
@@ -13106,10 +13125,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
-    // edited_classes (item) {
-    //     if (this.editedIndexes.includes(this.wagesbyrange.indexOf(item)))
-    //         return "editedRow"
-    // },
     addIndex: function addIndex(item) {
       // this.editedIndexes.push(this.wagesbyrange.indexOf(item))
       item.over_under = parseInt(item.amount_paid) - item.amount_owed;
@@ -13453,6 +13468,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.put('/api/wages_reports/' + this.editedItem.id, this.editedItem).then(function (response) {
           // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
           _this2.close();
+
+          self.$router.push('/wagesreport/' + _this2.rangeSlug);
         })["catch"](function (err) {
           console.log(err);
         });
@@ -13462,8 +13479,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.post('/api/wages_reports', this.editedItem).then(function (response) {
           self.$router.push('/wagesreport/' + _this2.rangeSlug); //this.$store.dispatch('fetchWagesReportsbyRange')
           //  this.wages_reports.push(this.editedItem)
-
-          _this2.wages_reports = response.data;
+          //this.wages_reports = response.data
 
           _this2.close();
         })["catch"](function (err) {
