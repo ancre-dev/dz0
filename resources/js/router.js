@@ -207,13 +207,13 @@ let router = new VueRouter({
             component: WagesReport,
             name: "wagesreport",
             props: true,
-            meta: { gate: "users-mgmt" }
+            meta: { gate: "view-reports" }
         },
         {
             path: "/wages",
             component: WagesReports,
             name: "wages",
-            meta: { gate: "users-mgmt" }
+            meta: { gate: "view-reports" }
         },
 
         { path: "/notfound", component: NotFound, name: "notfound" }

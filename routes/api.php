@@ -32,8 +32,7 @@ Route::apiResource('/rigs','RigController');
     Route::apiResource('/abilities','AbilitiesController');
     Route::apiResource('/tasks','TasksController');
     
-    Route::apiResource('/wages','WagesController');
-    Route::apiResource('/wages_reports','WagesReportController');
+    Route::get('wages_reports/staffTipsTransactions', 'WagesReportController@staffTipsTransactions');
 
     Route::put('tasks/updateStatus/{id}','TasksController@updateStatus');
     Route::put('users/updateStatus/{id}','UsersController@updateStatus');
@@ -145,5 +144,7 @@ Route::apiResource('/rigs','RigController');
     Route::apiResource('/packers', 'PackerController');
     Route::apiResource('/packs', 'PackController');
 
+    Route::apiResource('/wages','WagesController');
+    Route::apiResource('/wages_reports','WagesReportController');
 
  });

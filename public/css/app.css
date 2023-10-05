@@ -11141,5 +11141,12 @@ div.dashboard {
   font-size: 14px;
 }
 
+.auto-grid {
+  --auto-grid-min-size: 30rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--auto-grid-min-size), 1fr));
+  grid-gap: 1rem;
+}
+
 
 /*# sourceMappingURL=app.css.map*/

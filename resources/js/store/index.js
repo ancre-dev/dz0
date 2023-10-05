@@ -93,10 +93,15 @@ export default new Vuex.Store({
         wages: [],
         wagesbyrange: [],
         wages_reports: [],
-        wages_reports_index: []
+        wages_reports_index: [],
+        staff_tips:[]
     },
 
     mutations: {
+        SET_STAFF_TIPS(state, staff_tips) {
+            state.staff_tips = staff_tips
+        },
+
         SET_WAGESREPORTS_INDEX(state, wages) {
             state.wages_reports = wages;
         },
@@ -338,6 +343,18 @@ export default new Vuex.Store({
             commit("SET_WAGESREPORTS_INDEX", wagesbyrange);
         },
 
+        async fetchStaffTips({ commit }, range) {
+
+            let params = {
+                range
+            }
+
+            const reports = await axios.get(`/api/wages_reports/staffTipsTransactions/`, { params });
+            const staff_tips = reports.data;
+
+            commit("SET_STAFF_TIPS", staff_tips);
+        },
+
         async fetchWagesReportbyDate({ commit }, filter) {
             let params = {
                 filter
@@ -360,18 +377,6 @@ export default new Vuex.Store({
             commit("SET_DAILYREPORT", dailysales);
         },
 
-        // async fetchSalesReportbyDate ({ commit }, filter) {
-
-        //      let params = {
-        //         filter
-        //     };
-
-        //     const rwages = await axios.get(`/api/wages/` + params.filter )
-        //     const dailywages = rwages.data
-
-        //     commit('SET_DAILYREPORT', dailywages)
-
-        // },
 
         async fetchTransactions({ commit }, filter) {
             let params = {

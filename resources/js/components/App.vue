@@ -145,7 +145,7 @@ export default {
             title: 'Wages',
             //icon: 'perm_data_setting',
             path: { name: 'wages' },
-            gate: 'users-mgmt',
+            gate: 'view-reports',
 
           },
           {

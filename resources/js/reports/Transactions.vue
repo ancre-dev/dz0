@@ -17,9 +17,6 @@
       :items="transactions" item-key="id">
       <template v-slot:item.amend="{ item }">
 
-        <!-- <AmendTransaction :item="item" :items="filtered" @reCalculateTotal="calculateTotal"
-           /> -->
-
         <v-container class="controls" v-if="checkGate('void-transaction')">
           <div v-if="item.status === 'paid'" class="v-text-field">
 
@@ -81,8 +78,6 @@
       </template>
 
     </v-data-table>
-
-
   </div>
 </template>
 
