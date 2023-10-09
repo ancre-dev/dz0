@@ -488,7 +488,7 @@ export default {
       }
 
 
-      if (checkGate('aircrafts-log-mgmt')) {
+      if (this.checkGate('aircrafts-log-mgmt')) {
         this.$store.dispatch('fetchLogsbyPlain', {
           range: range
         })

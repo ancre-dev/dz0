@@ -150,7 +150,22 @@ c.fullName as customer
     public function update(Request $request, $id)
     {
         $report = WagesReport::find($id);
-        return $report->update($request->all());
+        return gettype($request->all());
+        //return $report->update($request->all());
+    }
+
+
+    public function batchUpdate(Request $request)
+    {
+        if( count($request->wages) > 0 ){
+
+        return collect($request->wages)->each( function($wage, $k){
+//            var_dump(gettype($wage));
+            
+                $report = WagesReport::find($wage['id'])->update($wage);
+                
+        });
+    }
     }
 
     /**

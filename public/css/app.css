@@ -11148,5 +11148,13 @@ div.dashboard {
   grid-gap: 1rem;
 }
 
+.inline-form.right {
+  justify-content: flex-end;
+}
+
+.inline-form.right button {
+  margin: 0.2em;
+}
+
 
 /*# sourceMappingURL=app.css.map*/

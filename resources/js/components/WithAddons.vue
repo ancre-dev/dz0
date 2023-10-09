@@ -11,10 +11,6 @@
         <v-btn v-if="item.status >= 1" icon small class="ma-2" @click="edit(item)">
           <v-icon left>mdi-pencil</v-icon>
         </v-btn>
-
-        <v-btn icon small class="ma-2" @click="edit(item)">
-          <v-icon left>mdi-account-heart</v-icon>
-        </v-btn>
         <!-- <v-btn v-if="item.status <= 0 && item.paymentMethod != 'refunded'" icon small @click="refund(item)">
 
               <v-icon v-if="item.paymentMethod == 'CC'">mdi-credit-card-refund</v-icon>

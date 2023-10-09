@@ -5049,10 +5049,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
 
 
 
@@ -12349,7 +12345,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
       }
 
-      if (checkGate('aircrafts-log-mgmt')) {
+      if (this.checkGate('aircrafts-log-mgmt')) {
         this.$store.dispatch('fetchLogsbyPlain', {
           range: range
         });
@@ -12939,6 +12935,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -12948,11 +12960,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   data: function data() {
     return {
-      //range : [],
       headers: [{
-        text: '',
-        value: 'data-table-expand'
-      }, {
         text: 'Dates',
         align: 'start',
         sortable: true,
@@ -12998,10 +13006,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'tips'
       }, {
-        text: 'Tips -3%',
+        text: 'Shared Tips',
         align: 'start',
         sortable: true,
-        value: 'tips_cc'
+        value: 'staff_tips'
       }, {
         text: 'Owed',
         align: 'start',
@@ -13028,24 +13036,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
-      totalsHeaders: [{
-        text: 'Total',
-        value: '1'
-      }, {
-        text: 'T/3',
-        value: '3'
-      }, {
-        text: 'T/4',
-        value: '4'
-      }, {
-        text: 'T/5',
-        value: '5'
-      }],
       datePicker: false,
       dialog: false,
       editedIndex: -1,
       editedIndexes: [],
-      valid: true,
+      valid: false,
       lazy: true,
       isEditing: null,
       editedItem: {
@@ -13053,14 +13048,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         endDate: '',
         wages: []
       },
-      loadingForm: true,
+      loadingForm: false,
       nameRules: [function (v) {
-        return !!v || 'Name is required';
-      }]
+        return !!v || 'Required';
+      }],
+      dividedBy: 0
     };
   },
   mounted: function mounted() {
-    // if( this.wages_reports.length == 0 )
     var r = this.range.split('_');
     this.$store.dispatch('fetchWagesReportsbyRange', {
       range: r
@@ -13069,46 +13064,37 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       range: r
     });
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages_reports', 'wagesbyrange', 'staff_tips'])), {}, {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages_reports', 'staff_tips'])), {}, {
     wages_report: function wages_report() {
-      return this.wages_reports.map(function (w) {
-        w.tips_cc = (w.tips * .97).toFixed(2);
-        return w;
+      this.wages_reports.forEach(function (w) {
+        w.disabled = w.tips > 0 ? true : false; //return  w
       });
+      return this.wages_reports;
     },
     totals: function totals() {
-      var dividedBy = [1, 3, 4, 5],
-          total = this.sum(this.staff_tips, 'amount'),
-          amounts = [1, 0.97];
-      var array_totals = [];
-      amounts.forEach(function (a) {
-        var totals = {};
-        var calc = a * total;
-        dividedBy.forEach(function (e) {
-          totals[e] = (calc / e).toFixed(2);
-        });
-        array_totals.push(totals);
-      });
-      return array_totals;
+      return [{
+        from: 'Staff',
+        amount: (this.sum(this.staff_tips, 'amount') * .97).toFixed(2)
+      }, {
+        from: 'TI',
+        amount: (this.sum(this.wages_reports, 'tips') * .97 * .20).toFixed(2)
+      }];
+    },
+    total_tips: function total_tips() {
+      return this.sum(this.totals, 'amount');
+    },
+    total_shared_tips: function total_shared_tips() {
+      return this.sum(this.wages_reports, 'staff_tips');
     },
     selectedRange: function selectedRange() {
       return this.range.split('_');
     },
-    dateRangeText: function dateRangeText() {
-      return this.range.join(' to ');
-    },
-    formHeaders: function formHeaders() {
-      return this.getHeaders(this.wagesbyrange);
-    },
-    reportHeaders: function reportHeaders() {
-      return this.getHeaders(this.wages_report);
-    },
     tipsHeaders: function tipsHeaders() {
       return this.getHeaders(this.staff_tips);
-    } // totalsHeaders() {
-    //     return this.getHeaders(this.totals)
-    // }
-
+    },
+    totalsHeaders: function totalsHeaders() {
+      return this.getHeaders(this.totals);
+    }
   }),
   watch: {
     dialog: function dialog(val) {
@@ -13125,9 +13111,40 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    split_tips: function split_tips() {
+      var _this = this;
+
+      this.loadingForm = true;
+      var fraction = this.total_tips / this.editedItem.wages.length,
+          self = this;
+      this.editedItem.wages.forEach(function (x) {
+        var i = self.wages_reports.indexOf(x);
+        x.staff_tips = fraction;
+        x.amount_owed = x.amount_owed + fraction;
+        self.wages_reports[i] = Object.assign({}, x);
+      });
+      this.wages_reports.forEach(function (w) {
+        if (w.tips > 0) {
+          w.staff_tips = (w.tips * .77).toFixed(2);
+          w.amount_owed = (parseFloat(w.amount_owed) + parseFloat(w.staff_tips)).toFixed(2);
+        }
+
+        return w;
+      });
+      var edited_wages = this.wages_reports.filter(function (w) {
+        return w.staff_tips > 0;
+      });
+      axios.put('/api/wages_reports/batchUpdate', {
+        wages: edited_wages
+      }).then(function (response) {
+        _this.loadingForm = false;
+        _this.editedItem.wages = [];
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
     addIndex: function addIndex(item) {
-      // this.editedIndexes.push(this.wagesbyrange.indexOf(item))
-      item.over_under = parseInt(item.amount_paid) - item.amount_owed;
+      item.over_under = (parseInt(item.amount_paid) - item.amount_owed).toFixed(2);
 
       if (this.editedIndex > -1) {
         this.save();
@@ -13155,21 +13172,37 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem = this.wages_reports[this.editedIndex]; //this.dialog = true
     },
     close: function close() {
-      var _this = this;
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
+      });
+    },
+    save_tips: function save_tips() {
+      var _this3 = this;
+
+      var edited_wages = this.wages_reports.filter(function (w) {
+        return w.staff_tips > 0;
+      });
+      axios.put('/api/wages_reports/batchUpdate', {
+        wages: edited_wages
+      }).then(function (response) {
+        console.log(response); // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
+
+        _this3.close();
+      })["catch"](function (err) {
+        console.log(err);
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this4 = this;
 
       if (this.editedIndex > -1) {
         axios.put('/api/wages_reports/' + this.editedItem.id, this.editedItem).then(function (response) {
           // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
-          _this2.close();
+          _this4.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -13178,34 +13211,34 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.post('/api/wages_reports', this.editedItem).then(function (response) {
           //this.$store.dispatch('fetchWagesReportsbyRange')
           //  this.wages_reports.push(this.editedItem)
-          _this2.wages_reports = response.data;
+          _this4.wages_reports = response.data;
 
-          _this2.close();
+          _this4.close();
         })["catch"](function (err) {
           console.log(err);
         });
       }
     },
     updateStatus: function updateStatus(item) {
-      var _this3 = this;
+      var _this5 = this;
 
       this.editedIndex = this.wages_reports.indexOf(item);
       this.editedItem = Object.assign({}, item);
       axios.put('/api/wages_reports/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this3.close();
+        _this5.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     deleteReport: function deleteReport(id) {
-      var _this4 = this;
+      var _this6 = this;
 
       confirm('Are you sure you want to delete this Report? This action can not be undone') && axios["delete"]('/api/wages_reports/' + id).then(function (response) {
-        var index = _this4.wages_reports.map(function (f) {
+        var index = _this6.wages_reports.map(function (f) {
           return f.id;
         }).indexOf(id);
 
-        _this4.$store.state.wages_reports.splice(index, 1);
+        _this6.$store.state.wages_reports.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -36890,25 +36923,6 @@ var render = function() {
                     )
                   : _vm._e(),
                 _vm._v(" "),
-                _c(
-                  "v-btn",
-                  {
-                    staticClass: "ma-2",
-                    attrs: { icon: "", small: "" },
-                    on: {
-                      click: function($event) {
-                        return _vm.edit(item)
-                      }
-                    }
-                  },
-                  [
-                    _c("v-icon", { attrs: { left: "" } }, [
-                      _vm._v("mdi-account-heart")
-                    ])
-                  ],
-                  1
-                ),
-                _vm._v(" "),
                 item.paymentMethod == "refunded"
                   ? _c(
                       "div",
@@ -47959,16 +47973,30 @@ var render = function() {
         staticClass: "elevation-1",
         attrs: {
           "hide-default-footer": "",
+          "item-value": "id",
+          "show-select": "",
+          loading: _vm.loadingForm,
           headers: _vm.headers,
           items: _vm.wages_report,
           "items-per-page": -1
         },
         scopedSlots: _vm._u([
           {
-            key: "item.actions",
+            key: "item.data-table-select",
             fn: function(ref) {
               var item = ref.item
-              return undefined
+              return [
+                _c("v-simple-checkbox", {
+                  attrs: { disabled: item.disabled },
+                  model: {
+                    value: item.selectable,
+                    callback: function($$v) {
+                      _vm.$set(item, "selectable", $$v)
+                    },
+                    expression: "item.selectable"
+                  }
+                })
+              ]
             }
           },
           {
@@ -48127,7 +48155,14 @@ var render = function() {
               ]
             }
           }
-        ])
+        ]),
+        model: {
+          value: _vm.editedItem.wages,
+          callback: function($$v) {
+            _vm.$set(_vm.editedItem, "wages", $$v)
+          },
+          expression: "editedItem.wages"
+        }
       }),
       _vm._v(" "),
       _c(
@@ -48135,69 +48170,126 @@ var render = function() {
         [
           _c(
             "v-col",
+            { attrs: { cols: "12", md: "6" } },
             [
-              _c("v-subheader", [_vm._v("Staff Tips")]),
+              _c("v-subheader", [_vm._v("Tips for Staff Transactions")]),
+              _vm._v(" "),
+              _c("v-data-table", {
+                attrs: {
+                  "hide-default-footer": "",
+                  headers: _vm.tipsHeaders,
+                  items: _vm.staff_tips,
+                  "items-per-page": -1
+                },
+                scopedSlots: _vm._u([
+                  {
+                    key: "item.created_at",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [
+                          _vm._v(
+                            "\n                        " +
+                              _vm._s(
+                                new Date(item.created_at).toLocaleString(
+                                  "en-AU",
+                                  {
+                                    timeZone: "UTC",
+                                    weekday: "short",
+                                    month: "short",
+                                    day: "numeric"
+                                  }
+                                )
+                              )
+                          )
+                        ])
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.amount",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [_vm._v("$" + _vm._s(item.amount) + " ")])
+                      ]
+                    }
+                  }
+                ])
+              })
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", md: "6" } },
+            [
+              _c("v-subheader", [_vm._v("Total Tips")]),
               _vm._v(" "),
               _c(
-                "div",
-                { staticClass: "auto-grid" },
+                "v-data-table",
+                {
+                  attrs: {
+                    "hide-default-footer": "",
+                    headers: _vm.totalsHeaders,
+                    items: _vm.totals,
+                    "items-per-page": -1
+                  }
+                },
                 [
-                  _c("v-data-table", {
-                    attrs: {
-                      "hide-default-footer": "",
-                      headers: _vm.tipsHeaders,
-                      items: _vm.staff_tips,
-                      "items-per-page": -1
-                    },
-                    scopedSlots: _vm._u([
-                      {
-                        key: "item.created_at",
-                        fn: function(ref) {
-                          var item = ref.item
-                          return [
-                            _c("span", [
-                              _vm._v(
-                                "\n                            " +
-                                  _vm._s(
-                                    new Date(item.created_at).toLocaleString(
-                                      "en-AU",
-                                      {
-                                        timeZone: "UTC",
-                                        weekday: "short",
-                                        month: "short",
-                                        day: "numeric"
-                                      }
-                                    )
-                                  )
-                              )
-                            ])
-                          ]
-                        }
-                      },
-                      {
-                        key: "item.amount",
-                        fn: function(ref) {
-                          var item = ref.item
-                          return [
-                            _c("span", [
-                              _vm._v("$" + _vm._s(item.amount) + " ")
-                            ])
-                          ]
-                        }
-                      }
+                  _c("template", { slot: "body.append" }, [
+                    _c("tr", { staticClass: "pink--text" }, [
+                      _c("th", { staticClass: "title" }, [_vm._v("Total")]),
+                      _vm._v(" "),
+                      _c("th", { staticClass: "title" }, [
+                        _vm._v("$" + _vm._s(_vm.total_tips))
+                      ])
                     ])
-                  }),
-                  _vm._v(" "),
-                  _c("v-data-table", {
-                    attrs: {
-                      "hide-default-footer": "",
-                      headers: _vm.totalsHeaders,
-                      items: _vm.totals,
-                      "items-per-page": -1
-                    }
-                  })
+                  ])
                 ],
-                1
+                2
+              ),
+              _vm._v(" "),
+              _c(
+                "v-form",
+                {
+                  on: {
+                    submit: function($event) {
+                      $event.preventDefault()
+                      return _vm.split_tips($event)
+                    }
+                  },
+                  model: {
+                    value: _vm.valid,
+                    callback: function($$v) {
+                      _vm.valid = $$v
+                    },
+                    expression: "valid"
+                  }
+                },
+                [
+                  _c(
+                    "fieldset",
+                    { staticClass: "inline-form right" },
+                    [
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: {
+                            type: "Submit",
+                            disabled:
+                              _vm.editedItem.wages.length == 0 &&
+                              _vm.total_shared_tips > 0,
+                            color: "blue darken-1"
+                          }
+                        },
+                        [_vm._v("Split")]
+                      )
+                    ],
+                    1
+                  )
+                ]
               )
             ],
             1

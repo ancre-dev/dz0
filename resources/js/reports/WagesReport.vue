@@ -10,12 +10,15 @@
         <v-row>
 
         </v-row>
-        <!-- {{ wages_report }} -->
-        <v-data-table hide-default-footer :headers="headers" :items="wages_report" :items-per-page="-1" class="elevation-1">
-            <template v-slot:item.actions="{ item }">
 
+        <v-data-table hide-default-footer 
+        item-value="id" show-select :loading="loadingForm"
+        v-model="editedItem.wages" :headers="headers" :items="wages_report" :items-per-page="-1" class="elevation-1">
 
-            </template>
+        <template v-slot:item.data-table-select="{ item }">
+            <v-simple-checkbox :disabled="item.disabled" v-model="item.selectable"></v-simple-checkbox>
+         </template>
+         
             <template v-slot:item.startDate="{ item }">
                 <span>
                     {{ new Date(item.startDate).toLocaleString("en-AU", {
@@ -52,27 +55,40 @@
         </v-data-table>
 
         <v-row>
-            <v-col>
-                <v-subheader>Staff Tips</v-subheader>
-                <div class="auto-grid">
-                    <v-data-table hide-default-footer :headers="tipsHeaders" :items="staff_tips" :items-per-page="-1">
-                        <template v-slot:item.created_at="{ item }">
-                            <span>
-                                {{ new Date(item.created_at).toLocaleString("en-AU", {
-                                    timeZone: "UTC", weekday: 'short', month: 'short',
-                                    day: 'numeric'
-                                }) }}</span>
-                        </template>
-                        <template v-slot:item.amount="{ item }">
-                            <span>${{ item.amount }} </span>
-                        </template>
-                    </v-data-table>
-                    <!-- {{ totals }} -->
-                    <v-data-table hide-default-footer :headers="totalsHeaders" :items="totals" :items-per-page="-1">
+            <v-col cols="12" md="6">
+                <v-subheader>Tips for Staff Transactions</v-subheader>
 
-                    </v-data-table>
-                </div>
+                <v-data-table hide-default-footer :headers="tipsHeaders" :items="staff_tips" :items-per-page="-1">
+                    <template v-slot:item.created_at="{ item }">
+                        <span>
+                            {{ new Date(item.created_at).toLocaleString("en-AU", {
+                                timeZone: "UTC", weekday: 'short', month: 'short',
+                                day: 'numeric'
+                            }) }}</span>
+                    </template>
+                    <template v-slot:item.amount="{ item }">
+                        <span>${{ item.amount }} </span>
+                    </template>
+                </v-data-table>
             </v-col>
+            <v-col cols="12" md="6">
+                <v-subheader>Total Tips</v-subheader>
+                <v-data-table hide-default-footer :headers="totalsHeaders" :items="totals" :items-per-page="-1">
+                    <template slot="body.append">
+                        <tr class="pink--text">
+                            <th class="title">Total</th>
+                            <th class="title">${{ total_tips }}</th>
+                        </tr>
+                    </template>
+                </v-data-table>
+                
+                <v-form @submit.prevent="split_tips" v-model="valid">
+                    <fieldset class="inline-form right">
+                        <v-btn type="Submit" :disabled="editedItem.wages.length == 0 && total_shared_tips > 0" color="blue darken-1">Split</v-btn>
+                    </fieldset>
+                </v-form>
+            </v-col>
+            
         </v-row>
 
 
@@ -89,9 +105,7 @@ export default {
     components: { RangePicker },
     data() {
         return {
-            //range : [],
             headers: [
-                { text: '', value: 'data-table-expand' },
                 { text: 'Dates', align: 'start', sortable: true, value: 'startDate', },
                 { text: 'Name', align: 'start', sortable: true, value: 'user.name', },
                 { text: 'Jumps', align: 'start', sortable: true, value: 'jumps', },
@@ -101,7 +115,7 @@ export default {
                 { text: 'WC', align: 'start', sortable: true, value: 'wc' },
                 { text: 'lb/wc', align: 'start', sortable: true, value: 'wc2' },
                 { text: 'Tips', align: 'start', sortable: true, value: 'tips' },
-                { text: 'Tips -3%', align: 'start', sortable: true, value: 'tips_cc' },
+                { text: 'Shared Tips', align: 'start', sortable: true, value: 'staff_tips' },
                 { text: 'Owed', align: 'start', sortable: true, value: 'amount_owed' },
                 { text: 'Paid', align: 'start', sortable: true, value: 'amount_paid' },
                 { text: 'Over or Under', align: 'start', sortable: true, value: 'over_under' },
@@ -109,17 +123,11 @@ export default {
                 { text: '', align: 'start', sortable: true, value: 'actions' },
             ],
 
-            totalsHeaders: [
-                { text: 'Total', value: '1' },
-                { text: 'T/3', value: '3' },
-                { text: 'T/4', value: '4' },
-                { text: 'T/5', value: '5' },
-            ],
             datePicker: false,
             dialog: false,
             editedIndex: -1,
             editedIndexes: [],
-            valid: true,
+            valid: false,
             lazy: true,
             isEditing: null,
             editedItem: {
@@ -127,18 +135,18 @@ export default {
                 endDate: '',
                 wages: []
             },
-            loadingForm: true,
-
-
+            loadingForm: false,
             nameRules: [
-                v => !!v || 'Name is required',
+                v => !!v || 'Required',
             ],
+
+            dividedBy: 0
 
         }
     },
 
     mounted() {
-        // if( this.wages_reports.length == 0 )
+
 
         let r = this.range.split('_')
 
@@ -154,68 +162,48 @@ export default {
 
 
     computed: {
-        ...mapState(['wages_reports', 'wagesbyrange', 'staff_tips']),
+        ...mapState(['wages_reports', 'staff_tips']),
 
-        wages_report() {
-            return this.wages_reports.map(w => {
-                w.tips_cc = (w.tips * .97).toFixed(2)
-                return w
+        wages_report (){
+
+            this.wages_reports.forEach(w => {
+                w.disabled = w.tips > 0 ? true : false
+               //return  w
             })
+
+            return this.wages_reports
+        },
+        totals() {
+
+            return [{
+                from: 'Staff',
+                amount: (this.sum(this.staff_tips, 'amount') * .97).toFixed(2)
+            },
+            {
+                from: 'TI',
+                amount: ((this.sum(this.wages_reports, 'tips') * .97) * .20).toFixed(2)
+            }]
+
         },
 
-        totals() {
-            let dividedBy = [1, 3, 4, 5],
-                total = this.sum(this.staff_tips, 'amount'),
-                amounts = [1, 0.97];
+        total_tips () {
+            return this.sum(this.totals, 'amount')
+        },
 
-
-
-            const array_totals = []
-
-
-            amounts.forEach(a => {
-                const totals = {}
-                let calc = a * total
-
-                dividedBy.forEach(e => {
-
-                    totals[e] = (calc / e).toFixed(2)
-
-                })
-
-                array_totals.push(totals)
-            })
-
-
-            return array_totals
-
-
-
+        total_shared_tips() {
+            return this.sum(this.wages_reports,'staff_tips')
         },
 
         selectedRange() {
             return this.range.split('_')
         },
 
-        dateRangeText() {
-            return this.range.join(' to ')
-
-        },
-
-        formHeaders() {
-            return this.getHeaders(this.wagesbyrange)
-        },
-
-        reportHeaders() {
-            return this.getHeaders(this.wages_report)
-        },
-
         tipsHeaders() {
             return this.getHeaders(this.staff_tips)
         },
-        // totalsHeaders() {
-        //     return this.getHeaders(this.totals)
-        // }
+        totalsHeaders() {
+            return this.getHeaders(this.totals)
+        }
 
     },
 
@@ -242,13 +230,51 @@ export default {
 
     methods: {
 
+        split_tips() {
+            
+            this.loadingForm = true
+            let fraction = this.total_tips / this.editedItem.wages.length,
+            self = this
+           
+           this.editedItem.wages.forEach( x => {
+
+            let i = self.wages_reports.indexOf(x)
+            x.staff_tips = fraction
+            x.amount_owed = x.amount_owed + fraction
+            self.wages_reports[i] = Object.assign({}, x)
+            
+           })
+
+           this.wages_reports.forEach(w => {
+            
+                if( w.tips > 0){
+                w.staff_tips = (w.tips * .77).toFixed(2)
+                w.amount_owed = (parseFloat(w.amount_owed) + parseFloat(w.staff_tips)).toFixed(2)
+            }
+                return w
+            })
+            
+            
+
+
+                      let edited_wages = this.wages_reports.filter(w => {
+                return w.staff_tips > 0
+            })
+
+            axios.put('/api/wages_reports/batchUpdate', {wages : edited_wages})
+                    .then(response => {
+                        this.loadingForm = false
+                        this.editedItem.wages = []
+
+                    })
+                    .catch(err => {
+                        console.log(err)
+                    })
+        },
 
         addIndex(item) {
 
-            // this.editedIndexes.push(this.wagesbyrange.indexOf(item))
-
-            item.over_under = parseInt(item.amount_paid) - item.amount_owed
-
+            item.over_under = (parseInt(item.amount_paid) - item.amount_owed).toFixed(2)
 
             if (this.editedIndex > -1) {
 
@@ -302,6 +328,24 @@ export default {
             })
         },
 
+        save_tips(){
+
+            let edited_wages = this.wages_reports.filter(w => {
+                return w.staff_tips > 0
+            })
+
+            axios.put('/api/wages_reports/batchUpdate', {wages : edited_wages})
+                    .then(response => {
+                        console.log(response)
+                        // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
+                        this.close()
+
+                    })
+                    .catch(err => {
+                        console.log(err)
+                    })
+
+        },
 
         save() {
 

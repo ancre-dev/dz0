@@ -219,3 +219,7 @@ div.dashboard {
     grid-template-columns: repeat(auto-fill, minmax(var(--auto-grid-min-size), 1fr));
     grid-gap: 1rem;
   }
+
+  .inline-form.right { justify-content: flex-end; 
+    button { margin: 0.2em; }
+ }
