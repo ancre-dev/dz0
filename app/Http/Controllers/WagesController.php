@@ -101,7 +101,7 @@ class WagesController extends Controller
                 
             LEFT OUTER JOIN
 
-            ( SELECT COUNT(p.id) as packs, pk.user_id
+            ( SELECT SUM(p.jobs) as packs, pk.user_id
              FROM  packs p LEFT JOIN packers pk ON pk.id = p.packer_id
              WHERE packDate >= '".$filter->range[0]."' AND packDate <= '".$filter->range[1]."'
              GROUP BY pk.user_id

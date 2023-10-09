@@ -84,7 +84,7 @@
                 
                 <v-form @submit.prevent="split_tips" v-model="valid">
                     <fieldset class="inline-form right">
-                        <v-btn type="Submit" :disabled="editedItem.wages.length == 0 && total_shared_tips > 0" color="blue darken-1">Split</v-btn>
+                        <v-btn type="Submit" :disabled="editedItem.wages.length == 0 || total_shared_tips > 0" color="blue darken-1">Split</v-btn>
                     </fieldset>
                 </v-form>
             </v-col>

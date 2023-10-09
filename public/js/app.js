@@ -48279,7 +48279,7 @@ var render = function() {
                           attrs: {
                             type: "Submit",
                             disabled:
-                              _vm.editedItem.wages.length == 0 &&
+                              _vm.editedItem.wages.length == 0 ||
                               _vm.total_shared_tips > 0,
                             color: "blue darken-1"
                           }
