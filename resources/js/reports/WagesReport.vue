@@ -9,14 +9,17 @@
 
         <v-row>
 
-        </v-row>
+        
 
         <v-data-table hide-default-footer 
-        item-value="id" show-select :loading="loadingForm"
+        item-key="id" :show-select="checkGate('users-mgmt')" :loading="loadingForm"
         v-model="editedItem.wages" :headers="headers" :items="wages_report" :items-per-page="-1" class="elevation-1">
 
-        <template v-slot:item.data-table-select="{ item }">
-            <v-simple-checkbox :disabled="item.disabled" v-model="item.selectable"></v-simple-checkbox>
+        <template v-slot:item.data-table-select="{ item, isSelected, select }">
+            <v-simple-checkbox :disabled="item.disabled" 
+            :value="isSelected"
+            @input="select($event)"
+            ></v-simple-checkbox>
          </template>
          
             <template v-slot:item.startDate="{ item }">
@@ -53,7 +56,7 @@
                 </v-edit-dialog>
             </template>
         </v-data-table>
-
+    </v-row> 
         <v-row>
             <v-col cols="12" md="6">
                 <v-subheader>Tips for Staff Transactions</v-subheader>
@@ -82,9 +85,9 @@
                     </template>
                 </v-data-table>
                 
-                <v-form @submit.prevent="split_tips" v-model="valid">
+                <v-form @submit.prevent="split_tips" v-model="valid" v-if="checkGate('users-mgmt')">
                     <fieldset class="inline-form right">
-                        <v-btn type="Submit" :disabled="editedItem.wages.length == 0 || total_shared_tips > 0" color="blue darken-1">Split</v-btn>
+                        <v-btn type="Submit" :disabled="editedItem.wages.length == 0 || total_shared_tips > 0 || total_tips == 0" color="blue darken-1">Split</v-btn>
                     </fieldset>
                 </v-form>
             </v-col>
