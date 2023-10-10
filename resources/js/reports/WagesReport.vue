@@ -2,61 +2,57 @@
     <v-main class="pa-2" fluid>
 
         <v-toolbar flat>
-
             <v-spacer></v-spacer>
             <RangePicker @reloadData="loadData" :range="selectedRange" />
         </v-toolbar>
 
         <v-row>
 
-        
-
-        <v-data-table hide-default-footer 
-        item-key="id" :show-select="checkGate('users-mgmt')" :loading="loadingForm"
-        v-model="editedItem.wages" :headers="headers" :items="wages_report" :items-per-page="-1" class="elevation-1">
-
-        <template v-slot:item.data-table-select="{ item, isSelected, select }">
-            <v-simple-checkbox :disabled="item.disabled" 
-            :value="isSelected"
-            @input="select($event)"
-            ></v-simple-checkbox>
-         </template>
-         
-            <template v-slot:item.startDate="{ item }">
-                <span>
-                    {{ new Date(item.startDate).toLocaleString("en-AU", {
-                        timeZone: "UTC", weekday: 'short', month: 'short',
-                        day: 'numeric'
-                    }) }}</span> -
-                <span>
-                    {{ new Date(item.endDate).toLocaleString("en-AU", {
-                        timeZone: "UTC", weekday: 'short', year: 'numeric',
-                        month: 'short', day: 'numeric'
-                    }) }}</span>
-
-            </template>
-            <template v-slot:item.amount_paid="props">
-
-                <v-edit-dialog :return-value.sync="props.item.amount_paid" @save="addIndex(props.item)"
-                    @open="edit(props.item)">
-                    {{ props.item.amount_paid }}
-                    <template v-slot:input>
-                        <v-text-field v-model="props.item.amount_paid" label="Edit" single-line
-                            type="number"></v-text-field>
-                    </template>
-                </v-edit-dialog>
-            </template>
-
-            <template v-slot:item.detail="props">
-                <v-edit-dialog :return-value.sync="props.item.detail" @open="edit(props.item)" @save="save">
-                    {{ props.item.detail }}
-                    <template v-slot:input>
-                        <v-text-field v-model="props.item.detail" label="Reason for pay over or under"></v-text-field>
-                    </template>
-                </v-edit-dialog>
-            </template>
-        </v-data-table>
+        <v-col>
+            <v-data-table hide-default-footer
+            item-key="id" :show-select="checkGate('users-mgmt')" :loading="loadingForm"
+            v-model="editedItem.wages" :headers="headers" :items="wages_report" :items-per-page="-1" class="elevation-1">
+            <template v-slot:item.data-table-select="{ item, isSelected, select }">
+                <v-simple-checkbox :disabled="item.disabled"
+                :value="isSelected"
+                @input="select($event)"
+                ></v-simple-checkbox>
+             </template>
+            
+                <template v-slot:item.startDate="{ item }">
+                    <span>
+                        {{ new Date(item.startDate).toLocaleString("en-AU", {
+                            timeZone: "UTC", weekday: 'short', month: 'short',
+                            day: 'numeric'
+                        }) }}</span> -
+                    <span>
+                        {{ new Date(item.endDate).toLocaleString("en-AU", {
+                            timeZone: "UTC", weekday: 'short', year: 'numeric',
+                            month: 'short', day: 'numeric'
+                        }) }}</span>
+                </template>
+                <template v-slot:item.amount_paid="props">
+                    <v-edit-dialog :return-value.sync="props.item.amount_paid" @save="addIndex(props.item)"
+                        @open="edit(props.item)">
+                        {{ props.item.amount_paid }}
+                        <template v-slot:input>
+                            <v-text-field v-model="props.item.amount_paid" label="Edit" single-line
+                                type="number"></v-text-field>
+                        </template>
+                    </v-edit-dialog>
+                </template>
+                <template v-slot:item.detail="props">
+                    <v-edit-dialog :return-value.sync="props.item.detail" @open="edit(props.item)" @save="save">
+                        {{ props.item.detail }}
+                        <template v-slot:input>
+                            <v-text-field v-model="props.item.detail" label="Reason for pay over or under"></v-text-field>
+                        </template>
+                    </v-edit-dialog>
+                </template>
+            </v-data-table>
+        </v-col>
     </v-row> 
+
         <v-row>
             <v-col cols="12" md="6">
                 <v-subheader>Tips for Staff Transactions</v-subheader>
@@ -91,11 +87,30 @@
                     </fieldset>
                 </v-form>
             </v-col>
-            
         </v-row>
-
-
-
+        <v-row v-if="detail_wagesbyrange.length > 0">
+            <v-col>
+                
+                <v-subheader>Detail</v-subheader>
+                <v-select v-if="checkGate('users-mgmt')" max-width="30%" v-model="userDetailId" :items="users" item-text="name" item-value="id"
+          label="Select a Name">
+        </v-select>
+                <v-data-table :headers="detailHeaders" :items="wagesByUser" :items-per-page="7" class="elevation-1">
+                    <template v-slot:item.workDate="{ item }">
+                            {{ new Date(item.workDate).toLocaleString("en-AU", {
+                                timeZone: "UTC", weekday: 'short', month: 'short',
+                                day: 'numeric'
+                            }) }}
+                    </template>
+                    <template v-slot:item.tasks="{ item }">
+                        <template v-for="task in item.tasks">
+                            <span>{{ task.name }}</span>&nbsp;
+                        </template>
+                        <p>{{ item.other }}</p>
+                    </template>
+                </v-data-table>
+            </v-col>
+    </v-row>
     </v-main>
 </template>
 
@@ -126,6 +141,17 @@ export default {
                 { text: '', align: 'start', sortable: true, value: 'actions' },
             ],
 
+            detailHeaders: [
+                { text: 'Date', align: 'start', sortable: true, value: 'workDate', },
+                { text: 'Name', align: 'start', sortable: true, value: 'user.name', },
+                { text: 'Start Time', align: 'start', sortable: true, value: 'start_time', },
+                { text: 'Finish Time', align: 'start', sortable: true, value: 'end_time', },
+                { text: 'Break', align: 'start', sortable: true, value: 'break' },
+                { text: 'Not working/DownTime', align: 'start', sortable: true, value: 'notworking' },
+                { text: 'Hrs', align: 'start', sortable: true, value: 'hrs' },
+                { text: 'Completed Tasks', align: 'start', sortable: true, value: 'tasks' },
+                { text: '', align: 'start', sortable: true, value: 'actions' },
+            ],
             datePicker: false,
             dialog: false,
             editedIndex: -1,
@@ -143,7 +169,7 @@ export default {
                 v => !!v || 'Required',
             ],
 
-            dividedBy: 0
+            userDetailId: null
 
         }
     },
@@ -160,12 +186,40 @@ export default {
         this.$store.dispatch('fetchStaffTips', {
             range: r
         })
+
+        this.$store.dispatch('fetchWagesDetail',{
+            range: r
+        })
+
     },
 
 
 
     computed: {
-        ...mapState(['wages_reports', 'staff_tips']),
+        ...mapState(['wages_reports', 'staff_tips','detail_wagesbyrange']),
+
+        wagesByUser () {
+            
+
+return this.userDetailId ? this.detail_wagesbyrange.filter(detail => detail.user_id == this.userDetailId) : this.detail_wagesbyrange
+
+
+        },
+
+        users () {
+
+            const uniqueUsers = {}
+
+                this.detail_wagesbyrange.forEach( w => {
+                    const user_id = w.user.id
+
+                    if(!uniqueUsers[user_id]){
+                        uniqueUsers[user_id] = w.user
+                    }
+                })
+        
+        return Object.values(uniqueUsers)
+        },
 
         wages_report (){
 
@@ -206,8 +260,7 @@ export default {
         },
         totalsHeaders() {
             return this.getHeaders(this.totals)
-        }
-
+        },
     },
 
 
@@ -289,17 +342,17 @@ export default {
 
 
 
-        loadFormData(range) {
+        // loadFormData(range) {
 
-            this.editedItem.startDate = range[0]
-            this.editedItem.endDate = range[1]
+        //     this.editedItem.startDate = range[0]
+        //     this.editedItem.endDate = range[1]
 
-            this.$store.dispatch('fetchWagesbyRange', {
-                range: range
-            })
+        //     this.$store.dispatch('fetchWagesbyRange') {
+        //         range: range
+        //     })
 
-            this.dialog = true
-        },
+        //     this.dialog = true
+        // },
 
 
         loadData(range) {
@@ -312,6 +365,10 @@ export default {
             this.$store.dispatch('fetchStaffTips', {
                 range: range
             })
+
+            this.$store.dispatch('fetchWagesDetail',{
+            range: range
+        })
 
         },
 

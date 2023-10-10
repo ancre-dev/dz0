@@ -53,8 +53,7 @@ class WagesController extends Controller
                 IFNULL(J.jumps,0) * IFNULL(T.jumpPrice,0) +
                 (IFNULL(completeLoads,0) * IFNULL(T.loadPrice,0)) +
                 IFNULL(A.amount_owed,0) +
-                ( IFNULL(A.hrs,0) * hourly_rate ) +
-                IFNULL(J.tips_cc,0) +
+                ( IFNULL(A.hrs,0) * hourly_rate ) + 
                 ( IFNULL(J.wc,0) * IFNULL(T.wcPrice,0) ) +
                 ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) ) 
               , 3) as amount_owed, 0 as amount_paid, 0 as over_under, NULL as detail
@@ -121,7 +120,7 @@ class WagesController extends Controller
             GROUP BY tu.user_id
             ) AS T ON T.user_id = u.id 
 
-            WHERE u.status = 1";
+            WHERE u.status = 1 AND u.id > 1"; //remove Jason :)
 
            // DB::enableQueryLog(); // Enable query log            
             $wages = DB::select( DB::raw($q));
@@ -181,13 +180,11 @@ class WagesController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  string  $date
      * @return \Illuminate\Http\Response
      */
     public function show($date)
     {
-
-
         $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d');
 
                 $user = Auth()->user();
@@ -204,8 +201,36 @@ class WagesController extends Controller
                 ['user_id','=',Auth()->user()->id],
                 ['workDate','=', $filter_date]
             ])->get(); 
-
         }
+    }
+
+    public function detail(Request $request){
+
+        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+
+        $user = Auth()->user();
+
+        if (Bouncer::is($user)->a('admin') ) {
+
+                return Wage::with('user','tasks')
+                ->where([
+                    ['workDate','>=', $filter->range[0]],
+                    ['workDate','<=', $filter->range[1]]
+                ])
+                ->orderBy('workDate', 'DESC')
+                ->get();
+
+        } else {
+
+            return Wage::with('user','tasks')->where([
+                ['user_id','=',Auth()->user()->id],
+                ['workDate','>=', $filter->range[0]],
+                ['workDate','<=', $filter->range[1]]
+            ])
+            ->orderBy('workDate', 'DESC')
+            ->get(); 
+        }
+      
 
     }
 

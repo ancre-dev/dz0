@@ -34,6 +34,7 @@ Route::apiResource('/rigs','RigController');
     
     Route::get('wages_reports/staffTipsTransactions', 'WagesReportController@staffTipsTransactions');
     Route::put('wages_reports/batchUpdate', 'WagesReportController@batchUpdate');
+    Route::get('wages/detail', 'WagesController@detail');
 
     Route::put('tasks/updateStatus/{id}','TasksController@updateStatus');
     Route::put('users/updateStatus/{id}','UsersController@updateStatus');

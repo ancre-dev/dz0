@@ -94,10 +94,14 @@ export default new Vuex.Store({
         wagesbyrange: [],
         wages_reports: [],
         wages_reports_index: [],
-        staff_tips:[]
+        staff_tips:[],
+        detail_wagesbyrange :[]
     },
 
     mutations: {
+        SET_DETAIL_WAGES (state, wages) {
+            state.detail_wagesbyrange = wages
+        },
         SET_STAFF_TIPS(state, staff_tips) {
             state.staff_tips = staff_tips
         },
@@ -651,10 +655,16 @@ export default new Vuex.Store({
             commit("SET_LOGSBYPLAIN", logsbyplainrange);
         },
 
-        async fetchCanceledJumps({ commit }, filter) {
-            const rCanceled = await axios.get(`/api/jumps/canceled`);
-            const canceled = rCanceled.data;
-            commit("SET_CANCELED", canceled);
+        async fetchWagesDetail({ comit }, filter) {
+
+            let params = {
+                filter
+            };
+            
+            const wDetail = await axios.get(`/api/wages/detail/`, { params }),
+            wages_detail = wDetail.data
+            this.commit('SET_DETAIL_WAGES', wages_detail)
+
         },
 
         async fetchComponentsLogbyDate({ commit }, filter) {

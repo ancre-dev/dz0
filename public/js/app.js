@@ -12954,6 +12954,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -13039,6 +13054,52 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sortable: true,
         value: 'actions'
       }],
+      detailHeaders: [{
+        text: 'Date',
+        align: 'start',
+        sortable: true,
+        value: 'workDate'
+      }, {
+        text: 'Name',
+        align: 'start',
+        sortable: true,
+        value: 'user.name'
+      }, {
+        text: 'Start Time',
+        align: 'start',
+        sortable: true,
+        value: 'start_time'
+      }, {
+        text: 'Finish Time',
+        align: 'start',
+        sortable: true,
+        value: 'end_time'
+      }, {
+        text: 'Break',
+        align: 'start',
+        sortable: true,
+        value: 'break'
+      }, {
+        text: 'Not working/DownTime',
+        align: 'start',
+        sortable: true,
+        value: 'notworking'
+      }, {
+        text: 'Hrs',
+        align: 'start',
+        sortable: true,
+        value: 'hrs'
+      }, {
+        text: 'Completed Tasks',
+        align: 'start',
+        sortable: true,
+        value: 'tasks'
+      }, {
+        text: '',
+        align: 'start',
+        sortable: true,
+        value: 'actions'
+      }],
       datePicker: false,
       dialog: false,
       editedIndex: -1,
@@ -13055,7 +13116,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       nameRules: [function (v) {
         return !!v || 'Required';
       }],
-      dividedBy: 0
+      userDetailId: null
     };
   },
   mounted: function mounted() {
@@ -13066,8 +13127,29 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchStaffTips', {
       range: r
     });
+    this.$store.dispatch('fetchWagesDetail', {
+      range: r
+    });
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages_reports', 'staff_tips'])), {}, {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['wages_reports', 'staff_tips', 'detail_wagesbyrange'])), {}, {
+    wagesByUser: function wagesByUser() {
+      var _this = this;
+
+      return this.userDetailId ? this.detail_wagesbyrange.filter(function (detail) {
+        return detail.user_id == _this.userDetailId;
+      }) : this.detail_wagesbyrange;
+    },
+    users: function users() {
+      var uniqueUsers = {};
+      this.detail_wagesbyrange.forEach(function (w) {
+        var user_id = w.user.id;
+
+        if (!uniqueUsers[user_id]) {
+          uniqueUsers[user_id] = w.user;
+        }
+      });
+      return Object.values(uniqueUsers);
+    },
     wages_report: function wages_report() {
       this.wages_reports.forEach(function (w) {
         w.disabled = w.tips > 0 ? true : false; //return  w
@@ -13115,7 +13197,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   methods: {
     split_tips: function split_tips() {
-      var _this = this;
+      var _this2 = this;
 
       this.loadingForm = true;
       var fraction = this.total_tips / this.editedItem.wages.length,
@@ -13140,8 +13222,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/wages_reports/batchUpdate', {
         wages: edited_wages
       }).then(function (response) {
-        _this.loadingForm = false;
-        _this.editedItem.wages = [];
+        _this2.loadingForm = false;
+        _this2.editedItem.wages = [];
       })["catch"](function (err) {
         console.log(err);
       });
@@ -13153,19 +13235,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.save();
       }
     },
-    loadFormData: function loadFormData(range) {
-      this.editedItem.startDate = range[0];
-      this.editedItem.endDate = range[1];
-      this.$store.dispatch('fetchWagesbyRange', {
-        range: range
-      });
-      this.dialog = true;
-    },
+    // loadFormData(range) {
+    //     this.editedItem.startDate = range[0]
+    //     this.editedItem.endDate = range[1]
+    //     this.$store.dispatch('fetchWagesbyRange') {
+    //         range: range
+    //     })
+    //     this.dialog = true
+    // },
     loadData: function loadData(range) {
       this.$store.dispatch('fetchWagesReportsbyRange', {
         range: range
       });
       this.$store.dispatch('fetchStaffTips', {
+        range: range
+      });
+      this.$store.dispatch('fetchWagesDetail', {
         range: range
       });
     },
@@ -13175,16 +13260,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.editedItem = this.wages_reports[this.editedIndex]; //this.dialog = true
     },
     close: function close() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this2.editedItem = Object.assign({}, _this2.defaultItem);
-        _this2.editedIndex = -1;
+        _this3.editedItem = Object.assign({}, _this3.defaultItem);
+        _this3.editedIndex = -1;
       });
     },
     save_tips: function save_tips() {
-      var _this3 = this;
+      var _this4 = this;
 
       var edited_wages = this.wages_reports.filter(function (w) {
         return w.staff_tips > 0;
@@ -13194,18 +13279,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }).then(function (response) {
         console.log(response); // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
 
-        _this3.close();
+        _this4.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     save: function save() {
-      var _this4 = this;
+      var _this5 = this;
 
       if (this.editedIndex > -1) {
         axios.put('/api/wages_reports/' + this.editedItem.id, this.editedItem).then(function (response) {
           // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
-          _this4.close();
+          _this5.close();
         })["catch"](function (err) {
           console.log(err);
         });
@@ -13214,34 +13299,34 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         axios.post('/api/wages_reports', this.editedItem).then(function (response) {
           //this.$store.dispatch('fetchWagesReportsbyRange')
           //  this.wages_reports.push(this.editedItem)
-          _this4.wages_reports = response.data;
+          _this5.wages_reports = response.data;
 
-          _this4.close();
+          _this5.close();
         })["catch"](function (err) {
           console.log(err);
         });
       }
     },
     updateStatus: function updateStatus(item) {
-      var _this5 = this;
+      var _this6 = this;
 
       this.editedIndex = this.wages_reports.indexOf(item);
       this.editedItem = Object.assign({}, item);
       axios.put('/api/wages_reports/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this5.close();
+        _this6.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     deleteReport: function deleteReport(id) {
-      var _this6 = this;
+      var _this7 = this;
 
       confirm('Are you sure you want to delete this Report? This action can not be undone') && axios["delete"]('/api/wages_reports/' + id).then(function (response) {
-        var index = _this6.wages_reports.map(function (f) {
+        var index = _this7.wages_reports.map(function (f) {
           return f.id;
         }).indexOf(id);
 
-        _this6.$store.state.wages_reports.splice(index, 1);
+        _this7.$store.state.wages_reports.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -47973,201 +48058,222 @@ var render = function() {
       _c(
         "v-row",
         [
-          _c("v-data-table", {
-            staticClass: "elevation-1",
-            attrs: {
-              "hide-default-footer": "",
-              "item-key": "id",
-              "show-select": _vm.checkGate("users-mgmt"),
-              loading: _vm.loadingForm,
-              headers: _vm.headers,
-              items: _vm.wages_report,
-              "items-per-page": -1
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "item.data-table-select",
-                fn: function(ref) {
-                  var item = ref.item
-                  var isSelected = ref.isSelected
-                  var select = ref.select
-                  return [
-                    _c("v-simple-checkbox", {
-                      attrs: { disabled: item.disabled, value: isSelected },
-                      on: {
-                        input: function($event) {
-                          return select($event)
-                        }
-                      }
-                    })
-                  ]
-                }
-              },
-              {
-                key: "item.startDate",
-                fn: function(ref) {
-                  var item = ref.item
-                  return [
-                    _c("span", [
-                      _vm._v(
-                        "\n                " +
-                          _vm._s(
-                            new Date(item.startDate).toLocaleString("en-AU", {
-                              timeZone: "UTC",
-                              weekday: "short",
-                              month: "short",
-                              day: "numeric"
-                            })
-                          )
-                      )
-                    ]),
-                    _vm._v(" -\n            "),
-                    _c("span", [
-                      _vm._v(
-                        "\n                " +
-                          _vm._s(
-                            new Date(item.endDate).toLocaleString("en-AU", {
-                              timeZone: "UTC",
-                              weekday: "short",
-                              year: "numeric",
-                              month: "short",
-                              day: "numeric"
-                            })
-                          )
-                      )
-                    ])
-                  ]
-                }
-              },
-              {
-                key: "item.amount_paid",
-                fn: function(props) {
-                  return [
-                    _c(
-                      "v-edit-dialog",
-                      {
-                        attrs: { "return-value": props.item.amount_paid },
-                        on: {
-                          "update:returnValue": function($event) {
-                            return _vm.$set(props.item, "amount_paid", $event)
-                          },
-                          "update:return-value": function($event) {
-                            return _vm.$set(props.item, "amount_paid", $event)
-                          },
-                          save: function($event) {
-                            return _vm.addIndex(props.item)
-                          },
-                          open: function($event) {
-                            return _vm.edit(props.item)
+          _c(
+            "v-col",
+            [
+              _c("v-data-table", {
+                staticClass: "elevation-1",
+                attrs: {
+                  "hide-default-footer": "",
+                  "item-key": "id",
+                  "show-select": _vm.checkGate("users-mgmt"),
+                  loading: _vm.loadingForm,
+                  headers: _vm.headers,
+                  items: _vm.wages_report,
+                  "items-per-page": -1
+                },
+                scopedSlots: _vm._u([
+                  {
+                    key: "item.data-table-select",
+                    fn: function(ref) {
+                      var item = ref.item
+                      var isSelected = ref.isSelected
+                      var select = ref.select
+                      return [
+                        _c("v-simple-checkbox", {
+                          attrs: { disabled: item.disabled, value: isSelected },
+                          on: {
+                            input: function($event) {
+                              return select($event)
+                            }
                           }
-                        },
-                        scopedSlots: _vm._u(
-                          [
-                            {
-                              key: "input",
-                              fn: function() {
-                                return [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      label: "Edit",
-                                      "single-line": "",
-                                      type: "number"
-                                    },
-                                    model: {
-                                      value: props.item.amount_paid,
-                                      callback: function($$v) {
-                                        _vm.$set(props.item, "amount_paid", $$v)
-                                      },
-                                      expression: "props.item.amount_paid"
-                                    }
-                                  })
-                                ]
+                        })
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.startDate",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [
+                          _vm._v(
+                            "\n                    " +
+                              _vm._s(
+                                new Date(item.startDate).toLocaleString(
+                                  "en-AU",
+                                  {
+                                    timeZone: "UTC",
+                                    weekday: "short",
+                                    month: "short",
+                                    day: "numeric"
+                                  }
+                                )
+                              )
+                          )
+                        ]),
+                        _vm._v(" -\n                "),
+                        _c("span", [
+                          _vm._v(
+                            "\n                    " +
+                              _vm._s(
+                                new Date(item.endDate).toLocaleString("en-AU", {
+                                  timeZone: "UTC",
+                                  weekday: "short",
+                                  year: "numeric",
+                                  month: "short",
+                                  day: "numeric"
+                                })
+                              )
+                          )
+                        ])
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.amount_paid",
+                    fn: function(props) {
+                      return [
+                        _c(
+                          "v-edit-dialog",
+                          {
+                            attrs: { "return-value": props.item.amount_paid },
+                            on: {
+                              "update:returnValue": function($event) {
+                                return _vm.$set(
+                                  props.item,
+                                  "amount_paid",
+                                  $event
+                                )
                               },
-                              proxy: true
-                            }
-                          ],
-                          null,
-                          true
-                        )
-                      },
-                      [
-                        _vm._v(
-                          "\n                " +
-                            _vm._s(props.item.amount_paid) +
-                            "\n                "
+                              "update:return-value": function($event) {
+                                return _vm.$set(
+                                  props.item,
+                                  "amount_paid",
+                                  $event
+                                )
+                              },
+                              save: function($event) {
+                                return _vm.addIndex(props.item)
+                              },
+                              open: function($event) {
+                                return _vm.edit(props.item)
+                              }
+                            },
+                            scopedSlots: _vm._u(
+                              [
+                                {
+                                  key: "input",
+                                  fn: function() {
+                                    return [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          label: "Edit",
+                                          "single-line": "",
+                                          type: "number"
+                                        },
+                                        model: {
+                                          value: props.item.amount_paid,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              props.item,
+                                              "amount_paid",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "props.item.amount_paid"
+                                        }
+                                      })
+                                    ]
+                                  },
+                                  proxy: true
+                                }
+                              ],
+                              null,
+                              true
+                            )
+                          },
+                          [
+                            _vm._v(
+                              "\n                    " +
+                                _vm._s(props.item.amount_paid) +
+                                "\n                    "
+                            )
+                          ]
                         )
                       ]
-                    )
-                  ]
-                }
-              },
-              {
-                key: "item.detail",
-                fn: function(props) {
-                  return [
-                    _c(
-                      "v-edit-dialog",
-                      {
-                        attrs: { "return-value": props.item.detail },
-                        on: {
-                          "update:returnValue": function($event) {
-                            return _vm.$set(props.item, "detail", $event)
-                          },
-                          "update:return-value": function($event) {
-                            return _vm.$set(props.item, "detail", $event)
-                          },
-                          open: function($event) {
-                            return _vm.edit(props.item)
-                          },
-                          save: _vm.save
-                        },
-                        scopedSlots: _vm._u(
-                          [
-                            {
-                              key: "input",
-                              fn: function() {
-                                return [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      label: "Reason for pay over or under"
-                                    },
-                                    model: {
-                                      value: props.item.detail,
-                                      callback: function($$v) {
-                                        _vm.$set(props.item, "detail", $$v)
-                                      },
-                                      expression: "props.item.detail"
-                                    }
-                                  })
-                                ]
+                    }
+                  },
+                  {
+                    key: "item.detail",
+                    fn: function(props) {
+                      return [
+                        _c(
+                          "v-edit-dialog",
+                          {
+                            attrs: { "return-value": props.item.detail },
+                            on: {
+                              "update:returnValue": function($event) {
+                                return _vm.$set(props.item, "detail", $event)
                               },
-                              proxy: true
-                            }
-                          ],
-                          null,
-                          true
-                        )
-                      },
-                      [
-                        _vm._v(
-                          "\n                " +
-                            _vm._s(props.item.detail) +
-                            "\n                "
+                              "update:return-value": function($event) {
+                                return _vm.$set(props.item, "detail", $event)
+                              },
+                              open: function($event) {
+                                return _vm.edit(props.item)
+                              },
+                              save: _vm.save
+                            },
+                            scopedSlots: _vm._u(
+                              [
+                                {
+                                  key: "input",
+                                  fn: function() {
+                                    return [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          label: "Reason for pay over or under"
+                                        },
+                                        model: {
+                                          value: props.item.detail,
+                                          callback: function($$v) {
+                                            _vm.$set(props.item, "detail", $$v)
+                                          },
+                                          expression: "props.item.detail"
+                                        }
+                                      })
+                                    ]
+                                  },
+                                  proxy: true
+                                }
+                              ],
+                              null,
+                              true
+                            )
+                          },
+                          [
+                            _vm._v(
+                              "\n                    " +
+                                _vm._s(props.item.detail) +
+                                "\n                    "
+                            )
+                          ]
                         )
                       ]
-                    )
-                  ]
+                    }
+                  }
+                ]),
+                model: {
+                  value: _vm.editedItem.wages,
+                  callback: function($$v) {
+                    _vm.$set(_vm.editedItem, "wages", $$v)
+                  },
+                  expression: "editedItem.wages"
                 }
-              }
-            ]),
-            model: {
-              value: _vm.editedItem.wages,
-              callback: function($$v) {
-                _vm.$set(_vm.editedItem, "wages", $$v)
-              },
-              expression: "editedItem.wages"
-            }
-          })
+              })
+            ],
+            1
+          )
         ],
         1
       ),
@@ -48306,7 +48412,97 @@ var render = function() {
           )
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _vm.detail_wagesbyrange.length > 0
+        ? _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                [
+                  _c("v-subheader", [_vm._v("Detail")]),
+                  _vm._v(" "),
+                  _vm.checkGate("users-mgmt")
+                    ? _c("v-select", {
+                        attrs: {
+                          "max-width": "30%",
+                          items: _vm.users,
+                          "item-text": "name",
+                          "item-value": "id",
+                          label: "Select a Name"
+                        },
+                        model: {
+                          value: _vm.userDetailId,
+                          callback: function($$v) {
+                            _vm.userDetailId = $$v
+                          },
+                          expression: "userDetailId"
+                        }
+                      })
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c("v-data-table", {
+                    staticClass: "elevation-1",
+                    attrs: {
+                      headers: _vm.detailHeaders,
+                      items: _vm.wagesByUser,
+                      "items-per-page": 7
+                    },
+                    scopedSlots: _vm._u(
+                      [
+                        {
+                          key: "item.workDate",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _vm._v(
+                                "\n                        " +
+                                  _vm._s(
+                                    new Date(item.workDate).toLocaleString(
+                                      "en-AU",
+                                      {
+                                        timeZone: "UTC",
+                                        weekday: "short",
+                                        month: "short",
+                                        day: "numeric"
+                                      }
+                                    )
+                                  ) +
+                                  "\n                "
+                              )
+                            ]
+                          }
+                        },
+                        {
+                          key: "item.tasks",
+                          fn: function(ref) {
+                            var item = ref.item
+                            return [
+                              _vm._l(item.tasks, function(task) {
+                                return [
+                                  _c("span", [_vm._v(_vm._s(task.name))]),
+                                  _vm._v(" \n                    ")
+                                ]
+                              }),
+                              _vm._v(" "),
+                              _c("p", [_vm._v(_vm._s(item.other))])
+                            ]
+                          }
+                        }
+                      ],
+                      null,
+                      false,
+                      754802590
+                    )
+                  })
+                ],
+                1
+              )
+            ],
+            1
+          )
+        : _vm._e()
     ],
     1
   )
@@ -112520,14 +112716,15 @@ __webpack_require__.r(__webpack_exports__);
 /*!**********************************************!*\
   !*** ./resources/js/reports/WagesReport.vue ***!
   \**********************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _WagesReport_vue_vue_type_template_id_4403b061___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./WagesReport.vue?vue&type=template&id=4403b061& */ "./resources/js/reports/WagesReport.vue?vue&type=template&id=4403b061&");
 /* harmony import */ var _WagesReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./WagesReport.vue?vue&type=script&lang=js& */ "./resources/js/reports/WagesReport.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _WagesReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _WagesReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -112557,7 +112754,7 @@ component.options.__file = "resources/js/reports/WagesReport.vue"
 /*!***********************************************************************!*\
   !*** ./resources/js/reports/WagesReport.vue?vue&type=script&lang=js& ***!
   \***********************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -113034,9 +113231,13 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
     wagesbyrange: [],
     wages_reports: [],
     wages_reports_index: [],
-    staff_tips: []
+    staff_tips: [],
+    detail_wagesbyrange: []
   },
   mutations: {
+    SET_DETAIL_WAGES: function SET_DETAIL_WAGES(state, wages) {
+      state.detail_wagesbyrange = wages;
+    },
     SET_STAFF_TIPS: function SET_STAFF_TIPS(state, staff_tips) {
       state.staff_tips = staff_tips;
     },
@@ -114162,23 +114363,31 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
         }, _callee36);
       }))();
     },
-    fetchCanceledJumps: function fetchCanceledJumps(_ref37, filter) {
+    fetchWagesDetail: function fetchWagesDetail(_ref37, filter) {
+      var _this = this;
+
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee37() {
-        var commit, rCanceled, canceled;
+        var comit, params, wDetail, wages_detail;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee37$(_context37) {
           while (1) {
             switch (_context37.prev = _context37.next) {
               case 0:
-                commit = _ref37.commit;
-                _context37.next = 3;
-                return axios.get("/api/jumps/canceled");
+                comit = _ref37.comit;
+                params = {
+                  filter: filter
+                };
+                _context37.next = 4;
+                return axios.get("/api/wages/detail/", {
+                  params: params
+                });
 
-              case 3:
-                rCanceled = _context37.sent;
-                canceled = rCanceled.data;
-                commit("SET_CANCELED", canceled);
+              case 4:
+                wDetail = _context37.sent;
+                wages_detail = wDetail.data;
 
-              case 6:
+                _this.commit('SET_DETAIL_WAGES', wages_detail);
+
+              case 7:
               case "end":
                 return _context37.stop();
             }

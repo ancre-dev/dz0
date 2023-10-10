@@ -29,6 +29,8 @@ class WagesReportController extends Controller
                  return WagesReport::with('user')
                 ->where('startDate','>=', $filter->range[0])
                 ->where('endDate','<=', $filter->range[1])
+                ->where('amount_owed','>', 0)
+                ->orderBy('amount_owed', 'DESC')
                 ->get();   
 
              } else {
