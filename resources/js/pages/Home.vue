@@ -225,7 +225,7 @@
 
 
                       <v-autocomplete @change="setItemValue" v-model="basket.billItems" :items="filteredMerch"
-                        label="Search for Merch, Addons, Tips, or Split Payment" item-text="name" item-value="id" multiple
+                        :label="extrasLabel" item-text="name" item-value="id" multiple
                         class="basket" :rules="req" hide-no-data prepend-icon="mdi-magnify" return-object>
                         <template v-slot:selection="data">
                           <template v-if="data.item.category === 'addons'">
@@ -270,9 +270,9 @@
                             <template v-if="item.category === 'tips'">
                               <v-list-item-content>
                                 <v-text-field v-if="item.name == 'Individual Tip'" v-model="item.notes" :rules="req"
-                                  label="Staff member's name"></v-text-field>
+                                  label="Instructor's name"></v-text-field>
 
-                                <label v-else>Staff Tip</label>
+                                <label v-else>Team Tip</label>
 
                               </v-list-item-content>
                               <v-list-item-action>
@@ -656,6 +656,10 @@ export default {
   computed: {
     ...mapState(['products', 'agents']),
 
+    extrasLabel () {
+      return !this.editedItem.code ? "Search for Merch, Addons,Team Tips Only, or Split Pack Payment"  : "Search for Merch, Addons, Tips for TI or the Team, or Split Pack Payment"
+    },
+
 
     jumps() {
       return this.$store.getters.booked
@@ -782,8 +786,11 @@ export default {
 
 
     filteredMerch() {
+     let filteredMerch =  this.$store.getters.filteredMerch
 
-      return this.$store.getters.filteredMerch
+      return !this.editedItem.code ? filteredMerch.filter((el) => {
+        return el.name !== 'Individual Tip'
+      }) : filteredMerch
     },
 
 
@@ -1094,7 +1101,7 @@ export default {
 
       this.editedIndex = this.jumps.indexOf(item)
       this.editedItem = Object.assign({}, item)
-
+  
 
       this.waiver = '/fillwaiver/' + this.pdf + '/' + this.editedItem.customer_id
       this.basket.customer_id = this.editedItem.customer_id
@@ -1103,7 +1110,6 @@ export default {
       this.editedItem.prepaidBooking = this.prepaidBooking ? true : false
 
       this.newJump = false
-
 
       this.editedItem.creditedItems = this.editedItem.merch ? this.editedItem.merch.filter(m => {
 
