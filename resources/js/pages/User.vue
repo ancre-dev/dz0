@@ -1,7 +1,7 @@
 <template>
     <v-main class="pa-2" fluid>
         <h1>Users</h1>
-        <v-row>
+        <v-toolbar flat>
             <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="900px">
                 <template v-slot:activator="{ on }">
                     <v-btn color="primary" dark v-on="on">Add new User</v-btn>
@@ -64,7 +64,9 @@
                     </v-card-actions>
                 </v-card>
             </v-dialog>
-        </v-row>
+            <v-spacer></v-spacer>
+            <v-btn class="blue--text" to="/wages" link><v-icon>mdi-chart-box</v-icon> &nbsp; Wages</v-btn>
+        </v-toolbar>
 
         <v-dialog v-model="tasksDialog" @keydown.esc="tasksDialog = false" persistent max-width="900px">
 
@@ -260,7 +262,6 @@ export default {
                 })
 
             if (this.editedIndex == -1) {
-
                 return selectableInstructors
             } else {
 
