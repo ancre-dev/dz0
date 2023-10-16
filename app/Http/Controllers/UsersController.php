@@ -30,7 +30,10 @@ class UsersController extends Controller
 
         } else {
 
-            $users = User::with(['instructor','pilot','packer','tasks'])->get();
+            $users = User::with(['instructor','pilot','packer','tasks'])
+            ->orderBy('status','DESC')
+            ->orderBy('created_at','DESC')
+            ->get();
         }
 
 

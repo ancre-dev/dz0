@@ -10968,46 +10968,49 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     packerObjs: function packerObjs() {
       var _this = this;
 
+      var selectablePackers = this.packers.filter(function (i) {
+        return i.user_id == null;
+      });
+
       if (this.editedIndex == -1) {
-        return this.packers.filter(function (i) {
-          return i.user_id == null;
-        });
+        return selectablePackers;
       } else {
-        return this.packers.filter(function (p) {
+        var currentPacker = this.packers.filter(function (p) {
           return p.user_id == _this.editedItem.id;
-        }) || this.packers.filter(function (i) {
-          return i.user_id == null;
         });
+        return currentPacker.length == 1 ? currentPacker : selectablePackers;
       }
     },
     instructorObjs: function instructorObjs() {
       var _this2 = this;
 
+      var selectableInstructors = this.instructors.filter(function (i) {
+        return i.user_id == null;
+      });
+
       if (this.editedIndex == -1) {
-        return this.instructors.filter(function (i) {
-          return i.user_id == null;
-        });
+        return selectableInstructors;
       } else {
-        return this.instructors.filter(function (p) {
+        var currentInstructor = this.instructors.filter(function (p) {
           return p.user_id == _this2.editedItem.id;
-        }) || this.instructors.filter(function (i) {
-          return i.user_id == null;
         });
+        return currentInstructor.length == 1 ? currentInstructor : selectableInstructors;
       }
     },
     pilotObjs: function pilotObjs() {
       var _this3 = this;
 
+      var selectablePilots = this.pilots.filter(function (i) {
+        return i.user_id == null;
+      });
+
       if (this.editedIndex == -1) {
-        return this.instructors.filter(function (i) {
-          return i.user_id == null;
-        });
+        return selectablePilots;
       } else {
-        return this.instructors.filter(function (p) {
+        var currentPilot = this.pilots.filter(function (p) {
           return p.user_id == _this3.editedItem.id;
-        }) || this.instructors.filter(function (i) {
-          return i.user_id == null;
         });
+        return currentPilot.length == 1 ? currentPilot : selectablePilots;
       }
     },
     isAdmin: function isAdmin() {
@@ -11822,11 +11825,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
 //
 //
 //
@@ -13477,10 +13475,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -13560,12 +13554,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     loadFormData: function loadFormData(range) {
+      var _this = this;
+
+      this.loadingForm = true;
       this.editedItem.startDate = range[0];
       this.editedItem.endDate = range[1];
       this.$store.dispatch('fetchWagesbyRange', {
         range: range
+      }).then(function (response) {
+        _this.dialog = true;
+
+        _this.save();
       });
-      this.dialog = true;
     },
     loadData: function loadData(range) {
       this.$store.dispatch('fetchWagesReportsbyRange', {
@@ -13575,28 +13575,29 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     edit: function edit(item) {
       this.editedIndex = this.wages_reports.indexOf(item); //this.editedItem = Object.assign({}, item)
 
-      this.editedItem = this.wages_reports[this.editedIndex]; //this.dialog = true
+      this.editedItem = this.wages_reports[this.editedIndex];
+      this.save();
     },
     close: function close() {
-      var _this = this;
+      var _this2 = this;
 
       this.dialog = false;
       this.$nextTick(function () {
-        _this.editedItem = Object.assign({}, _this.defaultItem);
-        _this.editedIndex = -1;
+        _this2.editedItem = Object.assign({}, _this2.defaultItem);
+        _this2.editedIndex = -1;
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
       var self = this;
 
       if (this.editedIndex > -1) {
         axios.put('/api/wages_reports/' + this.editedItem.id, this.editedItem).then(function (response) {
           // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
-          _this2.close();
+          _this3.close();
 
-          self.$router.push('/wagesreport/' + _this2.rangeSlug);
+          self.$router.push('/wagesreport/' + _this3.rangeSlug);
         })["catch"](function (err) {
           console.log(err);
         });
@@ -13604,36 +13605,36 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.editedItem.wages = this.wagesbyrange; //return this.editedItem
 
         axios.post('/api/wages_reports', this.editedItem).then(function (response) {
-          self.$router.push('/wagesreport/' + _this2.rangeSlug); //this.$store.dispatch('fetchWagesReportsbyRange')
+          self.$router.push('/wagesreport/' + _this3.rangeSlug); //this.$store.dispatch('fetchWagesReportsbyRange')
           //  this.wages_reports.push(this.editedItem)
           //this.wages_reports = response.data
 
-          _this2.close();
+          _this3.close();
         })["catch"](function (err) {
           console.log(err);
         });
       }
     },
     updateStatus: function updateStatus(item) {
-      var _this3 = this;
+      var _this4 = this;
 
       this.editedIndex = this.wages_reports.indexOf(item);
       this.editedItem = Object.assign({}, item);
       axios.put('/api/wages_reports/updateStatus/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this3.close();
+        _this4.close();
       })["catch"](function (err) {
         console.log(err);
       });
     },
     deleteReport: function deleteReport(id) {
-      var _this4 = this;
+      var _this5 = this;
 
       confirm('Are you sure you want to delete this Report? This action can not be undone') && axios["delete"]('/api/wages_reports/' + id).then(function (response) {
-        var index = _this4.wages_reports.map(function (f) {
+        var index = _this5.wages_reports.map(function (f) {
           return f.id;
         }).indexOf(id);
 
-        _this4.$store.state.wages_reports.splice(index, 1);
+        _this5.$store.state.wages_reports.splice(index, 1);
       })["catch"](function (err) {
         console.log(err);
       });
@@ -42895,7 +42896,7 @@ var render = function() {
         attrs: {
           headers: _vm.headers,
           items: _vm.pilots,
-          "items-per-page": 10
+          "items-per-page": 50
         },
         scopedSlots: _vm._u([
           {
@@ -47282,47 +47283,15 @@ var render = function() {
                     }
                   },
                   {
-                    key: "item.actions",
+                    key: "item.timeXLoad",
                     fn: function(ref) {
                       var item = ref.item
                       return [
-                        !item.logID
-                          ? _c(
-                              "v-btn",
-                              {
-                                staticClass: "blue--text",
-                                attrs: { icon: "", small: "" },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.logInfo(item)
-                                  }
-                                }
-                              },
-                              [
-                                _c("v-icon", { attrs: { left: "" } }, [
-                                  _vm._v("mdi-clipboard-edit-outline")
-                                ])
-                              ],
-                              1
-                            )
-                          : _c(
-                              "v-btn",
-                              {
-                                staticClass: "blue--text",
-                                attrs: { icon: "", small: "" },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.edit(item)
-                                  }
-                                }
-                              },
-                              [
-                                _c("v-icon", { attrs: { center: "" } }, [
-                                  _vm._v("mdi-clipboard-edit")
-                                ])
-                              ],
-                              1
-                            )
+                        item.timeXLoad
+                          ? _c("span", [
+                              _vm._v(_vm._s(item.timeXLoad.toFixed(2)) + " ")
+                            ])
+                          : _vm._e()
                       ]
                     }
                   },
@@ -47336,7 +47305,7 @@ var render = function() {
                 ],
                 null,
                 false,
-                4148937726
+                1045983070
               )
             },
             [
@@ -47378,7 +47347,14 @@ var render = function() {
                   ]),
                   _vm._v(" "),
                   _c("th", { staticClass: "title" }, [
-                    _vm._v(_vm._s(_vm.avg(_vm.logsByPlain, "timeXLoad") || 0))
+                    _vm._v(
+                      _vm._s(
+                        (
+                          _vm.sum(_vm.logsByPlain, "tach_hrs") /
+                          _vm.sum(_vm.logsByPlain, "completeLoads")
+                        ).toFixed(2) || 0
+                      )
+                    )
                   ]),
                   _vm._v(" "),
                   _c("th", { staticClass: "title" }, [
@@ -114355,7 +114331,7 @@ vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_2__
                 rDetail = _context36.sent;
                 logsbyplainrange = rDetail.data;
                 logsbyplainrange.forEach(function (el) {
-                  el.timeXLoad = (el.tach_hrs / el.timeXLoad).toFixed(1);
+                  el.timeXLoad = el.tach_hrs / el.timeXLoad;
                 });
                 commit("SET_LOGSBYPLAIN", logsbyplainrange);
 

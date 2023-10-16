@@ -24,7 +24,7 @@ class PilotController extends Controller
             return Pilot::where('user_id','=', Auth::user()->id)->get();
         }
         else 
-        { return Pilot::orderBy('status','DESC')->get(); }
+        { return Pilot::orderBy('status','DESC')->orderBy('created_at','DESC')->get(); }
     }
 
     /**

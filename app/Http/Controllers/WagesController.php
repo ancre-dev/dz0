@@ -117,14 +117,14 @@ class WagesController extends Controller
             FROM task_user tu
             LEFT JOIN tasks t ON t.id = tu.task_id
             WHERE  t.type = 'auto'
-            GROUP BY tu.user_id
+            GROUP BY tu.user_id 
             ) AS T ON T.user_id = u.id 
 
             WHERE u.status = 1 AND u.id > 1"; //remove Jason :)
 
-           // DB::enableQueryLog(); // Enable query log            
+           //DB::enableQueryLog(); // Enable query log            
             $wages = DB::select( DB::raw($q));
-            // dd(DB::getQueryLog());
+             //dd(DB::getQueryLog());
 
         return $wages;
     }

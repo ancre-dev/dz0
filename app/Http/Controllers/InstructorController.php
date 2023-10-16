@@ -23,7 +23,7 @@ class InstructorController extends Controller
             
             return Instructor::where('user_id','=', Auth::user()->id)->get();
         } else {
-        return Instructor::orderBy('status','DESC')->get();
+        return Instructor::orderBy('status','DESC')->orderBy('created_at','DESC')->get();
         }
     }
 

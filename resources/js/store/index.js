@@ -649,7 +649,7 @@ export default new Vuex.Store({
             const logsbyplainrange = rDetail.data;
 
             logsbyplainrange.forEach(function(el) {
-                el.timeXLoad = (el.tach_hrs / el.timeXLoad).toFixed(1);
+                el.timeXLoad = (el.tach_hrs / el.timeXLoad);
             });
 
             commit("SET_LOGSBYPLAIN", logsbyplainrange);

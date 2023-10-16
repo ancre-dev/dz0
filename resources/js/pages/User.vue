@@ -238,44 +238,54 @@ export default {
 
         packerObjs() {
 
+            let selectablePackers = this.packers.filter(function (i) {
+                    return i.user_id == null
+                })
+
             if (this.editedIndex == -1) {
 
-                return this.packers.filter(function (i) {
-                    return i.user_id == null
-                })
+                return selectablePackers
             } else {
-                return this.packers.filter(p => p.user_id == this.editedItem.id) || this.packers.filter(function (i) {
-                    return i.user_id == null
-                })
+                let currentPacker = this.packers.filter(p => p.user_id == this.editedItem.id)
+
+                return currentPacker.length == 1 ? currentPacker : selectablePackers
             }
 
 
         },
 
         instructorObjs() {
+            let selectableInstructors = this.instructors.filter(function (i) {
+                    return i.user_id == null
+                })
+
             if (this.editedIndex == -1) {
 
-                return this.instructors.filter(function (i) {
-                    return i.user_id == null
-                })
+                return selectableInstructors
             } else {
-                return this.instructors.filter(p => p.user_id == this.editedItem.id) || this.instructors.filter(function (i) {
-                    return i.user_id == null
-                })
+
+                let currentInstructor = this.instructors.filter(p => p.user_id == this.editedItem.id)
+
+                return  currentInstructor.length == 1 ? currentInstructor : selectableInstructors
             }
         },
 
         pilotObjs() {
+
+            let selectablePilots = this.pilots.filter(function (i) {
+                    return i.user_id == null
+                })
+
             if (this.editedIndex == -1) {
 
-                return this.instructors.filter(function (i) {
-                    return i.user_id == null
-                })
+                return selectablePilots
             } else {
-                return this.instructors.filter(p => p.user_id == this.editedItem.id) || this.instructors.filter(function (i) {
-                    return i.user_id == null
-                })
+                let currentPilot = this.pilots.filter(p => p.user_id == this.editedItem.id)
+                 return currentPilot.length == 1 ? currentPilot : selectablePilots
             }
+
+
+
         },
 
         isAdmin() {

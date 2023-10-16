@@ -40,7 +40,7 @@
         <v-data-table
             :headers="headers"
             :items="pilots"
-            :items-per-page="10"
+            :items-per-page="50"
             class="elevation-1">
                 <template v-slot:item.actions="{ item }">
 

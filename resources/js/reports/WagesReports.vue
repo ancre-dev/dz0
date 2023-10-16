@@ -71,10 +71,6 @@
 
             <template v-slot:item.actions="{ item }">
 
-                <!--  <v-btn icon small @click="edit(item)">
-                  <v-icon center>mdi-pencil</v-icon> 
-                </v-btn> -->
-
                 <v-btn icon small color="red" @click="deleteReport(item.id)">
                     <v-icon center>mdi-delete-forever</v-icon>
                 </v-btn>
@@ -224,15 +220,21 @@ export default {
 
 
         loadFormData(range) {
-
+            this.loadingForm = true
             this.editedItem.startDate = range[0]
             this.editedItem.endDate = range[1]
 
             this.$store.dispatch('fetchWagesbyRange', {
                 range: range
+                
+            }).then( response => {
+                this.dialog = true
+                this.save()
             })
 
-            this.dialog = true
+
+            
+            
         },
 
 
@@ -250,7 +252,7 @@ export default {
             this.editedIndex = this.wages_reports.indexOf(item)
             //this.editedItem = Object.assign({}, item)
             this.editedItem = this.wages_reports[this.editedIndex]
-            //this.dialog = true
+            this.save()
         },
 
         close() {

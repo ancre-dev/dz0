@@ -157,12 +157,9 @@
         <span v-if="item.oil">{{ item.oil }} qts</span></template>
       <template v-slot:item.fuel="{ item }">
         <span v-if="item.fuel">{{ item.fuel }} gal</span></template>
-      <template v-slot:item.actions="{ item }">
-        <v-btn class="blue--text" v-if="!item.logID" icon small @click="logInfo(item)">
-          <v-icon left>mdi-clipboard-edit-outline</v-icon></v-btn>
-        <v-btn class="blue--text" v-else icon small @click="edit(item)">
-          <v-icon center>mdi-clipboard-edit</v-icon></v-btn>
-      </template>
+        <template v-slot:item.timeXLoad="{ item }">
+          <span v-if="item.timeXLoad">{{ item.timeXLoad.toFixed(2) }} </span></template>
+      
       <template v-slot:item.tach_hrs="{ item }">{{ item.tach_hrs.toFixed(2) }}</template>
       <template slot="body.append">
         <tr class="pink--text">
@@ -175,7 +172,7 @@
           <th class="title"> &nbsp;</th>
           <th class="title">{{ sum(logsByPlain, 'completeLoads') }}</th>
           <th class="title">{{ sum(logsByPlain, 'tach_hrs') }}</th>
-          <th class="title">{{ avg(logsByPlain, 'timeXLoad') || 0 }}</th>
+          <th class="title">{{ (sum(logsByPlain, 'tach_hrs') / sum(logsByPlain, 'completeLoads')).toFixed(2) || 0 }}</th>
           <th class="title">{{ avg(logsByPlain, 'fuelXLoad') || 0 }}</th>
         </tr>
       </template>
@@ -204,8 +201,6 @@
             </tr>
           </template>
         </v-data-table>
-
-
       </v-col>
 
 
