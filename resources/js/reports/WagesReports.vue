@@ -8,7 +8,8 @@
                 <v-date-picker v-model="range" range :first-day-of-week="4" picker-date></v-date-picker>
             </v-dialog>
             <v-spacer></v-spacer>
-            <!-- <RangePicker @reloadData="loadData" /> -->
+            <v-btn v-if="checkGate('users-mgmt')" color="gray" to="/settings/users" link><v-icon>mdi-cog-outline</v-icon> &nbsp; Users</v-btn>
+            
         </v-toolbar>
 
         <v-row>
@@ -66,7 +67,7 @@
             </v-dialog>
         </v-row>
 
-        <v-data-table :headers="headers" :items="wages_reports" :items-per-page="10" class="elevation-1">
+        <v-data-table :headers="headers" :items="wages_reports" :loading="loadingForm" :items-per-page="10" class="elevation-1">
 
 
             <template v-slot:item.actions="{ item }">
@@ -141,7 +142,7 @@ export default {
                 endDate: '',
                 wages: []
             },
-            loadingForm: true,
+            loadingForm: false,
 
 
             nameRules: [
@@ -228,7 +229,7 @@ export default {
                 range: range
                 
             }).then( response => {
-                this.dialog = true
+                //this.dialog = true
                 this.save()
             })
 
@@ -252,7 +253,7 @@ export default {
             this.editedIndex = this.wages_reports.indexOf(item)
             //this.editedItem = Object.assign({}, item)
             this.editedItem = this.wages_reports[this.editedIndex]
-            this.save()
+            //this.save()
         },
 
         close() {

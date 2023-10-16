@@ -13475,6 +13475,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -13505,7 +13506,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         endDate: '',
         wages: []
       },
-      loadingForm: true,
+      loadingForm: false,
       nameRules: [function (v) {
         return !!v || 'Name is required';
       }]
@@ -13562,8 +13563,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.$store.dispatch('fetchWagesbyRange', {
         range: range
       }).then(function (response) {
-        _this.dialog = true;
-
+        //this.dialog = true
         _this.save();
       });
     },
@@ -13575,8 +13575,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     edit: function edit(item) {
       this.editedIndex = this.wages_reports.indexOf(item); //this.editedItem = Object.assign({}, item)
 
-      this.editedItem = this.wages_reports[this.editedIndex];
-      this.save();
+      this.editedItem = this.wages_reports[this.editedIndex]; //this.save()
     },
     close: function close() {
       var _this2 = this;
@@ -48588,7 +48587,16 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _c("v-spacer")
+          _c("v-spacer"),
+          _vm._v(" "),
+          _vm.checkGate("users-mgmt")
+            ? _c(
+                "v-btn",
+                { attrs: { color: "gray", to: "/settings/users", link: "" } },
+                [_c("v-icon", [_vm._v("mdi-cog-outline")]), _vm._v("   Users")],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),
@@ -48930,6 +48938,7 @@ var render = function() {
         attrs: {
           headers: _vm.headers,
           items: _vm.wages_reports,
+          loading: _vm.loadingForm,
           "items-per-page": 10
         },
         scopedSlots: _vm._u([

@@ -120,8 +120,12 @@ c.fullName as customer
                     $report[$f] = $w[$f];
                 }
 
+                $report['flights'] = $w['loads'];
+
             }
 
+            $overwrite = WagesReport::where('startDate','=',$s)->delete();
+            
             $report['startDate'] = $s;
             $report['endDate'] = $e;
 
