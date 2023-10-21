@@ -13018,7 +13018,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: 'WC',
         align: 'start',
         sortable: true,
-        value: 'wc'
+        value: 'wc1'
       }, {
         text: 'lb/wc',
         align: 'start',

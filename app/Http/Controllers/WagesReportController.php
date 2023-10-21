@@ -108,6 +108,7 @@ c.fullName as customer
 
             $wages =  $request->wages;
 
+            
             $reports = [];
 
         collect($wages)->each(function($w) use (&$reportFields, &$reports, &$s, &$e){
@@ -118,10 +119,8 @@ c.fullName as customer
                 if(array_key_exists($f, $w)) {
 
                     $report[$f] = $w[$f];
-                }
-
+                } 
                 $report['flights'] = $w['loads'];
-
             }
 
             $overwrite = WagesReport::where('startDate','=',$s)->delete();

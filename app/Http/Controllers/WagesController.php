@@ -44,7 +44,7 @@ class WagesController extends Controller
         });
 
            $q = "SELECT u.id as user_id, u.name, 
-            IFNULL(J.jumps, 0) as jumps, J.wc, J.wc2, J.tips, J.tips_cc, 
+            IFNULL(J.jumps, 0) as jumps, J.wc as wc1, J.wc2, J.tips, J.tips_cc, 
             IFNULL(PK.packs, 0) as packs, 
             IFNULL(completeLoads, 0) as loads, 
              ROUND(A.hrs,3) as hrs".$miscTasksCols.",

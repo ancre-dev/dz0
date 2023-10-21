@@ -130,7 +130,7 @@ export default {
                 { text: 'Packs', align: 'start', sortable: true, value: 'packs' },
                 { text: 'Loads', align: 'start', sortable: true, value: 'flights' },
                 { text: 'Hrs', align: 'start', sortable: true, value: 'hrs' },
-                { text: 'WC', align: 'start', sortable: true, value: 'wc' },
+                { text: 'WC', align: 'start', sortable: true, value: 'wc1' },
                 { text: 'lb/wc', align: 'start', sortable: true, value: 'wc2' },
                 { text: 'Tips', align: 'start', sortable: true, value: 'tips' },
                 { text: 'Shared Tips', align: 'start', sortable: true, value: 'staff_tips' },
