@@ -18,10 +18,7 @@
                 @input="select($event)"
                 ></v-simple-checkbox>
              </template>
-             <template v-slot:item.staff_tips="{ item }">
-                
-                <span v-if="item.staff_tips">{{item.staff_tips.toFixed(2)}}</span>
-             </template>
+             
                 <template v-slot:item.startDate="{ item }">
                     <span>
                         {{ new Date(item.startDate).toLocaleString("en-AU", {
@@ -296,10 +293,9 @@ return this.userDetailId ? this.detail_wagesbyrange.filter(detail => detail.user
             self = this
            
            this.editedItem.wages.forEach( x => {
-
             let i = self.wages_reports.indexOf(x)
-            x.staff_tips = fraction
-            x.amount_owed = x.amount_owed + fraction
+            x.staff_tips = fraction.toFixed(2)
+            x.amount_owed = (x.amount_owed + fraction).toFixed(2)
             self.wages_reports[i] = Object.assign({}, x)
             
            })
@@ -307,8 +303,10 @@ return this.userDetailId ? this.detail_wagesbyrange.filter(detail => detail.user
            this.wages_reports.forEach(w => {
             
                 if( w.tips > 0){
-                w.staff_tips = (w.tips * .77).toFixed(2)
-                w.amount_owed = (parseFloat(w.amount_owed) + parseFloat(w.staff_tips)).toFixed(2)
+                w.staff_tips = (w.tips * .77)
+                w.amount_owed = parseFloat(w.amount_owed) + parseFloat(w.staff_tips)
+                w.amount_owed = w.amount_owed.toFixed(2)
+                w.staff_tips = w.staff_tips.toFixed(2)
             }
                 return w
             })

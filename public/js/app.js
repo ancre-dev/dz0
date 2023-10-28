@@ -12980,9 +12980,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -13218,14 +13215,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           self = this;
       this.editedItem.wages.forEach(function (x) {
         var i = self.wages_reports.indexOf(x);
-        x.staff_tips = fraction;
-        x.amount_owed = x.amount_owed + fraction;
+        x.staff_tips = fraction.toFixed(2);
+        x.amount_owed = (x.amount_owed + fraction).toFixed(2);
         self.wages_reports[i] = Object.assign({}, x);
       });
       this.wages_reports.forEach(function (w) {
         if (w.tips > 0) {
-          w.staff_tips = (w.tips * .77).toFixed(2);
-          w.amount_owed = (parseFloat(w.amount_owed) + parseFloat(w.staff_tips)).toFixed(2);
+          w.staff_tips = w.tips * .77;
+          w.amount_owed = parseFloat(w.amount_owed) + parseFloat(w.staff_tips);
+          w.amount_owed = w.amount_owed.toFixed(2);
+          w.staff_tips = w.staff_tips.toFixed(2);
         }
 
         return w;
@@ -48094,19 +48093,6 @@ var render = function() {
                             }
                           }
                         })
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.staff_tips",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        item.staff_tips
-                          ? _c("span", [
-                              _vm._v(_vm._s(item.staff_tips.toFixed(2)))
-                            ])
-                          : _vm._e()
                       ]
                     }
                   },
