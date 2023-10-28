@@ -269,9 +269,10 @@
 
                             <template v-if="item.category === 'tips'">
                               <v-list-item-content>
-                                <v-text-field v-if="item.name == 'Individual Tip'" v-model="item.notes" :rules="req"
-                                  label="Instructor's name"></v-text-field>
-
+                                  <v-select v-if="item.name == 'Individual Tip'" 
+                                  item-text="name" item-value="name"
+                                  v-model="item.notes" :items="instructors" :rules="req" label="Instructor's name"
+                                  ></v-select>
                                 <label v-else>Team Tip</label>
 
                               </v-list-item-content>
@@ -650,11 +651,19 @@ export default {
     if (this.merch.length == 0)
       this.$store.dispatch('fetchAllMerch')
 
-
+      if ( this.instructors.length == 0)
+        this.$store.dispatch('fetchInstructors')
   },
 
   computed: {
     ...mapState(['products', 'agents']),
+
+
+    instructors() {
+
+    return this.$store.getters.activeInstructors
+
+    },
 
     extrasLabel () {
       return !this.editedItem.code ? "Search for Merch, Addons,Team Tips Only, or Split Pack Payment"  : "Search for Merch, Addons, Tips for TI or the Team, or Split Pack Payment"

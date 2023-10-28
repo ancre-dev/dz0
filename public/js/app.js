@@ -6286,6 +6286,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -6432,8 +6433,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('fetchData');
     this.$store.dispatch('fetchAgents');
     if (this.merch.length == 0) this.$store.dispatch('fetchAllMerch');
+    if (this.instructors.length == 0) this.$store.dispatch('fetchInstructors');
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])(['products', 'agents'])), {}, {
+    instructors: function instructors() {
+      return this.$store.getters.activeInstructors;
+    },
     extrasLabel: function extrasLabel() {
       return !this.editedItem.code ? "Search for Merch, Addons,Team Tips Only, or Split Pack Payment" : "Search for Merch, Addons, Tips for TI or the Team, or Split Pack Payment";
     },
@@ -12859,6 +12864,9 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
 //
 //
 //
@@ -39410,9 +39418,15 @@ var render = function() {
                                                                         item.name ==
                                                                         "Individual Tip"
                                                                           ? _c(
-                                                                              "v-text-field",
+                                                                              "v-select",
                                                                               {
                                                                                 attrs: {
+                                                                                  "item-text":
+                                                                                    "name",
+                                                                                  "item-value":
+                                                                                    "name",
+                                                                                  items:
+                                                                                    _vm.instructors,
                                                                                   rules:
                                                                                     _vm.req,
                                                                                   label:
@@ -48080,6 +48094,19 @@ var render = function() {
                             }
                           }
                         })
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.staff_tips",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        item.staff_tips
+                          ? _c("span", [
+                              _vm._v(_vm._s(item.staff_tips.toFixed(2)))
+                            ])
+                          : _vm._e()
                       ]
                     }
                   },

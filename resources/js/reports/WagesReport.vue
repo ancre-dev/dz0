@@ -18,7 +18,10 @@
                 @input="select($event)"
                 ></v-simple-checkbox>
              </template>
-            
+             <template v-slot:item.staff_tips="{ item }">
+                
+                <span v-if="item.staff_tips">{{item.staff_tips.toFixed(2)}}</span>
+             </template>
                 <template v-slot:item.startDate="{ item }">
                     <span>
                         {{ new Date(item.startDate).toLocaleString("en-AU", {

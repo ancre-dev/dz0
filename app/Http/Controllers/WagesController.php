@@ -43,8 +43,8 @@ class WagesController extends Controller
 
         });
 
-           $q = "SELECT u.id as user_id, u.name, 
-            IFNULL(J.jumps, 0) as jumps, J.wc as wc1, J.wc2, J.tips, J.tips_cc, 
+           $q = "SELECT u.id as user_id, u.name, B.tips,  
+            IFNULL(J.jumps, 0) as jumps, J.wc as wc1, J.wc2, 
             IFNULL(PK.packs, 0) as packs, 
             IFNULL(completeLoads, 0) as loads, 
              ROUND(A.hrs,3) as hrs".$miscTasksCols.",
@@ -76,13 +76,11 @@ class WagesController extends Controller
 
             LEFT OUTER JOIN 
             (
-            SELECT COUNT(j.id) as jumps, i.user_id as user_id, SUM( IF(c.weight >= 210, 1, 0)) as wc, SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2, SUM(b.price) as tips, SUM(b.price)*.97 as tips_cc  
+            SELECT COUNT(j.id) as jumps, i.user_id as user_id, SUM( IF(c.weight >= 210, 1, 0)) as wc, SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2  
 
                 FROM jumps j 
                 LEFT JOIN customers c ON c.id = j.customer_id
                 LEFT JOIN instructors i ON i.id = j.instructor_id 
-                LEFT JOIN bills b ON b.customer_id = j.customer_id AND merch_id = 198 AND DATE(b.created_at) >= '".$filter->range[0]."' AND DATE(b.created_at) <= '".$filter->range[1]."'   
-                
                 WHERE DATE(startTime) >= '".$filter->range[0]."' AND DATE(startTime) <= '".$filter->range[1]."' AND j.status = 4 
                 GROUP BY i.user_id
                 
@@ -119,6 +117,14 @@ class WagesController extends Controller
             WHERE  t.type = 'auto'
             GROUP BY tu.user_id 
             ) AS T ON T.user_id = u.id 
+
+            LEFT JOIN
+
+            (SELECT SUM(b.price) as tips, notes 
+                from bills b WHERE merch_id = 198 AND 
+                 DATE(b.created_at) >= '".$filter->range[0]."' AND DATE(b.created_at) <= '".$filter->range[1]."'
+                GROUP BY b.notes
+            ) AS B on B.notes = u.name
 
             WHERE u.status = 1 AND u.id > 1"; //remove Jason :)
 
@@ -193,6 +199,8 @@ class WagesController extends Controller
 
                 return Wage::with('user','tasks')
                 ->where('workDate','=', $filter_date)
+                ->orderBy('user_id', 'DESC')
+                ->orderBy('startDate', 'DESC')
                 ->get();
 
         } else {
@@ -217,6 +225,7 @@ class WagesController extends Controller
                     ['workDate','>=', $filter->range[0]],
                     ['workDate','<=', $filter->range[1]]
                 ])
+                ->orderBy('user_id', 'DESC')
                 ->orderBy('workDate', 'DESC')
                 ->get();
 
