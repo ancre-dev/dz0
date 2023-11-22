@@ -123,6 +123,7 @@ class WagesController extends Controller
             (SELECT SUM(b.price) as tips, notes 
                 from bills b WHERE merch_id = 198 AND 
                  DATE(b.created_at) >= '".$filter->range[0]."' AND DATE(b.created_at) <= '".$filter->range[1]."'
+                 AND b.paymentStatus = 'paid'
                 GROUP BY b.notes
             ) AS B on B.notes = u.name
 

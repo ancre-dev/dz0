@@ -302,8 +302,8 @@ return this.userDetailId ? this.detail_wagesbyrange.filter(detail => detail.user
 
            this.wages_reports.forEach(w => {
             
-                if( w.tips > 0){
-                w.staff_tips = (w.tips * .77)
+                if( w.tips > 0) {
+                w.staff_tips = (w.tips * 0.97) - ((w.tips * 0.97) * 0.2)
                 w.amount_owed = parseFloat(w.amount_owed) + parseFloat(w.staff_tips)
                 w.amount_owed = w.amount_owed.toFixed(2)
                 w.staff_tips = w.staff_tips.toFixed(2)
@@ -397,7 +397,7 @@ return this.userDetailId ? this.detail_wagesbyrange.filter(detail => detail.user
 
             axios.put('/api/wages_reports/batchUpdate', {wages : edited_wages})
                     .then(response => {
-                        console.log(response)
+                       // console.log(response)
                         // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
                         this.close()
 

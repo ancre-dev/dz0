@@ -13221,7 +13221,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
       this.wages_reports.forEach(function (w) {
         if (w.tips > 0) {
-          w.staff_tips = w.tips * .77;
+          w.staff_tips = w.tips * 0.97 - w.tips * 0.97 * 0.2;
           w.amount_owed = parseFloat(w.amount_owed) + parseFloat(w.staff_tips);
           w.amount_owed = w.amount_owed.toFixed(2);
           w.staff_tips = w.staff_tips.toFixed(2);
@@ -13290,8 +13290,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       axios.put('/api/wages_reports/batchUpdate', {
         wages: edited_wages
       }).then(function (response) {
-        console.log(response); // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
-
+        // console.log(response)
+        // Object.assign(this.wages_reports[this.editedIndex], this.editedItem)
         _this4.close();
       })["catch"](function (err) {
         console.log(err);
