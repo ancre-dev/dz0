@@ -47,7 +47,7 @@ class JumpController extends Controller
             ->select(DB::raw('jumps.id, jumps.created_at as created, code, startTime, fullName, status'))
              ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
              ->whereDate('jumps.startTime', '!=', date('Y-m-d'))
-             ->where('jumps.status', '=', 1)
+             ->where('jumps.status', '<', 3)
              ->orderBy('jumps.created_at','DESC')
              ->limit(5)
              ->get();
