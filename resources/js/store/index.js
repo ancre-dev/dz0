@@ -95,7 +95,8 @@ export default new Vuex.Store({
         wages_reports: [],
         wages_reports_index: [],
         staff_tips:[],
-        detail_wagesbyrange :[]
+        detail_wagesbyrange :[],
+        recentJumps: []
     },
 
     mutations: {
@@ -243,6 +244,10 @@ export default new Vuex.Store({
 
         SET_CHECKEDIN(state, checkedin) {
             state.checkedin = checkedin;
+        },
+
+        SET_RECENTJUMPS(state, recentJumps) {
+            state.recentJumps = recentJumps;
         },
 
         SET_FLIGHTS(state, flights) {
@@ -524,6 +529,12 @@ export default new Vuex.Store({
             const rcheckedIn = await axios.get(`/api/jumps/checked-in`);
             const checkedin = rcheckedIn.data;
             commit("SET_CHECKEDIN", checkedin);
+        },
+
+        async getRecentlyAddedJumps({ commit }) {
+            const recentJumps = await axios.get(`/api/jumps/recent`);
+            const recent = recentJumps.data;
+            commit("SET_RECENTJUMPS", recent);
         },
 
         async getFlightsbyDate({ commit }, filter) {

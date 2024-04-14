@@ -225,7 +225,7 @@
 
 
                       <v-autocomplete @change="setItemValue" v-model="basket.billItems" :items="filteredMerch"
-                        :label="extrasLabel" item-text="name" item-value="id" multiple
+                        label="Search for Merch, Addons, Tips for TI or the Team, or Split Pack Payment" item-text="name" item-value="id" multiple
                         class="basket" :rules="req" hide-no-data prepend-icon="mdi-magnify" return-object>
                         <template v-slot:selection="data">
                           <template v-if="data.item.category === 'addons'">
@@ -415,6 +415,7 @@
 
       </v-col>
     </v-row>
+    <RecentlyAddedJumps /> 
   </v-main>
 </template>
 
@@ -501,6 +502,7 @@ import FilterMerch from '../components/FilterMerch.vue'
 import Purchased from '../components/Purchased.vue'
 import GroupPayment from '../components/GroupPayment.vue'
 import Bill from '../components/Bill.vue'
+import RecentlyAddedJumps from '../components/RecentlyAddedJumps.vue'
 
 export default {
   components: {
@@ -508,7 +510,8 @@ export default {
     FilterMerch,
     Purchased,
     Bill,
-    GroupPayment
+    GroupPayment,
+    RecentlyAddedJumps
   },
   data() {
     return {
@@ -576,7 +579,6 @@ export default {
         notes: '',
         code: '',
         prepaidBooking: false,
-        tips: 0,
 
         groupPayment: false,
         creditedItems: [],
@@ -665,9 +667,6 @@ export default {
 
     },
 
-    extrasLabel () {
-      return !this.editedItem.code ? "Search for Merch, Addons,Team Tips Only, or Split Pack Payment"  : "Search for Merch, Addons, Tips for TI or the Team, or Split Pack Payment"
-    },
 
 
     jumps() {
@@ -795,11 +794,12 @@ export default {
 
 
     filteredMerch() {
-     let filteredMerch =  this.$store.getters.filteredMerch
+      return this.$store.getters.filteredMerch
+    //  let filteredMerch =  this.$store.getters.filteredMerch
 
-      return !this.editedItem.code ? filteredMerch.filter((el) => {
-        return el.name !== 'Individual Tip'
-      }) : filteredMerch
+    //   return !this.editedItem.code ? filteredMerch.filter((el) => {
+    //     return el.name !== 'Individual Tip'
+    //   }) : filteredMerch
     },
 
 
@@ -1219,7 +1219,7 @@ export default {
 
             this.$store.dispatch('fetchData')
             this.checkIn(response.data[0])
-
+            this.$store.dispatch('getRecentlyAddedJumps')
 
             this.saved = true
 

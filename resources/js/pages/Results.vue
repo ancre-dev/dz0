@@ -253,7 +253,7 @@ export default {
       const index = this.results.indexOf(item)
 
 
-      confirm('Are you sure you want to Reschedule for today?') &&
+      confirm('Are you sure you want to Reschedule to today?') &&
         axios.put('/api/jumps/reschedule/' + item.id)
           .then(response => {
 

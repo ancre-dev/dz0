@@ -221,22 +221,15 @@ class ComponentController extends Controller
 
         foreach ($days as $day) {
            
-            //$dates[] = $day->format("Y-m-d");
-
             $lastOcurrance = $day->format("Y-m-d");
 
           }
 
-   // $lastOcurrance = end($dates);
     $last = new Carbon($lastOcurrance);
     $today = new Carbon($end);
 
 
 return  $last->addDays(180)->diffInDays($today);
-
-    
-        //return [$start, $interval, $end];
-       // return $plusInt;
 
     }
 

@@ -221,6 +221,10 @@ class WagesController extends Controller
 
         if (Bouncer::is($user)->a('admin') ) {
 
+            //DB::enableQueryLog(); // Enable query log            
+            
+            
+
                 return Wage::with('user','tasks')
                 ->where([
                     ['workDate','>=', $filter->range[0]],
@@ -229,6 +233,8 @@ class WagesController extends Controller
                 ->orderBy('user_id', 'DESC')
                 ->orderBy('workDate', 'DESC')
                 ->get();
+
+                 dd(DB::getQueryLog());
 
         } else {
 

@@ -21,18 +21,9 @@ class RigController extends Controller
      */
     public function index()
     {
-        //return Rig::with('components')->get();
-        //  DB::enableQueryLog(); // Enable query log
-
-        //$rigs = DB::table('rigs')
-        
-
-
-       //return 
-
-       //return DB::table('rigs')
+      
        return Rig::with('components')
-        //->leftJoin('rigs','rigs.id','=','components.rig_id')
+
         ->leftJoin('components','components.rig_id','=','rigs.id')
         ->leftJoin('component_types','component_types.id','=','components.component_type_id')
         ->orderBy('components.nextInspectionDate','ASC')
@@ -42,10 +33,6 @@ class RigController extends Controller
             DB::raw('MIN(components.jumpsLeft) as jumps_left'),
             ]);
 
-      //  return $rigs->load('components');
-
-
-        //dd(DB::getQueryLog());
     }
 
     /**

@@ -41,7 +41,23 @@ class JumpController extends Controller
                 $c->startTime = date("h:i A", strtotime($c->startTime));
             });
 
-         } else {
+         } else if ( $filter == 'recent' ) {
+
+            $customers = DB::table('customers')
+            ->select(DB::raw('jumps.id, jumps.created_at as created, code, startTime, fullName, status'))
+             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+             ->whereDate('jumps.startTime', '!=', date('Y-m-d'))
+             ->where('jumps.status', '=', 1)
+             ->orderBy('jumps.created_at','DESC')
+             ->limit(5)
+             ->get();
+             
+            //  collect($customers)->map(function ($c) {
+            //     $c->startTime = date("h:i A", strtotime($c->startTime));
+            //     $c->created = date("h:i A", strtotime($c->created));
+            // });
+         }
+         else {
 
             $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 

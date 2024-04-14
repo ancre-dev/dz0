@@ -335,7 +335,7 @@ return this.userDetailId ? this.detail_wagesbyrange.filter(detail => detail.user
 
             if (this.editedIndex > -1) {
 
-                this.save()
+             //   this.save()
 
             }
 
