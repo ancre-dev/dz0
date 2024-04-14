@@ -4638,6 +4638,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -36521,6 +36522,8 @@ var render = function() {
     "v-card",
     { staticClass: "mx-auto" },
     [
+      _c("v-subheader", [_vm._v("Last Added Jumps")]),
+      _vm._v(" "),
       _c("v-data-table", {
         attrs: {
           headers: _vm.headers,

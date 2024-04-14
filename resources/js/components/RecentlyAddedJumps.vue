@@ -1,5 +1,6 @@
 <template>
     <v-card class="mx-auto">
+      <v-subheader>Last Added Jumps</v-subheader>
       <v-data-table :headers="headers" :items="recentJumps" :items-per-page="30">
 
         <template v-slot:item.startTime="{ item }">
