@@ -388,7 +388,7 @@
 
             <template v-slot:item.actions="{ item }">
 
-              <v-btn v-if="item.group == 0" icon color="primary" class="mx-2" @click="checkIn(item)">
+              <v-btn icon color="primary" class="mx-2" @click="checkIn(item)">
                 <v-icon>mdi-account-check</v-icon>
               </v-btn>
 
