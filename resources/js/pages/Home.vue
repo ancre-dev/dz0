@@ -391,7 +391,6 @@
               <v-btn icon color="primary" class="mx-2" @click="checkIn(item)">
                 <v-icon>mdi-account-check</v-icon>
               </v-btn>
-
             </template>
 
 
