@@ -20,10 +20,10 @@ class InstructorController extends Controller
     public function index()
     {
         if (Bouncer::is(Auth::user())->an('instructor')) {
-            
+
             return Instructor::where('user_id','=', Auth::user()->id)->get();
         } else {
-        return Instructor::orderBy('status','DESC')->orderBy('created_at','DESC')->get();
+        return Instructor::orderBy('status','DESC')->orderBy('name','ASC')->get();
         }
     }
 
@@ -51,7 +51,7 @@ class InstructorController extends Controller
     public function show($id)
     {
 
-    
+
     }
 
 
@@ -70,18 +70,18 @@ class InstructorController extends Controller
         $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps,
             SUM( IF(c.weight >= 210, 1, 0)) as wc,
             SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2
-                            
+
             FROM jumps j
             LEFT join customers c ON j.customer_id = c.id
             INNER JOIN instructors i ON j.instructor_id = i.id
-            
-        WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4 
-        '.$filterLoggedInInstructor.' 
+
+        WHERE date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and j.status = 4
+        '.$filterLoggedInInstructor.'
         GROUP BY date(j.startTime), j.instructor_id
         ORDER BY i.name, j.startTime DESC';
 
 //DB::enableQueryLog(); // Enable query log
-            
+
         $detail = DB::select( DB::raw($query));
 //dd(DB::getQueryLog());
 
@@ -116,7 +116,7 @@ class InstructorController extends Controller
         $instructor = Instructor::find($id);
          $instructor->update(['status' => $request->status]);
 
-         
+
          return $instructor;
     }
 

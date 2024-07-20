@@ -51,7 +51,7 @@ class JumpController extends Controller
              ->orderBy('jumps.created_at','DESC')
              ->limit(5)
              ->get();
-             
+
             //  collect($customers)->map(function ($c) {
             //     $c->startTime = date("h:i A", strtotime($c->startTime));
             //     $c->created = date("h:i A", strtotime($c->created));
@@ -72,12 +72,12 @@ class JumpController extends Controller
             ->whereRaw("DATE(startTime) between '".$filter->range[0]."' and '".$filter->range[1]."'")
             ->orderByDesc('startTime')
             ->get([DB::raw('jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, customers.fullName, customers.weight, jumps.code, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future, pilots.name as pilot, instructors.name as instructor, jumps.instructor_id, flights.number as loadNum, flights.notes as loadNotes')]);
-            
+
 
 //dd(DB::getQueryLog());
 
         }
- 
+
 
         return $customers;
     }
@@ -95,8 +95,8 @@ class JumpController extends Controller
                     ->whereIn('id', $request->all())
               ->update(['status' => 3, 'flight_id' => $id]);
 
-        
-        
+
+
          return $this->getJson($id);
     }
 
@@ -146,16 +146,16 @@ class JumpController extends Controller
            ->select(DB::raw('jumps.id as jumpId, customers.id as customer_id, flight_id as flightId, instructor_id as instructorId, code, startTime, fullName, customers.weight as customerW, instructors.name as instructorName, instructors.weight as instructorW'))
             ->leftJoin('customers', 'customers.id', '=', 'jumps.customer_id')
             ->leftJoin('instructors', 'instructors.id', '=', 'jumps.instructor_id')
-            
+
             ->where('jumps.flight_id', $id)
-            ->orderBy('startTime','ASC')
+            ->orderBy('instructorName','ASC')
             ->get()->toJson();
 
 
         $f = DB::table('flights')
                     ->where('id', '=', $id)
         ->update(['assigned_jumps' => $jumps]);
-        
+
          return $jumps;
 
     }
@@ -178,7 +178,7 @@ class JumpController extends Controller
 
 
          foreach ( $jump_fields as $j ) {
-         
+
            $jump->$j = $request->$j;
            if ($j == 'price' && !$request->$j) {
             $jump->$j = 0;
@@ -186,7 +186,7 @@ class JumpController extends Controller
        }
 
 
-        
+
         $newcustomer = $customer->jumps()->save($jump);
 
 
@@ -198,12 +198,12 @@ class JumpController extends Controller
 
             collect($new)->map(function ($c) {
                 $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
-                
+
             });
        // $new->startTime = date("Y-m-d\TH:i:s", strtotime($new->startTime));
         return $new;
-            
-        
+
+
     }
 
     /**
@@ -231,38 +231,38 @@ class JumpController extends Controller
 
 
         $customer = Customer::find($request->customer_id);
-        
-        
+
+
 
         foreach ($customer->getFillable() as $field) {
 
 
             if (array_key_exists($field, $request->all())) {
 
-                
 
-                if ($request->$field !== NULL) { 
+
+                if ($request->$field !== NULL) {
                     $jump->customer->$field = $request->$field;
 
                 }
 
-               
+
             }
         }
 
         foreach ($jump->getFillable() as $field) {
 
             if ($field != "client_id") $jump->$field = $request->$field;
-            
-            
+
+
         }
 
 
         $jump->push();
         return $jump;
 
-            
-            
+
+
     }
 
 
@@ -303,24 +303,24 @@ class JumpController extends Controller
                 $to = date($range->end . " 23:59:59");
 
 
-                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future 
+                  $q = '(SELECT jumps.id, jumps.startTime, jumps.status, jumps.paymentMethod, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
-left join merches on merches.id = bills.merch_id AND merches.category != "pckg" 
-WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
+left join merches on merches.id = bills.merch_id AND merches.category != "pckg"
+WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE()
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) DESC)
 UNION
-(SELECT jumps.id,  jumps.startTime,jumps.status, jumps.paymentMethod, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future 
+(SELECT jumps.id,  jumps.startTime,jumps.status, jumps.paymentMethod, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes, IF(  date(startTime) > CURDATE(), true, false) as future
 FROM `customers`
-LEFT JOIN jumps ON  jumps.customer_id = customers.id 
-WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE() 
+LEFT JOIN jumps ON  jumps.customer_id = customers.id
+WHERE date(startTime) between "'.$from.'" and "'.$to.'" AND date(startTime) != CURDATE()
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) DESC)';
 
 
- 
+
             $jumps = DB::select( DB::raw($q));
             $jumps = collect($jumps)->unique('id');
 //DB::enableQueryLog(); // Enable query log
@@ -338,7 +338,7 @@ GROUP BY jumps.id
                 ->where('status', '!=', 1)
                 ->orderBy('fullName','DESC')
                 ->get(['customers.id as customer_id','jumps.id', 'customers.*','jumps.*']);
-            
+
             default:
 
 
@@ -351,26 +351,26 @@ GROUP BY jumps.id
             ->orderBy('fullName','DESC')
             ->get();
 
-                
+
                 break;
         }
-        
-         
+
+
 
          } else {
 
 
 
-            $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes  
+            $q = '(SELECT jumps.id, jumps.startTime, jumps.status, customers.id as customer_id, GROUP_CONCAT(bills.merch_id) as billItems, customers.fullName, jumps.code, GROUP_CONCAT(merches.name) as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 left JOIN bills ON bills.customer_id = customers.id
-left join merches on merches.id = bills.merch_id AND merches.category != "pckg" 
+left join merches on merches.id = bills.merch_id AND merches.category != "pckg"
 WHERE date(startTime) < CURDATE()
 GROUP BY bills.customer_id
 ORDER BY DATE(jumps.startTime) ASC LIMIT 30)
 UNION
-(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes  
+(SELECT jumps.id,  jumps.startTime,jumps.status, customers.id as customer_id, NULL as billItems, customers.fullName, jumps.code, NULL as names, IF( jumps.status < 4 && date(startTime) < CURDATE(), true, false) as incomplete, transport, creationAgent, jumps.notes
 FROM `customers`
 LEFT JOIN jumps ON  jumps.customer_id = customers.id
 
@@ -390,14 +390,14 @@ dd(DB::getQueryLog());
     }
 
 
-    public function reschedule($id) { 
+    public function reschedule($id) {
 
 
         $d = date('Y-m-d H:i:s');
         $jump = Jump::find($id);
 
         $status =  1;
-        
+
         $customer = Customer::find($jump->customer_id);
 
 
@@ -422,7 +422,7 @@ dd(DB::getQueryLog());
         ]);
 
         return $jump;
-               
+
 
     }
 
@@ -430,7 +430,7 @@ dd(DB::getQueryLog());
 
 
 
-    public function cancel($id) { 
+    public function cancel($id) {
 
         $jump = Jump::find($id);
         $jump->update([
@@ -450,7 +450,7 @@ dd(DB::getQueryLog());
 
           $pckg_cols = "IF(jumps.creationAgent IS NULL, 'Direct', jumps.creationAgent ) as agentName,";
 
-         $pckgs->each(function($p) use (&$pckg_cols){ 
+         $pckgs->each(function($p) use (&$pckg_cols){
           $pckg_cols =  $pckg_cols .
           "SUM(IF(jumps.code = '". $p->code ."', 1, 0)) as '".$p->code."', " .
           "SUM(IF(jumps.code = '". $p->code ."', jumps.price, 0)) as '".$p->code."$', ";
@@ -464,7 +464,7 @@ dd(DB::getQueryLog());
               ->groupBy('jumps.creationAgent')
               ->orderBy('jumps.creationAgent','ASC')
               ->whereRaw('date(startTime) >= "'.$filter->range[0].'" AND date(startTime) <= "'.$filter->range[1].'" and jumps.status = 4')
-              ->get([DB::raw($pckg_cols)]); 
+              ->get([DB::raw($pckg_cols)]);
 
 //dd(DB::getQueryLog());
         return collect($jumps);
@@ -477,11 +477,11 @@ dd(DB::getQueryLog());
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
 
-        $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps, 
+        $query = 'SELECT i.name, COUNT(j.instructor_id) as jumps,
 
             SUM( IF(c.weight >= 210, 1, 0)) as wc,
             SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2
-                            
+
             FROM jumps j
             LEFT join customers c ON j.customer_id = c.id
             INNER JOIN instructors i ON j.instructor_id = i.id
@@ -506,14 +506,14 @@ dd(DB::getQueryLog());
         //date_default_timezone_set('America/Phoenix');
         $filter = json_decode($request->filter);
 
-        
+
         $currentYear = date('Y');
-        
+
         $year = $filter && isset($filter->year)? $filter->year : $currentYear;
 
-        return $filter->range; die();   
+        return $filter->range; die();
 
- 
+
       if ($filter->type == "instructors") {
 
         $query = 'SELECT WEEK(startTime) AS week, COUNT(j.instructor_id) as jumps,
@@ -524,14 +524,14 @@ dd(DB::getQueryLog());
         WHERE YEAR(startTime) = '.$year.' and j.status = 4 AND j.instructor_id = '.$filter->id.'
         ORDER BY WEEK(startTime, 0) DESC';
 
-     
+
 
       } else {
 
 
         $products = $this->getProducts();
         $sql_colum = 'SUM( IF(productId = PRODUCTID, 1, 0) ) as CODE ';
-        
+
 
         $colums = array();
 
@@ -539,15 +539,15 @@ dd(DB::getQueryLog());
 
             $p = '"'. $p .'"';
             $val =  '"'. $val .'"';
-            
+
              $col = str_replace('PRODUCTID', $p, $sql_colum);
              $col = str_replace('CODE', $val , $col);
             $columns[] = $col;
 
-        } 
+        }
 
 
-        //GROUP_CONCAT(bookingNumber), 
+        //GROUP_CONCAT(bookingNumber),
      $query = 'SELECT WEEK(startTime, 0) AS week, '. implode(', ', $columns) .' FROM `jumps` j  WHERE status = 3 AND YEAR(startTime) = "'.$year.'" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
 
 
@@ -560,13 +560,13 @@ dd(DB::getQueryLog());
 
 
          foreach ($totals as $t ) {
-             
+
             $w = $t->week + 1;
 
              $range = $this->getStartAndEndDate($w, $filter->year);
 
              if ($filter->type == 'instructors') $t->detail = $w;
-             
+
              $t->week = $range['week_start'] . " - " . $range['week_end'];
 
          }
@@ -591,7 +591,7 @@ dd(DB::getQueryLog());
             foreach ($products as $val) {
 
                 $p[$val->productId] = $val->code;
-                
+
             }
 
         return $p;

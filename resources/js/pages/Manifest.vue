@@ -1,6 +1,6 @@
 <template>
   <v-container>
-        <v-toolbar 
+        <v-toolbar
           color="white"
           flat class="fixed-bar"
         >
@@ -9,25 +9,25 @@
           :content="landedloads.length"
           :value="landedloads.length"
         >
-        <v-btn :disabled="landedloads.length == 0" @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon> Minified</v-btn>
+        <v-btn :disabled="landedloads.length === 0" @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon>Landed</v-btn>
         </v-badge>
+
           <v-spacer></v-spacer>
-    
-          <v-btn :disabled="!viewingToday" @click="dialog = true" color="primary"><v-icon>mdi-plus</v-icon> Add Load</v-btn>
-          
-          
-    
+
+            <v-btn :disabled="flights.length === 0" @click="listView = !listView"><v-icon>mdi-format-list-numbered</v-icon></v-btn>
+          <v-btn :disabled="!viewingToday" @click="dialog = true" color="primary"><v-icon>mdi-plus</v-icon>Add </v-btn>
         </v-toolbar>
+      <ManifestbyInstructorView v-if="listView" :flights="flights"  />
        <v-bottom-sheet v-model="landedLoadsSheet">
-  
+
           <v-list>
             <v-subheader>Click on a Load to view it</v-subheader>
-            <v-list-item 
+            <v-list-item
               v-for="f in landedloads"
               :key="f.number"
               @click="maximize(f.id)"
             >
-              
+
                 <v-list-item-avatar>
                   <v-avatar  :color="getColor(f.status)"
                     tile
@@ -37,11 +37,8 @@
                   </v-avatar>
                 </v-list-item-avatar>
         <v-list-item-content>
-
-          
-
               <v-col cols="12"
-      
+
         md="6">
                 <ul class="load-summary">
                   <li>{{f.pilotName}}</li>
@@ -49,54 +46,51 @@
 
                   <li>Landed: {{f.land_time}}</li>
                   <li>{{ f.assigned_jumps ?
-                              
-                              
+
+
                     sum(f.assigned_jumps,'instructorW') + sum(f.assigned_jumps,'customerW') + f.pilotWeight : f.pilotWeight }} lb
                   </li>
-                  
                   </ul>
-                </ul>
               </v-col>
               <v-col cols="12" md="6">
 
-                <v-chip-group 
-                    column :class="{ landed_group : f.status == 4 || f.status < 1 }"
+                <v-chip-group
+                    column :class="{ landed_group : f.status === 4 || f.status < 1 }"
                     active-class="primary--text"
                   >
                     <v-chip :disabled="true"  v-for="(assigned_jump, j) in f.assigned_jumps" :key="assigned_jump.jumpId"
-                  
+
                               >
                       <span>
                         <strong>{{assigned_jump.code}}</strong>
-                            {{ assigned_jump.fullName }}  </br>
-                            {{ assigned_jump.instructorName }} 
+                            {{ assigned_jump.fullName }}  <br>
+                            {{ assigned_jump.instructorName }}
                       </span>
-                             
+
                     </v-chip>
                 </v-chip-group>
-                             
+
               </v-col>
         </v-list-item-content>
-              
+
             </v-list-item>
           </v-list>
         </v-bottom-sheet>
-  
 
-    <v-row>      
+
+    <v-row>
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-                  
+
                   <v-card color="lighten-1">
-                      
-                              
+
+
                       <v-card-text>
                           <v-container>
                               <v-row>
                                   <v-form @submit.prevent="save" ref="form" v-model="valid" class="row">
 
-
                                     <v-col  cols="12" md="6">
-                                       
+
                                           <v-select
                                           v-model="editedItem.plain_id"
                                           :items="plains"
@@ -106,13 +100,13 @@
                                           item-value="id"
                                           :value="editedItem.plain_id"
                                           persistent-hint
-                                          
+
                                           outlined
                                           hide-details
                                           :rules="plainRules"
                                         ></v-select>
-                                
-                                      
+
+
                                     </v-col>
 
 
@@ -129,7 +123,7 @@
                                                 item-value="id"
                                                 :value="editedItem.pilot_id"
                                                 persistent-hint
-                                                
+
                                                 outlined
                                                 hide-details
                                                 :rules="pilotRules"
@@ -140,7 +134,7 @@
 
 
                                   <v-text-field label="Notes" v-model="editedItem.notes"></v-text-field>
-                                      
+
                                   </v-form>
                               </v-row>
                           </v-container>
@@ -154,7 +148,7 @@
               </v-dialog>
     </v-row>
 
-    <v-row>
+    <v-row v-if="!listView">
       <v-dialog color="white" v-model="selectInstructorBox" @keydown.esc="selectInstructorBox = false" persistent max-width="600px">
         <v-card>
 
@@ -164,7 +158,7 @@
                       <v-card-text>
                         <strong>{{jump.code}}</strong>
                         <span> {{jump.fullName }} <small>({{jump.customerW}})</small></span>
-                                  
+
                                     <v-select
                                     v-model="jump.selectedInstructor"
                                         :items="filteredInstructors"
@@ -196,11 +190,11 @@
           outlined
           tile
         >
-      
+
         <v-list-item-group v-model="selectedJumps">
             <template v-for="(item, i) in checkedin">
                   <v-list-item
-                    
+
                     :key="`item-${i}`"
                     :value="item.id"
                     active-class="cyan lighten-3"
@@ -209,25 +203,25 @@
                     <div>
                       <em>{{item.code}}</em>
                       <span> {{item.fullName }} <small>({{item.customerW}})</small></span>
-        
+
                       <span v-if="item.instructorName !== null" class="instructorName">{{ item.instructorName }} <small>({{ item.instructorW }})</small>
-        
-                        <v-btn 
+
+                        <v-btn
                                     @click="removeInstructor(item)"
                                     small
                                     icon
                                     depressed
                                   >
-                                    
+
                                     <v-icon>mdi-close</v-icon>
                                   </v-btn>
-        
+
                       </span>
                     </div>
             </v-list-item>
             </template>
           </v-list-item-group>
-      
+
 
 
         </v-card>
@@ -235,7 +229,7 @@
               <v-snackbar
                 v-model="snackbar"
               >
-                {{ snackbartext }} 
+                {{ snackbartext }}
 
                 <template v-slot:action="{ attrs }">
                   <v-btn
@@ -260,15 +254,15 @@
           outlined
           tile
         >
-          
+
           <v-item-group v-model="activeLoad">
             <v-row>
-             
+
                 <v-col v-for="(flight, f) in flights"
                 :key="`flight-${f}`"
                   :value="flight.id"
-                  
-                
+
+
                 cols="12"
                 md="6"
                 sm="6"
@@ -277,109 +271,111 @@
               >
 
               <v-item v-slot:default="{ active, toggle }">
-                
+
                   <v-card :color="active ? 'cyan lighten-5' : ''"
                     class="pa-2"
                     tile
                      @click="toggle"
                   >
-                  
+
                         <v-app-bar :color="getColor(flight.status)" class="load-title" flat>
-                          
+
                           <v-toolbar-title>
-                            <span class="text">LOAD</span> {{flight.number}} 
+                            <span class="text">LOAD</span> {{flight.number}}
                           </v-toolbar-title>
                           <v-spacer></v-spacer>
-                          
-                          <v-btn small icon class="white--text" 
-                          v-if="flight.status == 4 && checkGate('load-undo')" icon @click="unland(flight.id)"><v-icon>mdi-undo-variant</v-icon></v-btn>
 
-                          <v-btn small icon class="white--text" v-if="flight.status == 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
-                    
+                          <v-btn small class="white--text"
+                          v-if="flight.status === 4 && checkGate('load-undo')" icon @click="unland(flight.id)"><v-icon>mdi-undo-variant</v-icon></v-btn>
+
+                          <v-btn small class="white--text" v-if="flight.status === 4" icon @click="hide(flight)"><v-icon>mdi-window-minimize</v-icon></v-btn>
+
                           <v-btn v-if="flight.status <= 3 && flight.status > 0"  small class="ma-2" @click="cancel(flight.id)">
                           <v-icon left>mdi-airplane-off</v-icon> Cancel
                         </v-btn>
-                        <StatusChip v-if="flight.status != 2 && flight.status < 3" :status="flight.status" />
+                        <StatusChip v-if="flight.status !== 2 && flight.status < 3" :status="flight.status" />
                         </v-app-bar>
-                      
+
                       <v-row>
                           <v-col cols="6" md="6" class="load_info">
                             <span class="aircraft">{{flight.aircraft}}</span>
                             <span class="pilot">{{flight.pilotName}} <small>{{flight.pilotWeight}}</small></span>
                           </v-col>
-                  
+
                           <v-col cols="6" md="6">
-                  
+
                             <v-btn :disabled="!viewingToday" v-if="flight.status < 3 && flight.status > 0 && flight.assigned_jumps !== null && flight.assigned_jumps.length > 0" small color="green" text-color="white"
-                            @click="depart(flight.id)"  
+                            @click="depart(flight.id)"
                             >
                               <v-icon>mdi-airplane-takeoff</v-icon> Depart
                             </v-btn>
                             <time v-else class="depart">{{flight.departed_time ? flight.departed_time : ' --:--'}}</time>
-                            
-                            <v-btn :loading="sendingEmail" :disabled="!viewingToday " @click="land(flight.id)" v-if="flight.status == 3" small color="green lighten-5" text-color="light-green darken-4">
+
+                            <v-btn :loading="sendingEmail" :disabled="!viewingToday " @click="land(flight.id)" v-if="flight.status === 3" small color="green lighten-5" text-color="light-green darken-4">
                               <v-icon>mdi-airplane-landing</v-icon> Land
                             </v-btn>
-                            <time v-else-if="flight.status == 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
+                            <time v-else-if="flight.status === 4" class="land">{{flight.land_time ? flight.land_time : ' --:--' }}</time>
                           </v-col>
-                  
+
                          <v-col @click="dropJump(flight)">
-                             <v-chip-group 
-                              column :class="{ landed_group : flight.status == 4 || flight.status < 1 }"
+                             <v-chip-group
+                              column :class="{ landed_group : flight.status === 4 || flight.status < 1 }"
                               active-class="primary--text"
-                              
+
                                                      >
                               <v-chip :disabled="!viewingToday" close  v-for="(assigned_jump, j) in flight.assigned_jumps" :key="assigned_jump.jumpId"
-                  
+
                               @click:close="remove_jump(flight.id, assigned_jump.jumpId, f)"
                               >
                                 <span>  <strong>{{assigned_jump.code}}</strong>
-                                  {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> </br>
+                                  {{ assigned_jump.fullName }} <small>{{ assigned_jump.customerW }}</small> <br>
                                     {{ assigned_jump.instructorName }} <small>{{ assigned_jump.instructorW }}</small>
-                                
+
                                 </span>
-                             
+
                               </v-chip>
                               </v-chip-group>
                            </v-col>
                       </v-row>
-                  
+
                     <v-row>
                       <v-col>
                         <p><strong>Notes:</strong> {{flight.notes}} <v-btn :disabled="!viewingToday && !checkGate('load-undo')" icon depressed small @click="edit(flight)">
-                              <v-icon center>mdi-pencil</v-icon> 
+                              <v-icon center>mdi-pencil</v-icon>
                             </v-btn ></p>
                       </v-col>
                     </v-row>
-                  
+
                     <v-card-actions>
-                      
-                        Total Weight: {{ 
-                        
+
+                        Total Weight: {{
+
                         flight.assigned_jumps ?
-                        
-                        
+
+
                         sum(flight.assigned_jumps,'instructorW') + sum(flight.assigned_jumps,'customerW') + flight.pilotWeight : flight.pilotWeight
                                         }}
                           <v-spacer></v-spacer>
-                          <v-btn v-if="flight.status == 1 && (flight.assigned_jumps === null || flight.assigned_jumps.length === 0)" small class="red--text"
+                          <v-btn v-if="flight.status === 1 && (flight.assigned_jumps === null || flight.assigned_jumps.length === 0)" small class="red--text"
                           @click="del(flight.id)"><v-icon>mdi-delete-forever</v-icon> Delete</v-btn>
                     </v-card-actions>
-                  
+
                   </v-card>
-                
+
               </v-item>
-          
+
               </v-col>
-              
-        </v-row>    
+
+        </v-row>
 
           </v-item-group>
 
         </v-card>
       </v-col>
     </v-row>
+
     <DayPicker @reloadData="loadData"/>
+
   </v-container>
 
 </template>
@@ -394,7 +390,7 @@
 .load-summary { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 1em }
 
 .v-card .v-list-item div {
-  list-style: none; text-align: left; padding-left: 0; width: 100% } 
+  list-style: none; text-align: left; padding-left: 0; width: 100% }
 
 .v-list-item em { font-weight: bold; font-style: normal;  float: left; margin-right: 1%; }
 
@@ -488,7 +484,7 @@ h4 { text-align: right; }
   display: block;
   opacity: 1;
   visibility: visible;
-  
+
 }
 </style>
 
@@ -496,21 +492,22 @@ h4 { text-align: right; }
 import { mapState, mapActions } from 'vuex'
 import StatusChip from '../components/StatusChip.vue'
 import DayPicker from '../components/DayPicker.vue'
+import ManifestbyInstructorView from "../components/ManifestbyInstructorView.vue";
 
   export default {
-    components: {   
+    components: {
 
-      StatusChip, DayPicker
+      StatusChip, DayPicker, ManifestbyInstructorView
     },
         data() {
             return {
 
               dialog: false,
               selectInstructorBox: false,
+              listView: false,
               //Form:
                 valid : true,
                 validInstructor : false,
-                editedIndex: -1,
 
                 pilotRules:[
                         v => !!v || 'A Pilot must be selected',
@@ -522,11 +519,11 @@ import DayPicker from '../components/DayPicker.vue'
                         v => !!v || 'Please select an Instructor',
                       ],
 
-                
+
                 editedIndex: -1,
                 editedItem: {
                   number : 0,
-                  
+
                   plain_id : 0,
                   pilot_id : 0,
                   status : 1,
@@ -538,11 +535,11 @@ import DayPicker from '../components/DayPicker.vue'
                   notes : '',
                   assigned_jumps : [],
                   expand : true
-                  
+
                 },
 
                 selectedJumps : null,
-                activeLoad : null, 
+                activeLoad : null,
                 selectedFlight : null,
                 flightInstructorsIDs : [],
 
@@ -571,18 +568,18 @@ import DayPicker from '../components/DayPicker.vue'
             this.$store.dispatch('fetchManifestData')
             this.$store.dispatch('reloadManifest')
             this.$store.dispatch('reloadCheckedIn')
-            
-            if ( this.instructors.length == 0)
+
+            if ( this.instructors.length === 0)
             this.$store.dispatch('fetchInstructors')
 
-            
+
         },
-        
+
         computed : {
 
             ...mapState(['checkedin']),
             ...mapState(['plains']),
-            
+
 
             pilots() {
               return this.$store.getters.activePilots
@@ -595,16 +592,16 @@ import DayPicker from '../components/DayPicker.vue'
               return this.$store.getters.activeInstructors
 
             },
-            
+
 
             flights() {
 
               const viewingToday = this.viewingToday
               this.$store.state.flights.forEach(function (f) {
 
-                  if ( (f.status != 4 && viewingToday) || !viewingToday )
+                  if ( (f.status !== 4 && viewingToday) || !viewingToday )
                   f.expand = true
-                
+
                 })
 
               return this.$store.state.flights
@@ -613,25 +610,25 @@ import DayPicker from '../components/DayPicker.vue'
 
 
             landedloads () {
-              
+
                 const viewingToday = this.viewingToday
                return this.flights.filter(function(f) {
-                return f.status == 4 && viewingToday
-                  
-              }) 
+                return f.status === 4 && viewingToday
+
+              })
 
 
             },
 
 
             filteredInstructors() {
-              return this.instructors.filter((el) => { 
-                
+              return this.instructors.filter((el) => {
+
                 return !this.flightInstructorsIDs.includes(el.id)
               })
             },
 
-           
+
         },
 
         watch: {
@@ -640,7 +637,7 @@ import DayPicker from '../components/DayPicker.vue'
             val || this.close()
             },
 
-         
+
         },
 
 
@@ -652,12 +649,12 @@ import DayPicker from '../components/DayPicker.vue'
           dropJump(flight) {
 
 
-            if ( flight.status != 1 && flight.status != 3 ) {
+            if ( flight.status !== 1 && flight.status !== 3 ) {
               this.snackbartext = 'Select a working Load'
               this.snackbar = true;
                           return
             }
-             
+
 
             if ( typeof this.selectedJumps !== 'undefined' && this.selectedJumps !== null ) {
               //console.log("this.selectedJumps", this.selectedJumps)
@@ -671,7 +668,7 @@ import DayPicker from '../components/DayPicker.vue'
 
                 if ( this.jump.instructorName === null ) {
 
-                      this.jump.flightId =  flight.id 
+                      this.jump.flightId =  flight.id
                       this.selectInstructorBox = true
 
                       if (assignedJumps.length > 0 ) {
@@ -698,7 +695,7 @@ import DayPicker from '../components/DayPicker.vue'
 
             }
 
-              
+
 
 
             }
@@ -717,11 +714,11 @@ import DayPicker from '../components/DayPicker.vue'
 
                   return "yellow darken-2"
 
-                  if ( status == 3 )
+                  if ( status === 3 )
 
                   return "green darken-2"
 
-                if ( status == 4 )
+                if ( status === 4 )
 
                   return "blue"
 
@@ -760,7 +757,7 @@ import DayPicker from '../components/DayPicker.vue'
                 this.$nextTick(() => {
 
                   this.jump = Object.assign({}, this.defaultItem)
-                  
+
 
                 })
 
@@ -830,13 +827,13 @@ import DayPicker from '../components/DayPicker.vue'
                           this.$store.dispatch('getFlightsbyDate','today').then(() => {
                               this.close()
                             });
-                            
+
                         })
                         .catch( err => {
                             console.log( err )
                         })
 
-                  
+
                 } else {
 
 
@@ -852,13 +849,13 @@ import DayPicker from '../components/DayPicker.vue'
                             this.$store.dispatch('getFlightsbyDate','today').then(() => {
                                   this.close()
                                 })
-                            
+
                         })
                         .catch( err => {
                             console.log( err )
                         })
                     })
-                  
+
                 }
 
           },
@@ -889,10 +886,10 @@ import DayPicker from '../components/DayPicker.vue'
 
                               this.selectedJumps = index;
                               });
-                            
 
-                      
-                        
+
+
+
                     })
                     .catch( err => {
                         console.log( err )
@@ -921,7 +918,7 @@ import DayPicker from '../components/DayPicker.vue'
                 axios.put('/api/flights/land/' + flightId)
                         .then( response => {
 
-                            
+
                             const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
                             this.$store.state.flights[index].status = 4
@@ -942,7 +939,7 @@ import DayPicker from '../components/DayPicker.vue'
                 axios.put('/api/flights/unland/' + flightId)
                         .then( response => {
 
-                            
+
                             const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
                             this.$store.state.flights[index].status = 3
@@ -959,12 +956,12 @@ import DayPicker from '../components/DayPicker.vue'
 
               cancel(flightId) {
 
-                confirm('Are you sure you want to cancel this Load?') && 
+                confirm('Are you sure you want to cancel this Load?') &&
 
                 axios.put('/api/flights/cancel/' + flightId)
                         .then( response => {
 
-                            
+
                             const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
 
                             // console.log(index)
@@ -982,9 +979,9 @@ import DayPicker from '../components/DayPicker.vue'
 
 
               del(flightId) {
-                
 
-                confirm('Are you sure you want to delete this Load? This action can not be undone') && 
+
+                confirm('Are you sure you want to delete this Load? This action can not be undone') &&
 
                 axios.delete('/api/flights/' + flightId)
                         .then( response => {
@@ -1003,7 +1000,7 @@ import DayPicker from '../components/DayPicker.vue'
 
                 flight.expand = false
 
-                //if ("this.viewingToday")            
+                //if ("this.viewingToday")
                 this.landedloads.push(flight)
 
               },
@@ -1026,15 +1023,15 @@ import DayPicker from '../components/DayPicker.vue'
 
 
                 const date = new Date(day + "T00:00:00")
-                
+
                 this.viewingToday = date.isToday() ? true : false
                 this.$store.dispatch('getFlightsbyDate', day)
-                
+
                 this.viewJumpersList = false
                 this.selectedJumps = null
 
-          }, 
-            
+          },
+
         }
     }
 </script>
