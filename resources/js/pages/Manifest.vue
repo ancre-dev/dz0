@@ -148,7 +148,7 @@
               </v-dialog>
     </v-row>
 
-    <v-row>
+    <v-row v-if="!listView">
       <v-dialog color="white" v-model="selectInstructorBox" @keydown.esc="selectInstructorBox = false" persistent max-width="600px">
         <v-card>
 
