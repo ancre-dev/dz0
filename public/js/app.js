@@ -3848,15 +3848,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['flights'],
   computed: {
     instructorNames: function instructorNames() {
       return this.$store.getters.activeInstructors.map(function (instructor) {
-        return instructor.name.toUpperCase();
+        return instructor.name;
       });
     },
     formattedFlights: function formattedFlights() {
@@ -3872,11 +3869,17 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     headers: function headers() {
-      var allHeadears = this.getHeaders(this.formattedFlights);
-      var listHeaders = ['NUMBER'].concat(this.instructorNames);
-      return allHeadears.filter(function (header) {
-        return listHeaders.includes(header.text);
+      var headers = [{
+        text: 'LOAD',
+        value: 'number'
+      }];
+      this.instructorNames.forEach(function (i) {
+        headers.push({
+          text: i.toUpperCase(),
+          value: i
+        });
       });
+      return headers;
     }
   }
 });
@@ -7691,27 +7694,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -35513,7 +35495,12 @@ var render = function() {
     "div",
     [
       _c("v-data-table", {
-        attrs: { headers: _vm.headers, items: _vm.formattedFlights }
+        staticClass: "no-footer-table list-view",
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.formattedFlights,
+          "items-per-page": -1
+        }
       })
     ],
     1
@@ -41082,35 +41069,37 @@ var render = function() {
         "v-toolbar",
         { staticClass: "fixed-bar", attrs: { color: "white", flat: "" } },
         [
-          _c(
-            "v-badge",
-            {
-              attrs: {
-                color: "blue",
-                content: _vm.landedloads.length,
-                value: _vm.landedloads.length
-              }
-            },
-            [
-              _c(
-                "v-btn",
+          !_vm.listView
+            ? _c(
+                "v-badge",
                 {
-                  attrs: { disabled: _vm.landedloads.length === 0 },
-                  on: {
-                    click: function($event) {
-                      _vm.landedLoadsSheet = true
-                    }
+                  attrs: {
+                    color: "blue",
+                    content: _vm.landedloads.length,
+                    value: _vm.landedloads.length
                   }
                 },
                 [
-                  _c("v-icon", [_vm._v("mdi-window-minimize")]),
-                  _vm._v("Landed")
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { disabled: _vm.landedloads.length === 0 },
+                      on: {
+                        click: function($event) {
+                          _vm.landedLoadsSheet = true
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", [_vm._v("mdi-window-minimize")]),
+                      _vm._v("Landed")
+                    ],
+                    1
+                  )
                 ],
                 1
               )
-            ],
-            1
-          ),
+            : _vm._e(),
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
@@ -41128,19 +41117,21 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c(
-            "v-btn",
-            {
-              attrs: { disabled: !_vm.viewingToday, color: "primary" },
-              on: {
-                click: function($event) {
-                  _vm.dialog = true
-                }
-              }
-            },
-            [_c("v-icon", [_vm._v("mdi-plus")]), _vm._v("Add ")],
-            1
-          )
+          !_vm.listView
+            ? _c(
+                "v-btn",
+                {
+                  attrs: { disabled: !_vm.viewingToday, color: "primary" },
+                  on: {
+                    click: function($event) {
+                      _vm.dialog = true
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-plus")]), _vm._v("Add ")],
+                1
+              )
+            : _vm._e()
         ],
         1
       ),

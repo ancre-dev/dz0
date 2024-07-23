@@ -8,14 +8,15 @@
           color="blue"
           :content="landedloads.length"
           :value="landedloads.length"
+          v-if="!listView"
         >
         <v-btn :disabled="landedloads.length === 0" @click="landedLoadsSheet = true"><v-icon>mdi-window-minimize</v-icon>Landed</v-btn>
         </v-badge>
 
           <v-spacer></v-spacer>
 
-            <v-btn :disabled="flights.length === 0" @click="listView = !listView"><v-icon>mdi-format-list-numbered</v-icon></v-btn>
-          <v-btn :disabled="!viewingToday" @click="dialog = true" color="primary"><v-icon>mdi-plus</v-icon>Add </v-btn>
+          <v-btn :disabled="flights.length === 0" @click="listView = !listView"><v-icon>mdi-format-list-numbered</v-icon></v-btn>
+          <v-btn :disabled="!viewingToday" @click="dialog = true" color="primary" v-if="!listView"><v-icon>mdi-plus</v-icon>Add </v-btn>
         </v-toolbar>
       <ManifestbyInstructorView v-if="listView" :flights="flights"  />
        <v-bottom-sheet v-model="landedLoadsSheet">
@@ -37,17 +38,13 @@
                   </v-avatar>
                 </v-list-item-avatar>
         <v-list-item-content>
-              <v-col cols="12"
-
-        md="6">
+              <v-col cols="12" md="6">
                 <ul class="load-summary">
                   <li>{{f.pilotName}}</li>
                   <li>{{f.aircraft}}</li>
 
                   <li>Landed: {{f.land_time}}</li>
                   <li>{{ f.assigned_jumps ?
-
-
                     sum(f.assigned_jumps,'instructorW') + sum(f.assigned_jumps,'customerW') + f.pilotWeight : f.pilotWeight }} lb
                   </li>
                   </ul>
@@ -80,10 +77,7 @@
 
     <v-row>
       <v-dialog v-model="dialog" @keydown.esc="dialog = false" persistent max-width="600px">
-
                   <v-card color="lighten-1">
-
-
                       <v-card-text>
                           <v-container>
                               <v-row>
@@ -105,15 +99,8 @@
                                           hide-details
                                           :rules="plainRules"
                                         ></v-select>
-
-
                                     </v-col>
-
-
-
                                       <v-col  cols="12" md="6">
-
-
                                               <v-select
                                                 v-model="editedItem.pilot_id"
                                                 :items="pilots"
@@ -123,15 +110,11 @@
                                                 item-value="id"
                                                 :value="editedItem.pilot_id"
                                                 persistent-hint
-
                                                 outlined
                                                 hide-details
                                                 :rules="pilotRules"
                                         ></v-select>
-
                                       </v-col>
-
-
 
                                   <v-text-field label="Notes" v-model="editedItem.notes"></v-text-field>
 
@@ -222,10 +205,7 @@
             </template>
           </v-list-item-group>
 
-
-
         </v-card>
-
               <v-snackbar
                 v-model="snackbar"
               >
@@ -398,8 +378,6 @@
    span.instructorName { font-style: italic;  }
 
    .checkedin .v-list-item { padding: 0 }
-
-
 .container.container--fluid { padding-left:  0; padding-right: 0 }
 
 
@@ -410,6 +388,7 @@
   }
 
 }
+
 
 @media (max-width: 678px) {
 

@@ -1,10 +1,7 @@
 <template>
     <div>
-
-        <v-data-table :headers="headers" :items="formattedFlights">
-
+        <v-data-table class="no-footer-table list-view" :headers="headers" :items="formattedFlights" :items-per-page="-1">
         </v-data-table>
-
     </div>
 </template>
 
@@ -14,7 +11,7 @@ export default {
 
     computed : {
         instructorNames() {
-            return this.$store.getters.activeInstructors.map(instructor => instructor.name.toUpperCase())
+            return this.$store.getters.activeInstructors.map(instructor => instructor.name)
         },
 
 
@@ -32,9 +29,19 @@ export default {
         },
         headers() {
 
-            let allHeadears = this.getHeaders(this.formattedFlights)
-            const listHeaders = ['NUMBER'].concat(this.instructorNames)
-            return allHeadears.filter(header => listHeaders.includes(header.text))
+            let headers = [{
+                text : 'LOAD',
+                value : 'number'
+            }]
+
+            this.instructorNames.forEach( i => {
+                headers.push({
+                    text : i.toUpperCase(),
+                    value: i
+                })
+            })
+
+            return headers
         }
 
     }

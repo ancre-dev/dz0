@@ -151,6 +151,11 @@ hr.spacer {
 }
 
 @media (min-width: 768px) {
+
+    .v-data-table.list-view>.v-data-table__wrapper>table>tbody>tr {
+        td.text-start { font-size: 150%; }
+    }
+
     .inline-form {
         display: flex;
         justify-content: space-around;
@@ -160,9 +165,7 @@ hr.spacer {
         min-width: 50%;
         cursor: pointer;
     }
-    // .range-picker .v-text-field>.v-input__control>.v-input__slot,
-    // .range-picker .v-text-field>.v-input__control>.v-input__slot input
-    //  { cursor: pointer; }
+
 
     // fieldset
     .inline-form .v-input {
@@ -204,7 +207,7 @@ div.dashboard {
     flex-wrap: wrap;
 }
 
-.controls { 
+.controls {
     display: flex;
 
     .v-input.v-select { width: 80px; font-size: 14px; }
@@ -214,12 +217,12 @@ div.dashboard {
 
 .auto-grid {
     --auto-grid-min-size: 30rem;
-    
+
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--auto-grid-min-size), 1fr));
     grid-gap: 1rem;
   }
 
-  .inline-form.right { justify-content: flex-end; 
+  .inline-form.right { justify-content: flex-end;
     button { margin: 0.2em; }
  }
