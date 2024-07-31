@@ -23,9 +23,9 @@ class FlightController extends Controller
      */
     public function index($date)
     {
-        
 
-        $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d'); 
+
+        $filter_date = $date && $date != 'today'  ? $date : date('Y-m-d');
 
         $flights = DB::table('flights')
         ->select(DB::raw("flights.id, number, flights.status, booked_time, departed_time, land_time, total_weight, flights.notes, pilot_id, plain_id, pilots.name as pilotName, pilots.weight as pilotWeight, plains.name as aircraft, assigned_jumps"))
@@ -35,25 +35,25 @@ class FlightController extends Controller
         ->orderBy('number')
             ->get();
 
-  
+
         collect($flights)->map(function ($c) {
 
             if ($c->assigned_jumps ) {
                     $c->assigned_jumps = $c->assigned_jumps ? json_decode($c->assigned_jumps, true) : array();
-            }   
-                
+            }
+
         });
 
         return $flights;
-        
+
     }
 
 
     public function totals(Request $request)
     {
-        
+
         //DB::enableQueryLog(); // Enable query log
-            
+
 
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
 
@@ -71,7 +71,7 @@ class FlightController extends Controller
         //dd(DB::getQueryLog());
 
         return $flights;
-        
+
     }
 
     /**
@@ -82,7 +82,7 @@ class FlightController extends Controller
      */
     public function store(Request $request)
     {
-          
+
             return Flight::create($request->all());
     }
 
@@ -117,7 +117,7 @@ class FlightController extends Controller
     {
 
          $d = date('H:i:s');
-         
+
 
         $flight = Flight::find($id);
         $flight->jumps()->update(['status' => 3]);
@@ -163,7 +163,7 @@ class FlightController extends Controller
             ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
             ->where('jumps.flight_id', '=', $flight_id)
             ->get([
-              'customer_id', 
+              'customer_id',
               DB::raw('fullName AS name'),
               DB::raw('emailAddress AS email'),
               db::raw('DATE(startTime) AS date')
@@ -174,9 +174,9 @@ class FlightController extends Controller
         foreach ($jumpers as $jumper) {
 
           $c = Customer::find($jumper->customer_id);
-          
+
           Mail::to([$jumper->email])->send(new jumpCompleted($c));
-           
+
         }
 
 
@@ -220,16 +220,17 @@ class FlightController extends Controller
         $flight->jumps()->update(['status' => $canceled]);
 
         if ($flight->update([
-            'status' => $canceled
+            'status' => $canceled,
+            'notes' => $request->notes
         ]))
-    
+
         return $flight;
 
         else return response('There was an error, please refresh the page and try again', 404);
     }
 
 
-    
+
 
     /**
      * Remove the specified resource from storage.
@@ -241,7 +242,7 @@ class FlightController extends Controller
     {
 
         return Flight::destroy($id);
-    
+
 
     }
 }

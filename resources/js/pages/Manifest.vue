@@ -935,30 +935,29 @@ import ManifestbyInstructorView from "../components/ManifestbyInstructorView.vue
 
               cancel(flightId) {
 
-                confirm('Are you sure you want to cancel this Load?') &&
+                //confirm('Are you sure you want to cancel this Load?') &&
 
-                axios.put('/api/flights/cancel/' + flightId)
-                        .then( response => {
+                  const reason = prompt('Cancellation Reason:','Weather')
 
+                  if (reason) {
+                      axios.put('/api/flights/cancel/' + flightId, { 'notes' : reason})
+                          .then(response => {
+                              console.log(response.data)
 
-                            const index = this.flights.map(function (f) { return f.id; }).indexOf(flightId)
+                              const index = this.flights.map(function (f) {
+                                  return f.id;
+                              }).indexOf(flightId)
 
-                            // console.log(index)
-                            // console.log(this.activeLoad)
-
-                            // console.log(response.status)
-
-                            this.$store.state.flights[index].status = response.data.status
-                        })
-                        .catch( err => {
-                            console.log( err )
-                        })
-
+                              this.$store.state.flights[index].status = response.data.status
+                              this.$store.state.flights[index].notes = response.data.notes
+                          })
+                          .catch(err => {
+                              console.log(err)
+                          })
+                  }
               },
 
-
               del(flightId) {
-
 
                 confirm('Are you sure you want to delete this Load? This action can not be undone') &&
 

@@ -1,11 +1,11 @@
 <template>
     <div>
-        
+
         <v-chip label v-if="status == -1" color="red darken-4" text-color="#FFFFFF">
             Taken off and Canceled
             </v-chip>
     	    <v-chip label v-if="status == 0" color="red darken-3" text-color="#FFFFFF">
-    	    Cancelled Weather
+    	    Cancelled
     	    </v-chip>
             <!--<v-chip label v-if="status == 1" color="yellow darken-3" text-color="#FFFFFF">
             READY
@@ -30,15 +30,15 @@
 export default {
 	props : ['status'],
 	data: () => ({
-      
+
       options : [
                 { id : -2, text: "Refunded", color : "gray lighten-3" },
                 { id : -1, text: "Taken off and Canceled", color : "red darken-3" },
-                { id : 0, text: "Cancelled DZ/Weather", color : "red darken-3" },
+                { id : 0, text: "Cancelled", color : "red darken-3" },
                 { id : 2, text: "READY", color : "green"},
                 { id : 3, text: "In Progress", color : "green lighten-5" },
                 { id : 4, text: "Landed", color : "blue lighten-1"},
-                ] 
+                ]
     }),
 
     methods : {
@@ -50,9 +50,6 @@ export default {
 
           },
     }
-
-	
-
 }
 </script>
 

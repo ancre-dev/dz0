@@ -5128,7 +5128,7 @@ __webpack_require__.r(__webpack_exports__);
         color: "red darken-3"
       }, {
         id: 0,
-        text: "Cancelled DZ/Weather",
+        text: "Cancelled",
         color: "red darken-3"
       }, {
         id: 2,
@@ -8463,18 +8463,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     cancel: function cancel(flightId) {
       var _this12 = this;
 
-      confirm('Are you sure you want to cancel this Load?') && axios.put('/api/flights/cancel/' + flightId).then(function (response) {
-        var index = _this12.flights.map(function (f) {
-          return f.id;
-        }).indexOf(flightId); // console.log(index)
-        // console.log(this.activeLoad)
-        // console.log(response.status)
+      //confirm('Are you sure you want to cancel this Load?') &&
+      var reason = prompt('Cancellation Reason:', 'Weather');
 
+      if (reason) {
+        axios.put('/api/flights/cancel/' + flightId, {
+          'notes': reason
+        }).then(function (response) {
+          console.log(response.data);
 
-        _this12.$store.state.flights[index].status = response.data.status;
-      })["catch"](function (err) {
-        console.log(err);
-      });
+          var index = _this12.flights.map(function (f) {
+            return f.id;
+          }).indexOf(flightId);
+
+          _this12.$store.state.flights[index].status = response.data.status;
+          _this12.$store.state.flights[index].notes = response.data.notes;
+        })["catch"](function (err) {
+          console.log(err);
+        });
+      }
     },
     del: function del(flightId) {
       var _this13 = this;
@@ -37219,7 +37226,7 @@ var render = function() {
                 "text-color": "#FFFFFF"
               }
             },
-            [_vm._v("\n\t    Cancelled Weather\n\t    ")]
+            [_vm._v("\n\t    Cancelled\n\t    ")]
           )
         : _vm._e(),
       _vm._v(" "),

@@ -11080,7 +11080,7 @@ hr.spacer {
 
 @media (min-width: 768px) {
   .v-data-table.list-view > .v-data-table__wrapper > table > tbody > tr td.text-start {
-    font-size: 150%;
+    font-size: 3vw;
   }
 
   .inline-form {
