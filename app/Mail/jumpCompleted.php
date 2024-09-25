@@ -12,7 +12,7 @@ class jumpCompleted extends Mailable
 {
     use Queueable, SerializesModels;
 
-    
+
     protected $customer;
 
     /**
@@ -26,7 +26,7 @@ class jumpCompleted extends Mailable
     }
 
 
- 
+
     /**
      * Build the message.
      *
@@ -37,7 +37,7 @@ class jumpCompleted extends Mailable
 
         //var_dump($this->customer);
 
-        return $this->from('dzmgmt@skydivegc.com')
+        return $this->from('dzmgmt@skydivegc.com', 'Paragon Skydive')
         ->subject('Skydive Jump Certificate')
         ->view('emails.completedJump')
         ->with([
