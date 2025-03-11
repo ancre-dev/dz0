@@ -13,3 +13,8 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 dz0.sql
+
+.DS_Store
+/.direnv
+/.mariadb
+/.postgres
