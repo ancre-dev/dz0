@@ -17,10 +17,16 @@ Stop the mariadb server
 mdb stop
 ```
 
+Run Laravel database migrations
+```bash
+php artisan migrate
+```
+
 Load a database dump
 ```bash
 mdb console
-\u dz0 \. dump.sql
+\u dz0 
+\. dump.sql
 ```
 
 Run Laravel backend 
@@ -31,11 +37,6 @@ php artisan serve
 Run Vue frontend 
 ```bash
 pnpm run dev
-```
-
-Run Laravel database migrations
-```bash
-php artisan migrate
 ```
 
 TODO: Deployment 
