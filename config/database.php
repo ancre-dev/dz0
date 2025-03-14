@@ -2,12 +2,6 @@
 
 use Illuminate\Support\Str;
 
-function resolvePath($path)
-{
-    if (empty($path)) { return ''; }
-    return str_starts_with($path, '/') ? $path : base_path($path);
-}
-
 return [
 
     /*
@@ -58,7 +52,7 @@ return [
             'database' => env('DB_DATABASE', 'forge'),
             'username' => env('DB_USERNAME', 'forge'),
             'password' => env('DB_PASSWORD', ''),
-            'unix_socket' => resolvePath(env('DB_SOCKET')),
+            'unix_socket' => ($socket = env('DB_SOCKET')) ? (str_starts_with($socket, '/') ? $socket : base_path($socket)) : '',
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
             'prefix' => '',
