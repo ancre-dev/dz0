@@ -41,3 +41,31 @@ pnpm run dev
 
 TODO: Deployment 
 Run `php artisan migrate:fresh --seed`
+
+
+
+## Cleaning up Laravel and Composer
+
+Clear Laravel caches:
+```bash
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+```
+
+Delete Laravel bootstrap cache:
+```bash
+rm -rf bootstrap/cache/*
+```
+
+Remove cached Composer files:
+```bash
+rm -rf vendor/
+composer install
+```
+
+Clear Composer cache:
+```bash
+composer clearcache
+```
