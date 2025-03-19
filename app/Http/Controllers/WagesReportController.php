@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Bouncer;
 
-
 class WagesReportController extends Controller
 {
     /**
@@ -19,78 +18,68 @@ class WagesReportController extends Controller
      */
     public function index(Request $request)
     {
-        if( isset($request->range) ){
+        if (isset($request->range)) {
             $filter = json_decode($request->range);
 
-             //DB::enableQueryLog(); // Enable query log
+            //DB::enableQueryLog(); // Enable query log
 
-             if (Bouncer::can('users-mgmt')) {
+            if (Bouncer::can("users-mgmt")) {
+                return WagesReport::with("user")
+                    ->where("startDate", ">=", $filter->range[0])
+                    ->where("endDate", "<=", $filter->range[1])
+                    ->orderBy("user_id", "DESC")
+                    ->orderBy("startDate", "DESC")
+                    ->orderBy("amount_owed", "DESC")
 
-                 return WagesReport::with('user')
-                ->where('startDate','>=', $filter->range[0])
-                ->where('endDate','<=', $filter->range[1])
-                ->orderBy('user_id', 'DESC')
-                ->orderBy('startDate', 'DESC')
-                ->orderBy('amount_owed', 'DESC')
-
-                ->get();   
-
-             } else {
-                 return WagesReport::with('user')
-                ->where('startDate','>=', $filter->range[0])
-                ->where('endDate','<=', $filter->range[1])
-                ->where('user_id','=', Auth()->user()->id)
-                ->get();
-                
-             }
-                 
-             //dd(DB::getQueryLog());
-
-        } else {
-        
-            if (Bouncer::can('users-mgmt')) {
-                return WagesReport::with('user')
-                ->groupBy('startDate')
-                ->orderBy('startDate','DESC')
-                ->limit(8)
-                ->get([
-                    'startDate',
-                    'endDate'
-                ]);
+                    ->get();
             } else {
-
-                return WagesReport::with('user')
-                ->where('user_id','=', Auth()->user()->id)
-                ->groupBy('startDate')
-                ->orderBy('startDate','DESC')
-                ->limit(8)
-                ->get([
-                    'startDate',
-                    'endDate'
-                ]);
+                return WagesReport::with("user")
+                    ->where("startDate", ">=", $filter->range[0])
+                    ->where("endDate", "<=", $filter->range[1])
+                    ->where("user_id", "=", Auth()->user()->id)
+                    ->get();
             }
 
+            //dd(DB::getQueryLog());
+        } else {
+            if (Bouncer::can("users-mgmt")) {
+                return WagesReport::with("user")
+                    ->groupBy("startDate")
+                    ->orderBy("startDate", "DESC")
+                    ->limit(8)
+                    ->get(["startDate", "endDate"]);
+            } else {
+                return WagesReport::with("user")
+                    ->where("user_id", "=", Auth()->user()->id)
+                    ->groupBy("startDate")
+                    ->orderBy("startDate", "DESC")
+                    ->limit(8)
+                    ->get(["startDate", "endDate"]);
+            }
         }
     }
 
-    public function staffTipsTransactions(Request $request) {
+    public function staffTipsTransactions(Request $request)
+    {
+        $filter = isset($request->range) ? json_decode($request->range) : null;
 
-        
-        $filter =  isset($request->range) ? json_decode($request->range) : null;
-
-          $allTransactionsQ = 'SELECT bills.created_at, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as amount, IF(bills.notes IS NULL, m.name, bills.notes) as Tip, bills.paymentStatus as status, 
-c.fullName as customer 
-        FROM `bills` 
+        $allTransactionsQ =
+            'SELECT bills.created_at, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as amount, IF(bills.notes IS NULL, m.name, bills.notes) as Tip, bills.paymentStatus as status,
+c.fullName as customer
+        FROM `bills`
         LEFT JOIN merches m ON m.id = bills.merch_id
         LEFT JOIN customers c ON c.id = bills.customer_id
         LEFT JOIN jumps j ON j.customer_id = c.id
-        
-        WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'"
-        AND bills.paymentStatus = "paid" AND bills.notes = "Staff Tip" 
+
+        WHERE date(bills.created_at) >= "' .
+            $filter->range[0] .
+            '" AND date(bills.created_at) <= "' .
+            $filter->range[1] .
+            '"
+        AND bills.paymentStatus = "paid" AND bills.notes = "Staff Tip"
          ORDER BY date(bills.created_at) DESC';
 
-        return DB::select( DB::raw($allTransactionsQ));
-
+        return DB::table(DB::raw("($allTransactionsQ) as wages_report"))->get();
     }
 
     /**
@@ -104,36 +93,48 @@ c.fullName as customer
         $s = $request->startDate;
         $e = $request->endDate;
 
-        $reportFields = ['amount_owed', 'amount_paid',  'detail', 'jumps',  'over_under', 'packs', 'user_id', 'wc1', 'wc2','tips','hrs','flights'];
+        $reportFields = [
+            "amount_owed",
+            "amount_paid",
+            "detail",
+            "jumps",
+            "over_under",
+            "packs",
+            "user_id",
+            "wc1",
+            "wc2",
+            "tips",
+            "hrs",
+            "flights",
+        ];
 
-            $wages =  $request->wages;
+        $wages = $request->wages;
 
-            
-            $reports = [];
+        $reports = [];
 
-        collect($wages)->each(function($w) use (&$reportFields, &$reports, &$s, &$e){
-
-        
-            foreach($reportFields  as $f) {
-
-                if(array_key_exists($f, $w)) {
-
+        collect($wages)->each(function ($w) use (
+            &$reportFields,
+            &$reports,
+            &$s,
+            &$e
+        ) {
+            foreach ($reportFields as $f) {
+                if (array_key_exists($f, $w)) {
                     $report[$f] = $w[$f];
-                } 
-                $report['flights'] = $w['loads'];
+                }
+                $report["flights"] = $w["loads"];
             }
 
-            $overwrite = WagesReport::where('startDate','=',$s)->delete();
-            
-            $report['startDate'] = $s;
-            $report['endDate'] = $e;
+            $overwrite = WagesReport::where("startDate", "=", $s)->delete();
+
+            $report["startDate"] = $s;
+            $report["endDate"] = $e;
 
             $reports[] = $report;
         });
 
         return WagesReport::insert($reports);
-     
-}
+    }
 
     /**
      * Display the specified resource.
@@ -143,8 +144,9 @@ c.fullName as customer
      */
     public function show($startDate)
     {
-
-        return WagesReport::with('user')->where(['startDate' => $startDate])->get();
+        return WagesReport::with("user")
+            ->where(["startDate" => $startDate])
+            ->get();
     }
 
     /**
@@ -161,18 +163,15 @@ c.fullName as customer
         //return $report->update($request->all());
     }
 
-
     public function batchUpdate(Request $request)
     {
-        if( count($request->wages) > 0 ){
+        if (count($request->wages) > 0) {
+            return collect($request->wages)->each(function ($wage, $k) {
+                //            var_dump(gettype($wage));
 
-        return collect($request->wages)->each( function($wage, $k){
-//            var_dump(gettype($wage));
-            
-                $report = WagesReport::find($wage['id'])->update($wage);
-                
-        });
-    }
+                $report = WagesReport::find($wage["id"])->update($wage);
+            });
+        }
     }
 
     /**

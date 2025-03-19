@@ -28,7 +28,7 @@ class WagesController extends Controller
 
         // $user = Auth()->user();
         $filter =  isset($request->filter) ? json_decode($request->filter) : null;
-      
+
         $cols = "w.user_id as user_id";
         $miscTasksCols = "";
 
@@ -43,59 +43,59 @@ class WagesController extends Controller
 
         });
 
-           $q = "SELECT u.id as user_id, u.name, B.tips,  
-            IFNULL(J.jumps, 0) as jumps, J.wc as wc1, J.wc2, 
-            IFNULL(PK.packs, 0) as packs, 
-            IFNULL(completeLoads, 0) as loads, 
+           $q = "SELECT u.id as user_id, u.name, B.tips,
+            IFNULL(J.jumps, 0) as jumps, J.wc as wc1, J.wc2,
+            IFNULL(PK.packs, 0) as packs,
+            IFNULL(completeLoads, 0) as loads,
              ROUND(A.hrs,3) as hrs".$miscTasksCols.",
             ROUND(
                 (IFNULL(PK.packs, 0) * IFNULL(T.packPrice, 0) ) +
                 IFNULL(J.jumps,0) * IFNULL(T.jumpPrice,0) +
                 (IFNULL(completeLoads,0) * IFNULL(T.loadPrice,0)) +
                 IFNULL(A.amount_owed,0) +
-                ( IFNULL(A.hrs,0) * hourly_rate ) + 
+                ( IFNULL(A.hrs,0) * hourly_rate ) +
                 ( IFNULL(J.wc,0) * IFNULL(T.wcPrice,0) ) +
-                ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) ) 
+                ( IFNULL(J.wc2,0) * IFNULL(T.lbPrice,0) )
               , 3) as amount_owed, 0 as amount_paid, 0 as over_under, NULL as detail
             FROM users u
-            LEFT OUTER JOIN 
+            LEFT OUTER JOIN
             (
-            SELECT w.user_id, SUM(amount_owed) AS amount_owed, IFNULL(SUM(w.hrs),0) hrs  
+            SELECT w.user_id, SUM(amount_owed) AS amount_owed, IFNULL(SUM(w.hrs),0) hrs
             FROM wages w
-            WHERE workDate >= '".$filter->range[0]."' AND workDate <= '".$filter->range[1]."' 
+            WHERE workDate >= '".$filter->range[0]."' AND workDate <= '".$filter->range[1]."'
             GROUP BY w.user_id
-            ) AS A  ON A.user_id = u.id 
-            LEFT OUTER JOIN 
+            ) AS A  ON A.user_id = u.id
+            LEFT OUTER JOIN
             (
-            SELECT ".$cols." 
+            SELECT ".$cols."
                 FROM wages w
             INNER JOIN task_wage tw ON tw.wage_id = w.id
             WHERE workDate >= '".$filter->range[0]."' AND workDate <= '".$filter->range[1]."'
             GROUP BY w.user_id
             ) as F ON F.user_id = u.id
 
-            LEFT OUTER JOIN 
+            LEFT OUTER JOIN
             (
-            SELECT COUNT(j.id) as jumps, i.user_id as user_id, SUM( IF(c.weight >= 210, 1, 0)) as wc, SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2  
+            SELECT COUNT(j.id) as jumps, i.user_id as user_id, SUM( IF(c.weight >= 210, 1, 0)) as wc, SUM( IF(c.weight >= 230, c.weight - 230, 0) ) as wc2
 
-                FROM jumps j 
+                FROM jumps j
                 LEFT JOIN customers c ON c.id = j.customer_id
-                LEFT JOIN instructors i ON i.id = j.instructor_id 
-                WHERE DATE(startTime) >= '".$filter->range[0]."' AND DATE(startTime) <= '".$filter->range[1]."' AND j.status = 4 
+                LEFT JOIN instructors i ON i.id = j.instructor_id
+                WHERE DATE(startTime) >= '".$filter->range[0]."' AND DATE(startTime) <= '".$filter->range[1]."' AND j.status = 4
                 GROUP BY i.user_id
-                
+
             ) AS J ON J.user_id = u.id
 
             LEFT OUTER JOIN
 
-            (SELECT COUNT(f.id) as completeLoads, i.user_id, MAX(i.id) 
-                FROM flights f 
-                LEFT JOIN pilots i ON i.id = f.pilot_id 
-                WHERE DATE(f.created_at) >= '".$filter->range[0]."' AND DATE(f.created_at) <= '".$filter->range[1]."' AND f.status = 4 
+            (SELECT COUNT(f.id) as completeLoads, i.user_id, MAX(i.id)
+                FROM flights f
+                LEFT JOIN pilots i ON i.id = f.pilot_id
+                WHERE DATE(f.created_at) >= '".$filter->range[0]."' AND DATE(f.created_at) <= '".$filter->range[1]."' AND f.status = 4
                 GROUP BY i.id
-                
+
                 ) AS L ON L.user_id = u.id
-                
+
             LEFT OUTER JOIN
 
             ( SELECT SUM(p.jobs) as packs, pk.user_id
@@ -103,25 +103,25 @@ class WagesController extends Controller
              WHERE packDate >= '".$filter->range[0]."' AND packDate <= '".$filter->range[1]."'
              GROUP BY pk.user_id
              ) AS PK ON PK.user_id = u.id
-             
-            LEFT OUTER JOIN 
 
-            (SELECT  tu.user_id, 
-                SUM(IF(t.name = 'jump',tu.price, 0)) as jumpPrice, 
+            LEFT OUTER JOIN
+
+            (SELECT  tu.user_id,
+                SUM(IF(t.name = 'jump',tu.price, 0)) as jumpPrice,
                 SUM(IF(t.name = 'load',tu.price, 0)) as loadPrice,
                 SUM(IF(t.name = 'wc',tu.price, 0)) as wcPrice,
                 SUM(IF(t.name = 'lb',tu.price, 0)) as lbPrice,
-                SUM(IF(t.name = 'pack',tu.price, 0)) as packPrice 
+                SUM(IF(t.name = 'pack',tu.price, 0)) as packPrice
             FROM task_user tu
             LEFT JOIN tasks t ON t.id = tu.task_id
             WHERE  t.type = 'auto'
-            GROUP BY tu.user_id 
-            ) AS T ON T.user_id = u.id 
+            GROUP BY tu.user_id
+            ) AS T ON T.user_id = u.id
 
             LEFT JOIN
 
-            (SELECT SUM(b.price) as tips, notes 
-                from bills b WHERE merch_id = 198 AND 
+            (SELECT SUM(b.price) as tips, notes
+                from bills b WHERE merch_id = 198 AND
                  DATE(b.created_at) >= '".$filter->range[0]."' AND DATE(b.created_at) <= '".$filter->range[1]."'
                  AND b.paymentStatus = 'paid'
                 GROUP BY b.notes
@@ -129,8 +129,9 @@ class WagesController extends Controller
 
             WHERE u.status = 1 AND u.id > 1"; //remove Jason :)
 
-           //DB::enableQueryLog(); // Enable query log            
-            $wages = DB::select( DB::raw($q));
+           //DB::enableQueryLog(); // Enable query log
+           // $wages = DB::select( DB::raw($q));
+        $wages = DB::table(DB::raw("($q) as wages_table"))->get();
              //dd(DB::getQueryLog());
 
         return $wages;
@@ -144,7 +145,7 @@ class WagesController extends Controller
      */
     public function store(Request $request)
     {
-        
+
         $user = User::find($request->user_id);
         $wage = Wage::create($request->all());
 
@@ -152,7 +153,7 @@ class WagesController extends Controller
 
         return $this->getAmountOwed($wage);
 
-        
+
 
     }
 
@@ -170,17 +171,17 @@ class WagesController extends Controller
         $owed = 0;
 
         $completedTasksIds = $wage->tasks->pluck('id')->toArray();
-        
+
         foreach ($user->tasks as $t) {
 
 
             if (in_array($t['id'], $completedTasksIds)) {
-            
+
                         $price = $t['pivot']['price'];
                         $owed = $t['type'] == 'fixed' ? $owed + $price : $owed + 0;
                     }
-                    
-        }  
+
+        }
         return $wage->update($totals);
     }
 
@@ -209,7 +210,7 @@ class WagesController extends Controller
             return Wage::with('user','tasks')->where([
                 ['user_id','=',Auth()->user()->id],
                 ['workDate','=', $filter_date]
-            ])->get(); 
+            ])->get();
         }
     }
 
@@ -221,9 +222,9 @@ class WagesController extends Controller
 
         if (Bouncer::is($user)->a('admin') ) {
 
-            //DB::enableQueryLog(); // Enable query log            
-            
-            
+            //DB::enableQueryLog(); // Enable query log
+
+
 
                 return Wage::with('user','tasks')
                 ->where([
@@ -244,9 +245,9 @@ class WagesController extends Controller
                 ['workDate','<=', $filter->range[1]]
             ])
             ->orderBy('workDate', 'DESC')
-            ->get(); 
+            ->get();
         }
-      
+
 
     }
 
@@ -268,7 +269,7 @@ class WagesController extends Controller
 
         return $this->getAmountOwed($wage);
 
-        
+
     }
 
     /**
@@ -287,7 +288,7 @@ class WagesController extends Controller
 
         $filter = isset($request->filter) ? json_decode($request->filter) : null;
 
-        
+
 
 
     }
