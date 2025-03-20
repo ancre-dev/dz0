@@ -18,12 +18,13 @@
     "silber/bouncer": "^1.0"
     },
     "require-dev": {
-    "fakerphp/faker": "^1.23",
-    "laravel/pail": "^1.2",
-    "mockery/mockery": "^1.6",
-    "nunomaduro/collision": "^8.1",
-    "phpunit/phpunit": "^11.5",
-    "spatie/laravel-ignition": "^2.0"
+        "fakerphp/faker": "^1.23",
+        "laravel/pail": "^1.2",
+        "laravel/pint": "^1.21",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.1",
+        "phpunit/phpunit": "^11.5",
+        "spatie/laravel-ignition": "^2.0"
     },
     "config": {
         "optimize-autoloader": true,
