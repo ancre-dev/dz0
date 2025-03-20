@@ -3,12 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Instructor;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Collection;
-
-use Illuminate\Support\Facades\Auth;
 use Bouncer;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class InstructorController extends Controller
 {
@@ -21,19 +19,15 @@ class InstructorController extends Controller
     {
         if (Bouncer::is(Auth::user())->an('instructor')) {
 
-            return Instructor::where('user_id','=', Auth::user()->id)->get();
+            return Instructor::where('user_id', '=', Auth::user()->id)->get();
         } else {
-        return Instructor::orderBy('status','DESC')->orderBy('name','ASC')->get();
+            return Instructor::orderBy('status', 'DESC')->orderBy('name', 'ASC')->get();
         }
     }
-
-
-
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -41,31 +35,24 @@ class InstructorController extends Controller
         return Instructor::create($request->all());
     }
 
-
     /**
      * Display the specified resource.
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id) {}
+
+    public function detail(Request $request)
     {
 
+        $filterLoggedInInstructor = ' ';
 
-    }
+        if (Bouncer::is(Auth::user())->an('instructor')) {
+            $filterLoggedInInstructor = ' AND i.user_id = '.Auth::user()->id;
+        }
 
-
-
-        public function detail(Request $request)
-    {
-
-        $filterLoggedInInstructor = " ";
-
-        if (Bouncer::is(Auth::user())->an('instructor'))
-
-        { $filterLoggedInInstructor = " AND i.user_id = " . Auth::user()->id; }
-
-        $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+        $filter = isset($request->filter) ? json_decode($request->filter) : null;
 
         $query = 'SELECT date(j.startTime) as startTime, i.id, i.name, COUNT(j.instructor_id) as jumps,
             SUM( IF(c.weight >= 210, 1, 0)) as wc,
@@ -80,10 +67,10 @@ class InstructorController extends Controller
         GROUP BY date(j.startTime), j.instructor_id
         ORDER BY i.name, j.startTime DESC';
 
-//DB::enableQueryLog(); // Enable query log
+        // DB::enableQueryLog(); // Enable query log
 
-        $detail = DB::select( DB::raw($query));
-//dd(DB::getQueryLog());
+        $detail = DB::select(DB::raw($query));
+        // dd(DB::getQueryLog());
 
         // collect($detail)->map(function ($d) {
         //         $d->wc1 = intval($d->wc1);
@@ -97,11 +84,9 @@ class InstructorController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-
     public function update(Request $request, $id)
     {
         $instructor = Instructor::find($id);
@@ -110,14 +95,12 @@ class InstructorController extends Controller
         return $instructor;
     }
 
-
     public function updateStatus(Request $request, $id)
     {
         $instructor = Instructor::find($id);
-         $instructor->update(['status' => $request->status]);
+        $instructor->update(['status' => $request->status]);
 
-
-         return $instructor;
+        return $instructor;
     }
 
     /**

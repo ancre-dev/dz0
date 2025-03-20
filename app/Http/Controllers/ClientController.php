@@ -3,12 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Client;
-
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
-
-
+use Illuminate\Support\Facades\Http;
 
 class ClientController extends Controller
 {
@@ -25,12 +21,11 @@ class ClientController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-    
+
         return Client::create($request->all());
     }
 
@@ -48,61 +43,46 @@ class ClientController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    //public function update(Request $request, $uuid)
+    // public function update(Request $request, $uuid)
     public function update(Request $request)
-
-
     {
 
-        if( $request->success === "true") {
+        if ($request->success === 'true') {
 
-         $uuid = $request->state;
+            $uuid = $request->state;
 
+            $client = Client::find($uuid);
+            $client->update(['apiKey' => $request->apiKey]);
 
-        $client = Client::find($uuid);
-        $client->update(['apiKey' => $request->apiKey]);
-         
+            $url = 'https://'.request()->getHost().'/api/customers/'.$uuid;
 
+            // var_dump($url); die();
 
-       
-        $url = "https://". request()->getHost() ."/api/customers/" . $uuid;
-
-        //var_dump($url); die();
-
-         $webhook = "https://api.bookeo.com/v2/webhooks?apiKey=".$request->apiKey."&secretKey=hlt3UwWunnmldaFQcbbX5E34DY7eygml";
-
+            $webhook = 'https://api.bookeo.com/v2/webhooks?apiKey='.$request->apiKey.'&secretKey=hlt3UwWunnmldaFQcbbX5E34DY7eygml';
 
             $response = Http::post($webhook, [
-                "url" => $url,
-                "domain" => "bookings",
-                "type" => "created",
+                'url' => $url,
+                'domain' => 'bookings',
+                'type' => 'created',
             ]);
 
-            if ( $response->successful() ) {
+            if ($response->successful()) {
 
-
-                return view('bookeo', ['message' => "successful connection.Click on the Home link" ]);
+                return view('bookeo', ['message' => 'successful connection.Click on the Home link']);
 
             } else {
 
-
-                return view('bookeo', ['message' => "successful connection. Permissions Granted. One more step to go" ]);
+                return view('bookeo', ['message' => 'successful connection. Permissions Granted. One more step to go']);
 
             }
 
+        } else {
 
-
-
-
-    
-            } else {
-
-                    return view('bookeo', ['message' => "There was an ERROR with your connection please contact support" ]);
-            }
+            return view('bookeo', ['message' => 'There was an ERROR with your connection please contact support']);
+        }
     }
 
     /**

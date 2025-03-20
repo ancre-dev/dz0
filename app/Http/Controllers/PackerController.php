@@ -20,7 +20,6 @@ class PackerController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -42,7 +41,6 @@ class PackerController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -54,20 +52,18 @@ class PackerController extends Controller
         return $packer;
     }
 
-
     public function updateStatus(Request $request, $id)
     {
         $packer = Packer::find($id);
-         $packer->update(['status' => $request->status]);
+        $packer->update(['status' => $request->status]);
 
-         
-         return $packer;
+        return $packer;
     }
 
-
-    public function addJobs(Request $request, $id) 
+    public function addJobs(Request $request, $id)
     {
         $packer = Packer::find($request->packer_id);
+
         return $packer->packs()->createMany($request->packedRigs);
     }
 

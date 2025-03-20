@@ -41,3 +41,12 @@ pnpm run dev
 
 TODO: Deployment 
 Run `php artisan migrate:fresh --seed`
+
+
+
+## Code quality
+
+## Pint (PHP CS Fixer)
+```bash
+./vendor/bin/pint
+```

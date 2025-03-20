@@ -3,11 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\WagesReport;
+use Bouncer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-
-use Illuminate\Support\Facades\Auth;
-use Bouncer;
 
 class WagesReportController extends Controller
 {
@@ -21,40 +19,40 @@ class WagesReportController extends Controller
         if (isset($request->range)) {
             $filter = json_decode($request->range);
 
-            //DB::enableQueryLog(); // Enable query log
+            // DB::enableQueryLog(); // Enable query log
 
-            if (Bouncer::can("users-mgmt")) {
-                return WagesReport::with("user")
-                    ->where("startDate", ">=", $filter->range[0])
-                    ->where("endDate", "<=", $filter->range[1])
-                    ->orderBy("user_id", "DESC")
-                    ->orderBy("startDate", "DESC")
-                    ->orderBy("amount_owed", "DESC")
+            if (Bouncer::can('users-mgmt')) {
+                return WagesReport::with('user')
+                    ->where('startDate', '>=', $filter->range[0])
+                    ->where('endDate', '<=', $filter->range[1])
+                    ->orderBy('user_id', 'DESC')
+                    ->orderBy('startDate', 'DESC')
+                    ->orderBy('amount_owed', 'DESC')
 
                     ->get();
             } else {
-                return WagesReport::with("user")
-                    ->where("startDate", ">=", $filter->range[0])
-                    ->where("endDate", "<=", $filter->range[1])
-                    ->where("user_id", "=", Auth()->user()->id)
+                return WagesReport::with('user')
+                    ->where('startDate', '>=', $filter->range[0])
+                    ->where('endDate', '<=', $filter->range[1])
+                    ->where('user_id', '=', Auth()->user()->id)
                     ->get();
             }
 
-            //dd(DB::getQueryLog());
+            // dd(DB::getQueryLog());
         } else {
-            if (Bouncer::can("users-mgmt")) {
-                return WagesReport::with("user")
-                    ->groupBy("startDate")
-                    ->orderBy("startDate", "DESC")
+            if (Bouncer::can('users-mgmt')) {
+                return WagesReport::with('user')
+                    ->groupBy('startDate')
+                    ->orderBy('startDate', 'DESC')
                     ->limit(8)
-                    ->get(["startDate", "endDate"]);
+                    ->get(['startDate', 'endDate']);
             } else {
-                return WagesReport::with("user")
-                    ->where("user_id", "=", Auth()->user()->id)
-                    ->groupBy("startDate")
-                    ->orderBy("startDate", "DESC")
+                return WagesReport::with('user')
+                    ->where('user_id', '=', Auth()->user()->id)
+                    ->groupBy('startDate')
+                    ->orderBy('startDate', 'DESC')
                     ->limit(8)
-                    ->get(["startDate", "endDate"]);
+                    ->get(['startDate', 'endDate']);
             }
         }
     }
@@ -71,10 +69,10 @@ c.fullName as customer
         LEFT JOIN customers c ON c.id = bills.customer_id
         LEFT JOIN jumps j ON j.customer_id = c.id
 
-        WHERE date(bills.created_at) >= "' .
-            $filter->range[0] .
-            '" AND date(bills.created_at) <= "' .
-            $filter->range[1] .
+        WHERE date(bills.created_at) >= "'.
+            $filter->range[0].
+            '" AND date(bills.created_at) <= "'.
+            $filter->range[1].
             '"
         AND bills.paymentStatus = "paid" AND bills.notes = "Staff Tip"
          ORDER BY date(bills.created_at) DESC';
@@ -85,7 +83,6 @@ c.fullName as customer
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -94,18 +91,18 @@ c.fullName as customer
         $e = $request->endDate;
 
         $reportFields = [
-            "amount_owed",
-            "amount_paid",
-            "detail",
-            "jumps",
-            "over_under",
-            "packs",
-            "user_id",
-            "wc1",
-            "wc2",
-            "tips",
-            "hrs",
-            "flights",
+            'amount_owed',
+            'amount_paid',
+            'detail',
+            'jumps',
+            'over_under',
+            'packs',
+            'user_id',
+            'wc1',
+            'wc2',
+            'tips',
+            'hrs',
+            'flights',
         ];
 
         $wages = $request->wages;
@@ -122,13 +119,13 @@ c.fullName as customer
                 if (array_key_exists($f, $w)) {
                     $report[$f] = $w[$f];
                 }
-                $report["flights"] = $w["loads"];
+                $report['flights'] = $w['loads'];
             }
 
-            $overwrite = WagesReport::where("startDate", "=", $s)->delete();
+            $overwrite = WagesReport::where('startDate', '=', $s)->delete();
 
-            $report["startDate"] = $s;
-            $report["endDate"] = $e;
+            $report['startDate'] = $s;
+            $report['endDate'] = $e;
 
             $reports[] = $report;
         });
@@ -144,23 +141,23 @@ c.fullName as customer
      */
     public function show($startDate)
     {
-        return WagesReport::with("user")
-            ->where(["startDate" => $startDate])
+        return WagesReport::with('user')
+            ->where(['startDate' => $startDate])
             ->get();
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
     {
         $report = WagesReport::find($id);
+
         return gettype($request->all());
-        //return $report->update($request->all());
+        // return $report->update($request->all());
     }
 
     public function batchUpdate(Request $request)
@@ -169,7 +166,7 @@ c.fullName as customer
             return collect($request->wages)->each(function ($wage, $k) {
                 //            var_dump(gettype($wage));
 
-                $report = WagesReport::find($wage["id"])->update($wage);
+                $report = WagesReport::find($wage['id'])->update($wage);
             });
         }
     }

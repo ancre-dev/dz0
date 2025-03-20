@@ -6,17 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pilot extends Model
 {
-    protected $fillable = ['name', 'weight','status','user_id'];
-
+    protected $fillable = ['name', 'weight', 'status', 'user_id'];
 
     public function flights()
-	{
-	    return $this->hasMany('App\Flight');
-	}
+    {
+        return $this->hasMany('App\Flight');
+    }
 
-	public function user() {
+    public function user()
+    {
 
-		return $this->belongsTo('App\User');
-	}
-    
+        return $this->belongsTo('App\User');
+    }
 }

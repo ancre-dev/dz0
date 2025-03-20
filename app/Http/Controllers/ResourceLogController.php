@@ -16,29 +16,27 @@ class ResourceLogController extends Controller
      */
     public function index(Request $request)
     {
-     $filter =  isset($request->filter) ? json_decode($request->filter) : null;
+        $filter = isset($request->filter) ? json_decode($request->filter) : null;
 
-//DB::enableQueryLog(); // Enable query log
-      
-    return ResourceLogs::with('resource')->whereRaw('date(resource_logs.created_at) >= "'.$filter->range[0].'" AND date(resource_logs.created_at) <= "'.$filter->range[1].'"')
-        ->get([DB::raw('date(resource_logs.created_at) as checkDate'), 'qty','resource_id']);
+        // DB::enableQueryLog(); // Enable query log
 
-      //  dd(DB::getQueryLog());
+        return ResourceLogs::with('resource')->whereRaw('date(resource_logs.created_at) >= "'.$filter->range[0].'" AND date(resource_logs.created_at) <= "'.$filter->range[1].'"')
+            ->get([DB::raw('date(resource_logs.created_at) as checkDate'), 'qty', 'resource_id']);
+
+        //  dd(DB::getQueryLog());
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
         $r = Resource::find($request->resource_id);
 
+        if ($r->update(['qty' => $r->qty + $request->qty])) {
 
-        if ( $r->update(['qty' => $r->qty + $request->qty]) ) {
-            
             return ResourceLogs::create($request->all());
         }
     }
@@ -57,7 +55,6 @@ class ResourceLogController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */

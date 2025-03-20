@@ -16,7 +16,7 @@ class CreateTasksTable extends Migration
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
             $table->String('name');
-            
+
             $table->uuid('client_id');
             $table->foreign('client_id')->references('id')->on('clients');
             $table->timestamps();

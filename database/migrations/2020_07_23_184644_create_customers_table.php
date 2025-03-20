@@ -15,21 +15,21 @@ class CreateCustomersTable extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-            
+
             $table->string('fullName');
             $table->string('emailAddress');
-              $table->string('IDnumber')->nullable();
-             $table->date('dateOfBirth')->nullable();
-             $table->string('gender')->nullable();
-             $table->float('weight')->nullable();
-             $table->string('height')->nullable();
+            $table->string('IDnumber')->nullable();
+            $table->date('dateOfBirth')->nullable();
+            $table->string('gender')->nullable();
+            $table->float('weight')->nullable();
+            $table->string('height')->nullable();
 
-             $table->string('address1')->nullable();
-             $table->string('city')->nullable();
-             $table->string('state')->nullable();
-             $table->string('postcode')->nullable();
+            $table->string('address1')->nullable();
+            $table->string('city')->nullable();
+            $table->string('state')->nullable();
+            $table->string('postcode')->nullable();
             $table->string('countryCode');
-            $table->string('phoneNumber')->nullable();            
+            $table->string('phoneNumber')->nullable();
             $table->uuid('client_id');
             $table->foreign('client_id')->references('id')->on('clients')->nullable();
 

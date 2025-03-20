@@ -18,13 +18,13 @@ class TaskSeeder extends Seeder
         DB::table('tasks')->insert([
             [
                 'name' => 'wc',
-                'type' => 'auto'
+                'type' => 'auto',
             ],
             [
                 'name' => 'lb',
-                'type' => 'auto'
-            ]
+                'type' => 'auto',
+            ],
         ]);
-        
+
     }
 }

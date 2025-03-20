@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class ComponentType extends Model
 {
-    protected $fillable = ["name","fieldName"];
+    protected $fillable = ['name', 'fieldName'];
 
     public function components()
-	{
-	    return $this->hasMany('App\Component');
-	}
+    {
+        return $this->hasMany('App\Component');
+    }
 }

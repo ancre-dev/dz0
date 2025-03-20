@@ -1,20 +1,14 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Wage;
-use App\Jump;
-use App\Flight;
-use App\Pack;
-use App\Packer;
-use App\User;
-use App\Task;
-use App\Instructor;
-use App\Pilot;
 
-use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Http\Request;
+use App\Task;
+use App\User;
+use App\Wage;
 use Bouncer;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class WagesController extends Controller
 {
@@ -30,32 +24,32 @@ class WagesController extends Controller
             ? json_decode($request->filter)
             : null;
 
-        $cols = "w.user_id as user_id";
-        $miscTasksCols = "";
+        $cols = 'w.user_id as user_id';
+        $miscTasksCols = '';
 
-        $tasks = Task::where([["status", 1], ["type", "fixed"]])->each(
+        $tasks = Task::where([['status', 1], ['type', 'fixed']])->each(
             function ($r) use (&$cols, &$miscTasksCols) {
                 $taskName =
                     strlen($r->name) == 1
                         ? $r->name
-                        : str_replace(" ", "_", $r->name);
+                        : str_replace(' ', '_', $r->name);
                 $cols =
-                    $cols .
-                    ", SUM(IF(tw.task_id = " .
-                    $r->id .
-                    ", 1,0)) AS " .
+                    $cols.
+                    ', SUM(IF(tw.task_id = '.
+                    $r->id.
+                    ', 1,0)) AS '.
                     $taskName;
-                $miscTasksCols = $miscTasksCols . ", " . $taskName;
+                $miscTasksCols = $miscTasksCols.', '.$taskName;
             }
         );
 
         $q =
-            "SELECT u.id as user_id, u.name, B.tips,
+            'SELECT u.id as user_id, u.name, B.tips,
             IFNULL(J.jumps, 0) as jumps, J.wc as wc1, J.wc2,
             IFNULL(PK.packs, 0) as packs,
             IFNULL(completeLoads, 0) as loads,
-             ROUND(A.hrs,3) as hrs" .
-            $miscTasksCols .
+             ROUND(A.hrs,3) as hrs'.
+            $miscTasksCols.
             ",
             ROUND(
                 (IFNULL(PK.packs, 0) * IFNULL(T.packPrice, 0) ) +
@@ -71,24 +65,24 @@ class WagesController extends Controller
             (
             SELECT w.user_id, SUM(amount_owed) AS amount_owed, IFNULL(SUM(w.hrs),0) hrs
             FROM wages w
-            WHERE workDate >= '" .
-            $filter->range[0] .
-            "' AND workDate <= '" .
-            $filter->range[1] .
+            WHERE workDate >= '".
+            $filter->range[0].
+            "' AND workDate <= '".
+            $filter->range[1].
             "'
             GROUP BY w.user_id
             ) AS A  ON A.user_id = u.id
             LEFT OUTER JOIN
             (
-            SELECT " .
-            $cols .
+            SELECT ".
+            $cols.
             "
                 FROM wages w
             INNER JOIN task_wage tw ON tw.wage_id = w.id
-            WHERE workDate >= '" .
-            $filter->range[0] .
-            "' AND workDate <= '" .
-            $filter->range[1] .
+            WHERE workDate >= '".
+            $filter->range[0].
+            "' AND workDate <= '".
+            $filter->range[1].
             "'
             GROUP BY w.user_id
             ) as F ON F.user_id = u.id
@@ -100,10 +94,10 @@ class WagesController extends Controller
                 FROM jumps j
                 LEFT JOIN customers c ON c.id = j.customer_id
                 LEFT JOIN instructors i ON i.id = j.instructor_id
-                WHERE DATE(startTime) >= '" .
-            $filter->range[0] .
-            "' AND DATE(startTime) <= '" .
-            $filter->range[1] .
+                WHERE DATE(startTime) >= '".
+            $filter->range[0].
+            "' AND DATE(startTime) <= '".
+            $filter->range[1].
             "' AND j.status = 4
                 GROUP BY i.user_id
 
@@ -114,10 +108,10 @@ class WagesController extends Controller
             (SELECT COUNT(f.id) as completeLoads, i.user_id, MAX(i.id)
                 FROM flights f
                 LEFT JOIN pilots i ON i.id = f.pilot_id
-                WHERE DATE(f.created_at) >= '" .
-            $filter->range[0] .
-            "' AND DATE(f.created_at) <= '" .
-            $filter->range[1] .
+                WHERE DATE(f.created_at) >= '".
+            $filter->range[0].
+            "' AND DATE(f.created_at) <= '".
+            $filter->range[1].
             "' AND f.status = 4
                 GROUP BY i.id
 
@@ -127,10 +121,10 @@ class WagesController extends Controller
 
             ( SELECT SUM(p.jobs) as packs, pk.user_id
              FROM  packs p LEFT JOIN packers pk ON pk.id = p.packer_id
-             WHERE packDate >= '" .
-            $filter->range[0] .
-            "' AND packDate <= '" .
-            $filter->range[1] .
+             WHERE packDate >= '".
+            $filter->range[0].
+            "' AND packDate <= '".
+            $filter->range[1].
             "'
              GROUP BY pk.user_id
              ) AS PK ON PK.user_id = u.id
@@ -153,27 +147,27 @@ class WagesController extends Controller
 
             (SELECT SUM(b.price) as tips, notes
                 from bills b WHERE merch_id = 198 AND
-                 DATE(b.created_at) >= '" .
-            $filter->range[0] .
-            "' AND DATE(b.created_at) <= '" .
-            $filter->range[1] .
+                 DATE(b.created_at) >= '".
+            $filter->range[0].
+            "' AND DATE(b.created_at) <= '".
+            $filter->range[1].
             "'
                  AND b.paymentStatus = 'paid'
                 GROUP BY b.notes
             ) AS B on B.notes = u.name
 
-            WHERE u.status = 1 AND u.id > 1"; //remove Jason :)
+            WHERE u.status = 1 AND u.id > 1"; // remove Jason :)
 
-        //DB::enableQueryLog(); // Enable query log
+        // DB::enableQueryLog(); // Enable query log
         $wages = DB::table(DB::raw("($q) as temp_table"))->get();
-        //dd(DB::getQueryLog());
+
+        // dd(DB::getQueryLog());
         return $wages;
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -198,17 +192,18 @@ class WagesController extends Controller
             intval($wage->notworking);
         $total_hrs = $total_mins / 60;
 
-        $totals["hrs"] = $total_hrs;
+        $totals['hrs'] = $total_hrs;
         $owed = 0;
 
-        $completedTasksIds = $wage->tasks->pluck("id")->toArray();
+        $completedTasksIds = $wage->tasks->pluck('id')->toArray();
 
         foreach ($user->tasks as $t) {
-            if (in_array($t["id"], $completedTasksIds)) {
-                $price = $t["pivot"]["price"];
-                $owed = $t["type"] == "fixed" ? $owed + $price : $owed + 0;
+            if (in_array($t['id'], $completedTasksIds)) {
+                $price = $t['pivot']['price'];
+                $owed = $t['type'] == 'fixed' ? $owed + $price : $owed + 0;
             }
         }
+
         return $wage->update($totals);
     }
 
@@ -220,21 +215,21 @@ class WagesController extends Controller
      */
     public function show($date)
     {
-        $filter_date = $date && $date != "today" ? $date : date("Y-m-d");
+        $filter_date = $date && $date != 'today' ? $date : date('Y-m-d');
 
         $user = Auth()->user();
 
-        if (Bouncer::is($user)->a("admin")) {
-            return Wage::with("user", "tasks")
-                ->where("workDate", "=", $filter_date)
-                ->orderBy("user_id", "DESC")
-                ->orderBy("startDate", "DESC")
+        if (Bouncer::is($user)->a('admin')) {
+            return Wage::with('user', 'tasks')
+                ->where('workDate', '=', $filter_date)
+                ->orderBy('user_id', 'DESC')
+                ->orderBy('startDate', 'DESC')
                 ->get();
         } else {
-            return Wage::with("user", "tasks")
+            return Wage::with('user', 'tasks')
                 ->where([
-                    ["user_id", "=", Auth()->user()->id],
-                    ["workDate", "=", $filter_date],
+                    ['user_id', '=', Auth()->user()->id],
+                    ['workDate', '=', $filter_date],
                 ])
                 ->get();
         }
@@ -248,27 +243,27 @@ class WagesController extends Controller
 
         $user = Auth()->user();
 
-        if (Bouncer::is($user)->a("admin")) {
-            //DB::enableQueryLog(); // Enable query log
+        if (Bouncer::is($user)->a('admin')) {
+            // DB::enableQueryLog(); // Enable query log
 
-            return Wage::with("user", "tasks")
+            return Wage::with('user', 'tasks')
                 ->where([
-                    ["workDate", ">=", $filter->range[0]],
-                    ["workDate", "<=", $filter->range[1]],
+                    ['workDate', '>=', $filter->range[0]],
+                    ['workDate', '<=', $filter->range[1]],
                 ])
-                ->orderBy("user_id", "DESC")
-                ->orderBy("workDate", "DESC")
+                ->orderBy('user_id', 'DESC')
+                ->orderBy('workDate', 'DESC')
                 ->get();
 
             dd(DB::getQueryLog());
         } else {
-            return Wage::with("user", "tasks")
+            return Wage::with('user', 'tasks')
                 ->where([
-                    ["user_id", "=", Auth()->user()->id],
-                    ["workDate", ">=", $filter->range[0]],
-                    ["workDate", "<=", $filter->range[1]],
+                    ['user_id', '=', Auth()->user()->id],
+                    ['workDate', '>=', $filter->range[0]],
+                    ['workDate', '<=', $filter->range[1]],
                 ])
-                ->orderBy("workDate", "DESC")
+                ->orderBy('workDate', 'DESC')
                 ->get();
         }
     }
@@ -276,7 +271,6 @@ class WagesController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -285,7 +279,7 @@ class WagesController extends Controller
         $wage = Wage::find($id);
         $wage->update($request->all());
 
-        //return $request->tasks->pluck('id');
+        // return $request->tasks->pluck('id');
 
         $wage->tasks()->sync($request->tasks);
 

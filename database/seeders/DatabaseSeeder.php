@@ -1,7 +1,8 @@
 <?php
+
 namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
-use App\Task;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,6 +13,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-         $this->call(TaskSeeder::class);
+        $this->call(TaskSeeder::class);
     }
 }

@@ -29,16 +29,12 @@ class InitBouncerSeeder extends Seeder
 
         Bouncer::allow('floor-staff')->to('manifest-access');
         Bouncer::allow('floor-staff')->to('checkedin-access');
-        
-
 
         // Bouncer::allow('pilot')->toManage(AircraftLogs::class);
         // Bouncer::allow('packer')->toManage(PackingJob::class);
 
-        
-         Bouncer::allow('pilot')->to('aircraft-logs-mgmt');
-         Bouncer::allow('packer')->to('packing-jobs-mgmt');
-
+        Bouncer::allow('pilot')->to('aircraft-logs-mgmt');
+        Bouncer::allow('packer')->to('packing-jobs-mgmt');
 
         Bouncer::assign('admin')->to([1, 10]);
         Bouncer::assign('manager')->to([11, 12]);

@@ -15,7 +15,6 @@ class CreateClientsTable extends Migration
     {
         Schema::create('clients', function (Blueprint $table) {
 
-        
             $table->uuid('id')->primary();
             $table->string('company');
             $table->string('timezone');

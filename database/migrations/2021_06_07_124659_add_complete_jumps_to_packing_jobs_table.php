@@ -15,7 +15,7 @@ class AddCompleteJumpsToPackingJobsTable extends Migration
     {
         Schema::table('packing_jobs', function (Blueprint $table) {
             $table->integer('completeJumps')->default(0)->nullable()->after('jobs');
-            
+
         });
     }
 

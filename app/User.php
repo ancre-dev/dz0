@@ -2,15 +2,14 @@
 
 namespace App;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Silber\Bouncer\Database\HasRolesAndAbilities;
 
 class User extends Authenticatable
 {
-    use Notifiable;
     use HasRolesAndAbilities;
+    use Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -18,7 +17,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email', 'password','status','hourly_rate'
+        'name', 'email', 'password', 'status', 'hourly_rate',
     ];
 
     /**
@@ -39,24 +38,25 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function instructor() {
+    public function instructor()
+    {
         return $this->hasOne('App\Instructor');
     }
 
-    public function pilot() {
+    public function pilot()
+    {
         return $this->hasOne('App\Pilot');
     }
 
-    public function packer() {
+    public function packer()
+    {
         return $this->hasOne('App\Packer');
     }
-
 
     public function tasks()
     {
         return $this->belongsToMany('App\Task')->withPivot('price');
     }
-
 
     public function wages()
     {

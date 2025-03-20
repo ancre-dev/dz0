@@ -6,17 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Rig extends Model
 {
+    // ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
 
-	// ['Main Parachute', 'Reserve Parachute', 'AAD', 'Main Lineset', 'D Bag', 'Drogue', 'Kill line', 'Drogue Bridle upper', 'Drogue Bridle lower', 'Closing loop', 'Risers', 'Toggles', 'reserve handle', 'cutaway handle', 'Freebag', 'Reserve Pilot Chute', 'Slider', 'Disk', 'Disk Cover', 'Recoil ripcord', 'Skyhook']
-	
-    protected $fillable = ["name","status"];
-
-
-
+    protected $fillable = ['name', 'status'];
 
     public function components()
-	{
-	    return $this->hasMany('App\Component');
-	}
-	
+    {
+        return $this->hasMany('App\Component');
+    }
 }

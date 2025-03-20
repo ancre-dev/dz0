@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Merch;
 use App\Client;
+use App\Merch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Collection;
-
 
 class MerchController extends Controller
 {
@@ -19,35 +17,30 @@ class MerchController extends Controller
     public function index($by)
     {
 
-        
-
-        if($by == 'all') {
-
+        if ($by == 'all') {
 
             $merch = Merch::all();
-            //Merch::where('category', $by)->get()
+            // Merch::where('category', $by)->get()
 
             // $merch = Merch::where('category','=','merch')
             // ->orWhere('category','=','addons')->get();
 
-            $bycat = $merch->groupBy(function($item){
+            $bycat = $merch->groupBy(function ($item) {
 
                 return $item->category;
             });
 
-
-            $all = array();
+            $all = [];
             $i = 0;
             foreach ($bycat as $c => $items) {
 
+                if ($c == 'merch' || $c == 'addons') {
 
-                if ($c == 'merch' || $c == 'addons' ) {
+                    if ($i !== 0) {
 
-                    if ($i !== 0 ) { 
-
-                        array_push($all, ['divider' => true]); 
+                        array_push($all, ['divider' => true]);
                     }
-                         array_push($all, ['header' => $c]);
+                    array_push($all, ['header' => $c]);
                 }
 
                 $all = array_merge($all, $items->all());
@@ -56,8 +49,6 @@ class MerchController extends Controller
             }
 
             $merch = $all;
-
-            
 
         } else {
             $merch = Merch::where('category', $by)->get();
@@ -69,99 +60,89 @@ class MerchController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
 
-        
-
         return Merch::create($request->all());
     }
 
-
-
     public function importPackages(Request $request, $uuid)
     {
-        
+
         $client = Client::find($uuid);
 
-            if (!$client) {
-                return response('Invalid URL', 403);
-            } else {
-                
+        if (! $client) {
+            return response('Invalid URL', 403);
+        } else {
 
-                    if ($request->data ) {
+            if ($request->data) {
 
+                $bookeo_products = [];
+                // $f = ['name','description','productId','productCode','price'];
+                $f = ['name', 'price', 'category'];
 
-                        $bookeo_products = [];
-                        //$f = ['name','description','productId','productCode','price'];
-                        $f = ['name','price','category'];
+                foreach ($request->data as $p) {
 
-                        foreach ($request->data as $p) {
+                    foreach ($f as $key) {
 
-                            foreach ($f as $key) {
+                        if ($key == 'price') {
 
-                                if($key == 'price') {
+                            $p[$key] = $p['defaultRates'][0]['price']['amount'];
 
-                                    $p[$key] = $p['defaultRates'][0]['price']['amount'];
+                        } elseif ($key == 'category') {
 
-                                } elseif ($key == 'category') {
+                            $p[$key] = 'pckg';
 
-                                    $p[$key] = 'pckg';
+                        } else {
+                            $p[$key] = $p[$key];
+                        }
 
-                                } else { $p[$key] = $p[$key]; }
-                                
-                            }
-                           
-                            $bookeo_products[] = $p;
-                         }
-
-                        return $client->merch()->createMany($bookeo_products);
-
-
-                    } else {
-                        return response('Empty Body Not Allowed', 403);
                     }
 
-                
+                    $bookeo_products[] = $p;
+                }
+
+                return $client->merch()->createMany($bookeo_products);
+
+            } else {
+                return response('Empty Body Not Allowed', 403);
             }
+
+        }
     }
 
-
-    public function addProductIds ($uuid) {
-
+    public function addProductIds($uuid)
+    {
 
         $client = Client::find($uuid);
 
-            if (!$client) {
-                return response('Invalid URL', 403);
+        if (! $client) {
+            return response('Invalid URL', 403);
 
-            } else {
+        } else {
 
-                $q = "SELECT merches.id, products.productId, products.code FROM `merches` 
+            $q = "SELECT merches.id, products.productId, products.code FROM `merches` 
                 LEFT JOIN products ON products.name = merches.name
                 WHERE `category` = 'pckg'";
 
-                $pckgs = DB::select( DB::raw($q));
+            $pckgs = DB::select(DB::raw($q));
 
-                collect($pckgs)->map(function ($p) {
+            collect($pckgs)->map(function ($p) {
 
-
-                    $affected = DB::table('merches')
+                $affected = DB::table('merches')
                     ->where('id', '=', $p->id)
-              ->update(['productId' => $p->productId,
-                        'code' => $p->code
+                    ->update(['productId' => $p->productId,
+                        'code' => $p->code,
                     ]);
 
-               // $c->startTime = date("h:i A", strtotime($c->startTime));
-                });
+                // $c->startTime = date("h:i A", strtotime($c->startTime));
+            });
 
-                return $pckgs;
-            }
-       // $pckgs = collect($pckgs)->pluck('id');
-        
+            return $pckgs;
+        }
+        // $pckgs = collect($pckgs)->pluck('id');
 
     }
 
@@ -179,13 +160,10 @@ class MerchController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
-
-
     {
 
         $merch = Merch::find($id);

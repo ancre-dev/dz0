@@ -18,7 +18,7 @@ class AddPaymentMethodToBillsTable extends Migration
             $table->integer('price')->nullable()->after('paymentMethod');
             $table->String('paymentStatus')->nullable()->after('price');
             $table->String('notes')->nullable()->after('paymentStatus');
-            
+
         });
     }
 

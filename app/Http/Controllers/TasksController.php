@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Task;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,6 @@ class TasksController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -41,7 +41,6 @@ class TasksController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -50,14 +49,12 @@ class TasksController extends Controller
         return Task::find($id)->update($request->all());
     }
 
-
     public function updateStatus(Request $request, $id)
     {
         $task = Task::find($id);
-         $task->update(['status' => $request->status]);
+        $task->update(['status' => $request->status]);
 
-         
-         return $task;
+        return $task;
     }
 
     /**

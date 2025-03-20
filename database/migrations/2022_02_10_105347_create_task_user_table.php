@@ -27,6 +27,6 @@ class CreateTaskUserTable extends Migration
      */
     public function down()
     {
-         Schema::dropIfExists('task_user');
-     }
+        Schema::dropIfExists('task_user');
+    }
 }

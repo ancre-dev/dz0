@@ -1,11 +1,10 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Bouncer;
-use Silber\Bouncer\Database\Ability;
 use Illuminate\Http\Request;
-use App\User;
-
+use Silber\Bouncer\Database\Ability;
 
 class AbilitiesController extends Controller
 {
@@ -16,22 +15,19 @@ class AbilitiesController extends Controller
      */
     public function index()
     {
-        
 
-        if (Bouncer::is(auth()->user())->a('admin'))
+        if (Bouncer::is(auth()->user())->a('admin')) {
 
             return Ability::all()->pluck('name');
+        } else {
+            return auth()->user()->getAbilities()->pluck('name');
+        }
 
-        else
-
-       return auth()->user()->getAbilities()->pluck('name');
-       
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -53,7 +49,6 @@ class AbilitiesController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */

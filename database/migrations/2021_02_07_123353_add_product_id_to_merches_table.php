@@ -29,7 +29,7 @@ class AddProductIdToMerchesTable extends Migration
         Schema::table('merches', function (Blueprint $table) {
             $table->dropColumn('productId');
             $table->dropColumn('code');
-            
+
         });
     }
 }
