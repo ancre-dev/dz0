@@ -7,7 +7,7 @@ use RectorLaravel\Set\LaravelLevelSetList;
 use RectorLaravel\Set\LaravelSetList;
 
 return RectorConfig::configure()
-    // ->withPHPStanConfigs([__DIR__ . "/phpstan.neon"])
+    ->withPHPStanConfigs([__DIR__ . "/phpstan.neon"])
     ->withPaths([
         __DIR__ . "/app",
         __DIR__ . "/bootstrap",

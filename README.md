@@ -48,5 +48,10 @@ Run `php artisan migrate:fresh --seed`
 
 ## Pint (PHP CS Fixer)
 ```bash
-./vendor/bin/pint
+vendor/bin/pint
+```
+
+## Larastan (PHPStan)
+```bash
+vendor/bin/phpstan analyse --memory-limit=1G
 ```
