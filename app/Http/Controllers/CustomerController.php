@@ -37,7 +37,7 @@ class CustomerController extends Controller
             ->whereDate('jumps.startTime', '=', date('Y-m-d'))
             ->get(['customers.fullName', 'jumps.id as jumpId', 'jumps.*', 'customers.*']);
 
-        collect($customers)->map(function ($c) {
+        collect($customers)->map(function ($c): void {
             $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
 
         });
@@ -294,7 +294,7 @@ class CustomerController extends Controller
                 ->get();
         }
 
-        collect($customers)->map(function ($c) {
+        collect($customers)->map(function ($c): void {
 
             $c->startTime = date('d M Y', strtotime($c->startTime));
         });

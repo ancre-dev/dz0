@@ -24,7 +24,7 @@ class PackingJobController extends Controller
         return DB::table('packing_jobs')
             ->leftJoin('jumps',
 
-                function ($join) {
+                function ($join): void {
                     $join->on('packing_jobs.packDate', '=', DB::raw('DATE(startTime)'))
                         ->where('jumps.status', 4);
 
@@ -43,7 +43,7 @@ class PackingJobController extends Controller
 
         $cols = 'packers.name';
 
-        $rigs = Rig::where('status', 1)->each(function ($r) use (&$cols) {
+        $rigs = Rig::where('status', 1)->each(function ($r) use (&$cols): void {
 
             $rigName = strlen($r->name) == 1 ? 'Rig_'.$r->name : str_replace(' ', '_', $r->name);
 
@@ -72,7 +72,7 @@ class PackingJobController extends Controller
 
         $cols = 'packers.id, packs.packDate, SUM(packs.jobs) as total';
 
-        $rigs = Rig::where('status', 1)->each(function ($r) use (&$cols) {
+        $rigs = Rig::where('status', 1)->each(function ($r) use (&$cols): void {
 
             $rigName = str_replace(' ', '_', $r->name);
 
@@ -151,15 +151,15 @@ class PackingJobController extends Controller
 
         $meta['packsReport'] = PackingJob::where('packDate', '=', $filter_date)->get();
 
-        $meta['packs'] = Packer::with(['packs' => function ($query) use ($filter_date) {
+        $meta['packs'] = Packer::with(['packs' => function ($query) use ($filter_date): void {
 
             $query->where('packs.packDate', '=', $filter_date);
 
-        }])->whereHas('packs', function (Builder $query) use ($filter_date) {
+        }])->whereHas('packs', function (Builder $query) use ($filter_date): void {
             $query->where('packDate', '=', $filter_date);
         })->get();
 
-        $meta['packers'] = Packer::whereDoesntHave('packs', function (Builder $query) use ($filter_date) {
+        $meta['packers'] = Packer::whereDoesntHave('packs', function (Builder $query) use ($filter_date): void {
             $query->where('packDate', '=', $filter_date);
         })
             ->where('status', '=', 1)

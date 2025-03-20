@@ -29,15 +29,6 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
-
     public function instructor()
     {
         return $this->hasOne('App\Instructor');
@@ -66,5 +57,16 @@ class User extends Authenticatable
     public function wages_reports()
     {
         return $this->hasMany('App\Models\WagesReport');
+    }
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @return array
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+        ];
     }
 }

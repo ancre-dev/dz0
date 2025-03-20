@@ -37,7 +37,7 @@ class JumpController extends Controller
                 ->orderBy('startTime', 'ASC')
                 ->get();
 
-            collect($customers)->map(function ($c) {
+            collect($customers)->map(function ($c): void {
                 $c->startTime = date('h:i A', strtotime($c->startTime));
             });
         } elseif ($filter == 'recent') {
@@ -223,7 +223,7 @@ class JumpController extends Controller
                 'jumps.*',
             ]);
 
-        collect($new)->map(function ($c) {
+        collect($new)->map(function ($c): void {
             $c->startTime = date("Y-m-d\TH:i:s", strtotime($c->startTime));
         });
 
@@ -460,7 +460,7 @@ GROUP BY jumps.id
         $pckg_cols =
             "IF(jumps.creationAgent IS NULL, 'Direct', jumps.creationAgent ) as agentName,";
 
-        $pckgs->each(function ($p) use (&$pckg_cols) {
+        $pckgs->each(function ($p) use (&$pckg_cols): void {
             $pckg_cols =
                 $pckg_cols.
                 "SUM(IF(jumps.code = '".
@@ -475,7 +475,7 @@ GROUP BY jumps.id
                 "$', ";
         });
 
-        $pckg_cols = $pckg_cols.' SUM(jumps.price) as total ';
+        $pckg_cols .= ' SUM(jumps.price) as total ';
         // DB::enableQueryLog(); // Enable query log
 
         $jumps = DB::table('jumps')

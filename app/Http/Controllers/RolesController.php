@@ -18,7 +18,7 @@ class RolesController extends Controller
 
         $roles = Role::with('abilities')->get();
 
-        $roles->map(function ($r) {
+        $roles->map(function ($r): void {
 
             $r['rules'] = collect($r->abilities)->pluck('name')->all();
         });

@@ -94,7 +94,7 @@ class RigController extends Controller
         $today = date('Y-m-d');
 
         // return $rig->components()->where('jumpNumCheck','=',25)
-        return Component::where('rig_id', '=', $id)->each(function ($component, $k) use ($today, $lastCheckNotes) {
+        return Component::where('rig_id', '=', $id)->each(function ($component, $k) use ($today, $lastCheckNotes): void {
 
             $jumpNumCheck = $component->jumpNumCheck;
             $nextInspectionDate = $this->getNextInspectionDate($today, $component->interval, $component->intervalType);

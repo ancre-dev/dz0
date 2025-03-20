@@ -24,7 +24,7 @@ Route::post('customers/import/{uuid}', 'CustomerController@import');
 Route::apiResource('/components', 'ComponentController');
 Route::apiResource('/rigs', 'RigController');
 
-Route::group(['middleware' => ['auth:sanctum']], function () {
+Route::group(['middleware' => ['auth:sanctum']], function (): void {
 
     Route::apiResource('/users', 'UsersController');
     Route::apiResource('/roles', 'RolesController');

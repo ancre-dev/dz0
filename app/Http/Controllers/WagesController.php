@@ -28,7 +28,7 @@ class WagesController extends Controller
         $miscTasksCols = '';
 
         $tasks = Task::where([['status', 1], ['type', 'fixed']])->each(
-            function ($r) use (&$cols, &$miscTasksCols) {
+            function ($r) use (&$cols, &$miscTasksCols): void {
                 $taskName =
                     strlen($r->name) == 1
                         ? $r->name

@@ -18,7 +18,9 @@
     "silber/bouncer": "^1.0"
     },
     "require-dev": {
+        "driftingly/rector-laravel": "^2.0",
         "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.2",
         "laravel/pail": "^1.2",
         "laravel/pint": "^1.21",
         "mockery/mockery": "^1.6",

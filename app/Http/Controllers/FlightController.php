@@ -29,7 +29,7 @@ class FlightController extends Controller
             ->orderBy('number')
             ->get();
 
-        collect($flights)->map(function ($c) {
+        collect($flights)->map(function ($c): void {
 
             if ($c->assigned_jumps) {
                 $c->assigned_jumps = $c->assigned_jumps ? json_decode($c->assigned_jumps, true) : [];
@@ -48,7 +48,7 @@ class FlightController extends Controller
 
         $filter = isset($request->filter) ? json_decode($request->filter) : null;
 
-        $filter->range[1] = $filter->range[1].' 23:59:59';
+        $filter->range[1] .= ' 23:59:59';
 
         $flights = DB::table('flights')
             ->select(DB::raw('pilot_id, plain_id, COUNT(flights.id) as total, pilots.name, pilots.weight as pilotWeight'))

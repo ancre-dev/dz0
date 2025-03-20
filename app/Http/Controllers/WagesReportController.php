@@ -114,7 +114,7 @@ c.fullName as customer
             &$reports,
             &$s,
             &$e
-        ) {
+        ): void {
             foreach ($reportFields as $f) {
                 if (array_key_exists($f, $w)) {
                     $report[$f] = $w[$f];
@@ -163,7 +163,7 @@ c.fullName as customer
     public function batchUpdate(Request $request)
     {
         if (count($request->wages) > 0) {
-            return collect($request->wages)->each(function ($wage, $k) {
+            return collect($request->wages)->each(function ($wage, $k): void {
                 //            var_dump(gettype($wage));
 
                 $report = WagesReport::find($wage['id'])->update($wage);

@@ -36,7 +36,7 @@ class UsersController extends Controller
                 ->get();
         }
 
-        $users->map(function ($u) {
+        $users->map(function ($u): void {
 
             $u['roles'] = $u->getRoles();
 

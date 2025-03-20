@@ -32,7 +32,7 @@ class ComponentController extends Controller
     {
 
         // DB::enableQueryLog(); // Enable query log
-        $packedRigs = collect($request->all())->each(function ($packedRig, $k) use ($action) {
+        $packedRigs = collect($request->all())->each(function ($packedRig, $k) use ($action): void {
 
             // $components = Component::whereHas('rigs', function (Builder $query) use ($packedRig, $action) {
             //     $query->where('rigs.id', $packedRig['rig_id']);
@@ -42,7 +42,7 @@ class ComponentController extends Controller
 
             $jobs = $packedRig['jobs'];
 
-            $newValues = $components->each(function ($item, $key) use ($jobs, $action) {
+            $newValues = $components->each(function ($item, $key) use ($jobs, $action): void {
 
                 if ($action == 'add') {
 
@@ -58,7 +58,7 @@ class ComponentController extends Controller
 
             });
 
-            $components->each(function ($c, $k) use ($newValues) {
+            $components->each(function ($c, $k) use ($newValues): void {
                 $c->update([
 
                     'jumpsLeft' => $newValues[$k]->jumpsLeft ?? null,

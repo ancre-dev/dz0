@@ -129,7 +129,7 @@ class MerchController extends Controller
 
             $pckgs = DB::select(DB::raw($q));
 
-            collect($pckgs)->map(function ($p) {
+            collect($pckgs)->map(function ($p): void {
 
                 $affected = DB::table('merches')
                     ->where('id', '=', $p->id)
