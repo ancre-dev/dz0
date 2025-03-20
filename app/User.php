@@ -58,10 +58,9 @@ class User extends Authenticatable
     {
         return $this->hasMany('App\Models\WagesReport');
     }
+
     /**
      * The attributes that should be cast to native types.
-     *
-     * @return array
      */
     protected function casts(): array
     {

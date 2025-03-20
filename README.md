@@ -46,12 +46,15 @@ Run `php artisan migrate:fresh --seed`
 
 ## Code quality
 
-## Pint (PHP CS Fixer)
+### PHP CS Fixer
+We opted for PHP CS Fixer instead of Laravel Pint (just a wrapper) for greater flexibility while keeping Pint's ruleset.
+
 ```bash
-vendor/bin/pint
+PHP_CS_FIXER_IGNORE_ENV=1 vendor/bin/php-cs-fixer fix . --config=.php-cs-fixer.php
 ```
 
-## Larastan (PHPStan)
+
+### Larastan (PHPStan)
 ```bash
 vendor/bin/phpstan analyse --memory-limit=1G
 ```

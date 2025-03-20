@@ -137,7 +137,7 @@ Route::group(['middleware' => ['auth:sanctum']], function (): void {
     Route::apiResource('/packers', 'PackerController');
     Route::apiResource('/packs', 'PackController');
 
-    Route::apiResource('/wages','WagesController');
-    Route::apiResource('/wages_reports','WagesReportController');
+    Route::apiResource('/wages', 'WagesController');
+    Route::apiResource('/wages_reports', 'WagesReportController');
 
 });
