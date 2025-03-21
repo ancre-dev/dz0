@@ -104,3 +104,8 @@ rm -rf node_modules/
 ```bash
 php artisan migrate:fresh --seed
 ```
+
+Build the Vue frontend
+```bash
+pnpm run build
+```

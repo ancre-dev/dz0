@@ -3,37 +3,37 @@ import VueRouter from "vue-router";
 import store from "./store/index.js";
 
 //Views
-import NotFound from "./components/NotFound";
+import NotFound from "./components/NotFound.vue";
 
-import Agent from "./pages/Agent";
-import Home from "./pages/Home";
-import Instructor from "./pages/Instructor";
-import Addons from "./pages/Addons";
-import Merch from "./pages/Merch";
-import Pilot from "./pages/Pilot";
-import Plain from "./pages/Plain";
-import Manifest from "./pages/Manifest";
-import Results from "./pages/Results";
-import Dashboard from "./pages/Dashboard";
-import Product from "./pages/Product";
+import Agent from "./pages/Agent.vue";
+import Home from "./pages/Home.vue";
+import Instructor from "./pages/Instructor.vue";
+import Addons from "./pages/Addons.vue";
+import Merch from "./pages/Merch.vue";
+import Pilot from "./pages/Pilot.vue";
+import Plain from "./pages/Plain.vue";
+import Manifest from "./pages/Manifest.vue";
+import Results from "./pages/Results.vue";
+import Dashboard from "./pages/Dashboard.vue";
+import Product from "./pages/Product.vue";
 
-import InstructorsReport from "./reports/InstructorsReport";
-import Resource from "./pages/Resource";
-import DailyReport from "./reports/DailyReport";
-import ReportbyDateRange from "./reports/ReportbyDateRange";
+import InstructorsReport from "./reports/InstructorsReport.vue";
+import Resource from "./pages/Resource.vue";
+import DailyReport from "./reports/DailyReport.vue";
+import ReportbyDateRange from "./reports/ReportbyDateRange.vue";
 
-import Rig from "./pages/Rig";
-import PckgSales from "./reports/PckgSales";
-import ComponentsLog from "./reports/ComponentsLog";
-import Packer from "./pages/Packer";
-import ResourcesLog from "./reports/ResourcesLog";
-import Transactions from "./reports/Transactions";
-import Jumps from "./pages/Jumps";
-import User from "./pages/User";
-import Role from "./pages/Role";
-import Task from "./pages/Task";
-import WagesReport from "./reports/WagesReport";
-import WagesReports from "./reports/WagesReports";
+import Rig from "./pages/Rig.vue";
+import PckgSales from "./reports/PckgSales.vue";
+import ComponentsLog from "./reports/ComponentsLog.vue";
+import Packer from "./pages/Packer.vue";
+import ResourcesLog from "./reports/ResourcesLog.vue";
+import Transactions from "./reports/Transactions.vue";
+import Jumps from "./pages/Jumps.vue";
+import User from "./pages/User.vue";
+import Role from "./pages/Role.vue";
+import Task from "./pages/Task.vue";
+import WagesReport from "./reports/WagesReport.vue";
+import WagesReports from "./reports/WagesReports.vue";
 
 const View = { template: "<router-view></router-view>" };
 
@@ -174,7 +174,7 @@ let router = new VueRouter({
             component: InstructorsReport,
             name: "rangereport"
         },
-        
+
 
         { path: "/dailyreport", component: DailyReport, name: "dailyreport" },
         {
@@ -182,7 +182,7 @@ let router = new VueRouter({
             component: ReportbyDateRange,
             name: "dailyreportrange"
         },
-        
+
 
         {
             path: "/pckgsales",
@@ -221,14 +221,14 @@ let router = new VueRouter({
 });
 
 router.beforeEach((to, from, next) => {
-    
+
 
     if (
         to.path !== "/login" &&
         to.path !== "/register" &&
         to.path.startsWith("/password") === false
     ) {
-        
+
 
         store.dispatch("getAbilities").then(() => {
             let gate = to.meta.gate;
