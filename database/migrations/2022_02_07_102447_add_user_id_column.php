@@ -15,22 +15,19 @@ class AddUserIdColumn extends Migration
     {
         Schema::table('instructors', function (Blueprint $table) {
 
-            
-                $table->foreignID('user_id')->nullable()->constrained()->after('status');
+            $table->foreignID('user_id')->nullable()->constrained()->after('status');
         });
 
         Schema::table('pilots', function (Blueprint $table) {
 
-            
-                $table->foreignID('user_id')->nullable()->constrained()->after('status');
+            $table->foreignID('user_id')->nullable()->constrained()->after('status');
         });
 
         Schema::table('packers', function (Blueprint $table) {
 
-            
-                 $table->foreignID('user_id')->nullable()->constrained()->after('status');
+            $table->foreignID('user_id')->nullable()->constrained()->after('status');
         });
-    
+
     }
 
     /**
@@ -41,17 +38,16 @@ class AddUserIdColumn extends Migration
     public function down()
     {
         Schema::table('instructors', function (Blueprint $table) {
-        $table->dropForeign('user_id');
-       });
+            $table->dropForeign('user_id');
+        });
 
         Schema::table('pilots', function (Blueprint $table) {
-        $table->dropForeign('user_id');
-       });
-
+            $table->dropForeign('user_id');
+        });
 
         Schema::table('packers', function (Blueprint $table) {
-        $table->dropForeign('user_id');
-       });
+            $table->dropForeign('user_id');
+        });
 
     }
 }

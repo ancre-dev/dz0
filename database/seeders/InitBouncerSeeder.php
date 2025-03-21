@@ -1,12 +1,10 @@
 <?php
 
- namespace Database\Seeders;
-use Illuminate\Database\Seeder;
+namespace Database\Seeders;
 
 use App\User;
-use App\AircraftLogs;
-use App\PackingJob;
 use Bouncer;
+use Illuminate\Database\Seeder;
 
 class InitBouncerSeeder extends Seeder
 {
@@ -21,8 +19,8 @@ class InitBouncerSeeder extends Seeder
 
         Bouncer::allow('admin')->to('users-mgmt');
 
-        //---Bouncer::allow('manager')->everything();
-        //---Bouncer::forbid('manager')->toManage(User::class);
+        // ---Bouncer::allow('manager')->everything();
+        // ---Bouncer::forbid('manager')->toManage(User::class);
 
         Bouncer::allow('manager')->to('settings-access');
         Bouncer::allow('manager')->to('sales-access');

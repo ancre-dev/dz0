@@ -26,17 +26,17 @@ class CreateJumpsTable extends Migration
             $table->String('code');
             $table->string('price');
             $table->String('bookingNumber');
-             $table->foreignId('flight_id')->nullable()->constrained();
-             $table->foreignId('customer_id')->constrained();
-             $table->foreignId('instructor_id')->nullable()->constrained();
-             $table->foreignId('agent_id')->nullable()->constrained();
-             $table->String('paymentMethod')->nullable();
-             $table->String('transport')->nullable();
-             $table->String('creationAgent')->nullable();
-             $table->String('notes')->nullable();
+            $table->foreignId('flight_id')->nullable()->constrained();
+            $table->foreignId('customer_id')->constrained();
+            $table->foreignId('instructor_id')->nullable()->constrained();
+            $table->foreignId('agent_id')->nullable()->constrained();
+            $table->String('paymentMethod')->nullable();
+            $table->String('transport')->nullable();
+            $table->String('creationAgent')->nullable();
+            $table->String('notes')->nullable();
             $table->boolean('group')->default(0)->nullable();
-             $table->uuid('client_id');
-             $table->foreign('client_id')->references('id')->on('clients');
+            $table->uuid('client_id');
+            $table->foreign('client_id')->references('id')->on('clients');
             $table->timestamps();
         });
     }

@@ -1,15 +1,15 @@
 <?php
-namespace App\Http\Controllers;
-use App\User;
-use App\Pilot;
-use App\Packer;
-use App\Instructor;
-use App\Task;
-use Bouncer;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
+namespace App\Http\Controllers;
+
+use App\Instructor;
+use App\Packer;
+use App\Pilot;
+use App\Task;
+use App\User;
+use Bouncer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
 {
@@ -19,29 +19,28 @@ class UsersController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {   
+    {
         $user = Auth()->user();
 
-        if($user->isNotAn('admin')) {
+        if ($user->isNotAn('admin')) {
 
-            $users = User::with(['instructor','pilot','packer','tasks'])
-            ->where('id','=',$user->id)
-            ->get();
+            $users = User::with(['instructor', 'pilot', 'packer', 'tasks'])
+                ->where('id', '=', $user->id)
+                ->get();
 
         } else {
 
-            $users = User::with(['instructor','pilot','packer','tasks'])
-            ->orderBy('status','DESC')
-            ->orderBy('created_at','DESC')
-            ->get();
+            $users = User::with(['instructor', 'pilot', 'packer', 'tasks'])
+                ->orderBy('status', 'DESC')
+                ->orderBy('created_at', 'DESC')
+                ->get();
         }
 
+        $users->map(function ($u): void {
 
-        $users->map(function ($u) {
-               
-                $u["roles"] = $u->getRoles();
+            $u['roles'] = $u->getRoles();
 
-            });
+        });
 
         return $users;
     }
@@ -49,7 +48,6 @@ class UsersController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -61,7 +59,6 @@ class UsersController extends Controller
             'client_id' => $request->client_id,
             'password' => Hash::make($request->password),
         ]);
-
 
         $this->addMainRoles($request->instructor, $request->pilot, $request->packer, $user);
 
@@ -79,17 +76,15 @@ class UsersController extends Controller
         //
     }
 
-
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
     {
-         
+
         $user = User::find($id);
         $user->update($request->all());
 
@@ -97,90 +92,84 @@ class UsersController extends Controller
 
         return Bouncer::sync($user)->roles($request->roles);
 
-    
     }
 
     public function updateTasks(Request $request, $id)
     {
-         
+
         $user = User::find($id);
         $user->update(['hourly_rate' => $request->hourly_rate]);
 
         $tasks = [];
-        
+
         foreach ($request->tasks as $t) {
-                if( $t['type'] == 'hr' )
-            $tasks[$t['id']] = ['price' => 0];
-            else
-            $tasks[$t['id']] = ['price' => $t['price']];
+            if ($t['type'] == 'hr') {
+                $tasks[$t['id']] = ['price' => 0];
+            } else {
+                $tasks[$t['id']] = ['price' => $t['price']];
+            }
         }
-      
-       return $user->tasks()->sync($tasks);
+
+        return $user->tasks()->sync($tasks);
 
     }
-
-
 
     public function updateStatus(Request $request, $id)
     {
         $user = User::find($id);
-         $user->update(['status' => $request->status]);
+        $user->update(['status' => $request->status]);
 
-         
         return $user;
     }
 
-    private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user) {
+    private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user)
+    {
 
-        if($instructor_id) {
-
+        if ($instructor_id) {
 
             $instructor = Instructor::find($instructor_id);
             $instructor->user()->associate($user)->save();
 
-             $autoTasks = Task::where('name','jump')
-             ->orWhere('name','wc')
-             ->orWhere('name','lb')
-             ->pluck('id');
+            $autoTasks = Task::where('name', 'jump')
+                ->orWhere('name', 'wc')
+                ->orWhere('name', 'lb')
+                ->pluck('id');
 
-
-             $user->tasks()->syncWithoutDetaching($autoTasks); 
+            $user->tasks()->syncWithoutDetaching($autoTasks);
 
         }
 
-        if( $pilot_id ) {
-
+        if ($pilot_id) {
 
             $pilot = Pilot::find($pilot_id);
             $pilot->user()->associate($user)->save();
 
-            $autoTasks = Task::where('name','load')->pluck('id');
-            $user->tasks()->syncWithoutDetaching($autoTasks); 
-            
+            $autoTasks = Task::where('name', 'load')->pluck('id');
+            $user->tasks()->syncWithoutDetaching($autoTasks);
+
         }
 
-        if( $packer_id ) {
+        if ($packer_id) {
 
             $packer = Packer::find($packer_id);
             $packer->user()->associate($user)->save();
 
-             $autoTasks = Task::where('name','pack')->pluck('id');
+            $autoTasks = Task::where('name', 'pack')->pluck('id');
 
-             $user->tasks()->syncWithoutDetaching($autoTasks); 
-            
+            $user->tasks()->syncWithoutDetaching($autoTasks);
+
         }
     }
 
+    public function resetPassword(Request $request, $id)
+    {
 
-    public function resetPassword(Request $request, $id)  {
-        
         $new = Hash::make($request->password);
         $user = User::find($id);
-         $user->update(['password' => $new]);
+        $user->update(['password' => $new]);
 
-         
         return $user;
-        
+
     }
 
     /**
@@ -195,7 +184,7 @@ class UsersController extends Controller
         $user->wages_reports()->delete();
         $user->wages()->delete();
         $user->tasks()->delete();
-       
+
         return $user->delete(['cascade' => true]);
     }
 }

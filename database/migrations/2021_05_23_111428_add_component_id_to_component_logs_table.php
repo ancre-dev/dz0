@@ -18,7 +18,7 @@ class AddComponentIdToComponentLogsTable extends Migration
             $table->dropForeign('component_logs_component_id_foreign');
             // $table->dropColumn('component_id');
             // $table->foreignId('component_id')->constrained();
-                $table->foreign('component_id')
+            $table->foreign('component_id')
                 ->references('id')->on('components')
                 ->onDelete('cascade');
         });

@@ -1,9 +1,10 @@
 <?php
 
 namespace Database\Seeders;
-use Illuminate\Database\Seeder;
 
 use Bouncer;
+use Illuminate\Database\Seeder;
+
 class ViewReportsAbilitySeeder extends Seeder
 {
     /**
@@ -17,13 +18,13 @@ class ViewReportsAbilitySeeder extends Seeder
             'name' => 'view-reports',
             'title' => 'View Reports',
         ]);
-        
+
         Bouncer::allow('instructor')->to($ability);
         Bouncer::allow('manager')->to($ability);
         Bouncer::allow('packer')->to($ability);
         Bouncer::allow('pilot')->to($ability);
         Bouncer::allow('floor-staff')->to($ability);
-        
+
         Bouncer::assign('packer')->to([21]);
     }
 }

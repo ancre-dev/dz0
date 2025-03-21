@@ -16,7 +16,6 @@ class CreateWagesTable extends Migration
         Schema::create('wages', function (Blueprint $table) {
             $table->id();
 
-
             $table->time('start_time')->nullable();
             $table->time('end_time')->nullable();
             $table->float('break')->nullable();

@@ -9,7 +9,7 @@ class Addon extends Model
     protected $fillable = ['name', 'price'];
 
     public function jumps()
-	{
-	    return $this->hasMany('Jump');
-	}
+    {
+        return $this->hasMany('Jump');
+    }
 }

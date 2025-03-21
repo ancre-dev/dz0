@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Product;
 use App\Client;
-
+use App\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-
 
 class ProductController extends Controller
 {
@@ -21,11 +19,9 @@ class ProductController extends Controller
         return Product::all();
     }
 
-    
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -36,49 +32,46 @@ class ProductController extends Controller
     /**
      * Batch import from bookeo.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function import(Request $request, $uuid)
     {
-        
+
         $client = Client::find($uuid);
 
-            if (!$client) {
-                return response('Invalid URL', 403);
-            } else {
-                
+        if (! $client) {
+            return response('Invalid URL', 403);
+        } else {
 
-                    if ($request->data ) {
+            if ($request->data) {
 
+                $bookeo_products = [];
+                $f = ['name', 'description', 'productId', 'productCode', 'price'];
 
-                        $bookeo_products = [];
-                        $f = ['name','description','productId','productCode','price'];
+                foreach ($request->data as $p) {
 
-                        foreach ($request->data as $p) {
+                    foreach ($f as $key) {
 
-                            foreach ($f as $key) {
+                        if ($key == 'price') {
 
-                                if($key == 'price') {
+                            $p[$key] = $p['defaultRates'][0]['price']['amount'];
 
-                                    $p[$key] = $p['defaultRates'][0]['price']['amount'];
+                        } else {
+                            $p[$key] = $p[$key];
+                        }
 
-                                } else { $p[$key] = $p[$key]; }
-                                
-                            }
-                           
-                            $bookeo_products[] = $p;
-                         }
-
-                        return $client->products()->createMany($bookeo_products);
-
-
-                    } else {
-                        return response('Empty Body Not Allowed', 403);
                     }
 
-                
+                    $bookeo_products[] = $p;
+                }
+
+                return $client->products()->createMany($bookeo_products);
+
+            } else {
+                return response('Empty Body Not Allowed', 403);
             }
+
+        }
     }
 
     /**
@@ -95,7 +88,6 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -104,10 +96,8 @@ class ProductController extends Controller
         $product = Product::find($id);
         $product->update($request->all());
 
-
-
         $pckgs = DB::table('merches')
-            ->where('productId','=', $request->productId)
+            ->where('productId', '=', $request->productId)
             ->update(['price' => $request->price]);
 
         return $pckgs;

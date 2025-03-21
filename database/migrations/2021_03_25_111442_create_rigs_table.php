@@ -19,10 +19,10 @@ class CreateRigsTable extends Migration
 
             $table->String('name')->nullable();
             $table->tinyInteger('status')->default(1);
-             
-             $table->uuid('client_id');
-             $table->foreign('client_id')->references('id')->on('clients');
-             $table->timestamps();
+
+            $table->uuid('client_id');
+            $table->foreign('client_id')->references('id')->on('clients');
+            $table->timestamps();
         });
     }
 

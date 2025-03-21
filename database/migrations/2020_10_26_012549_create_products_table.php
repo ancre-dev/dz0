@@ -13,16 +13,16 @@ class CreateProductsTable extends Migration
      */
     public function up()
     {
-        
+
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string("name");
-            $table->string("description");
-            $table->string("productId");
-            $table->string("productCode");
-            $table->integer("price");
-            $table->string("code");
-             // Foreign key.
+            $table->string('name');
+            $table->string('description');
+            $table->string('productId');
+            $table->string('productCode');
+            $table->integer('price');
+            $table->string('code');
+            // Foreign key.
             $table->uuid('client_id');
             $table->foreign('client_id')->references('id')->on('clients');
             $table->timestamps();

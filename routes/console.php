@@ -14,14 +14,13 @@ use Illuminate\Support\Facades\Artisan;
 |
 */
 
-Artisan::command('inspire', function () {
+Artisan::command('inspire', function (): void {
     $this->comment(Inspiring::quote());
 })->describe('Display an inspiring quote');
 
+Artisan::command('logs:clear', function (): void {
 
-Artisan::command('logs:clear', function() {
-
-    exec('rm ' . storage_path('logs/*.log'));
+    exec('rm '.storage_path('logs/*.log'));
 
     $this->comment('Logs have been cleared!');
 

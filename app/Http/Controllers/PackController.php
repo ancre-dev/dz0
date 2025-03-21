@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Pack;
 use App\PackingJob;
-
-use Illuminate\Support\Facades\DB; 
 use Illuminate\Http\Request;
 
 class PackController extends Controller
@@ -15,17 +13,11 @@ class PackController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    {
-
-        
-
-    }
+    public function index() {}
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -47,7 +39,6 @@ class PackController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -55,7 +46,6 @@ class PackController extends Controller
     {
         //
     }
-
 
     /**
      * Remove the specified resource from storage.
@@ -67,22 +57,21 @@ class PackController extends Controller
     {
 
         $p = Pack::find($id);
-  
+
         $report = PackingJob::where('packDate', $p->packDate)->get();
 
         $minusJumps = $report[0]->jobs - $p->jobs;
         $disc = $report[0]->discrepancy + $p->jobs;
-        
 
-         if ( $report->toQuery()->update([
+        if ($report->toQuery()->update([
             'jobs' => $minusJumps,
-            'discrepancy' => $disc
-        ]) ) {
+            'discrepancy' => $disc,
+        ])) {
 
-                return Pack::destroy($id);
+            return Pack::destroy($id);
 
-         }   else {
-                return response('There was an error try again', 500);
-         }
+        } else {
+            return response('There was an error try again', 500);
+        }
     }
 }

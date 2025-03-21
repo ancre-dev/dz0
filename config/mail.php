@@ -82,7 +82,7 @@ return [
     | used globally for all e-mails that are sent by your application.
     |
     */
-       'from' => [
+    'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'info@skydivegc.com'),
         'name' => env('MAIL_FROM_NAME', 'Paragon Team'),
     ],

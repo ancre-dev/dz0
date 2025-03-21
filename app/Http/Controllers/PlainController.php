@@ -14,13 +14,12 @@ class PlainController extends Controller
      */
     public function index()
     {
-        return Plain::orderBy('created_at','DESC')->get();
+        return Plain::orderBy('created_at', 'DESC')->get();
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -39,12 +38,9 @@ class PlainController extends Controller
         //
     }
 
-
-
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -56,16 +52,12 @@ class PlainController extends Controller
         return $plain;
     }
 
-
-
-
     public function updateStatus(Request $request, $id)
     {
         $plain = Plain::find($id);
-         $plain->update(['status' => $request->status]);
+        $plain->update(['status' => $request->status]);
 
-         
-         return $plain;
+        return $plain;
     }
 
     /**

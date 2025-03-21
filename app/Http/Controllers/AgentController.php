@@ -20,7 +20,6 @@ class AgentController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -42,7 +41,6 @@ class AgentController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -50,6 +48,7 @@ class AgentController extends Controller
     {
 
         $agent = Agent::find($id);
+
         return $agent->update($request->all());
     }
 
@@ -61,9 +60,6 @@ class AgentController extends Controller
      */
     public function destroy($id)
     {
-         return Agent::destroy($id);
+        return Agent::destroy($id);
     }
-
-   
-
 }

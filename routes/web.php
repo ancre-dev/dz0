@@ -17,45 +17,41 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/fillwaiver/{pdf}/{customer}','CustomerController@fill');
-Route::get('/getCertificate/{customer}','CustomerController@getCertificate');
-Route::get('/bookeointegration','ClientController@update');   
+Route::get('/fillwaiver/{pdf}/{customer}', 'CustomerController@fill');
+Route::get('/getCertificate/{customer}', 'CustomerController@getCertificate');
+Route::get('/bookeointegration', 'ClientController@update');
 
 Route::get('/jumpCompleted', function () {
 
-    //$customer = App\Customer::find(287);
-
-    
+    // $customer = App\Customer::find(287);
 
     $jumpers = DB::table('customers')
-            ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
-            ->where('customer_id',[297])
-            //->where('jumps.status', '=', 4)
-            ->get([
-              'customer_id', 
-              DB::raw('fullName AS name'),
-              DB::raw('emailAddress AS email'),
-              db::raw('DATE(startTime) AS date')
-            ])->keyBy('email');
+        ->leftJoin('jumps', 'customers.id', '=', 'jumps.customer_id')
+        ->where('customer_id', [297])
+            // ->where('jumps.status', '=', 4)
+        ->get([
+            'customer_id',
+            DB::raw('fullName AS name'),
+            DB::raw('emailAddress AS email'),
+            db::raw('DATE(startTime) AS date'),
+        ])->keyBy('email');
 
-            $c = null;
+    $c = null;
 
-        foreach ($jumpers as $jumper) {
+    foreach ($jumpers as $jumper) {
 
-          $c = App\Customer::find($jumper->customer_id);
-         // Mail::to([$jumper->email])->send(new jumpCompleted($c));
-           
-        }
+        $c = App\Customer::find($jumper->customer_id);
+        // Mail::to([$jumper->email])->send(new jumpCompleted($c));
+
+    }
 
     return new App\Mail\jumpCompleted($c);
 });
 
 Auth::routes();
 
-
 // Route::get('/{vue_capture?}', function () {
 //    return view('app');
 //  })->where('vue_capture', '[\/\w\.-]*');
 
-Route::get('/{any}','HomeController@index')->where('any', '.*');
-
+Route::get('/{any}', 'HomeController@index')->where('any', '.*');

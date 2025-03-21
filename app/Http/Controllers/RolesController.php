@@ -1,13 +1,10 @@
 <?php
-namespace App\Http\Controllers;
-use Silber\Bouncer\Database\Ability;
-use Silber\Bouncer\Database\Role;
 
-use App\Http\Controllers\Controller;
+namespace App\Http\Controllers;
 
 use Bouncer;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Silber\Bouncer\Database\Role;
 
 class RolesController extends Controller
 {
@@ -18,35 +15,28 @@ class RolesController extends Controller
      */
     public function index()
     {
-        
+
         $roles = Role::with('abilities')->get();
 
-        $roles->map(function($r){
+        $roles->map(function ($r): void {
 
             $r['rules'] = collect($r->abilities)->pluck('name')->all();
         });
 
         return $roles;
 
-
-        
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-        $name = str_replace(' ', '-',$request->title);
+        $name = str_replace(' ', '-', $request->title);
 
-
-
-        if($request->rules)
-
-        {
+        if ($request->rules) {
             return Bouncer::allow($name)->to($request->rules);
 
         } else {
@@ -58,8 +48,6 @@ class RolesController extends Controller
 
         }
 
-
-
     }
 
     /**
@@ -70,13 +58,12 @@ class RolesController extends Controller
      */
     public function show($id)
     {
-        //return Role::with('abilities')->get();
+        // return Role::with('abilities')->get();
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */

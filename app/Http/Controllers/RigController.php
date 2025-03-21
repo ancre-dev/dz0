@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Rig;
 use App\Component;
+use App\Rig;
 use Carbon\Carbon;
-use DateTime;
-use DatePeriod;
 use DateInterval;
-
-use Illuminate\Support\Facades\DB; 
+use DatePeriod;
+use DateTime;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RigController extends Controller
 {
@@ -21,16 +20,15 @@ class RigController extends Controller
      */
     public function index()
     {
-      
-       return Rig::with('components')
 
-        ->leftJoin('components','components.rig_id','=','rigs.id')
-        ->leftJoin('component_types','component_types.id','=','components.component_type_id')
-        ->orderBy('components.nextInspectionDate','ASC')
-        ->groupBy('rigs.id')
-        ->get(['rigs.id', 'rigs.status', 'rigs.name as rig', 'rigs.name', 
-            DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'), 
-            DB::raw('MIN(components.jumpsLeft) as jumps_left'),
+        return Rig::with('components')
+            ->leftJoin('components', 'components.rig_id', '=', 'rigs.id')
+            ->leftJoin('component_types', 'component_types.id', '=', 'components.component_type_id')
+            ->orderBy('components.nextInspectionDate', 'ASC')
+            ->groupBy('rigs.id')
+            ->get(['rigs.id', 'rigs.status', 'rigs.name as rig', 'rigs.name',
+                DB::raw('MIN(components.nextInspectionDate) as upcoming_inspection'),
+                DB::raw('MIN(components.jumpsLeft) as jumps_left'),
             ]);
 
     }
@@ -38,7 +36,6 @@ class RigController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -46,8 +43,7 @@ class RigController extends Controller
 
         $rig = Rig::create($request->all());
 
-
-        Component::whereIn('id',$request->componentIDs)->update(['rig_id' => $rig->id]);
+        Component::whereIn('id', $request->componentIDs)->update(['rig_id' => $rig->id]);
 
         return $rig;
     }
@@ -66,7 +62,6 @@ class RigController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -75,11 +70,10 @@ class RigController extends Controller
         $rig = Rig::find($id);
         $rig->update($request->all());
 
-        Component::whereIn('id',$request->componentIDs)->update(['rig_id' => $id]);
+        Component::whereIn('id', $request->componentIDs)->update(['rig_id' => $id]);
 
         return $rig;
     }
-
 
     public function updateStatus(Request $request, $id)
     {
@@ -89,8 +83,6 @@ class RigController extends Controller
         return $rig;
     }
 
-
-
     public function reset(Request $request, $id)
     {
 
@@ -98,131 +90,114 @@ class RigController extends Controller
         $lastCheckNotes = $request->lastCheckNotes;
 
         // $component = Component::find($id);
-       
 
         $today = date('Y-m-d');
 
-        //return $rig->components()->where('jumpNumCheck','=',25)
-        return Component::where('rig_id','=', $id )->each(function ($component, $k) 
+        // return $rig->components()->where('jumpNumCheck','=',25)
+        return Component::where('rig_id', '=', $id)->each(function ($component, $k) use ($today, $lastCheckNotes): void {
 
-            use($today, $lastCheckNotes) {        
-
-        $jumpNumCheck = $component->jumpNumCheck;
-        $nextInspectionDate = $this->getNextInspectionDate($today, $component->interval, $component->intervalType);
-
+            $jumpNumCheck = $component->jumpNumCheck;
+            $nextInspectionDate = $this->getNextInspectionDate($today, $component->interval, $component->intervalType);
 
             $updated = $component->update([
-                     'nextInspectionDate' => $nextInspectionDate,
-                     'lastInspectionDate' => $today,
-                     'lastCheckNotes' => $lastCheckNotes,
-                     'jumps' => 0, 
-                     'jumpsLeft' => $jumpNumCheck
-                 ]);
+                'nextInspectionDate' => $nextInspectionDate,
+                'lastInspectionDate' => $today,
+                'lastCheckNotes' => $lastCheckNotes,
+                'jumps' => 0,
+                'jumpsLeft' => $jumpNumCheck,
+            ]);
 
             $component->component_logs()->create([
                 'notes' => $lastCheckNotes,
-                'checkDate' => $today
+                'checkDate' => $today,
             ]);
 
+        }); // Exclude Reserve Parachute
 
-            }); //Exclude Reserve Parachute
+        // return [
+        //     'nextInspectionDate' => $nextInspectionDate->format('d M Y'),
+        //     'lastInspectionDate' => $today,
+        //     'jumps' => 0,
+        //     'jumpsLeft' => $jumpNumCheck
+        // ];
 
-            // return [
-            //     'nextInspectionDate' => $nextInspectionDate->format('d M Y'),
-            //     'lastInspectionDate' => $today,
-            //     'jumps' => 0, 
-            //     'jumpsLeft' => $jumpNumCheck
-            // ];
-
-
-        
     }
 
-
-
     public function getNextInspectionDate($startDate, $intervalNum, $intervalType)
-    
     {
 
-            $madeDate = new Carbon($startDate);
-            $interval = false;
+        $madeDate = new Carbon($startDate);
+        $interval = false;
 
-            $start = new DateTime($startDate);
-            $end = new DateTime();
+        $start = new DateTime($startDate);
+        $end = new DateTime;
 
+        if ($intervalNum > 0) {
 
-        if ($intervalNum > 0 )
+            switch ($intervalType) {
 
-            {
+                case 'days':
+                    $interval = 'P'.$intervalNum.'D';
+
+                    break;
+
+                case 'months':
+                    $interval = 'P'.$intervalNum.'M';
+
+                    break;
+
+                case 'years':
+                    $interval = 'P'.$intervalNum.'Y';
+                    break;
+            }
+
+            $nextInspectionDate = null;
+
+            if ($interval) {
+
+                $interval = new DateInterval($interval);
+
+                $days = new DatePeriod($start, $interval, $end);
+
+                foreach ($days as $day) {
+
+                    $lastOcurrance = $day;
+                }
+                $lastOcurrance = $lastOcurrance->format('Y-m-d');
+
+                $last = new Carbon;
+                $today = new Carbon($end);
 
                 switch ($intervalType) {
-            
-                            case 'days':
-                                $interval = 'P'.$intervalNum.'D';
-            
-                            break;
-            
-                            case 'months':
-                                $interval = 'P'.$intervalNum.'M';
-            
-                            break;
-            
-                            case 'years':
-                                $interval = 'P'.$intervalNum.'Y';
-                            break;
-                        }
-            
-                    $nextInspectionDate = null;
-            
-                    if ($interval) {
-            
-                        
-                        $interval = new DateInterval($interval);
-            
-                        $days = new DatePeriod($start, $interval, $end);
-                            
-                        foreach ($days as $day) {
-                            
-                                $lastOcurrance = $day;
-                            }
-                        $lastOcurrance = $lastOcurrance->format("Y-m-d");
-            
-                        $last = new Carbon();
-                        $today = new Carbon($end);
-            
-            
-                        switch ($intervalType) {
-            
-                                case 'days':
-                                   $nextInspectionDate  = $last->addDays($intervalNum);
-            
-                                break;
-            
-                                case 'months':
-                                  
-                                    $nextInspectionDate = $last->addMonths($intervalNum);
-                                break;
-            
-                                case 'years':
-                                    
-                                    $nextInspectionDate = $last->addYears($intervalNum);
-            
-                                break;
-                            }
-            
-                          
-                    }
 
-                } else {
+                    case 'days':
+                        $nextInspectionDate = $last->addDays($intervalNum);
 
-                    $nextInspectionDate = $end;
+                        break;
 
+                    case 'months':
+
+                        $nextInspectionDate = $last->addMonths($intervalNum);
+                        break;
+
+                    case 'years':
+
+                        $nextInspectionDate = $last->addYears($intervalNum);
+
+                        break;
                 }
+
+            }
+
+        } else {
+
+            $nextInspectionDate = $end;
+
+        }
 
         return $nextInspectionDate;
 
     }
-
 
     /**
      * Remove the specified resource from storage.
@@ -234,9 +209,9 @@ class RigController extends Controller
     {
         $rig = Rig::find($id);
 
-        //$rig->components()->detach();
-        Component::where('rig_id','=',$id)->update(['rig_id' => 0]);
-        
+        // $rig->components()->detach();
+        Component::where('rig_id', '=', $id)->update(['rig_id' => 0]);
+
         return $rig->destroy($id);
     }
 }

@@ -6,34 +6,27 @@ use Illuminate\Database\Eloquent\Model;
 
 class Jump extends Model
 {
-	protected $fillable = ['status', 'overweight','discount', 'startTime', 'productId', 'productName', 'code', 'price', 'bookingNumber', 'customer_id', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'paymentMethod', 'transport','notes', 'creationAgent', 'group','client_id'];
+    protected $fillable = ['status', 'overweight', 'discount', 'startTime', 'productId', 'productName', 'code', 'price', 'bookingNumber', 'customer_id', 'instructor_id', 'agent_id', 'flight_id', 'tips', 'paymentMethod', 'transport', 'notes', 'creationAgent', 'group', 'client_id'];
 
-	protected $cast = ['instructor_id' => 'integer'];
+    protected $cast = ['instructor_id' => 'integer'];
 
+    public function agent()
+    {
+        return $this->belongsTo('App\Agent', 'agent_id');
+    }
 
+    public function instructor()
+    {
+        return $this->belongsTo('App\Instructor', 'instructor_id');
+    }
 
-   public function agent()
-	{
-		return $this->belongsTo('App\Agent','agent_id');
-	}
+    public function customer()
+    {
+        return $this->belongsTo('App\Customer', 'customer_id');
+    }
 
-	
-	public function instructor()
-	{
-		return $this->belongsTo('App\Instructor','instructor_id');
-	}
-
-
-	public function customer()
-	{
-		return $this->belongsTo('App\Customer','customer_id');
-	}
-
-
-	public function flight() {
-		return $this->belongsTo('App\Flight','flight_id');
-	}
-
-	
-
+    public function flight()
+    {
+        return $this->belongsTo('App\Flight', 'flight_id');
+    }
 }

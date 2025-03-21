@@ -24,7 +24,6 @@ class CreateAircraftLogsTable extends Migration
             $table->date('loadDate')->nullable();
             $table->timestamps();
 
-
         });
     }
 

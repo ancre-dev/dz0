@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Resource;
@@ -13,13 +14,12 @@ class ResourceController extends Controller
      */
     public function index()
     {
-        return Resource::where('category','=','Aircrafts')->get(['resources.id as resource_id','resources.*']);
+        return Resource::where('category', '=', 'Aircrafts')->get(['resources.id as resource_id', 'resources.*']);
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -38,18 +38,17 @@ class ResourceController extends Controller
         //
     }
 
-
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
     {
-        
+
         $resource = Resource::find($id);
+
         return $resource->update($request->all());
     }
 
