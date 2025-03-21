@@ -69,7 +69,7 @@ class InstructorController extends Controller
 
         // DB::enableQueryLog(); // Enable query log
 
-        $detail = DB::select(DB::raw($query));
+        $detail = DB::select($query);
         // dd(DB::getQueryLog());
 
         // collect($detail)->map(function ($d) {

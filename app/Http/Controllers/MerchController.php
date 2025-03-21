@@ -123,11 +123,11 @@ class MerchController extends Controller
 
         } else {
 
-            $q = "SELECT merches.id, products.productId, products.code FROM `merches` 
+            $q = "SELECT merches.id, products.productId, products.code FROM `merches`
                 LEFT JOIN products ON products.name = merches.name
                 WHERE `category` = 'pckg'";
 
-            $pckgs = DB::select(DB::raw($q));
+            $pckgs = DB::select($q);
 
             collect($pckgs)->map(function ($p): void {
 

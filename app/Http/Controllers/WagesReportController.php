@@ -77,7 +77,7 @@ c.fullName as customer
         AND bills.paymentStatus = "paid" AND bills.notes = "Staff Tip"
          ORDER BY date(bills.created_at) DESC';
 
-        return DB::table(DB::raw("($allTransactionsQ) as temp_table"))->get();
+        return DB::select($allTransactionsQ);
     }
 
     /**

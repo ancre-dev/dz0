@@ -21,15 +21,15 @@ class SaleController extends Controller
 
         $filter = isset($request->filter) ? json_decode($request->filter) : null;
 
-        $q = 'SELECT date(bills.created_at) as T_Date, SUM(`price`) as totalSales,  SUM( IF(paymentMethod = "prepaid", `price`,0)) as PP_Sales, SUM( IF(paymentMethod = "CC", `price`,0)) as calcCCSales, IFNULL(ccTerminal, 0 ) AS ccTerminal, 
+        $q = 'SELECT date(bills.created_at) as T_Date, SUM(`price`) as totalSales,  SUM( IF(paymentMethod = "prepaid", `price`,0)) as PP_Sales, SUM( IF(paymentMethod = "CC", `price`,0)) as calcCCSales, IFNULL(ccTerminal, 0 ) AS ccTerminal,
 
-        IFNULL(ccDiscrepancy, 0) as ccDiscrepancy, sales.ccNotes, SUM( IF(paymentMethod = "Cash", `price`,0)) as calcCashSales, SUM( IF(paymentMethod = "Cash", `price`,0)) + IFNULL(cashStart, 0) as cashTotal, IFNULL(cashOnHand,0) AS cashOnHand, IFNULL(cashDiscrepancy,0) AS cashDiscrepancy, IFNULL(deposited,0) AS deposited, IFNULL(banked,0) as banked, 
+        IFNULL(ccDiscrepancy, 0) as ccDiscrepancy, sales.ccNotes, SUM( IF(paymentMethod = "Cash", `price`,0)) as calcCashSales, SUM( IF(paymentMethod = "Cash", `price`,0)) + IFNULL(cashStart, 0) as cashTotal, IFNULL(cashOnHand,0) AS cashOnHand, IFNULL(cashDiscrepancy,0) AS cashDiscrepancy, IFNULL(deposited,0) AS deposited, IFNULL(banked,0) as banked,
 
 
         sales.cashNotes, sales.report as Notes FROM `bills` LEFT JOIN sales ON sales.saleDate = date(bills.created_at) WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'" AND paymentStatus = "paid" GROUP BY date(created_at) ORDER BY date(created_at) DESC';
 
         // DB::enableQueryLog(); // Enable query log
-        $sales = DB::select(DB::raw($q));
+        $sales = DB::select($q);
         // dd(DB::getQueryLog());
 
         return $sales;
@@ -59,11 +59,11 @@ class SaleController extends Controller
     {
         $filter_date = $date && $date != 'today' ? $date : date('Y-m-d');
 
-        $totalSalesQ = "SELECT 
-            IFNULL( SUM( IF(paymentMethod = 'CC', `price`,0)), 0) as ccSales, 
+        $totalSalesQ = "SELECT
+            IFNULL( SUM( IF(paymentMethod = 'CC', `price`,0)), 0) as ccSales,
             IFNULL( SUM( IF(paymentMethod = 'prepaid', `price`,0)), 0) as prepaidSales,
             IFNULL( SUM( IF(paymentMethod = 'Cash', `price`,0)), 0) as cashSales
-            FROM `bills` 
+            FROM `bills`
             WHERE DATE(created_at) = '".$filter_date."' AND paymentStatus = 'paid'";
 
         $dailyJumpsCountQ = "SELECT 'Jumps' as name,
@@ -82,24 +82,24 @@ class SaleController extends Controller
         FROM `flights` j
         WHERE DATE(created_at) = '".$filter_date."'";
 
-        $allTransactionsQ = "SELECT IF(bills.notes IS NULL, m.name, bills.notes) as itemName, IF(bills.paymentStatus = 'refunded', -bills.price, bills.price) as price, bills.paymentMethod, bills.paymentStatus, 
+        $allTransactionsQ = "SELECT IF(bills.notes IS NULL, m.name, bills.notes) as itemName, IF(bills.paymentStatus = 'refunded', -bills.price, bills.price) as price, bills.paymentMethod, bills.paymentStatus,
 c.fullName , m.category, m.code, j.creationAgent as agent
-        FROM `bills` 
+        FROM `bills`
         LEFT JOIN merches m ON m.id = bills.merch_id
         LEFT JOIN customers c ON c.id = bills.customer_id
         LEFT JOIN jumps j ON j.customer_id = c.id
-        
+
                 WHERE DATE(bills.created_at) = '".$filter_date."'";
 
-        $dailyJumpsCount = DB::select(DB::raw($dailyJumpsCountQ));
-        $dailyLoadsCount = DB::select(DB::raw($dailyLoadsCountQ));
+        $dailyJumpsCount = DB::select($dailyJumpsCountQ);
+        $dailyLoadsCount = DB::select($dailyLoadsCountQ);
 
         $meta['totalJumps'] = $dailyJumpsCount[0];
         $meta['totalLoads'] = $dailyLoadsCount[0];
 
         if (Bouncer::can('sales-access')) {
-            $allTransactions = DB::select(DB::raw($allTransactionsQ));
-            $totalSales = DB::select(DB::raw($totalSalesQ));
+            $allTransactions = DB::select($allTransactionsQ);
+            $totalSales = DB::select($totalSalesQ);
             $meta['totalSales'] = $totalSales[0];
             $meta['allTransactions'] = $allTransactions;
 
@@ -129,7 +129,7 @@ c.fullName , m.category, m.code, j.creationAgent as agent
                 from sales
                 WHERE saleDate > '".$bankedDate."'";
                 // dd(DB::getQueryLog());
-                $safe = DB::select(DB::raw($totalInSafeQ));
+                $safe = DB::select($totalInSafeQ);
             } else {
                 $safe = Sale::where('deposited', '!=', 0)->orderBy('saleDate', 'DESC')->first();
             }
@@ -151,16 +151,16 @@ c.fullName , m.category, m.code, j.creationAgent as agent
 
         $filter = isset($request->filter) ? json_decode($request->filter) : null;
 
-        $allTransactionsQ = 'SELECT bills.id, bills.customer_id, bills.created_at, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as price, IF(bills.notes IS NULL, m.name, bills.notes) as itemName, bills.paymentMethod as method, bills.paymentStatus as status, 
-c.fullName , m.category, m.code, j.creationAgent as agent,  bills.merch_id as amend 
-        FROM `bills` 
+        $allTransactionsQ = 'SELECT bills.id, bills.customer_id, bills.created_at, IF(bills.paymentStatus = "refunded", -bills.price, bills.price) as price, IF(bills.notes IS NULL, m.name, bills.notes) as itemName, bills.paymentMethod as method, bills.paymentStatus as status,
+c.fullName , m.category, m.code, j.creationAgent as agent,  bills.merch_id as amend
+        FROM `bills`
         LEFT JOIN merches m ON m.id = bills.merch_id
         LEFT JOIN customers c ON c.id = bills.customer_id
         LEFT JOIN jumps j ON j.customer_id = c.id
-        
+
         WHERE date(bills.created_at) >= "'.$filter->range[0].'" AND date(bills.created_at) <= "'.$filter->range[1].'" ORDER BY date(bills.created_at) DESC';
 
-        return DB::select(DB::raw($allTransactionsQ));
+        return DB::select($allTransactionsQ);
 
     }
 

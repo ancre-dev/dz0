@@ -159,7 +159,7 @@ class WagesController extends Controller
             WHERE u.status = 1 AND u.id > 1"; // remove Jason :)
 
         // DB::enableQueryLog(); // Enable query log
-        $wages = DB::table(DB::raw("($q) as temp_table"))->get();
+        $wages = DB::select($q);
 
         // dd(DB::getQueryLog());
         return $wages;

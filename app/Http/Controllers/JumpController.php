@@ -327,7 +327,7 @@ WHERE date(startTime) between "'.
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) DESC)';
 
-                    $jumps = DB::table(DB::raw("($q) as temp_table"))->get();
+                    $jumps = DB::select($q);
 
                     $jumps = collect($jumps)->unique('id');
 
@@ -398,7 +398,7 @@ WHERE date(startTime) < CURDATE()
 GROUP BY jumps.id
  ORDER BY date(jumps.startTime) ASC) LIMIT 30';
             DB::enableQueryLog(); // Enable query log
-            $jumps = DB::select(DB::raw($q));
+            $jumps = DB::select($q);
 
             $jumps = collect($jumps)->unique('id');
             dd(DB::getQueryLog());
@@ -519,7 +519,7 @@ GROUP BY jumps.id
         ORDER BY i.name ASC';
         // DB::enableQueryLog(); // Enable query log
         // dd(DB::getQueryLog());
-        $totals = DB::select(DB::raw($query));
+        $totals = DB::select($query);
 
         return $totals;
     }
@@ -573,7 +573,7 @@ GROUP BY jumps.id
                 '" GROUP BY WEEK(startTime) ORDER BY WEEK(startTime)';
         }
 
-        $totals = DB::select(DB::raw($query));
+        $totals = DB::select($query);
 
         foreach ($totals as $t) {
             $w = $t->week + 1;
