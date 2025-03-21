@@ -25,36 +25,44 @@ php artisan migrate
 Load a database dump
 ```bash
 mdb console
-\u dz0 
-\. dump.sql
+use dz0
+source dump.sql
 ```
 
-Run Laravel backend 
+Run Laravel backend
 ```bash
 php artisan serve
-``` 
+```
 
-Run Vue frontend 
+Run Vue frontend
 ```bash
 pnpm run dev
 ```
 
-TODO: Deployment 
-Run `php artisan migrate:fresh --seed`
+## Development tools 
 
-
+### PHP Language Server
+We use PHPactor as our primary language server for PHP development.
+> TODO: It is included in Zed, should we add it to the nix flake?
 
 ## Code quality
 
 ### PHP CS Fixer
-We opted for PHP CS Fixer instead of Laravel Pint (just a wrapper) for greater flexibility while keeping Pint's ruleset.
-
+We opted for PHP CS Fixer over Laravel Pint to gain full configuration control while still leveraging Pint's optimized ruleset.
 ```bash
-PHP_CS_FIXER_IGNORE_ENV=1 vendor/bin/php-cs-fixer fix . --config=.php-cs-fixer.php
+PHP_CS_FIXER_IGNORE_ENV=1 \
+vendor/bin/php-cs-fixer fix . \
+    --config=.php-cs-fixer.php
 ```
-
 
 ### Larastan (PHPStan)
 ```bash
-vendor/bin/phpstan analyse --memory-limit=1G
+vendor/bin/phpstan analyse \
+    --configuration=phpstan.neon \
+    --memory-limit=1G
+```
+
+## TODO: Deployment
+```bash
+php artisan migrate:fresh --seed
 ```

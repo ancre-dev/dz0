@@ -7,6 +7,16 @@
                     "arguments": []
                 }
             }
+        },
+        "PHP": {
+            "language_servers": ["phpactor", "!intelephense"],
+            "formatter": {
+                "code_actions": {
+                    "source.fixAll": true,
+                    "source.organizeImports": true,
+                    "source.fixAll.phpactor.phpCsFixer": true
+                }
+            }
         }
     }
 }
