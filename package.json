@@ -1,4 +1,5 @@
 {
+    "name": "frontend",
     "private": true,
     "type": "module",
     "scripts": {
@@ -15,12 +16,9 @@
     "dependencies": {
         "@casl/ability": "^5.4.3",
         "@casl/vue": "^1.2.3",
-        "@mdi/font": "^5.3.45",
+        "@mdi/font": "^7.4.47",
         "axios": "^0.19",
-        "bootstrap": "^4.0.0",
-        "jquery": "^3.2",
-        "lodash": "^4.17.19",
-        "popper.js": "^1.12",
+        "bootstrap": "^5.3.3",
         "vue": "^2.5.17",
         "vue-router": "^3.3.4",
         "vuetify": "^2.3.4",
