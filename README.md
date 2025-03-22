@@ -66,3 +66,5 @@ vendor/bin/phpstan analyse \
 ```bash
 php artisan migrate:fresh --seed
 ```
+
+Don't forget to add local and/or dev domains to the stateful domains env variable on `config/sanctum.php`

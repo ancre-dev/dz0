@@ -25,13 +25,12 @@
         '';
       };
       mariadb = pkgs.callPackage ./nix/mariadb.nix {};
-      postgres = pkgs.callPackage ./nix/postgres.nix {};
     in {
       default = pkgs.mkShell {
-        nativeBuildInputs = [postgres mariadb];
+        nativeBuildInputs = [mariadb];
         packages = builtins.attrValues (
           {
-            inherit (pkgs) nixd nil alejandra;
+            inherit (pkgs) nixd nil alejandra pdftk;
           }
           // php pkgs.php84
           // nodejs pkgs.nodejs-slim_22
