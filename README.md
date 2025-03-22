@@ -62,7 +62,50 @@ vendor/bin/phpstan analyse \
     --memory-limit=1G
 ```
 
+
+## Clean up and troubleshoot
+
+When launching this application, please ensure you access it via: 
+
+**http://127.0.0.1:8000**
+
+Do not use http://localhost:8000 as it may cause authentication issues with Sanctum. This is related to how the domains are configured in `config/sanctum.php`.
+
+
+Clear Laravel caches
+```bash
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+```
+
+Delete Laravel bootstrap cache
+```bash
+rm -rf bootstrap/cache/*
+```
+
+Remove the Composer dependencies directory
+```bash
+rm -rf vendor/
+```
+
+Clear Composer cache
+```bash
+composer clearcache
+```
+
+Remove the Node dependencies directory
+```bash
+rm -rf node_modules/
+```
+
 ## TODO: Deployment
 ```bash
 php artisan migrate:fresh --seed
+```
+
+Build the Vue frontend
+```bash
+pnpm run build
 ```

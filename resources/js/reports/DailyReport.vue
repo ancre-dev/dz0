@@ -102,7 +102,7 @@ import AircraftLogs from '../components/AircraftLogs.vue'
 import DailySales from '../components/DailySales.vue'
 import DayPicker from '../components/DayPicker.vue'
 import PackingJobs from '../components/PackingJobs.vue'
-import Staff from '../components/Staff'
+import Staff from '../components/Staff.vue'
 
 
 

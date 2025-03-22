@@ -3,8 +3,10 @@ import router from "./router";
 import store from "./store";
 import Vuetify from "vuetify";
 
-require("./bootstrap");
-window.Vue = require("vue");
+import "../sass/app.scss";
+import "./bootstrap";
+
+window.Vue = Vue;
 
 Vue.config.productionTip = false;
 
@@ -152,7 +154,7 @@ Vue.mixin({
     }
 });
 
-import App from "./components/App";
+import App from "./components/App.vue";
 
 const app = new Vue({
     el: "#app",

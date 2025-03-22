@@ -9,6 +9,7 @@
 
 /public/hot
 /public/storage
+/public/build
 /storage/*.key
 /vendor
 .phpunit.result.cache
