@@ -33,6 +33,7 @@ Run Laravel backend
 ```bash
 php artisan serve
 ```
+Don't forget to add local and/or dev domains to the stateful domains env variable on `config/sanctum.php`
 
 Run Vue frontend
 ```bash

@@ -24,9 +24,6 @@ class CustomerController extends Controller
     public function index()
     {
 
-        // DB::enableQueryLog(); // Enable query log
-        // dd(DB::getQueryLog());
-
         //  Customer::with(['jumps' => function ($query) {
         //     return $query->where('status', '=', 1)
         //     ->whereDate('jumps.startTime', '=', date('Y-m-d'));
@@ -43,8 +40,6 @@ class CustomerController extends Controller
         });
 
         return $customers;
-        // dd(DB::getQueryLog());
-
     }
 
     /**
@@ -604,7 +599,7 @@ class CustomerController extends Controller
 
             $error = $pdf->getError();
 
-            echo 'Error';
+            echo $error;
         }
 
     }

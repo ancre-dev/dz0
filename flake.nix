@@ -30,7 +30,7 @@
         nativeBuildInputs = [mariadb];
         packages = builtins.attrValues (
           {
-            inherit (pkgs) nixd nil alejandra;
+            inherit (pkgs) nixd nil alejandra pdftk;
           }
           // php pkgs.php84
           // nodejs pkgs.nodejs-slim_22
