@@ -599,7 +599,7 @@ class CustomerController extends Controller
 
             $error = $pdf->getError();
 
-            echo $errpr;
+            echo $error;
         }
 
     }
