@@ -284,13 +284,13 @@ export default {
         title: 'Users Management',
         icon: 'mdi-account-group',
         // path: { name : 'check-in' },
-        gate: 'users-mgmt',
+        gate: 'settings-access',
 
         children: [
           {
             title: 'Users',
             path: { name: 'users' },
-            gate: 'users-mgmt',
+            gate: 'settings-access',
           },
           {
             title: 'Roles',
