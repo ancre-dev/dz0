@@ -56,7 +56,6 @@ export default {
                 {
                     header: "Check-in",
                     items: [
-                        // { path: '/settings//customers', title: 'Customers' },
                         { title: "Packages", path: "Products" },
                         { path: "/settings/agents", title: "Agents" },
                         { path: "/settings/addons", title: "Addons" },

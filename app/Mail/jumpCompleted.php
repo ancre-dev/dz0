@@ -31,8 +31,6 @@ class jumpCompleted extends Mailable
     public function build()
     {
 
-        // var_dump($this->customer);
-
         return $this->from('dzmgmt@skydivegc.com', 'Paragon Skydive')
             ->subject('Skydive Jump Certificate')
             ->view('emails.completedJump')

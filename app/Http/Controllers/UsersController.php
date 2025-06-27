@@ -10,6 +10,7 @@ use App\User;
 use Bouncer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use function PHPUnit\Framework\returnArgument;
 
 class UsersController extends Controller
 {
@@ -22,19 +23,18 @@ class UsersController extends Controller
     {
         $user = Auth()->user();
 
-        if ($user->isNotAn('admin')) {
-
-            $users = User::with(['instructor', 'pilot', 'packer', 'tasks'])
-                ->where('id', '=', $user->id)
-                ->get();
-
-        } else {
+        if (Bouncer::is($user)->a('manager', 'admin')) {
 
             $users = User::with(['instructor', 'pilot', 'packer', 'tasks'])
                 ->orderBy('status', 'DESC')
                 ->orderBy('created_at', 'DESC')
                 ->get();
+        } else {
+            $users = User::with(['instructor', 'pilot', 'packer', 'tasks'])
+                ->where('id', '=', $user->id)
+                ->get();
         }
+
 
         $users->map(function ($u): void {
 
@@ -125,7 +125,7 @@ class UsersController extends Controller
     private function addMainRoles($instructor_id, $pilot_id, $packer_id, $user)
     {
 
-        if ($instructor_id) {
+        if ($instructor_id && gettype($instructor_id) == 'integer') {
 
             $instructor = Instructor::find($instructor_id);
             $instructor->user()->associate($user)->save();
@@ -139,7 +139,7 @@ class UsersController extends Controller
 
         }
 
-        if ($pilot_id) {
+        if ($pilot_id && gettype($pilot_id) == 'integer') {
 
             $pilot = Pilot::find($pilot_id);
             $pilot->user()->associate($user)->save();
@@ -149,7 +149,7 @@ class UsersController extends Controller
 
         }
 
-        if ($packer_id) {
+        if ($packer_id && gettype($packer_id) == 'integer') {
 
             $packer = Packer::find($packer_id);
             $packer->user()->associate($user)->save();
