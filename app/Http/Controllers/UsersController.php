@@ -23,7 +23,7 @@ class UsersController extends Controller
     {
         $user = Auth()->user();
 
-        if (Bouncer::is($user)->a('manager', 'admin')) {
+        if (Bouncer::is($user)->a('admin')) {
 
             $users = User::with(['instructor', 'pilot', 'packer', 'tasks'])
                 ->orderBy('status', 'DESC')
